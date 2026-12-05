@@ -3,8 +3,8 @@
     "name": "is_ipaddress",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7294,
-        "end_line": 7316,
+        "start_line": 7300,
+        "end_line": 7322,
         "line_count": 23,
         "signature": {
             "parameters": [

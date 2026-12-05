@@ -6763,6 +6763,12 @@ function CactiErrorHandler($level, $message, $file, $line, $context = array())
             cacti_log($error, false, 'ERROR');
             cacti_debug_backtrace('PHP ERROR NOTICE', false, true, 0, 1);
             break;
+        case 2048:
+            /* the former E_STRICT, which PHP 8 never raises; the literal
+               avoids the constant, deprecated since PHP 8.4 */
+            cacti_log($error, false, 'ERROR');
+            cacti_debug_backtrace('PHP ERROR STRICT', false, true, 0, 1);
+            break;
         case E_DEPRECATED:
         case E_USER_DEPRECATED:
             /* library deprecations are not failures, so no ERROR tag and no backtrace */

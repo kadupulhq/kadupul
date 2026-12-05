@@ -3,8 +3,8 @@
     "name": "recursive_chown",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7713,
-        "end_line": 7737,
+        "start_line": 7719,
+        "end_line": 7743,
         "line_count": 25,
         "signature": {
             "parameters": [

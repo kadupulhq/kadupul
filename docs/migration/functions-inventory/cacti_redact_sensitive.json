@@ -3,8 +3,8 @@
     "name": "cacti_redact_sensitive",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8933,
-        "end_line": 8948,
+        "start_line": 8939,
+        "end_line": 8954,
         "line_count": 16,
         "signature": {
             "parameters": [
