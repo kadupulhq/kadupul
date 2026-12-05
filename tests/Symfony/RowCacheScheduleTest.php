@@ -90,6 +90,28 @@ final class RowCacheScheduleTest extends TestCase
         $second->getSchedule()->getLock()->release();
     }
 
+    public function testUnwritableCheckpointStopsTheWorker(): void
+    {
+        $clock = new MockClock('2026-09-21 00:00:00 UTC');
+        $provider = $this->provider();
+        $generator = new MessageGenerator($provider, 'row_cache', $clock);
+        self::assertSame([], iterator_to_array($generator->getMessages(), false));
+        // A regular file where the cache namespace directory was makes every
+        // checkpoint write fail, whatever the user's privileges.
+        $namespace = $this->directory . '/row-cache';
+        self::assertDirectoryExists($namespace);
+        (new Filesystem())->remove($namespace);
+        touch($namespace);
+        $clock->sleep(301);
+        try {
+            $this->expectException(\Symfony\Component\Scheduler\Exception\RuntimeException::class);
+            $this->expectExceptionMessage('scheduler checkpoint, the cache backend may be unavailable');
+            iterator_to_array($generator->getMessages(), false);
+        } finally {
+            $provider->getSchedule()->getLock()->release();
+        }
+    }
+
     private function database(): DatabaseConnection
     {
         $pdo = new \PDO('sqlite::memory:');
