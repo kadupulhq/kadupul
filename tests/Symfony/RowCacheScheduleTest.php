@@ -114,9 +114,9 @@ final class RowCacheScheduleTest extends TestCase
 
     private function database(): DatabaseConnection
     {
-        $pdo = new \PDO('sqlite::memory:');
+        $pdo = new \Pdo\Sqlite('sqlite::memory:');
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $pdo->sqliteCreateFunction('FROM_UNIXTIME', static fn(string $time): int => (int) $time);
+        $pdo->createFunction('FROM_UNIXTIME', static fn(string $time): int => (int) $time);
         $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
         $pdo->exec('CREATE TABLE user_auth_row_cache (user_id INTEGER, class TEXT, hash TEXT, time INTEGER, PRIMARY KEY (user_id, class, hash))');
 
