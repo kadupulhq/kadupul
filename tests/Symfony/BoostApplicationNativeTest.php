@@ -14,6 +14,10 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
 use Symfony\Component\Process\Process;
 
+// The SQL splitter lives beside the data query worker test; the database job
+// installs the application without its autoload-dev test namespace.
+require_once __DIR__ . '/DataQueryWorkerNativeTest.php';
+
 /**
  * Runs the unchanged Boost entry points (poller_boost.php, bin/console
  * kadupul:boost:run, a real Messenger consumer and cli/upgrade_database.php)
@@ -72,8 +76,22 @@ final class BoostApplicationNativeTest extends TestCase
         }
         $filesystem->mkdir([self::$candidate . '/log', self::$candidate . '/cache', self::$candidate . '/rra', self::$candidate . '/var'], 0755);
         $filesystem->copy(self::$candidate . '/tests/Fixtures/boost-application-runtime-config.php', self::$candidate . '/include/config.php', true);
-        // A wrapper that holds the update pipe open while the marker exists, so a run can be killed mid-write.
-        file_put_contents(self::$directory . '/rrdtool', "#!/bin/sh\nif [ \"\$1\" = - ] && [ -f " . escapeshellarg(self::$directory . '/hold') . " ]; then echo \$\$ > " . escapeshellarg(self::$directory . '/held') . "; exec sleep 300; fi\nexec " . escapeshellarg($rrdtool) . " \"\$@\"\n");
+        // While the marker exists, an update pipe performs its first command
+        // with the real RRDtool, acknowledges it, records its pid and then
+        // holds, so a run can be killed after one source was written.
+        $real = escapeshellarg($rrdtool);
+        $held = escapeshellarg(self::$directory . '/held');
+        file_put_contents(self::$directory . '/rrdtool', "#!/bin/sh\n"
+            . 'if [ "$1" = - ] && [ -f ' . escapeshellarg(self::$directory . '/hold') . " ]; then\n"
+            // Pipe commands end in CRLF; the carriage return is not part of the last value.
+            . "  IFS= read -r command\n"
+            . "  command=\$(printf '%s' \"\$command\" | tr -d '\\r')\n"
+            . "  eval \"$real \$command\" >/dev/null || exit 1\n"
+            . "  echo 'OK u:0.00 s:0.00 r:0.00'\n"
+            . "  echo \$\$ >> $held\n"
+            . "  exec sleep 300\n"
+            . "fi\n"
+            . "exec $real \"\$@\"\n");
         chmod(self::$directory . '/rrdtool', 0755);
         foreach (['poller_boost.php', 'lib/boost.php', 'bin/legacy-boost-partition.php', 'bin/legacy-boost-master.php', 'install/upgrades/1_2_42.php', 'cli/upgrade_database.php'] as $path) {
             self::assertSame(hash_file('sha256', $root . '/' . $path), hash_file('sha256', self::$candidate . '/' . $path), $path);
@@ -166,23 +184,44 @@ final class BoostApplicationNativeTest extends TestCase
 
         $master = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', 'poller_boost.php', '--force'], self::$candidate, $this->environment(), null, 300);
         $master->start();
-        $deadline = microtime(true) + 120;
-        while (!is_file(self::$directory . '/held') && $master->isRunning() && microtime(true) < $deadline) {
-            usleep(100000);
-        }
-        self::assertFileExists(self::$directory . '/held', $master->getOutput() . $master->getErrorOutput());
-        // The run has claimed its archives and a child is mid-write: kill every Boost process.
-        $pids = $this->db->query("SELECT pid FROM processes WHERE tasktype = 'boost'")->fetchAll(\PDO::FETCH_COLUMN);
-        self::assertNotEmpty($pids);
-        foreach ([...$pids, (int) file_get_contents(self::$directory . '/held')] as $pid) {
-            posix_kill((int) $pid, SIGKILL);
-        }
+        $pids = [];
         try {
-            $master->wait();
-        } catch (ProcessSignaledException) {
-            // The master was one of the processes killed.
+            $deadline = microtime(true) + 120;
+            while (!is_file(self::$directory . '/held') && $master->isRunning() && microtime(true) < $deadline) {
+                usleep(100000);
+            }
+            self::assertFileExists(self::$directory . '/held', $master->getOutput() . $master->getErrorOutput());
+            // The run has claimed its archives and a child wrote one source: kill every Boost process.
+            $pids = $this->db->query("SELECT pid FROM processes WHERE tasktype = 'boost'")->fetchAll(\PDO::FETCH_COLUMN);
+            self::assertNotEmpty($pids);
+        } finally {
+            // The master's whole tree (children it has not registered yet
+            // included), the registered Boost processes and every holding
+            // wrapper, also when an assertion failed. The hold stays until
+            // they are gone, so no late child writes its sources.
+            $victims = [...$this->processTree((int) $master->getPid()), ...array_map('intval', $pids)];
+            if (is_file(self::$directory . '/held')) {
+                $victims = [...$victims, ...array_map('intval', file(self::$directory . '/held', FILE_IGNORE_NEW_LINES) ?: [])];
+            }
+            $victims = array_values(array_unique(array_filter($victims, static fn(int $pid): bool => $pid > 0)));
+            foreach ($victims as $pid) {
+                posix_kill($pid, SIGKILL);
+            }
+            try {
+                $master->wait();
+            } catch (ProcessSignaledException) {
+                // The master was one of the processes killed.
+            }
+            $deadline = microtime(true) + 10;
+            while (array_filter($victims, static fn(int $pid): bool => posix_kill($pid, 0)) !== [] && microtime(true) < $deadline) {
+                usleep(50000);
+            }
+            unlink(self::$directory . '/hold');
         }
-        unlink(self::$directory . '/hold');
+        // Each child wrote at most its first source before it was held.
+        $written = $this->sourcesWritten();
+        self::assertGreaterThanOrEqual(1, $written);
+        self::assertLessThan(count(self::SOURCES), $written);
 
         $retained = $this->archives();
         self::assertCount(1, $retained);
@@ -194,7 +233,7 @@ final class BoostApplicationNativeTest extends TestCase
         $this->queue(3, 3);
         $rerun = $this->process(['poller_boost.php', '--force']);
         self::assertSame(0, $rerun->getExitCode(), $rerun->getOutput() . $rerun->getErrorOutput());
-        // Samples the killed run wrote are sent again and RRDtool skips them, so only the stored values are exact.
+        // The written source's samples are sent again and RRDtool skips them, so only the stored values are exact.
         $this->assertCompletedRun(2, 3, false);
     }
 
@@ -317,6 +356,34 @@ final class BoostApplicationNativeTest extends TestCase
         }
 
         return $values;
+    }
+
+    /** @return list<int> the pid and all of its descendants */
+    private function processTree(int $pid): array
+    {
+        if ($pid <= 0) {
+            return [];
+        }
+        $tree = [$pid];
+        $children = new Process(['pgrep', '-P', (string) $pid]);
+        $children->run();
+        foreach (preg_split('/\s+/', trim($children->getOutput())) ?: [] as $child) {
+            if (ctype_digit($child)) {
+                $tree = [...$tree, ...$this->processTree((int) $child)];
+            }
+        }
+
+        return $tree;
+    }
+
+    private function sourcesWritten(): int
+    {
+        $written = 0;
+        foreach (self::SOURCES as $id) {
+            $written += $this->stored($id, 2) === [] ? 0 : 1;
+        }
+
+        return $written;
     }
 
     /** @return list<string> */

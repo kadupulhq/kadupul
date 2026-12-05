@@ -264,7 +264,7 @@ jobs:
       uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
       with:
         php-version: '8.4'
-        extensions: dom, gd, gmp, intl, ldap, mbstring, mysqlnd, pdo_mysql, sockets, sqlite3, xml
+        extensions: dom, gd, gmp, intl, ldap, mbstring, mysqlnd, pcntl, pdo_mysql, posix, sockets, sqlite3, xml
         coverage: none
 
     - name: Cache Composer downloads
