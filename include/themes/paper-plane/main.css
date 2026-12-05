@@ -2538,8 +2538,8 @@ tr#realtime td:first-child {
 	right: 0;
 	bottom: 0;
 	background-color: #aaa;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .checkboxSlider:before {
@@ -2554,8 +2554,8 @@ tr#realtime td:first-child {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .checkboxSlider {
@@ -2622,8 +2622,8 @@ input:checked + .checkboxSlider:before {
 	width: 24px;
 	height: 24px;
 	background-color: #aaa;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .radioSlider:before {
@@ -2639,8 +2639,8 @@ input:checked + .checkboxSlider:before {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .radioSlider {
@@ -2906,4 +2906,11 @@ circle {
 /* Install wizard form rows are light. */
 .cactiInstallArea :is(.formColumnLeft, .formColumnRight, .formFieldName) {
 	color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.checkboxSlider, .radioSlider, .checkboxSlider:before, .radioSlider:before {
+		-webkit-transition: none;
+		transition: none;
+	}
 }

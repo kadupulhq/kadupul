@@ -480,7 +480,7 @@ label {
 }
 
 .deviceUnknownBg {
-	color: rgba(22,22,22,0.8);
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #0000FF;
@@ -501,7 +501,7 @@ label {
 }
 
 .deviceErrorBg {
-	color: rgba(22,22,22,0.8);
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #750F7D;
@@ -536,7 +536,7 @@ label {
 }
 
 .deviceAlertBg {
-	color: rgba(22,22,22,0.8);
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #660000;
@@ -1666,7 +1666,7 @@ button.iconLink.spikekill {
 	padding: 0px;
 	display: none;
 	overflow: auto;
-	color: #FFFFFF;
+	color: #000000;
 	background-color: #E5E5E5;
 	border: 1px solid #E5E5E5;
 }
