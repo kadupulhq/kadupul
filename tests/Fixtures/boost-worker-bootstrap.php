@@ -5,7 +5,7 @@
 $fixture = getenv('BOOST_FIXTURE');
 $mode = getenv('BOOST_MODE');
 foreach ($_SERVER['argv'] as $argument) {
-    if (strpos($argument, '--child=') === 0 && $mode !== 'child-invalid') {
+    if (strpos($argument, '--child=') === 0 && !in_array($mode, array('child-invalid', 'child-valid'), true)) {
         if (in_array($mode, array('timeout', 'shutdown'), true)) {
             sleep(30);
         }
@@ -36,13 +36,16 @@ function cacti_log($message, ...$args)
         $GLOBALS['settings_written']['log'][] = $message;
     }
 }
-// Stale workers: 1001 has exited, 1002 cannot be signalled, 1003 ignores SIGTERM.
+// Stale workers: 1001 has exited, 1002 cannot be signalled, 1003 ignores
+// SIGTERM and 1004 exits once signalled.
 function cacti_process_still_running($pid)
 {
-    return (int) $pid !== 1001;
+    return (int) $pid !== 1001 && !((int) $pid === 1004 && !empty($GLOBALS['signalled'][1004]));
 }
 function cacti_process_kill($pid, ...$args)
 {
+    $GLOBALS['signalled'][(int) $pid] = true;
+
     return (int) $pid !== 1002;
 }
 function cacti_process_kill_denied($pid)
@@ -64,12 +67,15 @@ function read_config_option($key)
     if ($key === 'boost_parallel') {
         return 2;
     }
+    if ($key === 'boost_processing_mode') {
+        return getenv('BOOST_MODE') === 'master-success-queue' ? 'queue' : '';
+    }
     if ($key === 'path_boost_log') {
         return getenv('BOOST_FIXTURE') . '/workers.log';
     }
     return '';
 }
-function unregister_process($type, $name, $child, $pid)
+function unregister_process($type, $name, $child, $pid = null)
 {
     file_put_contents(getenv('BOOST_FIXTURE') . '/reaped', json_encode(array($child, $pid)) . "\n", FILE_APPEND);
 }
@@ -166,7 +172,7 @@ function array_rekey($values, ...$args)
 function db_fetch_assoc_prepared(...$args)
 {
     if (getenv('BOOST_MODE') === 'master-stale' && str_contains((string) $args[0], 'FROM processes')) {
-        return array_map(static fn(int $pid): array => array('pid' => $pid, 'tasktype' => 'boost', 'taskname' => 'child', 'taskid' => $pid - 1000), array(1001, 1002, 1003));
+        return array_map(static fn(int $pid): array => array('pid' => $pid, 'tasktype' => 'boost', 'taskname' => 'child', 'taskid' => $pid - 1000), array(1001, 1002, 1003, 1004));
     }
 
     return array();
@@ -251,7 +257,7 @@ function db_fetch_row($sql)
 }
 function db_table_exists($table)
 {
-    return false;
+    return isset($GLOBALS['fixture_exists']) ? ($GLOBALS['fixture_exists'])($table) : false;
 }
 function register_process_start(...$args)
 {
@@ -259,7 +265,15 @@ function register_process_start(...$args)
 }
 function db_execute($sql)
 {
+    if (isset($GLOBALS['fixture_execute'])) {
+        return ($GLOBALS['fixture_execute'])($sql);
+    }
+    if (getenv('BOOST_MODE') === 'master-success-reset' && isset($GLOBALS['settings_written']['dropped_archive'])
+        && str_starts_with($sql, 'TRUNCATE TABLE poller_output_boost_local_data_ids')) {
+        return false;
+    }
     $failures = array(
+        'prepare-rotate' => 'CREATE TABLE `poller_output_boost_',
         'prepare-create' => 'CREATE TABLE IF NOT EXISTS poller_output_boost_local_data_ids',
         'prepare-engine' => 'ALTER TABLE poller_output_boost_local_data_ids',
         'prepare-reset' => 'TRUNCATE TABLE poller_output_boost_local_data_ids',
@@ -278,6 +292,9 @@ function db_execute($sql)
 }
 function db_execute_prepared(...$args)
 {
+    if (getenv('BOOST_MODE') === 'child-valid' && str_contains((string) ($args[0] ?? ''), 'INSERT INTO poller_output_boost_processes')) {
+        file_put_contents(getenv('BOOST_FIXTURE') . '/child-status.json', json_encode($args[1]));
+    }
     if (getenv('BOOST_MODE') === 'prepare-assign' && str_contains((string) ($args[0] ?? ''), 'INSERT IGNORE INTO poller_output_boost_local_data_ids')) {
         return false;
     }
@@ -301,8 +318,41 @@ if ($mode === 'shutdown') {
     file_put_contents($fixture . '/result.json', json_encode(array(null, array_column($children, 'pid'))));
     return;
 }
+if ($mode === 'master-success-queue' && !class_exists(\Kadupul\Graphing\Domain\BoostArchiveSet::class)) {
+    require_once dirname(__DIR__, 2) . '/src/Graphing/Domain/BoostArchiveSet.php';
+}
 register_shutdown_function(function () use ($fixture, $mode) {
-    if ($mode === 'child-invalid') {
+    if (in_array($mode, array('child-invalid', 'child-valid'), true)) {
+        return;
+    }
+    if ($mode === 'helpers') {
+        // Failure branches of the real helpers, each against its own database stub.
+        $results = array();
+        $results['drop-invalid'] = boost_drop_owned_archives(array('poller_output_boost'));
+        $GLOBALS['fixture_execute'] = static fn(string $sql): bool => !str_starts_with($sql, 'DROP TABLE');
+        $results['drop-failed'] = boost_drop_owned_archives(array('poller_output_boost_arch_1'));
+        $results['launch-invalid'] = boost_launch_children(str_repeat('a', 32), array(), array());
+        // The first archive name is taken, the next CREATE loses a race to a
+        // concurrent creator of the same name, and the one after that fails.
+        $GLOBALS['fixture_exists'] = static fn(string $table): bool => $table === ($GLOBALS['first_archive'] ??= $table)
+            || $table === ($GLOBALS['raced'] ?? null);
+        $GLOBALS['fixture_execute'] = static function (string $sql): bool {
+            if (preg_match('/^CREATE TABLE `([^`]+)`/', $sql, $match) === 1) {
+                $GLOBALS['raced'] ??= $match[1];
+            }
+
+            return false;
+        };
+        $results['rotate-create'] = boost_rotate_output_table();
+        unset($GLOBALS['fixture_exists']);
+        $GLOBALS['fixture_execute'] = static fn(string $sql): bool => str_starts_with($sql, 'CREATE');
+        $results['rotate-cleanup'] = boost_rotate_output_table();
+        $GLOBALS['fixture_execute'] = static fn(string $sql): bool => !str_starts_with($sql, 'RENAME');
+        $results['rotate-rename'] = boost_rotate_output_table();
+        $GLOBALS['fixture_exists'] = static fn(string $table): bool => true;
+        $results['rotate-exhausted'] = boost_rotate_output_table();
+        file_put_contents($fixture . '/result.json', json_encode(array('results' => $results, 'log' => $GLOBALS['settings_written']['log'] ?? array())));
+
         return;
     }
     if (in_array($mode, array('prepare-failure','archive-retry'), true) || strpos($mode, 'master-') === 0 || strpos($mode, 'prepare-') === 0) {
