@@ -299,6 +299,7 @@ jobs:
         php -d error_reporting=24575 vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --configuration=phpunit-database.xml --colors=never
         php vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped Unit/Database/DbUpdateTableUniqueNativeTest.php
         php Symfony/data_input_lock_probe.php
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/Alerting/Infrastructure/IncidentHistoryDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/DatabaseTargetNativeTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/NativeSessionDataTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/NativeSessionPersistenceTest.php
