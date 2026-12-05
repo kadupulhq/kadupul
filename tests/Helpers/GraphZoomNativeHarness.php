@@ -61,6 +61,7 @@ final class GraphZoomNativeHarness
             $context = stream_context_create(array('http' => array('follow_location' => 0, 'ignore_errors' => true, 'timeout' => 5)));
             $before = time();
             $html = file_get_contents('http://' . $address . '/graph.php', false, $context);
+            $responseHeaders = http_get_last_response_headers();
             $after = time();
             $state = json_decode(file_get_contents($directory . '/state.json'), true, 512, JSON_THROW_ON_ERROR);
             if ($coverage !== null) {
@@ -70,7 +71,7 @@ final class GraphZoomNativeHarness
                 }
                 $coverage->merge(unserialize(file_get_contents($reports[0])));
             }
-            return array_merge($state, array('html' => $html, 'headers' => $http_response_header, 'before' => $before, 'after' => $after, 'stderr' => file_get_contents($directory . '/stderr.log')));
+            return array_merge($state, array('html' => $html, 'headers' => $responseHeaders, 'before' => $before, 'after' => $after, 'stderr' => file_get_contents($directory . '/stderr.log')));
         } finally {
             if (is_resource($process)) {
                 proc_terminate($process);
