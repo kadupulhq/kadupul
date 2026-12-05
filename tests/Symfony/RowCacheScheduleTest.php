@@ -114,7 +114,7 @@ final class RowCacheScheduleTest extends TestCase
 
     private function database(): DatabaseConnection
     {
-        $pdo = new \Pdo\Sqlite('sqlite::memory:');
+        $pdo = \PDO::connect('sqlite::memory:');
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
         $pdo->createFunction('FROM_UNIXTIME', static fn(string $time): int => (int) $time);
         $pdo->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
