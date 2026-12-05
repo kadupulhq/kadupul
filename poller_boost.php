@@ -1062,11 +1062,12 @@ function boost_output_rrd_data($child, $total_rows, $data_sources, array $archiv
         return -1;
     }
 
+    /* let's set and track memory usage will we */
     if (!function_exists('memory_get_peak_usage')) {
-        $get_memory = true;
-        $memory_used = memory_get_usage();
+        $get_memory   = true;
+        $memory_used  = memory_get_usage();
     } else {
-        $get_memory = false;
+        $get_memory   = false;
     }
 
     boost_debug("Processes:$child, TotalRows:$total_rows, DataSources:$data_sources");
