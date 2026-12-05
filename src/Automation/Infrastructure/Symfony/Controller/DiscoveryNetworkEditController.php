@@ -69,7 +69,7 @@ final class DiscoveryNetworkEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the discovery network. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
         }
-        if ($network === null || $choices === null) {
+        if ($network === null) {
             return new Response($translator->trans('Discovery network not found.', [], self::DOMAIN), 404, self::HEADERS);
         }
         return $this->edit($actor->id, $network, $network->settings, $choices, $request, $store, $forms, $twig, $urls, $translator);
