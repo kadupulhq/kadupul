@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 $fixture = getenv('BOOST_FIXTURE');
 $mode = getenv('BOOST_MODE');
+$GLOBALS['session_checks'] = 0;
 foreach ($_SERVER['argv'] as $argument) {
     if (strpos($argument, '--child=') === 0 && !in_array($mode, array('child-invalid', 'child-valid'), true)) {
         if (in_array($mode, array('timeout', 'shutdown'), true)) {
@@ -89,6 +90,9 @@ function rrd_close($pipe)
 }
 function boost_get_arch_table_names(...$args)
 {
+    if (array_key_exists('fixture_archives', $GLOBALS)) {
+        return $GLOBALS['fixture_archives'];
+    }
     if (getenv('BOOST_MODE') === 'prepare-failure') {
         return array();
     }
@@ -108,6 +112,10 @@ function db_fetch_cell($sql)
     $mode = getenv('BOOST_MODE');
     if ($sql === 'SELECT @boost_child_session') {
         // A reconnected session no longer holds the child's token.
+        if ($mode === 'output-session-lost-late') {
+            // The connection is replaced after the last pass was written.
+            return ++$GLOBALS['session_checks'] > 1 ? null : ($GLOBALS['session_token'] ?? null);
+        }
         return $mode === 'output-session-lost' ? null : ($GLOBALS['session_token'] ?? null);
     }
     if (str_contains($sql, 'SELECT ENGINE')) {
@@ -139,6 +147,9 @@ function db_fetch_cell_prepared($sql, $params = array())
         return db_fetch_cell($sql);
     }
     $mode = getenv('BOOST_MODE');
+    if (isset($GLOBALS['fixture_lock']) && str_contains($sql, 'SELECT GET_LOCK')) {
+        return ($GLOBALS['fixture_lock'])();
+    }
     if ($mode === 'output-legacy-lock' && str_contains($sql, 'SELECT GET_LOCK')) {
         $GLOBALS['legacy_lock_attempts'] = ($GLOBALS['legacy_lock_attempts'] ?? 0) + 1;
         return false;
@@ -155,11 +166,11 @@ function db_fetch_row_prepared($sql, $params = array())
 }
 function get_installed_rrdtool_version()
 {
-    return getenv('BOOST_MODE') === 'output-legacy-lock' ? '1.4' : '1.7';
+    return getenv('BOOST_MODE') === 'output-legacy-lock' || isset($GLOBALS['fixture_legacy']) ? '1.4' : '1.7';
 }
 function get_rrdtool_version(...$args)
 {
-    return getenv('BOOST_MODE') === 'output-legacy-lock' ? '1.4' : '1.7';
+    return getenv('BOOST_MODE') === 'output-legacy-lock' || isset($GLOBALS['fixture_legacy']) ? '1.4' : '1.7';
 }
 function boost_error_handler(...$args)
 {
@@ -171,6 +182,9 @@ function array_rekey($values, ...$args)
 }
 function db_fetch_assoc_prepared(...$args)
 {
+    if (isset($GLOBALS['fixture_assoc_prepared'])) {
+        return ($GLOBALS['fixture_assoc_prepared'])((string) $args[0]);
+    }
     if (getenv('BOOST_MODE') === 'master-stale' && str_contains((string) $args[0], 'FROM processes')) {
         return array_map(static fn(int $pid): array => array('pid' => $pid, 'tasktype' => 'boost', 'taskname' => 'child', 'taskid' => $pid - 1000), array(1001, 1002, 1003, 1004));
     }
@@ -179,6 +193,9 @@ function db_fetch_assoc_prepared(...$args)
 }
 function db_fetch_assoc($sql)
 {
+    if (isset($GLOBALS['fixture_assoc'])) {
+        return ($GLOBALS['fixture_assoc'])($sql);
+    }
     if (str_contains($sql, 'GROUP BY') && str_contains($sql, 'process_handler')) {
         $mode = getenv('BOOST_MODE');
         if (str_contains($sql, 'data_sources')) {
@@ -213,7 +230,7 @@ function db_fetch_assoc($sql)
     if (getenv('BOOST_MODE') === 'output-legacy-lock') {
         return array(array('local_data_id' => 42, 'data_template_id' => 1, 'rrd_name' => 'value', 'timestamp' => '1700000000', 'output' => '42'));
     }
-    if (getenv('BOOST_MODE') === 'output-session-kept') {
+    if (in_array(getenv('BOOST_MODE'), array('output-session-kept', 'output-session-lost-late'), true)) {
         return array();
     }
 
@@ -292,6 +309,9 @@ function db_execute($sql)
 }
 function db_execute_prepared(...$args)
 {
+    if (isset($GLOBALS['fixture_prepared'])) {
+        return ($GLOBALS['fixture_prepared'])((string) $args[0]);
+    }
     if (getenv('BOOST_MODE') === 'child-valid' && str_contains((string) ($args[0] ?? ''), 'INSERT INTO poller_output_boost_processes')) {
         file_put_contents(getenv('BOOST_FIXTURE') . '/child-status.json', json_encode($args[1]));
     }
@@ -351,6 +371,59 @@ register_shutdown_function(function () use ($fixture, $mode) {
         $results['rotate-rename'] = boost_rotate_output_table();
         $GLOBALS['fixture_exists'] = static fn(string $table): bool => true;
         $results['rotate-exhausted'] = boost_rotate_output_table();
+        unset($GLOBALS['fixture_exists'], $GLOBALS['fixture_execute']);
+
+        // A partition with an inconsistent measured workload is never started.
+        $children = boost_launch_children(str_repeat('a', 32), array('poller_output_boost_arch_1'), array(1 => array('total_rows' => 1, 'data_sources' => 0)));
+        $results['launch-workload'] = array_map(static fn(array $child): array => array($child['process'], $child['exit']), $children);
+
+        // Carry-forward refuses invalid ownership and a failed listing, and
+        // returns samples to the oldest archive the run did not claim.
+        $results['carry-invalid'] = boost_carry_forward_failed_sources(array(7 => array('path' => '', 'reason' => null)), array('settings'));
+        $GLOBALS['fixture_archives'] = false;
+        $results['carry-listing'] = boost_carry_forward_failed_sources(array(7 => array('path' => '', 'reason' => null)), array('poller_output_boost_arch_1'));
+        $GLOBALS['fixture_archives'] = array('poller_output_boost_arch_1', 'poller_output_boost_arch_2', 'poller_output_boost_arch_3');
+        $carried = array();
+        $GLOBALS['fixture_prepared'] = static function (string $sql) use (&$carried): bool {
+            $carried[] = preg_replace('/\s+/', ' ', $sql);
+
+            return true;
+        };
+        $results['carry-newer'] = boost_carry_forward_failed_sources(array(7 => array('path' => '', 'reason' => null)), array('poller_output_boost_arch_1'));
+        $results['carry-target'] = $carried;
+        unset($GLOBALS['fixture_archives'], $GLOBALS['fixture_prepared']);
+
+        // Metadata: a failed read, and a source whose fields have no RRD name.
+        $GLOBALS['fixture_assoc_prepared'] = static fn(string $sql): bool => false;
+        $results['metadata-failed'] = boost_get_rrd_metadata_batch(0, 7, 1);
+        $GLOBALS['fixture_assoc_prepared'] = static fn(string $sql): array => str_contains($sql, 'poller_output_boost_local_data_ids')
+            ? array(array('local_data_id' => 7, 'data_source_name' => 'value', 'rrd_name' => '', 'rrd_path' => '/rra/7.rrd'))
+            : array();
+        $results['metadata-null'] = boost_get_rrd_metadata_batch(0, 7, 1);
+
+        // Worker ranges with legacy RRDtool locking.
+        $GLOBALS['fixture_legacy'] = true;
+        $GLOBALS['start'] = time();
+        $GLOBALS['max_run_duration'] = 60;
+        $results['range-invalid'] = boost_process_local_data_ids(-1, 7, 1, null, array('poller_output_boost_arch_1'));
+        $row = static fn(int $id, int $time): array => array('local_data_id' => $id, 'data_template_id' => 1, 'rrd_name' => 'value', 'timestamp' => (string) $time, 'output' => '1');
+        $GLOBALS['fixture_assoc'] = static fn(string $sql) => str_contains($sql, 'UNION ALL') ? array($row(7, 1700000000)) : false;
+        $GLOBALS['fixture_assoc_prepared'] = static fn(string $sql) => str_contains($sql, 'poller_output_boost_local_data_ids') ? false : array();
+        $results['range-metadata'] = boost_process_local_data_ids(0, 8, 1, null, array('poller_output_boost_arch_1', 'poller_output_boost_arch_2'));
+        // A source whose metadata row names no file or field was removed: all its rows are skipped.
+        $GLOBALS['fixture_assoc'] = static fn(string $sql) => array($row(7, 1700000000), $row(7, 1700000300));
+        $GLOBALS['fixture_assoc_prepared'] = static fn(string $sql) => str_contains($sql, 'poller_output_boost_local_data_ids')
+            ? array(array('local_data_id' => 7, 'data_source_name' => 'old', 'rrd_name' => 'other', 'rrd_path' => ''))
+            : array();
+        $GLOBALS['fixture_lock'] = static fn(): int => 1;
+        $results['range-removed'] = boost_process_local_data_ids(0, 8, 1, null, array('poller_output_boost_arch_1'));
+        // The lock for the next source cannot be taken after the first one was.
+        $locks = 0;
+        $GLOBALS['fixture_lock'] = static function () use (&$locks): int {
+            return ++$locks === 1 ? 1 : 0;
+        };
+        $results['range-lock'] = boost_process_local_data_ids(0, 8, 1, null, array('poller_output_boost_arch_1'));
+        unset($GLOBALS['fixture_assoc'], $GLOBALS['fixture_assoc_prepared'], $GLOBALS['fixture_lock'], $GLOBALS['fixture_legacy']);
         file_put_contents($fixture . '/result.json', json_encode(array('results' => $results, 'log' => $GLOBALS['settings_written']['log'] ?? array())));
 
         return;

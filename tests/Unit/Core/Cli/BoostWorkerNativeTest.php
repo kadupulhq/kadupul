@@ -86,7 +86,19 @@ test('production Boost owns, supervises and reaps actual worker processes', func
                 'rotate-cleanup' => false,
                 'rotate-rename' => false,
                 'rotate-exhausted' => false,
-            ))->and($result['log'])->toBe(array(
+                'launch-workload' => array(array(false, -1)),
+                'carry-invalid' => false,
+                'carry-listing' => false,
+                'carry-newer' => true,
+                'carry-target' => array('INSERT IGNORE INTO `poller_output_boost_arch_2` (local_data_id, rrd_name, time, output) SELECT local_data_id, rrd_name, time, output FROM `poller_output_boost_arch_1` WHERE local_data_id IN (?)'),
+                'metadata-failed' => false,
+                'metadata-null' => array(7 => array('rrd_path' => '/rra/7.rrd', 'rrd_template' => 'value')),
+                'range-invalid' => -1,
+                'range-metadata' => -1,
+                // Both rows of the removed source are consumed and none is written.
+                'range-removed' => 2,
+                'range-lock' => -1,
+            ))->and(array_slice($result['log'], 0, 7))->toBe(array(
                 'ERROR: Boost refusing to drop an invalid archive ownership set.',
                 'ERROR: Boost could not drop its completed archive ownership set.',
                 'ERROR: Boost refusing to launch children without valid ownership and workloads.',
@@ -94,7 +106,8 @@ test('production Boost owns, supervises and reaps actual worker processes', func
                 'ERROR: Boost could not remove a failed replacement output table.',
                 'ERROR: Boost could not atomically rotate the live output table.',
                 'ERROR: Boost could not allocate a unique archive table name.',
-            ));
+            ))->and($result['log'])->toContain('ERROR: Boost child 1 has an invalid measured workload.')
+                ->and($result['log'])->toContain('ERROR: Boost writer lock attempts exhausted for data source 7; queued samples retained');
         } elseif ($mode === 'child-invalid') {
             expect($output)->toContain('ERROR: Boost child requires a valid run, partition, archive ownership and measured workload')
                 ->and(is_file($dir . '/result.json'))->toBeFalse();
@@ -188,4 +201,4 @@ test('production Boost owns, supervises and reaps actual worker processes', func
         }
 
     }
-})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-empty','output-last','output-legacy-lock','output-select','output-session-set','output-session-lost','output-session-kept','prepare-failure','prepare-create','prepare-engine','prepare-reset','prepare-assign','prepare-count','prepare-truncated','prepare-sources','prepare-sources-range','prepare-rows','prepare-rows-range','prepare-mismatch','prepare-rotate','master-stale','child-invalid','child-valid','helpers','master-success-queue','master-success-reset','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success'));
+})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-empty','output-last','output-legacy-lock','output-select','output-session-set','output-session-lost','output-session-lost-late','output-session-kept','prepare-failure','prepare-create','prepare-engine','prepare-reset','prepare-assign','prepare-count','prepare-truncated','prepare-sources','prepare-sources-range','prepare-rows','prepare-rows-range','prepare-mismatch','prepare-rotate','master-stale','child-invalid','child-valid','helpers','master-success-queue','master-success-reset','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success'));
