@@ -26,7 +26,7 @@ test('production Boost owns, supervises and reaps actual worker processes', func
     $parent = $this->getTestResultObject()->getCodeCoverage();
     $bootstrap = '<?php ';
     if ($parent !== null) {
-        $bootstrap .= 'if (in_array("--help",$_SERVER["argv"],true) || in_array("--force",$_SERVER["argv"],true) || in_array("--child=1",$_SERVER["argv"],true)) {' .
+        $bootstrap .= 'if (in_array("--help",$_SERVER["argv"],true) || in_array("--force",$_SERVER["argv"],true) || in_array("--run=not-a-run",$_SERVER["argv"],true)) {' .
             'define("RRD_TEST_COVERAGE_DIRECTORY",' . var_export($dir, true) . ');' .
             'define("RRD_TEST_CLI_COVERAGE_COPY",' . var_export($dir . '/poller_boost.php', true) . ');' .
             'define("RRD_TEST_CLI_COVERAGE_SOURCE",' . var_export($root . '/poller_boost.php', true) . ');' .
