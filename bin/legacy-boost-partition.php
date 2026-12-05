@@ -7,10 +7,12 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Started by LegacyBoostPartitionWriter. Reads {"run": "<hex>", "partition": N}
-// on stdin and ends its output with one BOOST_PARTITION line. The poller_boost.php
-// child stays the only writer of the status row; this worker starts it for the
-// run the master is still waiting on, then reads the row back.
+// Started by LegacyBoostPartitionWriter. Reads the run, partition, owned archive
+// tables and measured workload on stdin and ends its output with one
+// BOOST_PARTITION line. The poller_boost.php child stays the only writer of the
+// status row; this worker starts it for the run the master is still waiting on,
+// then reads the row back.
+use Kadupul\Graphing\Domain\BoostArchiveSet;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 
@@ -43,12 +45,17 @@ if (function_exists('pcntl_signal')) {
 
 $result = ['status' => 'failed'];
 try {
-    $input = stream_get_contents(STDIN, 1025);
-    $command = is_string($input) && strlen($input) <= 1024 ? json_decode($input, true) : null;
+    $input = stream_get_contents(STDIN, 131073);
+    $command = is_string($input) && strlen($input) <= 131072 ? json_decode($input, true) : null;
     $run = is_array($command) ? ($command['run'] ?? null) : null;
     $partition = is_array($command) ? ($command['partition'] ?? null) : null;
-    if (is_string($run) && preg_match('/^[0-9a-f]{32}$/D', $run) === 1 && is_int($partition) && $partition >= 1) {
-        $result = legacy_boost_partition($run, $partition, $config, $partitionChild);
+    $archiveTables = is_array($command) ? ($command['archives'] ?? null) : null;
+    $totalRows = is_array($command) ? ($command['total_rows'] ?? null) : null;
+    $dataSources = is_array($command) ? ($command['data_sources'] ?? null) : null;
+    if (is_string($run) && preg_match('/^[0-9a-f]{32}$/D', $run) === 1 && is_int($partition) && $partition >= 1
+        && is_array($archiveTables) && is_int($totalRows) && is_int($dataSources)
+        && $totalRows >= 0 && $dataSources >= 0 && (($totalRows === 0) === ($dataSources === 0))) {
+        $result = legacy_boost_partition($run, $partition, new BoostArchiveSet($archiveTables), $totalRows, $dataSources, $config, $partitionChild);
     }
 } catch (\Throwable $failure) {
     // The class gives operators a cause; the message could carry data values.
@@ -62,8 +69,15 @@ exit($result['status'] === 'failed' ? 1 : 0);
  * @param array<string, mixed> $config
  * @return array{status: string, rows?: int}
  */
-function legacy_boost_partition(string $run, int $partition, array $config, ?Process &$partitionChild): array
-{
+function legacy_boost_partition(
+    string $run,
+    int $partition,
+    BoostArchiveSet $archives,
+    int $totalRows,
+    int $dataSources,
+    array $config,
+    ?Process &$partitionChild,
+): array {
     // The master clears this setting when it stops waiting; a late message
     // must not flush data the master already counted as failed.
     if (read_config_option('boost_active_run', true) !== $run) {
@@ -75,7 +89,15 @@ function legacy_boost_partition(string $run, int $partition, array $config, ?Pro
     }
     // Three times the update window, as the master allows each child.
     $deadline = max(1, (int) read_config_option('boost_rrd_update_max_runtime')) * 3;
-    $child = $partitionChild = new Process([$php, $config['base_path'] . '/poller_boost.php', '--child=' . $partition, '--run=' . $run], $config['base_path'], null, null, $deadline);
+    $child = $partitionChild = new Process([
+        $php,
+        $config['base_path'] . '/poller_boost.php',
+        '--child=' . $partition,
+        '--run=' . $run,
+        '--archive-tables=' . $archives->cliArgument(),
+        '--total-rows=' . $totalRows,
+        '--data-sources=' . $dataSources,
+    ], $config['base_path'], null, null, $deadline);
     try {
         $child->run(static function (string $type, string $buffer): void {
             if ($type === Process::ERR) {

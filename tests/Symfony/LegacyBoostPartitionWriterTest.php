@@ -8,6 +8,7 @@
 namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyBoostPartitionWriter;
+use Kadupul\Graphing\Domain\BoostArchiveSet;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -17,6 +18,7 @@ use Symfony\Component\Process\Process;
 final class LegacyBoostPartitionWriterTest extends TestCase
 {
     private const string RUN = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    private const array ARCHIVES = ['poller_output_boost_arch_10', 'poller_output_boost_arch_20'];
 
     /** @return iterable<string, array{bool, array<mixed>, bool, int, string}> */
     public static function outcomes(): iterable
@@ -38,10 +40,16 @@ final class LegacyBoostPartitionWriterTest extends TestCase
     {
         $worker = $this->createMock(LegacyWorkerRunner::class);
         $worker->expects(self::once())->method('run')
-            ->with('legacy-boost-partition.php', 'BOOST_PARTITION', ['run' => self::RUN, 'partition' => 3], 12.5)
+            ->with('legacy-boost-partition.php', 'BOOST_PARTITION', [
+                'run' => self::RUN,
+                'partition' => 3,
+                'archives' => self::ARCHIVES,
+                'total_rows' => 70,
+                'data_sources' => 7,
+            ], 12.5)
             ->willReturn(['output' => '', 'errors' => '', 'ok' => $workerOk, 'result' => $result]);
 
-        $outcome = (new LegacyBoostPartitionWriter($worker))->flush(self::RUN, 3, 12.5);
+        $outcome = (new LegacyBoostPartitionWriter($worker))->flush(self::RUN, 3, new BoostArchiveSet(self::ARCHIVES), 70, 7, 12.5);
 
         self::assertSame([$ok, $rows, $detail], [$outcome->ok, $outcome->rows, $outcome->detail]);
     }
@@ -51,7 +59,7 @@ final class LegacyBoostPartitionWriterTest extends TestCase
         $worker = $this->createStub(LegacyWorkerRunner::class);
         $worker->method('run')->willThrowException(new ProcessTimedOutException(new Process(['true']), ProcessTimedOutException::TYPE_GENERAL));
 
-        $outcome = (new LegacyBoostPartitionWriter($worker))->flush(self::RUN, 1, 1.0);
+        $outcome = (new LegacyBoostPartitionWriter($worker))->flush(self::RUN, 1, new BoostArchiveSet(self::ARCHIVES), 70, 7, 1.0);
 
         self::assertFalse($outcome->ok);
         self::assertSame('timeout', $outcome->detail);

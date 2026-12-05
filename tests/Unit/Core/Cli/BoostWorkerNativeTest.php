@@ -48,22 +48,22 @@ test('production Boost owns, supervises and reaps actual worker processes', func
                 ->and($result['dsstats_called'])->toBeTrue()
                 ->and($result['rrdcheck_called'])->toBeTrue()
                 ->and($result['plugin_hook'])->toBe('boost_poller_bottom')
-                ->and(isset($result['dropped_archive']))->toBe($mode === 'master-success-empty')
-                ->and($result['requeued_archive'] ?? null)->toBe($mode === 'master-success-requeued' ? 'poller_output_boost_arch_fixture' : null);
+                ->and($result['dropped_archive'])->toContain('DROP TABLE IF EXISTS `poller_output_boost_arch_');
             expect(file($dir . '/reaped'))->toHaveCount(3);
         } elseif ($master) {
             expect($result['boost_poller_status'])->toStartWith('failed - end time:')
                 ->and($result['boost_last_run_time'])->toBe(1700000000)
                 ->and($result)->not->toHaveKey('stats_boost');
             expect(file($dir . '/reaped'))->toHaveCount(3);
-        } elseif (in_array($mode, array('prepare-failure','archive-retry'), true)) {
+        } elseif ($mode === 'prepare-failure') {
             expect($result['boost_poller_status'])->toBe('failed - preparation');
             expect(file($dir . '/reaped'))->toHaveCount(1);
         } elseif ($mode === 'output-legacy-lock') {
             expect($result)->toBe(array(-1, true, 60, 0));
         } elseif (strpos($mode, 'output-') === 0) {
-            $expected = array('output-empty' => 0, 'output-session-kept' => 1)[$mode] ?? -1;
-            expect($result)->toBe(array($expected, $mode !== 'output-init'));
+            $expected = array('output-empty' => 0, 'output-session-kept' => 0)[$mode] ?? -1;
+            $closed = !in_array($mode, array('output-init', 'output-archives', 'output-empty'), true);
+            expect($result)->toBe(array($expected, $closed));
         } else {
             expect($result[0])->toBe($mode === 'shutdown' ? null : $mode === 'success');
             expect(file($dir . '/reaped'))->toHaveCount(2);
@@ -95,4 +95,4 @@ test('production Boost owns, supervises and reaps actual worker processes', func
         }
 
     }
-})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-count','output-empty','output-ids','output-last','output-legacy-lock','output-select','output-next-count','output-session-set','output-session-lost','output-session-kept','prepare-failure','archive-retry','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success-empty','master-success-retained','master-success-requeued'));
+})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-empty','output-last','output-legacy-lock','output-select','output-session-set','output-session-lost','output-session-kept','prepare-failure','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success'));

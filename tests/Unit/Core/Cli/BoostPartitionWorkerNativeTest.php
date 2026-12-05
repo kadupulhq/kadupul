@@ -24,8 +24,9 @@ if ($mode === 'hang' || $mode === 'ignore-term') {
     file_put_contents(getenv('BOOST_FIXTURE') . '/child.pid', (string) getmypid());
     sleep(30);
 }
-$run = substr($_SERVER['argv'][2], strlen('--run='));
-$child = substr($_SERVER['argv'][1], strlen('--child='));
+$arguments = array_combine(array_map(static fn($argument) => strstr($argument, '=', true), array_slice($_SERVER['argv'], 1)), array_map(static fn($argument) => substr(strstr($argument, '='), 1), array_slice($_SERVER['argv'], 1)));
+$run = $arguments['--run'];
+$child = $arguments['--child'];
 $rows = ['success' => '7', 'child-failed' => '-1', 'garbage' => 'many'][$mode] ?? null;
 if ($rows !== null) {
     file_put_contents(getenv('BOOST_FIXTURE') . '/status-' . $run . '-' . $child, $rows);
@@ -74,9 +75,21 @@ function boost_partition_worker_run(string $input, string $mode, string $active)
     }
 }
 
+/** @return array{run: string, partition: int, archives: list<string>, total_rows: int, data_sources: int} */
+function boost_partition_command(string $run, int $partition = 1): array
+{
+    return array(
+        'run' => $run,
+        'partition' => $partition,
+        'archives' => array('poller_output_boost_arch_10', 'poller_output_boost_arch_20'),
+        'total_rows' => 70,
+        'data_sources' => 7,
+    );
+}
+
 test('partition worker refuses a run the master is not waiting on', function () {
     $run = str_repeat('a', 32);
-    [$result, $spawned, $exit] = boost_partition_worker_run(json_encode(array('run' => $run, 'partition' => 2)), 'success', str_repeat('b', 32));
+    [$result, $spawned, $exit] = boost_partition_worker_run(json_encode(boost_partition_command($run, 2)), 'success', str_repeat('b', 32));
 
     expect($result)->toBe(array('status' => 'stale'))
         ->and($spawned)->toBeNull()
@@ -85,16 +98,22 @@ test('partition worker refuses a run the master is not waiting on', function () 
 
 test('partition worker runs the child for the active run and reports its row count', function () {
     $run = str_repeat('a', 32);
-    [$result, $spawned, $exit] = boost_partition_worker_run(json_encode(array('run' => $run, 'partition' => 2)), 'success', $run);
+    [$result, $spawned, $exit] = boost_partition_worker_run(json_encode(boost_partition_command($run, 2)), 'success', $run);
 
     expect($result)->toBe(array('status' => 'ok', 'rows' => 7))
-        ->and($spawned)->toBe(array('--child=2', '--run=' . $run))
+        ->and($spawned)->toBe(array(
+            '--child=2',
+            '--run=' . $run,
+            '--archive-tables=poller_output_boost_arch_10,poller_output_boost_arch_20',
+            '--total-rows=70',
+            '--data-sources=7',
+        ))
         ->and($exit)->toBe(0);
 });
 
 test('partition worker reports failure when the child fails or leaves no usable status', function ($mode) {
     $run = str_repeat('a', 32);
-    [$result, , $exit] = boost_partition_worker_run(json_encode(array('run' => $run, 'partition' => 1)), $mode, $run);
+    [$result, , $exit] = boost_partition_worker_run(json_encode(boost_partition_command($run)), $mode, $run);
 
     expect($result)->toBe(array('status' => 'failed'))->and($exit)->toBe(1);
 })->with(array('child-failed', 'no-row', 'garbage', 'hang'));
@@ -105,10 +124,12 @@ test('partition worker rejects malformed input before starting a child', functio
     expect($result)->toBe(array('status' => 'failed'))->and($spawned)->toBeNull()->and($exit)->toBe(1);
 })->with(array(
     'not json' => 'nope',
-    'bad run' => '{"run":"AAAA","partition":1}',
-    'newline run' => '{"run":"' . str_repeat('a', 32) . '\n","partition":1}',
-    'zero partition' => '{"run":"' . str_repeat('a', 32) . '","partition":0}',
-    'string partition' => '{"run":"' . str_repeat('a', 32) . '","partition":"1"}',
+    'bad run' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('run' => 'AAAA'))),
+    'newline run' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('run' => str_repeat('a', 32) . "\n"))),
+    'zero partition' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('partition' => 0))),
+    'string partition' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('partition' => '1'))),
+    'foreign table' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('archives' => array('settings')))),
+    'inconsistent workload' => json_encode(array_replace(boost_partition_command(str_repeat('a', 32)), array('data_sources' => 0))),
     'array' => '[]',
 ));
 
@@ -125,7 +146,7 @@ test('partition worker stops its child when the consumer terminates it', functio
         null,
         array_merge(getenv(), array('BOOST_FIXTURE' => $dir, 'BOOST_MODE' => $mode, 'BOOST_ACTIVE_RUN' => $run))
     );
-    fwrite($pipes[0], json_encode(array('run' => $run, 'partition' => 1)));
+    fwrite($pipes[0], json_encode(boost_partition_command($run)));
     fclose($pipes[0]);
     try {
         $deadline = microtime(true) + 5;

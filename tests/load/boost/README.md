@@ -8,8 +8,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 This harness measures how Boost flushes queued poller samples into RRD files
 at 10,000, 50,000 and 100,000 data sources, in forked-children mode and in
 Messenger queue mode, and checks that both modes write identical RRD files.
-It also injects four faults into queue mode and checks that nothing is lost
-or written twice. It runs on two DigitalOcean droplets, or on two local
+It also injects four faults into queue mode and checks that nothing is lost.
+Scheduled Boost treats every claimed archive as an immutable partition: only
+on-demand reads delete sample rows, and a successful master drops its exact
+archive set after every child reports success. It runs on two DigitalOcean droplets, or on two local
 containers for a smaller dry run.
 
 ## What a run does
@@ -70,7 +72,8 @@ the state the fault left, with eight consumers, whose dumps must match A:
 2. SIGKILL of a consumer while it runs a partition.
 3. SIGTERM of the master while it waits for partitions.
 4. A MariaDB restart while partitions run. The same restart is also applied
-   to children mode for comparison.
+   to children mode for comparison. The interrupted run must fail and retain
+   its owned archives; its recovery must produce the same RRD state as A.
 
 The master waits three times `boost_rrd_update_max_runtime` (one hour at the
 default of 1200 s) for queue partitions. The fault cells set it to twice the
@@ -90,15 +93,17 @@ For every cell, under `results/<run id>/`:
 - `db/<cell>/`: `SHOW GLOBAL STATUS` every 5 s (`status.csv`, and
   `status-deltas.csv` after collection), row counts and sizes of the Boost and
   queue tables every 5 s, vmstat on the database host, the
-  performance_schema statement digests (reset before the cell), the slow log
+  Performance Schema statement digests and global statement events (reset
+  before the cell), including aggregate statement count/time, native PDO
+  prepare/execute/close count/time, archive drops and forbidden scheduled row
+  deletes; the slow log
   at `long_query_time = 0.1` with a `pt-query-digest` report,
   `SHOW ENGINE INNODB STATUS` at the end and on any deadlock, and the
   server variables that matter.
 - `cells.csv` and `summary.md`, written by `collect.php`.
 
-In the summary, wall time is the master process from start to exit. It
-includes a fixed 7 s sleep the master takes after rotating the table, which
-dominates small runs. Rows per second is Boost's own count of queued rows
+In the summary, wall time is the master process from start to exit. Rows per
+second is Boost's own count of queued rows
 written, over wall time. Peak RSS is per process, not summed. The queue path
 share is the latency of statements on `kadupul_messenger_messages` plus the
 run-scoped status count on `poller_output_boost_processes`, as a share of all
@@ -212,9 +217,11 @@ Faults at 50k, queue mode with eight supervised consumers:
   first run one of the lost files was in the comparison set, so that
   comparison differed.
 
-## Results at one million data sources
+## Results at one million data sources (pre-ownership baseline)
 
-Run `kbl-202610280605-429774` used an `so1_5-32vcpu-256gb-intel`
+These measurements precede immutable archive ownership and intentionally show
+the row-delete bottleneck the next feature run must eliminate. Run
+`kbl-202610280605-429774` used an `so1_5-32vcpu-256gb-intel`
 application host (32 vCPU, 256 GB, 7.2 TB local NVMe holding every RRD file)
 and an `m-16vcpu-128gb` database host (16 vCPU, 128 GB,
 `innodb_buffer_pool_size = 96G`, `innodb_log_file_size = 8G`), at $4.31 an

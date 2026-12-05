@@ -65,19 +65,26 @@ function rrd_close($pipe)
 }
 function boost_get_arch_table_names(...$args)
 {
-    return in_array(getenv('BOOST_MODE'), array('output-archives','prepare-failure'), true) ? array() : array('poller_output_boost_arch_pending');
+    if (getenv('BOOST_MODE') === 'prepare-failure') {
+        return array();
+    }
+
+    return array(($args[0] ?? '') ?: 'poller_output_boost_arch_pending');
 }
 function db_fetch_cell($sql)
 {
     $mode = getenv('BOOST_MODE');
     if ($sql === 'SELECT @boost_child_session') {
         // A reconnected session no longer holds the child's token.
-        return $mode === 'output-session-kept' ? $GLOBALS['session_token'] : null;
+        return $mode === 'output-session-lost' ? null : ($GLOBALS['session_token'] ?? null);
+    }
+    if (str_contains($sql, 'SELECT ENGINE')) {
+        return 'InnoDB';
     }
     if (strpos($sql, 'status < 0') !== false) {
         return $mode === 'master-failed-count' ? false : ($mode === 'master-child-failed' ? 1 : 0);
     }
-    if (strpos($sql, 'SUM(status)') !== false) {
+    if (str_contains($sql, 'SUM(')) {
         return $mode === 'master-invalid-total' ? false : 5;
     }
     if (strpos($sql, 'FROM poller_output_boost_processes') !== false) {
@@ -87,36 +94,29 @@ function db_fetch_cell($sql)
 }
 function db_fetch_cell_prepared($sql, $params = array())
 {
+    if (str_contains($sql, 'SELECT ENGINE')) {
+        return 'InnoDB';
+    }
     if (strpos($sql, 'FROM poller_output_boost_processes') !== false) {
         if (!isset($params[0]) || preg_match('/^[0-9a-f]{32}$/D', $params[0]) !== 1) {
             return false;
         }
         return db_fetch_cell($sql);
     }
-    if (str_contains($sql, 'SELECT ENGINE FROM information_schema.TABLES')) {
-        return 'InnoDB';
-    }
     $mode = getenv('BOOST_MODE');
     if ($mode === 'output-legacy-lock' && str_contains($sql, 'SELECT GET_LOCK')) {
         $GLOBALS['legacy_lock_attempts'] = ($GLOBALS['legacy_lock_attempts'] ?? 0) + 1;
         return false;
     }
-    if ($mode === 'output-next-count' && strpos($sql, 'SELECT COUNT(*)') !== false) {
+    return 1;
+}
+function db_fetch_row_prepared($sql, $params = array())
+{
+    if (getenv('BOOST_MODE') === 'output-last') {
         return false;
     }
-    if (strpos($mode, 'output-session-') === 0 && strpos($sql, 'SELECT COUNT(*)') !== false) {
-        return 0;
-    }
-    if ($mode === 'archive-retry' && strpos($sql, 'TABLE_ROWS') !== false) {
-        return 0;
-    }
-    if (strpos($sql, 'COUNT(at.local_data_id)') !== false) {
-        return $mode === 'output-count' ? false : ($mode === 'output-empty' ? 0 : 1);
-    }
-    if (strpos($sql, 'MAX(local_data_id)') !== false) {
-        return $mode === 'output-last' ? false : 1;
-    }
-    return $mode === 'output-ids' ? false : 1;
+
+    return array('data_sources' => 1, 'last_id' => 1);
 }
 function get_installed_rrdtool_version()
 {
@@ -140,26 +140,27 @@ function db_fetch_assoc_prepared(...$args)
 }
 function db_fetch_assoc($sql)
 {
-    if (getenv('BOOST_MODE') === 'output-legacy-lock') {
-        return array(array('local_data_id' => 42, 'rrd_name' => 'value', 'timestamp' => '1700000000', 'output' => '42'));
+    if (str_contains($sql, 'GROUP BY') && str_contains($sql, 'process_handler')) {
+        if (str_contains($sql, 'data_sources')) {
+            return array(
+                array('process_handler' => 1, 'data_sources' => 1),
+                array('process_handler' => 2, 'data_sources' => 1),
+            );
+        }
+
+        return array(
+            array('process_handler' => 1, 'total_rows' => 1),
+            array('process_handler' => 2, 'total_rows' => 1),
+        );
     }
-    if (getenv('BOOST_MODE') === 'output-next-count' || strpos(getenv('BOOST_MODE'), 'output-session-') === 0) {
+    if (getenv('BOOST_MODE') === 'output-legacy-lock') {
+        return array(array('local_data_id' => 42, 'data_template_id' => 1, 'rrd_name' => 'value', 'timestamp' => '1700000000', 'output' => '42'));
+    }
+    if (getenv('BOOST_MODE') === 'output-session-kept') {
         return array();
     }
-    return strpos($sql, 'information_schema.tables') !== false && strpos(getenv('BOOST_MODE'), 'master-success') === 0
-        ? array(array('name' => 'poller_output_boost_arch_fixture')) : false;
-}
-function boost_archive_is_empty($table)
-{
-    return getenv('BOOST_MODE') === 'master-success-empty';
-}
-function boost_requeue_archive($table)
-{
-    if (getenv('BOOST_MODE') !== 'master-success-requeued') {
-        return false;
-    }
-    $GLOBALS['settings_written']['requeued_archive'] = $table;
-    return true;
+
+    return false;
 }
 function dsstats_boost_bottom()
 {
@@ -178,6 +179,9 @@ require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_delete_samples'));
 eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_acquire_legacy_lock'));
 eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_debug_log_path'));
+eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_clamp_parallel'));
+eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_is_valid_archive_table'));
+eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_parse_archive_table_list'));
 foreach (array('version_to_decimal', 'cacti_version_compare') as $name) {
     eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), $name));
 }
@@ -194,6 +198,10 @@ function db_fetch_row($sql)
 {
     return strpos($sql, 'SHOW STATUS') === 0 || getenv('BOOST_MODE') === 'archive-retry' ? array() : array('output' => 42);
 }
+function db_table_exists($table)
+{
+    return false;
+}
 function register_process_start(...$args)
 {
     return true;
@@ -201,7 +209,7 @@ function register_process_start(...$args)
 function db_execute($sql)
 {
     if (strpos($sql, 'DROP TABLE') !== false) {
-        if (getenv('BOOST_MODE') === 'master-success-empty') {
+        if (strpos(getenv('BOOST_MODE'), 'master-success') === 0) {
             $GLOBALS['settings_written']['dropped_archive'] = $sql;
             return true;
         }
@@ -224,7 +232,10 @@ if ($mode === 'shutdown') {
     // Launch during normal execution, as the master does, so its registered
     // cleanup precedes the final coverage collector and owns live children.
     $debug = true;
-    $children = boost_launch_children(str_repeat('a', 32));
+    $children = boost_launch_children(str_repeat('a', 32), array('poller_output_boost_arch_fixture'), array(
+        1 => array('total_rows' => 1, 'data_sources' => 1),
+        2 => array('total_rows' => 1, 'data_sources' => 1),
+    ));
     file_put_contents($fixture . '/result.json', json_encode(array(null, array_column($children, 'pid'))));
     return;
 }
@@ -236,9 +247,10 @@ register_shutdown_function(function () use ($fixture, $mode) {
 
     if (strpos($mode, 'output-') === 0) {
         $GLOBALS['start'] = time();
-        $GLOBALS['archive_table'] = 'pending';
         $GLOBALS['max_run_duration'] = 60;
-        $result = boost_output_rrd_data(1);
+        $archives = $mode === 'output-archives' ? array() : array('poller_output_boost_arch_pending');
+        $empty = $mode === 'output-empty';
+        $result = boost_output_rrd_data(1, $empty ? 0 : 1, $empty ? 0 : 1, $archives);
         if ($mode === 'output-legacy-lock') {
             file_put_contents($fixture . '/result.json', json_encode(array($result, !empty($GLOBALS['closed_writer']), $GLOBALS['legacy_lock_attempts'] ?? 0, $GLOBALS['legacy_deletes'] ?? 0)));
         } else {
@@ -248,7 +260,10 @@ register_shutdown_function(function () use ($fixture, $mode) {
     }
 
     $GLOBALS['debug'] = true;
-    $children = boost_launch_children(str_repeat('a', 32));
+    $children = boost_launch_children(str_repeat('a', 32), array('poller_output_boost_arch_fixture'), array(
+        1 => array('total_rows' => 1, 'data_sources' => 1),
+        2 => array('total_rows' => 1, 'data_sources' => 1),
+    ));
     $pids = array_column($children, 'pid');
     if ($mode === 'launch-failure') {
         $children[] = array('process' => false, 'child' => 3, 'pid' => 0);
