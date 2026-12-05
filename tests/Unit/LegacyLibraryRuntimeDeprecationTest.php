@@ -17,7 +17,7 @@ function legacyLibraryRuntimeRun(string $program, string ...$arguments): array
 {
     $root = dirname(__DIR__, 2);
     $process = proc_open(
-        array(PHP_BINARY, '-n', '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-r', $program, $root, ...$arguments),
+        array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-r', $program, $root, ...$arguments),
         array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
         $pipes,
     );
