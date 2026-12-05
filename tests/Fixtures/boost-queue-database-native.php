@@ -31,12 +31,13 @@ function worker_install(string $root, string $source): string
     $bootstrap = var_export(__DIR__ . '/boost-queue-database-bootstrap.php', true);
     file_put_contents($dir . '/include/cli_check.php', '<?php require ' . $bootstrap . '; $config = array("base_path" => ' . var_export($dir, true) . ');');
     $start = strpos($source, "} else {\n    cacti_log('INFO: Boost register child process");
-    $end = strpos($source, 'function sig_handler', $start);
-    $child = substr(rtrim(substr($source, $start + strlen('} else {'), $end - $start - strlen('} else {'))), 0, -1);
+    // The child branch ends at the last closing brace before the signal handler and its docblock.
+    $end = strrpos(substr($source, 0, strpos($source, "\nfunction sig_handler", $start)), "\n}\n") + 1;
+    $child = substr($source, $start + strlen('} else {'), $end - $start - strlen('} else {'));
     file_put_contents($dir . '/poller_boost.php', '<?php require ' . $bootstrap . ";\n"
-        . 'function cacti_log(...$a) {} function register_process_start(...$a) { return true; } function unregister_process(...$a) {}'
-        . ' function boost_output_rrd_data($child) { return 42; } function boost_log_child_statistics(...$a) {}'
-        . "\n" . 'foreach (array_slice($_SERVER["argv"], 1) as $a) { [$k, $v] = explode("=", $a); if ($k === "--child") { $child = $v; } else { $run_id = $v; } }'
+        . 'function cacti_log(...$a) {} function cacti_sizeof($v) { return is_array($v) ? count($v) : 0; } function register_process_start(...$a) { return true; } function unregister_process(...$a) {}'
+        . ' function boost_output_rrd_data(...$a) { return 42; } function boost_log_child_statistics(...$a) {}'
+        . "\n" . '$boost_run_arch_tables = array(); $worker_total_rows = null; $worker_data_sources = null; foreach (array_slice($_SERVER["argv"], 1) as $a) { [$k, $v] = explode("=", $a, 2); if ($k === "--child") { $child = $v; } elseif ($k === "--run") { $run_id = $v; } elseif ($k === "--archive-tables") { $boost_run_arch_tables = explode(",", $v); } elseif ($k === "--total-rows") { $worker_total_rows = (int) $v; } elseif ($k === "--data-sources") { $worker_data_sources = (int) $v; } }'
         . $child);
 
     return $dir;
@@ -79,7 +80,7 @@ function cacti_log($message, ...$args)
     $GLOBALS['log'][] = $message;
 }
 
-function boost_dispatch_partitions($run, $partitions)
+function boost_dispatch_partitions($run, $workloads, $archives, $base_path = null)
 {
     set_config_option('last_run_id', $run);
     if (getenv('BOOST_QUEUE_MODE') !== 'queue-ok') {
@@ -87,23 +88,33 @@ function boost_dispatch_partitions($run, $partitions)
     }
     $dir = worker_install($GLOBALS['root'], $GLOBALS['source']);
     try {
-        for ($partition = 1; $partition <= $partitions; $partition++) {
-            run_process(array(PHP_BINARY, $dir . '/bin/legacy-boost-partition.php'), json_encode(array('run' => $run, 'partition' => $partition)));
+        foreach ($workloads as $partition => $workload) {
+            run_process(array(PHP_BINARY, $dir . '/bin/legacy-boost-partition.php'), json_encode(array(
+                'run' => $run,
+                'partition' => $partition,
+                'archives' => $archives,
+                'total_rows' => $workload['total_rows'],
+                'data_sources' => $workload['data_sources'],
+            )));
         }
     } finally {
         remove_install($dir);
     }
 }
 
-function boost_launch_children($run)
+function boost_launch_children($run, $archives, $workloads)
 {
     $previous = read_config_option('last_run_id');
     $dir = worker_install($GLOBALS['root'], $GLOBALS['source']);
     try {
         // The worker of the earlier run had already passed its stale check.
-        run_process(array(PHP_BINARY, $dir . '/poller_boost.php', '--child=1', '--run=' . $previous));
-        foreach (array(1, 2) as $partition) {
-            run_process(array(PHP_BINARY, $dir . '/poller_boost.php', '--child=' . $partition, '--run=' . $run));
+        $archive_argument = implode(',', $archives);
+        run_process(array(PHP_BINARY, $dir . '/poller_boost.php', '--child=1', '--run=' . $previous,
+            '--archive-tables=' . $archive_argument, '--total-rows=5', '--data-sources=1'));
+        foreach ($workloads as $partition => $workload) {
+            run_process(array(PHP_BINARY, $dir . '/poller_boost.php', '--child=' . $partition, '--run=' . $run,
+                '--archive-tables=' . $archive_argument, '--total-rows=' . $workload['total_rows'],
+                '--data-sources=' . $workload['data_sources']));
         }
     } finally {
         remove_install($dir);
@@ -127,12 +138,12 @@ function boost_debug_log_path() { return ''; }
 function boost_time_to_run(...$args) { return true; }
 function register_process_start(...$args) { return true; }
 function unregister_process(...$args) {}
-function boost_kill_running_processes() {}
+function boost_kill_running_processes() { return true; }
 function boost_prepare_process_table() { return true; }
 function boost_prune_memstats() {}
 function boost_log_statistics(...$args) {}
 function boost_get_arch_table_names() { return array('poller_output_boost_arch_test'); }
-function boost_archive_is_empty($name) { return true; }
+function boost_drop_owned_archives($tables) { return true; }
 function dsstats_boost_bottom() {}
 function rrdcheck_boost_bottom() {}
 function api_plugin_hook(...$args) {}
@@ -150,6 +161,8 @@ $child = false;
 $forcerun = true;
 $rrd_updates = -1;
 $run_failed = false;
+$boost_run_arch_tables = array('poller_output_boost_arch_test');
+$boost_worker_workloads = array(1 => array('total_rows' => 5, 'data_sources' => 1), 2 => array('total_rows' => 5, 'data_sources' => 1));
 $start = strpos($source, 'if ($child == false) {');
 $end = strpos($source, "} else {\n    cacti_log('INFO: Boost register child process", $start);
 $tail = test_php_function_source($source, 'boost_interval_seconds');

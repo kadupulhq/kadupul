@@ -26,35 +26,49 @@ function boost_acquire_legacy_lock($local_data_id, $max_attempts = 60)
     return true;
 }
 
-/** Failed workers may leave samples even when other children succeeded. */
-function boost_archive_is_empty($table)
+/** Normalize an invalid or empty parallel-worker setting to one child. */
+function boost_clamp_parallel($value)
 {
-    if (!preg_match('/^poller_output_boost_arch_[a-zA-Z0-9_]+$/D', $table)) {
-        return false;
-    }
-    $count = db_fetch_cell('SELECT COUNT(*) FROM `' . $table . '`');
-    return $count === 0 || $count === '0';
+    $processes = (int) $value;
+
+    return $processes > 0 ? $processes : 1;
+}
+
+/** Archive names are identifiers in scheduled and on-demand SQL. */
+function boost_is_valid_archive_table($table)
+{
+    return is_string($table) && strlen($table) <= 64
+        && preg_match('/^poller_output_boost_arch_[a-zA-Z0-9_]+$/D', $table) === 1;
 }
 
 /**
- * Retained samples go back to the live queue so a persistently failing RRD
- * does not leave one more archive table behind on every cycle.
+ * Parse the immutable archive ownership list passed from a master to its
+ * workers. Any invalid or duplicate member rejects the complete list.
+ *
+ * @return array<int, string>|false
  */
-function boost_requeue_archive($table)
+function boost_parse_archive_table_list($value)
 {
-    if (!preg_match('/^poller_output_boost_arch_[a-zA-Z0-9_]+$/D', $table)) {
+    if (!is_string($value) || $value === '') {
         return false;
     }
 
-    /* A live sample with the same key supersedes the retained copy, as in recovery. */
-    if (!db_execute_prepared('INSERT IGNORE INTO poller_output_boost
-		(local_data_id, rrd_name, time, output)
-		SELECT local_data_id, rrd_name, time, output
-		FROM `' . $table . '`', array())) {
+    $tables = array();
+    $members = explode(',', $value);
+    if (count($members) > 1024) {
         return false;
     }
+    foreach ($members as $table) {
+        if (!boost_is_valid_archive_table($table) || isset($tables[$table])) {
+            return false;
+        }
+        $tables[$table] = $table;
+    }
 
-    return (bool) db_execute_prepared('DROP TABLE IF EXISTS `' . $table . '`', array());
+    $tables = array_values($tables);
+    sort($tables, SORT_STRING);
+
+    return $tables;
 }
 
 /**
@@ -788,7 +802,11 @@ function boost_timer_get_overhead()
     return (microtime(true) - $start);
 }
 
-/* boost_get_arch_table_names - returns current archive boost tables or false if no arch table is present currently */
+/**
+ * Return all valid archive table names, including the newest rotated table.
+ *
+ * @return array<string, string>|false
+ */
 function boost_get_arch_table_names($latest_table = '')
 {
     $tableData = db_fetch_assoc("SHOW tables LIKE 'poller_output_boost_arch%'");
@@ -796,23 +814,25 @@ function boost_get_arch_table_names($latest_table = '')
     if (cacti_sizeof($tableData)) {
         foreach ($tableData as $table) {
             $table = array_values($table);
-            $tableNames[$table[0]] = $table[0];
+            if (boost_is_valid_archive_table($table[0])) {
+                $tableNames[$table[0]] = $table[0];
+            }
         }
     }
 
     if (!cacti_sizeof($tableNames)) {
-        $tableNames = array_rekey(
+        $tableNames = array_filter(array_rekey(
             db_fetch_assoc("SELECT TABLE_NAME AS name
 				FROM information_schema.TABLES
 				WHERE TABLE_SCHEMA = SCHEMA()
 				AND TABLE_NAME LIKE 'poller_output_boost_arch_%'"),
             'name',
             'name'
-        );
+        ), 'boost_is_valid_archive_table');
     }
 
     if (!cacti_sizeof($tableNames)) {
-        if ($latest_table != '' && db_table_exists($latest_table)) {
+        if (boost_is_valid_archive_table($latest_table) && db_table_exists($latest_table)) {
             $tableNames[$latest_table] = $latest_table;
 
             return $tableNames;
@@ -820,6 +840,8 @@ function boost_get_arch_table_names($latest_table = '')
             return false;
         }
     } else {
+        ksort($tableNames, SORT_STRING);
+
         return $tableNames;
     }
 }
@@ -1396,32 +1418,37 @@ function boost_determine_caching_state()
     }
 }
 
-/* boost_get_rrd_filename_and_template - pulls
-   1) the rrd_update template from the database in form of
-      update decisions for multi-output RRDs
-   2) rrd filename
-   @arg $local_data_id - the data source to obtain information from
-   @returns false when a lookup failed, which callers must not read as a
-     removed data source: an empty path drops its samples unwritten */
-function boost_get_rrd_filename_and_template($local_data_id)
+/**
+ * Resolve the RRD path and update template for a local data source.
+ *
+ * An empty path and template mean the source no longer exists. False means a
+ * database read failed, so callers must retain its queued samples.
+ *
+ * @param int $local_data_id Data source identifier
+ * @param int|null $data_template_id Known template identifier, or null to resolve it
+ * @return array{rrd_path: string, rrd_template: string}|false
+ */
+function boost_get_rrd_filename_and_template($local_data_id, $data_template_id = null)
 {
     $rrd_path     = '';
     $all_nulls    = true;
     $ds_null      = array();
     $ds_nnull     = array();
 
-    $data_local = db_fetch_row_prepared(
-        'SELECT data_template_id
-		FROM data_local
-		WHERE id = ?',
-        array($local_data_id)
-    );
+    if ($data_template_id === null) {
+        $data_local = db_fetch_row_prepared(
+            'SELECT data_template_id
+			FROM data_local
+			WHERE id = ?',
+            array($local_data_id)
+        );
 
-    if ($data_local === false) {
-        return false;
+        if ($data_local === false) {
+            return false;
+        }
+
+        $data_template_id = $data_local['data_template_id'] ?? 0;
     }
-
-    $data_template_id = $data_local['data_template_id'] ?? 0;
 
     if ($data_template_id > 0) {
         $ds_names = db_fetch_assoc_prepared(

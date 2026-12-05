@@ -357,3 +357,25 @@ PHP 8.4.25. The MariaDB 11.8 adapter and schema-upgrade suites pass (25 tests,
 216 assertions), including partial-upgrade retry and fresh-install parity.
 Other database engines and browser suites remain release gates. Existing baseline
 history must warm up again after the upgrade.
+
+Boost run-owned archives (schema 1.2.42): implemented. A scheduled Boost run
+claims an explicit set of archive tables, its workers delete no archive or
+assignment rows, sources RRDtool refuses return to the live queue under the
+existing dead-letter policy, and the master drops exactly its claimed tables
+only after every partition succeeds ([ADR 0013](adr/0013-boost-run-owned-archives.md)).
+Schema 1.2.42 converts the assignment table from `MEMORY` to InnoDB without
+losing rows. On PHP 8.4.25 the schema-upgrade suites pass on MariaDB 10.11,
+MariaDB 11.8 and MySQL 8.4 (38 tests, 266 assertions each), including a
+100,000-row conversion, rerun idempotence, unrecognised shapes and a
+lock-timeout failure followed by a successful rerun. The Boost and poller
+database integration tests pass on the same three engines, including the
+carry-forward of refused sources. `BoostApplicationNativeTest` runs the
+unchanged entry points as processes against a `cacti.sql` schema and real
+RRDtool on the same three engines (5 tests, 82 assertions each):
+`bin/console kadupul:boost:run` with forked children, queue mode through a
+real `messenger:consume boost` worker, a run killed mid-write followed by a
+rerun that writes every sample once, and `cli/upgrade_database.php` from
+1.2.41 with a `MEMORY` table and with an unrecognised one. Remote collectors,
+Windows, installed multi-collector runs, the one-million-source load harness
+and the other CI engines remain release gates.
+Rolling the application back does not undo the InnoDB conversion; see the ADR.
