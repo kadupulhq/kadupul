@@ -16,8 +16,8 @@ function __($message, ...$arguments)
 {
     return $arguments ? vsprintf($message, $arguments) : $message;
 }
-$db = new PDO('sqlite::memory:');
-$db->sqliteCreateFunction('NOW', static fn() => '2026-01-01 00:00:00');
+$db = new \Pdo\Sqlite('sqlite::memory:');
+$db->createFunction('NOW', static fn() => '2026-01-01 00:00:00');
 $db->exec('CREATE TABLE automation_processes (pid INTEGER PRIMARY KEY,poller_id INTEGER,network_id INTEGER,task TEXT,status TEXT,heartbeat TEXT,command TEXT,up_hosts INTEGER DEFAULT 0,snmp_hosts INTEGER DEFAULT 0)');
 $db->exec('CREATE TABLE automation_ips (ip_address TEXT,network_id INTEGER,pid INTEGER,thread INTEGER,status INTEGER)');
 $db->exec('CREATE TABLE host_snmp_query (host_id INTEGER,snmp_query_id INTEGER)');
@@ -94,8 +94,8 @@ if (str_starts_with($case, 'worker-')) {
 }
 if (str_starts_with($case, 'worker-snmp-')) {
     $config['config_options_array'] += array('path_snmpget' => $directory . '/snmpget', 'snmp_retries' => '1', 'max_get_size' => '1', 'oid_increasing_check_disable' => '');
-    $db->sqliteCreateFunction('CONCAT', static fn(...$values) => implode('', $values));
-    $db->sqliteCreateFunction('REGEXP', static fn($pattern, $value) => preg_match($pattern, $value) === 1);
+    $db->createFunction('CONCAT', static fn(...$values) => implode('', $values));
+    $db->createFunction('REGEXP', static fn($pattern, $value) => preg_match($pattern, $value) === 1);
     foreach (array('ping_method INTEGER', 'ping_port INTEGER', 'ping_timeout INTEGER', 'ping_retries INTEGER', 'site_id INTEGER', 'same_sysname TEXT', 'add_to_cacti TEXT') as $column) {
         $db->exec('ALTER TABLE automation_networks ADD COLUMN ' . $column);
     }

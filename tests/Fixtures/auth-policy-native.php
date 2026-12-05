@@ -59,7 +59,7 @@ if (isset($argv[3])) {
 }
 if (in_array($scenario['operation'], ['graph-cache-revocation', 'graph-image-cache'], true)) require __DIR__ . '/graph-cache-native.php';
 $config = ['cacti_db_version' => '1.2.33'];
-$db = $scenario['operation'] === 'graph-data-removal' ? new GraphDataRemovalFixtureDatabase() : new PDO('sqlite::memory:');
+$db = $scenario['operation'] === 'graph-data-removal' ? new GraphDataRemovalFixtureDatabase() : new \Pdo\Sqlite('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->exec('CREATE TABLE user_auth (id INTEGER, reset_perms INTEGER, enabled TEXT DEFAULT \'on\', locked TEXT DEFAULT \'\', show_tree TEXT, show_list TEXT, show_preview TEXT, graph_settings TEXT, policy_hosts INTEGER, policy_graphs INTEGER, policy_graph_templates INTEGER, policy_trees INTEGER DEFAULT 1)');
 $db->prepare('INSERT INTO user_auth(id,reset_perms,show_tree,show_list,show_preview,graph_settings,policy_hosts,policy_graphs,policy_graph_templates) VALUES (42, 0, ?, ?, ?, ?, ?, ?, ?)')->execute(array_merge(array_fill(0, 4, $scenario['view_default'] ?? ''), array_fill(0, 3, $scenario['policy'] ?? 1)));
@@ -85,9 +85,9 @@ CREATE TABLE reports_items(id INTEGER PRIMARY KEY,report_id INTEGER);
 INSERT INTO graph_tree VALUES(100,'on','Visible'),(101,'','Disabled'),(102,'on','Other');
 INSERT INTO graph_tree_items(id,graph_tree_id,parent,title,position) VALUES(11,100,0,'Parent',2),(12,100,11,'Child',1),(13,102,0,'Other tree',1);
 INSERT INTO reports VALUES(1,42),(2,43); INSERT INTO reports_items VALUES(10,1),(20,2),(30,999);");
-$db->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
-$db->sqliteCreateFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', $value));
+$db->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
+$db->createFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
+$db->createFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', $value));
 $db->exec("INSERT INTO plugin_realms VALUES (5, 'first.php,middle.php,last.php', 'Extension realm')");
 foreach ($scenario['realms'] ?? [] as $user) {
     $db->prepare('INSERT INTO user_auth_realm VALUES (?, 21)')->execute([$user]);
@@ -295,7 +295,7 @@ INSERT INTO user_auth_group_perms VALUES(9,3,100),(9,4,100);");
         if (!empty($scenario['allow_inventory'])) {
             $db->exec('UPDATE user_auth SET policy_hosts=1 WHERE id=42; DELETE FROM user_auth_perms WHERE user_id=42 AND type=3; INSERT INTO user_auth_perms VALUES(42,3,101)');
         }
-        $db->sqliteCreateFunction('CONCAT_WS', static fn($separator, ...$parts) => implode($separator, array_filter($parts, static fn($part) => $part !== null)));
+        $db->createFunction('CONCAT_WS', static fn($separator, ...$parts) => implode($separator, array_filter($parts, static fn($part) => $part !== null)));
         function get_nfilter_request_var($name)
         {
             return $GLOBALS['scenario']['choices_request'][$name] ?? '';
@@ -377,7 +377,7 @@ INSERT INTO user_auth_group_perms VALUES(9,3,100),(9,4,100);");
 INSERT INTO graph_templates VALUES(102,'Fixture template');
 INSERT INTO graph_local VALUES(100,101,102,'interface',1);
 INSERT INTO graph_templates_graph VALUES(100,'Fixture graph',500,120);");
-        $db->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
+        $db->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
         foreach ($scenario['graph_exceptions'] ?? [] as $type) {
             $item = [1 => 100, 3 => 101, 4 => 102][$type];
             $db->prepare('INSERT INTO user_auth_perms VALUES (42, ?, ?)')->execute([$type, $item]);

@@ -20,17 +20,17 @@ $config = array('cacti_db_version' => 'test', 'url_path' => '/', 'base_path' => 
 $user_auth_realm_filenames = array('user_admin.php' => 7);
 $auth_text = true;
 $events = array();
-$db = new PDO('sqlite::memory:');
+$db = new \Pdo\Sqlite('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->exec("CREATE TABLE user_auth (id INTEGER, username TEXT, realm INTEGER, enabled TEXT, locked TEXT, password TEXT DEFAULT '', password_history TEXT DEFAULT '', reset_perms INTEGER)");
 $db->exec("INSERT INTO user_auth (id, username, realm, enabled, locked) VALUES (42, 'fixture', 2, 'on', '')");
-$db->sqliteCreateFunction('NOW', function () {
+$db->createFunction('NOW', function () {
     return '2026-09-20';
 });
-$db->sqliteCreateFunction('RAND', function () {
+$db->createFunction('RAND', function () {
     return 0.5;
 });
-$db->sqliteCreateFunction('FLOOR', 'floor');
+$db->createFunction('FLOOR', 'floor');
 $db->exec('CREATE TABLE user_auth_cache (user_id INTEGER, hostname TEXT, last_update TEXT, token TEXT)');
 $db->exec('CREATE TABLE user_auth_row_cache (user_id INTEGER)');
 $db->exec('CREATE TABLE sessions (user_id INTEGER)');
@@ -240,7 +240,7 @@ if (str_starts_with($mode, 'realtime')) {
     $db->exec('CREATE TABLE host (id INTEGER, description TEXT, disabled TEXT, deleted TEXT)');
     $db->exec("INSERT INTO graph_templates_graph VALUES(7,'Fixture',425,125,1)");
     $db->exec("INSERT INTO graph_local VALUES(7,0,0,'',0)");
-    $db->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
+    $db->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no);
     if (str_ends_with($scenario, '_allowed') || str_contains($scenario, '_graph_')) $db->exec('INSERT INTO user_auth_realm VALUES(42,25)');
     if (str_contains($scenario, '_graph_')) {
         $db->exec('UPDATE user_auth SET policy_graphs=2,policy_hosts=2,policy_graph_templates=2 WHERE id=42');

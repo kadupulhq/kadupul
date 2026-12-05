@@ -17,8 +17,8 @@ foreach (['csrf_refuse_cross_site_get', 'csrf_request_is_cross_site', 'csrf_requ
     eval(test_php_function_source($csrfSource, $function));
 }
 
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
-$db->sqliteCreateFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', (int) $value));
+$db->createFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
+$db->createFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', (int) $value));
 $config['config_options_array']['auth_method'] = $policy['auth_method'] ?? 1;
 $config['config_options_array']['graph_auth_method'] = 3;
 $db->exec("ALTER TABLE user_auth ADD COLUMN policy_hosts INTEGER DEFAULT 2;

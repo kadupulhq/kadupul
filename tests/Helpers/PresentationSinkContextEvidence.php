@@ -187,7 +187,7 @@ final class PresentationSinkContextEvidence
             }
         }
         if ($database->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
-            $database->sqliteCreateFunction('CONCAT', static fn(...$values) => in_array(null, $values, true) ? null : implode('', $values));
+            $database->createFunction('CONCAT', static fn(...$values) => in_array(null, $values, true) ? null : implode('', $values));
         }
         return $database;
     }

@@ -35,9 +35,9 @@ foreach (array('lib/database.php' => array('array_to_sql_or'), 'lib/html.php' =>
         eval(test_php_function_source($source, $name)); // nosemgrep: php.lang.security.eval-use.eval-use
     }
 }
-$db = new PDO('sqlite::memory:');
+$db = new \Pdo\Sqlite('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$db->sqliteCreateFunction('NOW', static fn(): string => '2026-10-05 12:00:00');
+$db->createFunction('NOW', static fn(): string => '2026-10-05 12:00:00');
 $db->exec("CREATE TABLE graph_tree(id INTEGER PRIMARY KEY, user_id INTEGER, name TEXT, enabled TEXT, locked INTEGER, last_modified TEXT, modified_by INTEGER);
     CREATE TABLE graph_tree_items(id INTEGER PRIMARY KEY, graph_tree_id INTEGER);
     CREATE TABLE user_auth_realm(user_id INTEGER, realm_id INTEGER);

@@ -58,7 +58,7 @@ beforeEach(function () {
 });
 
 test('shutdown removes observed orphans but retains replacements and hostless samples', function () use ($cleanup) {
-    $pdo = new \PDO('sqlite::memory:');
+    $pdo = new \Pdo\Sqlite('sqlite::memory:');
     $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     $GLOBALS['shutdown_orphan_pdo'] = $pdo;
     $pdo->exec('CREATE TABLE poller_output (local_data_id INTEGER, rrd_name TEXT, time TEXT, output TEXT)');
@@ -66,7 +66,7 @@ test('shutdown removes observed orphans but retains replacements and hostless sa
     $pdo->exec('CREATE TABLE data_local (id INTEGER, host_id INTEGER)');
     $pdo->exec('CREATE TABLE host (id INTEGER, poller_id INTEGER)');
     $pdo->exec('CREATE TABLE poller_item (local_data_id INTEGER, rrd_name TEXT)');
-    $pdo->sqliteCreateFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
+    $pdo->createFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
     $pdo->exec('INSERT INTO host VALUES (1, 1), (2, 2)');
     $pdo->exec('INSERT INTO data_local VALUES (1, 1), (2, 2), (3, 0), (4, 99)');
     $pdo->exec("INSERT INTO poller_output VALUES (1,'v','now','10'), (2,'v','now','10'), (3,'v','now','10'), (4,'v','now','10'), (5,'v','now','10'), (6,'v','now','10')");
@@ -80,14 +80,14 @@ test('shutdown removes observed orphans but retains replacements and hostless sa
 
 
 test('shutdown pages large queues and terminates safely on database failure', function ($failure) use ($cleanup) {
-    $pdo = new \PDO('sqlite::memory:');
+    $pdo = new \Pdo\Sqlite('sqlite::memory:');
     $GLOBALS['shutdown_orphan_pdo'] = $pdo;
     $pdo->exec('CREATE TABLE poller_output (local_data_id INTEGER, rrd_name TEXT, time TEXT, output TEXT)');
     $pdo->exec('CREATE INDEX sample_key ON poller_output(local_data_id,rrd_name,time)');
     $pdo->exec('CREATE TABLE data_local (id INTEGER, host_id INTEGER)');
     $pdo->exec('CREATE TABLE host (id INTEGER, poller_id INTEGER)');
     $pdo->exec('CREATE TABLE poller_item (local_data_id INTEGER, rrd_name TEXT)');
-    $pdo->sqliteCreateFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
+    $pdo->createFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
     $pdo->beginTransaction();
     $insert = $pdo->prepare("INSERT INTO poller_output VALUES (?, 'v', 'now', '10')");
     for ($i = 10; $i < 40011; $i++) {
@@ -107,14 +107,14 @@ test('shutdown pages large queues and terminates safely on database failure', fu
 })->with(array('', 'query', 'delete', 'replace'));
 
 test('device samples without poller items expire only after several cycles', function () use ($cleanup) {
-    $pdo = new \PDO('sqlite::memory:');
+    $pdo = new \Pdo\Sqlite('sqlite::memory:');
     $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     $GLOBALS['shutdown_orphan_pdo'] = $pdo;
     $pdo->exec('CREATE TABLE poller_output (local_data_id INTEGER, rrd_name TEXT, time TEXT, output TEXT)');
     $pdo->exec('CREATE TABLE data_local (id INTEGER, host_id INTEGER)');
     $pdo->exec('CREATE TABLE host (id INTEGER, poller_id INTEGER)');
     $pdo->exec('CREATE TABLE poller_item (local_data_id INTEGER, rrd_name TEXT)');
-    $pdo->sqliteCreateFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
+    $pdo->createFunction('FROM_UNIXTIME', static fn($time) => gmdate('Y-m-d H:i:s', $time), 1);
     $pdo->exec('INSERT INTO host VALUES (1, 1), (2, 2)');
     $pdo->exec('INSERT INTO data_local VALUES (10, 1), (11, 1), (12, 1), (13, 2), (14, 0)');
     // 10 is polled; 11 and 12 were disabled; 13 belongs to another poller; 14 is hostless.

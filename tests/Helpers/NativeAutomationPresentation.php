@@ -163,14 +163,14 @@ final class NativeAutomationPresentation
             }
             return $admin;
         }
-        $database = new PDO('sqlite:' . $directory . '/automations.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $database->sqliteCreateFunction('INET_ATON', static function ($value): ?int {
+        $database = new \Pdo\Sqlite('sqlite:' . $directory . '/automations.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $database->createFunction('INET_ATON', static function ($value): ?int {
             $address = ip2long($value);
             return $address === false ? null : (int) sprintf('%u', $address);
         }, 1);
-        $database->sqliteCreateFunction('FROM_UNIXTIME', static fn($value) => date('Y-m-d H:i:s', (int) $value), 1);
-        $database->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
-        $database->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(...$args) => $args === [] ? time() : (strtotime($args[0]) ?: 0));
+        $database->createFunction('FROM_UNIXTIME', static fn($value) => date('Y-m-d H:i:s', (int) $value), 1);
+        $database->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
+        $database->createFunction('UNIX_TIMESTAMP', static fn(...$args) => $args === [] ? time() : (strtotime($args[0]) ?: 0));
         foreach (self::tables() as $table) {
             if (preg_match('/CREATE TABLE `?' . preg_quote($table, '/') . '`? \((.*?)\) ENGINE=/s', $schema, $match) !== 1) {
                 throw new RuntimeException('Canonical automation table missing: ' . $table);

@@ -6,12 +6,12 @@ declare(strict_types=1);
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** SQLite exercises persisted mutation semantics, not MySQL engine/locking guarantees. */
-final class GraphDataRemovalFixtureDatabase extends PDO
+final class GraphDataRemovalFixtureDatabase extends \Pdo\Sqlite
 {
     public function __construct()
     {
         parent::__construct('sqlite::memory:');
-        $this->sqliteCreateFunction('DATABASE', static fn() => 'auth');
+        $this->createFunction('DATABASE', static fn() => 'auth');
     }
 
     public function getAttribute(int $attribute): mixed

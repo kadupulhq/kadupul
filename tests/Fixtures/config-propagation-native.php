@@ -7,8 +7,8 @@ $directory = $argv[1];
 $web = $argv[2] === 'web';
 $config = array('base_path' => $directory, 'is_web' => $web, 'poller_id' => 1, 'config_options_array' => array('poller_interval' => 300, 'csrf_secret' => 'old-central'));
 $_SESSION = array('sess_config_array' => array('poller_interval' => 300, 'csrf_secret' => 'old-central'));
-$central = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$collector = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$central = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$collector = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 foreach (array($central, $collector) as $db) {
     $db->exec('CREATE TABLE settings(name TEXT PRIMARY KEY,value TEXT)');
 }
@@ -17,7 +17,7 @@ $collector->exec("INSERT INTO settings VALUES('csrf_secret','old-collector')");
 $central->exec("CREATE TRIGGER reject_local BEFORE INSERT ON settings BEGIN SELECT RAISE(FAIL,'local settings write refused'); END");
 $central->exec('CREATE TABLE poller(id INTEGER,last_status TEXT,disabled TEXT)');
 $central->exec("INSERT INTO poller VALUES(2,CURRENT_TIMESTAMP,'')");
-$central->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(...$args) => $args ? strtotime($args[0]) : time());
+$central->createFunction('UNIX_TIMESTAMP', static fn(...$args) => $args ? strtotime($args[0]) : time());
 $connections = 0;
 function db_execute_prepared($sql, $params, $log = true, $connection = false)
 {

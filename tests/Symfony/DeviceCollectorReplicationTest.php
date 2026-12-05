@@ -255,7 +255,7 @@ final class DeviceCollectorReplicationTest extends TestCase
     public function testUnconfirmedNativeCountCannotConfirmCleanup(string $failure): void
     {
         $db = $this->removalDatabase();
-        $db->sqliteCreateFunction('SUBSTRING_INDEX', static fn(string $value): string => $value);
+        $db->createFunction('SUBSTRING_INDEX', static fn(string $value): string => $value);
         $db->setAttribute(PDO::ATTR_STATEMENT_CLASS, [CollectorCountReceiptStatement::class, [$failure]]);
         if ($failure !== 'healthy') {
             $this->expectException(\RuntimeException::class);
@@ -313,7 +313,7 @@ final class DeviceCollectorReplicationTest extends TestCase
 
     private function removalDatabase(): PDO
     {
-        $db = new PDO('sqlite::memory:');
+        $db = new \Pdo\Sqlite('sqlite::memory:');
         foreach ([
             'host' => 'id INTEGER', 'host_graph' => 'host_id INTEGER', 'host_snmp_query' => 'host_id INTEGER',
             'host_snmp_cache' => 'host_id INTEGER', 'poller_item' => 'host_id INTEGER, local_data_id INTEGER, rrd_name TEXT', 'poller_reindex' => 'host_id INTEGER',

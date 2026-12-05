@@ -5,12 +5,12 @@
 $fixture = getenv('ACK_FIXTURE');
 $config = array('base_path' => $fixture, 'library_path' => $fixture . '/lib');
 $ack_table = getenv('ACK_REALTIME') === '1' ? 'poller_output_realtime' : 'poller_output';
-$ack_db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$ack_db->sqliteCreateFunction('UNIX_TIMESTAMP', 'strtotime', 1);
-$ack_db->sqliteCreateFunction('FROM_UNIXTIME', static fn($time) => date('Y-m-d H:i:s', $time), 1);
+$ack_db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$ack_db->createFunction('UNIX_TIMESTAMP', 'strtotime', 1);
+$ack_db->createFunction('FROM_UNIXTIME', static fn($time) => date('Y-m-d H:i:s', $time), 1);
 $ack_db->exec('CREATE TABLE poller_output_rejected(local_data_id INTEGER,rrd_name TEXT,time TEXT,output TEXT,rrd_path TEXT,reason TEXT,first_rejected TEXT,last_rejected TEXT)');
 // Model the queue's case-insensitive, PAD SPACE collation.
-$ack_db->sqliteCreateCollation('queue_output', static fn($a, $b) => strcasecmp(rtrim($a, ' '), rtrim($b, ' ')));
+$ack_db->createCollation('queue_output', static fn($a, $b) => strcasecmp(rtrim($a, ' '), rtrim($b, ' ')));
 $ack_db->exec('CREATE TABLE data_local(id INTEGER,data_template_id INTEGER)');
 $ack_db->exec('INSERT INTO data_local VALUES(1,0)');
 $ack_db->exec("CREATE TABLE poller_item(local_data_id INTEGER,rrd_name TEXT,rrd_num INTEGER,rrd_path TEXT); INSERT INTO poller_item VALUES(1,'value',1,'fixture.rrd')");
