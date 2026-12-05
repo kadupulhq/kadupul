@@ -71,7 +71,7 @@ cmd_exec	./lib/utility.php:1836	            exec('/usr/bin/free', $output, $exit
 cmd_exec	./lib/utility.php:1889	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./lib/utility.php:1959	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./lib/utility.php:2095	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./poller_boost.php:646	        $process = proc_open($arguments, $descriptors, $pipes);
+cmd_exec	./poller_boost.php:890	        $process = proc_open($arguments, $descriptors, $pipes);
 cmd_exec	./poller_spikekill.php:235				$response = exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./remote_agent.php:497	                                        $cactiphp = @proc_open(array(
 cmd_exec	./script_server.php:196	                exec("TASKLIST /FO LIST /FI \"PID eq $parent_pid\"", $out);
@@ -285,18 +285,18 @@ dynamic_include	./lib/api_device.php:1307	    include_once($config['base_path'] 
 dynamic_include	./lib/api_device.php:1308	    include_once($config['base_path'] . '/lib/variables.php');
 dynamic_include	./lib/api_device.php:1309	    include_once($config['base_path'] . '/lib/data_query.php');
 dynamic_include	./lib/api_device.php:1310	    include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/boost.php:1488	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/boost.php:1765	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:357	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:489	    include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:855	    include_once($config['library_path'] . '/rrd.php');
-dynamic_include	./lib/data_query.php:2223	    include_once($config['library_path'] . '/sort.php');
-dynamic_include	./lib/data_query.php:2677	    include_once($config['library_path'] . '/variables.php');
-dynamic_include	./lib/data_query.php:727	    include_once($config['library_path'] . '/xml.php');
+dynamic_include	./lib/boost.php:1515	    include($config['include_path'] . '/global_arrays.php');
+dynamic_include	./lib/boost.php:1792	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:371	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:503	    include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:877	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/data_query.php:2209	    include_once($config['library_path'] . '/sort.php');
+dynamic_include	./lib/data_query.php:2663	    include_once($config['library_path'] . '/variables.php');
+dynamic_include	./lib/data_query.php:713	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/data_query.php:93	    include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/data_query.php:94	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/data_query.php:95	    include_once($config['library_path'] . '/utility.php');
-dynamic_include	./lib/data_query.php:984	    include_once($config['library_path'] . '/snmp.php');
+dynamic_include	./lib/data_query.php:970	    include_once($config['library_path'] . '/snmp.php');
 dynamic_include	./lib/database.php:290	        include($config['base_path'] . '/include/config.php');
 dynamic_include	./lib/dsstats.php:1006	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/dsstats.php:1050	        include_once($config['library_path'] . '/poller.php');
@@ -400,13 +400,13 @@ dynamic_include	./poller_automation.php:27	require_once($config['base_path'] . '
 dynamic_include	./poller_automation.php:28	require_once($config['base_path'] . '/lib/sort.php');
 dynamic_include	./poller_automation.php:29	require_once($config['base_path'] . '/lib/template.php');
 dynamic_include	./poller_automation.php:30	require_once($config['base_path'] . '/lib/utility.php');
+dynamic_include	./poller_boost.php:1264	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./poller_boost.php:19	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller_boost.php:20	require_once($config['base_path'] . '/lib/boost.php');
 dynamic_include	./poller_boost.php:21	require_once($config['base_path'] . '/lib/dsstats.php');
 dynamic_include	./poller_boost.php:22	require_once($config['base_path'] . '/lib/rrdcheck.php');
 dynamic_include	./poller_boost.php:23	require_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./poller_boost.php:408	    $kernel = require $base_path . '/config/bootstrap.php';
-dynamic_include	./poller_boost.php:945	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./poller_boost.php:434	    $kernel = require $base_path . '/config/bootstrap.php';
 dynamic_include	./poller_commands.php:24	require_once($config['base_path'] . '/lib/api_device.php');
 dynamic_include	./poller_commands.php:25	require_once($config['base_path'] . '/lib/api_data_source.php');
 dynamic_include	./poller_commands.php:26	require_once($config['base_path'] . '/lib/api_graph.php');
