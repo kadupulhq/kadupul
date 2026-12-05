@@ -3,8 +3,8 @@
     "name": "call_remote_data_collector",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6901,
-        "end_line": 6974,
+        "start_line": 6897,
+        "end_line": 6970,
         "line_count": 74,
         "signature": {
             "parameters": [

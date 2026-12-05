@@ -3,9 +3,9 @@
     "name": "cacti_http",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9253,
-        "end_line": 9335,
-        "line_count": 83,
+        "start_line": 9249,
+        "end_line": 9332,
+        "line_count": 84,
         "signature": {
             "parameters": [
                 {

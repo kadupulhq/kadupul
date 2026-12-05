@@ -6763,10 +6763,6 @@ function CactiErrorHandler($level, $message, $file, $line, $context = array())
             cacti_log($error, false, 'ERROR');
             cacti_debug_backtrace('PHP ERROR NOTICE', false, true, 0, 1);
             break;
-        case E_STRICT:
-            cacti_log($error, false, 'ERROR');
-            cacti_debug_backtrace('PHP ERROR STRICT', false, true, 0, 1);
-            break;
         case E_DEPRECATED:
         case E_USER_DEPRECATED:
             /* library deprecations are not failures, so no ERROR tag and no backtrace */
@@ -9320,9 +9316,10 @@ function cacti_http($url, $timeout = 10, array $allowlist = array(), &$status = 
     ));
 
     $body = @file_get_contents($url, false, $ctx);
+    $response_headers = http_get_last_response_headers();
 
-    if (isset($http_response_header) && is_array($http_response_header) && count($http_response_header) > 0) {
-        if (preg_match('#HTTP/\S+\s+(\d+)#', $http_response_header[0], $m)) {
+    if (is_array($response_headers) && count($response_headers) > 0) {
+        if (preg_match('#HTTP/\S+\s+(\d+)#', $response_headers[0], $m)) {
             $status = (int) $m[1];
         }
     }

@@ -3,8 +3,8 @@
     "name": "cacti_ntoc",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8040,
-        "end_line": 8053,
+        "start_line": 8036,
+        "end_line": 8049,
         "line_count": 14,
         "signature": {
             "parameters": [

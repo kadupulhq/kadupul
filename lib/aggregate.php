@@ -493,7 +493,6 @@ function aggregate_error_handler($errno, $errmsg, $filename, $linenum, $vars = [
     if ($errno == 0) return;
 
     # define constants not available with PHP 4
-    if (!defined('E_STRICT'))            define('E_STRICT', 2048);
     if (!defined('E_RECOVERABLE_ERROR')) define('E_RECOVERABLE_ERROR', 4096);
 
     if (read_config_option('log_verbosity') >= POLLER_VERBOSITY_DEBUG) {
@@ -510,7 +509,6 @@ function aggregate_error_handler($errno, $errmsg, $filename, $linenum, $vars = [
             E_USER_ERROR        => 'User Error',
             E_USER_WARNING      => 'User Warning',
             E_USER_NOTICE       => 'User Notice',
-            E_STRICT            => 'Runtime Notice',
             E_RECOVERABLE_ERROR => 'Catchable Fatal Error'
         );
 

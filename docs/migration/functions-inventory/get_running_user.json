@@ -3,8 +3,8 @@
     "name": "get_running_user",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7765,
-        "end_line": 7851,
+        "start_line": 7761,
+        "end_line": 7847,
         "line_count": 87,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,

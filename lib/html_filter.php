@@ -79,7 +79,6 @@ class CactiTableFilter {
 	}
 
 	public function __destruct() {
-		return true;
 	}
 
 	public function set_filter_row($array, $index = false) {
