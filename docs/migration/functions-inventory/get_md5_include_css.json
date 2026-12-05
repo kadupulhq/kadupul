@@ -3,8 +3,8 @@
     "name": "get_md5_include_css",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7670,
-        "end_line": 7685,
+        "start_line": 7666,
+        "end_line": 7681,
         "line_count": 16,
         "signature": {
             "parameters": [
