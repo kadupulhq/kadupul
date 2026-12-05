@@ -230,6 +230,63 @@ final class BoostSchemaUpgradeTest extends TestCase
         self::assertSame('7:1,8:0,9:2', $this->assignmentRows());
     }
 
+    /** @return iterable<string, array{string, string, string, string}> */
+    public static function failedAssignmentStatements(): iterable
+    {
+        $memory = 'CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int(10) unsigned NOT NULL DEFAULT 0, process_handler int(10) unsigned DEFAULT 0, PRIMARY KEY (local_data_id), KEY process_handler (process_handler)) ENGINE=MEMORY';
+
+        // Rows are untouched before the partition UPDATE and keep 8:0 after it.
+        yield 'existence check' => [$memory, 'SELECT COUNT(*) FROM information_schema.TABLES', 'could not be inspected', '7:1,8:NULL,9:2'];
+        yield 'create' => ['', 'CREATE TABLE IF NOT EXISTS ' . self::WORK_LIST, 'could not be created', ''];
+        yield 'shape read' => [$memory, "SELECT CONCAT_WS('|'", 'differs from its required InnoDB definition', '7:1,8:0,9:2'];
+        yield 'primary key read' => [$memory, 'AND INDEX_NAME = ?', 'could not be inspected', '7:1,8:NULL,9:2'];
+        yield 'conversion' => [$memory, 'ALTER TABLE ' . self::WORK_LIST, 'could not be converted to InnoDB', '7:1,8:0,9:2'];
+    }
+
+    /**
+     * Each statement the assignment step depends on can fail. The step must
+     * stop with an operator message and leave the existing rows in place.
+     */
+    #[DataProvider('failedAssignmentStatements')]
+    public function testAFailedAssignmentStatementStopsTheStepAndKeepsRows(string $create, string $failing, string $message, string $rows): void
+    {
+        $db = $this->database();
+        if ($create !== '') {
+            $db->exec($create);
+            $db->exec('INSERT INTO ' . self::WORK_LIST . ' VALUES (7, 1), (8, NULL), (9, 2)');
+        }
+        // The database refuses exactly one statement; every other one runs for real.
+        $GLOBALS['forward_schema_pdo'] = new class ($db, $failing) {
+            public function __construct(private PDO $db, private string $failing) {}
+
+            public function prepare(string $sql): PDOStatement|false
+            {
+                return str_contains($sql, $this->failing) ? false : $this->db->prepare($sql);
+            }
+
+            public function query(string $sql): PDOStatement|false
+            {
+                return $this->db->query($sql);
+            }
+        };
+
+        try {
+            upgrade_to_1_2_42();
+            self::fail('A failed assignment statement must stop the upgrade.');
+        } catch (RuntimeException $failure) {
+            self::assertStringContainsString($message, $failure->getMessage());
+            self::assertStringContainsString('erun the upgrade', $failure->getMessage());
+        } finally {
+            $GLOBALS['forward_schema_pdo'] = $db;
+        }
+
+        if ($create === '') {
+            self::assertSame('0', (string) $db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = '" . self::WORK_LIST . "'")->fetchColumn());
+        } else {
+            self::assertSame($rows, $this->assignmentRows());
+        }
+    }
+
     public function testAnEarlierAttemptsNotNullRunIdIsMadeNullable(): void
     {
         $db = $this->database();

@@ -36,6 +36,21 @@ final class FlushBoostPartitionHandlerTest extends TestCase
         (new FlushBoostPartitionHandler($writer, 10800))($message);
     }
 
+    public function testHandlerRejectsARestoredMessageWithForeignArchives(): void
+    {
+        $writer = $this->createMock(BoostPartitionWriter::class);
+        $writer->expects(self::never())->method('flush');
+        $message = new \ReflectionClass(FlushBoostPartition::class)->newInstanceWithoutConstructor();
+        (new \ReflectionProperty($message, 'runId'))->setValue($message, self::RUN);
+        (new \ReflectionProperty($message, 'partition'))->setValue($message, 1);
+        (new \ReflectionProperty($message, 'archiveTables'))->setValue($message, ['settings']);
+        (new \ReflectionProperty($message, 'totalRows'))->setValue($message, 1);
+        (new \ReflectionProperty($message, 'dataSources'))->setValue($message, 1);
+
+        $this->expectException(UnrecoverableMessageHandlingException::class);
+        (new FlushBoostPartitionHandler($writer, 10800))($message);
+    }
+
     public function testHandlerRejectsAnIncompleteSerializedMessage(): void
     {
         $writer = $this->createMock(BoostPartitionWriter::class);
@@ -56,6 +71,20 @@ final class FlushBoostPartitionHandlerTest extends TestCase
                 $this->addToAssertionCount(1);
             }
         }
+    }
+
+    public function testMessageRejectsAnInconsistentWorkload(): void
+    {
+        foreach ([[-1, 1], [1, -1], [0, 1], [1, 0]] as [$rows, $sources]) {
+            try {
+                new FlushBoostPartition(self::RUN, 1, self::ARCHIVES, $rows, $sources);
+                self::fail('Accepted ' . json_encode([$rows, $sources]));
+            } catch (\InvalidArgumentException $failure) {
+                self::assertStringContainsString('workload', $failure->getMessage());
+            }
+        }
+        $empty = new FlushBoostPartition(self::RUN, 1, self::ARCHIVES, 0, 0);
+        self::assertSame([0, 0], [$empty->totalRows, $empty->dataSources]);
     }
 
     public function testStaleRunIsAcknowledgedWithoutWriting(): void
