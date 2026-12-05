@@ -104,6 +104,7 @@ const scenarios = {
     'a user logout submits CSRF by POST without an automatic reason',
     'automatic logout without a CSRF token navigates by GET',
     'logout refuses a foreign destination or unknown reason before creating a form',
+    'hiding the menu stores its state under the page last set by setGraphTabs',
   ],
   'html-sink-escaping.spec.js': [
     'a color name with markup stays inside the color dropdown input',
@@ -143,7 +144,7 @@ function nativeScenarioLines(scenario) {
       : scenario === 'realtime graph activation preserves loading glyph response and original image'
     ? [[layout, "class='drillDown "], ['include/realtime.js', "realtimeRequest(urlPath+'graph_realtime.php?action=countdown"]]
     : scenario === 'responsive filters preserve control callbacks and visibility across clicks'
-    ? [[layout, "filterHeader.find('div.cactiTableButton').append($('<span style=\"display:none;\" class=\"cactiFilterExport\""]]
+    ? [[layout, "buttons.append($('<span style=\"display:none;\" class=\"cactiFilterExport\""]]
     : scenario === 'debug table actions and stored collapsible sections retain registry glyphs'
       ? [[layout, "anchors.filter('.cactiTableCopy').addClass(iconClass('copy'))"], [layout, "if ($(this).find('i').is(iconSelector('hide-section')))" ]]
       : scenario === 'SNMP passphrase validation draws real status glyphs for each field state'
