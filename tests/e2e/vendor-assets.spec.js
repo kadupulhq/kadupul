@@ -159,11 +159,13 @@ test("DOMPurify refuses to return an in-place raw-text root selected for removal
     } catch (error) {
       message = error.message;
     }
-    return { message, connected: root.isConnected };
+    return { message, connected: root.isConnected, text: root.textContent };
   });
+  // The refused root is detached and emptied, so the payload cannot be reused.
   expect(result).toEqual({
-    message: "a node selected for removal could not be safely returned; refusing to sanitize in place",
+    message: "a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place",
     connected: false,
+    text: "",
   });
 });
 
@@ -1009,7 +1011,7 @@ test("DOMPurify keeps harmless markup and strips executable HTML and SVG", async
     };
   });
   expect(result).toEqual({
-    version: "3.4.18",
+    version: "3.5.1",
     text: "safe",
     scripts: 0,
     handlers: 0,
