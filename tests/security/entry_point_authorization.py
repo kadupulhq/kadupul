@@ -339,7 +339,7 @@ def route_fixtures(rig, rows, ids):
         'automation_graph_rules': "INSERT INTO automation_graph_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
         'automation_tree_rules': "INSERT INTO automation_tree_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
         'automation_networks': "INSERT INTO automation_networks (name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
-        'graph_tree': "INSERT INTO graph_tree (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'graph_tree': "INSERT INTO graph_tree (name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
         'user_domains': "INSERT INTO user_domains (domain_name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
     }
 
