@@ -89,7 +89,7 @@ final class ReportPluginDetailsNativeTest extends TestCase
             $this->database->insert('reports_items', ['id' => $id + 3, 'report_id' => $id, 'item_text' => $id === 4 ? '<b>stored text</b>' : 'foreign-item', 'sequence' => 1, 'host_id' => -1, 'site_id' => -1, 'tree_id' => 9, 'branch_id' => 10, 'local_graph_id' => 12, 'graph_name_regexp' => '<expression>']);
             $directory = $id === 4 ? 'example' : 'other';
             $this->database->insert('plugin_config', ['id' => $id, 'name' => '0', 'directory' => $directory, 'webpage' => 'javascript:alert(1)']);
-            $this->database->insert('plugin_hooks', ['id' => $id + 3, 'name' => $directory, 'hook' => $id === 4 ? 'config_arrays' : 'foreign-hook', 'file' => 'not-a-real-file.php', 'function' => 'untrusted_callback']);
+            $this->database->insert('plugin_hooks', ['id' => $id + 3, 'name' => $directory, 'hook' => $id === 4 ? 'config_arrays' : 'foreign-hook', 'file' => 'not-a-real-file.php', '`function`' => 'untrusted_callback']);
             $this->database->insert('plugin_realms', ['id' => $id + 3, 'plugin' => $directory, 'display' => $id === 4 ? 'Stored realm' : 'foreign-realm', 'file' => 'a.php,b.php']);
             $this->database->insert('plugin_db_changes', ['id' => $id + 3, 'plugin' => $directory, '`table`' => $id === 4 ? 'stored_table' : 'foreign-table', '`column`' => 'stored_column', 'method' => 'add']);
         }
