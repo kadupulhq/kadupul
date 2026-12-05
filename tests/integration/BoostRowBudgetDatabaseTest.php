@@ -42,7 +42,9 @@ function archives(array $rows): PDO
     if (!$dsn) {
         throw new RuntimeException('KADUPUL_TEST_MYSQL_DSN is required for the disposable database contract.');
     }
-    $db = new PDO($dsn, getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    // Creating a schema needs the administrative account where CI provides one.
+    $prefix = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
+    $db = new PDO($dsn, getenv($prefix . 'USER') ?: 'root', getenv($prefix . 'PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $schema = 'boost_budget_' . bin2hex(random_bytes(6));
     $db->exec('CREATE DATABASE `' . $schema . '`');
     $db->exec('USE `' . $schema . '`');
