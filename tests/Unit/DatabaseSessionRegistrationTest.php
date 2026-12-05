@@ -56,7 +56,7 @@ test('shipped database session registration uses the native web session engine w
         foreach (['write' => 42, 'read' => 42, 'gc' => 42, 'destroy' => 42, 'read-empty' => null] as $action => $actor) {
             if ($action === 'gc') $database->exec("INSERT INTO sessions (id, access) VALUES ('expired-owned', 0)");
             $body = file_get_contents('http://' . $address . '/?action=' . $action, false, stream_context_create(['http' => ['ignore_errors' => true, 'timeout' => 5]]));
-            expect($http_response_header[0])->toContain('200')->and(is_string($body))->toBeTrue();
+            expect(http_get_last_response_headers()[0] ?? '')->toContain('200')->and(is_string($body))->toBeTrue();
             expect($body)->toStartWith('{');
             $result = json_decode($body, true, 8, JSON_THROW_ON_ERROR);
             expect($result)->toBe(['module' => 'user', 'actor' => $actor]);

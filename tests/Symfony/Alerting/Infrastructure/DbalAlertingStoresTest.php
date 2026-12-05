@@ -717,7 +717,7 @@ final class DbalAlertingStoresTest extends TestCase
             },
         ];
         foreach ($functions as $name => $callback) {
-            method_exists($native, 'createFunction') ? $native->createFunction($name, $callback) : $native->createFunction($name, $callback);
+            $native->createFunction($name, $callback);
         }
         $lock = new DbalRunLock($this->database);
 
