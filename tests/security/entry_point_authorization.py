@@ -186,7 +186,7 @@ def has_feature_realm(entry):
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php'}
-    prefixes = ('relationships', 'graphing/gprint-presets', 'graph-definitions/vdefs',
+    prefixes = ('queue-inspection', 'graph-presentation', 'collection-references', 'function-references', 'template-dependencies', 'references', 'operations', 'report-plugin', 'usage', 'configuration', 'template-details', 'relationships', 'graphing/gprint-presets', 'graph-definitions/vdefs',
                 'graph-definitions/cdefs', 'automation/templates', 'graphing/color-templates',
                 'graphing/color-template-items', 'aggregate-templates',
                 'inventory/device-templates', 'graphing/colors', 'links', 'data-inputs',
@@ -317,6 +317,115 @@ def route_fixtures(rig, rows, ids):
                 raise RuntimeError('Missing concrete management parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
 
+
+    template_details = {
+        'data-settings': 'data_template', 'data-input-fields': 'data_template',
+        'data-graph-templates': 'data_template', 'data-query-mappings': 'data_template',
+        'graph-settings': 'graph_templates', 'graph-data-sources': 'graph_templates',
+        'graph-query-mappings': 'graph_templates', 'graph-aggregate-templates': 'graph_templates',
+        'aggregate-settings': 'aggregate_graph_templates', 'aggregate-graph-settings': 'aggregate_graph_templates',
+    }
+    for route, table in template_details.items():
+        prefix = 'template-details/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete template parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    configuration_tables = {'device-templates': 'host_template', 'data-queries': 'snmp_query', 'graph-rules': 'automation_graph_rules', 'tree-rules': 'automation_tree_rules', 'discovery-settings': 'automation_networks', 'discovery-schedules': 'automation_networks', 'collectors': 'poller', 'graph-trees': 'graph_tree', 'authentication-domains': 'user_domains', 'notification-receivers': 'snmpagent_managers'}
+    for route, table in configuration_tables.items():
+        prefix = 'configuration/' + route
+        if present(prefix):
+            key = 'domain_id' if table == 'user_domains' else 'id'
+            parent = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete configuration parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    usage_tables = {'device-template-devices': 'host_template', 'data-template-instances': 'data_template', 'graph-template-instances': 'graph_templates', 'aggregate-template-instances': 'aggregate_graph_templates', 'query-devices': 'snmp_query', 'snmp-option-networks': 'automation_snmp', 'tree-rule-destination': 'automation_tree_rules', 'tree-items': 'graph_tree', 'collector-devices': 'poller', 'network-discoveries': 'automation_networks'}
+    for route, table in usage_tables.items():
+        prefix = 'usage/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete usage parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    collection_tables = {'collector-sites': 'poller', 'collector-device-templates': 'poller', 'collector-query-assignments': 'poller', 'collector-data-templates': 'poller', 'collector-graph-templates': 'poller', 'collector-reindex-summary': 'poller', 'query-reindex-summary': 'snmp_query', 'tree-automation-rules': 'graph_tree', 'graph-template-automation-rules': 'graph_templates', 'query-automation-rules': 'snmp_query'}
+    for route, table in collection_tables.items():
+        prefix = 'collection-references/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete collection parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    queue_tables = {'collector-polling-cache': 'poller', 'collector-polling-schedules': 'poller', 'collector-pending-samples': 'poller', 'collector-rejected-samples': 'poller', 'collector-boost-backlog': 'poller', 'data-template-polling-cache': 'data_template', 'data-template-polling-schedules': 'data_template', 'data-template-pending-samples': 'data_template', 'data-template-rejected-samples': 'data_template', 'data-template-boost-backlog': 'data_template'}
+    for route, table in queue_tables.items():
+        prefix = 'queue-inspection/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete queue parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    presentation_tables = {'graph-scaling': 'graph_templates', 'graph-grid': 'graph_templates', 'graph-axes': 'graph_templates', 'graph-legend': 'graph_templates', 'graph-units': 'graph_templates', 'aggregate-scaling': 'aggregate_graph_templates', 'aggregate-grid': 'aggregate_graph_templates', 'aggregate-axes': 'aggregate_graph_templates', 'aggregate-legend': 'aggregate_graph_templates', 'aggregate-units': 'aggregate_graph_templates'}
+    for route, table in presentation_tables.items():
+        prefix = 'graph-presentation/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete presentation parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    if present('report-plugin'):
+        # Fixture-owned records prevent missing parents from satisfying denials.
+        report = rig.sql("INSERT INTO reports (user_id, name, from_name, from_email, email, bcc) "
+                         "SELECT id, 'entry-sweep-report', '', '', '', '' FROM user_auth WHERE username = 'admin'; "
+                         "SELECT LAST_INSERT_ID()").strip()
+        plugin = rig.sql("INSERT INTO plugin_config (directory, name, status) VALUES ('entry-sweep-plugin', 'Entry sweep plugin', 0); SELECT LAST_INSERT_ID()").strip()
+        if not report.isdecimal() or int(report) < 1 or not plugin.isdecimal() or int(plugin) < 1:
+            raise RuntimeError('Missing concrete report/plugin fixture')
+        for route in ['report-settings', 'report-schedules', 'report-items', 'my-report-settings', 'my-report-schedules', 'my-report-items', 'plugin-details', 'plugin-hooks', 'plugin-realms', 'plugin-database-changes']:
+            if present('report-plugin/' + route):
+                ids['report-plugin/' + route] = {'id': int(plugin if route.startswith('plugin-') else report)}
+
+    operational_tables = {'network-notifications': 'automation_networks', 'network-last-run': 'automation_networks', 'network-scan-queue': 'automation_networks', 'network-processes': 'automation_networks', 'collector-timings': 'poller', 'collector-networks': 'poller', 'collector-discovery-processes': 'poller', 'collector-command-summary': 'poller', 'collector-polling-statistics': 'poller', 'collector-synchronization': 'poller'}
+    for route, table in operational_tables.items():
+        prefix = 'operations/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete operational parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    reference_tables = {'domain-directory-settings': ('user_domains', 'domain_id'), 'domain-accounts': ('user_domains', 'domain_id'), 'user-login-history': ('user_auth', 'id'), 'user-owned-reports': ('user_auth', 'id'), 'data-template-output-fields': ('data_template', 'id'), 'graph-template-colors': ('graph_templates', 'id'), 'graph-template-source-definitions': ('graph_templates', 'id'), 'graph-template-input-bindings': ('graph_templates', 'id'), 'graph-template-print-formats': ('graph_templates', 'id'), 'aggregate-template-color-items': ('aggregate_graph_templates', 'id')}
+    for route, (table, key) in reference_tables.items():
+        prefix = 'references/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete reference parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    dependency_tables = {'device-template-automation-selectors': 'host_template', 'data-template-profile-settings': 'data_template', 'data-template-consolidation-functions': 'data_template', 'data-template-retention': 'data_template', 'data-template-output-mappings': 'data_template', 'graph-template-query-suggestions': 'graph_templates', 'graph-template-data-suggestions': 'graph_templates', 'data-template-query-suggestions': 'data_template', 'device-template-print-formats': 'host_template', 'device-template-source-definitions': 'host_template'}
+    for route, table in dependency_tables.items():
+        prefix = 'template-dependencies/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete template dependency owner: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    function_tables = {'graph-template-cdefs': 'graph_templates', 'graph-template-vdefs': 'graph_templates', 'device-template-cdefs': 'host_template', 'device-template-vdefs': 'host_template', 'data-template-cdefs': 'data_template', 'data-template-vdefs': 'data_template', 'query-cdefs': 'snmp_query', 'query-vdefs': 'snmp_query', 'aggregate-base-cdefs': 'aggregate_graph_templates', 'aggregate-override-cdefs': 'aggregate_graph_templates'}
+    for route, table in function_tables.items():
+        prefix = 'function-references/' + route
+        if present(prefix):
+            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete function reference owner: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
 
     metadata_tables = {'graph-input-items': 'graph_template_input', 'query-data-sources': 'snmp_query_graph',
                        'query-graph-suggestions': 'snmp_query_graph', 'query-data-suggestions': 'snmp_query_graph',
