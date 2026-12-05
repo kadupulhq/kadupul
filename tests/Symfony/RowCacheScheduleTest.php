@@ -75,13 +75,16 @@ final class RowCacheScheduleTest extends TestCase
         $clock->sleep(1801);
         self::assertSame([], iterator_to_array($replacement->getMessages(), false));
         $first->getSchedule()->getLock()->release();
-        // Symfony 7.4 can defer a resumed, already-checkpointed periodic
-        // schedule to its next tick. Cleanup must not depend on an immediate run.
-        self::assertSame([], iterator_to_array($replacement->getMessages(), false));
-        $clock->sleep(300);
+        // The worker that takes over the lock runs only the last tick missed
+        // during the gap (00:35), then the next tick of the schedule (00:40).
         $messages = iterator_to_array($replacement->getMessages(), false);
         self::assertCount(1, $messages);
         self::assertInstanceOf(RowCacheCleanup::class, $messages[0]);
+        self::assertSame([], iterator_to_array($replacement->getMessages(), false));
+        $clock->sleep(297);
+        self::assertSame([], iterator_to_array($replacement->getMessages(), false));
+        $clock->sleep(1);
+        self::assertCount(1, iterator_to_array($replacement->getMessages(), false));
         $clock->sleep(1801);
         self::assertCount(1, iterator_to_array($replacement->getMessages(), false));
         $second->getSchedule()->getLock()->release();
