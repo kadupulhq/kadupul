@@ -166,6 +166,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <a href="{{ path(configurationRoutes[screen.value], {id: record.id}) }}">{{ 'Stored configuration'|trans({}, 'management') }}</a>
                 {% endif %}
                 {% if screen.value == 'networks' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed discovery schedule route and the network's numeric primary key. #}
                     <a href="{{ path('configuration_discovery_schedules', {id: record.id}) }}">{{ 'Discovery Schedule'|trans({}, 'management') }}</a>
                 {% endif %}
 
