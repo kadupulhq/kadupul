@@ -11,6 +11,7 @@ namespace Kadupul\Tests\Alerting\Infrastructure;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Result;
 use Kadupul\Alerting\Application\HistoryPruneReport;
@@ -369,7 +370,14 @@ final class IncidentHistoryDatabaseTest extends TestCase
             $other->executeStatement("UPDATE alert_incident SET status = 'open', active_rule_id = 1, ended_at = NULL WHERE id = 1");
             $other->close();
         };
-        $this->assertEquals(new HistoryPruneReport(1, 0, 0, 1), $this->store()->prune(new HistoryRetention(1000), true));
+        try {
+            $this->assertEquals(new HistoryPruneReport(1, 0, 0, 1), $this->store()->prune(new HistoryRetention(1000), true));
+        } catch (DeadlockException $error) {
+            // MariaDB 11.6+ innodb_snapshot_isolation refuses the locking read of a row
+            // changed after the page snapshot (error 1020) instead of rechecking it.
+            $this->assertStringContainsString('1020', $error->getMessage());
+            $this->assertFalse($this->database->isTransactionActive());
+        }
         $this->assertSame(1, $this->rowCount('alert_incident'));
         $this->assertSame(1, $this->rowCount('alert_notification'));
     }

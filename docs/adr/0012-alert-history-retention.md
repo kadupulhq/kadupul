@@ -45,7 +45,9 @@ orphaned candidates and rechecks them, followed by their notification range
 locks at REPEATABLE READ, including gaps with no notifications. Every incident
 writer filters on a non-null `active_rule_id`, so active incidents are never
 locked and the evaluator's orphan sweep, which locks by rule, cannot deadlock
-with a sweep. It deletes notifications
+with a sweep. On MariaDB 11.6 or later, `innodb_snapshot_isolation` makes the
+locking read fail with error 1020 if a candidate changed after the page read;
+nothing is deleted, and the call can be repeated. It deletes notifications
 before incidents and checks both affected-row counts. A read, delete or commit
 failure is an error, never a successful deletion count. A lost connection at
 commit can leave the outcome uncertain; inspect again before retrying.
