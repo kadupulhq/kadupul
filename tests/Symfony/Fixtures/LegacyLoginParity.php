@@ -142,12 +142,13 @@ trait LegacyLoginParity
         }
         $options['header'] = implode("\r\n", $headers);
         $body = file_get_contents('http://127.0.0.1:' . $this->port . $path, false, stream_context_create(['http' => $options]));
+        $responseHeaders = http_get_last_response_headers();
         self::assertIsString($body);
-        /** @var list<string> $http_response_header */
-        self::assertSame(1, preg_match('#^HTTP/\S+ (\d{3})#', $http_response_header[0], $status));
+        /** @var list<string> $responseHeaders */
+        self::assertSame(1, preg_match('#^HTTP/\S+ (\d{3})#', $responseHeaders[0], $status));
         $location = null;
         $set = [];
-        foreach (array_slice($http_response_header, 1) as $line) {
+        foreach (array_slice($responseHeaders, 1) as $line) {
             [$name, $value] = array_map('trim', explode(':', $line, 2)) + [1 => ''];
             if (strcasecmp($name, 'Location') === 0) {
                 $location = $value;

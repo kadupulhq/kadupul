@@ -6,10 +6,12 @@ declare(strict_types=1);
 // SPDX-License-Identifier: GPL-2.0-or-later
 $argv[1] = $argv[1] ?? dirname(__DIR__, 2);
 require $argv[1] . '/lib/session_store.php';
-final class StoreAssessmentMemory implements SessionHandlerInterface {
+final class StoreAssessmentMemory implements SessionHandlerInterface, SessionIdInterface {
  public function open(string $p,string $n):bool{return true;} public function close():bool{return true;}
  public function read(string $id):string|false{return '';} public function write(string $id,string $data):bool{return true;}
  public function destroy(string $id):bool{return true;} public function gc(int $max):int|false{return 0;}
+ // PHP's defaults: a generated ID, and every ID accepted.
+ public function create_sid():string{return session_create_id();} public function validateId(string $id):bool{return true;}
 }
 session_set_save_handler(new StoreAssessmentMemory());session_start();
 $encode=static function(array $state):string{$_SESSION=$state;$data=session_encode();if(!is_string($data))throw new RuntimeException('Encode failed.');return $data;};

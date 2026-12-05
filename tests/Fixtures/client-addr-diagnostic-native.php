@@ -34,7 +34,7 @@ $config = array('is_web' => false, 'base_path' => $root,
 $allowed_proxy_headers = array_key_exists('allowed', $scenario) ? $scenario['allowed'] : array('HTTP_X_FORWARDED_FOR');
 $_SERVER = $scenario['server'];
 $_SESSION = array('sess_user_id' => 42);
-$database = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$database = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $database->exec('CREATE TABLE poller(id INTEGER, hostname TEXT, disabled TEXT)');
 $database->exec("INSERT INTO poller VALUES(1,'192.0.2.254',''),(2,'203.0.113.5','')");
 $database->exec('CREATE TABLE sessions(id TEXT PRIMARY KEY, remote_addr TEXT, access INTEGER, data TEXT, user_id INTEGER, user_agent TEXT, start_time TEXT, transactions INTEGER)');
@@ -132,7 +132,7 @@ $poller = $remote_agent_authorized_poller_id;
 $sessionResult = cacti_db_session_write('owned-session', 'fixture-session');
 $audit = [];
 if ($scenario['audit'] ?? false) {
-    $database->sqliteCreateFunction('NOW', static fn(): string => '2026-10-05 12:00:00');
+    $database->createFunction('NOW', static fn(): string => '2026-10-05 12:00:00');
     $database->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY,username TEXT,realm INTEGER,enabled TEXT,locked TEXT,lastfail INTEGER,failed_attempts INTEGER); INSERT INTO user_auth VALUES(42,'owned-user',0,'on','',0,0); CREATE TABLE user_log(username TEXT,user_id INTEGER,result INTEGER,ip TEXT,time TEXT)");
     require $root . '/lib/auth.php';
     auth_process_lockout('owned-user', 0);

@@ -169,10 +169,10 @@ final class NativeDevicePresentation
             }
             return $admin;
         }
-        $database = new PDO('sqlite:' . $directory . '/devices.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $database->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
-        $database->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(...$args) => $args === [] ? time() : (strtotime($args[0]) ?: 0));
-        $database->sqliteCreateFunction('FROM_UNIXTIME', static fn($timestamp): string => gmdate('Y-m-d H:i:s', (int) $timestamp), 1);
+        $database = new \Pdo\Sqlite('sqlite:' . $directory . '/devices.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $database->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
+        $database->createFunction('UNIX_TIMESTAMP', static fn(...$args) => $args === [] ? time() : (strtotime($args[0]) ?: 0));
+        $database->createFunction('FROM_UNIXTIME', static fn($timestamp): string => gmdate('Y-m-d H:i:s', (int) $timestamp), 1);
         foreach (self::tables() as $table) {
             if (preg_match('/CREATE TABLE `?' . preg_quote($table, '/') . '`? \((.*?)\) ENGINE=/s', $schema, $match) !== 1) {
                 throw new RuntimeException('Canonical device table missing: ' . $table);

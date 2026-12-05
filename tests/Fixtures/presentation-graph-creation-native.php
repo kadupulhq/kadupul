@@ -42,9 +42,9 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
     $validateWorkers();
     $db = PresentationMutationEvidence::database($root, $directory);
     PresentationMutationEvidence::createCanonicalTables($db, $root, array_values(array_diff(array_merge(PresentationGraphCreationEvidence::tables(), array('user_auth_row_cache')), PresentationMutationEvidence::tables())));
-    $db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(string $value): int => strtotime($value) ?: 0, 1);
+    $db->createFunction('UNIX_TIMESTAMP', static fn(string $value): int => strtotime($value) ?: 0, 1);
     $GLOBALS['nativeGraphCountSql'] = array();
-    $db->sqliteCreateFunction('FROM_UNIXTIME', static function (int $value): string {
+    $db->createFunction('FROM_UNIXTIME', static function (int $value): string {
         // Observe the actual count-query argument at the unchanged cache writer;
         // retain the canonical timestamp result rather than replacing SQL.
         foreach (debug_backtrace(0, 16) as $frame) {

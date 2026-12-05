@@ -33,7 +33,7 @@ $messageDetails = array();
 // SQLite exercises report outcomes and real transaction ownership here.
 // FOR UPDATE lock behavior is separately tested on MySQL/MariaDB by the
 // native placement database contracts, rather than simulated in this fixture.
-$db = new class ('sqlite::memory:') extends PDO {
+$db = new class ('sqlite::memory:') extends \Pdo\Sqlite {
     public function prepare(string $query, array $options = []): PDOStatement|false
     {
         return parent::prepare(preg_replace('/\\s+FOR UPDATE\\b/i', '', $query), $options);
@@ -268,8 +268,8 @@ if (str_starts_with($operation, 'expand-')) {
     if (isset($scenario['grouping'])) {
         $db->prepare('UPDATE graph_tree_items SET host_grouping_type = ? WHERE id = 2')->execute(array($scenario['grouping']));
     }
-    $db->sqliteCreateFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
-    $db->sqliteCreateFunction('REGEXP', static fn($pattern, $subject) => preg_match('~' . str_replace('~', '\\~', $pattern) . '~', $subject), 2);
+    $db->createFunction('IF', static fn($condition, $yes, $no) => $condition ? $yes : $no, 3);
+    $db->createFunction('REGEXP', static fn($pattern, $subject) => preg_match('~' . str_replace('~', '\\~', $pattern) . '~', $subject), 2);
     require $root . '/lib/time.php';
     require $root . '/lib/html.php';
     require $root . '/lib/html_form.php';

@@ -55,15 +55,15 @@ $installerMode = strpos($operation, 'downgrade') === 0 ? Installer::MODE_DOWNGRA
 if ($operation === 'downgrade-string' || $mode === 'memory-string') { $installerMode = (string)$installerMode; }
 if (strpos($operation, 'auto-') === 0 && $mode !== 'fresh') {
     // Match the constructor's preflight state: old version known, mode not set.
-    $property = $reflection->getProperty('old_cacti_version'); if (PHP_VERSION_ID < 80100) { $property->setAccessible(true); }
+    $property = $reflection->getProperty('old_cacti_version');
     $property->setValue($installer, $operation === 'auto-upgrade' ? '1.2.0' : '1.4.0');
 } else {
-    $property = $reflection->getProperty('mode'); if (PHP_VERSION_ID < 80100) { $property->setAccessible(true); } $property->setValue($installer, $mode === 'fresh' ? Installer::MODE_INSTALL : $installerMode);
+    $property = $reflection->getProperty('mode'); $property->setValue($installer, $mode === 'fresh' ? Installer::MODE_INSTALL : $installerMode);
 }
-if ($mode === 'collector-install') { $property = $reflection->getProperty('mode'); $property->setAccessible(true); $property->setValue($installer, Installer::MODE_POLLER); }
-$method = $reflection->getMethod('getPermissions'); if (PHP_VERSION_ID < 80100) { $method->setAccessible(true); }
+if ($mode === 'collector-install') { $property = $reflection->getProperty('mode'); $property->setValue($installer, Installer::MODE_POLLER); }
+$method = $reflection->getMethod('getPermissions');
 $permissions = $method->invoke($installer);
-$method = $reflection->getMethod('install'); if (PHP_VERSION_ID < 80100) { $method->setAccessible(true); }
+$method = $reflection->getMethod('install');
 try { $method->invoke($installer); throw new Exception('install unexpectedly returned'); }
 catch (RuntimeException $error) { $outcome = $error->getMessage(); }
 catch (LogicException $error) { $outcome = $error->getMessage(); }

@@ -55,7 +55,8 @@ final class PluginCompatibilityNativeHarness
                 }
                 $context = stream_context_create(array('http' => array('method' => 'POST', 'content' => '', 'follow_location' => 0, 'ignore_errors' => true, 'timeout' => 5)));
                 $stdout = file_get_contents('http://' . $address . '/plugins.php?mode=install&id=fixture&header=false', false, $context);
-                $headers = $http_response_header;
+                $responseHeaders = http_get_last_response_headers();
+                $headers = $responseHeaders;
                 $status = 0;
             } else {
                 $script = $mode === 'cli' ? '/cli/plugin_manage.php' : ($mode === 'render' ? '/plugins.php' : '/check.php');

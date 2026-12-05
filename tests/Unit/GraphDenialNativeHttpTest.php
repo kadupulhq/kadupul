@@ -61,8 +61,9 @@ final class GraphDenialNativeHttpTest extends TestCase
                 $context = stream_context_create(['http' => ['follow_location' => 0, 'ignore_errors' => true, 'timeout' => 5,
                     'header' => $cookie === null ? '' : 'Cookie: ' . $cookie]]);
                 $body = file_get_contents('http://' . $address . '/cacti/' . $path, false, $context);
+                $responseHeaders = http_get_last_response_headers();
                 self::assertNotFalse($body);
-                return [$body, $http_response_header];
+                return [$body, $responseHeaders];
             };
             [$body, $headers] = $request('graphs.php?' . http_build_query(['action' => $action, 'header' => 'false', 'receipt_label' => "A <label> & 'quoted' \"name\" café"] + ($id === null ? [] : ['id' => $id]) + ($host === null ? [] : ['host_id' => $host])));
             $cookies = array_values(array_filter($headers, static fn(string $value): bool => str_starts_with($value, 'Set-Cookie: PHPSESSID=')));

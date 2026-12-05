@@ -40,7 +40,7 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
     $validateWorkers();
     $db = PresentationMutationEvidence::database($root, $directory);
     PresentationMutationEvidence::createCanonicalTables($db, $root, array_values(array_diff(PresentationSettingsEvidence::tables(), PresentationMutationEvidence::tables())));
-    $db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(?string $value = null): int => $value === null ? time() : (strtotime($value) ?: 0));
+    $db->createFunction('UNIX_TIMESTAMP', static fn(?string $value = null): int => $value === null ? time() : (strtotime($value) ?: 0));
     $insert = static function (string $table, array $row) use ($db): void {
         $cols = array_keys($row);
         $db->prepare('INSERT INTO ' . $table . ' (' . implode(',', $cols) . ') VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ')')->execute(array_values($row));
