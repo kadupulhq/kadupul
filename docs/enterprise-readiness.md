@@ -369,6 +369,13 @@ MariaDB 11.8 and MySQL 8.4 (38 tests, 266 assertions each), including a
 100,000-row conversion, rerun idempotence, unrecognised shapes and a
 lock-timeout failure followed by a successful rerun. The Boost and poller
 database integration tests pass on the same three engines, including the
-carry-forward of refused sources. Installed multi-collector runs, the
-one-million-source load harness and the other CI engines remain release gates.
+carry-forward of refused sources. `BoostApplicationNativeTest` runs the
+unchanged entry points as processes against a `cacti.sql` schema and real
+RRDtool on the same three engines (5 tests, 82 assertions each):
+`bin/console kadupul:boost:run` with forked children, queue mode through a
+real `messenger:consume boost` worker, a run killed mid-write followed by a
+rerun that writes every sample once, and `cli/upgrade_database.php` from
+1.2.41 with a `MEMORY` table and with an unrecognised one. Remote collectors,
+Windows, installed multi-collector runs, the one-million-source load harness
+and the other CI engines remain release gates.
 Rolling the application back does not undo the InnoDB conversion; see the ADR.
