@@ -41,8 +41,7 @@ $worker_data_sources = null;
 /* for releasing lock on SIGNAL */
 $current_lock = false;
 
-global $child, $next_run_time, $archive_table, $current_lock;
-global $boost_run_arch_tables, $boost_worker_workloads;
+global $child, $next_run_time, $archive_table, $current_lock, $boost_run_arch_tables, $boost_worker_workloads;
 
 /** @var array<int, string> Archive tables claimed by this master run. */
 $boost_run_arch_tables = array();
@@ -629,8 +628,7 @@ function boost_claim_archive_prefix(array $tables, bool $windows): array
  */
 function boost_prepare_process_table()
 {
-    global $start_time, $archive_table, $max_run_duration, $run_id;
-    global $boost_run_arch_tables, $boost_worker_workloads, $config;
+    global $start_time, $archive_table, $max_run_duration, $run_id, $boost_run_arch_tables, $boost_worker_workloads, $config;
 
     boost_debug('Parallel Process Setup Begins.');
 

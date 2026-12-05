@@ -123,7 +123,7 @@ package_import.php	8	11
 plugins.php	5	12
 poller.php	6	10
 poller_automation.php	2	9
-poller_boost.php	9	40
+poller_boost.php	9	36
 poller_commands.php	5	12
 poller_dsstats.php	3	10
 poller_maintenance.php	10	20
