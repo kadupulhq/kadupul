@@ -463,3 +463,19 @@ test('logout refuses a foreign destination or unknown reason before creating a f
   });
   expect(result).toEqual([false, false, 0]);
 });
+
+test('hiding the menu stores its state under the page last set by setGraphTabs', async ({ page }) => {
+  await loadLayout(page);
+  const result = await page.evaluate(() => {
+    window.responsiveResizeGraphs = () => {};
+    const errors = [];
+    window.addEventListener('error', event => errors.push(event.message));
+    const stored = {};
+    window.Storages = { localStorage: { set: (key, value) => { stored[key] = value; },
+      get: key => stored[key], isSet: key => key in stored } };
+    setGraphTabs();
+    menuHide(true);
+    return { errors, state: stored['menuState_' + window.location.href] };
+  });
+  expect(result).toEqual({ errors: [], state: 'hidden' });
+});

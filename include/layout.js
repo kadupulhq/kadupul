@@ -191,12 +191,12 @@ function basename(path, suffix) {
 /** getTimestampFromDate - Simple function to convert a MySQL Date
  * to a timestamp */
 function getTimestampFromDate(dateStamp) {
-	if (typeof dateStamp != 'undefined') {
+	if (dateStamp !== undefined) {
 		var dateParts = dateStamp.split(' ');
 		var timeParts = dateParts[1].split(':');
 
 		dateParts = dateParts[0].split('-');
-		var date = new Date(dateParts[0], parseInt(dateParts[1], 10) - 1, dateParts[2], timeParts[0], timeParts[1]);
+		var date = new Date(dateParts[0], Number.parseInt(dateParts[1], 10) - 1, dateParts[2], timeParts[0], timeParts[1]);
 
 		return date.getTime() / 1000;
 	}
@@ -291,11 +291,7 @@ $.fn.textWidth = function(text){
  *  without any wrapping. */
 $.fn.textBoxWidth = function() {
 	var org = $(this);
-	if (org.val()) {
-		var text = encodeURIComponent(org.val());
-	} else {
-		var text = encodeURIComponent(org.text());
-	}
+	const text = encodeURIComponent(org.val() || org.text());
 
 	var html = $('<span style="display:none;white-space:nowrap;position:absolute;width:auto;left:-9999px"></span>').text(text);
 	html.css('font-family', org.css('font-family'));
@@ -488,8 +484,6 @@ $.tablesorter.addParser({
 // Helper function to get text dimensions
 (function($) {
 	$.textMetrics = function(el) {
-		var h = 0, w = 0;
-
 		var div = document.createElement('div');
 		document.body.appendChild(div);
 		$(div).css({
@@ -508,14 +502,14 @@ $.tablesorter.addParser({
 			$(div).css(s, $(el).css(s));
 		});
 
-		var h = $(div).outerHeight();
-		var w = $(div).outerWidth();
+		const height = $(div).outerHeight();
+		const width = $(div).outerWidth();
 
 		$(div).remove();
 
 		var ret = {
-			height: h,
-			width: w
+			height: height,
+			width: width
 		};
 
 		return ret;
@@ -663,61 +657,31 @@ function dqUpdateDeps(snmp_query_id) {
 /** selectAll - This function will select all non-disabled rows
  *  @arg attrib - The Graph Type either graph template, or data query */
 function selectAll(attrib, checked) {
-	if (attrib == 'chk') {
-		if (checked == true) {
-			$('tr[id^="line"]:not(.disabled_row)').each(function(data) {
-				$(this).addClass('selected');
-				$(this).find(':checkbox').prop('checked', true).attr('aria-checked', 'true').attr('data-prev-check', 'true');
-			});
-			disableSelection();
-		} else {
-			$('tr[id^="line"]:not(.disabled_row)').each(function(data) {
-				$(this).removeClass('selected');
-				$(this).find(':checkbox').prop('checked', false).removeAttr('aria-checked').removeAttr('data-prev-check');
-			});
-		}
-	} else if (attrib == 'sg') {
-		if (checked == true) {
-			$('tr[id^="gt_line"]:not(.disabled_row)').each(function(data) {
-				$(this).addClass('selected');
-				$(this).find(':checkbox').prop('checked', true).attr('aria-checked', 'true').attr('data-prev-check', 'true');
-			});
-			disableSelection();
-		} else {
-			$('tr[id^="gt_line"]:not(.disabled_row)').each(function(data) {
-				$(this).removeClass('selected');
-				$(this).find(':checkbox').prop('checked', false).removeAttr('aria-checked').removeAttr('data-prev-check');
-			});
-		}
-	} else if (attrib.startsWith('sg_', 0)) {
-		var attribSplit = attrib.split('_');
-		var dq   = attribSplit[1];
+	let selector;
 
-		if (checked == true) {
-			$('tr[id^="dqline'+dq+'\_"]:not(.disabled_row)').each(function(data) {
-				$(this).addClass('selected');
-				$(this).find(':checkbox').prop('checked', true).attr('aria-checked', 'true').attr('data-prev-check', 'true');
-			});
-			disableSelection();
-		} else {
-			$('tr[id^="dqline'+dq+'\_"]:not(.disabled_row)').each(function(data) {
-				$(this).removeClass('selected');
-				$(this).find(':checkbox').prop('checked', false).removeAttr('aria-checked').removeAttr('data-prev-check');
-			});
-		}
+	if (attrib == 'chk') {
+		selector = 'tr[id^="line"]:not(.disabled_row)';
+	} else if (attrib == 'sg') {
+		selector = 'tr[id^="gt_line"]:not(.disabled_row)';
+	} else if (attrib.startsWith('sg_', 0)) {
+		const dq = attrib.split('_')[1];
+		selector = 'tr[id^="dqline' + dq + '_"]:not(.disabled_row)';
 	} else {
-		if (checked == true) {
-			$('tr[id^="line_'+attrib+'"]:not(.disabled_row)').each(function(data) {
-				$(this).addClass('selected');
-				$(this).find(':checkbox').prop('checked', true).attr('aria-checked', 'true').attr('data-prev-check', 'true');
-			});
-			disableSelection();
-		} else {
-			$('tr[id^="line_'+attrib+'"]:not(.disabled_row)').each(function(data) {
-				$(this).removeClass('selected');
-				$(this).find(':checkbox').prop('checked', false).removeAttr('aria-checked').removeAttr('data-prev-check');
-			});
-		}
+		selector = 'tr[id^="line_' + attrib + '"]:not(.disabled_row)';
+	}
+
+	const rows = $(selector);
+	if (checked) {
+		rows.addClass('selected').find(':checkbox')
+			.prop('checked', true)
+			.attr('aria-checked', 'true')
+			.attr('data-prev-check', 'true');
+		disableSelection();
+	} else {
+		rows.removeClass('selected').find(':checkbox')
+			.prop('checked', false)
+			.removeAttr('aria-checked')
+			.removeAttr('data-prev-check');
 	}
 }
 
@@ -752,20 +716,16 @@ function handleTableNav() {
 
 			event.preventDefault();
 
-			if (typeof url_graph === 'function') {
-				var url_add = url_graph('');
-			} else {
-				var url_add = '';
-			}
+			const urlAdd = typeof url_graph === 'function' ? url_graph('') : '';
 
 			if (data_url) {
 				if (returnTo) {
-					$.get(data_url+url_add+'&header=false', function(data) {
+					$.get(data_url+urlAdd+'&header=false', function(data) {
 						$('#' + returnTo).html(data);
 						applySkin();
 					});
 				} else {
-					document.location = data_url + url_add;
+					document.location = data_url + urlAdd;
 				}
 			}
 		});
@@ -850,7 +810,7 @@ function setupThemeSelectmenus() {
 	$('select.colordropdown').dropcolor();
 
 	$('select').not('.colordropdown').each(function() {
-		if ($(this).prop('multiple') != true) {
+		if (!$(this).prop('multiple')) {
 			$(this).each(function() {
 				$(this).selectmenu({
 					open: function(event, ui) {
@@ -889,7 +849,7 @@ function setupThemeFormControls(width) {
 	// Turn file buttons into jQueryUI buttons
 	$('.import_label').button();
 	$('.import_button').change(function() {
-		text=this.value;
+		const text = this.value;
 		setImportFile(text);
 	});
 	setImportFile(noFileSelected);
@@ -898,7 +858,7 @@ function setupThemeFormControls(width) {
 		$('.import_text').text(fileText);
 	}
 
-	maxWidth = width;
+	window.maxWidth = width;
 
 	setupThemeSelectmenus();
 
@@ -1015,11 +975,12 @@ function applySkin() {
 		items: 'div.cactiTooltipHint, span.cactiTooltipHint, .checkboxSlider',
 		content: function() {
 			var element = $(this);
+			let text;
 
 			if (element.is('div')) {
-				var text = DOMPurify.sanitize($(this).find('span').html());
+				text = DOMPurify.sanitize($(this).find('span').html());
 			} else if (element.is('span') || element.is('a')) {
-				var text = DOMPurify.sanitize($(this).prop('title'));
+				text = DOMPurify.sanitize($(this).prop('title'));
 			}
 
 			return text;
@@ -1102,39 +1063,39 @@ function setupButtonStyle() {
 }
 
 function raiseMessage(title, header, detail, level) {
-	var origErrorReasonTitle    = errorReasonTitle;
-	var origErrorOnPage         = errorOnPage;
-	var origMixedReasonTitle    = mixedReasonTitle;
-	var origMixedOnPage         = mixedOnPage;
-	var origSessionMessageTitle = sessionMessageTitle;
-	var origSessionMessageSave  = sessionMessageSave;
+	var origErrorReasonTitle    = window.errorReasonTitle;
+	var origErrorOnPage         = window.errorOnPage;
+	var origMixedReasonTitle    = window.mixedReasonTitle;
+	var origMixedOnPage         = window.mixedOnPage;
+	var origSessionMessageTitle = window.sessionMessageTitle;
+	var origSessionMessageSave  = window.sessionMessageSave;
 	var origSessionMessage      = sessionMessage;
 
 	sessionMessage.message = detail;
 	sessionMessage.level   = level;
 
 	if (level == MESSAGE_LEVEL_ERROR) {
-		errorReasonTitle  = title;
-		errorOnPage       = header;
+		window.errorReasonTitle  = title;
+		window.errorOnPage       = header;
 	} else if (level == MESSAGE_LEVEL_MIXED) {
-		mixedOnPage       = header;
-		mixedReasonTitle  = title;
+		window.mixedOnPage       = header;
+		window.mixedReasonTitle  = title;
 	} else {
-		sessionMessageTitle = title;
-		sessionMessageSave  = header;
+		window.sessionMessageTitle = title;
+		window.sessionMessageSave  = header;
 	}
 
 	displayMessages();
 
 	if (level == MESSAGE_LEVEL_ERROR) {
-		errorReasonTitle  = origErrorReasonTitle;
-		errorOnPage       = origErrorOnPage;
+		window.errorReasonTitle  = origErrorReasonTitle;
+		window.errorOnPage       = origErrorOnPage;
 	} else if (level == MESSAGE_LEVEL_MIXED) {
-		mixedOnPage      = origMixedOnPage;
-		mixedReasonTitle = origMixedReasonTitle;
+		window.mixedOnPage      = origMixedOnPage;
+		window.mixedReasonTitle = origMixedReasonTitle;
 	} else {
-		sessionMessageTitle = origSessionMessageTitle;
-		sessionMessageSave  = origSessionMessageSave;
+		window.sessionMessageTitle = origSessionMessageTitle;
+		window.sessionMessageSave  = origSessionMessageSave;
 	}
 
 	sessionMessage = origSessionMessage;
@@ -1153,7 +1114,7 @@ function displayMessages() {
 		return;
 	}
 
-	if (typeof sessionMessage.level != 'undefined') {
+	if (sessionMessage.level !== undefined) {
 		if (sessionMessage.level == MESSAGE_LEVEL_ERROR) {
 			title = errorReasonTitle;
 			header = errorOnPage;
@@ -1282,130 +1243,21 @@ function markFilterTDs(child, filterNum) {
 }
 
 function makeFiltersResponsive() {
-	storage = Storages.localStorage;
+	const storage = Storages.localStorage;
+	const filterTables = $('div.cactiTableButton').closest('.cactiTable').not('#dqdebug');
 
-	filterNum = 0;
-
-	if ($('div.cactiTableButton').closest('.cactiTable').not('#dqdebug').find('.filterTable').length) {
-		$('div.cactiTableButton').closest('.cactiTable').not('#dqdebug').each(function() {
-			if ($(this).find('.filterTable').length) {
-				filterHeader = $(this).closest('.cactiTable');
-				id     = filterHeader.attr('id');
-				child  = id+'_child';
-				filterContents = $('#'+child);
-
-				filterHeader.find('.cactiTableTitle, .cactiTableButton').css('cursor', 'pointer');
-
-				if (pageHasHidableColumnsAndProfile()) {
-					if (filterHeader.find('.cactiSwitchConstraints').length == 0) {
-						if (hScroll) {
-							$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'visible' });
-							filterHeader.find('div.cactiTableButton').append('<span class="cactiSwitchConstraintWrapper"><a title="'+tableConstraints+'" class="linkOverDark cactiSwitchConstraints" href="#"><i id="overflow" class="'+iconClass('columns-compress')+'"></i></a></span>');
-						} else {
-							$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'hidden' });
-							filterHeader.find('div.cactiTableButton').append('<span class="cactiSwitchConstraintWrapper"><a title="'+tableConstraints+'" class="linkOverDark cactiSwitchConstraints" href="#"><i id="overflow" class="'+iconClass('columns-expand')+'"></i></a></span>');
-						}
-
-						$('.cactiSwitchConstraints').off('click').on('click', function(event) {
-							event.preventDefault();
-							event.stopPropagation();
-
-							hScroll = !hScroll;
-
-							$.post(urlPath + 'auth_profile.php?tab=general&action=update_data', {
-								__csrf_magic: csrfMagicToken,
-								name: 'enable_hscroll',
-								value: hScroll ? 'on':''
-								}, function() {
-								if (hScroll) {
-									$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'visible' });
-									$('#overflow').removeClass(iconClass('columns-expand')).addClass(iconClass('columns-compress'));
-
-									resetTables();
-								} else {
-									$('#main, .cactiConsoleContentArea').css({ 'overflow-x': 'hidden' });
-									$('#overflow').removeClass(iconClass('columns-compress')).addClass(iconClass('columns-expand'));
-
-									tuneTables();
-								}
-
-							});
-						});
-					}
-				}
-
-				if (filterHeader.find('div.cactiTableButton').find('.cactiFilterAdd').length) {
-					markFilterTDs(child, filterNum);
-
-					$('.cactiFilterAdd').tooltip();
-				}
-
-				if (filterContents.find('#export').length) {
-					title = $('#export').attr('value');
-					filterHeader.find('div.cactiTableButton').append($('<span style="display:none;" class="cactiFilterExport"><i class="'+iconClass('export')+'"></i></span>').attr('title', title));
-
-					$('.cactiFilterExport').off('click').on('click', function(event) {
-						event.stopPropagation();
-						$('#export').trigger('click');
-					}).tooltip();
-				}
-
-				if (filterContents.find('#import').length) {
-					title = $('#import').attr('value');
-					filterHeader.find('div.cactiTableButton').append($('<span style="display:none;" class="cactiFilterImport"><i class="'+iconClass('import')+'"></i></span>').attr('title', title));
-
-					$('.cactiFilterImport').off('click').on('click', function(event) {
-						event.stopPropagation();
-						$('#import').trigger('click');
-					}).tooltip();
-				}
-
-				if (filterContents.find('#clear').length) {
-					if (filterHeader.find('.cactiFilterClear').length == 0) {
-						filterHeader.find('div.cactiTableButton').append('<span title="'+clearFilterTitle+'" style="display:none;" class="cactiFilterClear"><i class="'+iconClass('filter-clear')+'"></i></span>');
-					}
-
-					$('.cactiFilterClear').off('click').on('click', function(event) {
-						event.stopPropagation();
-						$('#clear').trigger('click');
-					}).tooltip();
-				}
-
-				toggleFilterAndIcon(id, child, true);
-
-				filterHeader.find('.cactiTableTitle, .cactiTableButton').off('click').on('click', function() {
-					id     = $(this).closest('.cactiTable').attr('id');
-					child  = id+'_child';
-					toggleFilterAndIcon(id, child, false);
-				});
-
-				if (storage.isSet('filterVisibility')) {
-					state = storage.get('filterVisibility');
-				} else {
-					state = 'visible';
-				}
-
-				if (state == 'hidden') {
-					if (filterHeader.find('.cactiFilterState').length == 0) {
-						filterHeader.find('div.cactiTableButton').append('<span class="cactiFilterState"><i class="'+iconClass('show-section')+'"></i></span>');
-					}
-				} else {
-					if (filterHeader.find('.cactiFilterState').length == 0) {
-						filterHeader.find('div.cactiTableButton').append('<span class="cactiFilterState"><i class="'+iconClass('hide-section')+'"></i></span>');
-					}
-				}
-
-				if (typeof showHideFilter != 'undefined') {
-					$('.cactiFilterState').attr('title', showHideFilter).tooltip();
-				}
-
-				filterNum++;
+	if (filterTables.find('.filterTable').length) {
+		let filterNum = 0;
+		filterTables.each(function() {
+			const filterHeader = $(this).closest('.cactiTable');
+			if (filterHeader.find('.filterTable').length) {
+				setupResponsiveFilterTable(filterHeader, filterNum++, storage);
 			}
 		});
 	} else if ($('#dqdebug').length) {
 		$('#dqdebug').find('div.cactiTableButton').each(function() {
 			if ($(this).find('a').length) {
-				anchors = $('div.cactiTableButton').find('a');
+				const anchors = $('div.cactiTableButton').find('a');
 				anchors.each(function(){
 					$(this).attr('title', $(this).text());
 				});
@@ -1423,14 +1275,108 @@ function makeFiltersResponsive() {
 	}
 }
 
-function toggleFilterAndIcon(id, child, initial) {
-	storage = Storages.localStorage;
+function setupResponsiveFilterTable(filterHeader, filterNum, storage) {
+	const id = filterHeader.attr('id');
+	const child = id + '_child';
+	const filterContents = $('#' + child);
+	const buttons = filterHeader.find('div.cactiTableButton');
 
-	if (storage.isSet('filterVisibility')) {
-		state = storage.get('filterVisibility');
-	} else {
-		state = 'visible';
+	filterHeader.find('.cactiTableTitle, .cactiTableButton').css('cursor', 'pointer');
+	if (pageHasHidableColumnsAndProfile()) {
+		addTableConstraintToggle(filterHeader);
 	}
+	if (buttons.find('.cactiFilterAdd').length) {
+		markFilterTDs(child, filterNum);
+		$('.cactiFilterAdd').tooltip();
+	}
+
+	addFilterActionButtons(filterHeader, filterContents, buttons);
+	toggleFilterAndIcon(id, child, true);
+	filterHeader.find('.cactiTableTitle, .cactiTableButton').off('click').on('click', function() {
+		const currentId = $(this).closest('.cactiTable').attr('id');
+		toggleFilterAndIcon(currentId, currentId + '_child', false);
+	});
+	addFilterVisibilityIndicator(filterHeader, storage);
+}
+
+function addTableConstraintToggle(filterHeader) {
+	if (filterHeader.find('.cactiSwitchConstraints').length) {
+		return;
+	}
+
+	if (window.hScroll) {
+		$('#main, .cactiConsoleContentArea').css({'overflow-x': 'visible'});
+		filterHeader.find('div.cactiTableButton').append('<span class="cactiSwitchConstraintWrapper"><a title="'+tableConstraints+'" class="linkOverDark cactiSwitchConstraints" href="#"><i id="overflow" class="'+iconClass('columns-compress')+'"></i></a></span>');
+	} else {
+		$('#main, .cactiConsoleContentArea').css({'overflow-x': 'hidden'});
+		filterHeader.find('div.cactiTableButton').append('<span class="cactiSwitchConstraintWrapper"><a title="'+tableConstraints+'" class="linkOverDark cactiSwitchConstraints" href="#"><i id="overflow" class="'+iconClass('columns-expand')+'"></i></a></span>');
+	}
+
+	$('.cactiSwitchConstraints').off('click').on('click', function(event) {
+		event.preventDefault();
+		event.stopPropagation();
+		window.hScroll = !window.hScroll;
+
+		$.post(urlPath + 'auth_profile.php?tab=general&action=update_data', {
+			__csrf_magic: csrfMagicToken,
+			name: 'enable_hscroll',
+			value: window.hScroll ? 'on' : ''
+		}, function() {
+			if (window.hScroll) {
+				$('#main, .cactiConsoleContentArea').css({'overflow-x': 'visible'});
+				$('#overflow').removeClass(iconClass('columns-expand')).addClass(iconClass('columns-compress'));
+				resetTables();
+			} else {
+				$('#main, .cactiConsoleContentArea').css({'overflow-x': 'hidden'});
+				$('#overflow').removeClass(iconClass('columns-compress')).addClass(iconClass('columns-expand'));
+				tuneTables();
+			}
+		});
+	});
+}
+
+function addFilterActionButtons(filterHeader, filterContents, buttons) {
+	if (filterContents.find('#export').length) {
+		const title = $('#export').attr('value');
+		buttons.append($('<span style="display:none;" class="cactiFilterExport"><i class="'+iconClass('export')+'"></i></span>').attr('title', title));
+		$('.cactiFilterExport').off('click').on('click', function(event) {
+			event.stopPropagation();
+			$('#export').trigger('click');
+		}).tooltip();
+	}
+	if (filterContents.find('#import').length) {
+		const title = $('#import').attr('value');
+		buttons.append($('<span style="display:none;" class="cactiFilterImport"><i class="'+iconClass('import')+'"></i></span>').attr('title', title));
+		$('.cactiFilterImport').off('click').on('click', function(event) {
+			event.stopPropagation();
+			$('#import').trigger('click');
+		}).tooltip();
+	}
+	if (filterContents.find('#clear').length) {
+		if (!filterHeader.find('.cactiFilterClear').length) {
+			buttons.append('<span title="'+clearFilterTitle+'" style="display:none;" class="cactiFilterClear"><i class="'+iconClass('filter-clear')+'"></i></span>');
+		}
+		$('.cactiFilterClear').off('click').on('click', function(event) {
+			event.stopPropagation();
+			$('#clear').trigger('click');
+		}).tooltip();
+	}
+}
+
+function addFilterVisibilityIndicator(filterHeader, storage) {
+	const state = storage.isSet('filterVisibility') ? storage.get('filterVisibility') : 'visible';
+	if (!filterHeader.find('.cactiFilterState').length) {
+		const icon = state == 'hidden' ? 'show-section' : 'hide-section';
+		filterHeader.find('div.cactiTableButton').append('<span class="cactiFilterState"><i class="'+iconClass(icon)+'"></i></span>');
+	}
+	if (window.showHideFilter !== undefined) {
+		$('.cactiFilterState').attr('title', window.showHideFilter).tooltip();
+	}
+}
+
+function toggleFilterAndIcon(id, child, initial) {
+	const storage = Storages.localStorage;
+	const state = storage.isSet('filterVisibility') ? storage.get('filterVisibility') : 'visible';
 
 	if (initial) {
 		if (state == 'hidden') {
@@ -1453,9 +1399,11 @@ function toggleFilterAndIcon(id, child, initial) {
 }
 
 function setGraphTabs() {
-	page = window.location.href;
+	// menuHide() reads this as a global, as it always has.
+	window.page = window.location.href;
+	const page = window.page;
 
-	if (page.indexOf('graph_view.php') >= 0) {
+	if (page.includes('graph_view.php')) {
 		$('.lefttab').removeClass('selected');
 		$('#tab-graphs').addClass('selected');
 
@@ -1476,7 +1424,7 @@ function setGraphTabs() {
 				if ($(this).hasClass('selected')) {
 					if ($(this).find('img').length) {
 						imageSRC = $(this).find('img').attr('src');
-						if (imageSRC.indexOf('_down') < 0) {
+						if (!imageSRC.includes('_down')) {
 							imageSRC = imageSRC.replace('.gif', '_down.gif');
 							$(this).find('img').attr('src', imageSRC);
 						}
@@ -1484,7 +1432,7 @@ function setGraphTabs() {
 				} else {
 					if ($(this).find('img').length) {
 						imageSRC = $(this).find('img').attr('src');
-						if (imageSRC.indexOf('_down') >= 0) {
+						if (imageSRC.includes('_down')) {
 							imageSRC = imageSRC.replace('_down.gif', '.gif');
 							$(this).find('img').attr('src', imageSRC);
 						}
@@ -1497,21 +1445,18 @@ function setGraphTabs() {
 
 function setupResponsiveMenuAndTabs() {
 	$('.maintabs a.lefttab, .dropdownMenu a, .menuoptions a, #gtabs a.righttab').not('[href^="http"], [href^="https"], [href^="#"], [target="_blank"]').off('click').on('click', function(event) {
-		page = basename($(this).attr('href'));
+		window.page = basename($(this).attr('href'));
+		const page = window.page;
 
 		if (page == 'logout.php' || page == 'auth_changepassword.php') {
 			return;
-		} else if (page == 'index.php' && $(this).attr('href').indexOf('login') >= 0) {
+		} else if (page == 'index.php' && $(this).attr('href').includes('login')) {
 			return;
 		} else {
 			event.preventDefault();
 		}
 
-		if ($('#navigation').length) {
-			var hasNavigation = true;
-		} else {
-			var hasNavigation = false;
-		}
+		const hasNavigation = $('#navigation').length > 0;
 
 		if (hasNavigation && ($(this).hasClass('selected') || (pageName == page && pageName != 'graph_view.php') && pageName != 'link.php')) {
 			handleUserMenu(true);
@@ -1602,11 +1547,9 @@ function responsiveUI(event) {
 
 function getMainWidth() {
 	// Subtract 15px for the scroll bar
-	if ($('#navigation').length && $('#navigation').is(':visible')) {
-		var mainWidth = $('body').outerWidth() - $('#navigation').width() - 15;
-	} else {
-		var mainWidth = $('body').outerWidth() - 15;
-	}
+	const mainWidth = $('#navigation').length && $('#navigation').is(':visible')
+		? $('body').outerWidth() - $('#navigation').width() - 15
+		: $('body').outerWidth() - 15;
 
 	return mainWidth;
 }
@@ -1626,17 +1569,9 @@ function responsiveResizeGraphs(initialize) {
 	var myColumns = $('#columns').val();
 	var isThumb   = $('#thumbnails').is(':checked');
 
-	if ($('.tableRowGraph:first').length) {
-		var graphRow = $('.tableRowGraph:first').width();
-	} else {
-		var graphRow = 0;
-	}
+	var graphRow = $('.tableRowGraph:first').length ? $('.tableRowGraph:first').width() : 0;
 
-	if ($('.graphDrillDown:first').length) {
-		var drillDown = $('.graphDrillDown:first').outerWidth() + 15;
-	} else {
-		var drillDown = 0;
-	}
+	var drillDown = $('.graphDrillDown:first').length ? $('.graphDrillDown:first').outerWidth() + 15 : 0;
 
 	if (myColumns == null) {
 		myColumns = 1;
@@ -1649,12 +1584,12 @@ function responsiveResizeGraphs(initialize) {
 	}
 
 	// Dont resize if nothing changed
-	if (typeof initialize == 'undefined' && (previousMainWidth == null || (previousMainWidth == mainWidth && previousColumns == myColumns))) {
+	if (initialize === undefined && (previousMainWidth == null || (previousMainWidth == mainWidth && previousColumns == myColumns))) {
 		previousMainWidth = mainWidth;
 		return true;
 	}
 
-	var myWidth = parseInt((graphRow - (drillDown * myColumns)) / myColumns);
+	var myWidth = Number.parseInt((graphRow - (drillDown * myColumns)) / myColumns);
 
 	$('.graphimage').each(function() {
 		var graph_id = $(this).attr('graph_id');
@@ -1692,12 +1627,12 @@ function responsiveResizeGraphs(initialize) {
 			ratio = 1;
 		}
 
-		var new_image_width       = parseInt(image_width * ratio)
-		var new_image_height      = parseInt(image_height * ratio)
-		var new_canvas_width      = parseInt(canvas_width  * ratio);
-		var new_canvas_height     = parseInt(canvas_height * ratio);
-		var new_canvas_graph_top  = parseInt(canvas_top  * ratio);
-		var new_canvas_graph_left = parseInt(canvas_left * ratio);
+		var new_image_width       = Number.parseInt(image_width * ratio)
+		var new_image_height      = Number.parseInt(image_height * ratio)
+		var new_canvas_width      = Number.parseInt(canvas_width  * ratio);
+		var new_canvas_height     = Number.parseInt(canvas_height * ratio);
+		var new_canvas_graph_top  = Number.parseInt(canvas_top  * ratio);
+		var new_canvas_graph_left = Number.parseInt(canvas_left * ratio);
 
 		$(this).attr('graph_width', new_canvas_width);
 		$(this).attr('graph_height', new_canvas_height);
@@ -1726,16 +1661,16 @@ function responsiveResizeGraphs(initialize) {
 function resizeTreePanel() {
 	if (theme != 'classic') {
 		var docHeight      = $(window).outerHeight();
-		var navWidth       = $('.cactiTreeNavigationArea').width();
+		var treeNavWidth   = $('.cactiTreeNavigationArea').width();
 		var searchHeight   = $('.cactiTreeSearch').outerHeight();
 		var pageHeadHeight = $('.cactiPageHead').outerHeight();
 		var breadCrHeight  = $('.breadCrumbBar').outerHeight();
 		var pageBottomHeight = $('.cactiPageBottom').outerHeight();
 		//console.log('----------------------');
 
-		var jsTreeHeight  = Math.max.apply(Math, $('#jstree').children(':visible').map(function() {
+		var jsTreeHeight  = $('#jstree').children(':visible').map(function() {
 			return $(this).outerHeight();
-		}).get());
+		}).get().reduce((maxHeight, height) => Math.max(maxHeight, height), -Infinity);
 
 		var treeAreaHeight = docHeight - pageHeadHeight - breadCrHeight - searchHeight - pageBottomHeight;
 		//console.log('docHeight:' + docHeight);
@@ -1749,9 +1684,9 @@ function resizeTreePanel() {
 		$('#jstree').height(jsTreeHeight + 30);
 		$('.cactiTreeNavigationArea').height(treeAreaHeight+searchHeight);
 
-		var visWidth = Math.max.apply(Math, $('#jstree').children(':visible').map(function() {
+		var visWidth = $('#jstree').children(':visible').map(function() {
 			return $(this).width();
-		}).get());
+		}).get().reduce((maxWidth, width) => Math.max(maxWidth, width), -Infinity);
 
 		if (visWidth < 0) {
 			$('.cactiTreeNavigationArea').css('width', 0);
@@ -1765,13 +1700,13 @@ function resizeTreePanel() {
 			$('.cactiTreeNavigationArea').css('width', maxTreeWidth);
 			$('.cactiGraphContentArea').css('margin-left', maxTreeWidth+5);
 			$('.cactiTreeNavigationArea').css('overflow-x', 'auto');
-		} else if (visWidth > navWidth) {
+		} else if (visWidth > treeNavWidth) {
 			$('.cactiTreeNavigationArea').css('width', visWidth);
 			$('.cactiGraphContentArea').css('margin-left', visWidth+5);
 			$('.cactiTreeNavigationArea').css('overflow-x', 'auto');
 		} else {
-			$('.cactiTreeNavigationArea').css('width', navWidth);
-			$('.cactiGraphContentArea').css('margin-left', navWidth+5);
+			$('.cactiTreeNavigationArea').css('width', treeNavWidth);
+			$('.cactiGraphContentArea').css('margin-left', treeNavWidth+5);
 			$('.cactiTreeNavigationArea').css('overflow-x', '');
 		}
 	}
@@ -1809,7 +1744,7 @@ function tuneTables() {
 }
 
 function pageHasHidableColumnsAndProfile() {
-	if (typeof userSettings != 'undefined' && userSettings && $(document).find('th').length) {
+	if (window.userSettings !== undefined && window.userSettings && $(document).find('th').length) {
 		return true;
 	}
 
@@ -1904,7 +1839,6 @@ function tuneTable(object, width) {
 			// and See which need to be hidden
 			if (!calculatedColumns.includes($(this).index())) {
 				var columnWidth = $.textMetrics(this).width + calculatedPadding;
-				var name = $(this).find('div.sortinfo').attr('sort-column');
 
 				if (debug) {
 					console.log(
@@ -1947,7 +1881,6 @@ function tuneTable(object, width) {
 			if (!calculatedColumns.includes($(this).index())) {
 				if ($(this).is(':hidden') && stopExpand == false) {
 					var columnWidth = $.textMetrics(this).width + calculatedPadding;
-					var name = $(this).find('div.sortinfo').attr('sort-column');
 
 					if (allSeenWidth + columnWidth < tableWidth) {
 						$(this).show();
@@ -2168,7 +2101,7 @@ function menuHide(store) {
 	var storage = Storages.localStorage;
 
 	var myClass = '';
-    var curMargin = parseInt($('#navigation_right').css('margin-left'));
+    var curMargin = Number.parseInt($('#navigation_right').css('margin-left'));
 
 	if ($('.cactiTreeNavigationArea').length) {
 		myClass = '.cactiTreeNavigationArea';
@@ -2200,7 +2133,7 @@ function menuHide(store) {
 	}
 
 	if (store) {
-		storage.set('menuState_' + page, 'hidden');
+		storage.set('menuState_' + window.page, 'hidden');
 	}
 }
 
@@ -2285,16 +2218,16 @@ function loadTopTab(href, id, force) {
 					var htmlTitle   = matches[1];
 					var breadCrumbs = htmlObject.find('#breadcrumbs').html();
 					var parts       = html.split('</title>');
-					var html        = parts[1];
+					var pageHtml    = parts[1];
 
-					checkForRedirects(html, href);
+					checkForRedirects(pageHtml, href);
 
 					$('title').text(htmlTitle);
 					if (breadCrumbs !== undefined) {
 						$('#breadcrumbs').html(DOMPurify.sanitize(breadCrumbs));
 					}
 					$('div[class^="ui-"]').remove();
-					$('#cactiContent').replaceWith(html);
+					$('#cactiContent').replaceWith(pageHtml);
 
 					myTitle = htmlTitle;
 					myHref  = cleanHeader(href);
@@ -2346,23 +2279,27 @@ function loadTopTab(href, id, force) {
 			}
 		);
 
-		/* update menu selection */
-		if ($('#'+id).hasClass('lefttab')) {
-			$('.lefttab').removeClass('selected');
-			$('.submenuoptions').find('.selected').removeClass('selected');
-			$('#'+id).addClass('selected');
-			hideTabId = id.substring(0, id.length-9);
-			if (hideTabId) {
-				$('#'+hideTabId).addClass('selected');
-			}
-		} else if ($('#'+id).parents('.submenuoptions').length > 0) {
-			$('#'+id).parents('.submenuoptions').find('.selected').removeClass('selected');
-			$('#'+id).addClass('selected');
-		}
+		updateTopTabSelection(id);
 
 		return true;
 	} else {
 		return false;
+	}
+}
+
+function updateTopTabSelection(id) {
+	const selectedTab = $('#' + id);
+	if (selectedTab.hasClass('lefttab')) {
+		$('.lefttab').removeClass('selected');
+		$('.submenuoptions').find('.selected').removeClass('selected');
+		selectedTab.addClass('selected');
+		const hideTabId = id.substring(0, id.length - 9);
+		if (hideTabId) {
+			$('#' + hideTabId).addClass('selected');
+		}
+	} else if (selectedTab.parents('.submenuoptions').length > 0) {
+		selectedTab.parents('.submenuoptions').find('.selected').removeClass('selected');
+		selectedTab.addClass('selected');
 	}
 }
 
@@ -2456,6 +2393,33 @@ function navigateToSymfonySites(href) {
 	return true;
 }
 
+function selectMenuForHref(href) {
+	const hrefParts = href.split('?');
+	pageName = basename(hrefParts[0]);
+	if (pageName == '') {
+		return;
+	}
+
+	const menu = $('#menu');
+	if (pageName == 'host.php') {
+		menu.find('.pic').removeClass('selected');
+		const selector = href.indexOf('create') >= 0
+			? "a[href='" + escapeString(href) + "']"
+			: "a[href$='host.php']";
+		menu.find(selector).addClass('selected');
+	} else if (menu.find("a[href^='" + escapeString(href) + "']").length > 0) {
+		menu.find('.pic').removeClass('selected');
+		menu.find("a[href^='" + escapeString(href) + "']").addClass('selected');
+	} else if (menu.find("a[href*='/" + pageName + "']").length > 0) {
+		menu.find('.pic').removeClass('selected');
+		menu.find("a[href*='/" + pageName + "']").addClass('selected');
+	}
+
+	if (pageName == 'graph_templates_items.php' || pageName == 'graph_templates_inputs.php') {
+		menu.find('a[href*="graph_templates.php"]').addClass('selected');
+	}
+}
+
 function loadPage(href, force, post) {
 	statePushed = false;
 	cont = false;
@@ -2493,11 +2457,11 @@ function loadPage(href, force, post) {
 				if (matches != null) {
 					var htmlTitle   = matches[1];
 					var breadCrumbs = htmlObject.find('#breadcrumbs').html();
-					var html        = htmlObject.find('#main').html();
+					var pageHtml    = htmlObject.find('#main').html();
 					var jstree		= htmlObject.find('.cactiTreeNavigationArea').html();
 
-					checkForRedirects(html, returnHref);
-					if(typeof jstree !== 'undefined' && $('.cactiTreeNavigationArea').length !== 0) {
+					checkForRedirects(pageHtml, returnHref);
+					if (jstree !== undefined && $('.cactiTreeNavigationArea').length !== 0) {
 						$('.cactiTreeNavigationArea').html(jstree);
 					}
 					$('#main').empty().hide();
@@ -2506,7 +2470,7 @@ function loadPage(href, force, post) {
 						$('#breadcrumbs').html(DOMPurify.sanitize(breadCrumbs));
 					}
 					$('div[class^="ui-"]').remove();
-					$('#main').html(html);
+					$('#main').html(pageHtml);
 
 					myTitle = htmlTitle;
 					myHref  = cleanHeader(href);
@@ -2527,31 +2491,7 @@ function loadPage(href, force, post) {
 					}
 				}
 
-				var hrefParts = href.split('?');
-				pageName = basename(hrefParts[0]);
-
-				if (pageName != '') {
-					// Workaround for Create Device
-					if (pageName == 'host.php') {
-						if (href.indexOf('create') >= 0) {
-							$('#menu').find('.pic').removeClass('selected');
-							$('#menu').find("a[href='"+escapeString(href)+"']").addClass('selected');
-						} else {
-							$('#menu').find('.pic').removeClass('selected');
-							$('#menu').find("a[href$='host.php']").addClass('selected');
-						}
-					} else if ($('#menu').find("a[href^='"+escapeString(href)+"']").length > 0) {
-						$('#menu').find('.pic').removeClass('selected');
-						$('#menu').find("a[href^='"+escapeString(href)+"']").addClass('selected');
-					} else if ($('#menu').find("a[href*='/"+pageName+"']").length > 0) {
-						$('#menu').find('.pic').removeClass('selected');
-						$('#menu').find("a[href*='/"+pageName+"']").addClass('selected');
-					}
-
-					if (pageName == 'graph_templates_items.php' || pageName == 'graph_templates_inputs.php') {
-						$('#menu').find('a[href*="graph_templates.php"]').addClass('selected');
-					}
-				}
+				selectMenuForHref(href);
 
 				applySkin();
 
@@ -2671,7 +2611,7 @@ function loadPageNoHeader(href, scroll, force) {
 
 					var htmlTitle   = matches[1];
 					var breadCrumbs = htmlObject.filter('#breadcrumbs').html();
-					var html        = htmlObject.filter('#main').html();
+					var pageHtml    = htmlObject.filter('#main').html();
 
 					$('#main').empty().hide();
 					$('title').text(htmlTitle);
@@ -2679,7 +2619,7 @@ function loadPageNoHeader(href, scroll, force) {
 						$('#breadcrumbs').html(DOMPurify.sanitize(breadCrumbs));
 					}
 					$('div[class^="ui-"]').remove();
-					$('#main').html(html);
+					$('#main').html(pageHtml);
 
 					myTitle = htmlTitle;
 					myHref  = cleanHeader(href);
@@ -2692,31 +2632,7 @@ function loadPageNoHeader(href, scroll, force) {
 					$('div[class^="ui-"]').remove();
 					$('#main').html(html);
 
-					var hrefParts = href.split('?');
-					pageName = basename(hrefParts[0]);
-
-					if (pageName != '') {
-						// Workaround for Create Device
-						if (pageName == 'host.php') {
-							if (href.indexOf('create') >= 0) {
-								$('#menu').find('.pic').removeClass('selected');
-								$('#menu').find("a[href='"+escapeString(href)+"']").addClass('selected');
-							} else {
-								$('#menu').find('.pic').removeClass('selected');
-								$('#menu').find("a[href$='host.php']").addClass('selected');
-							}
-						} else if ($('#menu').find("a[href^='"+escapeString(href)+"']").length > 0) {
-							$('#menu').find('.pic').removeClass('selected');
-							$('#menu').find("a[href^='"+escapeString(href)+"']").addClass('selected');
-						} else if ($('#menu').find("a[href*='/"+pageName+"']").length > 0) {
-							$('#menu').find('.pic').removeClass('selected');
-							$('#menu').find("a[href*='/"+pageName+"']").addClass('selected');
-						}
-
-						if (pageName == 'graph_templates_items.php' || pageName == 'graph_templates_inputs.php') {
-							$('#menu').find('a[href*="graph_templates.php"]').addClass('selected');
-						}
-					}
+					selectMenuForHref(href);
 
 					applySkin();
 
@@ -2749,79 +2665,78 @@ function getPresentHTTPError(data) {
 }
 
 function getPresentHTTPErrorOrRedirect(data, url) {
-	if (typeof data.status != 'undefined') {
-		var errorStr  = data.status;
-		var errorSub  = data.statusText;
-		var errorText = errorReasonUnexpected;
-		var found     = false;
-
-		if (typeof data.responseText != 'undefined') {
-			var dataText = data.responseText;
-
-			var title_match = dataText.match(/<title>(.*?)<\/title>/);
-			var head_match  = dataText.match(/<h1>(.*?)<\/h1>/);
-			var para_match  = dataText.match(/<p>(.*?)<\/p>/);
-
-			if (title_match != null) {
-				var errorSub = title_match[1];
-				found = true;
-			}
-
-			if (head_match != null) {
-				var errorSub = head_match[1];
-				found = true;
-			}
-
-			if (para_match != null) {
-				var errorText = para_match[1];
-				found = true;
-			}
-
-			if (!found && dataText != '') {
-				var errorText = dataText;
-			}
-
-			var returnStr = '<div id="httperror" style="display:none">' +
-				'<h4>' + errorOnPage + '</h4><hr>' +
-				'<div style="padding-bottom: 5px;"><div style="display:table-cell;width:75px"><b>' + errorNumberPrefix + '</b></div> ' +
-				'<div style="display:table-cell"> ' + errorStr + ' ' + errorSub + '</div></div>' +
-				'<div><div style="display:table-cell;width:75px"><b>'  + errorReasonPrefix + '</b></div> ' +
-				'<div style="display:table-cell"> ' + errorText + '</div></div>' +
-				'</div></div>';
-
-			var messageWidth = $(window).width();
-			if (messageWidth > 400) {
-				messageWidth = 400;
-			} else {
-				messageWidth -= 50;
-			}
-
-			$('#httperror').remove();
-			$('body').append(DOMPurify.sanitize(returnStr));
-			$('#httperror').dialog({
-				resizable: false,
-				height: 'auto',
-				width: messageWidth,
-				title: errorReasonTitle,
-				buttons: {
-					Ok: function() {
-						$(this).dialog('close');
-					}
-				}
-			});
-		}
+	if (data.status !== undefined && data.responseText !== undefined) {
+		showHTTPErrorDialog(data);
 	}
 
-	if (typeof url != 'undefined') {
-		if (data.status >= 500) {
-			// Let the HTTP Error stick log an error
-			$.get(urlPath + 'help.php?page=' + encodeURIComponent(url) + '&error=' + data.status);
-		} else if (data.status >= 400) {
-			// Let the HTTP Error stick
-		} else if (data.statusText != 'abort') {
-			$.ajaxQ.abortAll();
-			document.location = safeLocation(stripHeaderSuppression(url));
+	if (url !== undefined) {
+		handleHTTPErrorNavigation(data, url);
+	}
+}
+
+function showHTTPErrorDialog(response) {
+	const dataText = response.responseText;
+	const titleMatch = dataText.match(/<title>(.*?)<\/title>/);
+	const headingMatch = dataText.match(/<h1>(.*?)<\/h1>/);
+	const paragraphMatch = dataText.match(/<p>(.*?)<\/p>/);
+	let errorSub = response.statusText;
+	let errorText = errorReasonUnexpected;
+	let found = false;
+
+	if (titleMatch !== null) {
+		errorSub = titleMatch[1];
+		found = true;
+	}
+	if (headingMatch !== null) {
+		errorSub = headingMatch[1];
+		found = true;
+	}
+	if (paragraphMatch !== null) {
+		errorText = paragraphMatch[1];
+		found = true;
+	}
+	if (!found && dataText !== '') {
+		errorText = dataText;
+	}
+
+	const markup = '<div id="httperror" style="display:none">' +
+		'<h4>' + errorOnPage + '</h4><hr>' +
+		'<div style="padding-bottom: 5px;"><div style="display:table-cell;width:75px"><b>' + errorNumberPrefix + '</b></div> ' +
+		'<div style="display:table-cell"> ' + response.status + ' ' + errorSub + '</div></div>' +
+		'<div><div style="display:table-cell;width:75px"><b>'  + errorReasonPrefix + '</b></div> ' +
+		'<div style="display:table-cell"> ' + errorText + '</div></div>' +
+		'</div></div>';
+	let messageWidth = $(window).width();
+	if (messageWidth > 400) {
+		messageWidth = 400;
+	} else {
+		messageWidth -= 50;
+	}
+
+	$('#httperror').remove();
+	$('body').append(DOMPurify.sanitize(markup));
+	$('#httperror').dialog({
+		resizable: false,
+		height: 'auto',
+		width: messageWidth,
+		title: errorReasonTitle,
+		buttons: {
+			Ok: function() {
+				$(this).dialog('close');
+			}
 		}
+	});
+}
+
+function handleHTTPErrorNavigation(response, url) {
+	if (response.status >= 500) {
+		// Let the HTTP Error stick log an error
+		$.get(urlPath + 'help.php?page=' + encodeURIComponent(url) + '&error=' + response.status);
+	} else if (response.status >= 400) {
+		// Let the HTTP Error stick
+	} else if (response.statusText != 'abort') {
+		$.ajaxQ.abortAll();
+		document.location = safeLocation(stripHeaderSuppression(url));
 	}
 }
 
@@ -2878,11 +2793,11 @@ function checkFormStatus(href, type, scroll_or_id) {
 			var formID     = $(this).attr('id');
 			var submitData = $(this).serializeForm();
 
-			if (typeof formArray != 'undefined' && typeof formArray[formID] != 'undefined') {
+			if (formArray !== undefined && formArray[formID] !== undefined) {
 				var formData   = formArray[formID];
 
 				$.each(submitData, function(index, value) {
-					if (typeof formData[index] != 'undefined') {
+					if (formData[index] !== undefined) {
 						if (formData[index] != value) {
 							if (index == 'settings_sendmail_path' || index == 'rrd_archive' || index == '__csrf_magicSubmit' || index == '__csrf_magic' || index == 'settings_smtp_password' || index == 'settings_smtp_password_confirm') {
 								// Ignore this entry
@@ -3075,40 +2990,35 @@ function setupBreadcrumbs() {
  *  load.  It includes the 'initial' boolean to initialize the page */
 function saveTableWidths(initial) {
 	// We will save columns widths persistently
-	var storage = Storages.localStorage;
-	var key;
+	const storage = Storages.localStorage;
 
 	// Initialize table width on the page
-	$('.cactiTable').each(function(data) {
-		var key    = $(this).attr('id');
+	$('.cactiTable').each(function() {
+		const key = $(this).attr('id');
 
-		if (storage.isSet(key)) {
-			var sizes = storage.get(key);
-		} else {
-			var sizes = new Array();
-		}
+		let sizes = storage.isSet(key) ? storage.get(key) : [];
+		let items = sizes || [];
 
-		var items  = sizes ? sizes: new Array();
-		var width  = $(document).width();
+		const width = $(document).width();
 
 		// if the table width changes, reset the columns
 		if (key !== undefined && sizes == undefined) {
 			storage.remove(key);
 
-			var sizes = new Array();
-			var items = new Array();
+			sizes = [];
+			items = [];
 		} else if (key !== undefined && initial) {
 			if (items.length > 0) {
 				if (items[0] + 18 < width) {
 					storage.remove(key);
 
-					var sizes = new Array();
-					var items = new Array();
+					sizes = [];
+					items = [];
 				}
 			}
 		}
 
-		var i = 1;
+		let i = 1;
 
 		items[0] = width;
 		sizes[0] = width;
@@ -3267,11 +3177,11 @@ function submitLogout(action) {
  *  logging out the user, but can be used for simply refreshing the page as in the
  *  case of the Graphs page. */
 function setupPageTimeout() {
-	if (typeof myRefresh != 'undefined') {
+	if (myRefresh !== undefined) {
 		clearTimeout(myRefresh);
 	}
 
-	if (typeof refreshMSeconds != 'undefined') {
+	if (window.refreshMSeconds !== undefined) {
 		myRefresh = setTimeout(function() {
 			if (refreshIsLogout) {
 				submitLogout('timeout');
@@ -3300,7 +3210,7 @@ function setupPageTimeout() {
 					}
 				);
 			}
-		}, refreshMSeconds);
+		}, window.refreshMSeconds);
 	}
 }
 
@@ -3325,7 +3235,7 @@ function setTitleAndHref() {
 }
 
 function clearAllTimeouts() {
-	if (typeof installTimer != 'undefined') {
+	if (window.installTimer !== undefined) {
 		return true;
 	}
 
@@ -3445,10 +3355,10 @@ function setupEllipsis() {
 			/* re-position */
 			var position = $(this).position();
 
-			if (position.left - parseInt(submenu.outerWidth()) < 0) {
+			if (position.left - Number.parseInt(submenu.outerWidth()) < 0) {
 				submenu.css({'left': 0}).slideDown(120);
 			} else {
-				submenu.css({'left': position.left - parseInt(submenu.outerWidth()) + parseInt($(this).outerWidth())}).slideDown(120);
+				submenu.css({'left': position.left - Number.parseInt(submenu.outerWidth()) + Number.parseInt($(this).outerWidth())}).slideDown(120);
 			}
 		} else {
 			submenu.slideUp(120);
@@ -3602,7 +3512,7 @@ function tabsWrapping() {
 }
 
 /* Graph related javascript functions */
-if (typeof urlPath == 'undefined') {
+if (urlPath === undefined) {
 	var urlPath = '';
 }
 
@@ -3614,28 +3524,28 @@ function checkForLogout(data) {
 }
 
 function checkForRedirects(data, href) {
-	if (typeof data == 'undefined') {
+	if (data === undefined) {
 		return true;
 	} else if (typeof data == 'object') {
 		return true;
-	} else if (data.indexOf('cactiLoginSuspend') >= 0) {
+	} else if (data.includes('cactiLoginSuspend')) {
 		$.ajaxQ.abortAll();
 		submitLogout('disabled');
-	} else if (data.indexOf('cactiRemoteState') >= 0) {
+	} else if (data.includes('cactiRemoteState')) {
 		$.ajaxQ.abortAll();
 		submitLogout('remote');
-	} else if (data.indexOf('cactiPermissionDenied') >= 0) {
+	} else if (data.includes('cactiPermissionDenied')) {
 		$.ajaxQ.abortAll();
 		document.location = urlPath + 'permission_denied.php';
-	} else if (data.indexOf('cactiRedirect') >= 0) {
-		if (typeof href == 'undefined' || href == null) {
+	} else if (data.includes('cactiRedirect')) {
+		if (href === undefined || href == null) {
 			$.ajaxQ.abortAll();
 			document.location = stripHeaderSuppression(document.location.href);
 		} else {
 			$.ajaxQ.abortAll();
 			document.location = safeLocation(stripHeaderSuppression(href));
 		}
-	} else if (data.indexOf('cactiLoginLogo') >= 0) {
+	} else if (data.includes('cactiLoginLogo')) {
 		$.ajaxQ.abortAll();
 		submitLogout('timeout');
 	}
@@ -3666,8 +3576,8 @@ function clearGraphFilter() {
 }
 
 function closeDateFilters() {
-	date1Open = false;
-	date2Open = false;
+	window.date1Open = false;
+	window.date2Open = false;
 
 	$('#date1').datetimepicker('hide');
 	$('#date2').datetimepicker('hide');
@@ -3705,7 +3615,7 @@ function applyGraphFilter() {
 
 	var href = appendHeaderSuppression(graphPage+'?action='+pageAction +
 		'&rfilter=' + base64_encode($('#rfilter').val()) +
-		(typeof $('#host_id').val() != 'undefined' ? '&host_id=' + $('#host_id').val():'') +
+		($('#host_id').val() !== undefined ? '&host_id=' + $('#host_id').val():'') +
 		'&columns=' + $('#columns').val() +
 		'&graphs='  + $('#graphs').val() +
 		'&graph_template_id=' + $('#graph_template_id').val() +
@@ -3716,7 +3626,7 @@ function applyGraphFilter() {
 	var urlParams = new URLSearchParams(urlParts[1]);
 
 	urlParams.set('rfilter', base64_encode($('#rfilter').val()));
-	if (typeof $('#host_id').val() != 'undefined') {
+	if ($('#host_id').val() !== undefined) {
 		urlParams.set('host_id', $('#host_id').val());
 	}
 	myHref = urlParts[0]+ '?' + urlParams.toString();
@@ -3750,9 +3660,9 @@ function cleanHeader(href) {
 }
 
 function pushState(myTitle, myHref) {
-	if (myHref.indexOf('nostate') < 0) {
+	if (!myHref.includes('nostate')) {
 		if (statePushed == false) {
-			if (typeof window.history.pushState != 'undefined') {
+			if (window.history.pushState !== undefined) {
 				var myObject = { Page: myTitle, Url: cleanHeader(myHref) };
 				window.history.pushState(myObject, myObject.Page, myObject.Url);
 			}
@@ -4018,15 +3928,15 @@ function redrawGraph(graph_id) {
 
 	$.getJSON(url)
 		.done(function(data) {
-			if (typeof data.status == 'undefined') {
+			if (data.status === undefined) {
 				if (myWidth < data.image_width) {
 					ratio=myWidth/data.image_width;
-					data.image_width  = parseInt(data.image_width  * ratio);
-					data.image_height = parseInt(data.image_height * ratio);
-					data.graph_width  = parseInt(data.graph_width  * ratio);
-					data.graph_height = parseInt(data.graph_height * ratio);
-					data.graph_top    = parseInt(data.graph_top  * ratio);
-					data.graph_left   = parseInt(data.graph_left * ratio);
+					data.image_width  = Number.parseInt(data.image_width  * ratio);
+					data.image_height = Number.parseInt(data.image_height * ratio);
+					data.graph_width  = Number.parseInt(data.graph_width  * ratio);
+					data.graph_height = Number.parseInt(data.graph_height * ratio);
+					data.graph_top    = Number.parseInt(data.graph_top  * ratio);
+					data.graph_left   = Number.parseInt(data.graph_left * ratio);
 				}
 
 				$('#wrapper_'+data.local_graph_id).empty().append(buildGraphImage(data));
@@ -4037,7 +3947,6 @@ function redrawGraph(graph_id) {
 					serverTimeOffset : timeOffset
 				});
 
-				data = undefined;
 			} else {
 				getPresentHTTPError(data);
 			}
@@ -4049,7 +3958,7 @@ function redrawGraph(graph_id) {
 }
 
 function initializeGraphs(disable_cache) {
-	disable_cache = (typeof disable_cache == 'undefined') ? false : true;
+	disable_cache = disable_cache !== undefined;
 
 	$.ajaxQ.abortAll();
 
@@ -4170,12 +4079,12 @@ function initializeGraphs(disable_cache) {
 				if (myWidth < data.image_width) {
 					ratio = myWidth/data.image_width;
 
-					data.image_width  = parseInt(data.image_width  * ratio);
-					data.image_height = parseInt(data.image_height * ratio);
-					data.graph_width  = parseInt(data.graph_width  * ratio);
-					data.graph_height = parseInt(data.graph_height * ratio);
-					data.graph_top    = parseInt(data.graph_top  * ratio);
-					data.graph_left   = parseInt(data.graph_left * ratio);
+					data.image_width  = Number.parseInt(data.image_width  * ratio);
+					data.image_height = Number.parseInt(data.image_height * ratio);
+					data.graph_width  = Number.parseInt(data.graph_width  * ratio);
+					data.graph_height = Number.parseInt(data.graph_height * ratio);
+					data.graph_top    = Number.parseInt(data.graph_top  * ratio);
+					data.graph_left   = Number.parseInt(data.graph_left * ratio);
 				}
 
 				var wrapper_id = '#wrapper_'+data.local_graph_id;
@@ -4197,15 +4106,14 @@ function initializeGraphs(disable_cache) {
 					serverTimeOffset : timeOffset
 				});
 
-				if (typeof realtimeArray != 'undefined') {
-					realtimeArray[data.local_graph_id] = false;
+				if (window.realtimeArray !== undefined) {
+					window.realtimeArray[data.local_graph_id] = false;
 				}
 
 				if (!--numGraphs) {
 					responsiveResizeGraphs();
 				}
 
-				data = undefined;
 			})
 			.fail(function(data) {
 				getPresentHTTPErrorOrRedirect(data, error_url);
