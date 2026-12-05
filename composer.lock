@@ -4979,16 +4979,16 @@
         },
         {
             "name": "symfony/scheduler",
-            "version": "v7.4.17",
+            "version": "v7.4.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/scheduler.git",
-                "reference": "a15e4b3c02dcb87b98d3dbccad63789dead5afd4"
+                "reference": "f5fcb561c328c8bd8178a8e033f3a0359094a8fb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/scheduler/zipball/a15e4b3c02dcb87b98d3dbccad63789dead5afd4",
-                "reference": "a15e4b3c02dcb87b98d3dbccad63789dead5afd4",
+                "url": "https://api.github.com/repos/symfony/scheduler/zipball/f5fcb561c328c8bd8178a8e033f3a0359094a8fb",
+                "reference": "f5fcb561c328c8bd8178a8e033f3a0359094a8fb",
                 "shasum": ""
             },
             "require": {
@@ -5040,7 +5040,7 @@
                 "scheduler"
             ],
             "support": {
-                "source": "https://github.com/symfony/scheduler/tree/v7.4.17"
+                "source": "https://github.com/symfony/scheduler/tree/v7.4.24"
             },
             "funding": [
                 {
@@ -5060,7 +5060,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-21T17:40:08+00:00"
+            "time": "2026-11-23T08:58:40+00:00"
         },
         {
             "name": "symfony/security-bundle",
