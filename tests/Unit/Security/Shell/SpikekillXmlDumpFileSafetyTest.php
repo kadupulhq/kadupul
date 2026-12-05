@@ -90,7 +90,6 @@ function invoke_spikekill_xmldump_private(string $method, array $args)
     $reflection = new ReflectionClass('spikekill');
     $instance   = $reflection->newInstanceWithoutConstructor();
     $m          = $reflection->getMethod($method);
-    $m->setAccessible(true);
 
     return $m->invokeArgs($instance, $args);
 }
@@ -249,16 +248,13 @@ function spikekill_xmldump_create_rrd_from_xml($xmlfile, $rrdfile, $stat, $rrdfi
     }
 
     $rrdfile_stat_prop = $reflection->getProperty('rrdfile_stat');
-    $rrdfile_stat_prop->setAccessible(true);
     $rrdfile_stat_prop->setValue($instance, $rrdfile_stat === 'auto' ? lstat($rrdfile) : $rrdfile_stat);
 
     $m = $reflection->getMethod('createRRDFileFromXML');
-    $m->setAccessible(true);
 
     $ok = $m->invokeArgs($instance, [$xmlfile, $rrdfile, $stat]);
 
     $strout_prop = $reflection->getProperty('strout');
-    $strout_prop->setAccessible(true);
 
     return array('ok' => $ok, 'strout' => $strout_prop->getValue($instance));
 }
