@@ -19,7 +19,7 @@ function context(allow = true) {
     href: 'https://example.test/kadupul/host.php', origin: 'https://example.test',
     assign: value => locations.push(value),
   } } };
-  runInNewContext(['navigateToSymfonySites', 'loadPage', 'loadPageNoHeader'].map(implementation).join('\n'), scope);
+  runInNewContext(['navigateToSymfonySites', 'selectMenuForHref', 'loadPage', 'loadPageNoHeader'].map(implementation).join('\n'), scope);
   return { scope, locations };
 }
 
