@@ -378,7 +378,8 @@ label {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.iconWrapper {
+	.iconWrapper, .checkboxSlider, .radioSlider, .checkboxSlider:before, .radioSlider:before {
+		-webkit-transition: none;
 		transition: none;
 	}
 }
@@ -2490,8 +2491,8 @@ tr#realtime td:first-child {
 	background: -webkit-linear-gradient(top,  #45484d 0%,#000000 100%);
 	background: -o-linear-gradient(top,  #45484d 0%,#000000 100%);
 	background: -ms-linear-gradient(top,  #45484d 0%,#000000 100%);
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .checkboxSlider:before {
@@ -2506,8 +2507,8 @@ tr#realtime td:first-child {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:disabled + .checkboxSlider {
@@ -2577,8 +2578,8 @@ input:checked + .checkboxSlider:before {
 	background: -webkit-linear-gradient(top,  #45484d 0%,#000000 100%);
 	background: -o-linear-gradient(top,  #45484d 0%,#000000 100%);
 	background: -ms-linear-gradient(top,  #45484d 0%,#000000 100%);
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .radioSlider:before {
@@ -2594,8 +2595,8 @@ input:checked + .checkboxSlider:before {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:disabled + .radioSlider {

@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <main>
     <h1>{{ {delete: 'Delete Color Templates', duplicate: 'Duplicate Color Templates', sync: 'Synchronize Color Templates'}[action]|trans({}, 'color_template') }}</h1>
     {% if completed or synchronized is not empty %}
-    <ul role="status">
+    <ul role="status" aria-live="polite">
         {% for result in synchronized %}
             <li>{{ (result.aggregate_templates or result.aggregate_graphs
                 ? "Color Template '%name%' had %templates% Aggregate Templates pushed out and %graphs% Non-Templated Aggregates pushed out"

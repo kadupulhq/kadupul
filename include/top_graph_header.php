@@ -17,11 +17,11 @@ if (!isset_request_var('headercontent')) {?>
 </head>
 <body>
 	<a class='skip-link' href='#main' style='display:none'>Skip to main</a>
-	<div id='cactiPageHead' class='cactiPageHead' role='banner'>
+	<header id='cactiPageHead' class='cactiPageHead'>
 		<div id='tabs'><?php html_show_tabs_left();?></div>
 		<div class='cactiGraphHeaderBackground'><div id='gtabs'><?php print html_graph_tabs_right();?></div></div>
 		<div class='cactiConsolePageHeadBackdrop' style='display:none;'></div>
-	</div>
+	</header>
 	<div id='breadCrumbBar' class='breadCrumbBar'>
 		<div id='navBar' class='navBar'><?php echo draw_navigation_text();?></div>
 		<div class='scrollBar'></div>

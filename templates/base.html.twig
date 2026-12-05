@@ -15,7 +15,7 @@
     </head>
     <body{% block body_attributes %}{% endblock %}>{% block page %}
         {% set menu = console_menu() %}
-        <div id="cactiPageHead" class="cactiPageHead" role="banner"><div id="tabs"></div></div>
+        <header id="cactiPageHead" class="cactiPageHead"><div id="tabs"></div></header>
         <div id="cactiContent" class="cactiContent">
             {% if menu is not empty %}
             <nav id="navigation" class="cactiConsoleNavigationArea" aria-label="{{ 'Console'|trans({}, 'menu') }}">
