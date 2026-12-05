@@ -48,6 +48,25 @@ success.
    24,576 characters of the child command line (about 680 names); with more,
    it takes the oldest that fit and later runs take the rest, so each source's
    samples stay in time order.
+
+   A claim is also bounded by queued rows. The budget is "Maximum Records"
+   (`boost_rrd_update_max_records`, default 1,000,000), the queue size that
+   already forces a run. The master counts the oldest archives in name order
+   and stops at the first whole table that would take the claim past the
+   budget; it always claims the oldest table, however large, so every run
+   makes progress. Because the same value triggers a run when the queue
+   exceeds it, a backlog drains roughly one rotation per run. The setting is
+   free text; a value that is not a whole number of at least 1 (empty, 0,
+   `1,000,000`, or one too large for an integer) disables the bound, as
+   before. Each count is
+   exact but reads at most one row past what is left of the budget (`SELECT
+   COUNT(*) FROM (SELECT 1 FROM archive LIMIT remaining + 1)`), so a large
+   backlog costs at most the budget plus one row per archive to measure. The
+   estimates in `information_schema.TABLES.TABLE_ROWS` are not used: InnoDB
+   reports them from sampled statistics, which can be far off or zero for a
+   freshly renamed table, and would let a run claim more than it can finish. A
+   failed count stops the run before anything is assigned, and the archives
+   stay for the next run.
 2. **Assign.** The master fills the assignment table from the claimed archives,
    placing each data source in partition `CRC32(id:run) mod boost_parallel + 1`,
    and counts each partition's rows and sources. The counts must add up to the
@@ -135,12 +154,15 @@ Intentional differences from the previous behaviour:
 - A run that fails keeps none of its progress in the database. Main deleted
   each written sample, so a run killed at its deadline still left less work;
   now the next run reads every claimed row again and RRDtool skips what the
-  files already hold. A backlog too large to finish within
-  `boost_rrd_update_max_runtime` therefore fails on every run, and a partition
-  that fails the same way every time (a PHP fatal error or memory limit, not
-  an RRDtool refusal) keeps every source's archives until it is fixed.
-  Operators raise the run time limit or `boost_parallel`, or fix the failing
-  partition; see "What this leaves open".
+  files already hold. The row budget keeps a backlog from making every run
+  fail: rows beyond one run's budget wait in newer archives, and consecutive
+  runs drain them oldest first, each one completing. A run still fails if
+  its budget of rows takes longer than `boost_rrd_update_max_runtime`, or if a
+  single archive is much larger than the budget; operators then lower
+  "Maximum Records" or raise the run time limit or `boost_parallel`. A
+  partition that fails the same way every time (a PHP fatal error or memory
+  limit, not an RRDtool refusal) keeps the archives it claimed until it is
+  fixed; see "What this leaves open".
 - A failed `DROP TABLE` of the claimed set now fails the run: its status is
   failed, `boost_last_run_time` is not advanced, and the bottom hooks are
   skipped. Main logged a cleanup failure and still ran the hooks. The next
@@ -176,11 +198,14 @@ remains limited to the main collector.
 
 What this leaves open:
 
-- A failed run makes no lasting progress (above). If that proves a problem in
-  practice, two directions keep this design: bound each claim by queued rows
-  as well as tables, so one run always fits its deadline, or record per
-  partition which sources a run finished and skip them when the same archive
-  set is claimed again. Neither is part of this change.
+- A failed run still makes no lasting progress (above); the row budget only
+  keeps a large backlog from causing the failure. If repeated failures prove a
+  problem in practice, a run could record per partition which sources it
+  finished and skip them when the same archive set is claimed again. That is
+  not part of this change.
+- The budget counts whole archives, so one rotation larger than the budget
+  (for example after a collector outage that queued into the live table) is
+  still claimed in one run.
 - The per-run claim limit means a long outage that leaves more than 1,024
   archives (fewer on Windows) takes several runs to drain.
 - Exactly-once delivery to RRD files is not claimed; the contract is

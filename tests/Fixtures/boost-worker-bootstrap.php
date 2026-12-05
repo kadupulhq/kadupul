@@ -121,6 +121,13 @@ function db_fetch_cell($sql)
     if (str_contains($sql, 'SELECT ENGINE')) {
         return $mode === 'prepare-engine' ? 'MEMORY' : 'InnoDB';
     }
+    if (str_contains($sql, 'AS bounded_rows')) {
+        // Queued rows per archive; unlisted archives are empty, so the budget claims them all.
+        $GLOBALS['counted'][] = $sql;
+        preg_match('/FROM `([^`]+)`/', $sql, $match);
+
+        return $mode === 'prepare-budget-count' ? false : ($GLOBALS['fixture_rows'][$match[1]] ?? 0);
+    }
     if (str_contains($sql, 'COUNT(*) FROM poller_output_boost_local_data_ids')) {
         return in_array($mode, array('prepare-count', 'prepare-truncated'), true) ? false : 2;
     }
@@ -372,6 +379,25 @@ register_shutdown_function(function () use ($fixture, $mode) {
         $GLOBALS['fixture_exists'] = static fn(string $table): bool => true;
         $results['rotate-exhausted'] = boost_rotate_output_table();
         unset($GLOBALS['fixture_exists'], $GLOBALS['fixture_execute']);
+
+        // The row budget claims whole archives in name order, always the oldest,
+        // and stops at the first that no longer fits; each count reads at most
+        // one row past what is left of the budget.
+        $budget = static function (array $rows, int $budget): array {
+            $GLOBALS['fixture_rows'] = $rows;
+            $GLOBALS['counted'] = array();
+            $tables = array_combine(array_keys($rows), array_keys($rows));
+            $claimed = boost_claim_row_budget($tables, $budget);
+            unset($GLOBALS['fixture_rows']);
+
+            return array($claimed === false ? false : array_values($claimed), array_map(static fn(string $sql): string => preg_replace('/.*LIMIT (\d+).*/', '$1', $sql), $GLOBALS['counted']));
+        };
+        $results['budget-off'] = $budget(array('poller_output_boost_arch_1' => 9, 'poller_output_boost_arch_2' => 9), 0);
+        $results['budget-fit'] = $budget(array('poller_output_boost_arch_1' => 2, 'poller_output_boost_arch_2' => 3, 'poller_output_boost_arch_3' => 4), 5);
+        $results['budget-next-too-big'] = $budget(array('poller_output_boost_arch_1' => 3, 'poller_output_boost_arch_2' => 3), 5);
+        $results['budget-oldest-too-big'] = $budget(array('poller_output_boost_arch_1' => 6, 'poller_output_boost_arch_2' => 1), 5);
+        $results['budget-setting'] = array_map('boost_row_budget_setting', array('1000000', ' 5 ', '', '0', '-3', '1,000,000', '1e6', '99999999999999999999', PHP_INT_MAX, null));
+        $results['budget-empty'] = $budget(array('poller_output_boost_arch_1' => 0, 'poller_output_boost_arch_2' => 0), 5);
 
         // A partition with an inconsistent measured workload is never started.
         $children = boost_launch_children(str_repeat('a', 32), array('poller_output_boost_arch_1'), array(1 => array('total_rows' => 1, 'data_sources' => 0)));

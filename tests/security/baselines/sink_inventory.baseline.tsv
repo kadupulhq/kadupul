@@ -70,7 +70,7 @@ cmd_exec	./lib/utility.php:1836	            exec('/usr/bin/free', $output, $exit
 cmd_exec	./lib/utility.php:1889	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./lib/utility.php:1959	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./lib/utility.php:2095	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./poller_boost.php:890	        $process = proc_open($arguments, $descriptors, $pipes);
+cmd_exec	./poller_boost.php:950	        $process = proc_open($arguments, $descriptors, $pipes);
 cmd_exec	./poller_spikekill.php:235				$response = exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./remote_agent.php:497	                                        $cactiphp = @proc_open(array(
 cmd_exec	./script_server.php:196	                exec("TASKLIST /FO LIST /FI \"PID eq $parent_pid\"", $out);
@@ -398,7 +398,7 @@ dynamic_include	./poller_automation.php:27	require_once($config['base_path'] . '
 dynamic_include	./poller_automation.php:28	require_once($config['base_path'] . '/lib/sort.php');
 dynamic_include	./poller_automation.php:29	require_once($config['base_path'] . '/lib/template.php');
 dynamic_include	./poller_automation.php:30	require_once($config['base_path'] . '/lib/utility.php');
-dynamic_include	./poller_boost.php:1265	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./poller_boost.php:1325	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./poller_boost.php:19	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller_boost.php:20	require_once($config['base_path'] . '/lib/boost.php');
 dynamic_include	./poller_boost.php:21	require_once($config['base_path'] . '/lib/dsstats.php');

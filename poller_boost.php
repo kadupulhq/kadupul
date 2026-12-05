@@ -618,6 +618,60 @@ function boost_claim_archive_prefix(array $tables, bool $windows): array
 }
 
 /**
+ * Read "Maximum Records" as a row budget. The setting is a free text box, so a
+ * value that is not a whole number from 1 up disables the bound, as before
+ * the budget existed, rather than becoming a budget of one row ("1,000,000")
+ * or a LIMIT that overflows.
+ */
+function boost_row_budget_setting(mixed $value): int
+{
+    $budget = filter_var($value, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1, 'max_range' => PHP_INT_MAX - 1)));
+
+    return $budget === false ? 0 : $budget;
+}
+
+/**
+ * Bound a claim by queued rows: whole archives in name order while their rows
+ * fit $budget, and always the oldest, so a table larger than the budget still
+ * drains. The budget is "Maximum Records", the queue size that already forces
+ * a run, so a backlog above it drains one budget per run instead of failing
+ * every run on its deadline. Each count is exact but reads at most one row
+ * past what is left of the budget; TABLE_ROWS estimates for InnoDB can be far
+ * too low and would let a run claim more than it can finish.
+ *
+ * @param array<string, string> $tables Valid archive names sorted by name
+ * @return array<string, string>|false False when a table cannot be counted
+ */
+function boost_claim_row_budget(array $tables, int $budget): array|false
+{
+    if ($budget <= 0) {
+        return $tables;
+    }
+
+    $claimed = array();
+    $rows    = 0;
+    foreach ($tables as $key => $table) {
+        $remaining = $budget - $rows;
+        $count     = db_fetch_cell('SELECT COUNT(*) FROM (SELECT 1 FROM `' . $table . '` LIMIT ' . ($remaining + 1) . ') AS bounded_rows');
+        if (!is_numeric($count)) {
+            cacti_log('ERROR: Boost could not count the rows of archive table: ' . $table, true, 'BOOST');
+
+            return false;
+        }
+        if ($claimed !== array() && (int) $count > $remaining) {
+            break;
+        }
+        $claimed[$key] = $table;
+        $rows += (int) $count;
+        if ($rows >= $budget) {
+            break;
+        }
+    }
+
+    return $claimed;
+}
+
+/**
  * Rotate the live queue, freeze archive ownership and measure every partition.
  *
  * Sources are assigned by a run-salted hash so sequential source IDs do not
@@ -668,10 +722,16 @@ function boost_prepare_process_table()
     $arch_tables = boost_get_arch_table_names($archive_table);
     $claimed_all = true;
     if (is_array($arch_tables)) {
-        $claimed     = boost_claim_archive_prefix($arch_tables, $config['cacti_server_os'] == 'win32');
+        $claimed = boost_claim_row_budget(
+            boost_claim_archive_prefix($arch_tables, $config['cacti_server_os'] == 'win32'),
+            boost_row_budget_setting(read_config_option('boost_rrd_update_max_records'))
+        );
+        if ($claimed === false) {
+            return false;
+        }
         $claimed_all = count($claimed) === count($arch_tables);
         if (!$claimed_all) {
-            cacti_log(sprintf('WARNING: Boost found %d retained archive tables; this run claims the oldest %d.', count($arch_tables), count($claimed)), true, 'BOOST');
+            cacti_log(sprintf('WARNING: Boost found %d retained archive tables; this run claims the oldest %d within its table and queued row limits.', count($arch_tables), count($claimed)), true, 'BOOST');
             $arch_tables = $claimed;
         }
     }

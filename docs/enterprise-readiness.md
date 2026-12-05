@@ -363,6 +363,9 @@ claims an explicit set of archive tables, its workers delete no archive or
 assignment rows, sources RRDtool refuses return to the live queue under the
 existing dead-letter policy, and the master drops exactly its claimed tables
 only after every partition succeeds ([ADR 0013](adr/0013-boost-run-owned-archives.md)).
+Each claim stops at "Maximum Records" queued rows, counted exactly with a
+bound per archive, and always takes the oldest archive; `BoostRowBudgetDatabaseTest`
+checks the claims over real archive tables.
 Schema 1.2.42 converts the assignment table from `MEMORY` to InnoDB without
 losing rows. On PHP 8.4.25 the schema-upgrade suites pass on MariaDB 10.11,
 MariaDB 11.8 and MySQL 8.4 (38 tests, 266 assertions each), including a
@@ -371,10 +374,12 @@ lock-timeout failure followed by a successful rerun. The Boost and poller
 database integration tests pass on the same three engines, including the
 carry-forward of refused sources. `BoostApplicationNativeTest` runs the
 unchanged entry points as processes against a `cacti.sql` schema and real
-RRDtool on the same three engines (5 tests, 82 assertions each):
+RRDtool on the same three engines (6 tests, 153 assertions each):
 `bin/console kadupul:boost:run` with forked children, queue mode through a
 real `messenger:consume boost` worker, a run killed mid-write followed by a
-rerun that writes every sample once, and `cli/upgrade_database.php` from
+rerun that writes every sample once, a backlog of four budgets drained by
+four consecutive successful runs, each writing only its oldest archive, and
+`cli/upgrade_database.php` from
 1.2.41 with a `MEMORY` table and with an unrecognised one. Remote collectors,
 Windows, installed multi-collector runs, the one-million-source load harness
 and the other CI engines remain release gates.

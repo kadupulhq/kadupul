@@ -237,6 +237,54 @@ final class BoostApplicationNativeTest extends TestCase
         $this->assertCompletedRun(2, 3, false);
     }
 
+    public function testABacklogLargerThanOneRunsBudgetDrainsAcrossConsecutiveRuns(): void
+    {
+        $this->installSources(2, 'children');
+        // One step of every source is exactly one run's row budget.
+        $this->db->exec("REPLACE INTO settings (name, value) VALUES ('boost_rrd_update_max_records', '" . count(self::SOURCES) . "')");
+        // Three archives retained by earlier runs, oldest first, and a fourth step still live.
+        // Rotation copies the shipped zero timestamp default, as the legacy session mode allows.
+        $this->db->exec("SET SESSION sql_mode = ''");
+        foreach ([1, 2, 3] as $step) {
+            $this->queue($step, $step);
+            $archive = 'poller_output_boost_arch_' . (1600000000 + $step);
+            $this->db->exec('RENAME TABLE poller_output_boost TO ' . $archive);
+            $this->db->exec('CREATE TABLE poller_output_boost LIKE ' . $archive);
+        }
+        $this->db->exec('SET SESSION sql_mode = DEFAULT');
+        $this->queue(4, 4);
+
+        foreach ([1, 2, 3, 4] as $run) {
+            $master = $this->process(['poller_boost.php', '--force']);
+            self::assertSame(0, $master->getExitCode(), 'run ' . $run . ': ' . $master->getOutput() . $master->getErrorOutput());
+            self::assertStringStartsWith('complete', $this->setting('boost_poller_status'), 'run ' . $run);
+            // The run claimed one table: it wrote one sample per source, and only that step.
+            $written = array_sum(array_map('intval', $this->db->query('SELECT status FROM poller_output_boost_processes')->fetchAll(\PDO::FETCH_COLUMN)));
+            self::assertSame(count(self::SOURCES), $written, 'run ' . $run);
+            $queued = 0;
+            foreach ($this->archives() as $archive) {
+                $queued += (int) $this->db->query('SELECT COUNT(*) FROM `' . $archive . '`')->fetchColumn();
+            }
+            self::assertSame(count(self::SOURCES) * (4 - $run), $queued, 'rows left after run ' . $run);
+            foreach (self::SOURCES as $id) {
+                $expected = [];
+                foreach (range(1, $run) as $step) {
+                    $expected[$this->start + $step * self::STEP] = (float) $this->value($id, $step);
+                }
+                self::assertSame($expected, $this->stored($id, $run), 'source ' . $id . ' after run ' . $run);
+            }
+        }
+
+        // Later rotations of the empty live table are claimed together and dropped.
+        self::assertNotSame([], $this->archives());
+        $master = $this->process(['poller_boost.php', '--force']);
+        self::assertSame(0, $master->getExitCode(), $master->getOutput() . $master->getErrorOutput());
+        self::assertSame([], $this->archives());
+        foreach (self::SOURCES as $id) {
+            self::assertCount(4, $this->stored($id, 4));
+        }
+    }
+
     public function testTheCliUpgradeConvertsAMemoryAssignmentTableAndKeepsItsRows(): void
     {
         $this->db->exec("DROP TABLE poller_output_boost_local_data_ids;

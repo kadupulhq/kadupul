@@ -67,6 +67,7 @@ test('production Boost owns, supervises and reaps actual worker processes', func
             'prepare-assign' => 'could not assign data sources from archive table',
             'prepare-count' => 'could not count its assigned data sources',
             'prepare-truncated' => 'could not count its assigned data sources',
+            'prepare-budget-count' => 'could not count the rows of archive table: poller_output_boost_arch_',
             'prepare-sources' => 'could not calculate its child data source workloads',
             'prepare-sources-range' => 'data source assignment outside the configured child range',
             'prepare-rows' => 'could not calculate child workloads for archive table',
@@ -86,6 +87,13 @@ test('production Boost owns, supervises and reaps actual worker processes', func
                 'rotate-cleanup' => false,
                 'rotate-rename' => false,
                 'rotate-exhausted' => false,
+                'budget-off' => array(array('poller_output_boost_arch_1', 'poller_output_boost_arch_2'), array()),
+                'budget-fit' => array(array('poller_output_boost_arch_1', 'poller_output_boost_arch_2'), array('6', '4')),
+                'budget-next-too-big' => array(array('poller_output_boost_arch_1'), array('6', '3')),
+                'budget-oldest-too-big' => array(array('poller_output_boost_arch_1'), array('6')),
+                // Anything but a whole number from 1 up leaves the claim unbounded.
+                'budget-setting' => array(1000000, 5, 0, 0, 0, 0, 0, 0, 0, 0),
+                'budget-empty' => array(array('poller_output_boost_arch_1', 'poller_output_boost_arch_2'), array('6', '6')),
                 'launch-workload' => array(array(false, -1)),
                 'carry-invalid' => false,
                 'carry-listing' => false,
@@ -118,7 +126,7 @@ test('production Boost owns, supervises and reaps actual worker processes', func
                 ->and($result)->not->toHaveKey('dropped_archive');
             expect(file($dir . '/reaped'))->toHaveCount(1);
             if ($mode === 'prepare-truncated') {
-                expect($result['log'])->toContain('WARNING: Boost found 1100 retained archive tables; this run claims the oldest 1024.');
+                expect($result['log'])->toContain('WARNING: Boost found 1100 retained archive tables; this run claims the oldest 1024 within its table and queued row limits.');
             }
         } elseif ($mode === 'master-stale') {
             expect($result['boost_poller_status'])->toBe('failed - stale workers')
@@ -201,4 +209,4 @@ test('production Boost owns, supervises and reaps actual worker processes', func
         }
 
     }
-})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-empty','output-last','output-legacy-lock','output-select','output-session-set','output-session-lost','output-session-lost-late','output-session-kept','prepare-failure','prepare-create','prepare-engine','prepare-reset','prepare-assign','prepare-count','prepare-truncated','prepare-sources','prepare-sources-range','prepare-rows','prepare-rows-range','prepare-mismatch','prepare-rotate','master-stale','child-invalid','child-valid','helpers','master-success-queue','master-success-reset','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success'));
+})->with(array('success','early-crash','timeout','launch-failure','shutdown','output-init','output-archives','output-empty','output-last','output-legacy-lock','output-select','output-session-set','output-session-lost','output-session-lost-late','output-session-kept','prepare-failure','prepare-create','prepare-engine','prepare-reset','prepare-assign','prepare-count','prepare-truncated','prepare-budget-count','prepare-sources','prepare-sources-range','prepare-rows','prepare-rows-range','prepare-mismatch','prepare-rotate','master-stale','child-invalid','child-valid','helpers','master-success-queue','master-success-reset','master-failed-count','master-child-failed','master-invalid-total','master-missing-child','master-success'));
