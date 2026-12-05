@@ -5,7 +5,7 @@
 $fixture = getenv('BOOST_FIXTURE');
 $mode = getenv('BOOST_MODE');
 foreach ($_SERVER['argv'] as $argument) {
-    if (strpos($argument, '--child=') === 0) {
+    if (strpos($argument, '--child=') === 0 && $mode !== 'child-invalid') {
         if (in_array($mode, array('timeout', 'shutdown'), true)) {
             sleep(30);
         }
@@ -30,7 +30,25 @@ function cacti_sizeof($value)
 {
     return is_array($value) ? count($value) : 0;
 }
-function cacti_log(...$args) {}
+function cacti_log($message, ...$args)
+{
+    if (preg_match('/^(ERROR|WARNING):/', $message) === 1) {
+        $GLOBALS['settings_written']['log'][] = $message;
+    }
+}
+// Stale workers: 1001 has exited, 1002 cannot be signalled, 1003 ignores SIGTERM.
+function cacti_process_still_running($pid)
+{
+    return (int) $pid !== 1001;
+}
+function cacti_process_kill($pid, ...$args)
+{
+    return (int) $pid !== 1002;
+}
+function cacti_process_kill_denied($pid)
+{
+    return false;
+}
 function boost_debug(...$args) {}
 function read_config_option($key)
 {
@@ -68,6 +86,14 @@ function boost_get_arch_table_names(...$args)
     if (getenv('BOOST_MODE') === 'prepare-failure') {
         return array();
     }
+    if (getenv('BOOST_MODE') === 'prepare-truncated') {
+        $tables = array();
+        foreach (range(1, 1100) as $index) {
+            $tables['poller_output_boost_arch_' . (1600000000 + $index)] = 'poller_output_boost_arch_' . (1600000000 + $index);
+        }
+
+        return $tables;
+    }
 
     return array(($args[0] ?? '') ?: 'poller_output_boost_arch_pending');
 }
@@ -79,7 +105,10 @@ function db_fetch_cell($sql)
         return $mode === 'output-session-lost' ? null : ($GLOBALS['session_token'] ?? null);
     }
     if (str_contains($sql, 'SELECT ENGINE')) {
-        return 'InnoDB';
+        return $mode === 'prepare-engine' ? 'MEMORY' : 'InnoDB';
+    }
+    if (str_contains($sql, 'COUNT(*) FROM poller_output_boost_local_data_ids')) {
+        return in_array($mode, array('prepare-count', 'prepare-truncated'), true) ? false : 2;
     }
     if (strpos($sql, 'status < 0') !== false) {
         return $mode === 'master-failed-count' ? false : ($mode === 'master-child-failed' ? 1 : 0);
@@ -136,16 +165,38 @@ function array_rekey($values, ...$args)
 }
 function db_fetch_assoc_prepared(...$args)
 {
+    if (getenv('BOOST_MODE') === 'master-stale' && str_contains((string) $args[0], 'FROM processes')) {
+        return array_map(static fn(int $pid): array => array('pid' => $pid, 'tasktype' => 'boost', 'taskname' => 'child', 'taskid' => $pid - 1000), array(1001, 1002, 1003));
+    }
+
     return array();
 }
 function db_fetch_assoc($sql)
 {
     if (str_contains($sql, 'GROUP BY') && str_contains($sql, 'process_handler')) {
+        $mode = getenv('BOOST_MODE');
         if (str_contains($sql, 'data_sources')) {
+            if ($mode === 'prepare-sources') {
+                return false;
+            }
+            if ($mode === 'prepare-sources-range') {
+                return array(array('process_handler' => 3, 'data_sources' => 1));
+            }
+
             return array(
                 array('process_handler' => 1, 'data_sources' => 1),
                 array('process_handler' => 2, 'data_sources' => 1),
             );
+        }
+
+        if ($mode === 'prepare-rows') {
+            return false;
+        }
+        if ($mode === 'prepare-rows-range') {
+            return array(array('process_handler' => 3, 'total_rows' => 1));
+        }
+        if ($mode === 'prepare-mismatch') {
+            return array();
         }
 
         return array(
@@ -208,6 +259,14 @@ function register_process_start(...$args)
 }
 function db_execute($sql)
 {
+    $failures = array(
+        'prepare-create' => 'CREATE TABLE IF NOT EXISTS poller_output_boost_local_data_ids',
+        'prepare-engine' => 'ALTER TABLE poller_output_boost_local_data_ids',
+        'prepare-reset' => 'TRUNCATE TABLE poller_output_boost_local_data_ids',
+    );
+    if (isset($failures[getenv('BOOST_MODE')]) && str_starts_with($sql, $failures[getenv('BOOST_MODE')])) {
+        return false;
+    }
     if (strpos($sql, 'DROP TABLE') !== false) {
         if (strpos(getenv('BOOST_MODE'), 'master-success') === 0) {
             $GLOBALS['settings_written']['dropped_archive'] = $sql;
@@ -219,6 +278,9 @@ function db_execute($sql)
 }
 function db_execute_prepared(...$args)
 {
+    if (getenv('BOOST_MODE') === 'prepare-assign' && str_contains((string) ($args[0] ?? ''), 'INSERT IGNORE INTO poller_output_boost_local_data_ids')) {
+        return false;
+    }
     if (($args[0] ?? '') === 'SET @boost_child_session = ?') {
         $GLOBALS['session_token'] = $args[1][0];
         return getenv('BOOST_MODE') !== 'output-session-set';
@@ -240,7 +302,10 @@ if ($mode === 'shutdown') {
     return;
 }
 register_shutdown_function(function () use ($fixture, $mode) {
-    if (in_array($mode, array('prepare-failure','archive-retry'), true) || strpos($mode, 'master-') === 0) {
+    if ($mode === 'child-invalid') {
+        return;
+    }
+    if (in_array($mode, array('prepare-failure','archive-retry'), true) || strpos($mode, 'master-') === 0 || strpos($mode, 'prepare-') === 0) {
         file_put_contents($fixture . '/result.json', json_encode($GLOBALS['settings_written']));
         return;
     }
