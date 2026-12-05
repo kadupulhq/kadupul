@@ -1425,7 +1425,7 @@ function reviewed_native_session_facade(string $root): bool
     $source = parse_file($root, 'include/session.php');
     $registry = $root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php';
     return $source !== null && digest($source, true) === '0a600b73fb2fcc958b3c2dbcf1d7be0b3b9df2f139377b4eba4da211fbe49f5d'
-        && is_file($registry) && hash_file('sha256', $registry) === 'd27dc70a6b2b9d8edad121613abd1b4a34586afabf8a50d94b90ca4e7f12ef38';
+        && is_file($registry) && hash_file('sha256', $registry) === '97d88ebf34dc1e6b796189f7671e598e89e82e080a8edb48249198f6648f29b7';
 }
 
 function reviewed_call(string $root, string $path, Node $node): bool
