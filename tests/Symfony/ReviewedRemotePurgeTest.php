@@ -45,7 +45,7 @@ final class ReviewedRemotePurgeTest extends TestCase
     #[DataProvider('modes')]
     public function testReviewedRemoteCleanupPreservesLateUnreviewedChildren(bool $reviewed, bool $queue = true): void
     {
-        $db = new \Pdo\Sqlite('sqlite::memory:');
+        $db = \PDO::connect('sqlite::memory:');
         $GLOBALS['reviewed_remote_db'] = $db;
         $GLOBALS['reviewed_remote_connections'] = 0;
         $GLOBALS['reviewed_remote_queued'] = [];

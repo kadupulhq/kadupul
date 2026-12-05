@@ -313,7 +313,7 @@ final class DeviceCollectorReplicationTest extends TestCase
 
     private function removalDatabase(): PDO
     {
-        $db = new \Pdo\Sqlite('sqlite::memory:');
+        $db = \PDO::connect('sqlite::memory:');
         foreach ([
             'host' => 'id INTEGER', 'host_graph' => 'host_id INTEGER', 'host_snmp_query' => 'host_id INTEGER',
             'host_snmp_cache' => 'host_id INTEGER', 'poller_item' => 'host_id INTEGER, local_data_id INTEGER, rrd_name TEXT', 'poller_reindex' => 'host_id INTEGER',
