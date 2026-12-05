@@ -71,7 +71,9 @@ One table was listed in `cacti.sql` from 1.2.19 but never created by an
 upgrade: `poller_output_boost_local_data_ids`, which Boost creates on its
 first run. The 1.2.38 upgrade step now creates it when it is missing and
 leaves an existing table unchanged, so an install that never ran Boost does
-not fail this check.
+not fail this check. The 1.2.42 step then converts it to the
+InnoDB definition in `cacti.sql`, keeping its rows; see
+[ADR 0013](adr/0013-boost-run-owned-archives.md).
 
 `cli/upgrade_database.php` does not run this check.
 
