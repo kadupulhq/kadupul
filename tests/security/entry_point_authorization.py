@@ -318,6 +318,30 @@ def route_fixtures(rig, rows, ids):
             ids[prefix] = {'id': int(parent)}
 
 
+    # Fresh installations may have empty template, rule, domain and receiver
+    # catalogs. Create a disabled, fixture-owned parent only when a sampled
+    # detail route needs one, so a missing parent cannot satisfy a denial.
+    parent_inserts = {
+        'aggregate_graph_templates': "INSERT INTO graph_templates (name) SELECT 'entry-sweep' WHERE NOT EXISTS (SELECT 1 FROM graph_templates); INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep',MIN(id),'',1,0,1,'',0,1 FROM graph_templates; SET @entry_aggregate_id = LAST_INSERT_ID(); INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES (@entry_aggregate_id); SELECT @entry_aggregate_id",
+        'snmpagent_managers': "INSERT INTO snmpagent_managers (hostname, description, disabled, max_log_size, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_message_type) VALUES ('127.0.0.1', 'entry-sweep', 'on', 10, '', '', 'MD5', '', 'DES', 1); SELECT LAST_INSERT_ID()",
+        'graph_templates': "INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep-graph'),'entry-sweep'); SELECT LAST_INSERT_ID()",
+        'host_template': "INSERT INTO host_template (name, class) VALUES ('entry-sweep', 'general'); SELECT LAST_INSERT_ID()",
+        'data_template': "INSERT INTO data_template (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'snmp_query': "INSERT INTO snmp_query (hash,xml_path,name,description,graph_template_id,data_input_id) VALUES (MD5('entry-sweep-query'),'<path_cacti>/resource/snmp_queries/interface.xml','entry-sweep','',0,2); SELECT LAST_INSERT_ID()",
+        'automation_snmp': "INSERT INTO automation_snmp (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_graph_rules': "INSERT INTO automation_graph_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_tree_rules': "INSERT INTO automation_tree_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_networks': "INSERT INTO automation_networks (name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
+        'graph_tree': "INSERT INTO graph_tree (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'user_domains': "INSERT INTO user_domains (domain_name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
+    }
+
+    def parent_id(table, key='id'):
+        value = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+        if (not value.isdecimal() or int(value) < 1) and table in parent_inserts:
+            value = rig.sql(parent_inserts[table]).strip()
+        return value
+
     template_details = {
         'data-settings': 'data_template', 'data-input-fields': 'data_template',
         'data-graph-templates': 'data_template', 'data-query-mappings': 'data_template',
@@ -328,7 +352,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in template_details.items():
         prefix = 'template-details/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete template parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -338,7 +362,7 @@ def route_fixtures(rig, rows, ids):
         prefix = 'configuration/' + route
         if present(prefix):
             key = 'domain_id' if table == 'user_domains' else 'id'
-            parent = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+            parent = parent_id(table, key)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete configuration parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -347,7 +371,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in usage_tables.items():
         prefix = 'usage/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete usage parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -356,7 +380,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in collection_tables.items():
         prefix = 'collection-references/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete collection parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -365,7 +389,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in queue_tables.items():
         prefix = 'queue-inspection/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete queue parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -374,7 +398,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in presentation_tables.items():
         prefix = 'graph-presentation/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete presentation parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -395,7 +419,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in operational_tables.items():
         prefix = 'operations/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete operational parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -404,7 +428,7 @@ def route_fixtures(rig, rows, ids):
     for route, (table, key) in reference_tables.items():
         prefix = 'references/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+            parent = parent_id(table, key)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete reference parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -413,7 +437,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in dependency_tables.items():
         prefix = 'template-dependencies/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete template dependency owner: ' + prefix)
             ids[prefix] = {'id': int(parent)}
@@ -422,7 +446,7 @@ def route_fixtures(rig, rows, ids):
     for route, table in function_tables.items():
         prefix = 'function-references/' + route
         if present(prefix):
-            parent = rig.sql('SELECT MIN(id) FROM ' + table).strip()
+            parent = parent_id(table)
             if not parent.isdecimal() or int(parent) < 1:
                 raise RuntimeError('Missing concrete function reference owner: ' + prefix)
             ids[prefix] = {'id': int(parent)}
