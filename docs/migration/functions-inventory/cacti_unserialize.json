@@ -3,8 +3,8 @@
     "name": "cacti_unserialize",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8774,
-        "end_line": 8781,
+        "start_line": 8780,
+        "end_line": 8787,
         "line_count": 8,
         "signature": {
             "parameters": [

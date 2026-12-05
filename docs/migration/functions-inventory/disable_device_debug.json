@@ -3,8 +3,8 @@
     "name": "disable_device_debug",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6853,
-        "end_line": 6866,
+        "start_line": 6859,
+        "end_line": 6872,
         "line_count": 14,
         "signature": {
             "parameters": [

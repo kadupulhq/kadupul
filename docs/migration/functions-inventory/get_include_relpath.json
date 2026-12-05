@@ -3,8 +3,8 @@
     "name": "get_include_relpath",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7588,
-        "end_line": 7614,
+        "start_line": 7594,
+        "end_line": 7620,
         "line_count": 27,
         "signature": {
             "parameters": [

@@ -4,8 +4,8 @@
     "static": {
         "file": "lib/functions.php",
         "start_line": 6710,
-        "end_line": 6777,
-        "line_count": 68,
+        "end_line": 6783,
+        "line_count": 74,
         "signature": {
             "parameters": [
                 {

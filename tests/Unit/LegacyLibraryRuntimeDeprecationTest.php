@@ -85,13 +85,19 @@ test('the poller error handlers log a real warning without diagnostics of their 
         $missing = $values['absent'];
         $printed = ob_get_clean();
         restore_error_handler();
+        // 2048 was E_STRICT. PHP 8 never raises it, but a direct call must
+        // keep its label after the constant left the map.
+        ob_start();
+        $handler(2048, 'legacy strict', 'example.php', 7);
+        $printed .= ob_get_clean();
         echo json_encode(array('logs' => $logs, 'printed' => $printed));
         CHILD, $file, $handler);
 
     expect($error)->toBe('')
-        ->and($result['logs'])->toHaveCount(1)
+        ->and($result['logs'])->toHaveCount(2)
         ->and($result['logs'][0][0])->toBe($environ)
-        ->and($result['logs'][0][1])->toStartWith("PROGERR: ERRNO:'" . E_WARNING . "' TYPE:'Warning' MESSAGE:'Undefined array key \"absent\"'");
+        ->and($result['logs'][0][1])->toStartWith("PROGERR: ERRNO:'" . E_WARNING . "' TYPE:'Warning' MESSAGE:'Undefined array key \"absent\"'")
+        ->and($result['logs'][1][1])->toStartWith("PROGERR: ERRNO:'2048' TYPE:'Runtime Notice' MESSAGE:'legacy strict'");
 })->with(array(
     'aggregate' => array('lib/aggregate.php', 'aggregate_error_handler', 'AGGREGATE'),
     'dsstats' => array('lib/dsstats.php', 'dsstats_error_handler', 'DSSTATS'),
