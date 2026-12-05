@@ -272,6 +272,41 @@ class RouteSamples(unittest.TestCase):
             self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
             self.assertTrue(has_feature_realm(entry))
 
+    def test_empty_detail_parent_catalogs_get_disabled_fixture_parents(self):
+        routes = {'template-details/aggregate-settings': ('aggregate_graph_templates', 'id'),
+                  'configuration/authentication-domains': ('user_domains', 'domain_id'),
+                  'configuration/notification-receivers': ('snmpagent_managers', 'id'),
+                  'configuration/discovery-settings': ('automation_networks', 'id'),
+                  'usage/tree-items': ('graph_tree', 'id'),
+                  'references/domain-accounts': ('user_domains', 'domain_id')}
+        for route, (table, key) in routes.items():
+            class Rig:
+                created = False
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(' + key + ') FROM ' + table:
+                        return '58' if self.created else 'NULL'
+                    if 'INSERT INTO ' + table + ' ' in statement:
+                        self.created = True
+                        self.insert = statement
+                        return '58'
+                    raise AssertionError(statement)
+            rig = Rig()
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/' + route + '/{id}'
+            route_fixtures(rig, [(entry, '', '')], ids)
+            self.assertTrue(rig.created, route)
+            self.assertEqual(entry.replace('{id}', '58'), sample(entry, '', ids))
+            if table == 'snmpagent_managers':
+                self.assertIn("'on'", rig.insert)
+            elif table in ('user_domains', 'automation_networks', 'graph_tree'):
+                self.assertIn("'entry-sweep',''", rig.insert)
+
+    def test_detail_parent_that_cannot_be_created_fails_before_http_probes(self):
+        class Rig:
+            def sql(self, statement): return 'NULL'
+        with self.assertRaisesRegex(RuntimeError, 'Missing concrete template parent'):
+            route_fixtures(Rig(), [('app.php/template-details/aggregate-settings/{id}', '', '')], {'devices': 1, 'sites': 1})
+
     def test_configuration_views_use_real_primary_keys_and_feature_probes(self):
         routes = {'device-templates': 'host_template', 'data-queries': 'snmp_query',
                   'graph-rules': 'automation_graph_rules', 'tree-rules': 'automation_tree_rules',
