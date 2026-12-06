@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -11,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleOperator;
 use Kadupul\IdentityAccess\Contract\OperatorDatabase;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalSessionCredentialGeneration;
 
 /**
  * The command line has no session. Shell access with a readable config.php
@@ -57,7 +60,7 @@ final class CliConsoleAccess implements ConsoleOperator
     {
         $db = $this->database();
         $authMethod = $db->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'");
-        if ($authMethod !== false && !in_array((int) $authMethod, [1, 2, 3, 4], true)) {
+        if ($authMethod !== false && (!is_scalar($authMethod) || !in_array((int) $authMethod, [1, 2, 3, 4], true))) {
             return null;
         }
         $columns = 'SELECT id, username, enabled, locked, must_change_password FROM user_auth';
@@ -71,7 +74,7 @@ final class CliConsoleAccess implements ConsoleOperator
             // the row is absent. A stored value that is not a plain positive id,
             // such as '1abc', must not be truncated into one.
             $setting = $db->fetchOne("SELECT value FROM settings WHERE name = 'admin_user'");
-            $setting = $setting === false ? '1' : (string) $setting;
+            $setting = $setting === false ? '1' : (is_scalar($setting) ? (string) $setting : '');
             if (!ctype_digit($setting) || (int) $setting <= 0) {
                 return null;
             }
@@ -88,16 +91,17 @@ final class CliConsoleAccess implements ConsoleOperator
         if ($user['enabled'] !== 'on' || $user['locked'] === 'on' || $this->changePending($user)) {
             return null;
         }
-        $id = (int) $user['id'];
+        $id = is_int($user['id']) || is_string($user['id']) ? (int) $user['id'] : 0;
         if ($this->sessionId !== null && !$this->sessionCredentialMatches($id, $user['password'])) {
             return null;
         }
         $guest = $db->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'");
-        if ($id === (int) $guest || $user['username'] === $guest || !$this->hasRealm($id, 8)) {
+        $guestId = is_scalar($guest) ? (int) $guest : 0;
+        if ($id === $guestId || $user['username'] === $guest || !$this->hasRealm($id, 8)) {
             return null;
         }
 
-        return new Actor($id, (string) $user['username']);
+        return new Actor($id, is_scalar($user['username']) ? (string) $user['username'] : '');
     }
 
     #[\Override]
@@ -165,13 +169,14 @@ final class CliConsoleAccess implements ConsoleOperator
     /** The credential generation the web session was bound to, as LegacyAuthenticatedSession checks it. */
     private function sessionCredentialMatches(int $id, mixed $password): bool
     {
-        $native = $this->database()->getNativeConnection();
-        if (!$native instanceof \PDO || !is_string($password) || !is_string($this->sessionCredential)) {
+        if (!is_string($password) || !is_string($this->sessionCredential)) {
             return false;
         }
-        require_once dirname(__DIR__, 4) . '/lib/auth.php';
 
-        return hash_equals(\auth_session_credential_generation($id, $password, $native), $this->sessionCredential);
+        return hash_equals(
+            DbalSessionCredentialGeneration::forAccount($this->database(), $id, $password),
+            $this->sessionCredential,
+        );
     }
 
     private function hasDirectRealm(int $id, int $realm): bool

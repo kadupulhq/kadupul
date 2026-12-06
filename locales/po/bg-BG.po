@@ -42,7 +42,7 @@ msgstr "Тази програма се разпространява с наде�
 
 #: aggregate_graphs.php
 msgid " [ Custom Graphs List Applied - Clear to Reset ]"
-msgstr "[Приложен графичен списък на графиките - Филтър FROM списък]"
+msgstr " [Приложен графичен списък на графиките - Филтър FROM списък]"
 
 #: aggregate_graphs.php graphs.php
 msgid "Add Graphs to Report"
@@ -80,7 +80,7 @@ msgstr "Агрегираният преглед не съществува"
 
 #: aggregate_graphs.php graphs.php
 msgid "Aggregate Template"
-msgstr "Обобщен шаблон:"
+msgstr "Обобщен шаблон"
 
 #: aggregate_graphs.php
 msgid "Aggregate Template:"
@@ -289,7 +289,7 @@ msgstr "За да мигрирате по-долу агрегираните гр
 
 #: aggregate_graphs.php
 msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
-msgstr "За да мигрират агрегираните графики по-долу към съвкупност от шаблони, те трябва да използват само един графичен шаблон. Моля, натиснете &#39;Return&#39; и след това изберете само агрегираща графика, която използва един и същ шаблон на графиката."
+msgstr "За да мигрират агрегираните графики по-долу към съвкупност от шаблони, те трябва да използват само един графичен шаблон. Моля, натиснете 'Return' и след това изберете само агрегираща графика, която използва един и същ шаблон на графиката."
 
 #: aggregate_graphs.php
 msgid "In order to migrate the Aggregate Graphs below to use an Aggregate Template, one must already exist.  Please press 'Return' and then first create your Aggregate Template before retrying."
@@ -365,7 +365,7 @@ msgstr "Място на дърво ( %s)"
 
 #: aggregate_graphs.php
 msgid "Please press 'Return' to continue."
-msgstr "Моля, натиснете &#39;Връщане&#39;, за да продължите."
+msgstr "Моля, натиснете 'Връщане', за да продължите."
 
 #: aggregate_graphs.php aggregate_templates.php graphs.php
 msgid "Prefix Replacement Values"
@@ -635,7 +635,7 @@ msgstr "Моля, въведете текущата си парола и нов�
 
 #: auth_changepassword.php
 msgid "Please enter your new Kadupul password."
-msgstr "Моля, въведете текущата си парола и новата си <br> Kadupul парола."
+msgstr "Моля, въведете новата си парола за Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
 #: lib/html_graph.php lib/html_tree.php settings.php
@@ -725,7 +725,7 @@ msgstr "Парола"
 
 #: auth_login.php user_admin.php user_group_admin.php
 msgid "Realm"
-msgstr "Област:"
+msgstr "Област"
 
 #: auth_login.php
 msgid "Unable to determine user Login Realm or Domain. Please contact your System Administrator."
@@ -1095,7 +1095,7 @@ msgstr "Не може да се извърши откриването за за�
 #: automation_networks.php
 #, php-format
 msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Не може да се рестартира Discovery за откриване в процес на работа за мрежата &quot; %s&quot;"
+msgstr "Не може да се рестартира Discovery за откриване в процес на работа за мрежата \" %s\""
 
 #: automation_networks.php
 msgid "Cancel Discovery"
@@ -1528,7 +1528,7 @@ msgstr "Отстраняване на грешки в източника на д
 
 #: data_debug.php
 msgid "Data Source debug started."
-msgstr "Отстраняване на грешки в източника на данни"
+msgstr "Отстраняването на грешки в източника на данни е стартирано."
 
 #: data_debug.php
 msgid "Data Source matches the RRDfile?"
@@ -2041,7 +2041,7 @@ msgstr "Изтриване на асоциирана графика"
 msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Изтриване на заявка за данни"
-msgstr[1] "Изтриване на заявка за данни"
+msgstr[1] "Изтриване на заявки за данни"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -2328,7 +2328,7 @@ msgstr[1] "Изключване на източници на данни"
 
 #: data_sources.php
 msgid "Disable Data Source."
-msgstr "Деактивиране на източника на данни"
+msgstr "Деактивиране на източника на данни."
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2351,7 +2351,7 @@ msgstr[1] "Активиране на източници на данни"
 
 #: data_sources.php
 msgid "Enable Data Source."
-msgstr "Активиране на източника на данни"
+msgstr "Активиране на източника на данни."
 
 #: data_sources.php data_templates.php include/global_form.php
 msgid "External"
@@ -2653,7 +2653,7 @@ msgstr "Кликнете, за да видите само тази график�
 
 #: graph.php lib/html.php
 msgid "Edit Graph Template"
-msgstr "Редактиране на шаблона на графиката."
+msgstr "Редактиране на шаблона на графиката"
 
 #: graph.php
 msgid "GRAPH DOES NOT EXIST"
@@ -2701,7 +2701,7 @@ msgstr "Kadupul Poller все още не работи."
 
 #: graph_realtime.php
 msgid " seconds left."
-msgstr "секунди."
+msgstr " секунди."
 
 #: graph_realtime.php
 #, php-format
@@ -2963,7 +2963,7 @@ msgstr "Шаблонът на графиката или заявката за д
 
 #: graph_view.php graphs.php
 msgid "The Title of this Graph.  Generally programmatically generated from the Graph Template definition or Suggested Naming rules.  The max length of the Title is controlled under Settings->Visual."
-msgstr "Заглавието на тази графика. Обикновено се генерира програмно от дефиницията на графичния шаблон или от предложените правила за наименуване. Максималната дължина на заглавието се контролира от Настройки-&gt; Визуално."
+msgstr "Заглавието на тази графика. Обикновено се генерира програмно от дефиницията на графичния шаблон или от предложените правила за наименуване. Максималната дължина на заглавието се контролира от Настройки-> Визуално."
 
 #: graph_view.php
 msgid "The device for this Graph."
@@ -3162,7 +3162,7 @@ msgstr "ГРЕШКА: Няма асоцииран източник на данн
 #: graphs.php
 #, php-format
 msgid "Edit Data Source: '%s'."
-msgstr "Източници на данни [ %s]"
+msgstr "Редактиране на източник на данни: '%s'."
 
 #: graphs.php
 msgid "Edit Graph Template."
@@ -3249,7 +3249,7 @@ msgstr "Моля потвърдете"
 
 #: graphs.php
 msgid "Press 'Return' to return and select different Graphs."
-msgstr "Натиснете &#39;Return&#39;, за да се върнете и изберете различни графики."
+msgstr "Натиснете 'Return', за да се върнете и изберете различни графики."
 
 #: graphs.php
 msgid "Reapply Suggested Naming to Graph(s)"
@@ -3273,7 +3273,7 @@ msgstr "Следните източници на данни се използв�
 
 #: graphs.php
 msgid "The following Data Sources are in use by these Graphs:"
-msgstr "Следните източници на данни се използват от тези графики."
+msgstr "Следните източници на данни се използват от тези графики:"
 
 #: graphs.php
 msgid "The internal database ID for this Graph.  Useful when performing automation or debugging."
@@ -4005,7 +4005,7 @@ msgstr "Статус на Boost"
 
 #: include/global_arrays.php
 msgid "Bottom -> Up"
-msgstr "Отдолу -&gt; нагоре"
+msgstr "Отдолу -> нагоре"
 
 #: include/global_arrays.php
 msgid "Builtin Authentication"
@@ -5427,7 +5427,7 @@ msgstr "Текст"
 
 #: include/global_arrays.php
 msgid "The Kadupul log file must have the extension '.log'"
-msgstr "Дневникът на Kadupul трябва да има разширение &quot;.log&quot;"
+msgstr "Дневникът на Kadupul трябва да има разширение \".log\""
 
 #: include/global_arrays.php
 msgid "The SNMP v3 Authentication Passphrases do not match"
@@ -5476,7 +5476,7 @@ msgstr "времеви отпечатъци"
 
 #: include/global_arrays.php
 msgid "Top -> Down"
-msgstr "Горе -&gt; надолу"
+msgstr "Горе -> надолу"
 
 #: include/global_arrays.php
 msgid "Total All Data Sources"
@@ -5791,7 +5791,7 @@ msgstr "Трябва да изберете поне един обект от с�
 
 #: include/global_arrays.php
 msgid "Your Remote Database Hostname must be something other than 'localhost' for each Remote Data Collector."
-msgstr "Името на хоста на отдалечената база данни трябва да е нещо различно от &quot;localhost&quot; за всеки отдалечен колектор данни."
+msgstr "Името на хоста на отдалечената база данни трябва да е нещо различно от \"localhost\" за всеки отдалечен колектор данни."
 
 #: include/global_arrays.php
 msgid "[Fail]"
@@ -5815,7 +5815,7 @@ msgstr "Успешно!"
 
 #: include/global_arrays.php
 msgid "[Warning]"
-msgstr "ПРЕДУПРЕЖДЕНИЕ:"
+msgstr "[Предупреждение]"
 
 #: include/global_arrays.php
 msgid "begins with"
@@ -6245,11 +6245,11 @@ msgstr "Създаване на ново от шаблон"
 
 #: include/global_form.php
 msgid "Dash Offset (dash-offset=offset)"
-msgstr "Отместване на тире (тире-отместване = отместване)"
+msgstr "Отместване на тире (dash-offset=offset)"
 
 #: include/global_form.php
 msgid "Dashes (dashes[=on_s[,off_s[,on_s,off_s]...]])"
-msgstr "Тирета (тирета [= on_s [, off_s [, on_s, off_s] ...]])"
+msgstr "Тирета (dashes[=on_s[,off_s[,on_s,off_s]...]])"
 
 #: include/global_form.php
 msgid "Data Retention"
@@ -6346,7 +6346,7 @@ msgstr "Въведете SNMP v3 Engine Id, който да се използв�
 
 #: include/global_form.php
 msgid "Enter the UDP port number to use for SNMP (default is 161)."
-msgstr "Въведете UDP порт номер който да се използва за SNMP (стандартно 161)"
+msgstr "Въведете UDP порт номер който да се използва за SNMP (стандартно 161)."
 
 #: include/global_form.php
 msgid "Enter the custom GPRINT string here."
@@ -6354,7 +6354,7 @@ msgstr "Тук въведете персонализирания низ GPRINT."
 
 #: include/global_form.php
 msgid "Enter the password for this user twice. Remember that passwords are case sensitive!"
-msgstr "Въведете паролата за този потребител два пъти. Запомнете, че паролите са чувствителни към малки и големи букви."
+msgstr "Въведете паролата за този потребител два пъти. Запомнете, че паролите са чувствителни към малки и големи букви!"
 
 #: include/global_form.php
 msgid "External ID"
@@ -6649,7 +6649,7 @@ msgstr "Нов профил RRA"
 
 #: include/global_form.php
 msgid "No Gridfit (--no-gridfit)"
-msgstr "Няма Gridfit (--no-gridfit)"
+msgstr "Без Gridfit (--no-gridfit)"
 
 #: include/global_form.php lib/html_utility.php
 msgid "Not Selected"
@@ -6681,7 +6681,7 @@ msgstr "Операция"
 
 #: include/global_form.php
 msgid "Operator."
-msgstr "Оператор"
+msgstr "Оператор."
 
 #: include/global_form.php
 msgid "Output Field"
@@ -6717,7 +6717,7 @@ msgstr "Поставете елементите на легендата в да�
 
 #: include/global_form.php
 msgid "Please check those Items that shall be totaled in the \"Total\" column, when selecting any totaling option here."
-msgstr "Моля, проверете тези елементи, които ще бъдат сумирани в графата &quot;Общо&quot;, когато избирате каквато и да е опция за сумиране."
+msgstr "Моля, проверете тези елементи, които ще бъдат сумирани в графата \"Общо\", когато избирате каквато и да е опция за сумиране."
 
 #: include/global_form.php
 msgid "Please name this Aggregate Graph."
@@ -6749,7 +6749,7 @@ msgstr "Пропагандирайте Промени"
 
 #: include/global_form.php
 msgid "Propagate all options on this form (except for 'Title') to all child 'Header' items."
-msgstr "Разпространете всички опции в този формуляр (с изключение на &quot;Заглавие&quot;) за всички елементи на заглавния ред."
+msgstr "Разпространете всички опции в този формуляр (с изключение на \"Заглавие\") за всички елементи на заглавния ред."
 
 #: include/global_form.php
 msgid "Propagation Enabled"
@@ -6801,7 +6801,7 @@ msgstr "Модел за заместване"
 
 #: include/global_form.php
 msgid "Right Axis (--right-axis &lt;scale:shift&gt;)"
-msgstr "Дясна ос (--right-axis &lt;мащаб: смяна&gt;)"
+msgstr "Дясна ос (--right-axis &lt;scale:shift&gt;)"
 
 #: include/global_form.php
 msgid "Right Axis Format (--right-axis-format &lt;format&gt;)"
@@ -6809,7 +6809,7 @@ msgstr "Формат на дясната ос (--right-axis-format &lt;format&gt
 
 #: include/global_form.php
 msgid "Right Axis Formatter (--right-axis-formatter &lt;formatname&gt;)"
-msgstr "Форматиране на дясна ос (--right-axis-formatter &lt;formatname&gt;)"
+msgstr "Форматиране на дясната ос (--right-axis-formatter &lt;formatname&gt;)"
 
 #: include/global_form.php
 msgid "Right Axis Label (--right-axis-label &lt;string&gt;)"
@@ -6905,7 +6905,7 @@ msgstr "Последователност"
 
 #: include/global_form.php
 msgid "Sequence."
-msgstr "Последователност"
+msgstr "Последователност."
 
 #: include/global_form.php
 msgid "Set any graph specific options here."
@@ -7009,11 +7009,11 @@ msgstr "Образецът, който трябва да бъде съпоста
 
 #: include/global_form.php
 msgid "The Replacement String Pattern for use as a Tree Header.<br>Refer to a Match by e.g. <strong>\\${1}</strong> for the first match!"
-msgstr "Шаблонът за заместване на редове за използване като заглавка на дърво. <br> Обърнете се към мач от например <strong>{1}</strong> за първия мач!"
+msgstr "Шаблонът на заместващия низ за използване като заглавка на дърво.<br>Обърнете се към съвпадение с напр. <strong>\\${1}</strong> за първото съвпадение!"
 
 #: include/global_form.php
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
-msgstr "Шаблонът String (Редовен израз), с който да се сравнява. <br> Ограждане &quot;/&quot; <strong>НЕ</strong> трябва да се предостави!"
+msgstr "Шаблонът String (Редовен израз), с който да се сравнява. <br> Ограждане \"/\" <strong>НЕ</strong> трябва да се предостави!"
 
 #: include/global_form.php package_import.php
 msgid "The Width to be used when importing or updating Graph Templates."
@@ -7053,7 +7053,7 @@ msgstr "Данните, които се изпращат към скрипта, 
 
 #: include/global_form.php
 msgid "The frequency that data will be collected from the Data Source."
-msgstr "Честотата, която данните ще се събират от източника на данни?"
+msgstr "Честотата, с която данните ще се събират от източника на данни."
 
 #: include/global_form.php
 msgid "The full path to the RRDfile."
@@ -7113,7 +7113,7 @@ msgstr "Минималната вертикална стойност за гра
 
 #: include/global_form.php
 msgid "The name given to this data template."
-msgstr "Името зададено за този шаблон за данни"
+msgstr "Името зададено за този шаблон за данни."
 
 #: include/global_form.php
 msgid "The name given to this graph template."
@@ -7193,15 +7193,15 @@ msgstr "От общо"
 
 #: include/global_form.php
 msgid "Unit Exponent Value (--units-exponent)"
-msgstr "Единична стойност на елемента (--units-exponent)"
+msgstr "Стойност на експонента на единицата (--units-exponent)"
 
 #: include/global_form.php
 msgid "Unit Grid Value (--unit/--y-grid)"
-msgstr "Стойност на мрежата на мрежата (--unit/--y-grid)"
+msgstr "Стойност на единицата на мрежата (--unit/--y-grid)"
 
 #: include/global_form.php
 msgid "Unit Length (--units-length &lt;length&gt;)"
-msgstr "Дължина на елемента (--units-length &lt;дължина&gt;)"
+msgstr "Дължина на единицата (--units-length &lt;length&gt;)"
 
 #: include/global_form.php
 msgid "Update RRDfile"
@@ -7257,7 +7257,7 @@ msgstr "Потребителят има права на дървовиден и�
 
 #: include/global_form.php
 msgid "Using Slope Mode evens out the shape of the graphs at the expense of some on screen resolution."
-msgstr "Използването на режим &quot;Наклон&quot; изравнява формата на графиките за сметка на някои разделителни способности на екрана."
+msgstr "Използването на режим \"Наклон\" изравнява формата на графиките за сметка на някои разделителни способности на екрана."
 
 #: include/global_form.php
 msgid "VDEF Function"
@@ -7269,7 +7269,7 @@ msgstr "Вертикален етикет (--vertical-label)"
 
 #: include/global_form.php
 msgid "What Site is this Device associated with?"
-msgstr "С кой сайт е свързано това устройство."
+msgstr "С кой сайт е свързано това устройство?"
 
 #: include/global_form.php
 msgid "What to do when this user logs in."
@@ -7277,7 +7277,7 @@ msgstr "Какво да правите, когато този потребите
 
 #: include/global_form.php
 msgid "What unit Kadupul should use on the Y-axis. Use 3 to display everything in \"k\" or -6 to display everything in \"u\" (micro)."
-msgstr "Каква единица трябва да използва Kadupul по Y-оста. Използвайте 3, за да покажете всичко в &quot;k&quot; или -6, за да покажете всичко в &quot;u&quot; (микро)."
+msgstr "Каква единица трябва да използва Kadupul по Y-оста. Използвайте 3, за да покажете всичко в \"k\" или -6, за да покажете всичко в \"u\" (микро)."
 
 #: include/global_form.php
 msgid "When data is gathered, the data for this field will be put into this data source."
@@ -7329,19 +7329,19 @@ msgstr "[HRULE | VRULE]: Стойността на графиката. <br/> [TI
 
 #: include/global_languages.php
 msgid " G"
-msgstr "G"
+msgstr " G"
 
 #: include/global_languages.php
 msgid " K"
-msgstr "K"
+msgstr " K"
 
 #: include/global_languages.php
 msgid " M"
-msgstr "М"
+msgstr " М"
 
 #: include/global_languages.php
 msgid " T"
-msgstr "T"
+msgstr " T"
 
 #: include/global_settings.php
 #, php-format
@@ -7405,7 +7405,7 @@ msgstr "%s нишки"
 
 #: include/global_settings.php
 msgid ".  This is limited by the php setting 'max_input_vars', currently:"
-msgstr ".  Това е ограничено от настройката на php „MAX_INPORT_VARS “, която в момента:"
+msgstr ".  Това е ограничено от настройката на php 'max_input_vars', в момента:"
 
 #: include/global_settings.php
 msgid "1 Attempt"
@@ -7865,7 +7865,7 @@ msgstr "Линии на опашката по подразбиране"
 
 #: include/global_settings.php
 msgid "Default Ping Port for all new Devices.  With TCP, Kadupul will attempt to Syn the port.  With UDP, Kadupul requires either a successful connection, or a 'port not reachable' error to determine if the Device is up or not."
-msgstr "По подразбиране Ping порт за всички нови устройства. С TCP, Kadupul ще се опита да синхронизира порта. С UDP, Kadupul изисква или успешно свързване, или грешка &quot;port not reachable&quot;, за да определи дали устройството е готово или не."
+msgstr "По подразбиране Ping порт за всички нови устройства. С TCP, Kadupul ще се опита да синхронизира порта. С UDP, Kadupul изисква или успешно свързване, или грешка \"port not reachable\", за да определи дали устройството е готово или не."
 
 #: include/global_settings.php
 msgid "Default Ping Timeout value in milli-seconds for all new Devices.  The timeout values to use for Device SNMP, ICMP, UDP and TCP pinging.  ICMP Pings will be rounded up to the nearest second.  TCP and UDP connection timeouts on Windows are controlled by the operating system, and are therefore not recommended on Windows."
@@ -7873,7 +7873,7 @@ msgstr "Стойност по подразбиране Ping Timeout в мили�
 
 #: include/global_settings.php
 msgid "Default Ping type for all new Devices.</i>"
-msgstr "Тип Ping по подразбиране за всички нови устройства."
+msgstr "Тип Ping по подразбиране за всички нови устройства.</i>"
 
 #: include/global_settings.php
 msgid "Default SNMP read community for all new Devices."
@@ -8189,7 +8189,7 @@ msgstr "Поле, което ще замени Email, взето от LDAP. (н�
 
 #: include/global_settings.php user_domains.php
 msgid "Field that will replace the Full Name when creating a new user, taken from LDAP. (on windows: displayname) "
-msgstr "Поле, което ще замени пълното име при създаване на нов потребител, взето от LDAP. (на Windows: име на дисплея)"
+msgstr "Поле, което ще замени пълното име при създаване на нов потребител, взето от LDAP. (на Windows: име на дисплея) "
 
 #: include/global_settings.php
 msgid "Filter Settings"
@@ -8205,7 +8205,7 @@ msgstr "Метод за избор на шрифт"
 
 #: include/global_settings.php
 msgid "For use with Kadupul's External Link Support.  Using this setting, you can hide the Kadupul Dashboard, so you can display just your own page."
-msgstr "За използване с Kadupul&#39;s External Link Support. С помощта на тази настройка можете да скриете таблото на Kadupul, така че да можете да показвате само собствената си страница."
+msgstr "За използване с Kadupul's External Link Support. С помощта на тази настройка можете да скриете таблото на Kadupul, така че да можете да показвате само собствената си страница."
 
 #: include/global_settings.php
 msgid "For users with Console access only, how long this user can stay logged in before being automatically logged out.  Note that if you have not been active in more than an hour, you may have to refresh your browser.  Also note that this setting has no effect when Authentication Cookies are enabled."
@@ -8377,7 +8377,7 @@ msgstr "Колко дневници искате да запазите? Изпо
 
 #: include/global_settings.php
 msgid "How often do you want the Kadupul log display to update?"
-msgstr "Колко често искате да се актуализира дневникът на Kadupul."
+msgstr "Колко често искате да се актуализира дневникът на Kadupul?"
 
 #: include/global_settings.php
 msgid "How should Kadupul support Client Dates based upon the Client browser's timezone."
@@ -8385,7 +8385,7 @@ msgstr "Как Kadupul трябва да поддържа датите на кл
 
 #: include/global_settings.php
 msgid "How will Kadupul handle event logging?"
-msgstr "Как ще се справят с Kadupul регистрацията на събития."
+msgstr "Как Kadupul ще обработва регистрирането на събития?"
 
 #: include/global_settings.php
 msgid "How would you like Kadupul to present dates?  This setting will also change the way that Kadupul Graphs dates are represented."
@@ -8429,7 +8429,7 @@ msgstr "Ако таблицата за увеличаване на произв�
 
 #: include/global_settings.php
 msgid "If the boost poller exceeds this runtime, a warning will be placed in the cacti log."
-msgstr "Ако boost poller надвиши това време на изпълнение, в дневника на cacti ще бъде записано предупреждение,"
+msgstr "Ако boost poller надвиши това време на изпълнение, в дневника на cacti ще бъде записано предупреждение."
 
 #: include/global_settings.php
 msgid "If this directory is not empty, then your original RRDfiles will be backed up to this location."
@@ -8445,7 +8445,7 @@ msgstr "Ако е избрана тази опция, Kadupul ще запълн�
 
 #: include/global_settings.php
 msgid "If you are having issues with Kadupul's Data Collectors, set this file path and the Data Collectors' standard error will be redirected to this file"
-msgstr "Ако имате проблеми с Kadupul&#39;s Data Collectors, задайте този път на файла и стандартната грешка на Data Collectors ще бъде пренасочена към този файл"
+msgstr "Ако имате проблеми с Kadupul's Data Collectors, задайте този път на файла и стандартната грешка на Data Collectors ще бъде пренасочена към този файл"
 
 #: include/global_settings.php
 msgid "If you choose this option, Kadupul will attempt to balance the load of each poller process by equally distributing poller items per process."
@@ -8873,7 +8873,7 @@ msgstr "Основен DNS IP адрес"
 
 #: include/global_settings.php
 msgid "Privacy Passphrase (v3)"
-msgstr "Декларацията за поверителност (v3)."
+msgstr "Ключова фраза за поверителност (v3)"
 
 #: include/global_settings.php
 msgid "Privacy Protocol (v3)"
@@ -9089,7 +9089,7 @@ msgstr "Изчакване на SMTP"
 
 #: include/global_settings.php
 msgid "SMTP Username"
-msgstr "SMTP  Потребителско име"
+msgstr "SMTP Потребителско име"
 
 #: include/global_settings.php
 msgid "SNMP Agent Support Enabled"
@@ -9133,7 +9133,7 @@ msgstr "Търсене на парола"
 
 #: include/global_settings.php
 msgid "Search base for searching the LDAP directory, such as <i>'dc=win2kdomain,dc=local'</i> or <i>'ou=people,dc=domain,dc=local'</i>."
-msgstr "Търсете базата за търсене в LDAP директорията, като <i>&#39;dc = win2kdomain, dc = local&#39;</i> или <i>&#39;ou = people, dc = domain, dc = local&#39;</i> ."
+msgstr "Търсете базата за търсене в LDAP директорията, като <i>'dc = win2kdomain, dc = local'</i> или <i>'ou = people, dc = domain, dc = local'</i> ."
 
 #: include/global_settings.php
 msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>'(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))'</i> or for OpenLDAP: <i>'(&(objectClass=account)(uid=&lt;username&gt))'</i>.  '&lt;username&gt' is replaced with the username that was supplied at the login prompt. "
@@ -9209,7 +9209,7 @@ msgstr "Трябва ли да се активира кеширането на �
 
 #: include/global_settings.php
 msgid "Should the Has Graphs and Has Data Sources be Checked by Default?"
-msgstr "Ако има графики и източниците на данни се проверяват по подразбиране."
+msgstr "Трябва ли „Има графики“ и „Има източници на данни“ да бъдат отметнати по подразбиране?"
 
 #: include/global_settings.php
 msgid "Should the main Data Collector evaluate alert rules after each polling cycle and send their notifications? Alert rules read the rates that Data Source Statistics collects, so Data Source Statistics Collection must also be enabled."
@@ -9381,7 +9381,7 @@ msgstr "Синтаксисът \"Distinguished Name\", приложим какт
 
 #: include/global_settings.php
 msgid "The Base Time for Spike removal to occur.  For example, if you use '12:00am' and you choose once per day, the batch removal would begin at approximately midnight every day."
-msgstr "Основното време за отстраняване на Спайк. Например, ако използвате &#39;12: 00 &#39;и избирате веднъж на ден, отстраняването на партидата започва всеки ден около полунощ."
+msgstr "Основното време за отстраняване на Спайк. Например, ако използвате '12: 00 'и избирате веднъж на ден, отстраняването на партидата започва всеки ден около полунощ."
 
 #: include/global_settings.php
 msgid "The Bind Timeout in seconds."
@@ -9525,7 +9525,7 @@ msgstr "Броят на редовете по подразбиране за та
 
 #: include/global_settings.php
 msgid "The default number of rows to return from an autocomplete based select pattern match."
-msgstr "Броят на редовете по подразбиране, които да се върнат от съвпадението на избрания шаблон за автоматично довършване"
+msgstr "Броят на редовете по подразбиране, които да се върнат от съвпадението на избрания шаблон за автоматично довършване."
 
 #: include/global_settings.php
 msgid "The default polling sync interval to use when creating a poller.  This setting will affect how often remote pollers are checked and updated."
@@ -9621,7 +9621,7 @@ msgstr "Максималният размер на съобщението E-Mail
 
 #: include/global_settings.php
 msgid "The maximum time that spine will wait on a script to complete.  This timeout value is in seconds and is only valid for the spine Data Collector."
-msgstr "Максималното време, което Kadupul ще изчака при завършване на скрипта. Тази стойност за изчакване е в секунди"
+msgstr "Максималното време, което spine ще изчака за завършване на скрипт. Тази стойност на времето за изчакване е в секунди и е валидна само за събирача на данни spine."
 
 #: include/global_settings.php
 msgid "The method used to Clean RRDfiles from Kadupul after their Data Sources are deleted."
@@ -9797,7 +9797,7 @@ msgstr "Ширината на графиките с миниатюри в пик
 
 #: include/global_settings.php lib/html.php
 msgid "Theme"
-msgstr "Теми:"
+msgstr "Тема"
 
 #: include/global_settings.php
 msgid "Theme Settings"
@@ -9805,7 +9805,7 @@ msgstr "Настройки на темата"
 
 #: include/global_settings.php
 msgid "There are three replacement methods.  The first method replaces the spike with the average of the data source in question.  The second method replaces the spike with a 'NaN'.  The last replaces the spike with the last known good value found."
-msgstr "Има три метода за подмяна. Първият метод замества скока със средната стойност на въпросния източник на данни. Вторият метод замества шипа с &quot;NaN&quot;. Последният заменя скока с последната известна добра стойност."
+msgstr "Има три метода за подмяна. Първият метод замества скока със средната стойност на въпросния източник на данни. Вторият метод замества шипа с \"NaN\". Последният заменя скока с последната известна добра стойност."
 
 #: include/global_settings.php
 msgid "There are two removal methods.  The first, Standard Deviation, will remove any sample that is X number of standard deviations away from the average of samples.  The second method, Variance, will remove any sample that is X% more than the Variance average.  The Variance method takes into account a certain number of 'outliers'.  Those are exceptional samples, like the spike, that need to be excluded from the Variance Average calculation."
@@ -10006,7 +10006,7 @@ msgstr "Потребителски шаблон"
 
 #: include/global_settings.php
 msgid "User defined number of lines for the CLOG to tail when selecting 'All lines'."
-msgstr "Потребителски зададен брой редове, които CLOG може да прекъсне при избиране на &quot;Всички линии&quot;."
+msgstr "Потребителски зададен брой редове, които CLOG може да прекъсне при избиране на \"Всички линии\"."
 
 #: include/global_settings.php
 msgid "Variance Based w/Outliers Removed"
@@ -10054,7 +10054,7 @@ msgstr "Когато е избрана опция, потребителите щ
 
 #: include/global_settings.php
 msgid "When boost sends update commands to RRDtool, it must not exceed the operating system's Maximum Argument Length.  This varies by operating system and kernel level.  For example: Windows 2000 <= 2048, FreeBSD <= 65535, Linux 2.6.22-- <= 131072, Linux 2.6.23++ unlimited"
-msgstr "Когато boost изпраща команди за обновяване в RRDtool, то не трябва да надвишава максималната дължина на аргумента на операционните системи. Това зависи от нивото на операционната система и ядрото. Например: Windows 2000 &lt;= 2048, FreeBSD &lt;= 65535, Linux 2.6.22-- &lt;= 131072, Linux 2.6.23 ++ неограничен"
+msgstr "Когато boost изпраща команди за обновяване в RRDtool, то не трябва да надвишава максималната дължина на аргумента на операционните системи. Това зависи от нивото на операционната система и ядрото. Например: Windows 2000 <= 2048, FreeBSD <= 65535, Linux 2.6.22-- <= 131072, Linux 2.6.23 ++ неограничен"
 
 #: include/global_settings.php
 msgid "When checked, Form and Setting Help will be shown inline.  Otherwise it will be presented when hovering over the help button."
@@ -10066,7 +10066,7 @@ msgstr "Когато е отметнато, всички опити за дос�
 
 #: include/global_settings.php
 msgid "When creating a new report, what image type should be used for the inline graphs?"
-msgstr "Когато създавате нов отчет, какъв тип изображение трябва да се използва за вградените графики."
+msgstr "Когато създавате нов отчет, какъв тип изображение трябва да се използва за вградените графики?"
 
 #: include/global_settings.php
 msgid "When creating graphs, what Graph Type would you like preselected?"
@@ -10203,7 +10203,7 @@ msgstr "Замяна на тази стойност"
 
 #: lib/api_aggregate.php
 msgid "Press 'Return' to return and select different Graphs"
-msgstr "Натиснете &#39;Return&#39;, за да се върнете и изберете различни графики"
+msgstr "Натиснете 'Return', за да се върнете и изберете различни графики"
 
 #: lib/api_aggregate.php
 msgid "Skip"
@@ -10513,7 +10513,7 @@ msgstr "Разрешен"
 
 #: lib/auth.php
 msgid "Granted By: "
-msgstr "Предоставено от:"
+msgstr "Предоставено от: "
 
 #: lib/auth.php
 #, php-format
@@ -10535,7 +10535,7 @@ msgstr "Ограничена"
 
 #: lib/auth.php
 msgid "Restricted By: "
-msgstr "Ограничена"
+msgstr "Ограничено от: "
 
 #: lib/auth.php
 #, php-format
@@ -10571,15 +10571,15 @@ msgstr "%s MB"
 
 #: lib/clog_webapi.php
 msgid " - Admin Filter active"
-msgstr "- Активен е администраторският филтър"
+msgstr " - Активен е администраторският филтър"
 
 #: lib/clog_webapi.php
 msgid " - Admin Unfiltered"
-msgstr "- Админ Нефилтриран"
+msgstr " - Админ Нефилтриран"
 
 #: lib/clog_webapi.php
 msgid " - Admin view"
-msgstr "- Администраторски изглед"
+msgstr " - Администраторски изглед"
 
 #: lib/clog_webapi.php utilities.php
 #, php-format
@@ -10620,7 +10620,7 @@ msgstr "Записи"
 
 #: lib/clog_webapi.php
 msgid "Errors++"
-msgstr "Грешки: "
+msgstr "Грешки++"
 
 #: lib/clog_webapi.php utilities.php
 msgid "File"
@@ -10698,15 +10698,15 @@ msgstr "&lt;arg_num_indexes&gt; съществува в XML файла, но н�
 
 #: lib/data_query.php
 msgid "&lt;arg_num_indexes&gt; missing in XML file, 'Index Count Changed' emulated by counting arg_index entries"
-msgstr "&lt;arg_num_indexes&gt; липсва в XML файл, &quot;индексът е променен&quot; е емулиран чрез преброяване на аргументи"
+msgstr "&lt;arg_num_indexes&gt; липсва в XML файл, \"индексът е променен\" е емулиран чрез преброяване на аргументи"
 
 #: lib/data_query.php
 msgid "&lt;arg_num_indexes&gt; missing in XML file, 'Index Count Changed' not supported"
-msgstr "&lt;arg_num_indexes&gt; липсва в XML файл, &#39;Index Count Changed&#39; не се поддържа"
+msgstr "&lt;arg_num_indexes&gt; липсва в XML файл, 'Index Count Changed' не се поддържа"
 
 #: lib/data_query.php
 msgid "&lt;oid_num_indexes&gt; missing in XML file, 'Index Count Changed' emulated by counting oid_index entries"
-msgstr "&lt;oid_num_indexes&gt; липсва в XML файл, &quot;Промяната на индекса е променена&quot; емитирана чрез броене на записи в oid_index"
+msgstr "&lt;oid_num_indexes&gt; липсва в XML файл, \"Промяната на индекса е променена\" емитирана чрез броене на записи в oid_index"
 
 #: lib/data_query.php
 msgid "Auto Bulk Walk Size Selected."
@@ -10764,7 +10764,7 @@ msgstr "ГРЕШКА: Данните не показват индекси."
 #: lib/data_query.php
 #, php-format
 msgid "Detected New Sort Field: '%s' Old Sort Field '%s'"
-msgstr "Открито ново поле за сортиране: &#39; %s&#39; Старо поле за сортиране &#39; %s&#39;"
+msgstr "Открито ново поле за сортиране: ' %s' Старо поле за сортиране ' %s'"
 
 #: lib/data_query.php
 msgid "Done updating Data Source Title Cache"
@@ -10794,12 +10794,12 @@ msgstr "Изпълнението на SNMP за %s oids ( %s)"
 #: lib/data_query.php
 #, php-format
 msgid "Executing SNMP get for data @ '%s' [value='$value']"
-msgstr "Изпълнението на SNMP за данни @ &#39; %s&#39; [value = &#39;$value&#39;]"
+msgstr "Изпълнението на SNMP за данни @ ' %s' [value = '$value']"
 
 #: lib/data_query.php
 #, php-format
 msgid "Executing SNMP get for data @ '%s' [value='%s']"
-msgstr "Изпълнението на SNMP за данни @ &#39; %s&#39; [value = &#39; %s&#39;]"
+msgstr "Изпълнението на SNMP за данни @ ' %s' [value = ' %s']"
 
 #: lib/data_query.php
 #, php-format
@@ -10809,7 +10809,7 @@ msgstr "Изпълнение на SNMP get за брой индекси @ '%s' �
 #: lib/data_query.php
 #, php-format
 msgid "Executing SNMP walk for data @ '%s'"
-msgstr "Изпълнение на SNMP разходка за данни @ &#39; %s&#39;"
+msgstr "Изпълнение на SNMP разходка за данни @ ' %s'"
 
 #: lib/data_query.php
 #, php-format
@@ -10838,22 +10838,22 @@ msgstr "Неуспешно зареждане на SNMP сесия."
 #: lib/data_query.php
 #, php-format
 msgid "Field '%s' %s"
-msgstr "Поле &#39; %s&#39; %s"
+msgstr "Поле ' %s' %s"
 
 #: lib/data_query.php
 #, php-format
 msgid "Filtered Index by value found at OID: '%s' value: '%s'"
-msgstr "Филтрираният индекс е намерен в OID: &#39; %s&#39; стойност: &#39; %s&#39;"
+msgstr "Филтрираният индекс е намерен в OID: ' %s' стойност: ' %s'"
 
 #: lib/data_query.php
 #, php-format
 msgid "Filtered Index found at OID: '%s' value: '%s'"
-msgstr "Филтрираният индекс е намерен в OID: &#39; %s&#39; стойност: &#39; %s&#39;"
+msgstr "Филтрираният индекс е намерен в OID: ' %s' стойност: ' %s'"
 
 #: lib/data_query.php
 #, php-format
 msgid "Filtering list of indexes @ '%s' Index Count: %s"
-msgstr "Филтриране на списък от индекси @ &#39; %s&#39; Count Index: %s"
+msgstr "Филтриране на списък от индекси @ ' %s' Count Index: %s"
 
 #: lib/data_query.php
 #, php-format
@@ -10873,12 +10873,12 @@ msgstr "Намерена е OCTET STRING „ %s“ декодирана стой
 #: lib/data_query.php
 #, php-format
 msgid "Found OID rewrite rule: 's/%s/%s/'"
-msgstr "Намерено правило за презаписване на OID: &#39;s / %s / %s /&#39;"
+msgstr "Намерено правило за презаписване на OID: 's / %s / %s /'"
 
 #: lib/data_query.php
 #, php-format
 msgid "Found Type = '%s' [%s]."
-msgstr "Намерен тип = &#39; %s&#39; [ %s]."
+msgstr "Намерен тип = ' %s' [ %s]."
 
 #: lib/data_query.php
 #, php-format
@@ -10893,22 +10893,22 @@ msgstr "Намерен индекс: %s"
 #: lib/data_query.php
 #, php-format
 msgid "Found item [%s='%s'] index: %s"
-msgstr "Намерен елемент [ %s = &#39; %s&#39;] индекс: %s"
+msgstr "Намерен елемент [ %s = ' %s'] индекс: %s"
 
 #: lib/data_query.php
 #, php-format
 msgid "Found item [%s='%s'] index: %s [from %s]"
-msgstr "Намерен елемент [ %s = &#39; %s&#39;] индекс: %s [от %s]"
+msgstr "Намерен елемент [ %s = ' %s'] индекс: %s [от %s]"
 
 #: lib/data_query.php
 #, php-format
 msgid "Found item [%s='%s'] index: %s [from regexp oid parse]"
-msgstr "Намерен елемент [ %s = &#39; %s&#39;] индекс: %s [от regexp oid parse]"
+msgstr "Намерен елемент [ %s = ' %s'] индекс: %s [от regexp oid parse]"
 
 #: lib/data_query.php
 #, php-format
 msgid "Found item [%s='%s'] index: %s [from regexp oid value parse]"
-msgstr "Намерен елемент [ %s = &#39; %s&#39;] индекс: %s [от преизчисляване на стойност regexp oid"
+msgstr "Намерен елемент [ %s = ' %s'] индекс: %s [от преизчисляване на стойност regexp oid]"
 
 #: lib/data_query.php
 #, php-format
@@ -10918,12 +10918,12 @@ msgstr "Намерен е брой индекси: %s"
 #: lib/data_query.php
 #, php-format
 msgid "Found result for data @ '%s' [value='%s']"
-msgstr "Намерен резултат за data @ &#39; %s&#39; [value = &#39; %s&#39;]"
+msgstr "Намерен резултат за data @ ' %s' [value = ' %s']"
 
 #: lib/data_query.php
 #, php-format
 msgid "Got SNMP get result for data @ '%s' [value='%s'] (index: %s)"
-msgstr "Получен е резултат от получаването на SNMP за data @ &#39; %s&#39; [value = &#39; %s&#39;] (индекс: %s)"
+msgstr "Получен е резултат от получаването на SNMP за data @ ' %s' [value = ' %s'] (индекс: %s)"
 
 #: lib/data_query.php
 msgid "Index Association with Local Data complete"
@@ -10962,7 +10962,7 @@ msgstr "Невалиден host_id: %s"
 #: lib/data_query.php
 #, php-format
 msgid "List of indexes filtered by value @ '%s' Index Count: %s"
-msgstr "Филтриране на списък от индекси @ &#39; %s&#39; Count Index: %s"
+msgstr "Филтриране на списък от индекси @ ' %s' Count Index: %s"
 
 #: lib/data_query.php
 #, php-format
@@ -10976,7 +10976,7 @@ msgstr "Намиращо се поле за въвеждане „ %s“ [раз
 
 #: lib/data_query.php
 msgid "Must contain &lt;direction&gt;input&lt;/direction&gt; or &lt;direction&gt;input-output&lt;/direction&gt; fields only"
-msgstr "Трябва да съдържа само полета &lt;direction&gt; въвеждане &lt;/direction&gt; или &lt;direction&gt; input-output &lt;/direction&gt;"
+msgstr "Трябва да съдържа само полета &lt;direction&gt;input&lt;/direction&gt; или &lt;direction&gt;input-output&lt;/direction&gt;"
 
 #: lib/data_query.php
 msgid "New Sort Field validated.  Sort Field will be updated."
@@ -11019,17 +11019,17 @@ msgstr "Запазване на размера на масовото ходен�
 #: lib/data_query.php
 #, php-format
 msgid "Setting result for data @ '%s' [key='%s', value='%s']"
-msgstr "Задаване на резултат за data @ &#39; %s&#39; [key = &#39; %s&#39;, стойност = &#39; %s&#39;]"
+msgstr "Задаване на резултат за data @ ' %s' [key = ' %s', стойност = ' %s']"
 
 #: lib/data_query.php
 #, php-format
 msgid "Skipped result for data @ '%s' [key='%s', value='%s']"
-msgstr "Пропуснат резултат за data @ &#39; %s&#39; [key = &#39; %s&#39;, value = &#39; %s&#39;]"
+msgstr "Пропуснат резултат за data @ ' %s' [key = ' %s', value = ' %s']"
 
 #: lib/data_query.php
 #, php-format
 msgid "Sort field returned no data for OID[%s], skipping."
-msgstr "Полето за сортиране не връща данни. Не може да продължи повторното индексиране за OID [ %s]"
+msgstr "Полето за сортиране не върна данни за OID[%s], пропускане."
 
 #: lib/data_query.php
 #, php-format
@@ -11058,7 +11058,7 @@ msgstr "Неизвестен индекс"
 #: lib/data_query.php
 #, php-format
 msgid "Unknown Type = '%s'."
-msgstr "Неизвестен тип = &#39; %s&#39;."
+msgstr "Неизвестен тип = ' %s'."
 
 #: lib/data_query.php
 msgid "Update Data Query Sort Cache complete"
@@ -11102,7 +11102,7 @@ msgstr "Шаблонът ви на графиката не се използва
 #: lib/data_query.php
 #, php-format
 msgid "oid_rewrite at OID: '%s' new OID: '%s'"
-msgstr "oid_rewrite в OID: &#39; %s&#39; нов OID: &#39; %s&#39;"
+msgstr "oid_rewrite в OID: ' %s' нов OID: ' %s'"
 
 #: lib/data_query.php
 #, php-format
@@ -11128,7 +11128,7 @@ msgstr "Източникът на данни не е зададен като а�
 
 #: lib/dsdebug.php
 msgid "Data Source returned Bad Results for "
-msgstr "Източникът на данни върна лошите резултати за"
+msgstr "Източникът на данни върна лошите резултати за "
 
 #: lib/dsdebug.php
 msgid "Data Source was not polled"
@@ -11140,7 +11140,7 @@ msgstr "Отстраняването на грешки не е завършен�
 
 #: lib/dsdebug.php
 msgid "Failed fields: "
-msgstr "Неуспешни полета:"
+msgstr "Неуспешни полета: "
 
 #: lib/dsdebug.php
 msgid "No issues found"
@@ -11293,7 +11293,7 @@ msgstr "Порт"
 
 #: lib/functions.php
 msgid "SMTP error: "
-msgstr "Грешка в SMTP:"
+msgstr "Грешка в SMTP: "
 
 #: lib/functions.php
 msgid "Security"
@@ -11360,7 +11360,7 @@ msgstr "Премахването не бе успешно. Постояннот�
 
 #: lib/graph_item_choices.php
 msgid "No Device - "
-msgstr "Няма устройство"
+msgstr "Няма устройство "
 
 #: lib/graph_item_editor.php
 msgid "LINE1, LINE2 and LINE3 use fixed widths. For LINE:STACK, enter a positive width in pixels; integers or decimal values are supported."
@@ -11498,7 +11498,7 @@ msgstr "Режим на мащабиране"
 
 #: lib/html.php pollers.php
 msgid "Connection Failed"
-msgstr "Свързването е неуспешно."
+msgstr "Свързването е неуспешно"
 
 #: lib/html.php pollers.php
 msgid "Connection Successful"
@@ -11535,7 +11535,7 @@ msgstr "Табла за управление"
 
 #: lib/html.php lib/reports.php
 msgid "Data Query:"
-msgstr "Вземане на данни"
+msgstr "Заявка за данни:"
 
 #: lib/html.php
 msgid "Donation & Sponsoring"
@@ -11744,7 +11744,7 @@ msgstr "Премахване на StdDev"
 
 #: lib/html.php
 msgid "Report a bug"
-msgstr "Доклад за дефект…"
+msgstr "Доклад за дефект"
 
 #: lib/html.php
 msgid "Save graph"
@@ -12086,7 +12086,7 @@ msgstr "Поставете отметка в това квадратче, за �
 
 #: lib/html_reports.php
 msgid "Choose the custom HTML wrapper and CSS file to use.  This file contains both HTML and CSS to wrap around your report.  If it contains more than simply CSS, you need to place a special <REPORT> tag inside of the file.  This format tag will be replaced by the report content.  These files are located in the 'formats' directory."
-msgstr "Изберете потребителската html обвивка и CSS файла, който да използвате. Този файл съдържа както html, така и CSS за пренасяне на отчета. Ако съдържа повече от просто CSS, трябва да поставите специален <REPORT> вътре във файла. Този етикет за формат ще бъде заменен от съдържанието на отчета. Тези файлове се намират в директорията &#39;formats&#39;."
+msgstr "Изберете потребителската html обвивка и CSS файла, който да използвате. Този файл съдържа както html, така и CSS за пренасяне на отчета. Ако съдържа повече от просто CSS, трябва да поставите специален <REPORT> вътре във файла. Този етикет за формат ще бъде заменен от съдържанието на отчета. Тези файлове се намират в директорията 'formats'."
 
 #: lib/html_reports.php
 msgid "Click 'Continue' to delete the following Report(s)."
@@ -12472,11 +12472,11 @@ msgstr "[Ново]"
 
 #: lib/html_reports.php
 msgid "e.g. 'Week(s)' represents a weekly Reporting Interval."
-msgstr "напр. &quot;Седмица (и)&quot; представлява седмичен интервал на отчитане."
+msgstr "напр. \"Седмица (и)\" представлява седмичен интервал на отчитане."
 
 #: lib/html_reports.php
 msgid "e.g. If the Report Interval is 'Month(s)', then '2' indicates Every '2 Month(s) from the next Mailtime.' Lastly, if using the Month(s) Report Intervals, the 'Day of Week' and the 'Day of Month' are both calculated based upon the Mailtime you specify above."
-msgstr "напр. ако интервалът на отчета е &quot;Месец (и)&quot;, тогава &quot;2&quot; показва всеки &quot;2 Месец (и) от следващото Поща&quot;. И накрая, ако се използват интервалите от доклада за месец / а, „Ден от седмицата“ и „Ден на месеца“ се изчисляват въз основа на посоченото по-горе време по пощата."
+msgstr "напр. ако интервалът на отчета е \"Месец (и)\", тогава \"2\" показва всеки \"2 Месец (и) от следващото Поща\". И накрая, ако се използват интервалите от доклада за месец / а, „Ден от седмицата“ и „Ден на месеца“ се изчисляват въз основа на посоченото по-горе време по пощата."
 
 #: lib/html_tree.php
 msgid "(Non Graph Template)"
@@ -12500,11 +12500,11 @@ msgstr "Филтри на графиката"
 
 #: lib/html_tree.php
 msgid "Graph Template:"
-msgstr "Шаблони за елементи на графиката"
+msgstr "Шаблон за графика:"
 
 #: lib/html_tree.php
 msgid "Leaf:"
-msgstr "Лист"
+msgstr "Лист:"
 
 #: lib/html_tree.php
 msgid "Set/Refresh Filter"
@@ -12652,7 +12652,7 @@ msgstr "Преглед"
 
 #: lib/import.php
 msgid "[preview] "
-msgstr "Преглед"
+msgstr "Преглед "
 
 #: lib/import.php
 msgid "[success]"
@@ -12761,7 +12761,7 @@ msgstr "Тук е показан пример за това как да зада
 
 #: lib/installer.php
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
-msgstr "Всички таблици, създадени от приставки, могат да имат проблеми, свързани с таблици на Kadupul Core, ако съпоставянето не е съвместимо. Моля, уверете се, че вашата база данни е променена на &quot;utf8mb4_unicode_ci&quot;, като изпълните следното:"
+msgstr "Всички таблици, създадени от приставки, могат да имат проблеми, свързани с таблици на Kadupul Core, ако съпоставянето не е съвместимо. Моля, уверете се, че вашата база данни е променена на \"utf8mb4_unicode_ci\", като изпълните следното: "
 
 #: lib/installer.php package_import.php plugins.php
 msgid "Author"
@@ -12921,7 +12921,7 @@ msgstr "Понижаването на стойността трябва да с�
 
 #: lib/installer.php
 msgid "ERROR:"
-msgstr "Грешка: Файлът не може да бъде изтрит"
+msgstr "ГРЕШКА:"
 
 #: lib/installer.php
 #, php-format
@@ -13128,7 +13128,7 @@ msgstr "НЕ се препоръчва да се понижава, тъй кат
 
 #: lib/installer.php
 msgid "It is essential that the Central Kadupul server can communicate via MySQL to each remote Kadupul database server.  Once the install is complete, you must edit the Remote Data Collector and ensure the settings are correct.  You can verify using the 'Test Connection' when editing the Remote Data Collector."
-msgstr "Важно е централният Kadupul сървър да комуникира чрез MySQL към всеки отдалечен Kadupul сървър на база данни. След като инсталацията приключи, трябва да редактирате Remote Data Collector и да се уверите, че настройките са правилни. Можете да проверите с помощта на &quot;Test Connection&quot;, когато редактирате Remote Data Collector."
+msgstr "Важно е централният Kadupul сървър да комуникира чрез MySQL към всеки отдалечен Kadupul сървър на база данни. След като инсталацията приключи, трябва да редактирате Remote Data Collector и да се уверите, че настройките са правилни. Можете да проверите с помощта на \"Test Connection\", когато редактирате Remote Data Collector."
 
 #: lib/installer.php
 msgid "It is strongly suggested that you update your config.php to enable this feature by uncommenting the <b>$input_whitelist</b> variable and then running the three CLI script options above after the web based install has completed."
@@ -13248,7 +13248,7 @@ msgstr "Не може да се записва"
 
 #: lib/installer.php
 msgid "On Linux/UNIX, run the following as 'root' in a shell:"
-msgstr "На Linux / UNIX изпълнете следното като &quot;root&quot; в черупката:"
+msgstr "На Linux / UNIX изпълнете следното като \"root\" в черупката:"
 
 #: lib/installer.php
 msgid "On Windows, you must follow the instructions here <a target='_blank' href='https://dev.mysql.com/downloads/timezones.html'>Time zone description table</a>.  Once that is complete, you can issue the following command to grant the Kadupul user access to the tables:"
@@ -13272,7 +13272,7 @@ msgstr "Един или повече пътища изглеждат непра�
 
 #: lib/installer.php
 msgid "One or more tables are too large to convert during the installation.  You should use the cli/convert_tables.php script to perform the conversion, then refresh this page. For example: "
-msgstr "Една или повече таблици са твърде големи за конвертиране по време на инсталацията. Трябва да използвате скрипта cli / convert_tables.php, за да извършите преобразуването, след това обновете тази страница. Например:"
+msgstr "Една или повече таблици са твърде големи за конвертиране по време на инсталацията. Трябва да използвате скрипта cli / convert_tables.php, за да извършите преобразуването, след това обновете тази страница. Например: "
 
 #: lib/installer.php
 msgid "Optional"
@@ -13321,7 +13321,7 @@ msgstr "Пътят не можеше да се запише"
 
 #: lib/installer.php
 msgid "Please ensure the directory permissions below are correct before proceeding.  During the install, these directories need to be owned by the Web Server user.  These permission changes are required to allow the Installer to install Device Template packages which include XML and script files that will be placed in these directories.  If you choose not to install the packages, there is an 'install_package.php' cli script that can be used from the command line after the install is complete."
-msgstr "Моля, уверете се, че разрешенията по-долу са правилни, преди да продължите. По време на инсталирането, тези директории трябва да са собственост на потребителя на уеб сървъра. Тези промени на разрешението са необходими, за да позволят на инсталатора да инсталира пакети с шаблони на устройства, които включват XML и скриптови файлове, които ще бъдат поставени в тези директории. Ако решите да не инсталирате пакетите, има скрипт &quot;install_package.php&quot;, който може да се използва от командния ред, след като инсталацията приключи."
+msgstr "Моля, уверете се, че разрешенията по-долу са правилни, преди да продължите. По време на инсталирането, тези директории трябва да са собственост на потребителя на уеб сървъра. Тези промени на разрешението са необходими, за да позволят на инсталатора да инсталира пакети с шаблони на устройства, които включват XML и скриптови файлове, които ще бъдат поставени в тези директории. Ако решите да не инсталирате пакетите, има скрипт \"install_package.php\", който може да се използва от командния ред, след като инсталацията приключи."
 
 #: lib/installer.php
 msgid "Please make sure that your webserver has read/write access to the Kadupul folders that show errors below."
@@ -13337,7 +13337,7 @@ msgstr "Моля, изберете шаблоните на устройства,
 
 #: lib/installer.php
 msgid "Please select the Device Templates that you wish to use after the Install.  If your Operating System is Windows, you need to ensure that you select the 'Windows Device' Template.  If your Operating System is Linux/UNIX, make sure you select the 'Local Linux Machine' Device Template."
-msgstr "Моля, изберете шаблоните за устройства, които искате да използвате след инсталирането. Ако операционната система е Windows, трябва да се уверите, че сте избрали шаблона за Windows устройство. Ако вашата операционна система е Linux / UNIX, уверете се, че сте избрали &#39;Local Linux Machine&#39; Шаблон на устройството."
+msgstr "Моля, изберете шаблоните за устройства, които искате да използвате след инсталирането. Ако операционната система е Windows, трябва да се уверите, че сте избрали шаблона за Windows устройство. Ако вашата операционна система е Linux / UNIX, уверете се, че сте избрали 'Local Linux Machine' Шаблон на устройството."
 
 #: lib/installer.php
 msgid "Please select the default Data Source Profile to be used for polling sources.  This is the maximum amount of time between scanning devices for information so the lower the polling interval, the more work is placed on the Kadupul Server host.  Also, select the intended, or configured Cron interval that you wish to use for Data Collection."
@@ -13367,7 +13367,7 @@ msgstr "Проверки преди инсталиране"
 #: lib/installer.php
 #, php-format
 msgid "Press '%s' then click '%s' to complete the installation process after selecting your Device Templates."
-msgstr "Натиснете &#39; %s&#39; и след това &#39; %s&#39;, за да завършите инсталационния процес, след като изберете Шаблони за устройства."
+msgstr "Натиснете ' %s' и след това ' %s', за да завършите инсталационния процес, след като изберете Шаблони за устройства."
 
 #: lib/installer.php
 msgid "RRDfile Locations"
@@ -13457,7 +13457,7 @@ msgstr "Вижте docs/rrd-path-containment.md за подробности."
 
 #: lib/installer.php
 msgid "Select default theme: "
-msgstr "Изберете тема по подразбиране:"
+msgstr "Изберете тема по подразбиране: "
 
 #: lib/installer.php
 #, php-format
@@ -13549,7 +13549,7 @@ msgstr "Следните разширения на PHP се препоръчва
 
 #: lib/installer.php
 msgid "The following information has been determined from Kadupul's configuration file. If it is not correct, please edit \"include/config.php\" before continuing."
-msgstr "Следната информация е определена от конфигурационния файл на Kadupul. Ако не е правилно, моля, редактирайте &quot;include / config.php&quot;, преди да продължите."
+msgstr "Следната информация е определена от конфигурационния файл на Kadupul. Ако не е правилно, моля, редактирайте \"include / config.php\", преди да продължите."
 
 #: lib/installer.php
 msgid "The following tables should be converted to UTF8 and InnoDB with a Dynamic row format.  Please select the tables that you wish to convert during the installation process."
@@ -13586,7 +13586,7 @@ msgstr "Посочената стойност изглежда е различн
 #: lib/installer.php
 #, php-format
 msgid "The user '%s' should have MODIFY permission to enable read/write."
-msgstr "Потребителят &quot; %s&quot; трябва да има разрешение MODIFY, за да активира четене / запис."
+msgstr "Потребителят \" %s\" трябва да има разрешение MODIFY, за да активира четене / запис."
 
 #: lib/installer.php
 msgid "The variables that must be set in the config.php file include the following:"
@@ -13623,7 +13623,7 @@ msgstr "Това може да се случи, ако имате празна �
 #: lib/installer.php
 #, php-format
 msgid "This process will guide you through the steps for upgrading from version '%s'. "
-msgstr "Този процес ще ви преведе през стъпките за надстройване от версия „ %s“."
+msgstr "Този процес ще ви преведе през стъпките за надстройване от версия „ %s“. "
 
 #: lib/installer.php
 msgid "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details."
@@ -13652,7 +13652,7 @@ msgstr "Изглежда, че тази версия на Kadupul ( %s) няма
 
 #: lib/installer.php
 msgid "To be able to continue, you <b>MUST</b> create a new database, import \"cacti.sql\" into it:"
-msgstr "За да можете да продължите, трябва <b>да</b> създадете нова база данни, да импортирате &quot;cacti.sql&quot; в нея:"
+msgstr "За да можете да продължите, трябва <b>да</b> създадете нова база данни, да импортирате \"cacti.sql\" в нея:"
 
 #: lib/installer.php
 msgid "To make identifying Data Input Methods in this state easier, we have provided a validation script in Kadupul's CLI directory that can be run with the following options:"
@@ -13668,7 +13668,7 @@ msgstr "Неуспешно актуализиране на настройкит�
 
 #: lib/installer.php
 msgid "Under the [mysqld] section, locate the entries named 'character-set-server' and 'collation-server' and set them as follows:"
-msgstr "Под секцията [mysqld] намерете записите, наречени &#39;character-set-server&#39; и &#39;collation-server&#39; и ги задайте както следва:"
+msgstr "Под секцията [mysqld] намерете записите, наречени 'character-set-server' и 'collation-server' и ги задайте както следва:"
 
 #: lib/installer.php
 msgid "Unexpected path parameter"
@@ -13737,7 +13737,7 @@ msgstr "Вие също <b>трябва</b> да импортирате MySQL и
 
 #: lib/installer.php
 msgid "You <b>MUST</b> then update \"include/config.php\" to point to the new database."
-msgstr "След това <b>трябва</b> да актуализирате &quot;include / config.php&quot;, за да сочи към новата база данни."
+msgstr "След това <b>трябва</b> да актуализирате \"include / config.php\", за да сочи към новата база данни."
 
 #: lib/installer.php
 msgid "You appear to be downgrading to a previous version.  Database changes made for the newer version will not be reversed and <i>could</i> cause issues."
@@ -13785,7 +13785,7 @@ msgstr "Вашият акаунт на базата данни на Kadupul им
 
 #: lib/installer.php
 msgid "Your Kadupul database login account does not have access to the MySQL TimeZone database.  Please provide the Kadupul database account \"select\" access to the \"time_zone_name\" table in the \"mysql\" database, and populate MySQL's TimeZone information before proceeding."
-msgstr "Вашият акаунт за вход в базата данни на Kadupul няма достъп до базата данни на MySQL TimeZone. Моля, предоставете на базата данни на Kadupul &quot;изберете&quot; достъп до таблицата &quot;time_zone_name&quot; в базата данни &quot;mysql&quot; и попълнете информацията за TimeSone на MySQL, преди да продължите."
+msgstr "Вашият акаунт за вход в базата данни на Kadupul няма достъп до базата данни на MySQL TimeZone. Моля, предоставете на базата данни на Kadupul \"изберете\" достъп до таблицата \"time_zone_name\" в базата данни \"mysql\" и попълнете информацията за TimeSone на MySQL, преди да продължите."
 
 #: lib/installer.php
 msgid "Your MySQL TimeZone database is not populated.  Please populate this database before proceeding."
@@ -13805,7 +13805,7 @@ msgstr "По подразбиране съпоставянето на базат
 
 #: lib/installer.php
 msgid "Your database default collation does NOT appear to be fully UTF8 compliant. "
-msgstr "По подразбиране сортирането по база данни НЕ изглежда пълно с UTF8."
+msgstr "По подразбиране сортирането по база данни НЕ изглежда пълно с UTF8. "
 
 #: lib/installer.php
 msgid "Your server collation appears to be UTF8 compliant"
@@ -13813,7 +13813,7 @@ msgstr "Съпоставянето на сървъра ви изглежда с�
 
 #: lib/installer.php
 msgid "Your server collation does NOT appear to be fully UTF8 compliant. "
-msgstr "Съпоставянето на сървъра НЕ изглежда напълно съвместимо с UTF8."
+msgstr "Съпоставянето на сървъра НЕ изглежда напълно съвместимо с UTF8. "
 
 #: lib/installer.php
 #, php-format
@@ -13977,12 +13977,12 @@ msgstr "по подазбиране"
 #: lib/plugins.php
 #, php-format
 msgid "%s Version %s or above is required for %s. "
-msgstr "%s Версия %s или по-висока е необходима за %s."
+msgstr "%s Версия %s или по-висока е необходима за %s. "
 
 #: lib/plugins.php
 #, php-format
 msgid "%s is required for %s, and it is not installed. "
-msgstr "%s е необходим за %s и не е инсталиран."
+msgstr "%s е необходим за %s и не е инсталиран. "
 
 #: lib/plugins.php
 msgid "Legacy Plugin"
@@ -14092,7 +14092,7 @@ msgstr "Доклад „%s“ изпратен успешно"
 
 #: lib/reports.php
 msgid "Report:"
-msgstr "Отчет"
+msgstr "Отчет:"
 
 #: lib/reports.php
 #, php-format
@@ -14118,7 +14118,7 @@ msgstr "Cur Row"
 #: lib/rrd.php
 #, php-format
 msgid "DS '%s' missing in Kadupul definition"
-msgstr "DS &#39; %s&#39; липсва в определението Kadupul"
+msgstr "DS ' %s' липсва в определението Kadupul"
 
 #: lib/rrd.php
 msgid "Data Source Items"
@@ -14166,7 +14166,7 @@ msgstr "Неуспешно отваряне на файл с данни, пол�
 #: lib/rrd.php
 #, php-format
 msgid "File RRA '%s' has same CF/steps (%s, %s) as '%s'"
-msgstr "Файлът RRA &#39; %s&#39; има същите стъпки ( %s, %s) като &#39; %s&#39;"
+msgstr "Файлът RRA ' %s' има същите стъпки ( %s, %s) като ' %s'"
 
 #: lib/rrd.php
 #, php-format
@@ -14176,7 +14176,7 @@ msgstr "Сърцето за източник на данни „ %s“ тряб�
 #: lib/rrd.php
 #, php-format
 msgid "Kadupul RRA '%s' has same CF/steps (%s, %s) as '%s'"
-msgstr "Kadupul RRA &#39; %s&#39; има същите CF / стъпки ( %s, %s) като &#39; %s&#39;"
+msgstr "Kadupul RRA ' %s' има същите CF / стъпки ( %s, %s) като ' %s'"
 
 #: lib/rrd.php
 msgid "Last DS"
@@ -14188,7 +14188,7 @@ msgstr "Максимум"
 
 #: lib/rrd.php
 msgid "Min"
-msgstr "мин."
+msgstr "Минимум"
 
 #: lib/rrd.php
 msgid "Minimal Heartbeat"
@@ -14205,7 +14205,7 @@ msgstr "PDP на ред"
 #: lib/rrd.php
 #, php-format
 msgid "RRA '%s' missing in Kadupul definition"
-msgstr "RRA &#39; %s&#39; липсва в дефиницията на Kadupul"
+msgstr "RRA ' %s' липсва в дефиницията на Kadupul"
 
 #: lib/rrd.php
 #, php-format
@@ -14228,7 +14228,7 @@ msgstr "Информация за RRD файла"
 #: lib/rrd.php
 #, php-format
 msgid "RRD minimum for Data Source '%s' should be '%s'"
-msgstr "RRD минимум за източник на данни &#39; %s&#39; трябва да бъде &#39; %s&#39;"
+msgstr "RRD минимум за източник на данни ' %s' трябва да бъде ' %s'"
 
 #: lib/rrd.php
 msgid "RRD restore failed; original and recovery XML preserved. See application log."
@@ -14254,7 +14254,7 @@ msgstr "RRA '%s' липсва в съществуващия RRDfile на Kadupul
 #: lib/rrd.php
 #, php-format
 msgid "The XFF for Kadupul RRA id is '%s' but should be '%s'"
-msgstr "XFF за id Kadupul RRA &#39; %s&#39; трябва да бъде &#39; %s&#39;"
+msgstr "XFF за id Kadupul RRA ' %s' трябва да бъде ' %s'"
 
 #: lib/rrd.php
 #, php-format
@@ -14326,7 +14326,7 @@ msgstr "SNMP командата е: %s"
 
 #: lib/spikekill.php
 msgid "Avg"
-msgstr "Ср."
+msgstr "Средно"
 
 #: lib/spikekill.php
 msgid "CF"
@@ -15154,7 +15154,7 @@ msgstr "Грешка: Невалиден път до файл."
 
 #: package_import.php
 msgid "File Differences for: "
-msgstr "Разлики във файловете за:"
+msgstr "Разлики във файловете за: "
 
 #: package_import.php
 msgid "Filename"
@@ -15372,7 +15372,7 @@ msgstr "Директорията с приставки липсва!"
 #: plugins.php
 #, php-format
 msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Директорията на приставката не е правилна. Трябва да е &#39; %s&#39;, но е &#39; %s&#39;"
+msgstr "Директорията на приставката не е правилна. Трябва да е ' %s', но е ' %s'"
 
 #: plugins.php
 msgid "Plugin is integrated into Kadupul core"
@@ -15536,7 +15536,7 @@ msgstr[1] "Кликнете върху „Продължи“, за да изч�
 #: pollers.php
 msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
 msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Кликнете върху &quot;Продължи&quot;, за да синхронизирате отдалечения колектор данни за офлайн операция."
+msgstr[0] "Кликнете върху \"Продължи\", за да синхронизирате отдалечения колектор данни за офлайн операция."
 msgstr[1] "Кликнете върху „Напред“, за да синхронизирате отдалечените колектори данни за офлайн операция."
 
 #: pollers.php
@@ -15617,7 +15617,7 @@ msgstr "Последно синхронизиране"
 
 #: pollers.php
 msgid "Last Update"
-msgstr "Последно &amp; обновяване"
+msgstr "Последно & обновяване"
 
 #: pollers.php
 msgid "New Data Collector"
@@ -16235,7 +16235,7 @@ msgstr "ФАТАЛНО: Спайк Убие Не е позволено"
 #: spikekill.php
 #, php-format
 msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Методът &#39; %s&#39; е невалиден"
+msgstr "FATAL: Методът ' %s' е невалиден"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -17157,7 +17157,7 @@ msgstr "Въведете смислено име за този домейн. Т�
 
 #: user_domains.php
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
-msgstr "Поле, което ще замени имейла, взет от LDAP. (на Windows: поща)"
+msgstr "Поле, което ще замени имейла, взет от LDAP. (на Windows: поща) "
 
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
@@ -17181,7 +17181,7 @@ msgstr "Версия на протокола, която сървърът под
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
-msgstr "Търсете база за търсене в LDAP директорията, като <i>&quot;dc = win2kdomain, dc = local&quot;</i> или <i>&quot;ou = people, dc = domain, dc = local&quot;</i> ."
+msgstr "Търсете база за търсене в LDAP директорията, като <i>\"dc = win2kdomain, dc = local\"</i> или <i>\"ou = people, dc = domain, dc = local\"</i> ."
 
 #: user_domains.php
 msgid "Search filter to use to locate the user in the LDAP directory, such as for windows: <i>\"(&amp;(objectclass=user)(objectcategory=user)(userPrincipalName=&lt;username&gt;*))\"</i> or for OpenLDAP: <i>\"(&(objectClass=account)(uid=&lt;username&gt))\"</i>.  \"&lt;username&gt\" is replaced with the username that was supplied at the login prompt."
@@ -17547,7 +17547,7 @@ msgstr "Съвместни процеси"
 
 #: utilities.php
 msgid "Concurrent Processes:"
-msgstr "Съвместни процеси"
+msgstr "Едновременни процеси:"
 
 #: utilities.php
 msgid "Configuration Settings"
@@ -17759,7 +17759,7 @@ msgstr "Максималната възможна памет за връзка"
 
 #: utilities.php
 msgid "Max Core Memory Possible"
-msgstr "Максимална позволена памет:"
+msgstr "Максимална възможна основна памет"
 
 #: utilities.php
 msgid "Max OID"
@@ -17779,7 +17779,7 @@ msgstr "Макс. Нишки"
 
 #: utilities.php
 msgid "Max Total Memory Possible"
-msgstr "Максимална позволена памет:"
+msgstr "Максимална възможна обща памет"
 
 #: utilities.php
 msgid "Maximum Allowed Runtime:"
@@ -17811,7 +17811,7 @@ msgstr "NET-SNMP версия"
 
 #: utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "ЗАБЕЛЕЖКА: При големи системи тази команда може да отнеме от няколко минути до часове и следователно не трябва да се изпълнява от потребителския интерфейс на Kadupul.  Можете просто да стартирате „php - q cli/rebuild_poller_cache.php -- help“ в командния ред за повече информация."
+msgstr "ЗАБЕЛЕЖКА: При големи системи тази команда може да отнеме от няколко минути до часове и следователно не трябва да се изпълнява от потребителския интерфейс на Kadupul.  Можете просто да стартирате 'php -q cli/rebuild_poller_cache.php --help' в командния ред за повече информация."
 
 #: utilities.php
 msgid "Name: "
@@ -17912,7 +17912,7 @@ msgstr "Процес: %d"
 
 #: utilities.php
 msgid "Procs: "
-msgstr "1 Процес"
+msgstr "Процеси: "
 
 #: utilities.php
 msgctxt "Button: delete all table entries"
@@ -18010,7 +18010,7 @@ msgstr "Конфигурация на времето за изпълнение"
 
 #: utilities.php
 msgid "Running Processes:"
-msgstr "Съвместни процеси"
+msgstr "Работещи процеси:"
 
 #: utilities.php
 msgid "SNMP Agent Cache"
@@ -18026,7 +18026,7 @@ msgstr "Помощни програми за SNMP агент"
 
 #: utilities.php
 msgid "SNMP Version:"
-msgstr "SNMP Версия"
+msgstr "SNMP версия:"
 
 #: utilities.php
 msgid "Scalar"
@@ -18098,7 +18098,7 @@ msgstr "Kadupul Log съхранява статистически данни, г
 
 #: utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Кешът за полъри ще се генерира отново, ако изберете тази опция. Използвайте тази опция само в случай на срив в базата данни, ако имате проблеми след срива и вече сте стартирали инструментите за поправка на базата данни. Като алтернатива, ако имате проблеми с конкретно устройство, просто отново запазете устройството, за да възстановите кеша си за полъри. Има и интерфейс на командния ред, еквивалентен на тази команда, която се препоръчва за големи системи. <i class=\"deviceDown\">ЗАБЕЛЕЖКА: При големи системи тази команда може да отнеме няколко минути до няколко часа и следователно не трябва да се изпълнява от Kadupul UI. Можете просто да стартирате &#39;php -q cli / rebuild_poller_cache.php --help&#39; в командния ред за повече информация.</i>"
+msgstr "Кешът за полъри ще се генерира отново, ако изберете тази опция. Използвайте тази опция само в случай на срив в базата данни, ако имате проблеми след срива и вече сте стартирали инструментите за поправка на базата данни. Като алтернатива, ако имате проблеми с конкретно устройство, просто отново запазете устройството, за да възстановите кеша му за полъри. Има и интерфейс на командния ред, еквивалентен на тази команда, който се препоръчва за големи системи."
 
 #: utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
@@ -18134,7 +18134,7 @@ msgstr "Тази предложена стойност на паметта се 
 
 #: utilities.php
 msgid "Threads: "
-msgstr "Теми"
+msgstr "Нишки: "
 
 #: utilities.php
 msgid "Timed Out"
@@ -18150,7 +18150,7 @@ msgstr "Общо източници на данни:"
 
 #: utilities.php
 msgid "Total Poller Items:"
-msgstr "Елементи на кеша за полъри"
+msgstr "Общо елементи на Poller:"
 
 #: utilities.php
 #, php-format
@@ -18311,3 +18311,5 @@ msgstr "VDEFs [нов]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF, които се използват, не могат да бъдат изтрити. В употреба се дефинира като рефериран от графичен или графичен шаблон."
+
+
