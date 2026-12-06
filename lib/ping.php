@@ -30,13 +30,9 @@ class Net_Ping
     public function __construct()
     {
         $this->port = 33439;
-        return true;
     }
 
-    public function __destruct()
-    {
-        return true;
-    }
+    public function __destruct() {}
 
     public function close_socket()
     {
