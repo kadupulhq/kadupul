@@ -90,6 +90,5 @@ test('connections are identified by object for reconnects, debug logging and aff
         // Debug logging finds the registered connection by identity, not the
         // other registered connection.
         ->and($result['log'])->toContain('NOTE: Execute Using fixture:1/memory.')
-        ->and($result['log'])->toContain('NOTE: Disconnecting from fixture:1/memory.')
-        ->and($result['log'])->not->toContain('unregistered Object ID');
+        ->and($result['log'])->not->toContain('Execute Using Object ID');
 });

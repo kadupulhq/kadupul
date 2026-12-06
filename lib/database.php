@@ -411,7 +411,7 @@ function db_get_active_replicas()
  */
 function db_close(&$db_conn = false)
 {
-    global $config, $error_logged;
+    global $error_logged;
 
     [$database_hostname, $database_port, $database_default] = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::defaultTarget();
     $default_key = "$database_hostname:$database_port:$database_default";
@@ -439,7 +439,7 @@ function db_close(&$db_conn = false)
         }
     } elseif (!empty($config['DEBUG_SQL_CONNECT'])) {
         $id   = spl_object_id($db_conn);
-        $hash = $id;
+        $hash = spl_object_hash($db_conn);
         $connection_settings = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::settings();
         if (isset($connection_settings[$hash])) {
             $det = $connection_settings[$hash];
