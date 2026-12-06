@@ -29,15 +29,15 @@ function legacyLibraryRuntimeRun(?object $coverage, string $program, string ...$
     try {
         $process = proc_open(
             array(PHP_BINARY, ...$settings, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-r', $prefix . $program, $root, $directory, ...$arguments),
-            array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+            array(1 => array('pipe', 'w'), 2 => array('file', $directory . '/stderr', 'w')),
             $pipes,
         );
         expect($process)->toBeResource();
         $output = stream_get_contents($pipes[1]);
-        $error = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
-        fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0, $error . $output);
+        $status = proc_close($process);
+        $error = (string) file_get_contents($directory . '/stderr');
+        expect($status)->toBe(0, $error . $output);
         if ($coverage !== null) {
             $reports = glob($directory . '/*.coverage');
             expect($reports)->toHaveCount(1);
@@ -131,6 +131,7 @@ test('the shared error handler and HTTP client run without diagnostics of their 
     $address = stream_socket_get_name($socket, false);
     fclose($socket);
     $server = proc_open(array(PHP_BINARY, '-S', $address, '-t', $document), array(1 => array('file', '/dev/null', 'a'), 2 => array('file', '/dev/null', 'a')), $serverPipes);
+    expect($server)->toBeResource();
     try {
         // Wait for the server; a refused connection is the only expected warning.
         $ready = false;
