@@ -60,15 +60,15 @@ test('connections are identified by object for reconnects, debug logging and aff
     try {
         $process = proc_open(
             array(PHP_BINARY, ...$settings, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-r', $prefix . $program, $root, $directory),
-            array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+            array(1 => array('pipe', 'w'), 2 => array('file', $directory . '/stderr', 'w')),
             $pipes
         );
         expect($process)->toBeResource();
         $output = stream_get_contents($pipes[1]);
-        $error = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
-        fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
+        $status = proc_close($process);
+        $error = (string) file_get_contents($directory . '/stderr');
+        expect($status)->toBe(0, $error . $output)->and($error)->toBe('');
         if ($coverage !== null) {
             $reports = glob($directory . '/*.coverage');
             expect($reports)->toHaveCount(1);

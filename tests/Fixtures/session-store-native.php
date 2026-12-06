@@ -59,6 +59,7 @@ try{
  $check((int)$database->query("SELECT COUNT(*) FROM sessions WHERE id='anonymous'")->fetchColumn()===0,'anonymous no row');
  $check($store->exists('owned'),'stored id exists');
  $check(!$store->exists('anonymous')&&!$store->exists('new-login'),'unstored and destroyed ids are free');
+ $database->exec("INSERT INTO sessions (id, access, data) VALUES ('bad id', 1000, '')");
  $check(!$store->exists(str_repeat('a',40))&&!$store->exists('bad id'),'unusable ids are free without a lookup');
  $closed=new CactiSessionStore($database,$schema,'php',static fn():PDO=>$database,static fn():int=>1000);$check(!$closed->exists('owned'),'unopened store reports no id');
  $database_hostname='session-fixture';$database_port=1;$database_default=$schema;$database_sessions=['session-fixture:1:'.$schema=>$database];
