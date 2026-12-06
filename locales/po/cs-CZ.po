@@ -5556,7 +5556,8 @@ msgstr "Externí odkaz"
 msgid "(Action)"
 msgstr "(Akce)"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "O systému Kadupul"
 
