@@ -69,7 +69,7 @@ function harness() {
     getPresentHTTPErrorOrRedirect: (html, href) => state.errors.push(href),
     myTitle: 'Kadupul', DOMPurify: { sanitize: value => value }, isMobile: { any: () => null }, Pace: { stop() {} },
   };
-  runInNewContext(['navigateToSymfonySites', 'cactiPreparePostRequestFromUrl', 'navigateUsingPost', 'selectMenuForHref', 'loadPage'].map(implementation).join('\n'), scope);
+  runInNewContext(['navigateToSymfonySites', 'cactiPreparePostRequestFromUrl', 'navigateUsingPost', 'loadPage'].map(implementation).join('\n'), scope);
   return { scope, state, request };
 }
 

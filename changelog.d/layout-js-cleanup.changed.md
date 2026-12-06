@@ -1,3 +1,3 @@
-- Simplify the shared page script `include/layout.js` without changing
-  behaviour: replace implicit globals with locals or explicit `window`
-  properties and split the filter-table setup into smaller functions.
+- Clear Sonar code smells in the shared page script `include/layout.js` only
+  in functions that the browser and unit tests execute; untested functions keep
+  their previous code. Behaviour is unchanged.
