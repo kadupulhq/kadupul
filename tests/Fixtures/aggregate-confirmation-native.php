@@ -53,7 +53,7 @@ $no_session_write = array('aggregate_graphs.php');
 $no_http_header_files = array();
 $alignment = array(1 => 'Center');
 $graph_timespans = array(1 => 'Last day');
-$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec("CREATE TABLE graph_tree(id INTEGER,name TEXT);
     CREATE TABLE graph_tree_items(id INTEGER,title TEXT,parent INTEGER,graph_tree_id INTEGER,host_id INTEGER,local_graph_id INTEGER,position INTEGER);
     CREATE TABLE graph_local(id INTEGER,host_id INTEGER,snmp_query_id INTEGER,snmp_index TEXT);
@@ -80,8 +80,8 @@ $db->exec("CREATE TABLE graph_tree(id INTEGER,name TEXT);
     INSERT INTO reports VALUES(4,'Report',1);
     INSERT INTO graph_tree VALUES(6,'Tree');
     INSERT INTO graph_tree_items VALUES(8,'Branch',0,6,0,0,1);");
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value), 1);
-$db->sqliteCreateFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', $value), 1);
+$db->createFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value), 1);
+$db->createFunction('FROM_UNIXTIME', static fn($value) => gmdate('Y-m-d H:i:s', $value), 1);
 function __($text, ...$arguments)
 {
     return $arguments ? vsprintf($text, $arguments) : $text;

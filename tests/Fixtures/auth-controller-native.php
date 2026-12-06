@@ -28,13 +28,13 @@ $_SESSION = array('sess_user_realms' => array(99), 'sess_user_config_array' => a
 $events = array();
 $messages = array();
 $rememberCookieHadIdentity = null;
-$db = new PDO('sqlite::memory:');
+$db = new \Pdo\Sqlite('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $database_hostname = 'native';
 $database_port = 0;
 $database_default = 'auth';
 $database_sessions = array('native:0:auth' => $db);
-$db->sqliteCreateFunction('NOW', static fn() => date('Y-m-d H:i:s'));
+$db->createFunction('NOW', static fn() => date('Y-m-d H:i:s'));
 $db->exec("CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT, realm INTEGER DEFAULT 0, enabled TEXT DEFAULT 'on', locked TEXT DEFAULT '', password TEXT, lastfail INTEGER DEFAULT 0, failed_attempts INTEGER DEFAULT 0, lastlogin INTEGER DEFAULT 0, must_change_password TEXT DEFAULT '', password_change TEXT DEFAULT 'on', login_opts INTEGER DEFAULT 3, show_tree TEXT DEFAULT '', show_list TEXT DEFAULT '', show_preview TEXT DEFAULT '', password_history TEXT DEFAULT '', lastchange INTEGER DEFAULT 0)");
 $db->exec('CREATE TABLE settings (name TEXT PRIMARY KEY,value TEXT)');
 $db->exec("INSERT INTO settings VALUES ('ldap_tls_certificate','2')");

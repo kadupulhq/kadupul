@@ -566,9 +566,7 @@ test('atomic restore preserves RRD ownership and permissions', function () {
 test('float and fill window modes replace selected values with NaN', function () {
     $class = new ReflectionClass(spikekill::class);
     $update = $class->getMethod('updateXML');
-    $update->setAccessible(true);
     $totalKills = $class->getProperty('total_kills');
-    $totalKills->setAccessible(true);
 
     $cases = array(
         array(SPIKE_METHOD_FLOAT, '<row><timestamp>120</timestamp><v>10</v><v>20</v></row>', array('NaN', 'NaN'), 2),
@@ -592,9 +590,7 @@ test('window spike replacement handles an unavailable last sample without counti
     $instance = new spikekill('', SPIKE_METHOD_STDDEV, 'last', '1', '', '', '2', '500', '1');
     $class = new ReflectionClass(spikekill::class);
     $replace = $class->getMethod('replaceWindowSpike');
-    $replace->setAccessible(true);
     $totalKills = $class->getProperty('total_kills');
-    $totalKills->setAccessible(true);
     $kills = 0;
 
     $arguments = array('10', 12, array(0 => '8'), 0, &$kills);
@@ -611,9 +607,7 @@ test('window spike replacement handles an unavailable last sample without counti
 test('NaN replacements obey the per-RRA limit and are counted', function () {
     $class = new ReflectionClass(spikekill::class);
     $update = $class->getMethod('updateXML');
-    $update->setAccessible(true);
     $totalKills = $class->getProperty('total_kills');
-    $totalKills->setAccessible(true);
     $instance = new spikekill('', SPIKE_METHOD_STDDEV, 'nan', '1', '', '', '2', '500', '1');
 
     $output = array(
@@ -657,21 +651,17 @@ test('missing sample arrays preserve unavailable window statistics', function ($
     $class = new ReflectionClass(spikekill::class);
     foreach (array('rra_pdp' => array(1), 'rra_cf' => array('AVERAGE'), 'ds_name' => array('value')) as $name => $value) {
         $property = $class->getProperty($name);
-        $property->setAccessible(true);
         $property->setValue($instance, $value);
     }
     $rra = array(array(array('totalsamples' => 0, 'numsamples' => 0)));
     $samples = array();
     $calculate = $class->getMethod('calculateOverallStatistics');
-    $calculate->setAccessible(true);
     $calculate->invokeArgs($instance, array(&$rra, &$samples));
     expect($rra[0][0]['outwind_samples'])->toBe('N/A')
         ->and($rra[0][0]['outwind_killed'])->toBe('N/A');
     $output = $class->getMethod('outputStatistics');
-    $output->setAccessible(true);
     $output->invoke($instance, $rra);
     $property = $class->getProperty('strout');
-    $property->setAccessible(true);
     $text = $property->getValue($instance);
     if ($html) {
         preg_match_all('/<td[^>]*>(.*?)<\/td>/', $text, $matches);
@@ -724,7 +714,6 @@ test('spike command deadlines use the documented bounded configuration', functio
     $GLOBALS['__test_config_options']['spikekill_timeout'] = $configured;
     $instance = spikekill_e2e_instance($this->rrdfile);
     $method = new ReflectionMethod(spikekill::class, 'commandTimeout');
-    $method->setAccessible(true);
     expect($method->invoke($instance))->toBe($expected);
 })->with(array(array(0, 3600), array(-1, 3600), array(1, 1), array(28800, 28800), array(PHP_INT_MAX, 28800)));
 

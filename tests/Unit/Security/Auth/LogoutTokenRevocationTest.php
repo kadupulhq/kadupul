@@ -24,8 +24,8 @@ define('OPER_MODE_RESKIN', 2);
 define('COPYRIGHT_YEARS_SHORT', '2004-2026');
 $config = array('url_path' => '/kadupul/');
 $GLOBALS['events'] = array();
-$GLOBALS['cache_db'] = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$GLOBALS['cache_db']->sqliteCreateFunction('NOW', static fn() => '2026-10-01 00:00:00');
+$GLOBALS['cache_db'] = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$GLOBALS['cache_db']->createFunction('NOW', static fn() => '2026-10-01 00:00:00');
 $GLOBALS['cache_db']->exec('CREATE TABLE user_auth_cache (user_id INTEGER, hostname TEXT, last_update TEXT, token TEXT)');
 $GLOBALS['cache_db']->exec("INSERT INTO user_auth_cache VALUES (43, '192.0.2.11', '', 'unrelated-token')");
 function read_config_option($name, $force = false) { return $name === 'auth_cache_enabled' && $GLOBALS['cache_enabled'] ? 'on' : '';  }

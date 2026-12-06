@@ -38,7 +38,9 @@ $remembered = str_starts_with($scenario, 'unbound-remembered');
 $rollback = str_ends_with($scenario, '-rollback');
 $disabledRollback = $scenario === 'disabled-rollback';
 $dsn = getenv('KADUPUL_SESSION_TEST_DSN') ?: 'sqlite:' . $directory . '/credentials.sqlite';
-class RehashInterleavingPdo extends PDO
+// Pdo\Sqlite provides createFunction() for SQLite runs; MySQL runs keep plain PDO.
+class_alias(str_starts_with($dsn, 'sqlite:') ? \Pdo\Sqlite::class : PDO::class, 'RehashInterleavingPdoBase');
+class RehashInterleavingPdo extends RehashInterleavingPdoBase
 {
     public ?Closure $interleave = null;
     public int $generationReads = 0;
@@ -75,7 +77,7 @@ $database_default = 'credential-fixture';
 $database_sessions = ['native:0:credential-fixture' => $db];
 if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
     $db->exec('PRAGMA journal_mode=WAL');
-    $db->sqliteCreateFunction('NOW', static fn() => date('Y-m-d H:i:s'));
+    $db->createFunction('NOW', static fn() => date('Y-m-d H:i:s'));
     $db->setAttribute(PDO::ATTR_STATEMENT_CLASS, [CompletedAccountRead::class]);
 }
 $cacheIdentity = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? 'INTEGER AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY';

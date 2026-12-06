@@ -181,7 +181,7 @@ test('rotation fails closed at storage and lock boundaries without claiming prop
     $warnings = array();
     $inventoryReads = 0;
     if ($failure === 'identity') {
-        $primary->sqliteCreateFunction('DATABASE', static fn() => '');
+        $primary->createFunction('DATABASE', static fn() => '');
     } elseif ($failure === 'transaction') {
         $primary->beginTransaction();
     } elseif ($failure === 'preowned lock') {
@@ -189,14 +189,14 @@ test('rotation fails closed at storage and lock boundaries without claiming prop
         $lock = $primary->prepare('SELECT GET_LOCK(?,0)');
         $lock->execute(array($name));
     } elseif ($failure === 'lock timeout' || $failure === 'lock error') {
-        $primary->sqliteCreateFunction('GET_LOCK', static fn(...$args) => $failure === 'lock timeout' ? 0 : null);
+        $primary->createFunction('GET_LOCK', static fn(...$args) => $failure === 'lock timeout' ? 0 : null);
     } elseif ($failure === 'ownership lost') {
-        $primary->sqliteCreateFunction('IS_USED_LOCK', static fn($name) => 0);
+        $primary->createFunction('IS_USED_LOCK', static fn($name) => 0);
     } elseif ($failure === 'primary write') {
         $primary->exec("CREATE TRIGGER reject_primary BEFORE INSERT ON settings BEGIN SELECT RAISE(FAIL,'fixture rejection'); END");
     } elseif ($failure === 'primary readback') {
         $primary->exec("CREATE TRIGGER change_primary AFTER UPDATE ON settings BEGIN UPDATE settings SET value='different-primary'; END");
-        $primary->sqliteCreateFunction('UNIX_TIMESTAMP', static function (...$args) use (&$inventoryReads) {
+        $primary->createFunction('UNIX_TIMESTAMP', static function (...$args) use (&$inventoryReads) {
             $inventoryReads++;
             return $args ? strtotime($args[0]) : time();
         });
@@ -209,7 +209,7 @@ test('rotation fails closed at storage and lock boundaries without claiming prop
     } elseif ($failure === 'collector readback') {
         $collector->exec("CREATE TRIGGER change_collector AFTER UPDATE ON settings BEGIN UPDATE settings SET value='different-key'; END");
     } elseif ($failure === 'release') {
-        $primary->sqliteCreateFunction('RELEASE_LOCK', static fn($name) => 0);
+        $primary->createFunction('RELEASE_LOCK', static fn($name) => 0);
     }
     try {
         $result = cacti_rotate_database_csrf_secret(

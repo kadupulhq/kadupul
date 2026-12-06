@@ -13,7 +13,7 @@ function management_list_fixture_run(): never
     require_once $root . '/include/global_constants.php';
     require_once $root . '/tests/Helpers/PhpSource.php';
     // Preserve the production RLIKE predicate; only its SQLite operator/runtime differs.
-    $db->sqliteCreateFunction('REGEXP', static function ($pattern, $value): int {
+    $db->createFunction('REGEXP', static function ($pattern, $value): int {
         $result = preg_match('~' . str_replace('~', '\\~', (string) $pattern) . '~u', (string) $value);
         if ($result === false) throw new RuntimeException('Invalid owned filter pattern');
         return $result;
@@ -25,7 +25,7 @@ function management_list_fixture_run(): never
     $GLOBALS['database_port'] = '0';
     $GLOBALS['database_default'] = 'fixture';
     $GLOBALS['database_sessions'] = ['owned:0:fixture' => $db];
-    $db->sqliteCreateFunction('CONCAT', static fn(...$parts): string => implode('', $parts));
+    $db->createFunction('CONCAT', static fn(...$parts): string => implode('', $parts));
     $db->exec("ALTER TABLE host ADD hostname TEXT DEFAULT ''; ALTER TABLE graph_local ADD snmp_query_graph_id INTEGER DEFAULT 0;
         ALTER TABLE graph_templates_graph ADD id INTEGER; ALTER TABLE graph_templates_graph ADD graph_template_id INTEGER DEFAULT 0;
         CREATE TABLE aggregate_graphs(local_graph_id INTEGER);

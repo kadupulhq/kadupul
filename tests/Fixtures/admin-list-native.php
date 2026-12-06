@@ -32,8 +32,8 @@ $auth_realms = array(0 => 'Local');
 $request = array_merge(array('action' => 'fixture', 'rows' => 2, 'page' => 1, 'filter' => '', 'group' => -1, 'realm' => -1, 'login' => 0, 'sort_column' => $group ? 'name' : 'username', 'sort_direction' => 'ASC'), $scenario['request'] ?? array());
 $_REQUEST = $request;
 $_SERVER['REQUEST_METHOD'] = 'GET';
-$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($time) => $time === null ? 0 : strtotime($time));
+$db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db->createFunction('UNIX_TIMESTAMP', static fn($time) => $time === null ? 0 : strtotime($time));
 $db->exec("CREATE TABLE user_auth(id INTEGER, username TEXT, full_name TEXT, realm INTEGER, enabled TEXT, policy_graphs INTEGER, policy_hosts INTEGER, policy_graph_templates INTEGER);
 CREATE TABLE user_auth_group(id INTEGER, name TEXT, description TEXT, enabled TEXT, policy_graphs INTEGER, policy_hosts INTEGER, policy_graph_templates INTEGER);
 CREATE TABLE user_auth_group_members(group_id INTEGER, user_id INTEGER);
@@ -70,7 +70,7 @@ ALTER TABLE graph_local RENAME TO graph_inventory;");
         }
         // A transparent view records real SQLite reads of the graph join key.
         $GLOBALS['graph_reads'] = 0;
-        $db->sqliteCreateFunction('native_graph_read', static function ($value) {
+        $db->createFunction('native_graph_read', static function ($value) {
             $GLOBALS['graph_reads']++;
             return $value;
         });
