@@ -9788,7 +9788,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleInstallation.php
 
 		-
-			message: '#^Cannot access offset string on mixed\.$#'
+			message: '#^Cannot access offset int on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
@@ -9842,7 +9842,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
 
 		-
-			message: '#^Parameter \#1 \$object of function spl_object_hash expects object, PDO\|null given\.$#'
+			message: '#^Parameter \#1 \$object of function spl_object_id expects object, PDO\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
@@ -10106,9 +10106,15 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php
 
 		-
+			message: '#^Cannot access offset int on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php
+
+		-
 			message: '#^Cannot access offset string on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
+			count: 3
 			path: src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php
 
 		-
@@ -10244,7 +10250,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php
 
 		-
-			message: '#^Cannot access offset string on mixed\.$#'
+			message: '#^Cannot access offset int on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
 			path: src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php
