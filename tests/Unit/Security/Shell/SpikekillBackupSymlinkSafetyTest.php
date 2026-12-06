@@ -96,7 +96,6 @@ function invoke_spikekill_private_on($instance, string $method, array $args)
 {
     $reflection = new ReflectionClass($instance);
     $m          = $reflection->getMethod($method);
-    $m->setAccessible(true);
 
     return $m->invokeArgs($instance, $args);
 }
@@ -110,7 +109,6 @@ function spikekill_prime_rrdfile_stat($instance, $stat)
 {
     $reflection = new ReflectionClass($instance);
     $prop       = $reflection->getProperty('rrdfile_stat');
-    $prop->setAccessible(true);
     $prop->setValue($instance, $stat);
 }
 

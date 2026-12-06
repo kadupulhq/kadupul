@@ -66,7 +66,7 @@ function db_connect_real($host, ...$ignored)
     $connection = csrf_rotation_test_connection($host);
     if ($host === 'collector3' && getenv('CSRF_ROTATION_DELAY') === '1') {
         if ($connection instanceof CsrfRotationSqlite) {
-            $connection->sqliteCreateFunction('rotation_delay', static function () use ($fixture): int {
+            $connection->createFunction('rotation_delay', static function () use ($fixture): int {
                 if (getenv('CSRF_ROTATION_ACTOR') === 'A') {
                     touch($fixture . '/remote-statement-running');
                     usleep(35000000);

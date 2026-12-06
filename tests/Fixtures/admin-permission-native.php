@@ -85,7 +85,9 @@ final class AdminPermissionCountedStatement extends PDOStatement
 }
 $permission_delete_calls = 0;
 $nativeDsn = getenv('KADUPUL_ADMIN_PERMISSION_TEST_DSN') ?: 'sqlite:' . $directory . '/state.sqlite';
-final class AdminPermissionPdo extends PDO
+// Pdo\Sqlite provides createFunction() for SQLite runs; MySQL runs keep plain PDO.
+class_alias(str_starts_with($nativeDsn, 'sqlite:') ? \Pdo\Sqlite::class : PDO::class, 'AdminPermissionPdoBase');
+final class AdminPermissionPdo extends AdminPermissionPdoBase
 {
     private bool $controlFault = false;
     public function rollBack(): bool
@@ -127,8 +129,8 @@ $database_default = 'permission';
 $database_sessions = array('native:0:permission' => $db);
 // Native SQL's random reset marker stays a marker rather than a canned UPDATE.
 if ($nativeSqlite) {
-    $db->sqliteCreateFunction('RAND', static fn() => random_int(1, 4294967294) / 4294967295);
-    $db->sqliteCreateFunction('FLOOR', static fn($value) => floor($value));
+    $db->createFunction('RAND', static fn() => random_int(1, 4294967294) / 4294967295);
+    $db->createFunction('FLOOR', static fn($value) => floor($value));
 }
 $epochColumn = $nativeSqlite ? 'INTEGER' : 'INT UNSIGNED';
 $db->exec('CREATE TABLE user_auth (id INTEGER PRIMARY KEY, reset_perms ' . $epochColumn . ' DEFAULT 0)');
@@ -375,7 +377,7 @@ register_shutdown_function(static function () use ($db, $group, $initial_session
 $config = array('cacti_db_version' => '1.2.33');
 $account = (int) $argv[3];
 $_SESSION = array('sess_user_id' => $account, 'sess_user_perms_key' => 0);
-$db = new PDO('sqlite:' . $argv[1]);
+$db = new \Pdo\Sqlite('sqlite:' . $argv[1]);
 function db_fetch_cell_prepared($sql, $params = array()) { $q = $GLOBALS['db']->prepare($sql); $q->execute($params); return $q->fetchColumn(); }
 function cacti_version_compare($a, $b, $op) { return version_compare($a, $b, $op); }
 require $argv[2];

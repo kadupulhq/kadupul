@@ -87,7 +87,10 @@ class MembershipEpochStatement extends PDOStatement
         return $this->errorCode() === 'HY000' ? array('HY000', 5000, 'fixture unconfirmed read') : parent::errorInfo();
     }
 }
-class MembershipEpochPdo extends PDO
+$membershipDsn = getenv('KADUPUL_MEMBERSHIP_TEST_DSN') ?: 'sqlite::memory:';
+// Pdo\Sqlite provides createFunction() for SQLite runs; MySQL runs keep plain PDO.
+class_alias(str_starts_with($membershipDsn, 'sqlite:') ? \Pdo\Sqlite::class : PDO::class, 'MembershipEpochPdoBase');
+class MembershipEpochPdo extends MembershipEpochPdoBase
 {
     public string $fault = '';
     public int $epochUpdates = 0;
@@ -118,7 +121,7 @@ class MembershipEpochPdo extends PDO
         return parent::commit();
     }
 }
-$db = new MembershipEpochPdo(getenv('KADUPUL_MEMBERSHIP_TEST_DSN') ?: 'sqlite::memory:', getenv('KADUPUL_MEMBERSHIP_TEST_USER') ?: null, getenv('KADUPUL_MEMBERSHIP_TEST_PASSWORD') ?: null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT, PDO::ATTR_STATEMENT_CLASS => array(MembershipEpochStatement::class)));
+$db = new MembershipEpochPdo($membershipDsn, getenv('KADUPUL_MEMBERSHIP_TEST_USER') ?: null, getenv('KADUPUL_MEMBERSHIP_TEST_PASSWORD') ?: null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT, PDO::ATTR_STATEMENT_CLASS => array(MembershipEpochStatement::class)));
 $mysql = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
 $engine = $mysql ? ' ENGINE=InnoDB' : '';
 $database_hostname = 'fixture';
@@ -160,8 +163,8 @@ function __($value, ...$arguments)
     return vsprintf($value, $arguments);
 }
 if (!$mysql) {
-    $db->sqliteCreateFunction('RAND', static fn() => 0.5);
-    $db->sqliteCreateFunction('FLOOR', static fn($value) => floor($value));
+    $db->createFunction('RAND', static fn() => 0.5);
+    $db->createFunction('FLOOR', static fn($value) => floor($value));
 }
 $tables = array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_cache', 'caller_work');
 try {
@@ -238,7 +241,7 @@ try {
         }
     }
     if (str_contains($scenario, 'pool-swap')) {
-        $db->swap = new PDO('sqlite::memory:');
+        $db->swap = new \Pdo\Sqlite('sqlite::memory:');
     }
     $nested = str_contains($scenario, 'caller');
     if ($nested) {

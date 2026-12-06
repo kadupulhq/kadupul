@@ -38,14 +38,14 @@ if (isset($argv[3])) {
     require __DIR__ . '/rrd-process-coverage.php';
 }
 require $root . '/include/vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php';
-$db = new PDO('sqlite::memory:');
+$db = new \Pdo\Sqlite('sqlite::memory:');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $database_hostname = 'native';
 $database_port = 0;
 $database_default = 'automation';
 $database_sessions = array('native:0:automation' => $db);
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
-$db->sqliteCreateFunction('FROM_UNIXTIME', static fn($value) => date('Y-m-d H:i:s', $value));
+$db->createFunction('UNIX_TIMESTAMP', static fn($value) => strtotime($value));
+$db->createFunction('FROM_UNIXTIME', static fn($value) => date('Y-m-d H:i:s', $value));
 $definitions = array(
     'graph_tree' => 'id INTEGER PRIMARY KEY, sort_type INTEGER',
     'graph_tree_items' => 'id INTEGER PRIMARY KEY, graph_tree_id INTEGER, title TEXT, parent INTEGER, local_graph_id INTEGER DEFAULT 0, host_id INTEGER DEFAULT 0, site_id INTEGER DEFAULT 0, host_grouping_type INTEGER DEFAULT 0, sort_children_type INTEGER DEFAULT 1, position INTEGER DEFAULT 1',

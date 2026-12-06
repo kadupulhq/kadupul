@@ -11,9 +11,9 @@ if ($argv[3] === '1') {
     define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
     require __DIR__ . '/rrd-process-coverage.php';
 }
-$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$db->sqliteCreateFunction('UNIX_TIMESTAMP', static fn($time) => $time === null ? null : strtotime($time), 1);
-$db->sqliteCreateFunction('FROM_UNIXTIME', static fn($time) => date('Y-m-d H:i:s', $time), 1);
+$db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db->createFunction('UNIX_TIMESTAMP', static fn($time) => $time === null ? null : strtotime($time), 1);
+$db->createFunction('FROM_UNIXTIME', static fn($time) => date('Y-m-d H:i:s', $time), 1);
 $fail = array();
 $logs = array();
 $settings = array('poller_rejected_hours' => 24, 'poller_rejected_rows' => 4);

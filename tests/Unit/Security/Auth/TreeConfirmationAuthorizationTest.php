@@ -154,8 +154,9 @@ function runTreeConfirmationHttpRequest(string $root, string $encoded, string $d
         }
         $context = stream_context_create(['http' => ['method' => 'POST','content' => '', 'follow_location' => 0,'ignore_errors' => true,'timeout' => 5]]);
         $body = file_get_contents('http://' . $address . '/tree.php', false, $context);
+        $responseHeaders = http_get_last_response_headers();
         if ($body === false) throw new RuntimeException('Cannot read owned tree HTTP response.');
-        return ['status' => 0,'err' => '', 'out' => $body,'headers' => $http_response_header];
+        return ['status' => 0,'err' => '', 'out' => $body,'headers' => $responseHeaders];
     } finally {
         proc_terminate($process);
         proc_close($process);

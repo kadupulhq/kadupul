@@ -54,9 +54,10 @@ final class DataSourceControllerNativeHarness
             if ($method === 'GET') $url .= '?' . http_build_query($fields);
             $context = stream_context_create(['http' => ['method' => $method,'header' => 'Content-Type: application/x-www-form-urlencoded','content' => $method === 'POST' ? http_build_query($fields) : '', 'follow_location' => 0,'ignore_errors' => true,'timeout' => 10]]);
             $html = file_get_contents($url, false, $context);
-            if ($html === false || !is_file($directory . '/state.json')) throw new RuntimeException('Native request failed: ' . ($html ?: '') . json_encode($http_response_header) . file_get_contents($directory . '/stderr.log'));
+            $responseHeaders = http_get_last_response_headers();
+            if ($html === false || !is_file($directory . '/state.json')) throw new RuntimeException('Native request failed: ' . ($html ?: '') . json_encode($responseHeaders) . file_get_contents($directory . '/stderr.log'));
             $state = json_decode(file_get_contents($directory . '/state.json'), true, 512, JSON_THROW_ON_ERROR);
-            $state += ['html' => $html,'headers' => $http_response_header,'stderr' => file_get_contents($directory . '/stderr.log')];
+            $state += ['html' => $html,'headers' => $responseHeaders,'stderr' => file_get_contents($directory . '/stderr.log')];
             if ($coverage !== null) {
                 $reports = glob($directory . '/*.coverage');
                 if (count($reports) !== 1) throw new RuntimeException('Native caller coverage missing');

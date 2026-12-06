@@ -155,7 +155,7 @@ function recovery_native_statement($sql, $params, $connection)
     }
     $statement = $connection->prepare($sql);
     $statement->execute($params);
-    $GLOBALS['affected'][spl_object_hash($connection)] = $statement->rowCount();
+    $GLOBALS['affected'][spl_object_id($connection)] = $statement->rowCount();
     return $statement;
 }
 function db_execute($sql, $log = true, $connection = false)
@@ -168,7 +168,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $connection =
 }
 function db_affected_rows($connection = false)
 {
-    return $GLOBALS['affected'][spl_object_hash($connection)];
+    return $GLOBALS['affected'][spl_object_id($connection)];
 }
 function db_fetch_cell($sql, $column = '', $log = true, $connection = false)
 {

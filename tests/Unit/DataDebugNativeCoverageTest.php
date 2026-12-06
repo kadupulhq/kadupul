@@ -486,9 +486,10 @@ final class DataDebugNativeCoverageTest extends TestCase
                 file_put_contents($directory . '/scenario.json', json_encode($scenario, JSON_THROW_ON_ERROR));
                 $context = stream_context_create(['http' => ['follow_location' => 0,'ignore_errors' => true,'timeout' => 5]]);
                 $body = file_get_contents('http://' . $address . '/data_debug.php?action=' . $action . '&id=' . $id, false, $context);
+                $responseHeaders = http_get_last_response_headers();
                 self::assertNotFalse($body);
-                self::assertStringContainsString(' 302 ', $http_response_header[0]);
-                self::assertSame(['Location: data_debug.php?header=false'], array_values(array_filter($http_response_header, static fn(string $header): bool => str_starts_with($header, 'Location:'))));
+                self::assertStringContainsString(' 302 ', $responseHeaders[0]);
+                self::assertSame(['Location: data_debug.php?header=false'], array_values(array_filter($responseHeaders, static fn(string $header): bool => str_starts_with($header, 'Location:'))));
                 $state = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
                 self::assertSame($state['before'], $state['after']);
                 self::assertArrayHasKey('debug_access_denied', $state['session']['sess_messages']);
