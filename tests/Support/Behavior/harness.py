@@ -1639,6 +1639,8 @@ def main():
             assert_baseline_reproducible(harness)
             from audit_schema_scenarios import assert_clean_schema_audit
             assert_clean_schema_audit(harness, 'Fresh install')
+            from alerting_prune_scenarios import assert_alerting_prune
+            assert_alerting_prune(harness)
         harness.scenarios()
         harness.poller_scenarios()
         harness.fault_scenarios()
