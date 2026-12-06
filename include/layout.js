@@ -191,12 +191,12 @@ function basename(path, suffix) {
 /** getTimestampFromDate - Simple function to convert a MySQL Date
  * to a timestamp */
 function getTimestampFromDate(dateStamp) {
-	if (typeof dateStamp != 'undefined') {
+	if (dateStamp !== undefined) {
 		var dateParts = dateStamp.split(' ');
 		var timeParts = dateParts[1].split(':');
 
 		dateParts = dateParts[0].split('-');
-		var date = new Date(dateParts[0], parseInt(dateParts[1], 10) - 1, dateParts[2], timeParts[0], timeParts[1]);
+		var date = new Date(dateParts[0], Number.parseInt(dateParts[1], 10) - 1, dateParts[2], timeParts[0], timeParts[1]);
 
 		return date.getTime() / 1000;
 	}
@@ -488,8 +488,6 @@ $.tablesorter.addParser({
 // Helper function to get text dimensions
 (function($) {
 	$.textMetrics = function(el) {
-		var h = 0, w = 0;
-
 		var div = document.createElement('div');
 		document.body.appendChild(div);
 		$(div).css({
@@ -508,14 +506,14 @@ $.tablesorter.addParser({
 			$(div).css(s, $(el).css(s));
 		});
 
-		var h = $(div).outerHeight();
-		var w = $(div).outerWidth();
+		const height = $(div).outerHeight();
+		const width = $(div).outerWidth();
 
 		$(div).remove();
 
 		var ret = {
-			height: h,
-			width: w
+			height: height,
+			width: width
 		};
 
 		return ret;
@@ -850,7 +848,7 @@ function setupThemeSelectmenus() {
 	$('select.colordropdown').dropcolor();
 
 	$('select').not('.colordropdown').each(function() {
-		if ($(this).prop('multiple') != true) {
+		if (!$(this).prop('multiple')) {
 			$(this).each(function() {
 				$(this).selectmenu({
 					open: function(event, ui) {
@@ -889,7 +887,7 @@ function setupThemeFormControls(width) {
 	// Turn file buttons into jQueryUI buttons
 	$('.import_label').button();
 	$('.import_button').change(function() {
-		text=this.value;
+		const text = this.value;
 		setImportFile(text);
 	});
 	setImportFile(noFileSelected);
@@ -898,7 +896,7 @@ function setupThemeFormControls(width) {
 		$('.import_text').text(fileText);
 	}
 
-	maxWidth = width;
+	window.maxWidth = width;
 
 	setupThemeSelectmenus();
 
@@ -1453,7 +1451,9 @@ function toggleFilterAndIcon(id, child, initial) {
 }
 
 function setGraphTabs() {
-	page = window.location.href;
+	// menuHide() reads this as a global, as it always has.
+	window.page = window.location.href;
+	const page = window.page;
 
 	if (page.indexOf('graph_view.php') >= 0) {
 		$('.lefttab').removeClass('selected');
@@ -1602,11 +1602,9 @@ function responsiveUI(event) {
 
 function getMainWidth() {
 	// Subtract 15px for the scroll bar
-	if ($('#navigation').length && $('#navigation').is(':visible')) {
-		var mainWidth = $('body').outerWidth() - $('#navigation').width() - 15;
-	} else {
-		var mainWidth = $('body').outerWidth() - 15;
-	}
+	const mainWidth = $('#navigation').length && $('#navigation').is(':visible')
+		? $('body').outerWidth() - $('#navigation').width() - 15
+		: $('body').outerWidth() - 15;
 
 	return mainWidth;
 }
@@ -1809,7 +1807,7 @@ function tuneTables() {
 }
 
 function pageHasHidableColumnsAndProfile() {
-	if (typeof userSettings != 'undefined' && userSettings && $(document).find('th').length) {
+	if (window.userSettings !== undefined && window.userSettings && $(document).find('th').length) {
 		return true;
 	}
 
@@ -2168,7 +2166,7 @@ function menuHide(store) {
 	var storage = Storages.localStorage;
 
 	var myClass = '';
-    var curMargin = parseInt($('#navigation_right').css('margin-left'));
+    var curMargin = Number.parseInt($('#navigation_right').css('margin-left'));
 
 	if ($('.cactiTreeNavigationArea').length) {
 		myClass = '.cactiTreeNavigationArea';
@@ -2200,7 +2198,7 @@ function menuHide(store) {
 	}
 
 	if (store) {
-		storage.set('menuState_' + page, 'hidden');
+		storage.set('menuState_' + window.page, 'hidden');
 	}
 }
 
@@ -3602,7 +3600,7 @@ function tabsWrapping() {
 }
 
 /* Graph related javascript functions */
-if (typeof urlPath == 'undefined') {
+if (typeof urlPath === 'undefined') {
 	var urlPath = '';
 }
 

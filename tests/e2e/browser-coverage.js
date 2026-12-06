@@ -104,6 +104,7 @@ const scenarios = {
     'a user logout submits CSRF by POST without an automatic reason',
     'automatic logout without a CSRF token navigates by GET',
     'logout refuses a foreign destination or unknown reason before creating a form',
+    'hiding the menu stores its state under the page last set by setGraphTabs',
   ],
   'html-sink-escaping.spec.js': [
     'a color name with markup stays inside the color dropdown input',
