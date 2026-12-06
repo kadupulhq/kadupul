@@ -411,7 +411,7 @@ function db_get_active_replicas()
  */
 function db_close(&$db_conn = false)
 {
-    global $error_logged;
+    global $config, $error_logged;
 
     [$database_hostname, $database_port, $database_default] = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::defaultTarget();
     $default_key = "$database_hostname:$database_port:$database_default";

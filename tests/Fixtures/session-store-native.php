@@ -57,6 +57,10 @@ try{
  $database->rollBack();$check($database->query("SELECT data FROM sessions WHERE id='borrowed'")->fetchColumn()===$old,'caller rollback retains prior blob');
  $check($store->read('anonymous')===''&&$store->write('anonymous',$anonymous,'127.0.0.1','fixture'),'anonymous acknowledgement');
  $check((int)$database->query("SELECT COUNT(*) FROM sessions WHERE id='anonymous'")->fetchColumn()===0,'anonymous no row');
+ $check($store->exists('owned'),'stored id exists');
+ $check(!$store->exists('anonymous')&&!$store->exists('new-login'),'unstored and destroyed ids are free');
+ $check(!$store->exists(str_repeat('a',40))&&!$store->exists('bad id'),'unusable ids are free without a lookup');
+ $closed=new CactiSessionStore($database,$schema,'php',static fn():PDO=>$database,static fn():int=>1000);$check(!$closed->exists('owned'),'unopened store reports no id');
  $database_hostname='session-fixture';$database_port=1;$database_default=$schema;$database_sessions=['session-fixture:1:'.$schema=>$database];
  $config=['base_path'=>$argv[1], 'library_path'=>$argv[1].'/lib', 'include_path'=>$argv[1].'/include', 'proxy_headers'=>[], 'is_web'=>false, 'config_options_array'=>['log_verbosity'=>0,'selective_debug'=>'']];
  $database_total_queries=0;$_SERVER['REMOTE_ADDR']='127.0.0.1';
