@@ -826,7 +826,7 @@ final class AuthPolicyNativeCoverageTest extends TestCase
                     $childCoverage = NativeChildCoverageEvidence::load($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), GraphCacheCoverageRegistration::SOURCES, $markers, $hits);
                     $kind = $scenario['operation'];
                     if (!isset(self::$coverageEvidenceChecked[$kind])) {
-                        self::assertSame($kind === 'graph-image-cache' ? 42 : 41, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), GraphCacheCoverageRegistration::SOURCES, $markers, $hits, 'lib/rrd.php'));
+                        self::assertSame($kind === 'graph-image-cache' ? 44 : 43, NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/auth-policy-native.php', json_encode($scenario, JSON_THROW_ON_ERROR), GraphCacheCoverageRegistration::SOURCES, $markers, $hits, 'lib/rrd.php'));
                         self::$coverageEvidenceChecked[$kind] = true;
                     }
                     $coverage->merge($childCoverage);
