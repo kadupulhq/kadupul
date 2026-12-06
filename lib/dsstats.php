@@ -627,7 +627,9 @@ function dsstats_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             E_USER_ERROR        => 'User Error',
             E_USER_WARNING      => 'User Warning',
             E_USER_NOTICE       => 'User Notice',
-            E_STRICT            => 'Runtime Notice'
+            // The former E_STRICT. PHP 8 never raises it; the literal avoids
+            // the constant, which is deprecated since PHP 8.4.
+            2048                => 'Runtime Notice'
         );
 
         if (defined('E_RECOVERABLE_ERROR')) {

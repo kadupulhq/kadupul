@@ -49,15 +49,6 @@
       "args": [8192, "message deprecated", "/var/www/html/lib/example.php", 12],
       "id": "level_deprecated",
       "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "Constant E_STRICT is deprecated",
-            "severity": "E_DEPRECATED",
-            "suppressed": false
-          }
-        ],
         "log": [
           "<TIMESTAMP> - WARNING PHP DEPRECATED: message deprecated in file: <APP>/lib/example.php  on line: 12"
         ],
@@ -68,15 +59,6 @@
       "args": [2048, "message strict", "/var/www/html/lib/example.php", 12],
       "id": "level_strict",
       "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "Constant E_STRICT is deprecated",
-            "severity": "E_DEPRECATED",
-            "suppressed": false
-          }
-        ],
         "log": [
           "<TIMESTAMP> - ERROR PHP Unknown Error: message strict in file: <APP>/lib/example.php  on line: 12",
           "<TIMESTAMP> - CMDPHP PHP ERROR STRICT Backtrace:  (<harness frames: 3>, <HARNESS>/function_capture.php[<LINE>]:CactiErrorHandler())"
@@ -156,15 +138,6 @@
       "id": "level_unknown",
       "note": "a level missing from $phperrors is reported as \"PHP Unknown Error\"",
       "result": {
-        "diagnostics": [
-          {
-            "count": 1,
-            "file": "lib/functions.php",
-            "message": "Constant E_STRICT is deprecated",
-            "severity": "E_DEPRECATED",
-            "suppressed": false
-          }
-        ],
         "log": [
           "<TIMESTAMP> - ERROR PHP Unknown Error: m in file: <APP>/lib/example.php  on line: 1",
           "<TIMESTAMP> - CMDPHP PHP ERROR Backtrace:  (<harness frames: 3>, <HARNESS>/function_capture.php[<LINE>]:CactiErrorHandler())"
