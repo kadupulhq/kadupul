@@ -128,6 +128,23 @@ reviewed release, then run the sync and browser suite. Do not substitute a
 similarly named npm package: Kadupul's `jquery.zoom.js` is application-owned,
 and `jquery-ui-dist` currently lags the official jQuery UI distribution.
 
+DOMPurify 3.5.1 (2026-12-05) carries every recipe above forward. Upstream 3.5.0
+moved the public `sanitize()` body into an inner `_sanitize()` behind a wrapper
+that restores the outer call's configuration, allow-lists and removal ledger
+after a nested call, and factored fail-closed cleanup into `_failClosed()`. The
+recipes now thread the in-place flag through `_sanitize()`, pass abort mode
+through `_failClosed()`, and add the Trusted Types reentry guard and nested
+ledger restore to the upstream wrapper rather than replacing it. Upstream's own
+cached `removeChild` now serves the root teardown. Three recipes are new: the
+final template scrub calls upstream's `_scrubOwnCharacterData()` for each
+fragment so its 3.5 NUL, table-fostering and boundary fixes apply on that path;
+table fostering reads `querySelectorAll` from the cached prototype methods; and
+`<selectedcontent>` mirror cleanup no longer passes the array index into the
+subtree cleanup's abort parameter. Run against unpatched 3.5.1, 25 of the
+browser regressions fail; all pass with the recipes. An in-place raw-text root
+selected for removal now fails at upstream's earlier detach check: the refusal
+message changed, and the refused root is now emptied as well as detached.
+
 ## Remaining upgrade work (2026-09-19)
 
 DOMPurify is pinned to 3.4.17 and Playwright to 1.64.0. The manifest verifies
