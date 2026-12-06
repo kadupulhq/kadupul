@@ -48,6 +48,7 @@ $GLOBALS["log"] = array();
 $GLOBALS["writes"] = array();
 $GLOBALS["result"] = null;
 $GLOBALS["errno"] = 0;
+$GLOBALS["terminated"] = array();
 $GLOBALS["rows"] = ' . var_export($rows, true) . ';
 $GLOBALS["row"] = ' . var_export($row, true) . ';
 foreach (array("POLLER_VERBOSITY_NONE" => 1, "POLLER_VERBOSITY_LOW" => 2, "POLLER_VERBOSITY_MEDIUM" => 3, "POLLER_VERBOSITY_HIGH" => 4, "POLLER_VERBOSITY_DEBUG" => 5, "SQL_NO_CACHE" => "") as $name => $value) {
@@ -58,7 +59,13 @@ register_shutdown_function(function () {
 });
 function posix_kill($pid, $signal) {
     $GLOBALS["signals"][] = array((string) $pid, $signal);
-    $GLOBALS["errno"] = (string) $pid === "' . LIVE_PID . '" ? 0 : 3;
+    if ($signal === SIGTERM && (string) $pid === "' . LIVE_PID . '") {
+        $GLOBALS["terminated"][(string) $pid] = true;
+    }
+    $GLOBALS["errno"] = (string) $pid === "' . LIVE_PID . '" && !isset($GLOBALS["terminated"][(string) $pid]) ? 0 : 3;
+    if ($signal === SIGTERM && isset($GLOBALS["terminated"][(string) $pid])) {
+        $GLOBALS["errno"] = 0;
+    }
     return $GLOBALS["errno"] === 0;
 }
 function posix_get_last_error() { return $GLOBALS["errno"]; }

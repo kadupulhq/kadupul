@@ -379,7 +379,7 @@ test('RRD utility owners release their leases on return and exception', function
 })->with(array('rrd_datasource_add', 'rrd_rra_delete', 'rrd_rra_clone'))->with(array('empty', 'invalid', 'exception'));
 
 
-test('Boost releases a native writer when archive discovery or row selection is empty', function ($emptyArchives) {
+test('Boost leaves the maintenance lease available for invalid ownership or an empty partition', function ($invalidOwnership) {
     $binary = getenv('RRDTOOL_TEST_BINARY') ?: (is_executable('/usr/bin/rrdtool') ? '/usr/bin/rrdtool' : '/opt/homebrew/bin/rrdtool');
     if (!is_executable($binary)) {
         $this->markTestSkipped('Real RRDtool is required; CI provisions it.');
@@ -394,9 +394,10 @@ test('Boost releases a native writer when archive discovery or row selection is 
         'function db_execute_prepared(...$args) { return true; }' .
         'function cacti_escapeshellarg($value) { return escapeshellarg($value); }' .
         'function read_config_option($name) { return $name === "path_rrdtool" ? ' . var_export($binary, true) . ' : ""; }' .
-        'function boost_get_arch_table_names($table) { return ' . ($emptyArchives ? 'array()' : 'array("fixture")') . '; }' .
-        '$archive_table = "fixture"; require ' . var_export($root . '/lib/rrd.php', true) . ';' . $match[0] .
-        '$result = boost_output_rrd_data(1); $lease = rrd_maintenance_acquire(true);' .
+        'require ' . var_export($root . '/lib/rrd.php', true) . '; require_once ' . var_export($root . '/lib/rrd_maintenance.php', true) . ';' .
+        'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';' .
+        'foreach (array("boost_is_valid_archive_table", "boost_parse_archive_table_list") as $function) { eval(test_php_function_source(file_get_contents(' . var_export($root . '/lib/boost.php', true) . '), $function)); }' . $match[0] .
+        '$result = boost_output_rrd_data(1, ' . ($invalidOwnership ? '1, 1, array("poller_output_boost")' : '0, 0, array("poller_output_boost_arch_fixture")') . '); $lease = rrd_maintenance_acquire(true);' .
         'file_put_contents(__DIR__ . "/outcome", json_encode(array($result, is_resource($lease)))); rrd_maintenance_release($lease);';
     file_put_contents($this->dir . '/boost-owner.php', $bootstrap);
     $process = proc_open(array(PHP_BINARY, $this->dir . '/boost-owner.php'), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
@@ -406,7 +407,7 @@ test('Boost releases a native writer when archive discovery or row selection is 
     fclose($pipes[2]);
     expect(proc_close($process))->toBe(0)->and($stderr)->toBe('');
     $outcome = json_decode(file_get_contents($this->dir . '/outcome'), true);
-    expect($outcome[0])->toBe($emptyArchives ? -1 : 0)->and($outcome[1])->toBeTrue();
+    expect($outcome[0])->toBe($invalidOwnership ? -1 : 0)->and($outcome[1])->toBeTrue();
 })->with(array(true, false));
 
 
@@ -544,7 +545,7 @@ test('failed writer initialization preserves normal and Boost queues before any 
         'require ' . var_export($root . '/lib/poller.php', true) . ';' .
         'require ' . var_export($root . '/lib/boost.php', true) . ';' . $match[0] .
         '$pipe = rrd_init(); $normal = process_poller_output($pipe);' .
-        '$daemon = boost_output_rrd_data(1); $ondemand = boost_process_poller_output(1);' .
+        '$daemon = boost_output_rrd_data(1, 1, 1, array("poller_output_boost_arch_fixture")); $ondemand = boost_process_poller_output(1);' .
         'echo json_encode(array($pipe, $normal, $daemon, $ondemand, file_get_contents(__DIR__ . "/source.rrd")));';
     file_put_contents($this->dir . '/queue-init.php', $bootstrap);
     $process = proc_open(array(PHP_BINARY, '-d', 'pcov.directory=' . $root, '-d', 'pcov.exclude=~/(include/vendor|tests)/~', $this->dir . '/queue-init.php'), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
@@ -624,32 +625,6 @@ test('utility rewrite ownership excludes shared writers and refuses busy or cach
         rrd_maintenance_release($writer);
     }
 })->with(array('available', 'busy', 'cached'));
-
-
-test('Boost archive cleanup retains samples and refuses unverifiable counts', function () {
-    $root = dirname(__DIR__, 4);
-    $bootstrap = '<?php ';
-    if ($this->getTestResultObject()->getCodeCoverage() !== null) {
-        $this->expectedChildReports = 1;
-        $bootstrap .= 'define("RRD_TEST_COVERAGE_DIRECTORY", __DIR__); require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
-    }
-    $bootstrap .= '$counts = array(false, null, "", 0, "0", 3, 0.5); $queries = array();' .
-        'function db_fetch_cell($sql) { $GLOBALS["queries"][] = $sql; return array_shift($GLOBALS["counts"]); }' .
-        'require ' . var_export($root . '/lib/boost.php', true) . '; $results = array();' .
-        'for ($i=0; $i<7; $i++) { $results[] = boost_archive_is_empty("poller_output_boost_arch_123"); }' .
-        '$results[] = boost_archive_is_empty("poller_output_boost_arch_123; DROP TABLE settings");' .
-        'echo json_encode(array($results, $queries));';
-    file_put_contents($this->dir . '/archive-count.php', $bootstrap);
-    $process = proc_open(array(PHP_BINARY, '-d', 'pcov.directory=' . $root, '-d', 'pcov.exclude=~/(include/vendor|tests)/~', $this->dir . '/archive-count.php'), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
-    $stdout = stream_get_contents($pipes[1]);
-    $stderr = stream_get_contents($pipes[2]);
-    fclose($pipes[1]);
-    fclose($pipes[2]);
-    expect(proc_close($process))->toBe(0)->and($stderr)->toBe('');
-    $result = json_decode($stdout, true);
-    expect($result[0])->toBe(array(false, false, false, true, true, false, false, false))
-        ->and($result[1])->toBe(array_fill(0, 7, 'SELECT COUNT(*) FROM `poller_output_boost_arch_123`'));
-});
 
 
 test('on-demand Boost restores caller state and closes only its own writer after an exception', function ($supplied) {

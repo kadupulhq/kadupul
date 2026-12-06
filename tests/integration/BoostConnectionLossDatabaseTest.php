@@ -8,9 +8,9 @@ declare(strict_types=1);
 use PHPUnit\Framework\TestCase;
 
 /**
- * A database restart in the middle of a Boost child drops its session and
- * empties the MEMORY work list. The child must then report failure, and no
- * sample may leave the archive unless its RRD update was sent.
+ * A database restart in the middle of a Boost child drops its session. The
+ * durable work list survives, but the child must still fail and the scheduled
+ * path must leave every owned archive row for the parent recovery decision.
  */
 final class BoostConnectionLossDatabaseTest extends TestCase
 {
@@ -71,7 +71,6 @@ final class BoostConnectionLossDatabaseTest extends TestCase
     {
         $run = $this->runChild();
 
-        // The MEMORY work list came back empty, so the child saw no more work.
         self::assertSame(-1, $run['result'], 'a child that lost its session must not report success');
 
         $written = [];
@@ -82,12 +81,7 @@ final class BoostConnectionLossDatabaseTest extends TestCase
         }
         $left = array_map('intval', $this->admin->query('SELECT local_data_id FROM ' . self::ARCHIVE . ' ORDER BY local_data_id, time')->fetchAll(PDO::FETCH_COLUMN));
         foreach ([42, 43, 44] as $id) {
-            $remaining = count(array_keys($left, $id, true));
-            if (isset($written[$id])) {
-                self::assertSame(0, $remaining, "data source $id was written, so its samples are acknowledged");
-            } else {
-                self::assertSame(2, $remaining, "data source $id was not written, so its samples must stay queued");
-            }
+            self::assertSame(2, count(array_keys($left, $id, true)), "scheduled Boost must not delete source $id from its archive");
         }
         self::assertArrayHasKey(42, $written);
         self::assertArrayNotHasKey(44, $written);
@@ -110,7 +104,7 @@ final class BoostConnectionLossDatabaseTest extends TestCase
         return json_decode($stdout, true, 512, JSON_THROW_ON_ERROR);
     }
 
-    /** cacti.sql as the installer reads it, so the work list keeps its MEMORY engine. */
+    /** Load cacti.sql exactly as the installer reads it. */
     private function seed(): void
     {
         $delimiter = ';';
@@ -129,7 +123,7 @@ final class BoostConnectionLossDatabaseTest extends TestCase
                 $buffer = '';
             }
         }
-        self::assertSame('MEMORY', $this->admin->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = SCHEMA() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchColumn());
+        self::assertSame('InnoDB', $this->admin->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = SCHEMA() AND TABLE_NAME = 'poller_output_boost_local_data_ids'")->fetchColumn());
         $this->admin->exec('CREATE TABLE ' . self::ARCHIVE . ' LIKE poller_output_boost');
     }
 }

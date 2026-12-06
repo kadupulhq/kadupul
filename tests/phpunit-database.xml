@@ -26,6 +26,7 @@
       <file>Unit/PollerCacheNullNativeTest.php</file>
       <file>Unit/DatabaseSessionRegistrationTest.php</file>
       <file>integration/BoostQueueDatabaseTest.php</file>
+      <file>integration/BoostRowBudgetDatabaseTest.php</file>
       <file>integration/OfflineCmdOutputDatabaseTest.php</file>
       <file>integration/GroupMembershipConcurrencyTest.php</file>
       <file>integration/DeviceMutationSelectionDatabaseTest.php</file>
