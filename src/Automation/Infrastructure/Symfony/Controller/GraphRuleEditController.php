@@ -68,7 +68,7 @@ final class GraphRuleEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the graph rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
         }
-        if ($rule === null || $choices === null) {
+        if ($rule === null) {
             return new Response($translator->trans('Graph rule not found.', [], self::DOMAIN), 404, self::HEADERS);
         }
         return $this->edit($actor->id, $rule, ['name' => $rule->name, 'snmp_query_id' => $rule->snmpQueryId, 'graph_type_id' => $rule->graphTypeId, 'enabled' => $rule->enabled], $choices, $request, $store, $forms, $twig, $urls, $translator);
