@@ -286,6 +286,8 @@ def route_fixtures(rig, rows, ids):
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}
+    if present('graphing/trees/'):
+        ids['graphing/trees'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_tree').strip())}
     if present('graphing/colors'):
         ids['graphing/colors'] = {'id': int(rig.sql('SELECT MIN(id) FROM colors').strip())}
     if present('links'):

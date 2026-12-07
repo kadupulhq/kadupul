@@ -44,7 +44,8 @@ final class TreeStoreTest extends TestCase
     {
         $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         foreach ([
-            "CREATE TABLE graph_tree (id INTEGER PRIMARY KEY AUTOINCREMENT, enabled TEXT DEFAULT 'on', locked INT DEFAULT 0, locked_date TEXT DEFAULT '0000-00-00 00:00:00',
+            // enabled is char(2) in cacti.sql; the CHECK makes SQLite refuse what strict MySQL refuses.
+            "CREATE TABLE graph_tree (id INTEGER PRIMARY KEY AUTOINCREMENT, enabled TEXT DEFAULT 'on' CHECK (length(enabled) <= 2), locked INT DEFAULT 0, locked_date TEXT DEFAULT '0000-00-00 00:00:00',
                 sort_type INT NOT NULL DEFAULT 1, name TEXT NOT NULL DEFAULT '', sequence INT DEFAULT 1, user_id INT DEFAULT 1,
                 last_modified TEXT NOT NULL DEFAULT '0000-00-00 00:00:00', modified_by INT DEFAULT 1)",
             'CREATE TABLE graph_tree_items (id INTEGER PRIMARY KEY AUTOINCREMENT, parent INT DEFAULT NULL, position INT DEFAULT NULL, graph_tree_id INT NOT NULL DEFAULT 0, title TEXT DEFAULT NULL)',
@@ -55,7 +56,7 @@ final class TreeStoreTest extends TestCase
             'INSERT INTO user_auth_realm VALUES (1, 1), (4, 7), (4, 9)',
             "INSERT INTO graph_tree (id, enabled, locked, locked_date, sort_type, name, sequence, user_id, modified_by) VALUES
                 (1, 'on', 0, '2026-01-01 00:00:00', 1, 'Default Tree', 1, 1, 1),
-                (2, 'off', 1, '2026-02-01 00:00:00', 2, 'Network <b>', 2, 7, 7),
+                (2, '', 1, '2026-02-01 00:00:00', 2, 'Network <b>', 2, 7, 7),
                 (3, 'on', 1, '2026-03-01 00:00:00', 1, 'Servers', 3, 7, 9)",
             "INSERT INTO graph_tree_items (graph_tree_id, parent, position, title) VALUES (1, 0, 1, 'Root'), (2, 0, 1, 'Core'), (2, 2, 1, 'Edge')",
         ] as $statement) {
@@ -100,7 +101,7 @@ final class TreeStoreTest extends TestCase
     {
         $saved = $this->store->save(self::OWNER, null, '  Routers <b>  ', 2, true, null);
         $row = $this->database->fetchAssociative('SELECT name, enabled, locked, sort_type, sequence, user_id, modified_by FROM graph_tree WHERE id = ?', [$saved->id]);
-        self::assertSame(['  Routers <b>  ', 'off', 0, 2, 4, self::OWNER, self::OWNER], array_values((array) $row));
+        self::assertSame(['  Routers <b>  ', '', 0, 2, 4, self::OWNER, self::OWNER], array_values((array) $row));
         self::assertTrue($saved->resort);
         self::assertNotFalse($this->database->fetchOne("SELECT value FROM settings WHERE name = 'time_last_change_tree'"));
         self::assertFalse($this->database->fetchOne("SELECT value FROM settings WHERE name = 'time_last_change_branch'"));
@@ -181,7 +182,7 @@ final class TreeStoreTest extends TestCase
         $this->expectDenied(fn() => $this->store->unlock(self::OWNER, 2));
         $this->expectDenied(fn() => $this->store->move(self::OWNER, 2, 1, 2));
         $this->expectDenied(fn() => $this->store->apply(self::ADMIN, TreeBulkOperation::Publish, [1, 2], [1 => (string) $this->store->find(1)?->revision, 2 => (string) $revision]));
-        self::assertSame(['off', 1, 'Network <b>'], array_values((array) $this->database->fetchAssociative('SELECT enabled, locked, name FROM graph_tree WHERE id = 2')));
+        self::assertSame(['', 1, 'Network <b>'], array_values((array) $this->database->fetchAssociative('SELECT enabled, locked, name FROM graph_tree WHERE id = 2')));
         self::assertSame('on', $this->database->fetchOne('SELECT enabled FROM graph_tree WHERE id = 1'));
         self::assertSame(AuditEvent::FAILED, $this->audit[array_key_last($this->audit)]->outcome);
     }

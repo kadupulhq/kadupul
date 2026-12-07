@@ -82,10 +82,10 @@ test('tree presentation retains persisted ordering selections and edit controls'
             $sources = \NativeTreePresentation::sources();
             $markers = \NativeTreePresentation::markers();
             $report = $directory . '/tree.coverage';
-            // Lookup/write endpoints do not render a form. Their real controller
-            // execution remains mandatory; rendering scenarios also require the
-            // physical form helper rather than an included-but-unused file.
-            $hitSources = isset($expected['response']) ? ['tree.php'] : ['tree.php', 'lib/html_form.php'];
+            // Lookup/write endpoints render nothing. Their real controller execution
+            // remains mandatory; the item editor page also draws its boxes through
+            // the physical HTML helpers rather than an included-but-unused file.
+            $hitSources = isset($expected['response']) ? ['tree.php'] : ['tree.php', 'lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources);
             if (!empty($expected['controls'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources, 'cli/refresh_csrf.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);

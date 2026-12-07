@@ -62,6 +62,9 @@ SQL are cast to integers.
   branches on every save, after the save commits; legacy sorted only when the
   type changed, in the same request. If the sort fails, the page says the
   tree was saved; reload the page and save again to retry the sort.
+- An unpublished tree is stored with an empty `enabled`, not `off`. The column
+  is `char(2)`: a strict SQL mode refuses `off`, and a non-strict one cut it to
+  `of`. Every reader tests for `on`, so all three mean unpublished.
 - Locking a tree locked by another account is refused (409); unlock it first.
   Legacy took the lock over.
 - Locking and unlocking one tree need the owner or direct User Management, the

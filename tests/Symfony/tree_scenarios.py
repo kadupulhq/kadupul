@@ -40,6 +40,10 @@ def verify_trees(harness, session, user_id, check):
         check(status == 200 and prefix + '[_token]' in fields, 'tree form renders a CSRF token: ' + path + ' ' + prefix)
         return fields
 
+    def failure(status, url, body):
+        # The response is shown only when a check fails; the page text explains a 4xx or 5xx.
+        return ': %d %s %s' % (status, urlsplit(url).path, re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', body))[-400:])
+
     def scalar(query):
         return harness.sql(query).strip()
 
@@ -57,14 +61,14 @@ def verify_trees(harness, session, user_id, check):
         fields = form(BASE + '/new', 'graph_tree')
         check(fetch(BASE + '/new', fields)[0] == 422 and scalar('SELECT COUNT(*) FROM graph_tree') == before, 'an untouched tree form saves nothing')
         last = int(scalar('SELECT COALESCE(MAX(sequence),0) FROM graph_tree'))
-        status, _, url = fetch(BASE + '/new', fields | {'graph_tree[name]': marker, 'graph_tree[sort_type]': '1'})
+        status, body, url = fetch(BASE + '/new', fields | {'graph_tree[name]': marker, 'graph_tree[sort_type]': '1'})
         ident = int(scalar(f"SELECT COALESCE(MAX(id),0) FROM graph_tree WHERE name='{marker}'"))
         if ident:
             created.append(ident)
-        check(status == 200 and urlsplit(url).path == f'{BASE}/{ident}/edit' and 'saved=1' in url
-              and row(ident) == f'{marker}|off|0|1|{user_id}|{user_id}'
-              and scalar(f'SELECT sequence FROM graph_tree WHERE id={ident}') == str(last + 1),
-              'a new tree is saved unpublished, owned by its creator, at the end of the list')
+        saved = (status == 200 and urlsplit(url).path == f'{BASE}/{ident}/edit' and 'saved=1' in url
+                 and row(ident) == f'{marker}||0|1|{user_id}|{user_id}'
+                 and scalar(f'SELECT sequence FROM graph_tree WHERE id={ident}') == str(last + 1))
+        check(saved, 'a new tree is saved unpublished, owned by its creator, at the end of the list' + ('' if saved else failure(status, url, body)))
 
         # The settings stay read-only until the editor takes the lock.
         fields = form(f'{BASE}/{ident}/edit', 'graph_tree')
@@ -72,7 +76,7 @@ def verify_trees(harness, session, user_id, check):
         check(status == 409 and row(ident).startswith(marker + '|'), 'saving an unlocked tree is refused: %d' % status)
         lock = form(f'{BASE}/{ident}/edit', 'graph_tree_lock')
         status, _, url = fetch(f'{BASE}/{ident}/lock', lock)
-        check(status == 200 and urlsplit(url).path == f'{BASE}/{ident}/edit' and row(ident) == f'{marker}|off|1|1|{user_id}|{user_id}',
+        check(status == 200 and urlsplit(url).path == f'{BASE}/{ident}/edit' and row(ident) == f'{marker}||1|1|{user_id}|{user_id}',
               'Edit Tree takes the lock for this account')
 
         # A header that inherits the tree's sorting, with branches out of order: the save sorts them through the legacy worker.
@@ -80,10 +84,11 @@ def verify_trees(harness, session, user_id, check):
         header = scalar(f"SELECT id FROM graph_tree_items WHERE graph_tree_id={ident} AND parent=0")
         harness.sql(f"INSERT INTO graph_tree_items (parent, position, graph_tree_id, title) VALUES ({header}, 1, {ident}, 'b'), ({header}, 2, {ident}, 'c'), ({header}, 3, {ident}, 'a')")
         fields = form(f'{BASE}/{ident}/edit', 'graph_tree')
-        status, _, url = fetch(f'{BASE}/{ident}/edit', fields | {'graph_tree[name]': marker, 'graph_tree[sort_type]': '2', 'graph_tree[enabled]': '1'})
+        status, body, url = fetch(f'{BASE}/{ident}/edit', fields | {'graph_tree[name]': marker, 'graph_tree[sort_type]': '2', 'graph_tree[enabled]': '1'})
         order = scalar(f'SELECT GROUP_CONCAT(title ORDER BY position) FROM graph_tree_items WHERE parent={header}')
-        check(status == 200 and 'saved=1' in url and row(ident) == f'{marker}|on|1|2|{user_id}|{user_id}' and order == 'a,b,c',
-              'saving a new sorting type publishes the tree and sorts its inheriting branches: %s' % order)
+        sorted_ok = status == 200 and 'saved=1' in url and row(ident) == f'{marker}|on|1|2|{user_id}|{user_id}' and order == 'a,b,c'
+        check(sorted_ok, 'saving a new sorting type publishes the tree and sorts its inheriting branches'
+              + ('' if sorted_ok else ': ' + order + failure(status, url, body)))
 
         # A form opened before another change is stale.
         stale = form(f'{BASE}/{ident}/edit', 'graph_tree')
@@ -102,7 +107,7 @@ def verify_trees(harness, session, user_id, check):
             harness.sql(f'UPDATE user_auth SET policy_trees={int(prior_policy or 1)} WHERE id={user_id}')
 
         # Bulk actions confirm the selection, then apply it.
-        for operation, expected in (('unpublish', 'off|1'), ('publish', 'on|1'), ('unlock', 'on|0')):
+        for operation, expected in (('unpublish', '|1'), ('publish', 'on|1'), ('unlock', 'on|0')):
             fields = form(f'{BASE}/actions/{operation}?ids[]={ident}', 'graph_tree_action')
             status, _, url = fetch(f'{BASE}/actions/{operation}?ids[]={ident}', fields)
             check(status == 200 and urlsplit(url).path == BASE and '|'.join(row(ident).split('|')[1:3]) == expected,

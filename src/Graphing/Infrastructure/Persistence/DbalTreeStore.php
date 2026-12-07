@@ -93,11 +93,12 @@ final readonly class DbalTreeStore implements TreeStore
             $now = self::now();
             if ($id === null) {
                 $last = $this->database->fetchOne('SELECT MAX(sequence) FROM graph_tree' . $this->forUpdate());
-                // A new tree is not published until someone publishes it, as the legacy form saved it.
+                // A new tree is not published until someone publishes it, as the legacy form saved it. The column is
+                // char(2): legacy wrote 'off', which only a non-strict session truncated; readers test for 'on'.
                 $this->database->insert('graph_tree', [
                     'name' => $name,
                     'sort_type' => $sorting->value,
-                    'enabled' => 'off',
+                    'enabled' => '',
                     'locked' => 0,
                     'sequence' => self::integer($last) + 1,
                     'user_id' => $actorId,
@@ -121,7 +122,7 @@ final readonly class DbalTreeStore implements TreeStore
             $this->database->update('graph_tree', [
                 'name' => $name,
                 'sort_type' => $sorting->value,
-                'enabled' => $published ? 'on' : 'off',
+                'enabled' => $published ? 'on' : '',
                 'last_modified' => $now,
                 'modified_by' => $actorId,
             ], ['id' => $id]);
@@ -168,7 +169,7 @@ final readonly class DbalTreeStore implements TreeStore
             $changed = match ($operation) {
                 TreeBulkOperation::Delete => $this->delete($ids),
                 TreeBulkOperation::Publish => $this->updateAll($ids, ['enabled' => 'on'] + $stamp),
-                TreeBulkOperation::Unpublish => $this->updateAll($ids, ['enabled' => 'off'] + $stamp),
+                TreeBulkOperation::Unpublish => $this->updateAll($ids, ['enabled' => ''] + $stamp),
                 TreeBulkOperation::Unlock => $this->updateAll($ids, ['locked' => 0] + $stamp),
             };
             if ($changed !== count($ids)) {

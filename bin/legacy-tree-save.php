@@ -51,7 +51,8 @@ try {
         $saved = db_fetch_cell_prepared('SELECT id FROM graph_tree WHERE id = ?', [$command['tree_id']]);
         if ($saved !== false && (int) $saved > 0) {
             api_tree_sort_recursive(0, (int) $saved);
-            $saved = db_error() === '' ? $saved : false;
+            // db_error() is null until a query fails, then the last failure's message.
+            $saved = (string) db_error() === '' ? $saved : false;
         }
     } elseif ($command['kind'] === 'tree') {
         // Zero means create a new tree rather than save over an existing one.
