@@ -20,7 +20,7 @@ const sourceHashes = sources => Object.fromEntries(sources.map(source => [source
 function producerSources() {
   return ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
     'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
-    'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'utilities.php', 'include/js/jstree.js',
+    'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'include/js/jstree.js',
     'lib/html.php', 'include/js/jquery.js', 'include/js/jquery-migrate.js', 'include/js/jquery-ui.js', 'include/js/js.storage.js',
     'include/js/pace.js', 'include/js/jquery.zoom.js', 'config/icons.json', 'include/fa/webfonts/fa-brands-400.woff2',
     'include/js/jquery.cookie.js', 'include/js/purify.js', 'include/js/jquery.tablesorter.js',
@@ -31,7 +31,7 @@ function producerSources() {
 
 const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'include/js/console-home.js', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'public/js/vdef-item.js', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
   'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
-  'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'utilities.php', 'include/js/jstree.js',
+  'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'include/js/jstree.js',
   'lib/html.php', 'include/js/jquery.js', 'include/js/jquery-migrate.js', 'include/js/jquery-ui.js', 'include/js/js.storage.js',
   'include/js/pace.js', 'include/js/jquery.zoom.js', 'config/icons.json', 'include/fa/webfonts/fa-brands-400.woff2',
   'include/js/jquery.cookie.js', 'include/js/purify.js', 'include/js/jquery.tablesorter.js',
@@ -113,7 +113,6 @@ const scenarios = {
     'user_group_admin.php shows permission reasons with markup as text',
     'rebuilding a tree list keeps escaped names as text',
     'SNMP notification tooltips on manager logs show names and descriptions as text',
-    'SNMP notification log tooltips drop script from the title markup',
   ],
 };
 

@@ -1,0 +1,60 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% block head %}
+    {{ parent() }}
+    {% if page.hasPluginMarkup %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The validated installation root; plugin output resolved its relative links against utilities.php there. #}
+        <base href="{{ installation_path('') }}">
+    {% endif %}
+{% endblock %}
+{% block title %}{{ page.heading }} · Kadupul{% endblock %}
+{% block body %}
+<main id="system-utilities">
+    <h1>{{ page.heading }}</h1>
+    {% if page.messages is not empty %}
+    <div role="status">
+        {% for message in page.messages %}<p class="{{ message.error ? 'textError' : 'textInfo' }}">{{ message.text }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {# Trusted plugin output (utilities_action, utilities_array), printed before the menu as utilities.php did; its local forms carry the legacy CSRF token. #}
+    {{ page.before|raw }}
+    <table class="cactiTable">
+        <tbody>
+        {% for section in page.sections %}
+            <tr class="tableHeader"><th scope="colgroup" colspan="2">{{ section.header }}</th></tr>
+            {% for entry in section.entries %}
+            <tr class="{{ cycle(['odd', 'even'], loop.index0) }}">
+                <td class="nowrap">
+                {% if entry.operation is not null %}
+                    {{ form_start(forms[entry.operation.value], {attr: {class: 'utilityAction'}}) }}
+                        <button type="submit" class="ui-button ui-corner-all ui-widget">{{ entry.title }}</button>
+                    {{ form_end(forms[entry.operation.value]) }}
+                {% elseif entry.post and entry.href is not null and entry.local %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- A plugin's local page; LegacyUtilityExtensions::destination() admits no scheme and Twig escapes the attribute. #}
+                    <form method="post" action="{{ entry.href }}" class="utilityAction">
+                        {% if page.csrfName != '' %}<input type="hidden" name="{{ page.csrfName }}" value="{{ page.csrfToken }}">{% endif %}
+                        <button type="submit" class="ui-button ui-corner-all ui-widget">{{ entry.title }}</button>
+                    </form>
+                {% elseif entry.href is not null and not entry.post %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- LegacyUtilityExtensions::destination() admits a path below the installation root or an http(s) URL only. #}
+                    <a class="hyperLink" href="{{ entry.href }}">{{ entry.title }}</a>
+                {% else %}
+                    {{ entry.title }}
+                {% endif %}
+                </td>
+                <td>
+                    {{ entry.description }}
+                    {% if entry.note != '' %}<br><i class="{{ entry.noteClass }}">{{ entry.note }}</i>{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+        {# Trusted plugin rows from utilities_list, printed inside the menu table as before. #}
+        {{ page.after|raw }}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

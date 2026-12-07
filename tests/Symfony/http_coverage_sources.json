@@ -110,6 +110,7 @@
     "tests/Symfony/placement_lock_probe.php",
     "tests/Symfony/plugin_menu_scenarios.py",
     "tests/Symfony/rrdcheck_scenarios.py",
+    "tests/Symfony/utilities_scenarios.py",
     "tests/Symfony/script_server_scenarios.py",
     "tests/Symfony/local_authentication_scenarios.py",
     "tests/Symfony/session_bridge.py",

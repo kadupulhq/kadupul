@@ -20,7 +20,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 <h1>{{ screen.title|trans }}</h1>
-{% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
+{% if not native and screen.legacyScript != 'utilities.php' %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}
@@ -30,7 +30,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {% else %}
     {% if screen.creatable %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.editQuery|url_encode }}">{{ 'Create'|trans }}</a>{% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script; query values are URL encoded then attribute escaped. #}
-    <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>
+    {% if screen.legacyScript != 'utilities.php' %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>{% endif %}
     {% endif %}
 </p>
 <div class="cactiTable"><div class="cactiTableTitle">{{ 'Filters'|trans }}</div>

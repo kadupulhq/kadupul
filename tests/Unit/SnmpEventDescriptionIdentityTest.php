@@ -26,7 +26,7 @@ test('notification descriptions use the recorded MIB without multiplying history
         ->and(array_column($state['rows'], 'description'))->toBe($descriptions)
         ->and($state['total'])->toBe($total);
 })->with(function () {
-    foreach (['utilities', 'manager'] as $view) {
+    foreach (['manager'] as $view) {
         yield $view . ' all MIBs' => [$view, ['rows' => '10'], [3, 2, 1], ['Description A', null, 'Description B'], 3];
         yield $view . ' selected MIB event' => [$view, ['severity' => '2', 'rows' => '10'], [1], ['Description B'], 1];
         yield $view . ' missing cache is retained' => [$view, ['severity' => '4'], [2], [null], 1];

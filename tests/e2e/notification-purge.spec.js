@@ -14,7 +14,6 @@ if (!postHelper) throw new Error('Unable to load the shipped POST helper');
 
 for (const scenario of [
   { view: 'manager', path: '/managers.php', button: '#purge', fields: { action: 'edit', tab: 'logs', id: '3', purge: '1', header: 'false' } },
-  { view: 'utilities', path: '/utilities.php', button: '#purge', fields: { action: 'view_snmpagent_events', purge: '1', header: 'false' } },
   { view: 'clog', path: '/clog.php', button: '#pc', fields: { purge_continue: '1', header: 'false', filename: 'cacti.log' } },
 ]) {
   test(`the rendered ${scenario.view} purge control sends a POST carrying the session token`, async ({ page }) => {

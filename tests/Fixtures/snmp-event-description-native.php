@@ -15,7 +15,6 @@ if (PHP_SAPI !== 'cli') {
 $root = dirname(__DIR__, 2);
 require $root . '/include/vendor/autoload.php';
 require $root . '/tests/Helpers/PhpSource.php';
-class_alias(\Kadupul\Platform\Infrastructure\Legacy\UtilityRows::class, 'UtilityRows');
 require $root . '/include/global_constants.php';
 $input = json_decode($argv[1], true, 16, JSON_THROW_ON_ERROR);
 $db = new PDO(getenv('KADUPUL_TEST_MYSQL_DSN'), getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: (getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root'), getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: (getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: ''), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 5]);
@@ -79,15 +78,12 @@ try {
     $db->exec("INSERT INTO snmpagent_managers (id, hostname, description, max_log_size, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_message_type) VALUES (1, 'fixture.test', 'Fixture', 10, '', '', '', '', '', 1)");
     $db->exec("INSERT INTO snmpagent_cache (oid, name, mib, description) VALUES ('1', 'shared', 'MIB-A', 'Description A'), ('2', 'shared', 'MIB-B', 'Description B'), ('3', 'shared', 'MIB-B', 'Description B alias')");
     $db->exec("INSERT INTO snmpagent_notifications_log (id, time, severity, manager_id, notification, mib, varbinds) VALUES (1, 100, 2, 1, 'shared', 'MIB-B', 'b_payload'), (2, 101, 4, 1, 'uncached', 'MIB-C', 'missing_payload'), (3, 102, 1, 1, 'shared', 'MIB-A', 'a_payload'), (4, 103, 1, 999, 'shared', 'MIB-A', 'orphan_receiver')");
-    $file = $input['view'] === 'utilities' ? 'utilities.php' : 'managers.php';
-    $function = $input['view'] === 'utilities' ? 'snmpagent_utilities_run_eventlog' : 'manager_logs';
-    $source = file_get_contents($root . '/' . $file);
+    $source = file_get_contents($root . '/managers.php');
     if (!is_string($source)) throw new RuntimeException('Actual event renderer is unavailable.');
-    eval(test_php_function_source($source, $function));
+    eval(test_php_function_source($source, 'manager_logs'));
     ob_start();
     try {
-        if ($input['view'] === 'utilities') snmpagent_utilities_run_eventlog();
-        else manager_logs(1, 'Fixture');
+        manager_logs(1, 'Fixture');
     } finally {
         ob_end_clean();
     }

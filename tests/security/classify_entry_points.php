@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => 'cb85986be3f5fe63ed3ca984a2a514a433fdff0d68db3c113acd1190c39a2779',
+    'config/services.yaml' => '7f1d6cf36dd7604d98acaa57f67b12f704e4a593174935165d2ad4b76a3d92a7',
     'bin/legacy-installer.php' => 'b03baf05027f35662531c1f08721352bfcd81247c560496fbed633672d8680bf',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'cb85986be3f5fe63ed3ca984a2a514a433fdff0d68db3c113acd1190c39a2779',
+    'config/services.yaml' => '7f1d6cf36dd7604d98acaa57f67b12f704e4a593174935165d2ad4b76a3d92a7',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -332,7 +332,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => 'cb85986be3f5fe63ed3ca984a2a514a433fdff0d68db3c113acd1190c39a2779',
+    'config/services.yaml' => '7f1d6cf36dd7604d98acaa57f67b12f704e4a593174935165d2ad4b76a3d92a7',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2342,7 +2342,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '7921e9f2464c3cc29aa1e9fb12720283a2e4330424cdb413f25a7253de65c9d5',
+    'config/packages/framework.yaml' => '83f4463d1c499e0b283fa6761d4981e04a8a87bf57c80eb2be92d02e019f82a0',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -3304,6 +3304,33 @@ const REVIEWED_FEATURE_ACCESS = [
     ],
     '/utilities/system' => [
         'label' => 'system diagnostics',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/legacy' => [
+        'label' => 'System Utilities legacy entry',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/maintenance' => [
+        'label' => 'System Utilities maintenance',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities' => [
+        'label' => 'System Utilities menu',
         'realm' => 15,
         'contract' => 'Kadupul\\Platform\\Application\\Port\\RrdCheckAccess',
         'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalRrdCheckAccess',

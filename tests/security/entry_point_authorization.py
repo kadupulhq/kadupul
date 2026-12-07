@@ -236,6 +236,9 @@ def route_fixtures(rig, rows, ids):
     def present(prefix):
         return any(entry.startswith('app.php/' + prefix) for entry, _, _ in rows)
 
+    if present('utilities/maintenance/'):
+        # Hyphenated operations escape the requirements sampler; every probe here must be refused.
+        ids['utilities/maintenance'] = {'operation': 'resource-cache'}
     if present('graphing/gprint-presets'):
         ids['graphing/gprint-presets'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_templates_gprint').strip())}
     if present('graphing/data-source-profiles'):
