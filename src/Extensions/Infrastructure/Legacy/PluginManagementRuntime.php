@@ -180,11 +180,12 @@ final class PluginManagementRuntime
                     // translates it as 'Unable to Install Plugin: %reason%'.
                     \raise_message('dependency_check', ucfirst(trim(self::text($blocker))), 3);
                     $outcome = 'refused';
-                } else {
+                } elseif (\api_plugin_install($directory) === false) {
                     // api_plugin_install() defines IN_CACTI_INSTALL and
                     // IN_PLUGIN_INSTALL itself; plugins.php defined the latter
-                    // only afterwards.
-                    \api_plugin_install($directory);
+                    // only afterwards. It returns false when the plugin's
+                    // version or install function is missing or its install fails.
+                    $outcome = 'failed';
                 }
             }
             if (!defined('IN_PLUGIN_INSTALL')) {
@@ -213,7 +214,12 @@ final class PluginManagementRuntime
             \api_plugin_movedown($directory);
         } elseif ($action === 'remote_enable' || $action === 'remote_disable') {
             if (self::collector()) {
+                // Writes only this collector's own plugin_config, with no
+                // propagation, as plugins.php did.
                 \db_execute_prepared('UPDATE plugin_config SET status = ? WHERE directory = ?', [$action === 'remote_enable' ? 1 : 4, $directory], false, $GLOBALS['local_db_cnn_id'] ?? false);
+            } else {
+                // plugins.php ignored the request on the main poller.
+                $outcome = 'not_collector';
             }
         } else {
             throw new \InvalidArgumentException('Unknown plugin action.');
@@ -231,6 +237,10 @@ final class PluginManagementRuntime
                     $messages[] = ['level' => self::number($message['level'] ?? 0), 'text' => $text];
                 }
             }
+        }
+        // An error raised during an action that otherwise returned is a failure.
+        if ($outcome === 'done' && in_array(3, array_column($messages, 'level'), true)) {
+            $outcome = 'failed';
         }
         // Messages raised before this action stay for the next legacy page.
         $session['sess_messages'] = $before;

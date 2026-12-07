@@ -13,6 +13,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <p role="alert">{{ 'Invalid selection.'|trans }}</p>
     {% elseif result.outcome == 'integrated' %}
         <p role="alert">{{ 'Plugin is integrated into Kadupul core'|trans }}</p>
+    {% elseif result.outcome == 'not_collector' %}
+        <p role="alert">{{ 'Collector plugin status can only change on a Remote Data Collector.'|trans }}</p>
+    {% elseif result.outcome == 'failed' and not result.messages %}
+        <p role="alert">{{ 'Plugin Error'|trans }}</p>
     {% endif %}
     {% if result.outcome == 'refused' and not result.messages %}
         <p role="alert">{{ 'Plugin is not compatible'|trans }}</p>

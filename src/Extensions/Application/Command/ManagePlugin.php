@@ -23,7 +23,7 @@ final readonly class ManagePlugin
     /**
      * The caller has admitted Plugin Management and verified the CSRF token.
      *
-     * @throws \RuntimeException when the outcome is unknown
+     * @throws \RuntimeException when the worker refused, never started or failed; its type says which
      */
     public function __invoke(Actor $administrator, PluginAction $action, PluginDirectory $directory): PluginActionResult
     {

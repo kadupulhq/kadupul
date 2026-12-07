@@ -25,5 +25,8 @@ $consoleHandoff = [
     'realm' => 101,
     'run' => static fn(array $command): array => (new \Kadupul\Extensions\Infrastructure\Legacy\PluginManagementRuntime())->apply($command['action'], $command['directory']),
     'json' => JSON_INVALID_UTF8_SUBSTITUTE,
+    // A realm revoked since the parent admitted the actor answers as a typed
+    // denial, which the parent renders as 403.
+    'realm_denial' => true,
 ];
 require __DIR__ . '/legacy-console-handoff.php';

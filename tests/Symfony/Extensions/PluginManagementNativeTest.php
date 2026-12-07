@@ -74,6 +74,11 @@ final class PluginManagementNativeTest extends TestCase
         $this->plugin('noinstall', '', false);
         // Declares a newer core than this one.
         $this->plugin('newerplug', '', true, '99.0.0');
+        // A second ordinary plugin, for load order.
+        $this->plugin('secondplug', '', true);
+        // Install functions that throw, or end the process.
+        $this->plugin('throwplug', '', true, install: "throw new RuntimeException('fixture install failed');");
+        $this->plugin('exitplug', '', true, install: 'exit;');
 
         $this->credential = hash('sha256', 'local-plugin-fixture-password-hash');
         $this->database->exec("INSERT INTO user_auth (id, username, password, enabled, realm, must_change_password, password_change) VALUES (42, 'operator', 'local-plugin-fixture-password-hash', 'on', 0, '', 'on')");
@@ -111,7 +116,7 @@ final class PluginManagementNativeTest extends TestCase
     public function testAdministratorInstallsEnablesDisablesAndUninstallsThroughLibPlugins(): void
     {
         $list = $this->list();
-        self::assertSame(['blockedplug', 'fixtureplug', 'newerplug', 'noinstall'], $this->directories($list));
+        self::assertSame(['blockedplug', 'exitplug', 'fixtureplug', 'newerplug', 'noinstall', 'secondplug', 'throwplug'], $this->directories($list));
         $newer = $this->row($list, 'newerplug');
         self::assertSame([-1, 'Requires: Kadupul >= 99.0.0'], [$newer['status'], $newer['compatibility']]);
         $blocked = $this->row($list, 'blockedplug');
@@ -158,7 +163,7 @@ final class PluginManagementNativeTest extends TestCase
         self::assertSame(0, (int) $this->database?->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn(), 'Refusals write nothing.');
 
         $failed = $this->act('install', 'noinstall');
-        self::assertSame('done', $failed['outcome']);
+        self::assertSame('failed', $failed['outcome'], 'api_plugin_install() returned false.');
         self::assertSame(0, $failed['plugin_status'], 'api_plugin_install() recorded the plugin before it found no install function.');
         self::assertCount(1, $failed['messages']);
         self::assertSame(3, $failed['messages'][0]['level']);
@@ -174,11 +179,56 @@ final class PluginManagementNativeTest extends TestCase
     {
         $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 101');
         foreach ([$this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]), $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'])] as $child) {
-            self::assertSame(1, $child->getExitCode());
-            self::assertSame('{"status":"failed"}', $child->getOutput());
+            // The realm was revoked after the parent admitted the actor; the
+            // worker answers with the typed denial the parent renders as 403.
+            self::assertSame(0, $child->getExitCode(), $child->getErrorOutput());
+            self::assertSame(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied'], json_decode($child->getOutput(), true, 8, JSON_THROW_ON_ERROR));
         }
         self::assertSame([], $this->calls());
         self::assertSame(0, (int) $this->database->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn());
+    }
+
+    public function testLoadOrderMovesThroughLibPlugins(): void
+    {
+        $this->act('install', 'fixtureplug');
+        $this->act('install', 'secondplug');
+        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
+        // The list shows recorded plugins in load order, then unrecorded directories.
+        self::assertSame(['fixtureplug', 'secondplug'], array_slice(array_column($this->list()['rows'], 'directory'), 0, 2));
+
+        self::assertSame('done', $this->act('moveup', 'secondplug')['outcome']);
+        self::assertSame(['secondplug', 'fixtureplug'], $this->loadOrder());
+        self::assertSame(['secondplug', 'fixtureplug'], array_slice(array_column($this->list()['rows'], 'directory'), 0, 2));
+        self::assertSame('done', $this->act('movedown', 'secondplug')['outcome']);
+        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
+        self::assertSame('unknown', $this->act('moveup', 'throwplug')['outcome'], 'An unrecorded plugin is not moved.');
+        self::assertSame(['fixtureplug', 'secondplug'], $this->loadOrder());
+    }
+
+    public function testInstallThatThrowsOrExitsIsNeverReportedAsDone(): void
+    {
+        $thrown = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'throwplug']);
+        self::assertSame(1, $thrown->getExitCode());
+        self::assertSame('{"status":"failed"}', $thrown->getOutput());
+        self::assertSame(['throwplug:version', 'throwplug:install'], $this->calls());
+        // api_plugin_install() recorded the plugin before its install function
+        // threw, so the parent can only report the outcome as unknown.
+        self::assertSame(['throwplug'], $this->loadOrder());
+
+        $exited = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'exitplug']);
+        // exit inside plugin code ends the worker without a result envelope,
+        // which the parent reports as an unknown outcome.
+        self::assertSame('', $exited->getOutput(), 'An exit leaves no result envelope.');
+        self::assertSame(['throwplug:version', 'throwplug:install', 'exitplug:version', 'exitplug:install'], $this->calls());
+    }
+
+    /** @return list<string> plugin_config directories in load order */
+    private function loadOrder(): array
+    {
+        $rows = $this->database?->query('SELECT directory FROM plugin_config ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
+        self::assertIsArray($rows);
+
+        return array_values(array_map(strval(...), $rows));
     }
 
     public function testWorkerRejectsADirectoryOutsideTheActionGrammar(): void
@@ -189,7 +239,7 @@ final class PluginManagementNativeTest extends TestCase
         self::assertSame([], $this->calls());
     }
 
-    private function plugin(string $name, string $requires, bool $install, string $compat = '1.0'): void
+    private function plugin(string $name, string $requires, bool $hasInstall, string $compat = '1.0', string $install = ''): void
     {
         $folder = $this->directory . '/plugins/' . $name;
         self::assertTrue(mkdir($folder, 0700));
@@ -200,8 +250,8 @@ final class PluginManagementNativeTest extends TestCase
             . "function plugin_{$name}_check_config() { {$name}_record('check_config'); return true; }\n"
             . "function plugin_{$name}_uninstall() { {$name}_record('uninstall'); }\n"
             . "function {$name}_tabs() {}\n";
-        if ($install) {
-            $setup .= "function plugin_{$name}_install() { {$name}_record('install'); api_plugin_register_hook('{$name}', 'top_header_tabs', '{$name}_tabs', 'setup.php'); }\n";
+        if ($hasInstall) {
+            $setup .= "function plugin_{$name}_install() { {$name}_record('install'); {$install} api_plugin_register_hook('{$name}', 'top_header_tabs', '{$name}_tabs', 'setup.php'); }\n";
         }
         self::assertNotFalse(file_put_contents($folder . '/setup.php', $setup));
     }

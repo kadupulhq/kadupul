@@ -67,15 +67,17 @@ final readonly class PluginActionController
         }
         try {
             $result = $manage($actor, $operation, $directory);
-        } catch (\RuntimeException) {
-            // The plugin's own code may have run; only the list can show what changed.
-            return $gate->message('Operation outcome is unknown. Reload before retrying.', 502);
+        } catch (\RuntimeException $error) {
+            // After the worker started, the plugin's own code may have run; only
+            // the list can show what changed.
+            return $gate->workerFailure($error, true);
         }
         if ($result->outcome === PluginActionResult::DONE && $result->messages === []) {
             return new RedirectResponse($urls->generate('extensions_plugins', $result->showInstalled ? ['state' => '5'] : []), 303, PluginManagementGate::HEADERS);
         }
         $status = match ($result->outcome) {
-            PluginActionResult::REFUSED => 422,
+            PluginActionResult::REFUSED, PluginActionResult::FAILED => 422,
+            PluginActionResult::NOT_COLLECTOR => 409,
             PluginActionResult::UNKNOWN => 404,
             PluginActionResult::INTEGRATED => 409,
             default => 200,

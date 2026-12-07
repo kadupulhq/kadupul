@@ -19,7 +19,11 @@ final readonly class PluginActionResult
     public const string UNKNOWN = 'unknown';
     /** The plugin is built into Kadupul, so its load order cannot change. */
     public const string INTEGRATED = 'integrated';
-    public const array OUTCOMES = [self::DONE, self::REFUSED, self::UNKNOWN, self::INTEGRATED];
+    /** lib/plugins.php or the plugin reported that the action failed; plugin code may have changed state. */
+    public const string FAILED = 'failed';
+    /** Collector plugin status changes only on a Remote Data Collector, so nothing was written. */
+    public const string NOT_COLLECTOR = 'not_collector';
+    public const array OUTCOMES = [self::DONE, self::REFUSED, self::UNKNOWN, self::INTEGRATED, self::FAILED, self::NOT_COLLECTOR];
 
     /**
      * @param int|null $status plugin_config.status after the action, or null when no row remains

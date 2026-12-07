@@ -10,34 +10,41 @@ declare(strict_types=1);
 namespace Kadupul\Tests\Extensions;
 
 use Kadupul\Extensions\Application\Port\PluginManagement;
-use Kadupul\Extensions\Application\Port\PluginManagementAccess;
-use Kadupul\Extensions\Application\Query\PluginManagementAccessDenied;
 use Kadupul\Extensions\Application\ReadModel\PluginActionResult;
 use Kadupul\Extensions\Application\ReadModel\PluginCatalog;
 use Kadupul\Extensions\Domain\Management\PluginAction;
 use Kadupul\Extensions\Domain\Management\PluginDirectory;
 use Kadupul\Extensions\Domain\Management\PluginListFilters;
 use Kadupul\Extensions\Domain\Management\PluginRecord;
+use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
+use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Kernel;
+use Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerDenied;
+use Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSessionMismatch;
+use Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerUnavailable;
+use Kadupul\Platform\Infrastructure\Legacy\ConsoleUpgradeRequired;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Plugin Management routes through the real kernel, controllers, gate, CSRF
- * manager and Twig templates. Only the console actor, the realm 101 decision
- * and the worker-backed PluginManagement port are replaced.
+ * manager, RealmVoter and Twig templates. Only the session actor, its stored
+ * realm grants and the worker-backed PluginManagement port are replaced.
  */
 final class PluginManagementRoutesTest extends TestCase
 {
     private Kernel $kernel;
     private ?Actor $actor;
-    private bool $granted = true;
+    /** @var list<int> */
+    private array $realms = [8, 101];
     private ?\Throwable $failure = null;
     private PluginActionResult $result;
     /** @var list<PluginListFilters> */
@@ -52,16 +59,36 @@ final class PluginManagementRoutesTest extends TestCase
         $container = $this->kernel->getContainer()->get('test.service_container');
         $this->actor = new Actor(42, 'operator');
         $this->result = new PluginActionResult(PluginActionResult::DONE, 4, false, []);
-        $console = $this->createStub(ConsoleAccess::class);
-        $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->actor);
-        $container->set(ConsoleAccess::class, $console);
-        $access = $this->createStub(PluginManagementAccess::class);
-        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
-            $this->actor === null => throw new PluginManagementAccessDenied(true),
-            !$this->granted => throw new PluginManagementAccessDenied(),
-            default => $this->actor,
-        });
-        $container->set(PluginManagementAccess::class, $access);
+        // One session double stands for the native session adapter, which the
+        // firewall, CurrentActor and the controllers all read.
+        $session = new class (fn(): ?Actor => $this->actor) implements ConsoleAccess, AuthenticatedSession, AuthenticatedAccess {
+            /** @param \Closure(): ?Actor $actor */
+            public function __construct(private readonly \Closure $actor) {}
+
+            public function consoleActor(): ?Actor
+            {
+                return ($this->actor)();
+            }
+
+            public function authenticatedActor(): ?Actor
+            {
+                return ($this->actor)();
+            }
+
+            public function canManageDevices(Actor $actor): bool
+            {
+                return false;
+            }
+        };
+        // ConsoleAccess and AuthenticatedSession alias one shared adapter, so one
+        // replacement covers both; the firewall reads AuthenticatedAccess.
+        $container->set(ConsoleAccess::class, $session);
+        $container->set(AuthenticatedAccess::class, $session);
+        // The real SecurityPluginManagementAccess and RealmVoter decide; only
+        // the stored realm grants are replaced.
+        $realms = $this->createStub(RealmAccessChecker::class);
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => $this->actor !== null && $actor === $this->actor->id && in_array($realm, $this->realms, true));
+        $container->set(RealmAccessChecker::class, $realms);
         $plugins = $this->createStub(PluginManagement::class);
         $plugins->method('catalog')->willReturnCallback(function (Actor $actor, PluginListFilters $filters): PluginCatalog {
             if ($this->failure !== null) {
@@ -94,9 +121,10 @@ final class PluginManagementRoutesTest extends TestCase
     public function testAnonymousAndUnauthorizedRequestsStopBeforeTheWorker(): void
     {
         $gets = ['/plugins', '/plugins/uninstall?plugin=alpha', '/plugins/legacy?mode=install&id=alpha'];
-        foreach ([[null, true, 401], [new Actor(42, 'operator'), false, 403]] as [$actor, $granted, $status]) {
+        // Realm 101 without Console Access (8) is refused like the other console features.
+        foreach ([[null, [8, 101], 401], [new Actor(42, 'operator'), [8], 403], [new Actor(42, 'operator'), [101], 403], [new Actor(42, 'operator'), [], 403]] as [$actor, $realms, $status]) {
             $this->actor = $actor;
-            $this->granted = $granted;
+            $this->realms = $realms;
             foreach ($gets as $path) {
                 self::assertSame($status, $this->get($path)->getStatusCode(), $path);
             }
@@ -203,10 +231,20 @@ final class PluginManagementRoutesTest extends TestCase
         self::assertSame(422, $refused->getStatusCode());
         self::assertStringContainsString('Unable to Install Plugin: Delta is required &lt;b&gt;', (string) $refused->getContent());
 
-        $this->result = new PluginActionResult(PluginActionResult::DONE, 0, false, [['level' => 3, 'text' => 'No install function.']]);
+        $this->result = new PluginActionResult(PluginActionResult::FAILED, 0, false, [['level' => 3, 'text' => 'No install function.']]);
         $failed = $this->post('install', ['plugin' => 'gamma', '_token' => 'csrf-token']);
-        self::assertSame(200, $failed->getStatusCode());
+        self::assertSame(422, $failed->getStatusCode());
         self::assertStringContainsString('No install function.', (string) $failed->getContent());
+        $this->result = new PluginActionResult(PluginActionResult::FAILED, 0, false, []);
+        self::assertStringContainsString('Plugin Error', (string) $this->post('install', ['plugin' => 'gamma', '_token' => 'csrf-token'])->getContent());
+
+        $this->result = new PluginActionResult(PluginActionResult::DONE, 4, false, [['level' => 1, 'text' => 'Plugin note.']]);
+        self::assertSame(200, $this->post('enable', ['plugin' => 'gamma', '_token' => 'csrf-token'])->getStatusCode());
+
+        $this->result = new PluginActionResult(PluginActionResult::NOT_COLLECTOR, 1, false, []);
+        $main = $this->post('remote_enable', ['plugin' => 'alpha', '_token' => 'csrf-token']);
+        self::assertSame(409, $main->getStatusCode());
+        self::assertStringContainsString('Collector plugin status can only change on a Remote Data Collector.', (string) $main->getContent());
 
         $this->result = new PluginActionResult(PluginActionResult::UNKNOWN, null, false, []);
         self::assertSame(404, $this->post('enable', ['plugin' => 'zeta', '_token' => 'csrf-token'])->getStatusCode());
@@ -217,6 +255,50 @@ final class PluginManagementRoutesTest extends TestCase
         $unknown = $this->post('enable', ['plugin' => 'beta', '_token' => 'csrf-token']);
         self::assertSame(502, $unknown->getStatusCode());
         self::assertStringContainsString('Operation outcome is unknown', (string) $unknown->getContent());
+    }
+
+    /** Only a worker that started and then failed leaves an action's outcome unknown. */
+    public function testWorkerFailuresAreAnsweredByWhatTheyProve(): void
+    {
+        $cases = [
+            [new ConsoleUpgradeRequired('/cacti/install/'), 302, null, '/cacti/install/'],
+            [new BrowserWorkerSessionMismatch(), 401, 'Access denied.', null],
+            [new BrowserWorkerDenied(), 403, 'Access denied.', null],
+            [new BadRequestHttpException('Console request is too large.'), 400, 'Invalid selection.', null],
+            [new BrowserWorkerUnavailable('The configured PHP interpreter is unavailable.'), 503, 'The form was not submitted. Reload before retrying.', null],
+            [new \RuntimeException('Console compatibility could not be confirmed.'), 502, 'Operation outcome is unknown. Reload before retrying.', null],
+        ];
+        foreach ($cases as [$failure, $status, $text, $location]) {
+            $this->failure = $failure;
+            $response = $this->post('install', ['plugin' => 'alpha', '_token' => 'csrf-token']);
+            self::assertSame($status, $response->getStatusCode(), $failure::class);
+            if ($text !== null) {
+                self::assertSame($text, $response->getContent(), $failure::class);
+            }
+            self::assertSame($location, $response->headers->get('Location'), $failure::class);
+            self::assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+            $list = $this->get('/plugins');
+            $expected = match ($status) {
+                503 => [503, 'Unable to load this list. Reload before retrying.'],
+                502 => [502, 'Unable to load this list. Reload before retrying.'],
+                default => [$status, $text],
+            };
+            self::assertSame($expected[0], $list->getStatusCode(), $failure::class);
+            if ($expected[1] !== null) {
+                self::assertSame($expected[1], $list->getContent(), $failure::class);
+            }
+        }
+    }
+
+    public function testHeadChecksAccessAndFiltersWithoutStartingTheWorker(): void
+    {
+        $head = $this->kernel->handle(Request::create('/plugins?state=1', 'HEAD'));
+        self::assertSame(200, $head->getStatusCode());
+        self::assertSame('', $head->getContent());
+        self::assertSame(400, $this->kernel->handle(Request::create('/plugins?state=9', 'HEAD'))->getStatusCode());
+        $this->realms = [8];
+        self::assertSame(403, $this->kernel->handle(Request::create('/plugins', 'HEAD'))->getStatusCode());
+        self::assertSame([], $this->listed);
     }
 
     public function testUninstallIsConfirmedBeforeItsPost(): void

@@ -42,13 +42,18 @@ final readonly class PluginListController
         } catch (\InvalidArgumentException) {
             return $gate->message('Invalid list filters.', 400);
         }
+        // The list worker stores filters and cleans old plugin records, as
+        // plugins.php did on every view; a HEAD request starts no worker.
+        if ($request->isMethod('HEAD')) {
+            return new Response('', 200, PluginManagementGate::HEADERS);
+        }
         try {
             $page = $view($actor, $filters);
-        } catch (\RuntimeException) {
-            return $gate->message('Unable to load this list. Reload before retrying.', 502);
+        } catch (\RuntimeException $error) {
+            return $gate->workerFailure($error, false);
         }
 
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('extensions/plugins.html.twig', [
+        return new Response($twig->render('extensions/plugins.html.twig', [
             'page' => $page,
             'uninstall' => PluginAction::Uninstall,
         ]), 200, PluginManagementGate::HEADERS);
