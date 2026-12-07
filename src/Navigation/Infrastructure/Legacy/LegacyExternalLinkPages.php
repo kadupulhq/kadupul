@@ -35,22 +35,24 @@ final readonly class LegacyExternalLinkPages implements ExternalLinkPages
         $query->execute([$id]);
         $row = $query->fetch(\PDO::FETCH_ASSOC);
 
-        return is_array($row) ? new ExternalLink(
-            (int) $row['id'],
-            (int) $row['sortorder'],
-            (string) $row['title'],
-            (string) $row['contentfile'],
-            (string) $row['style'],
-            (string) $row['extendedstyle'],
-            $row['enabled'] === 'on',
-            (int) $row['refresh']
-        ) : null;
+        if (!is_array($row)) {
+            return null;
+        }
+        [$linkId, $order, $refresh] = [$row['id'] ?? null, $row['sortorder'] ?? null, $row['refresh'] ?? null];
+        [$title, $file, $style, $section] = [$row['title'] ?? null, $row['contentfile'] ?? null, $row['style'] ?? null, $row['extendedstyle'] ?? null];
+        if (!is_numeric($linkId) || !is_numeric($order) || !is_numeric($refresh)
+            || !is_string($title) || !is_string($file) || !is_string($style) || !is_string($section)) {
+            throw new \RuntimeException('The external link could not be read.');
+        }
+
+        return new ExternalLink((int) $linkId, (int) $order, $title, $file, $style, $section, ($row['enabled'] ?? null) === 'on', (int) $refresh);
     }
 
     #[\Override]
     public function content(Actor $viewer, int $id): ?string
     {
-        $urlPath = rtrim((string) ($this->configuration->values()['url_path'] ?? '/'), '/');
+        $path = $this->configuration->values()['url_path'] ?? '/';
+        $urlPath = rtrim(is_string($path) ? $path : '/', '/');
         // The worker reads the link's file name itself; only its ID crosses.
         $result = $this->runner->run('legacy-external-link.php', ['page_path' => $urlPath . '/about.php', 'link_id' => $id], $viewer->id, 60, false);
         $found = $result['found'] ?? null;

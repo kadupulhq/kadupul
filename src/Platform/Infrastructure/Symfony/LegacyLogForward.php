@@ -84,7 +84,8 @@ final readonly class LegacyLogForward
             // layout.js reads these markers from AJAX replies.
             return new Response('<div style="display:none">' . ($remote ? 'cactiRemoteState' : 'cactiPermissionDenied') . '</div>', 200, self::HEADERS);
         }
-        $base = rtrim((string) ($this->configuration->values()['url_path'] ?? '/'), '/');
+        $path = $this->configuration->values()['url_path'] ?? '/';
+        $base = rtrim(is_string($path) ? $path : '/', '/');
 
         // clog.php ended a remote collector session on a same-site request.
         // Ending it is a state change, so a GET only reaches logout.php's

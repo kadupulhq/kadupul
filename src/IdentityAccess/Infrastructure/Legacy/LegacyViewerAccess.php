@@ -33,7 +33,16 @@ final readonly class LegacyViewerAccess implements ViewerAccess
     #[\Override]
     public function viewer(): ?Actor
     {
-        $snapshot = $this->session->read();
+        return $this->fromSnapshot($this->session->read());
+    }
+
+    /**
+     * Decides from the native session's values; viewer() passes the request's.
+     *
+     * @param array<array-key, mixed> $snapshot
+     */
+    public function fromSnapshot(array $snapshot): ?Actor
+    {
         if (array_key_exists('sess_change_password', $snapshot)) {
             return null;
         }
@@ -72,7 +81,7 @@ final readonly class LegacyViewerAccess implements ViewerAccess
         $query = $pdo->prepare('SELECT id, username, password, enabled, locked FROM user_auth WHERE username = ? OR id = ? ORDER BY id LIMIT 1');
         $query->execute([$guest, ctype_digit($guest) ? (int) $guest : 0]);
         $row = $query->fetch(\PDO::FETCH_ASSOC);
-        if (!is_array($row) || (int) $row['id'] !== $id) {
+        if (!is_array($row) || !is_numeric($row['id'] ?? null) || (int) $row['id'] !== $id) {
             return false;
         }
         $method = $pdo->query("SELECT value FROM settings WHERE name = 'auth_method'");
