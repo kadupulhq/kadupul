@@ -26,5 +26,16 @@ interface ImportStaging
     /** The staged file's path, or null for an unknown, expired, or foreign token. */
     public function path(int $actorId, ImportKind $kind, string $token): ?string;
 
+    /**
+     * Takes the staged file for one import, atomically: of two concurrent
+     * claims of one token only one gets a path. Null when the token is
+     * unknown, expired, foreign or already claimed.
+     */
+    public function claim(int $actorId, ImportKind $kind, string $token): ?string;
+
+    /** Returns a claimed file to the staged state, so the operator can retry. */
+    public function release(int $actorId, ImportKind $kind, string $token): void;
+
+    /** Removes the staged or claimed file. */
     public function discard(int $actorId, ImportKind $kind, string $token): void;
 }

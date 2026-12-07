@@ -56,9 +56,23 @@ SPDX-License-Identifier: GPL-3.0-or-later
             </tr></tbody>
         </table>
         {% endif %}
-        {% if preview.files is not empty %}
+        {% if preview.files is not empty and kind == 'template' %}
         <table class="cactiTable">
-            <caption>{{ (kind == 'package' ? 'Import Package Filenames [ None selected imports all, Check to import selectively ]' : 'Import Files [ If Files are missing, locate and install before using ]')|trans }}</caption>
+            <caption>{{ 'Import Files [ If Files are missing, locate and install before using ]'|trans }}</caption>
+            <thead><tr class="tableHeader"><th scope="col">{{ 'Filename'|trans }}</th><th scope="col">{{ 'Status'|trans }}</th></tr></thead>
+            <tbody>
+            {% for file in preview.files %}
+            {% set state = file.statuses|first %}
+            <tr>
+                <td>{{ file.name }}</td>
+                <td><span class="{{ {found: 'deviceUp', notreadable: 'deviceRecovering'}[state] ?? 'deviceDown' }}">{{ ({found: 'Exists', notreadable: 'Not Readable'}[state] ?? 'Not Found')|trans }}</span></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% elseif preview.files is not empty %}
+        <table class="cactiTable">
+            <caption>{{ 'Import Package Filenames [ None selected imports all, Check to import selectively ]'|trans }}</caption>
             <thead><tr class="tableHeader"><th scope="col">{{ 'Import'|trans }}</th><th scope="col">{{ 'Filename'|trans }}</th><th scope="col">{{ 'Status'|trans }}</th></tr></thead>
             <tbody>
             {% for file in preview.files %}
@@ -81,7 +95,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {% for template in preview.templates %}
             <tr>
                 <td><input type="checkbox" name="selection[]" value="{{ template.hash }}" id="template_{{ loop.index }}"{% if template.status != 'unchanged' %} checked{% endif %} aria-label="{{ 'Import %name%'|trans({'%name%': template.name}) }}"></td>
-                <td>{{ template.type }}</td>
+                <td>{{ (constant('Kadupul\\Platform\\Application\\ReadModel\\ImportPreview::TYPES')[template.type] ?? template.type)|trans({}, 'console') }}</td>
                 <td><label for="template_{{ loop.index }}">{{ template.name }}</label></td>
                 <td><span class="{{ status_classes[template.status] }}">{{ status_labels[template.status]|trans }}</span></td>
                 <td>{% if template.met + template.unmet == 0 %}{{ 'None'|trans }}{% else %}{% if template.met > 0 %}{{ 'Met: %number%'|trans({'%number%': template.met}) }}{% endif %}{% if template.met > 0 and template.unmet > 0 %}, {% endif %}{% if template.unmet > 0 %}{{ 'Unmet: %number%'|trans({'%number%': template.unmet}) }}{% endif %}{% endif %}</td>

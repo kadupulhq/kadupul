@@ -86,6 +86,9 @@ final readonly class TemplateExportController
                     }
                     $status = 422;
                     $form->addError(new FormError($warning));
+                    foreach ($exported->messages as $message) {
+                        $form->addError(new FormError($translator->trans($message, [], 'console')));
+                    }
                     $exported = null;
                 } else {
                     $status = 200;

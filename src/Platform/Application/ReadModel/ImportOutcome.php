@@ -10,8 +10,9 @@ declare(strict_types=1);
 namespace Kadupul\Platform\Application\ReadModel;
 
 /**
- * The import result. $messages are lib/import.php message texts (plain
- * text) explaining a failure; $files maps package file names to write status.
+ * The import result. $messages are English msgids, in the shipped gettext
+ * catalog, of lib/import.php messages explaining a failure; $files maps
+ * package file names to write status.
  */
 final readonly class ImportOutcome
 {

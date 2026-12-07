@@ -65,6 +65,53 @@ final class FilesystemImportStagingTest extends TestCase
         self::assertNotSame($token, $staging->stage(42, ImportKind::Package, 'again'));
     }
 
+    public function testAnUploadIsClaimedOnceAndReleasedForARetry(): void
+    {
+        $staging = new FilesystemImportStaging($this->directory);
+        $token = $staging->stage(42, ImportKind::Template, 'staged');
+        $staged = (string) $staging->path(42, ImportKind::Template, $token);
+
+        self::assertNull($staging->claim(43, ImportKind::Template, $token));
+        self::assertNull($staging->claim(42, ImportKind::Package, $token));
+        $claimed = $staging->claim(42, ImportKind::Template, $token);
+        self::assertNotNull($claimed);
+        self::assertSame('staged', file_get_contents($claimed));
+        self::assertFileDoesNotExist($staged);
+        // A second confirm of the same token, even from another process, finds nothing to import.
+        self::assertNull((new FilesystemImportStaging($this->directory))->claim(42, ImportKind::Template, $token));
+        self::assertNull($staging->path(42, ImportKind::Template, $token));
+
+        $staging->release(43, ImportKind::Template, $token);
+        self::assertFileExists($claimed);
+        $staging->release(42, ImportKind::Template, $token);
+        self::assertSame($staged, $staging->path(42, ImportKind::Template, $token));
+        self::assertFileDoesNotExist($claimed);
+
+        self::assertSame($claimed, $staging->claim(42, ImportKind::Template, $token));
+        $staging->discard(42, ImportKind::Template, $token);
+        self::assertFileDoesNotExist($claimed);
+        self::assertNull($staging->claim(42, ImportKind::Template, $token));
+        $staging->release(42, ImportKind::Template, $token);
+        self::assertNull($staging->path(42, ImportKind::Template, $token));
+    }
+
+    public function testAnAbandonedClaimIsSweptAfterTheWorkerCouldHaveFinished(): void
+    {
+        $staging = new FilesystemImportStaging($this->directory, 60);
+        $recent = $staging->stage(42, ImportKind::Package, 'recent');
+        $recentClaim = (string) $staging->claim(42, ImportKind::Package, $recent);
+        $old = $staging->stage(42, ImportKind::Package, 'old');
+        $oldClaim = (string) $staging->claim(42, ImportKind::Package, $old);
+        // Older than the upload lifetime, but not older than the lifetime plus the worker's time.
+        touch($recentClaim, time() - 120);
+        touch($oldClaim, time() - 3600);
+        clearstatcache();
+
+        $staging->stage(42, ImportKind::Package, 'new');
+        self::assertFileExists($recentClaim);
+        self::assertFileDoesNotExist($oldClaim);
+    }
+
     public function testAnExpiredUploadIsGoneAndOnlyOwnFilesAreSwept(): void
     {
         $staging = new FilesystemImportStaging($this->directory, 60);
@@ -93,6 +140,7 @@ final class FilesystemImportStagingTest extends TestCase
         symlink($target, $path);
 
         self::assertNull($staging->path(42, ImportKind::Template, $token));
+        self::assertNull($staging->claim(42, ImportKind::Template, $token));
         $staging->discard(42, ImportKind::Template, $token);
         self::assertFileExists($target);
         unlink($path);

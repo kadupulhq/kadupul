@@ -43,6 +43,8 @@ use Twig\Environment;
 final readonly class TemplateImportController
 {
     public const int MAX_SELECTION = 10000;
+    /** The worker reads at most 1 MiB of command; the selection leaves room for the rest of it. */
+    public const int MAX_SELECTION_BYTES = 786432;
     private const array ROUTES = ['template' => 'platform_template_import', 'package' => 'platform_package_import'];
 
     public function __construct(
@@ -84,17 +86,19 @@ final readonly class TemplateImportController
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var array{import_file: UploadedFile, options: array<string, mixed>} $data */
             $data = $form->getData();
+            $token = null;
             try {
                 $options = ImportOptionsType::toOptions($data['options']);
                 $bytes = $this->read($kind, $data['import_file']);
                 $token = $this->staging->stage($actor, $kind, $bytes);
                 $path = $this->staging->path($actor, $kind, $token) ?? throw new \RuntimeException('Staged upload missing.');
                 $preview = $this->worker->preview($actor, $kind, $path, $options);
-                if ($preview->messages !== [] || ($preview->templates === [] && $preview->files === [])) {
+                // A template's file list only reports the scripts it uses; it has nothing to import on its own.
+                if ($preview->messages !== [] || ($preview->templates === [] && ($kind === ImportKind::Template || $preview->files === []))) {
                     $this->staging->discard($actor, $kind, $token);
                     $form->addError(new FormError($this->translator->trans($kind === ImportKind::Package ? 'The package could not be previewed.' : 'The Template XML file validation failed.', [], 'template_exchange')));
                     foreach ($preview->messages as $message) {
-                        $form->addError(new FormError($message));
+                        $form->addError(new FormError($this->translator->trans($message, [], 'console')));
                     }
                 } else {
                     $confirm = $this->forms->create(ImportConfirmType::class, ['token' => $token, 'options' => $data['options']], $this->formOptions($kind, $profiles) + [
@@ -104,12 +108,18 @@ final readonly class TemplateImportController
                     return $this->render($kind, $form, $confirm, $preview, $token, 200);
                 }
             } catch (TemplateExchangeDenied) {
+                $this->discard($actor, $kind, $token);
+
                 return $this->gate->refuse('Access denied.', 403);
             } catch (PackageRejected) {
+                $this->discard($actor, $kind, $token);
                 $form->addError(new FormError($this->translator->trans('The package is damaged or is not signed by a trusted key.', [], 'template_exchange')));
             } catch (\InvalidArgumentException) {
+                $this->discard($actor, $kind, $token);
                 $form->addError(new FormError($this->translator->trans('Select a valid file to import.', [], 'template_exchange')));
             } catch (\Throwable) {
+                // A preview only reads, so nothing is left to retry: no token was handed out.
+                $this->discard($actor, $kind, $token);
                 $status = 502;
                 $form->addError(new FormError($this->translator->trans('The preview failed. Reload before retrying.', [], 'template_exchange')));
             }
@@ -140,7 +150,11 @@ final readonly class TemplateImportController
         try {
             $hashes = self::list($request, 'selection', '/\A[A-Za-z0-9_]{1,128}\z/D');
             $files = self::list($request, 'files', '/\A[^\x00-\x1f]{1,512}\z/D');
-        } catch (\InvalidArgumentException|BadRequestException) {
+            // The worker command is JSON: names must be UTF-8 and fit its input limit.
+            if (strlen(json_encode([$hashes, $files], JSON_THROW_ON_ERROR)) > self::MAX_SELECTION_BYTES) {
+                throw new \InvalidArgumentException('Selection too large.');
+            }
+        } catch (\InvalidArgumentException|\JsonException|BadRequestException) {
             return $this->gate->refuse('Invalid import selection.', 400);
         }
         if (!$form->isValid() || ($kind === ImportKind::Template && $files !== [])) {
@@ -148,7 +162,8 @@ final readonly class TemplateImportController
         }
         /** @var array{token: string, options: array<string, mixed>} $data */
         $data = $form->getData();
-        $path = $this->staging->path($actor, $kind, $data['token']);
+        // Only one confirm of a token imports: a second, concurrent one finds it claimed.
+        $path = $this->staging->claim($actor, $kind, $data['token']);
         if ($path === null) {
             return $this->gate->refuse('The upload expired or was already imported. Upload the file again.', 409);
         }
@@ -159,18 +174,33 @@ final readonly class TemplateImportController
             }
             $outcome = $this->worker->import($actor, $kind, $path, ImportOptionsType::toOptions($data['options']), $hashes, $files);
         } catch (TemplateExchangeDenied) {
+            $this->staging->release($actor, $kind, $data['token']);
+
             return $this->gate->refuse('Access denied.', 403);
+        } catch (PackageRejected) {
+            // Nothing ran; the upload cannot be imported.
+            $this->staging->discard($actor, $kind, $data['token']);
+
+            return $this->gate->refuse('The package is damaged or is not signed by a trusted key.', 422);
+        } catch (\InvalidArgumentException) {
+            // The worker refused the request before importing anything.
+            $this->staging->release($actor, $kind, $data['token']);
+
+            return $this->gate->refuse('Invalid import request.', 422);
         } catch (\Throwable) {
             // The outcome is unknown: keep the upload so the operator can check and retry.
+            $this->staging->release($actor, $kind, $data['token']);
+
             return $this->gate->refuse('The import outcome is uncertain. Check the templates before retrying.', 502);
         }
         if (!$outcome->succeeded) {
+            $this->staging->release($actor, $kind, $data['token']);
             $upload = $this->forms->create(ImportUploadType::class, ['options' => $data['options']], $this->formOptions($kind, $profiles) + [
                 'action' => $this->urls->generate(self::ROUTES[$kind->value]),
             ]);
             $upload->addError(new FormError($this->translator->trans($kind === ImportKind::Package ? 'The Package Import Failed.' : 'The Template XML file validation failed.', [], 'template_exchange')));
             foreach ($outcome->messages as $message) {
-                $upload->addError(new FormError($message));
+                $upload->addError(new FormError($this->translator->trans($message, [], 'console')));
             }
 
             return $this->render($kind, $upload, null, null, null, 422, false, $outcome->files);
@@ -209,6 +239,13 @@ final readonly class TemplateImportController
         }
 
         return new Response($request->isMethod('HEAD') ? '' : $this->twig->render('platform/package_file_diff.html.twig', ['diff' => $diff]), 200, TemplateExchangeGate::HEADERS);
+    }
+
+    private function discard(int $actor, ImportKind $kind, ?string $token): void
+    {
+        if ($token !== null) {
+            $this->staging->discard($actor, $kind, $token);
+        }
     }
 
     /** @throws \InvalidArgumentException|PackageRejected */
@@ -275,8 +312,8 @@ final readonly class TemplateImportController
     }
 
     /**
-     * @param FormInterface<mixed> $upload
-     * @param FormInterface<mixed>|null $confirm
+     * @param FormInterface<array<string, mixed>> $upload
+     * @param FormInterface<array<string, mixed>>|null $confirm
      * @param array<string, string> $written
      */
     private function render(ImportKind $kind, FormInterface $upload, ?FormInterface $confirm, ?ImportPreview $preview, ?string $token, int $status, bool $imported = false, array $written = []): Response

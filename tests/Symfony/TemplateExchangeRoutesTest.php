@@ -53,6 +53,8 @@ final class TemplateExchangeRoutesTest extends TestCase
     /** @var list<array<int, mixed>> */
     private array $calls = [];
     private ?\Throwable $failure = null;
+    /** @var (\Closure(string): void)|null runs inside the worker's import */
+    private ?\Closure $duringImport = null;
     private ExportedTemplate $exported;
     private ImportPreview $preview;
     private ImportOutcome $outcome;
@@ -97,7 +99,7 @@ final class TemplateExchangeRoutesTest extends TestCase
 
         $this->exported = new ExportedTemplate("<?xml version=\"1.0\"?>\n<cacti><name>" . htmlspecialchars(self::HOSTILE) . '</name></cacti>', 0);
         $this->preview = new ImportPreview([[
-            'hash' => 'hash_0d0000a1b2c3', 'type' => 'Device Template', 'name' => self::HOSTILE, 'status' => 'updated',
+            'hash' => 'hash_0d0000a1b2c3', 'type' => 'host_template', 'name' => self::HOSTILE, 'status' => 'updated',
             'met' => 2, 'unmet' => 1, 'differences' => [self::HOSTILE], 'orphans' => ['orphan ' . self::HOSTILE],
         ]]);
         $this->outcome = new ImportOutcome(true);
@@ -116,6 +118,9 @@ final class TemplateExchangeRoutesTest extends TestCase
         });
         $worker->method('import')->willReturnCallback(function (int $actor, ImportKind $kind, string $path, ImportOptions $options, array $hashes, array $files): ImportOutcome {
             $this->calls[] = ['import', $actor, $kind, $path, $options, $hashes, $files];
+            if ($this->duringImport !== null) {
+                ($this->duringImport)($path);
+            }
             $this->failIfAsked();
 
             return $this->outcome;
@@ -239,6 +244,14 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame(422, $download->getStatusCode());
         self::assertNull($download->headers->get('Content-Disposition'));
         self::assertStringContainsString('WARNING: Export Errors Encountered.', (string) $download->getContent());
+
+        // The details lib/export.php raised are shown with the warning, not lost.
+        $this->exported = new ExportedTemplate('<cacti/>', 1, ['Graph Template includes deleted CDEFs.  Please run database repair script to identify and/or correct.']);
+        foreach (['1' => 200, '3' => 422] as $format => $status) {
+            $page = $this->exportPost($path, ['export_item_id' => '5', 'output_format' => (string) $format]);
+            self::assertSame($status, $page->getStatusCode());
+            self::assertStringContainsString('Graph Template includes deleted CDEFs.', (string) $page->getContent());
+        }
     }
 
     public function testExportDenialAndFailureFromTheWorker(): void
@@ -288,11 +301,41 @@ final class TemplateExchangeRoutesTest extends TestCase
         // The name cell, the checkbox's accessible name, the difference and the orphan.
         self::assertSame(5, substr_count($html, '&lt;script&gt;alert(1)&lt;/script&gt;'));
         self::assertSame(1, $xpath->query('//input[@name="selection[]"][@value="hash_0d0000a1b2c3"][@checked]')->length);
+        self::assertSame('Device Template', trim($xpath->query('//main//tbody/tr/td[2]')->item(0)?->textContent ?? ''));
         self::assertStringContainsString('Met: 2', $html);
         self::assertStringContainsString('Unmet: 1', $html);
         self::assertSame(1, $xpath->query('//input[@name="import_confirm[token]"]')->length);
         self::assertSame(1, $xpath->query('//input[@name="import_confirm[_token]"]')->length);
         self::assertSame(1, $xpath->query('//form[@action="/templates/import/confirm"][@method="post"]')->length);
+    }
+
+    public function testATemplatePreviewListsTheFilesItUses(): void
+    {
+        $this->preview = new ImportPreview($this->preview->templates, [
+            ['name' => '/var/www/scripts/ss_' . self::HOSTILE . '.php', 'statuses' => ['found']],
+            ['name' => '/var/www/resource/query.xml', 'statuses' => ['notreadable']],
+            ['name' => '/var/www/scripts/gone.php', 'statuses' => ['missing']],
+        ]);
+        $response = $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()));
+        self::assertSame(200, $response->getStatusCode());
+        $document = new \DOMDocument();
+        self::assertTrue(@$document->loadHTML((string) $response->getContent()));
+        $xpath = new \DOMXPath($document);
+        $rows = [];
+        foreach ($xpath->query('//table[caption[contains(., "Import Files")]]/tbody/tr') ?: [] as $row) {
+            $rows[] = [trim($row->childNodes->item(1)->textContent), trim($xpath->query('.//span', $row)->item(0)->textContent), $xpath->query('.//span', $row)->item(0)->getAttribute('class')];
+        }
+        self::assertSame([
+            ['/var/www/scripts/ss_' . self::HOSTILE . '.php', 'Exists', 'deviceUp'],
+            ['/var/www/resource/query.xml', 'Not Readable', 'deviceRecovering'],
+            ['/var/www/scripts/gone.php', 'Not Found', 'deviceDown'],
+        ], $rows);
+        self::assertSame(0, $xpath->query('//input[@name="files[]"]')->length, 'A template\'s files are listed, not selected');
+
+        // Files alone are not something to import.
+        $this->preview = new ImportPreview([], $this->preview->files);
+        self::assertSame(422, $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()))->getStatusCode());
+        self::assertCount(1, $this->staged(), 'Only the first preview is staged');
     }
 
     public function testConfirmImportsTheSelectionAndRemovesTheUpload(): void
@@ -312,6 +355,17 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame([], $this->calls);
         self::assertCount(1, $this->staged());
 
+        self::assertSame(400, $this->confirm('/templates/import/confirm', $token, [], ["scripts/\xff.php"])->getStatusCode(), 'A file name must be UTF-8');
+        $long = array_map(static fn(int $i): string => 'scripts/' . str_pad((string) $i, 500, 'x') . '.php', range(1, 2000));
+        self::assertSame(400, $this->confirm('/templates/import/confirm', $token, [], $long)->getStatusCode(), 'A selection must fit the worker command');
+        self::assertSame([], $this->calls);
+
+        // While the worker imports, a second confirm of the token finds it claimed.
+        $this->duringImport = function (string $path): void {
+            self::assertFileExists($path);
+            self::assertSame([], $this->staged());
+            self::assertNull((new FilesystemImportStaging($this->directory . '/staging'))->claim(42, ImportKind::Template, (string) preg_replace('/\A.*-([0-9a-f]{32})\.claimed\z/', '$1', $path)));
+        };
         $response = $this->confirm('/templates/import/confirm', $token, ['hash_0d0000a1b2c3', 'hash_0d0000a1b2c3'], options: ['data_source_profile' => '2', 'replace_svalues' => '1']);
         self::assertSame(303, $response->getStatusCode());
         self::assertSame('/templates/import?imported=1', $response->headers->get('Location'));
@@ -321,6 +375,7 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame(['hash_0d0000a1b2c3'], $this->calls[0][5]);
         self::assertSame([], $this->calls[0][6]);
         self::assertSame([], $this->staged());
+        self::assertSame([], glob($this->directory . '/staging/*.claimed') ?: []);
         self::assertStringContainsString('The Template Import Succeeded.', (string) $this->get('/templates/import?imported=1')->getContent());
         self::assertSame(409, $this->confirm('/templates/import/confirm', $token, [])->getStatusCode(), 'An upload imports once');
     }
@@ -343,15 +398,42 @@ final class TemplateExchangeRoutesTest extends TestCase
         $this->failure = new TemplateExchangeDenied('revoked');
         self::assertSame(403, $this->confirm('/templates/import/confirm', $token, [])->getStatusCode());
         self::assertCount(1, $this->staged());
+
+        $this->failure = new \InvalidArgumentException('The worker refused the request.');
+        self::assertSame(422, $this->confirm('/templates/import/confirm', $token, [])->getStatusCode());
+        self::assertCount(1, $this->staged());
+        self::assertSame([], glob($this->directory . '/staging/*.claimed') ?: []);
     }
 
-    public function testAPreviewThatReportsProblemsStagesNothing(): void
+    public function testAPackageThatNoLongerVerifiesIsDiscardedAtConfirm(): void
     {
-        $this->preview = new ImportPreview([], [], null, ['The XML file could not be read.']);
+        $this->preview = new ImportPreview([], [['name' => 'scripts/a.php', 'statuses' => ['writable', 'new']]], ['name' => 'Signed', 'author' => '', 'homepage' => '', 'email' => '', 'version' => '', 'copyright' => '', 'class' => '']);
+        $token = $this->previewToken('/templates/packages', $this->file('package.xml.gz', self::package()));
+        $staged = $this->staged();
+        self::assertCount(1, $staged);
+        file_put_contents($staged[0], (string) gzencode('<xml/>'));
+        $this->calls = [];
+
+        $response = $this->confirm('/templates/packages/confirm', $token, []);
+        self::assertSame(422, $response->getStatusCode());
+        self::assertSame([], $this->calls);
+        self::assertSame([], $this->staged());
+        self::assertSame([], glob($this->directory . '/staging/*.claimed') ?: []);
+    }
+
+    public function testAPreviewThatReportsProblemsOrFailsStagesNothing(): void
+    {
+        $this->preview = new ImportPreview([], [], null, ['XML parse error.']);
         $response = $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()));
         self::assertSame(422, $response->getStatusCode());
-        self::assertStringContainsString('The XML file could not be read.', (string) $response->getContent());
+        self::assertStringContainsString('XML parse error.', (string) $response->getContent());
         self::assertSame([], $this->staged());
+
+        foreach ([[new \RuntimeException('worker exited 255'), 502], [new TemplateExchangeDenied('revoked'), 403], [new \InvalidArgumentException('refused'), 422]] as [$failure, $status]) {
+            $this->failure = $failure;
+            self::assertSame($status, $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()))->getStatusCode());
+            self::assertSame([], $this->staged(), $failure::class);
+        }
     }
 
     public function testAPackageIsVerifiedBeforeItIsStagedOrParsed(): void
@@ -369,7 +451,7 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame([], $this->staged());
 
         $this->preview = new ImportPreview(
-            [['hash' => 'hash_0d0000a1b2c3', 'type' => 'Device Template', 'name' => 'Device', 'status' => 'new', 'met' => 0, 'unmet' => 0, 'differences' => [], 'orphans' => []]],
+            [['hash' => 'hash_0d0000a1b2c3', 'type' => 'host_template', 'name' => 'Device', 'status' => 'new', 'met' => 0, 'unmet' => 0, 'differences' => [], 'orphans' => []]],
             [['name' => 'scripts/ss_<b>.php', 'statuses' => ['writable', 'differences']], ['name' => 'resource/new.xml', 'statuses' => ['writable', 'new']]],
             ['name' => self::HOSTILE, 'author' => 'Author', 'homepage' => 'javascript:alert(1)', 'email' => 'a@example.com', 'version' => '1', 'copyright' => 'GPL', 'class' => ''],
         );
@@ -424,6 +506,9 @@ final class TemplateExchangeRoutesTest extends TestCase
         // The validator translates in its own domain; the form hands it this page's French text.
         self::assertStringContainsString('Saisissez un nombre entier.', $html);
         self::assertStringNotContainsString('Enter a whole number.', $html);
+        // Range keeps Symfony's own message, which the validator translates.
+        $range = (string) $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()), ['graph_width' => '0'])->getContent();
+        self::assertStringContainsString('Cette valeur doit être comprise entre 1 et', $range);
         self::assertStringContainsString('Sélectionner', (string) $this->get('/templates/export?export_type=host_template')->getContent());
         self::assertSame([], $this->calls);
     }

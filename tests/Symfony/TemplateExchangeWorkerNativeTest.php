@@ -76,7 +76,14 @@ final class TemplateExchangeWorkerNativeTest extends TestCase
         $export = $this->runWorker(['operation' => 'export', 'actor' => 43, 'type' => 'host_template', 'id' => (int) $template['id'], 'dependencies' => true]);
         self::assertSame('ok', $export['status']);
         self::assertSame(0, $export['errors']);
+        self::assertSame([], $export['messages']);
         self::assertStringContainsString('<name>' . $template['name'] . '</name>', $export['xml']);
+
+        // lib/export.php's raise_message() details come back as codes for the page to translate.
+        $missing = $this->runWorker(['operation' => 'export', 'actor' => 43, 'type' => 'host_template', 'id' => 999999, 'dependencies' => false]);
+        self::assertSame('ok', $missing['status']);
+        self::assertGreaterThan(0, $missing['errors']);
+        self::assertSame([28], $missing['messages']);
 
         $xml = $this->directory . '/export.xml';
         self::assertNotFalse(file_put_contents($xml, $export['xml']));
@@ -85,8 +92,11 @@ final class TemplateExchangeWorkerNativeTest extends TestCase
         self::assertSame([], $again['messages']);
         // The exported Data Source Profile is offered as an imported copy, as lib/import.php names it.
         $changed = array_values(array_filter($again['templates'], static fn(array $row): bool => $row['status'] !== 'unchanged'));
-        self::assertSame([['Data Source Profile', 'new']], array_map(static fn(array $row): array => [$row['type'], $row['status']], $changed));
-        self::assertContains('Device Template', array_column($again['templates'], 'type'));
+        self::assertSame([['data_source_profile', 'new']], array_map(static fn(array $row): array => [$row['type'], $row['status']], $changed));
+        self::assertContains('host_template', array_column($again['templates'], 'type'));
+        // The package's script and resource files were not selected, so the template's own list reports them missing.
+        self::assertNotEmpty($again['files']);
+        self::assertSame(['missing'], array_values(array_unique(array_merge(...array_column($again['files'], 'statuses')))));
         $reimport = $this->runWorker(['operation' => 'import', 'actor' => 42, 'kind' => 'template', 'path' => $xml, 'options' => $options, 'hashes' => array_column($again['templates'], 'hash'), 'files' => []]);
         self::assertSame(['status' => 'ok', 'succeeded' => true, 'messages' => [], 'files' => []], $reimport);
         self::assertSame(1, $this->rows('host_template'));

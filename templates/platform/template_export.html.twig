@@ -34,7 +34,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {% if exported %}
     <section aria-labelledby="exported-xml">
         <h2 id="exported-xml">{{ 'Exported XML'|trans }}</h2>
-        {% if exported.errors > 0 %}<p role="alert" class="deviceDown">{{ 'WARNING: Export Errors Encountered. Refresh Browser Window for Details!'|trans }}</p>{% endif %}
+        {% if exported.errors > 0 %}<div role="alert" class="deviceDown"><p>{{ 'WARNING: Export Errors Encountered. Refresh Browser Window for Details!'|trans }}</p>{% if exported.messages is not empty %}<ul>{% for message in exported.messages %}<li>{{ message|trans({}, 'console') }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
         <pre>{{ exported.xml }}</pre>
     </section>
     {% endif %}

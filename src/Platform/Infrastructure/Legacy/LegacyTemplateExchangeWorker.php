@@ -33,6 +33,31 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
     public const string MARKER = 'KADUPUL_TEMPLATE_EXCHANGE_RESULT';
     /** Large packages take a while; legacy gave the import 50 seconds of PHP time plus its parsing. */
     private const float TIMEOUT = 300.0;
+    /**
+     * The include/global_arrays.php messages lib/import.php and lib/export.php
+     * raise, by code. The page translates these msgids through the shipped
+     * gettext catalogs; the worker would render them in its own language.
+     */
+    public const array MESSAGES = [
+        7 => 'XML parse error.',
+        15 => 'XML: Kadupul version does not exist.',
+        16 => 'XML: Hash version does not exist.',
+        17 => 'XML: Generated with a newer version of Kadupul.',
+        18 => 'XML: Cannot locate type code.',
+        23 => 'Data Template includes deleted Data Source Profile.  Please resave the Data Template with an existing Data Source Profile.',
+        24 => 'Graph Template includes deleted GPrint Prefix.  Please run database repair script to identify and/or correct.',
+        25 => 'Graph Template includes deleted CDEFs.  Please run database repair script to identify and/or correct.',
+        26 => 'Graph Template includes deleted Data Input Method.  Please run database repair script to identify.',
+        27 => 'Data Template not found during Export.  Please run database repair script to identify.',
+        28 => 'Device Template not found during Export.  Please run database repair script to identify.',
+        30 => 'Graph Template not found during Export.  Please run database repair script to identify.',
+        45 => 'Data Source Item field holds a value the Data Source form would reject.',
+    ];
+    private const string UNKNOWN_MESSAGE = 'Message Not Found.';
+    private const array FILE_STATUSES = [
+        'template' => ['found', 'notreadable', 'missing'],
+        'package' => ['differences', 'identical', 'not writable', 'writable', 'new'],
+    ];
 
     public function __construct(
         #[Autowire(service: 'kadupul.web_legacy_worker')]
@@ -43,11 +68,12 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
     public function export(int $actorId, ExportType $type, int $id, bool $dependencies): ExportedTemplate
     {
         $result = $this->run(['operation' => 'export', 'actor' => $actorId, 'type' => $type->value, 'id' => $id, 'dependencies' => $dependencies]);
-        if (!is_string($result['xml'] ?? null) || !is_int($result['errors'] ?? null) || $result['errors'] < 0) {
+        $messages = self::messages($result['messages'] ?? null);
+        if (!is_string($result['xml'] ?? null) || !is_int($result['errors'] ?? null) || $result['errors'] < 0 || $messages === null) {
             throw new \RuntimeException('The template export reported an invalid result.');
         }
 
-        return new ExportedTemplate($result['xml'], $result['errors']);
+        return new ExportedTemplate($result['xml'], $result['errors'], $messages);
     }
 
     #[\Override]
@@ -56,21 +82,24 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
         $result = $this->run(['operation' => 'preview', 'actor' => $actorId, 'kind' => $kind->value, 'path' => $path, 'options' => self::options($options)]);
         $templates = $result['templates'] ?? null;
         $files = $result['files'] ?? null;
-        $messages = $result['messages'] ?? null;
+        $messages = self::messages($result['messages'] ?? null);
         $package = $result['package'] ?? null;
-        if (!is_array($templates) || !array_is_list($templates) || !is_array($files) || !array_is_list($files) || !self::texts($messages)
+        if (!is_array($templates) || !array_is_list($templates) || !is_array($files) || !array_is_list($files) || $messages === null
             || ($kind === ImportKind::Package) !== is_array($package)) {
             throw new \RuntimeException('The import preview reported an invalid result.');
         }
         foreach ($templates as $row) {
-            if (!is_array($row) || !is_string($row['hash'] ?? null) || !is_string($row['type'] ?? null) || !is_string($row['name'] ?? null)
+            // A plugin's import_action hook may add its own hash types.
+            if (!is_array($row) || !is_string($row['hash'] ?? null) || !is_string($row['type'] ?? null) || preg_match('/\A[a-z0-9_]{1,64}\z/D', $row['type']) !== 1 || !is_string($row['name'] ?? null)
                 || !in_array($row['status'] ?? null, ImportPreview::STATUSES, true) || !is_int($row['met'] ?? null) || !is_int($row['unmet'] ?? null)
                 || !self::texts($row['differences'] ?? null) || !self::texts($row['orphans'] ?? null)) {
                 throw new \RuntimeException('The import preview reported an invalid result.');
             }
         }
         foreach ($files as $file) {
-            if (!is_array($file) || !is_string($file['name'] ?? null) || !self::texts($file['statuses'] ?? null)) {
+            $statuses = is_array($file) ? $file['statuses'] ?? null : null;
+            if (!is_array($file) || !is_string($file['name'] ?? null) || !self::texts($statuses)
+                || !is_array($statuses) || array_any($statuses, static fn(mixed $status): bool => !in_array($status, self::FILE_STATUSES[$kind->value], true))) {
                 throw new \RuntimeException('The import preview reported an invalid result.');
             }
         }
@@ -85,7 +114,6 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
         /** @var list<array{hash: string, type: string, name: string, status: string, met: int, unmet: int, differences: list<string>, orphans: list<string>}> $templates */
         /** @var list<array{name: string, statuses: list<string>}> $files */
         /** @var array{name: string, author: string, homepage: string, email: string, version: string, copyright: string, class: string}|null $package */
-        /** @var list<string> $messages */
         return new ImportPreview($templates, $files, $package, $messages);
     }
 
@@ -94,12 +122,11 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
     {
         $result = $this->run(['operation' => 'import', 'actor' => $actorId, 'kind' => $kind->value, 'path' => $path, 'options' => self::options($options), 'hashes' => $hashes, 'files' => $files]);
         $written = $result['files'] ?? null;
-        if (!is_bool($result['succeeded'] ?? null) || !self::texts($result['messages'] ?? null) || !is_array($written)
+        $messages = self::messages($result['messages'] ?? null);
+        if (!is_bool($result['succeeded'] ?? null) || $messages === null || !is_array($written)
             || array_filter($written, 'is_string') !== $written) {
             throw new \RuntimeException('The import reported an invalid result.');
         }
-        /** @var list<string> $messages */
-        $messages = $result['messages'];
         $status = [];
         foreach ($written as $name => $state) {
             $status[(string) $name] = $state;
@@ -164,6 +191,20 @@ final readonly class LegacyTemplateExchangeWorker implements TemplateExchangeWor
             'graph_width' => $options->graphWidth,
             'graph_height' => $options->graphHeight,
         ];
+    }
+
+    /**
+     * The English msgids of the raised message codes, or null for a malformed list.
+     *
+     * @return list<string>|null
+     */
+    private static function messages(mixed $codes): ?array
+    {
+        if (!is_array($codes) || !array_is_list($codes) || array_filter($codes, 'is_int') !== $codes) {
+            return null;
+        }
+
+        return array_values(array_unique(array_map(static fn(int $code): string => self::MESSAGES[$code] ?? self::UNKNOWN_MESSAGE, $codes)));
     }
 
     private static function texts(mixed $values, bool $allowEmpty = true): bool

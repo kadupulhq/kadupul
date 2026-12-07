@@ -23,6 +23,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class FilesystemImportStaging implements ImportStaging
 {
     private const string TOKEN = '/\A[0-9a-f]{32}\z/D';
+    private const string STAGED = 'upload';
+    private const string CLAIMED = 'claimed';
+    /** A claim outlives the worker's five-minute limit before the sweep may remove it. */
+    private const int CLAIM_GRACE_SECONDS = 600;
 
     public function __construct(
         #[Autowire('%kernel.project_dir%/var/import-staging')]
@@ -84,17 +88,55 @@ final readonly class FilesystemImportStaging implements ImportStaging
     }
 
     #[\Override]
-    public function discard(int $actorId, ImportKind $kind, string $token): void
+    public function claim(int $actorId, ImportKind $kind, string $token): ?string
     {
         $path = $this->path($actorId, $kind, $token);
-        if ($path !== null) {
-            @unlink($path);
+        if ($path === null) {
+            return null;
+        }
+        $claimed = $this->directory . '/' . self::name($actorId, $kind, $token, self::CLAIMED);
+        // rename() is atomic within the directory: a second claim finds no staged file.
+        if (!@rename($path, $claimed)) {
+            return null;
+        }
+        clearstatcache(true, $claimed);
+
+        return is_link($claimed) || !is_file($claimed) ? null : $claimed;
+    }
+
+    #[\Override]
+    public function release(int $actorId, ImportKind $kind, string $token): void
+    {
+        $claimed = $this->claimed($actorId, $kind, $token);
+        if ($claimed !== null) {
+            @rename($claimed, $this->directory . '/' . self::name($actorId, $kind, $token));
         }
     }
 
-    private static function name(int $actorId, ImportKind $kind, string $token): string
+    #[\Override]
+    public function discard(int $actorId, ImportKind $kind, string $token): void
     {
-        return sprintf('%s-%d-%s.upload', $kind->value, $actorId, $token);
+        foreach ([$this->path($actorId, $kind, $token), $this->claimed($actorId, $kind, $token)] as $path) {
+            if ($path !== null) {
+                @unlink($path);
+            }
+        }
+    }
+
+    private function claimed(int $actorId, ImportKind $kind, string $token): ?string
+    {
+        if ($actorId < 1 || preg_match(self::TOKEN, $token) !== 1 || !is_dir($this->directory) || is_link($this->directory)) {
+            return null;
+        }
+        $path = $this->directory . '/' . self::name($actorId, $kind, $token, self::CLAIMED);
+        clearstatcache(true, $path);
+
+        return is_link($path) || !is_file($path) ? null : $path;
+    }
+
+    private static function name(int $actorId, ImportKind $kind, string $token, string $state = self::STAGED): string
+    {
+        return sprintf('%s-%d-%s.%s', $kind->value, $actorId, $token, $state);
     }
 
     private function directory(): string
@@ -109,16 +151,17 @@ final readonly class FilesystemImportStaging implements ImportStaging
         return $this->directory;
     }
 
-    /** Removes this class's expired uploads; nothing else in the directory is touched. */
+    /** Removes this class's expired uploads and abandoned claims; nothing else in the directory is touched. */
     private function expire(string $directory): void
     {
-        $paths = glob($directory . '/*.upload');
+        $paths = glob($directory . '/*.{upload,claimed}', GLOB_BRACE);
         foreach ($paths === false ? [] : $paths as $path) {
-            if (preg_match('/\A(template|package)-[1-9][0-9]*-[0-9a-f]{32}\.upload\z/D', basename($path)) !== 1 || is_link($path) || !is_file($path)) {
+            if (preg_match('/\A(template|package)-[1-9][0-9]*-[0-9a-f]{32}\.(upload|claimed)\z/D', basename($path), $match) !== 1 || is_link($path) || !is_file($path)) {
                 continue;
             }
             $modified = filemtime($path);
-            if ($modified !== false && $modified < time() - $this->lifetime) {
+            $lifetime = $this->lifetime + ($match[2] === self::CLAIMED ? self::CLAIM_GRACE_SECONDS : 0);
+            if ($modified !== false && $modified < time() - $lifetime) {
                 @unlink($path);
             }
         }

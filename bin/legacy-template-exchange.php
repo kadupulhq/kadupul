@@ -41,13 +41,12 @@ function template_exchange_texts(mixed $values): array
 
 /**
  * The preview rows templates_import.php and package_import.php built from
- * import_xml_data()'s debug information, as plain text.
+ * import_xml_data()'s debug information, as plain text keyed by hash type.
  *
  * @return list<array<string, mixed>>
  */
-function template_exchange_rows(mixed $debug, mixed $typeNames): array
+function template_exchange_rows(mixed $debug): array
 {
-    $typeNames = is_array($typeNames) ? $typeNames : [];
     $rows = [];
     foreach (is_array($debug) ? $debug : [] as $type => $items) {
         if ($type === 'files' || !is_array($items)) {
@@ -66,7 +65,8 @@ function template_exchange_rows(mixed $debug, mixed $typeNames): array
             $hash = $item['hash'];
             $row = $rows[$hash] ?? [
                 'hash' => $hash,
-                'type' => template_exchange_text($typeNames[$type] ?? $type),
+                // The hash type key; the page names it in the reader's language.
+                'type' => (string) $type,
                 'name' => template_exchange_text($item['title'] ?? ''),
                 'status' => $status,
                 'met' => 0,
@@ -87,40 +87,61 @@ function template_exchange_rows(mixed $debug, mixed $typeNames): array
     return array_reverse(array_values($rows));
 }
 
-/** @return list<string> */
-function template_exchange_messages(mixed $codes, mixed $catalog): array
+/**
+ * The message codes lib/import.php and lib/export.php raised, in order; the
+ * page translates their texts, which this CLI process would render in the
+ * installation's default language.
+ *
+ * @return list<int>
+ */
+function template_exchange_codes(mixed $codes): array
 {
-    $texts = [];
+    $list = [];
     foreach (is_array($codes) ? $codes : [] as $code) {
-        if (is_array($catalog) && (is_int($code) || is_string($code)) && isset($catalog[$code]['message'])) {
-            $texts[] = template_exchange_text($catalog[$code]['message']);
+        if (is_int($code) || (is_string($code) && ctype_digit($code))) {
+            $list[] = (int) $code;
         }
     }
 
-    return array_values(array_unique($texts));
+    return array_values(array_unique($list));
+}
+
+/**
+ * The script and resource files a template preview found, as templates_import.php listed them.
+ *
+ * @return list<array{name: string, statuses: list<string>}>
+ */
+function template_exchange_found_files(mixed $debug): array
+{
+    $files = [];
+    foreach (is_array($debug) && is_array($debug['files'] ?? null) ? $debug['files'] : [] as $path => $status) {
+        $files[] = ['name' => (string) $path, 'statuses' => [in_array($status, ['found', 'notreadable'], true) ? $status : 'missing']];
+    }
+
+    return $files;
 }
 
 /**
  * The worker result of a template preview or import, as templates_import.php
  * decided it: an import succeeds only when import_xml_data() did not fail and
- * added no import message, so a file that only adds a message did not import,
+ * raised no import message, so a file that only adds a message did not import,
  * while one that leaves nothing to change still succeeds. A preview of a file
- * that does not read reports a message.
+ * that does not read reports the XML parse error.
  *
- * @param list<string> $texts
+ * @param list<int> $codes
  *
  * @return array<string, mixed>
  */
-function template_exchange_template_result(bool $preview, mixed $debug, array $texts, mixed $typeNames): array
+function template_exchange_template_result(bool $preview, mixed $debug, array $codes): array
 {
     if (!$preview) {
-        return ['succeeded' => $debug !== false && $texts === [], 'messages' => $texts, 'files' => []];
+        return ['succeeded' => $debug !== false && $codes === [], 'messages' => $codes, 'files' => []];
     }
-    if ($debug === false && $texts === []) {
-        $texts = ['The XML file could not be read.'];
+    if ($debug === false && $codes === []) {
+        $codes = [7];
     }
 
-    return ['templates' => $debug === false ? [] : template_exchange_rows($debug, $typeNames), 'files' => [], 'messages' => $texts];
+    return ['templates' => $debug === false ? [] : template_exchange_rows($debug), 'files' => template_exchange_found_files($debug), 'messages' => $codes];
 }
 
 /** @return array{int, bool} the profile id and whether data templates import as new, as both pages chose them */
@@ -188,8 +209,11 @@ try {
             throw new InvalidArgumentException('Invalid command');
         }
         $export_errors = 0;
+        $_SESSION['sess_messages'] = [];
         $xml = get_item_xml($command['type'], $command['id'], $command['dependencies']);
-        $result = ['xml' => is_string($xml) ? $xml : '', 'errors' => (int) $export_errors];
+        // lib/export.php reports details through raise_message(); the page shows them.
+        $raised = is_array($_SESSION['sess_messages'] ?? null) ? array_keys($_SESSION['sess_messages']) : [];
+        $result = ['xml' => is_string($xml) ? $xml : '', 'errors' => (int) $export_errors, 'messages' => template_exchange_codes($raised)];
         $status = 'ok';
     } elseif ($operation === 'diff') {
         if (!is_string($command['path']) || !is_string($command['file']) || $command['file'] === '' || strlen($command['file']) > 512) {
@@ -256,8 +280,7 @@ try {
             $xml = template_exchange_read($command['path'], 16 * 1024 * 1024);
             $debug = import_xml_data($xml, $asNew, $profile, $options['remove_orphans'], $options['replace_svalues'], $hashes);
             // $messages is lib's message catalog at this scope; keep the texts apart.
-            $texts = template_exchange_messages($import_messages, $messages);
-            $result = template_exchange_template_result($preview, $debug, $texts, $hash_type_names);
+            $result = template_exchange_template_result($preview, $debug, template_exchange_codes($import_messages));
         } else {
             $details = import_package_get_details($command['path']);
             if ($details === []) {
@@ -278,9 +301,11 @@ try {
                     $listed[] = ['name' => (string) $name, 'statuses' => array_values(array_map('trim', explode(',', (string) $state)))];
                 }
                 $result = [
-                    'templates' => is_array($data) ? template_exchange_rows($data[0] ?? [], $hash_type_names) : [],
+                    'templates' => is_array($data) ? template_exchange_rows($data[0] ?? []) : [],
                     'files' => $listed,
-                    'messages' => $data === false ? ['The package could not be previewed.'] : [],
+                    // As package_import.php, a preview reports messages only when it failed;
+                    // the page names the failure once, translated.
+                    'messages' => $data === false ? template_exchange_codes($import_messages) : [],
                     'package' => [
                         'name' => template_exchange_text($details['name'] ?? ''),
                         'author' => template_exchange_text($details['author'] ?? ''),
@@ -296,7 +321,7 @@ try {
                 foreach ($fileStatus as $name => $state) {
                     $written[(string) $name] = template_exchange_text($state);
                 }
-                $result = ['succeeded' => $data !== false, 'messages' => template_exchange_messages($import_messages, $messages), 'files' => $written];
+                $result = ['succeeded' => $data !== false, 'messages' => template_exchange_codes($import_messages), 'files' => $written];
             }
         }
         $status = 'ok';

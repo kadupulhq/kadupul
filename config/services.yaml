@@ -73,6 +73,9 @@ services:
         public: true
 
     Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration: ~
+    # One expanded-size limit for the Symfony verifier and lib/import.php.
+    Kadupul\Platform\Infrastructure\Package\PackageVerifier:
+        factory: ['@Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration', 'packageVerifier']
 
     Kadupul\Platform\Contract\LegacyConfiguration:
         alias: Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration
