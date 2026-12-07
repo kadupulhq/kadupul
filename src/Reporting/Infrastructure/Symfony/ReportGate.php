@@ -81,7 +81,18 @@ final readonly class ReportGate
     public function manageable(array $ids): array
     {
         $owners = $this->store->owners($ids);
-        return array_values(array_filter($ids, fn(int $id): bool => isset($owners[$id]) && $this->manages($owners[$id])));
+        $actor = $this->identity->authenticatedActor()?->id;
+        // KADUPUL_MANAGE_REPORT depends only on the actor's realms and whether
+        // the actor owns the report, so one decision per kind of owner covers
+        // the selection instead of one realm lookup per report.
+        $decisions = [];
+        return array_values(array_filter($ids, function (int $id) use ($owners, $actor, &$decisions): bool {
+            if (!isset($owners[$id])) {
+                return false;
+            }
+            $own = $owners[$id] === $actor;
+            return $decisions[$own ? 'own' : 'other'] ??= $this->manages($owners[$id]);
+        }));
     }
 
     public function refuse(int $status, string $message): Response

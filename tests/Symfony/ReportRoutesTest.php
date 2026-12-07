@@ -51,6 +51,8 @@ final class ReportRoutesTest extends TestCase
     private array $rejected = [];
     /** @var array<int, list<string>>|null item fields the actor may not see; null leaves every item visible */
     private ?array $hidden = null;
+    /** Calls to the report ownership check, each a set of realm queries in production. */
+    private int $manageChecks = 0;
     private int $own;
     private int $foreign;
 
@@ -73,7 +75,10 @@ final class ReportRoutesTest extends TestCase
         $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => $this->actor?->id === $actor && in_array($realm, $this->realms, true));
         $container->set(RealmAccessChecker::class, $realms);
         $resources = $this->createStub(ResourceAccess::class);
-        $resources->method('canManageReport')->willReturnCallback(fn(int $actor, int $owner): bool => in_array(21, $this->realms, true) || (in_array(22, $this->realms, true) && $actor === $owner));
+        $resources->method('canManageReport')->willReturnCallback(function (int $actor, int $owner): bool {
+            $this->manageChecks++;
+            return in_array(21, $this->realms, true) || (in_array(22, $this->realms, true) && $actor === $owner);
+        });
         $container->set(ResourceAccess::class, $resources);
         $container->set(ReportStore::class, new DbalReportStore($this->database));
         $container->set(DbalReportManagementCatalog::class, new DbalReportManagementCatalog($this->database));
@@ -153,6 +158,10 @@ final class ReportRoutesTest extends TestCase
         $this->actor = new Actor(self::USER, 'user');
         $this->realms = [22];
         self::assertSame(403, $this->get('/reports/admin/' . $this->own)->getStatusCode());
+        // As in include/auth.php, the Console admin realm (1) does not stand in for realm 21.
+        $this->realms = [1, 22];
+        self::assertSame(403, $this->get('/reports/admin')->getStatusCode());
+        self::assertSame(403, $this->get('/reports/admin/' . $this->own)->getStatusCode());
         self::assertSame([], $this->engineCalls);
         self::assertSame($before, $this->snapshot());
     }
@@ -202,6 +211,26 @@ final class ReportRoutesTest extends TestCase
         self::assertSame(['Renamed', (string) self::OTHER], [$this->column($this->foreign, 'name'), $this->column($this->foreign, 'user_id')]);
         self::assertSame(303, $this->post('/reports/admin/action/own', ['report_action' => ['selection' => (string) $this->foreign, '_token' => 'csrf-token']])->getStatusCode());
         self::assertSame((string) self::USER, $this->column($this->foreign, 'user_id'));
+    }
+
+    public function testABulkActionDecidesOwnershipOncePerKindOfOwner(): void
+    {
+        $ids = [];
+        for ($n = 0; $n < 1000; $n++) {
+            $ids[] = ReportSchema::report($this->database, $n % 3 === 0 ? self::USER : self::OTHER + $n, 'Bulk ' . $n, ['enabled' => 'on']);
+        }
+        $this->manageChecks = 0;
+        self::assertSame(303, $this->post('/reports/user/action/disable', ['report_action' => ['selection' => implode(',', $ids), '_token' => 'csrf-token']])->getStatusCode());
+        // One check for the actor's own reports and one for everyone else's, not one per report.
+        self::assertSame(2, $this->manageChecks);
+        self::assertSame(334, (int) $this->database->fetchOne("SELECT COUNT(*) FROM reports WHERE name LIKE 'Bulk %' AND enabled = ''"));
+        self::assertSame(666, (int) $this->database->fetchOne("SELECT COUNT(*) FROM reports WHERE name LIKE 'Bulk %' AND enabled = 'on'"));
+
+        $this->realms = [21];
+        $this->manageChecks = 0;
+        self::assertSame(303, $this->post('/reports/admin/action/disable', ['report_action' => ['selection' => implode(',', $ids), '_token' => 'csrf-token']])->getStatusCode());
+        self::assertLessThanOrEqual(2, $this->manageChecks);
+        self::assertSame(1000, (int) $this->database->fetchOne("SELECT COUNT(*) FROM reports WHERE name LIKE 'Bulk %' AND enabled = ''"));
     }
 
     public function testDetailsValidateCsrfInputAndTheOpenedRevision(): void
