@@ -3267,6 +3267,20 @@ Differences from legacy:
   an old settings form posted again answers 409 with
   `Cache-Control: private, no-store` without saving.
 
+### Plugin Management
+
+Plugin Management (`plugins.php`) is a set of Symfony routes and Twig templates
+under `/plugins`; `plugins.php` forwards there. The list and every action
+require console access and realm 101 through the reviewed
+`PluginManagementAccess` check before the request is read. Actions are POST
+forms with a CSRF token. They run in `bin/legacy-plugin-action.php`, which calls
+the same `lib/plugins.php` functions as the old page, so plugin hooks keep their
+names, arguments and order. Plugins still run in the same PHP process and are
+not isolated. The list runs in `bin/legacy-plugin-list.php`, which keeps the
+stored `sess_plugins_*` filters and the old-record cleanup. Routes, outcomes,
+differences, verification and rollback are in the
+[migration record](migrations/plugin-management.md).
+
 ## System Utilities diagnostic views
 
 The [ten instance browsing views](migrations/instance-catalogs-batch-10.md) add
