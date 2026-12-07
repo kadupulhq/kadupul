@@ -1317,8 +1317,8 @@ msgstr "Ağaç Kuralı Seçimi [değiştir: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul Sistem Bildirisi"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul Sistem Uyarısı"
 
@@ -3454,12 +3454,7 @@ msgstr "Bu Veri Sorgulama 0 satır döndürdü, belki de bu Veri Sorgulama işle
 msgid "You can run this Data Query in debug mode"
 msgstr "Bu Veri Sorgusunu hata ayıklama modunda çalıştırabilirsiniz"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "'%s' belge sayfasına yerel olarak ulaşılamadı."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "UYARI: Kadupul Sayfası:%s (Kullanıcı:%s) için Ölümcül Hata %d Oluştu!"
@@ -14819,11 +14814,6 @@ msgstr "Modern SSD tipi depolamayla, çoklu yazma ipliğine sahip olmak, yüksek
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Bu VDEF için faydalı bir isim."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "'%s' ID'li ve '%s' Başlıklı Harici Bağlantı geçersiz bir URL enjekte etmeye çalıştı ve engellendi!"
 
 #: links.php
 msgid "Apply Filter"

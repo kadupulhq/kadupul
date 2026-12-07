@@ -1316,8 +1316,8 @@ msgstr "Pemilihan Aturan Pohon [edit: %s]"
 msgid "Kadupul System Notice"
 msgstr "Pemberitahuan Sistem Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Peringatan Sistem Kadupul"
 
@@ -3432,12 +3432,7 @@ msgstr "Kueri Data ini mengembalikan 0 baris, mungkin terjadi masalah saat menja
 msgid "You can run this Data Query in debug mode"
 msgstr "Anda dapat menjalankan Kueri Data ini dalam mode debug"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Halaman dokumen '%s' tidak dapat dijangkau secara lokal."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "PERINGATAN: Halaman Kadupul:%s untuk Pengguna:%s Menghasilkan Kesalahan Fatal %d!"
@@ -14797,11 +14792,6 @@ msgstr "Dengan penyimpanan jenis SSD modern, memiliki beberapa utas tulis io men
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Nama yang berguna untuk VDEF ini."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ID Tautan Eksternal '%s' dengan Judul '%s' mencoba menyuntikkan URL yang tidak valid dan diblokir!"
 
 #: links.php
 msgid "Apply Filter"

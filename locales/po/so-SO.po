@@ -1316,8 +1316,8 @@ msgstr "Xulashada Xeerka Geedka [wax ka beddel: %s]"
 msgid "Kadupul System Notice"
 msgstr "Ogeysiiska Nidaamka Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Digniinta Nidaamka Kadupul"
 
@@ -3453,12 +3453,7 @@ msgstr "Weydiintan Xogta waxay soo celisay 0 saf, malaha waxaa jirtay dhibaato k
 msgid "You can run this Data Query in debug mode"
 msgstr "Waxaad ku socodsiin kartaa Weydiintan Xogta habka cilad-saarka"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Bogga dukumeentiga '%s' lagama gaari karin gudaha."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "DIGNIIN: Bogga Kadupul:%s ee Isticmaalaha:%s wuxuu soo saaray Khalad Halis ah %d!"
@@ -14818,11 +14813,6 @@ msgstr "Marka la isticmaalayo kaydinta casriga ah ee nooca SSD, haysashada dunta
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Magac waxtar leh oo loogu talagalay VDEF-kan."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Aqoonsiga Xiriiriyaha Dibadda '%s' ee leh Cinwaanka '%s' wuxuu isku dayay inuu geliyo URL aan sax ahayn waana la xiray!"
 
 #: links.php
 msgid "Apply Filter"

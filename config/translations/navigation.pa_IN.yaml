@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "ਇਸ ਪੁਰਾਣੇ ਫ਼ਾਰਮ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ। ਬਾਹਰੀ ਲਿੰਕ ਖੋਲ੍ਹੋ ਅਤੇ ਨਵਾਂ ਫ਼ਾਰਮ ਜਮ੍ਹਾਂ ਕਰੋ।"
 "Open External Links and use its current forms.": "ਬਾਹਰੀ ਲਿੰਕ ਖੋਲ੍ਹੋ ਅਤੇ ਇਸਦੇ ਮੌਜੂਦਾ ਫ਼ਾਰਮ ਵਰਤੋ।"
 "Unexpected fields were submitted.": "ਅਣਕਿਆਸੇ ਖੇਤਰ ਜਮ੍ਹਾਂ ਕੀਤੇ ਗਏ।"
+"Open the link again to view its page.": "ਇਸਦਾ ਪੰਨਾ ਵੇਖਣ ਲਈ ਲਿੰਕ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।"
+"The page could not be loaded. Reload before retrying.": "ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੀਲੋਡ ਕਰੋ।"
+"Page is not defined.  Therefore, it cannot be displayed.": "ਪੰਨਾ ਪਰਿਭਾਸ਼ਿਤ ਨਹੀਂ ਹੈ।  ਇਸ ਲਈ, ਇਸਨੂੰ ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ਸਿਰਲੇਖ '%id%' ਵਾਲੇ ਬਾਹਰੀ ਲਿੰਕ ID '%title%' ਨੇ ਅਵੈਧ URL ਪਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਅਤੇ ਇਸ ਨੂੰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ!"

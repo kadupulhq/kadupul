@@ -1316,8 +1316,8 @@ msgstr "ట్రీ నియమం ఎంపిక [సవరణ: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul సిస్టమ్ గమనిక"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul సిస్టమ్ హెచ్చరిక"
 
@@ -3453,12 +3453,7 @@ msgstr "ఈ డేటా క్వెరీ 0 వరుసలను తిరి
 msgid "You can run this Data Query in debug mode"
 msgstr "మీరు ఈ డేటా క్వెరీని డీబగ్ మోడ్‌లో అమలు చేయవచ్చు"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "పత్రం పేజీ '%s' ను స్థానికంగా చేరుకోలేకపోయాము."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "హెచ్చరిక: వినియోగదారు:%s కోసం Kadupul పేజీ:%s ప్రాణాంతక లోపం %d ను ఉత్పత్తి చేసింది!"
@@ -14818,11 +14813,6 @@ msgstr "ఆధునిక SSD రకం నిల్వతో, అధిక io 
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "ఈ VDEF కోసం ఉపయోగకరమైన పేరు."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "బాహ్య లింక్ ID '%s' (శీర్షిక: '%s') చెల్లని URL ను ఇంజెక్ట్ చేయడానికి ప్రయత్నించింది మరియు బ్లాక్ చేయబడింది!"
 
 #: links.php
 msgid "Apply Filter"

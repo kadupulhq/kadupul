@@ -1286,8 +1286,8 @@ msgstr "Criteris de selecció d'objectes"
 msgid "Tree Creation Criteria"
 msgstr "Criteris de creació d'arbres"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Advertència del sistema Kadupul"
 
@@ -3137,15 +3137,10 @@ msgstr "Fes que la selecció sigui per defecte"
 msgid "Set Default"
 msgstr "Estableix per defecte"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ADVERTÈNCIA: la pàgina %s de Kadupul per a l'usuari %s ha generat un error fatal %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "No s'ha pogut accedir localment a la pàgina de documentació «%s»."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "Un fus horari vàlid que coincideixi amb el de MySQL i el del sistema"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Un nom útil per a aquest VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "L'enllaç extern amb ID «%s» i títol «%s» ha intentat injectar un URL no vàlid i s'ha bloquejat!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

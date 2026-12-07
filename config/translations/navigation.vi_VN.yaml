@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Biểu mẫu kế thừa này đã hết hạn. Hãy mở Liên kết ngoài và gửi biểu mẫu mới."
 "Open External Links and use its current forms.": "Mở Liên kết ngoài và sử dụng các biểu mẫu hiện tại của nó."
 "Unexpected fields were submitted.": "Đã gửi các trường không mong muốn."
+"Open the link again to view its page.": "Mở lại liên kết để xem trang của nó."
+"The page could not be loaded. Reload before retrying.": "Không thể tải trang. Hãy tải lại trước khi thử lại."
+"Page is not defined.  Therefore, it cannot be displayed.": "Trang không được xác định. Do đó, nó không thể được hiển thị."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Liên kết ngoài ID '%id%' với Tiêu đề '%title%' đã cố chèn một URL không hợp lệ và bị chặn!"

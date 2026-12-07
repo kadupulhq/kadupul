@@ -1317,8 +1317,8 @@ msgstr "Επιλογή κανόνας δέντρου [επεξεργασία: %s
 msgid "Kadupul System Notice"
 msgstr "Ανακοίνωση συστήματος Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Προειδοποίηση συστήματος Kadupul"
 
@@ -3454,12 +3454,7 @@ msgstr "Αυτή η ερώτηση δεδομένων επέστρεψε 0 γρ�
 msgid "You can run this Data Query in debug mode"
 msgstr "Μπορείτε να εκτελέσετε αυτήν την ερώτηση δεδομένων στη λειτουργία εντοπισμού σφαλμάτων"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Δεν ήταν δυνατή η τοπική πρόσβαση στη σελίδα εγγράφου '%s'."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Σελίδα Kadupul:%s για χρήστη:%s Δημιουργήθηκε ένα θανατηφόρο σφάλμα %d!"
@@ -14819,11 +14814,6 @@ msgstr "Με τη σύγχρονη αποθήκευση τύπου SSD, η ύπ�
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Ένα χρήσιμο όνομα για αυτό το VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Ο εξωτερικός σύνδεσμος με ID '%s' και τίτλο '%s' επιχείρησε να εισαγάγει μη έγκυρο URL και αποκλείστηκε!"
 
 #: links.php
 msgid "Apply Filter"

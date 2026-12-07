@@ -1316,8 +1316,8 @@ msgstr "Boomreël-keuse [wysig: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul-stelselkennisgewing"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul-stelselwaarskuwing"
 
@@ -3453,12 +3453,7 @@ msgstr "Hierdie Datanavraag het 0 rye teruggegee, miskien was daar 'n probleem m
 msgid "You can run this Data Query in debug mode"
 msgstr "Jy kan hierdie Datanavraag in ontfoutmodus uitvoer"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Die dokumentbladsy '%s' kon nie plaaslik bereik word nie."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "WAARSKUWING: Kadupul-bladsy:%s vir Gebruiker:%s het 'n Fatale Fout %d gegenereer!"
@@ -14818,11 +14813,6 @@ msgstr "Met moderne SSD-tipe berging is dit voordelig om veelvuldige skryf-io-dr
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "'n Nuttige naam vir hierdie VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Eksterne skakel-ID '%s' met titel '%s' het probeer om 'n ongeldige URL in te spuit en is geblokkeer!"
 
 #: links.php
 msgid "Apply Filter"

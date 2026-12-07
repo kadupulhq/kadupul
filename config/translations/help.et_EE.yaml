@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "Tõrgete otsing puuduvate andmete korral"
 "Not available locally.": "Kohapeal pole saadaval."
 "Back to console": "Tagasi konsooli"
+"Open Help to view the documentation.": "Dokumentatsiooni vaatamiseks avage Abi."
+"Invalid help request.": "Vigane abipäring."
+"The document page '%page%' could not be reached locally.": "Dokumendilehte '%page%' ei õnnestunud kohalikult kätte saada."

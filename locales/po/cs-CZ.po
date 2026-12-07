@@ -1286,8 +1286,8 @@ msgstr "Kritéria výběru objektů"
 msgid "Tree Creation Criteria"
 msgstr "Kritéria vytváření stromu"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Systémové varování Kadupul"
 
@@ -3154,15 +3154,10 @@ msgstr "Nastavit výběr jako výchozí"
 msgid "Set Default"
 msgstr "Nastavit jako výchozí"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "VAROVÁNÍ: Stránka Kadupul:%s pro uživatele:%s způsobila fatální chybu %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Stránku dokumentace '%s' se nepodařilo lokálně zpřístupnit."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14499,11 +14494,6 @@ msgstr "Platné časové pásmo, které odpovídá MySQL a systému"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Užitečný název tohoto VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Externí odkaz s ID '%s' a názvem '%s' se pokusil vložit neplatnou URL a byl zablokován!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

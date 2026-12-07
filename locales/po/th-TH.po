@@ -1316,8 +1316,8 @@ msgstr "การเลือกกฎ Tree [แก้ไข: %s]"
 msgid "Kadupul System Notice"
 msgstr "ประกาศระบบ Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "คำเตือนระบบ Kadupul"
 
@@ -3432,12 +3432,7 @@ msgstr "Data Query นี้ส่งคืน 0 แถว อาจเกิด
 msgid "You can run this Data Query in debug mode"
 msgstr "คุณสามารถรัน Data Query นี้ในโหมดดีบักได้"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "ไม่สามารถเข้าถึงหน้าเอกสาร '%s' ในเครื่องได้"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "คำเตือน: หน้า Kadupul:%s สำหรับผู้ใช้:%s เกิดข้อผิดพลาดร้ายแรง %d!"
@@ -14797,11 +14792,6 @@ msgstr "ด้วยพื้นที่จัดเก็บข้อมูล
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "ชื่อที่มีประโยชน์สำหรับ VDEF นี้"
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ลิงก์ภายนอก ID '%s' ชื่อเรื่อง '%s' พยายามแทรก URL ที่ไม่ถูกต้องและถูกบล็อกแล้ว!"
 
 #: links.php
 msgid "Apply Filter"

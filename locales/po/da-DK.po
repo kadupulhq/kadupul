@@ -1286,8 +1286,8 @@ msgstr "Kriterier for objektvalg"
 msgid "Tree Creation Criteria"
 msgstr "Kriterier for træoprettelse"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul-systemadvarsel"
 
@@ -3137,15 +3137,10 @@ msgstr "Gør valget til standard"
 msgid "Set Default"
 msgstr "Angiv som standard"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ADVARSEL: Kadupul-siden %s for brugeren %s genererede en fatal fejl %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Dokumentationssiden '%s' kunne ikke nås lokalt."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "En gyldig tidszone, der matcher MySQL og systemet"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Et nyttigt navn til denne VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Eksternt link-ID '%s' med titlen '%s' forsøgte at indsætte en ugyldig URL og blev blokeret!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

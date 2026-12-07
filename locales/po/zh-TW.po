@@ -1317,8 +1317,8 @@ msgstr "樹狀目錄規則選取 [編輯：%s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul 系統通知"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul 系統警告"
 
@@ -3433,12 +3433,7 @@ msgstr "此資料查詢傳回 0 列，執行此資料查詢時可能發生問題
 msgid "You can run this Data Query in debug mode"
 msgstr "您可以在偵錯模式下執行此資料查詢"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "在本機無法連繫文件頁面「%s」。"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告：Kadupul 頁面：%s（使用者：%s）產生了嚴重錯誤 %d！"
@@ -14798,11 +14793,6 @@ msgstr "在現代 SSD 類型的儲存裝置上，擁有多個寫入 I/O 執行�
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "此 VDEF 的實用名稱。"
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "外部連結 ID '%s'（標題 '%s'）嘗試注入無效的 URL，已被封鎖！"
 
 #: links.php
 msgid "Apply Filter"

@@ -1317,8 +1317,8 @@ msgstr "בחירת כלל עץ [עריכה: %s]"
 msgid "Kadupul System Notice"
 msgstr "הודעת מערכת של Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "אזהרת מערכת Kadupul"
 
@@ -3496,12 +3496,7 @@ msgstr "שאילתת נתונים זו החזירה 0 שורות, אולי הי�
 msgid "You can run this Data Query in debug mode"
 msgstr "ניתן להפעיל את שאילתת הנתונים במצב איתור הבאגים"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "לא ניתן היה להגיע מקומית לדף התיעוד '%s'."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "אזהרה: דף Kadupul:%s עבור משתמש:%s יצר שגיאה קריטית %d!"
@@ -14861,11 +14856,6 @@ msgstr "עם אחסון מסוג SSD מודרני, בעל מספר רב של ח�
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "שם שימושי עבור VDEF זה."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "מזהה קישור חיצוני '%s' עם הכותרת '%s' ניסה להזריק URL לא חוקי ונחסם!"
 
 #: links.php
 msgid "Apply Filter"

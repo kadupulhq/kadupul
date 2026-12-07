@@ -1286,8 +1286,8 @@ msgstr "Objektumkiválasztási feltételek"
 msgid "Tree Creation Criteria"
 msgstr "Famegalkotási feltételek"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul rendszerfigyelmeztetés"
 
@@ -3137,15 +3137,10 @@ msgstr "Kijelölés alapértelmezetté tétele"
 msgid "Set Default"
 msgstr "Alapértelmezés beállítása"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "FIGYELMEZTETÉS: A(z) %s Kadupul oldal súlyos hibát okozott a következő felhasználónál: %s (%d)!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "A(z) „%s” dokumentumoldal helyben nem érhető el."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "Érvényes időzóna, amely megegyezik a MySQL és a rendszer időzóná
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Hasznos név ehhez a VDEF-hez."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "A(z) '%s' azonosítójú külső hivatkozás a(z) '%s' címmel érvénytelen URL beszúrását kísérelte meg, és le lett tiltva!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

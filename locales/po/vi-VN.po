@@ -1317,8 +1317,8 @@ msgstr "Lựa chọn quy tắc cây [chỉnh sửa: %s]"
 msgid "Kadupul System Notice"
 msgstr "Tiện ích hệ thống Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Cảnh báo hệ thống Kadupul"
 
@@ -3433,12 +3433,7 @@ msgstr "Truy vấn dữ liệu này trả về 0 hàng, có lẽ đã xảy ra s
 msgid "You can run this Data Query in debug mode"
 msgstr "Bạn có thể chạy Truy vấn dữ liệu này trong chế độ gỡ lỗi"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Không thể truy cập cục bộ trang tài liệu '%s'."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "CẢNH BÁO: Trang Kadupul:%s cho Người dùng:%s Đã tạo ra Lỗi Nghiêm trọng %d!"
@@ -14798,11 +14793,6 @@ msgstr "Với lưu trữ loại SSD hiện đại, việc có nhiều luồng io
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Một tên hữu ích cho VDEF này."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Liên kết ngoài ID '%s' với Tiêu đề '%s' đã cố chèn một URL không hợp lệ và bị chặn!"
 
 #: links.php
 msgid "Apply Filter"

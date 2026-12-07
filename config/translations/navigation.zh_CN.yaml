@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "此旧版表单已过期。请打开外部链接页面并提交新表单。"
 "Open External Links and use its current forms.": "打开外部链接页面并使用其当前表单。"
 "Unexpected fields were submitted.": "提交了意外的字段。"
+"Open the link again to view its page.": "请再次打开链接以查看其页面。"
+"The page could not be loaded. Reload before retrying.": "无法加载页面。请重新加载后再试。"
+"Page is not defined.  Therefore, it cannot be displayed.": "页面未定义。因此，它无法显示。"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "外部链接 ID '%id%'（标题为 '%title%'）尝试注入无效 URL 并已被阻止！"

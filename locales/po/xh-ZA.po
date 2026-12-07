@@ -1316,8 +1316,8 @@ msgstr "Ukhetho lomgaqo womthi [hlela: %s]"
 msgid "Kadupul System Notice"
 msgstr "Isaziso seNkqubo ye-Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Isilumkiso seNkqubo ye-Kadupul"
 
@@ -3453,12 +3453,7 @@ msgstr "Lo Mbuzo weDatha ubuyise imiqolo eyi-0, mhlawumbi bekukho ingxaki ekuqhu
 msgid "You can run this Data Query in debug mode"
 msgstr "Ungaqhuba lo Mbuzo weDatha kwimowudi ye-debug"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Iphepha loxwebhu '%s' alikwazanga kufikelelwa ekuhlaleni."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ISILUMKISO: Iphepha le-Kadupul:%s loMsebenzisi:%s livelise iMposiso eBulalayo %d!"
@@ -14818,11 +14813,6 @@ msgstr "Ngogcinelo lohlobo lwe-SSD lwanamhlanje, ukuba nee-write io thread ezini
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Igama eliluncedo lale VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "I-ID yeKhonkco laNgaphandle '%s' eneSihloko '%s' izame ukutofa i-URL engasebenziyo kwaye yavalwa!"
 
 #: links.php
 msgid "Apply Filter"

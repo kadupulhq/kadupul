@@ -1294,8 +1294,8 @@ msgstr ""
 msgid "Tree Creation Criteria"
 msgstr ""
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr ""
 
@@ -3145,14 +3145,9 @@ msgstr ""
 msgid "Set Default"
 msgstr ""
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr ""
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
 msgstr ""
 
 #: host_templates.php
@@ -14489,11 +14484,6 @@ msgstr ""
 
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
-msgstr ""
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
 msgstr ""
 
 #: logout.php

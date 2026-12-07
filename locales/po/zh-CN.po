@@ -1317,8 +1317,8 @@ msgstr "树规则选择 [编辑: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul 系统工具"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul 系统警告"
 
@@ -3433,12 +3433,7 @@ msgstr "这个数据查询返回了0行,也许执行这个数据查询有问题.
 msgid "You can run this Data Query in debug mode"
 msgstr "您可以在调试模式下运行此数据查询"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "无法在本地访问文档页面 '%s'。"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告：Kadupul 页面：%s（用户：%s）生成了致命错误 %d！"
@@ -14798,11 +14793,6 @@ msgstr "采用现代SSD类型的存储器,具有多个写入IO线程对于具有
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "VDEF 的名称."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "外部链接 ID '%s'（标题为 '%s'）尝试注入无效 URL 并已被阻止！"
 
 #: links.php
 msgid "Apply Filter"

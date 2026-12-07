@@ -1286,8 +1286,8 @@ msgstr "Pamantayan sa Pagpili ng Object"
 msgid "Tree Creation Criteria"
 msgstr "Pamantayan sa Paglikha ng Tree"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Babala sa Kadupul System"
 
@@ -3137,15 +3137,10 @@ msgstr "Gawing default ang napili"
 msgid "Set Default"
 msgstr "Itakda bilang Default"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "BABALA: Ang Kadupul Page:%s para sa User:%s ay nagdulot ng Fatal Error %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Hindi maabot nang lokal ang document page na '%s'."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "Isang wastong timezone na tumutugma sa MySQL at sa sistema"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Isang kapaki-pakinabang na pangalan para sa VDEF na ito."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Sinubukan ng External Link ID '%s' na may Pamagat na '%s' na magpasok ng di-wastong URL at hinarang ito!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

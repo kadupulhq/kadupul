@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Dit verouderde formulier is verlopen. Open Externe links en dien een nieuw formulier in."
 "Open External Links and use its current forms.": "Open Externe links en gebruik de huidige formulieren."
 "Unexpected fields were submitted.": "Er zijn onverwachte velden verzonden."
+"Open the link again to view its page.": "Open de link opnieuw om de pagina te bekijken."
+"The page could not be loaded. Reload before retrying.": "De pagina kon niet worden geladen. Laad opnieuw voordat u het opnieuw probeert."
+"Page is not defined.  Therefore, it cannot be displayed.": "Pagina is niet gedefinieerd. Daarom kan het niet worden weergegeven."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externe link-ID '%id%' met titel '%title%' probeerde een ongeldige URL te injecteren en is geblokkeerd!"

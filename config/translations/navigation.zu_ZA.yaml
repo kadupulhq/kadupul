@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Leli fomu lendabuko liphelelwe yisikhathi. Vula Izixhumanisi Zangaphandle bese uthumela ifomu elisha."
 "Open External Links and use its current forms.": "Vula Izixhumanisi Zangaphandle futhi usebenzise amafomu azo amanje."
 "Unexpected fields were submitted.": "Kuthunyelwe izinkambu ezingalindelekile."
+"Open the link again to view its page.": "Vula isixhumanisi futhi ukuze ubone ikhasi laso."
+"The page could not be loaded. Reload before retrying.": "Ikhasi alikwazanga ukulayishwa. Layisha kabusha ngaphambi kokuzama futhi."
+"Page is not defined.  Therefore, it cannot be displayed.": "Ikhasi alichaziwe. Ngakho-ke, alikwazi ukuboniswa."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "I-ID Yesixhumanisi Sangaphandle '%id%' enesihloko esithi '%title%' izame ukufaka i-URL engavumelekile futhi yavinjelwa!"

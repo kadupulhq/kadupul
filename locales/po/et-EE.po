@@ -1286,8 +1286,8 @@ msgstr "Objektide valikukriteeriumid"
 msgid "Tree Creation Criteria"
 msgstr "Puu loomise kriteeriumid"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul'i süsteemihoiatus"
 
@@ -3137,15 +3137,10 @@ msgstr "Määra valik vaikeväärtuseks"
 msgid "Set Default"
 msgstr "Määra vaikeväärtuseks"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "HOIATUS: Kadupul'i leht %s kasutajale %s tekitas fataalse vea %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Dokumendilehte '%s' ei õnnestunud kohalikult kätte saada."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "Kehtiv ajavöönd, mis ühtib MySQL-i ja süsteemiga"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Selle VDEF-i kasulik nimi."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Välise lingi ID '%s' pealkirjaga '%s' üritas lisada kehtetu URL-i ja blokeeriti!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

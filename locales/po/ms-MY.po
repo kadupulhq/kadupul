@@ -1286,8 +1286,8 @@ msgstr "Kriteria Pemilihan Objek"
 msgid "Tree Creation Criteria"
 msgstr "Kriteria Penciptaan Pokok"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Amaran Sistem Kadupul"
 
@@ -3120,15 +3120,10 @@ msgstr "Jadikan pilihan sebagai lalai"
 msgid "Set Default"
 msgstr "Tetapkan Lalai"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "AMARAN: Halaman Kadupul:%s untuk Pengguna:%s Menjana Ralat Maut %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Halaman dokumen '%s' tidak dapat dicapai secara setempat."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14465,11 +14460,6 @@ msgstr "Zon waktu sah yang sepadan dengan MySQL dan sistem"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Nama yang berguna untuk VDEF ini."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Pautan Luaran ID '%s' dengan Tajuk '%s' cuba menyuntik URL tidak sah dan telah disekat!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

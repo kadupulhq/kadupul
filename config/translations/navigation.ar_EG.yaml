@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "انتهت صلاحية هذا النموذج القديم. افتح الروابط الخارجية وأرسل نموذجاً جديداً."
 "Open External Links and use its current forms.": "افتح الروابط الخارجية واستخدم نماذجها الحالية."
 "Unexpected fields were submitted.": "تم إرسال حقول غير متوقعة."
+"Open the link again to view its page.": "افتح الرابط مرة أخرى لعرض صفحته."
+"The page could not be loaded. Reload before retrying.": "تعذر تحميل الصفحة. أعد التحميل قبل المحاولة مرة أخرى."
+"Page is not defined.  Therefore, it cannot be displayed.": "الصفحة غير معرّفة. لذلك، لا يمكن عرضها."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "حاول معرّف الرابط الخارجي '%id%' بعنوان '%title%' حقن URL غير صالح وتم حظره!"

@@ -1286,8 +1286,8 @@ msgstr "Objektų atrankos kriterijai"
 msgid "Tree Creation Criteria"
 msgstr "Medžio kūrimo kriterijai"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul sistemos įspėjimas"
 
@@ -3154,15 +3154,10 @@ msgstr "Padaryti pasirinkimą numatytuoju"
 msgid "Set Default"
 msgstr "Nustatyti kaip numatytąjį"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ĮSPĖJIMAS: Kadupul puslapis: %s naudotojui: %s sukėlė lemtingą klaidą %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Dokumento puslapio „%s“ nepavyko pasiekti lokaliai."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14499,11 +14494,6 @@ msgstr "Tinkama laiko juosta, atitinkanti MySQL ir sistemą"
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Naudingas šio VDEF pavadinimas."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Išorinė nuoroda, ID „%s“, pavadinimu „%s“, bandė įterpti neteisingą URL ir buvo užblokuota!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

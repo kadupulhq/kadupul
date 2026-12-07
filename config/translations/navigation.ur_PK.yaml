@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "یہ پرانا فارم زائد المیعاد ہو چکا ہے۔ بیرونی لنکس کھولیں اور نیا فارم جمع کروائیں۔"
 "Open External Links and use its current forms.": "بیرونی لنکس کھولیں اور اس کے موجودہ فارمز استعمال کریں۔"
 "Unexpected fields were submitted.": "غیر متوقع فیلڈز جمع کروائی گئیں۔"
+"Open the link again to view its page.": "اس کا صفحہ دیکھنے کے لیے لنک دوبارہ کھولیں۔"
+"The page could not be loaded. Reload before retrying.": "صفحہ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کرنے سے پہلے ری لوڈ کریں۔"
+"Page is not defined.  Therefore, it cannot be displayed.": "صفحہ متعین نہیں ہے۔ اس لیے، اسے دکھایا نہیں جا سکتا۔"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "بیرونی لنک ID '%id%' (عنوان '%title%') نے ایک غلط URL انجیکٹ کرنے کی کوشش کی اور اسے بلاک کر دیا گیا!"

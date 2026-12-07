@@ -1314,8 +1314,8 @@ msgstr "ツリールール選択[編集：%s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul システム通知情報"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul システム警告"
 
@@ -3430,12 +3430,7 @@ msgstr "このデータクエリは0行を返しました。おそらくこの�
 msgid "You can run this Data Query in debug mode"
 msgstr "このデータクエリはデバッグモードで実行できます"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "ドキュメントページ '%s' にローカルで到達できませんでした。"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告: Kadupulページ:%s (ユーザー:%s) で致命的なエラー %d が発生しました！"
@@ -14795,11 +14790,6 @@ msgstr "最新のSSDタイプのストレージでは、複数の書き込みス
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "このVDEFの便利な名前。"
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "外部リンク ID '%s'（タイトル '%s'）が無効な URL を挿入しようとしたためブロックされました！"
 
 #: links.php
 msgid "Apply Filter"

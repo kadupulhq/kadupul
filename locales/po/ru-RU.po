@@ -1314,8 +1314,8 @@ msgstr "Дерево Выбор Правил [Редактировать: %s]"
 msgid "Kadupul System Notice"
 msgstr "Системное уведомление Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Система предупреждения Kadupul"
 
@@ -3472,12 +3472,7 @@ msgstr "Этот запрос данных возвращает 0 строк, в
 msgid "You can run this Data Query in debug mode"
 msgstr "Вы можете запустить этот запрос данных в режиме отладки"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Не удалось локально открыть страницу документации '%s'."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ПРЕДУПРЕЖДЕНИЕ: Страница Kadupul:%s для пользователя:%s вызвала критическую ошибку %d!"
@@ -14865,11 +14860,6 @@ msgstr "Благодаря современным SSD-накопителям, в
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Полезное название для этой VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Внешняя ссылка с ID '%s' и заголовком '%s' попыталась внедрить недопустимый URL и была заблокирована!"
 
 #: links.php
 msgid "Apply Filter"

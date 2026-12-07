@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Acest formular vechi a expirat. Deschideți Legături externe și trimiteți un formular nou."
 "Open External Links and use its current forms.": "Deschideți Legături externe și folosiți formularele sale actuale."
 "Unexpected fields were submitted.": "Au fost trimise câmpuri neașteptate."
+"Open the link again to view its page.": "Deschideți din nou linkul pentru a vedea pagina acestuia."
+"The page could not be loaded. Reload before retrying.": "Pagina nu a putut fi încărcată. Reîncărcați înainte de a încerca din nou."
+"Page is not defined.  Therefore, it cannot be displayed.": "Pagina nu este definită.  Prin urmare, nu poate fi afișată."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Linkul extern cu ID-ul '%id%' și titlul '%title%' a încercat să injecteze o adresă URL nevalidă și a fost blocat!"

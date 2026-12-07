@@ -1316,8 +1316,8 @@ msgstr "تحديد قاعدة الشجرة [تعديل: %s]"
 msgid "Kadupul System Notice"
 msgstr "إشعار نظام Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "تحذير نظام Kadupul"
 
@@ -3537,12 +3537,7 @@ msgstr "أرجع استعلام المعطيات هذا 0 صفوف، ربما ح
 msgid "You can run this Data Query in debug mode"
 msgstr "يمكنك تشغيل استعلام المعطيات هذا في وضع التصحيح"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "تعذر الوصول إلى صفحة المستند '%s' محليًا."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "تحذير: صفحة Kadupul:%s للمستخدم:%s ولّدت خطأً فادحًا %d!"
@@ -14902,11 +14897,6 @@ msgstr "مع وسائل التخزين الحديثة من نوع SSD، يُعد
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "اسم مفيد لهذا VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "حاول معرّف الرابط الخارجي '%s' بعنوان '%s' حقن URL غير صالح وتم حظره!"
 
 #: links.php
 msgid "Apply Filter"

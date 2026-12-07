@@ -1316,8 +1316,8 @@ msgstr "Zaɓin Ƙa'idar Bishiya [gyara: %s]"
 msgid "Kadupul System Notice"
 msgstr "Sanarwar Tsarin Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Gargaɗin Tsarin Kadupul"
 
@@ -3453,12 +3453,7 @@ msgstr "Wannan Tambayar Bayanai ta dawo da layuka 0, watakila akwai matsala waje
 msgid "You can run this Data Query in debug mode"
 msgstr "Za ka iya gudanar da wannan Tambayar Bayanai a yanayin debug"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Ba a iya samun shafin takardu '%s' a cikin gida ba."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "GARGAƊI: Shafin Kadupul:%s don Mai Amfani:%s Ya Haifar da Mummunan Kuskure %d!"
@@ -14818,11 +14813,6 @@ msgstr "Tare da ajiyar nau'in SSD na zamani, samun zaren aiki na rubuta io da ya
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Suna mai amfani don wannan VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ID na Hanyar Haɗi ta Waje '%s' mai Taken '%s' ya yi ƙoƙarin shigar da URL mara inganci kuma an toshe shi!"
 
 #: links.php
 msgid "Apply Filter"

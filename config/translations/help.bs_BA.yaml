@@ -14,3 +14,6 @@ Plugins: Dodaci
 'Troubleshoot missing data': 'Otklanjanje problema s nedostajućim podacima'
 'Not available locally.': 'Nije dostupno lokalno.'
 'Back to console': 'Natrag na konzolu'
+"Open Help to view the documentation.": "Otvorite Pomoć da vidite dokumentaciju."
+"Invalid help request.": "Nevažeći zahtjev za pomoć."
+"The document page '%page%' could not be reached locally.": "Dokumentacijska stranica '%page%' nije dostupna lokalno."

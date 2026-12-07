@@ -1316,8 +1316,8 @@ msgstr "የዛፍ ደንብ ምርጫ [አርትዕ: %s]"
 msgid "Kadupul System Notice"
 msgstr "የKadupul ስርዓት ማሳሰቢያ"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "የKadupul ስርዓት ማስጠንቀቂያ"
 
@@ -3453,12 +3453,7 @@ msgstr "ይህ የውሂብ መጠይቅ 0 ረድፎችን መልሷል፣ ም�
 msgid "You can run this Data Query in debug mode"
 msgstr "ይህን የውሂብ መጠይቅ በማረም ሁነታ ማሄድ ይችላሉ"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "የሰነድ ገጹ '%s' በአካባቢው ሊደረስበት አልቻለም።"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ማስጠንቀቂያ: የKadupul ገጽ:%s ለተጠቃሚ:%s ከባድ ስህተት %d ፈጥሯል!"
@@ -14818,11 +14813,6 @@ msgstr "በዘመናዊ የSSD ዓይነት ማከማቻ፣ ብዙ የመጻፍ 
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "ለዚህ VDEF ጠቃሚ ስም።"
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ውጫዊ አገናኝ መታወቂያ '%s' ርዕስ '%s' ያለው ልክ ያልሆነ URL ለማስገባት ሞክሯል እና ታግዷል!"
 
 #: links.php
 msgid "Apply Filter"

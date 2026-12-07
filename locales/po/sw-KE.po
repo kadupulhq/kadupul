@@ -1316,8 +1316,8 @@ msgstr "Uchaguzi wa Kanuni ya Mti [hariri: %s]"
 msgid "Kadupul System Notice"
 msgstr "Ilani ya Mfumo wa Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Onyo la Mfumo wa Kadupul"
 
@@ -3453,12 +3453,7 @@ msgstr "Hoja hii ya Data ilirudisha safu 0, labda kulikuwa na tatizo la kutekele
 msgid "You can run this Data Query in debug mode"
 msgstr "Unaweza kuendesha Hoja hii ya Data katika hali ya utatuzi"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Ukurasa wa hati '%s' haukuweza kufikiwa ndani ya mfumo."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ONYO: Ukurasa wa Kadupul:%s kwa Mtumiaji:%s Ulizalisha Hitilafu Mbaya %d!"
@@ -14818,11 +14813,6 @@ msgstr "Kwa hifadhi za kisasa za aina ya SSD, kuwa na nyuzi nyingi za kuandika z
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Jina muhimu kwa VDEF hii."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Kiungo cha Nje ID '%s' chenye Kichwa '%s' kilijaribu kuingiza URL batili na kikazuiwa!"
 
 #: links.php
 msgid "Apply Filter"

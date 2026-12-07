@@ -1314,8 +1314,8 @@ msgstr "Избор на дърво правило [редактиране: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul System Utilities"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Системно предупреждение на Kadupul"
 
@@ -3451,12 +3451,7 @@ msgstr "Този заявка за данни върна 0 реда, може б
 msgid "You can run this Data Query in debug mode"
 msgstr "Можете да изпълните тази заявка за данни в режим за отстраняване на грешки"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Страницата от документа '%s' не можа да бъде достигната локално."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ПРЕДУПРЕЖДЕНИЕ: Страница на Kadupul:%s за потребител:%s генерира фатална грешка %d!"
@@ -14816,11 +14811,6 @@ msgstr "Със съвременното съхранение на SSD тип, п
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Полезно име за този VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Външна връзка с ID '%s' и заглавие '%s' се опита да инжектира невалиден URL и беше блокирана!"
 
 #: links.php
 msgid "Apply Filter"

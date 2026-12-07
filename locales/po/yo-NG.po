@@ -1316,8 +1316,8 @@ msgstr "Ìyàn Òfin Igi [ṣàtúnṣe: %s]"
 msgid "Kadupul System Notice"
 msgstr "Àkíyèsí Ètò Kadupul"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Ìkìlọ̀ Ètò Kadupul"
 
@@ -3432,12 +3432,7 @@ msgstr "Ìbéèrè Dátà yìí dá ìlà 0 padà, bóyá ìṣòro kan wáyé n
 msgid "You can run this Data Query in debug mode"
 msgstr "O lè ṣiṣẹ́ Ìbéèrè Dátà yìí ní ipò debug"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "A kò lè dé ojú-òpó ìwé '%s' ní àdúgbò."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ÌKÌLỌ̀: Ojú-òpó Kadupul:%s fún Olùlò:%s Ṣẹ̀dá Àṣìṣe Pàtàkì %d!"
@@ -14797,11 +14792,6 @@ msgstr "Pẹ̀lú ìpamọ́ irú SSD òde òní, níní ọ̀pọ̀lọpọ̀ o
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Orúkọ tó wúlò fún VDEF yìí."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ID Ìjápọ̀ Ìta '%s' pẹ̀lú Àkọlé '%s' gbìyànjú láti fi URL tí kò tọ́ sínú a sì dínà rẹ̀!"
 
 #: links.php
 msgid "Apply Filter"

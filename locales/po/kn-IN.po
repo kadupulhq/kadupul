@@ -1286,8 +1286,8 @@ msgstr "ವಸ್ತು ಆಯ್ಕೆ ಮಾನದಂಡ"
 msgid "Tree Creation Criteria"
 msgstr "ಟ್ರೀ ರಚನೆ ಮಾನದಂಡ"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul ಸಿಸ್ಟಮ್ ಎಚ್ಚರಿಕೆ"
 
@@ -3137,15 +3137,10 @@ msgstr "ಆಯ್ಕೆಯನ್ನು ಡೀಫಾಲ್ಟ್ ಮಾಡಿ"
 msgid "Set Default"
 msgstr "ಡೀಫಾಲ್ಟ್ ಹೊಂದಿಸಿ"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ಎಚ್ಚರಿಕೆ: ಬಳಕೆದಾರ:%s ಗಾಗಿ Kadupul ಪುಟ:%s ಮಾರಣಾಂತಿಕ ದೋಷ %d ಉಂಟುಮಾಡಿದೆ!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "ಡಾಕ್ಯುಮೆಂಟ್ ಪುಟ '%s' ಅನ್ನು ಸ್ಥಳೀಯವಾಗಿ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "MySQL ಮತ್ತು ಸಿಸ್ಟಮ್‌ಗೆ ಹೊಂದುವ 
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "ಈ VDEF ಗೆ ಉಪಯುಕ್ತ ಹೆಸರು."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "ಬಾಹ್ಯ ಲಿಂಕ್ ID '%s' ಶೀರ್ಷಿಕೆ '%s' ಅಮಾನ್ಯ URL ಅನ್ನು ಸೇರಿಸಲು ಪ್ರಯತ್ನಿಸಿದೆ ಮತ್ತು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

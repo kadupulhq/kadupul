@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "ይህ የቆየ ቅጽ ጊዜው አልፎበታል። ውጫዊ አገናኞችን ይክፈቱ እና አዲስ ቅጽ ያስገቡ።"
 "Open External Links and use its current forms.": "ውጫዊ አገናኞችን ክፈት እና የአሁኑን ቅጾቹን ተጠቀም።"
 "Unexpected fields were submitted.": "ያልተጠበቁ መስኮች ገብተዋል።"
+"Open the link again to view its page.": "ገጹን ለማየት አገናኙን እንደገና ይክፈቱ።"
+"The page could not be loaded. Reload before retrying.": "ገጹ ሊጫን አልቻለም። እንደገና ከመሞከርዎ በፊት ዳግም ይጫኑ።"
+"Page is not defined.  Therefore, it cannot be displayed.": "ገጹ አልተገለጸም። ስለዚህ ሊታይ አይችልም።"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ውጫዊ አገናኝ መታወቂያ '%id%' ርዕስ '%title%' ያለው ልክ ያልሆነ URL ለማስገባት ሞክሯል እና ታግዷል!"

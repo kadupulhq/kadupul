@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Dieses veraltete Formular ist abgelaufen. Öffnen Sie Externe Links und senden Sie ein neues Formular ab."
 "Open External Links and use its current forms.": "Öffnen Sie Externe Links und verwenden Sie die aktuellen Formulare."
 "Unexpected fields were submitted.": "Es wurden unerwartete Felder übermittelt."
+"Open the link again to view its page.": "Öffnen Sie den Link erneut, um seine Seite anzuzeigen."
+"The page could not be loaded. Reload before retrying.": "Die Seite konnte nicht geladen werden. Laden Sie sie neu, bevor Sie es erneut versuchen."
+"Page is not defined.  Therefore, it cannot be displayed.": "Seite ist nicht definiert. Daher kann es nicht angezeigt werden."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externe Link-ID '%id%' mit Titel '%title%' hat versucht, eine ungültige URL einzuschleusen, und wurde blockiert!"

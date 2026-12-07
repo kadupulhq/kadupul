@@ -1316,8 +1316,8 @@ msgstr "மரம் விதித் தேர்வு [திருத்�
 msgid "Kadupul System Notice"
 msgstr "Kadupul கணினி அறிவிக்கை"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul கணினி எச்சரிக்கை"
 
@@ -3453,12 +3453,7 @@ msgstr "இந்தத் தரவு வினவல் 0 வரிசைக�
 msgid "You can run this Data Query in debug mode"
 msgstr "நீங்கள் இந்தத் தரவு வினவலைப் பிழைத்திருத்தப் பயன்முறையில் இயக்கலாம்"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "ஆவணப் பக்கம் '%s' உள்ளூரில் அணுக முடியவில்லை."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "எச்சரிக்கை: பயனர்:%s-க்கான Kadupul பக்கம்:%s ஒரு அபாயகரமான பிழை %d-ஐ உருவாக்கியது!"
@@ -14818,11 +14813,6 @@ msgstr "நவீன SSD வகைச் சேமிப்பகத்துட
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "இந்த VDEF க்குப் பயனுள்ள பெயர்."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "வெளிப்புற இணைப்பு ஐடி '%s' (தலைப்பு '%s') தவறான URL ஐப் புகுத்த முயற்சித்தது மற்றும் தடுக்கப்பட்டது!"
 
 #: links.php
 msgid "Apply Filter"

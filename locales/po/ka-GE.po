@@ -1286,8 +1286,8 @@ msgstr "ობიექტის არჩევის კრიტერიუ�
 msgid "Tree Creation Criteria"
 msgstr "ხის შექმნის კრიტერიუმები"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul-ის სისტემური გაფრთხილება"
 
@@ -3137,15 +3137,10 @@ msgstr "არჩევანის ნაგულისხმევად დ�
 msgid "Set Default"
 msgstr "ნაგულისხმევად დაყენება"
 
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "გაფრთხილება: Kadupul-ის გვერდმა:%s მომხმარებლისთვის:%s გამოიწვია ფატალური შეცდომა %d!"
-
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "დოკუმენტის გვერდი „%s“ ლოკალურად მიუწვდომელია."
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -14482,11 +14477,6 @@ msgstr "სწორი დროის სარტყელი, რომე�
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "სასარგებლო სახელი ამ VDEF-ისთვის."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "გარე ბმულმა ID '%s' სათაურით '%s' სცადა არასწორი URL-ის ინექცია და დაიბლოკა!"
 
 #: logout.php
 msgid "You have been logged out of Kadupul due to a session timeout."

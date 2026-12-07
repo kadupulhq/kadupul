@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "欠落データのトラブルシューティング"
 "Not available locally.": "ローカルでは利用できません。"
 "Back to console": "コンソールに戻る"
+"Open Help to view the documentation.": "ドキュメントを表示するにはヘルプを開いてください。"
+"Invalid help request.": "無効なヘルプ要求です。"
+"The document page '%page%' could not be reached locally.": "ドキュメントページ '%page%' にローカルで到達できませんでした。"

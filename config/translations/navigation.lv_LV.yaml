@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Šīs mantotās formas derīgums ir beidzies. Atveriet ārējās saites un iesniedziet jaunu formu."
 "Open External Links and use its current forms.": "Atveriet ārējās saites un izmantojiet to pašreizējās formas."
 "Unexpected fields were submitted.": "Tika iesniegti neparedzēti lauki."
+"Open the link again to view its page.": "Atveriet saiti vēlreiz, lai skatītu tās lapu."
+"The page could not be loaded. Reload before retrying.": "Lapu nevarēja ielādēt. Pirms atkārtota mēģinājuma pārlādējiet."
+"Page is not defined.  Therefore, it cannot be displayed.": "Lapa nav definēta. Tāpēc to nevar parādīt."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ārējās saites ID '%id%' ar nosaukumu '%title%' mēģināja injicēt nederīgu URL un tika bloķēts!"

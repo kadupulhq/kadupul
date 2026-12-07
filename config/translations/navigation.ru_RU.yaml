@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Эта устаревшая форма истекла. Откройте раздел «Внешние ссылки» и отправьте новую форму."
 "Open External Links and use its current forms.": "Откройте раздел «Внешние ссылки» и используйте его текущие формы."
 "Unexpected fields were submitted.": "Отправлены неожиданные поля."
+"Open the link again to view its page.": "Откройте ссылку снова, чтобы просмотреть её страницу."
+"The page could not be loaded. Reload before retrying.": "Не удалось загрузить страницу. Перезагрузите её перед повторной попыткой."
+"Page is not defined.  Therefore, it cannot be displayed.": "Страница не определена. Поэтому это не может быть отображено."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Внешняя ссылка с ID '%id%' и заголовком '%title%' попыталась внедрить недопустимый URL и была заблокирована!"

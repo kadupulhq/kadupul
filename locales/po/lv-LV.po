@@ -1317,8 +1317,8 @@ msgstr "Koka kārtulu atlase [rediģēt: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul sistēmas paziņojums"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul sistēmas brīdinājums"
 
@@ -3475,12 +3475,7 @@ msgstr "Šis datu vaicājums atgrieza 0 rindu, iespējams, radās problēma, izp
 msgid "You can run this Data Query in debug mode"
 msgstr "Šo datu vaicājumu var palaist atkļūdošanas režīmā"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "Dokumentācijas lapu '%s' nevarēja sasniegt lokāli."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "BRĪDINĀJUMS: Kadupul lapa:%s lietotājam:%s izraisīja kritisku kļūdu %d!"
@@ -14840,11 +14835,6 @@ msgstr "Izmantojot moderno SSD tipa krātuvi, vairāki rakstīšanas io pavedien
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "Noderīgs nosaukums šim VDEF."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "Ārējās saites ID '%s' ar nosaukumu '%s' mēģināja injicēt nederīgu URL un tika bloķēts!"
 
 #: links.php
 msgid "Apply Filter"

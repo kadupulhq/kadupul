@@ -1316,8 +1316,8 @@ msgstr "ट्री नियम निवड [संपादन: %s]"
 msgid "Kadupul System Notice"
 msgstr "Kadupul सिस्टम सूचना"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul सिस्टम चेतावणी"
 
@@ -3453,12 +3453,7 @@ msgstr "या डेटा क्वेरीने 0 पंक्ती पर
 msgid "You can run this Data Query in debug mode"
 msgstr "तुम्ही ही डेटा क्वेरी डीबग मोडमध्ये चालवू शकता"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "दस्तऐवज पृष्ठ '%s' स्थानिक पातळीवर पोहोचता आले नाही."
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "चेतावणी: Kadupul पृष्ठ:%s वापरकर्ता:%s साठी गंभीर त्रुटी %d निर्माण झाली!"
@@ -14818,11 +14813,6 @@ msgstr "आधुनिक SSD प्रकारच्या स्टोरे
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "या VDEF साठी उपयुक्त नाव."
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "बाह्य लिंक ID '%s' (शीर्षक '%s') ने अवैध URL इंजेक्ट करण्याचा प्रयत्न केला आणि ती अवरोधित केली गेली!"
 
 #: links.php
 msgid "Apply Filter"

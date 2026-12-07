@@ -1316,8 +1316,8 @@ msgstr "ট্রি নিয়ম নির্বাচন [সম্পাদ�
 msgid "Kadupul System Notice"
 msgstr "Kadupul সিস্টেম বিজ্ঞপ্তি"
 
-#: cactid.php help.php lib/functions.php poller.php poller_automation.php
-#: poller_boost.php
+#: cactid.php lib/functions.php poller.php poller_automation.php
+#: poller_boost.php src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 msgid "Kadupul System Warning"
 msgstr "Kadupul সিস্টেম সতর্কতা"
 
@@ -3453,12 +3453,7 @@ msgstr "এই ডেটা কুয়েরিটি ০-টি সারি ফ
 msgid "You can run this Data Query in debug mode"
 msgstr "আপনি এই ডেটা কুয়েরিটি ডিবাগ মোডে চালাতে পারেন"
 
-#: help.php
-#, php-format
-msgid "The document page '%s' could not be reached locally."
-msgstr "ডকুমেন্ট পৃষ্ঠা '%s'-এ স্থানীয়ভাবে পৌঁছানো যায়নি।"
-
-#: help.php
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
 #, php-format
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "সতর্কতা: Kadupul পৃষ্ঠা:%s (ব্যবহারকারী:%s-এর জন্য) একটি গুরুতর ত্রুটি %d তৈরি করেছে!"
@@ -14818,11 +14813,6 @@ msgstr "আধুনিক SSD ধরনের স্টোরেজের ক�
 #: lib/vdef.php
 msgid "A useful name for this VDEF."
 msgstr "এই VDEF-এর জন্য একটি কার্যকর নাম।"
-
-#: link.php
-#, php-format
-msgid "External Link ID '%s' with Title '%s' attempted to inject an invalid URL and was blocked!"
-msgstr "বাহ্যিক লিংক আইডি '%s' ('%s' শিরোনামসহ) একটি অবৈধ URL ইনজেক্ট করার চেষ্টা করেছিল এবং ব্লক করা হয়েছে!"
 
 #: links.php
 msgid "Apply Filter"
