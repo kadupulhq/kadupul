@@ -1114,26 +1114,50 @@ def verify_native_session_firewall_pins():
     project = Path(__file__).resolve().parents[2]
     classifier = inventory.CLASSIFIER.read_text()
     paths = []
-    for name in ('NATIVE_SESSION_FIREWALL_SOURCES', 'ABOUT_AUTHENTICATION_SOURCES'):
+    voter_paths = []
+    for name in ('NATIVE_SESSION_FIREWALL_SOURCES', 'ABOUT_AUTHENTICATION_SOURCES', 'VOTER_ROUTE_SOURCES'):
         block = re.search(r'const ' + name + r' = \[(.*?)\n\];', classifier, re.S)
         if block is None:
             return [name + ' source pins are missing'], 1
-        paths.extend(re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1]))
+        (voter_paths if name == 'VOTER_ROUTE_SOURCES' else paths).extend(re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1]))
     paths = sorted(set(paths))
+    voter_paths = sorted(set(voter_paths) - set(paths))
     failures = []
     count = 0
     with tempfile.TemporaryDirectory(prefix='native-firewall-pins-') as directory:
         root = tree(directory)
-        for path in paths:
+        for path in paths + voter_paths:
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(project / path, root / path)
+        voter_entries = {'app.php/templates/export': 'symfony:platform_template_export',
+                         'app.php/templates/export/legacy': 'symfony:platform_template_export_legacy',
+                         'app.php/templates/import': 'symfony:platform_template_import',
+                         'app.php/templates/import/confirm': 'symfony:platform_template_import_confirm',
+                         'app.php/templates/import/legacy': 'symfony:platform_template_import_legacy',
+                         'app.php/templates/packages': 'symfony:platform_package_import',
+                         'app.php/templates/packages/confirm': 'symfony:platform_package_import_confirm',
+                         'app.php/templates/packages/legacy': 'symfony:platform_package_import_legacy',
+                         'app.php/templates/packages/diff': 'symfony:platform_package_diff'}
         entries = {'app.php/session': 'symfony:session',
                    'app.php/about': 'symfony:platform_about',
-                   'app.php/about/legacy': 'symfony:platform_about_legacy'}
+                   'app.php/about/legacy': 'symfony:platform_about_legacy', **voter_entries}
         rows = run(root, [])
         count += 1
         if any(rows.get(path, ('missing',))[0] != gate for path, gate in entries.items()):
             failures.append('reviewed native session firewall was not admitted: ' + repr(rows))
+        # A changed controller, gate or voter withdraws only the voter-decided routes.
+        for path in voter_paths:
+            original = (root / path).read_bytes()
+            (root / path).write_bytes(original + b'\n// Unreviewed authorization change.\n')
+            count += 1
+            try:
+                rows = run(root, [])
+                if any(rows.get(entry, ('missing',))[0] != 'unknown' for entry in voter_entries):
+                    failures.append('changed voter route source retained admission: ' + path)
+            except SystemExit:
+                pass
+            finally:
+                (root / path).write_bytes(original)
         for path in paths:
             original = (root / path).read_bytes()
             (root / path).write_bytes(original + b'\n# Unreviewed authentication change.\n')

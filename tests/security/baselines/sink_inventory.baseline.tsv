@@ -321,7 +321,7 @@ dynamic_include	./lib/html_tree.php:806		include($config['include_path'] . '/glo
 dynamic_include	./lib/html_tree.php:807		include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/html_tree.php:808		include_once($config['library_path'] . '/html_utility.php');
 dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
-dynamic_include	./lib/import.php:2369	    include_once($config['library_path'] . '/vdef.php');
+dynamic_include	./lib/import.php:2304	    include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/installer.php:3985	                include_once($upgrade_file);
 dynamic_include	./lib/mib_cache.php:42	        include_once($config['include_path'] . '/vendor/phpsnmp/mib_parser.php');
 dynamic_include	./lib/plugins.php:145	                        include_once($plugin_include);
@@ -508,8 +508,7 @@ fs_write	./lib/functions.php:7788	            file_put_contents($tmp_file, 'cact
 fs_write	./lib/functions.php:941	        file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
 fs_write	./lib/functions.php:953	            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
 fs_write	./lib/functions.php:962	                file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
-fs_write	./lib/import.php:404	    $handle = @fopen('compress.zlib://' . $xmlfile, 'rb');
-fs_write	./lib/import.php:754	                        $file = fopen($filename, 'wb');
+fs_write	./lib/import.php:689	                        $file = fopen($filename, 'wb');
 fs_write	./lib/input_whitelist.php:115	        $stream = @fopen($temporary, 'x+b');
 fs_write	./lib/input_whitelist.php:41	            $lock = @fopen($lockPath, 'x+b');
 fs_write	./lib/input_whitelist.php:49	            $lock = @fopen($lockPath, 'r+b');
@@ -532,8 +531,6 @@ fs_write	./lib/spikekill.php:1283	            $handle    = @fopen($candidate, 'x
 fs_write	./lib/spikekill.php:533	        $source_handle = @fopen($this->rrdfile, 'rb');
 fs_write	./lib/spikekill.php:954	        $original = @fopen($rrdfile, 'rb');
 fs_write	./lib/utility.php:774	            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace('time_last_change_poller_item', false, false, 0, 1) . "\n", FILE_APPEND);
-fs_write	./package_import.php:390	                file_put_contents($xmlfile, $data);
-fs_write	./package_import.php:81	    if (file_put_contents($xmlfile, $_SESSION['sess_import_package']) === false) {
 fs_write	./script_server.php:38	    define('STDIN', fopen('php://stdin', 'r'));
 fs_write	./script_server.php:39	    define('STDOUT', fopen('php://stdout', 'w'));
 fs_write	./scripts/ss_net_snmp_disk_bytes.php:209			file_put_contents("$tmpdir/$tmpfile", $data);
@@ -552,6 +549,8 @@ fs_write	./src/Platform/Infrastructure/Legacy/InstallerLogger.php:112	        if
 fs_write	./src/Platform/Infrastructure/Legacy/InstallerMigrationProgress.php:64	        if (@file_put_contents($canonical, $line . PHP_EOL, FILE_APPEND | LOCK_EX) !== strlen($line . PHP_EOL)) {
 fs_write	./src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php:76	        $stderr = fopen('php://stderr', 'wb');
 fs_write	./src/Platform/Infrastructure/Legacy/LegacyOperatorLog.php:87	                    $this->filesystem->appendToFile($file, $this->clock->now()->format($format) . ' - ' . $environ . ' ' . $text . PHP_EOL, true);
+fs_write	./src/Platform/Infrastructure/Package/FilesystemImportStaging.php:40	        $handle = @fopen($path, 'xb');
+fs_write	./src/Platform/Infrastructure/Package/PackageVerifier.php:43	        $handle = is_file($path) ? @fopen('compress.zlib://' . $path, 'rb') : false;
 fs_write	./src/Platform/Infrastructure/Persistence/DbalAuditBaselineStore.php:276	            $this->filesystem->dumpFile($path, $process->getOutput());
 fs_write	./src/Platform/Infrastructure/Persistence/DbalSystemDiagnostics.php:142	        $handle = @fopen($this->projectDir . '/CHANGELOG.md', 'rb');
 fs_write	./src/Platform/Infrastructure/Profiling/RequestProfileLog.php:52	        file_put_contents($this->path, $line . "\n", FILE_APPEND | LOCK_EX);
@@ -560,7 +559,6 @@ fs_write	./src/Platform/Infrastructure/Symfony/CacheDirectoryLock.php:181	      
 fs_write	./src/Platform/Infrastructure/Symfony/CacheDirectoryLock.php:184	                    $handle = @fopen($path, 're');
 fs_write	./src/Platform/Infrastructure/Symfony/CacheDirectoryLock.php:229	        $handle = @fopen($marker, 'xe');
 fs_write	./src/Platform/Infrastructure/Symfony/Console/SignPackageCommand.php:126	        if (file_put_contents($temporary, $bytes) !== strlen($bytes) || !chmod($temporary, $mode) || !rename($temporary, $target)) {
-fs_write	./templates_import.php:50				$fp = fopen($_FILES['import_file']['tmp_name'],'r');
 fs_write	./tools/dependencies/install-legacy.php:120	        if (file_put_contents($target, $bytes) !== strlen($bytes)) {
 fs_write	./tools/dependencies/install-legacy.php:68	    $source = fopen($url, 'rb', false, $context);
 fs_write	./tools/dependencies/install-legacy.php:72	    $destination = fopen($archivePath, 'wb');
@@ -791,10 +789,6 @@ header_redirect	./managers.php:915	            header('Location: managers.php');
 header_redirect	./managers.php:953	            header('Location: managers.php?action=edit&id=' . get_nfilter_request_var('id') . '&tab=notifications&header=false');
 header_redirect	./managers.php:997	                header('Location: managers.php?header=false');
 header_redirect	./mibs/index.php:7	header("Location:../index.php");
-header_redirect	./package_import.php:114	                header('Location: package_import.php');
-header_redirect	./package_import.php:120	            header('Location: package_import.php');
-header_redirect	./package_import.php:132	            header('Location: package_import?package_location=0');
-header_redirect	./package_import.php:220	            header('Location: package_import.php');
 header_redirect	./plugins.php:107	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
 header_redirect	./plugins.php:128	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
 header_redirect	./plugins.php:143	            header('Location: plugins.php' . ($option != '' ? '?' . $option : ''));
@@ -825,9 +819,6 @@ header_redirect	./scripts/index.php:7	header('Location:../index.php');
 header_redirect	./service/index.php:7	header("Location:../index.php");
 header_redirect	./settings.php:335	            header('Location: settings.php?header=false&tab=' . get_request_var('tab'));
 header_redirect	./settings.php:337	            header('Location: settings.php?tab=' . get_request_var('tab'));
-header_redirect	./templates_export.php:61					header('Location: templates_export.php');
-header_redirect	./templates_import.php:106				header('Location: templates_import.php');
-header_redirect	./templates_import.php:54				header('Location: templates_import.php'); exit;
 header_redirect	./tree.php:243	    header('Location: tree.php?header=false');
 header_redirect	./tree.php:278	    header('Location: tree.php?header=false');
 header_redirect	./tree.php:309	    header('Location: tree.php?header=false');
@@ -872,6 +863,5 @@ header_redirect	./utilities.php:33	        header('Location: utilities.php?actio
 header_redirect	./utilities.php:38	        header('Location: utilities.php?header=false');
 header_redirect	./utilities.php:87	        header('Location: utilities.php');
 header_redirect	./utilities.php:91	        header('Location: utilities.php?action=view_snmpagent_cache');
-xml_parse	./lib/import.php:477	    $xmlget = simplexml_load_string($data, null, LIBXML_NONET);
-xml_parse	./lib/import.php:587	    $xmlget = simplexml_load_string($xml, null, LIBXML_NONET);
 xml_parse	./src/Platform/Infrastructure/Legacy/InstallerTemplateCatalog.php:94	            $xml = simplexml_load_string($bytes, options: LIBXML_NONET);
+xml_parse	./src/Platform/Infrastructure/Package/VerifiedPackage.php:40	            $xml = simplexml_load_string($this->document, null, LIBXML_NONET);
