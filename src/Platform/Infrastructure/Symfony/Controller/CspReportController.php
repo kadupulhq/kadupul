@@ -57,7 +57,11 @@ final readonly class CspReportController
         // only when the same key is read again, so one report in twenty sweeps
         // expired counters, as the bucket directory sweep did before.
         if (random_int(1, 20) === 1) {
-            $counters->prune();
+            try {
+                $counters->prune();
+            } catch (\Throwable) {
+                // A failed sweep must not change the uniform 204.
+            }
         }
 
         return new Response('', 204, ['Cache-Control' => 'no-store']);
