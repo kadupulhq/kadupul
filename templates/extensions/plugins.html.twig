@@ -1,0 +1,95 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as list %}
+{% trans_default_domain 'plugins' %}
+{% block title %}{{ 'Plugin Management'|trans }} · Kadupul{% endblock %}
+{% block body %}
+{% set filters = page.filters %}
+<main>
+    <h1>{{ 'Plugin Management'|trans }}</h1>
+    {% embed '_list_filter.html.twig' with {action: path('extensions_plugins')} %}
+    {% block filters %}
+        {% import '_list.html.twig' as list %}
+        {% trans_default_domain 'plugins' %}
+        <label for="plugin-filter">{{ 'Search'|trans }}</label>
+        <input id="plugin-filter" name="filter" type="search" maxlength="255" value="{{ filters.filter }}">
+        <label for="plugin-state">{{ 'Status'|trans }}</label>
+        <select id="plugin-state" name="state">
+            {% for value, label in {'-99': 'All', '-98': 'Plugin Error', '1': 'Active', '4': 'Installed', '5': 'Active/Installed', '2': 'Configuration Issues', '0': 'Not Installed'} %}
+                <option value="{{ value }}"{% if filters.state == value %} selected{% endif %}>{{ label|trans }}</option>
+            {% endfor %}
+        </select>
+        {{ list.rows_per_page('plugin-rows', 'Plugins', {'-1': 'Default', '10': '10', '15': '15', '20': '20', '25': '25', '30': '30', '40': '40', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'plugins', page.defaultRows) }}
+        <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+        <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+        <button type="submit" title="{{ 'Set/Refresh Filters'|trans }}">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
+        <a href="{{ path('extensions_plugins', {clear: 1}) }}" title="{{ 'Clear Filters'|trans }}">{{ 'Clear'|trans }}</a>
+    {% endblock %}
+    {% endembed %}
+    <table class="cactiTable">
+        <caption>{{ 'Plugins'|trans }}</caption>
+        <thead><tr class="tableHeader">
+            <th scope="col" title="{{ "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."|trans }}">{{ 'Actions'|trans }}</th>
+            {{ list.sort_header('extensions_plugins', filters, 'directory', 'Plugin Name', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'name', 'Plugin Description', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'status', page.collector ? 'Main / Remote Status' : 'Status', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'author', 'Author', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'requires', 'Requires', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'version', 'Version', 'plugins') }}
+            {{ list.sort_header('extensions_plugins', filters, 'id', 'Load Order', 'plugins') }}
+        </tr></thead>
+        <tbody>
+        {% for row in page.rows %}
+            {% set plugin = row.record.directory %}
+            <tr class="selectable">
+                <td class="nowrap">
+                    {% for action in row.actions %}
+                        {% if action == uninstall %}
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes the validated directory. #}
+                            <a class="piuninstall" href="{{ path('extensions_plugin_uninstall', {plugin: plugin}) }}">{{ 'Uninstall Plugin'|trans }}</a>
+                        {% else %}
+                            <form method="post" action="{{ path('extensions_plugin_action', {action: action.value}) }}" class="pluginAction">
+                                <input type="hidden" name="_token" value="{{ csrf_token('extensions_plugin_action') }}">
+                                <input type="hidden" name="plugin" value="{{ plugin }}">
+                                <button type="submit" class="pi{{ action.value }}">{{ {install: 'Install Plugin', enable: 'Enable Plugin', disable: 'Disable Plugin'}[action.value]|trans }}</button>
+                            </form>
+                        {% endif %}
+                    {% endfor %}
+                    {% for notice in row.notices %}
+                        <span class="pierror" role="note">{{ notice.key|trans(notice.parameters) }}</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% set name %}{% for part in row.nameParts %}{% if part.match %}<span class="filteredValue">{{ part.text }}</span>{% else %}{{ part.text }}{% endif %}{% endfor %}{% endset %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- ViewPluginList passes only http and https URLs, and Twig escapes the attribute. #}
+                    {% if row.webpage %}<a href="{{ row.webpage }}" target="_blank" rel="noopener noreferrer">{{ name }}</a>{% else %}{{ name }}{% endif %}
+                </td>
+                <td class="nowrap">{% for part in row.descriptionParts %}{% if part.match %}<span class="filteredValue">{{ part.text }}</span>{% else %}{{ part.text }}{% endif %}{% endfor %}</td>
+                <td class="nowrap">{{ row.status.key|trans(row.status.parameters) }}{% if row.remoteStatus %} / {{ row.remoteStatus.key|trans(row.remoteStatus.parameters) }}{% endif %}</td>
+                <td class="nowrap">{{ row.record.author }}</td>
+                <td class="nowrap">{{ row.requires }}</td>
+                <td class="right">{{ row.record.version }}</td>
+                <td class="nowrap right">
+                    {% for move in [{allowed: row.moveUp, action: 'moveup', label: 'Order Before Previous Plugin'}, {allowed: row.moveDown, action: 'movedown', label: 'Order After Next Plugin'}] %}
+                        {% if move.allowed %}
+                            <form method="post" action="{{ path('extensions_plugin_action', {action: move.action}) }}" class="pluginAction">
+                                <input type="hidden" name="_token" value="{{ csrf_token('extensions_plugin_action') }}">
+                                <input type="hidden" name="plugin" value="{{ plugin }}">
+                                <button type="submit" class="moveArrow" title="{{ move.label|trans }}">{{ move.label|trans }}</button>
+                            </form>
+                        {% elseif row.ordering %}<span class="moveArrowNone"></span>{% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8"><em>{{ 'No Plugins Found'|trans }}</em></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {{ list.pagination('extensions_plugins', filters, page.page, page.hasPrevious, page.hasNext, 'List pages', 'Page %page% of %pages%', {'%page%': page.page, '%pages%': page.pages}, 'plugins') }}
+</main>
+{% endblock %}
