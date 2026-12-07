@@ -359,6 +359,8 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         });
         $adder = new LegacyDiscoveredDeviceAdder($database, $audit, $access, $directory);
         $worker = $directory . '/bin/legacy-discovered-device-add.php';
+        $failingAudit = $this->createMock(AuditTrail::class);
+        $failingAudit->method('record')->willThrowException(new \RuntimeException('audit table unavailable'));
         $report = static fn(string $result, int $exit): string => '<?php file_put_contents(__DIR__ . "/command", stream_get_contents(STDIN)); echo '
             . var_export(LegacyDiscoveredDeviceAdder::MARKER . '=' . $result . "\n", true) . '; exit(' . $exit . ');';
         try {
@@ -366,6 +368,9 @@ final class DiscoveredDeviceRoutesTest extends TestCase
             self::assertSame(['host_template' => 5, 'availability_method' => 3], $adder->suggest([7, 8]));
             self::assertSame(['command' => 'suggest', 'devices' => [7, 8]], json_decode((string) file_get_contents($directory . '/bin/command'), true));
             $added = '{"status":"ok","devices":{"7":{"outcome":"added","description":"edge"},"8":{"outcome":"failed","description":"10.0.0.8"}}}';
+            // A failed audit write does not turn a confirmed add into an error.
+            file_put_contents($worker, $report('{"status":"ok","devices":{"7":{"outcome":"added","description":"edge"}}}', 0));
+            self::assertSame([7 => ['outcome' => 'added', 'description' => 'edge']], (new LegacyDiscoveredDeviceAdder($database, $failingAudit, $access, $directory))->add(42, [7], 1, 5, 3));
             foreach ([0, 1] as $exit) {
                 file_put_contents($worker, $report($added, $exit));
                 try {
