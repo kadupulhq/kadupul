@@ -12,19 +12,22 @@ Each action begins with `ReportGate::admit()`. It requires an authenticated acto
 
 ## Intentional differences
 
-- Report item ids are validated on save. Tree, branch, site, device template, device, graph template and graph must be in the actor's permission-filtered sets, as the pickers already were. The exceptions are the sentinels (-1, 0) and an unchanged stored value. Anything else gets 422 with no write. A `tree_id` query value outside the allowed trees gets 400. Legacy saved any submitted id.
-- The labels of stored devices, graph templates and graphs the actor may not see show as `#id`. Legacy displayed their names.
+- Report item ids are validated on save. Tree, branch, site, device template, device, graph template and graph must be in the actor's permission-filtered sets, as the pickers already were. The exceptions are the sentinels (-1, 0) and an unchanged stored value. Anything else gets 422 with no write. A branch is always checked against the tree it is saved with, and a new tree re-checks the kept branch. A `tree_id` query value outside the allowed trees gets 400. Legacy saved any submitted id.
+- Stored trees, branches, devices, graph templates and graphs the actor may not see show as `#id`, in the item editor and on the Items tab. Legacy displayed their names. Sites and device templates are not permission-controlled and keep their names.
 - Report and item saves carry a revision. A save from a stale form gets 409.
 - The preview is a same-origin frame with a sandboxed, script-free CSP. `SecurityHeaders` keeps that policy only for the `reporting_report_preview` route.
-- A bulk selection is limited to 1000 reports.
+- A bulk selection is limited to 1000 reports. Its ownership is decided once for the actor's own reports and once for everyone else's, so the realm queries do not grow with the selection.
+- To and BCC accept up to the TEXT column size (65,535 bytes). Legacy's 255-character limit was only a browser `maxlength`. Subject, From Name and From Email reject line breaks. The 99-character report name limit is the legacy form's.
+- A duplicate whose generated name exceeds the 100-character `reports.name` column gets a form error (422) and nothing is copied. Legacy failed in strict mode.
+- As in `include/auth.php`, the Console admin realm (1) does not open the admin page without realm 21. It does manage any report on the user page, as `cacti_authorize_is_admin()` did.
 - Send results are reported per report from the worker's actual outcome, including mail failures. As before, only a report's owner can send it now.
 - A remote collector without a reachable primary answers 503 on every report route.
 
 ## Verification
 
-- `ReportRoutesTest` (11 cases) runs the kernel, firewall and voters with the real `DbalReportStore` on SQLite. It covers 401/403/404, ownership on both scopes, take-ownership without realm 21, CSRF, invalid input, stale revisions, item id checks, send outcomes, preview headers, legacy redirects, `/cacti/` and French.
+- `ReportRoutesTest` (14 cases) runs the kernel, firewall and voters with the real `DbalReportStore` on SQLite. It covers 401/403/404, ownership on both scopes, take-ownership without realm 21, CSRF, invalid input, stale revisions, item id and branch checks, Items-tab masking, field and duplicate-name limits, the bulk ownership budget, send outcomes, preview headers, legacy redirects, `/cacti/` and French.
 - `ReportStoreTest` and `ReportStoreNativeTest` (MariaDB 11.8, strict mode) cover revisions, item scoping, renumbering and the bulk operations.
-- `ReportWorkerNativeTest` runs the unchanged workers with the real `include/global.php` and `include/auth.php` against `cacti.sql` and a real session. It uses a sendmail stand-in that keeps or refuses mail. It also covers send, preview, events, choices and checks under a deny-by-default device policy, and the realm refusal.
+- `ReportWorkerNativeTest` runs the unchanged workers with the real `include/global.php` and `include/auth.php` against `cacti.sql` and a real session. It uses a sendmail stand-in that keeps or refuses mail. It also covers send, preview, events, choices, checks and Items-tab masking under a deny-by-default device policy, and the realm refusal.
 - `ReportCollectorTest` uses the real `InstallationConfiguration`.
 - The entry-point classifier admits the twelve routes only through the pinned gate. Its fail-closed fixtures cover changed pins and a missing gate call.
 
