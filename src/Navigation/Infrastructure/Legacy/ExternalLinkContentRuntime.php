@@ -17,8 +17,11 @@ namespace Kadupul\Navigation\Infrastructure\Legacy;
  */
 final class ExternalLinkContentRuntime
 {
-    /** @return array{found: bool, html: string} */
-    public function render(int $id, string $basePath): array
+    /**
+     * @param array<array-key, mixed> $config the worker's $config, for content files that read it
+     * @return array{found: bool, html: string}
+     */
+    public function render(int $id, string $basePath, array $config = []): array
     {
         // The parent admitted the viewer; recheck the link realm in this session.
         if (!\is_realm_allowed($id + 10000)) {
@@ -38,7 +41,7 @@ final class ExternalLinkContentRuntime
         $level = ob_get_level();
         ob_start();
         try {
-            include realpath($file);
+            self::includeContent((string) realpath($file), $config);
             if (ob_get_level() <= $level) {
                 throw new \RuntimeException('External link content closed its output boundary.');
             }
@@ -54,5 +57,17 @@ final class ExternalLinkContentRuntime
                 }
             }
         }
+    }
+
+    /**
+     * link.php included content files at global scope. They now run in this
+     * function with a copy of $config, the global they commonly read; any
+     * other global a content file uses needs its own `global` statement.
+     *
+     * @param array<array-key, mixed> $config
+     */
+    private static function includeContent(string $path, array $config): void
+    {
+        include $path;
     }
 }

@@ -58,6 +58,12 @@ final class LogPatternBudget
      * pattern that fails to compile or exceeds the budget returns null, and
      * the caller withholds the line rather than show what it was meant to hide.
      */
+    /** Whether the exclusion pattern compiles; a budget overrun is not a compile failure. */
+    public static function compiles(string $pattern): bool
+    {
+        return self::excluded($pattern, '') !== null;
+    }
+
     public static function excluded(string $pattern, string $line): ?bool
     {
         $pattern = ltrim($pattern);
