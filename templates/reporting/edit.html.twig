@@ -1,0 +1,77 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'reporting' %}
+{% set label = report ? '[edit: %name%]'|trans({'%name%': report.name}) : '[new]'|trans %}
+{% set heading = {details: 'Details %name%', items: 'Report Items %name%', events: 'Scheduled Events %name%', preview: 'Report Preview %name%'}[tab]|trans({'%name%': label}) %}
+{% block title %}{{ heading }} - Kadupul{% endblock %}
+{% block body %}
+<main id="report-edit">
+<h1>{{ heading }}</h1>
+{% include 'reporting/_tabs.html.twig' %}
+{% if tab == 'details' %}
+    {% if saved %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
+    {% if moved %}<p role="status" class="textInfo">{{ 'Date/Time moved to the same time Tomorrow'|trans }}</p>{% endif %}
+    {{ form_start(form, {attr: {id: 'report-details'}}) }}
+    {{ form_errors(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">{{ 'Save'|trans }}</button>
+    {{ form_end(form) }}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed script path below the validated installation root. #}
+    <script src="{{ installation_path('public/js/reports.js') }}" defer></script>
+{% elseif tab == 'items' %}
+    {% set types = {1: 'Graph', 2: 'Text', 3: 'Tree', 4: 'Horizontal Rule', 5: 'Device'} %}
+    {% set alignments = {1: 'left', 2: 'center', 3: 'right'} %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route, the enum scope and the numeric id. #}
+    <p><a href="{{ path('reporting_report_item_create', {scope: scope.value, id: report.id}) }}">{{ 'Add'|trans }}</a></p>
+    <table class="cactiTable">
+        <caption>{{ heading }}</caption>
+        <thead><tr>{% for label in ['Item', 'Sequence', 'Type', 'Item Details', 'Timespan', 'Alignment', 'Font Size', 'Actions'] %}<th scope="col">{{ label|trans }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% set css = report.cformat == 'on' %}
+        {% for item in items %}
+            <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route and numeric ids. #}
+                <td><a class="linkEditMain" href="{{ path('reporting_report_item_edit', {scope: scope.value, id: report.id, item: item.id}) }}">{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</a></td>
+                <td>{{ item.sequence }}</td>
+                <td>{{ (types[item.item_type] ?? 'Unknown')|trans }}</td>
+                <td>{% if item.item_type == 1 %}{{ 'Graph: %name%'|trans({'%name%': item.graph_name ?? ''}) }}
+                {% elseif item.item_type == 5 %}{{ 'Device: %name%'|trans({'%name%': item.host_name ?? ''}) }}, {{ item.graph_template_id == -1 ? 'Graph Template: All Templates'|trans : 'Graph Template: %name%'|trans({'%name%': item.graph_template_name ?? ''}) }}{% if item.graph_name_regexp != '' %}, {{ 'Using RegEx: "%pattern%"'|trans({'%pattern%': item.graph_name_regexp}) }}{% endif %}
+                {% elseif item.item_type == 2 %}{{ item.item_text }}
+                {% elseif item.item_type == 3 %}{{ 'Tree: %name%'|trans({'%name%': item.tree_name ?? ''}) }}{% if item.branch_id > 0 %}, {{ 'Branch: %name%'|trans({'%name%': item.branch_name ?? ''}) }} {{ (item.tree_cascade == 'on' ? '(All Branches)' : '(Current Branch)')|trans }}{% endif %}{% if item.graph_name_regexp != '' %}, {{ 'Using RegEx: "%pattern%"'|trans({'%pattern%': item.graph_name_regexp}) }}{% endif %}
+                {% endif %}</td>
+                <td>{{ item.item_type in [1, 3, 5] and item.timespan > 0 ? (timespans[item.timespan] ?? '')|trans : 'N/A'|trans }}</td>
+                <td>{{ item.item_type == 4 ? 'N/A'|trans : (css ? 'Using CSS'|trans : (alignments[item.align] ?? '')|trans) }}</td>
+                <td>{{ item.item_type in [2, 3] ? (css ? 'Using CSS'|trans : item.font_size) : 'N/A'|trans }}</td>
+                <td class="right nowrap">
+                    {% for operation, label in {up: 'Move Up', down: 'Move Down', remove: 'Delete'} %}
+                    {% if not (operation == 'up' and loop.parent.loop.first) and not (operation == 'down' and loop.parent.loop.last) %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route, numeric ids and a fixed operation. #}
+                    <form method="post" class="inline" action="{{ path('reporting_report_item_operation', {scope: scope.value, id: report.id, item: item.id, operation: operation}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('reporting_report_item') }}">
+                        <button type="submit" aria-label="{{ label|trans }}: {{ 'Item # %number%'|trans({'%number%': loop.parent.loop.index}) }}">{{ label|trans }}</button>
+                    </form>
+                    {% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+        {% else %}<tr><td colspan="8">{{ 'No Report Items'|trans }}</td></tr>{% endfor %}
+        </tbody>
+    </table>
+    {{ form_start(send) }}{{ form_widget(send) }}<button type="submit">{{ 'Send Report'|trans }}</button>{{ form_end(send) }}
+{% elseif tab == 'events' %}
+    <table class="cactiTable">
+        <caption>{{ heading }}</caption>
+        <tbody>{% for event in events %}<tr class="{{ loop.index is odd ? 'odd' : 'even' }}"><td>{{ event }}</td></tr>{% endfor %}</tbody>
+    </table>
+{% else %}
+    {# The preview is served without scripts and framed without allow-scripts. #}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route, the enum scope and the numeric id. #}
+    <iframe id="report-preview" title="{{ heading }}" sandbox="allow-same-origin" src="{{ path('reporting_report_preview', {scope: scope.value, id: report.id}) }}"></iframe>
+{% endif %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route. #}
+<p><a href="{{ path(scope.listRoute) }}">{{ 'Return'|trans }}</a></p>
+</main>
+{% endblock %}

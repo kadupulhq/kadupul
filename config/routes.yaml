@@ -57,3 +57,9 @@ alerting:
         path: '../src/Alerting/Infrastructure/Symfony/Controller/'
         namespace: Kadupul\Alerting\Infrastructure\Symfony\Controller
     type: attribute
+
+reporting:
+    resource:
+        path: '../src/Reporting/Infrastructure/Symfony/Controller/'
+        namespace: Kadupul\Reporting\Infrastructure\Symfony\Controller
+    type: attribute

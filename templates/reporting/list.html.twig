@@ -1,0 +1,57 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as lists %}
+{% trans_default_domain 'reporting' %}
+{% set heading = 'Reports [%name%]'|trans({'%name%': (scope.value == 'admin' ? 'Administrator Level' : 'User Level')|trans}) %}
+{% block title %}{{ heading }} - Kadupul{% endblock %}
+{% block body %}
+<main id="reports-list">
+<h1>{{ heading }}</h1>
+{% set done = app.request.query.all.done ?? null %}
+{% if done in ['duplicate', 'enable', 'disable', 'delete', 'own'] %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route and the enum scope. #}
+<p><a href="{{ path('reporting_report_create', {scope: scope.value}) }}">{{ 'Add'|trans }}</a></p>
+<form method="get" action="{{ path(scope.listRoute) }}" class="filterTable" aria-label="{{ 'List filters'|trans }}">
+    <label for="report-filter">{{ 'Search'|trans }}</label><input id="report-filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+    {{ lists.rows_per_page('report-rows', 'Rows', {10: '10', 25: '25', 50: '50', 100: '100'}, filters.rows, 'reporting') }}
+    <input type="hidden" name="sort_column" value="{{ filters.sort_column }}"><input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+    <button type="submit">{{ 'Go'|trans }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route. #}
+    <a href="{{ path(scope.listRoute) }}">{{ 'Clear'|trans }}</a>
+</form>
+<form method="get" id="reports-actions" action="{{ path('reporting_report_action', {scope: scope.value, operation: 'send'}) }}">
+<table class="cactiTable">
+    <caption>{{ 'Reports'|trans }}</caption>
+    <thead><tr><th scope="col"><span class="visually-hidden">{{ 'Select'|trans }}</span></th>{% for column, label in screen.columns %}{{ lists.sort_header(scope.listRoute, filters|merge({page: 1}), column, label, 'reporting') }}{% endfor %}</tr></thead>
+    <tbody>
+    {% for record in records %}
+        <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+            {{ lists.selection_cell(record.id, record.name, 'reporting') }}
+            {% for column, label in screen.columns %}
+            {% set value = record[column] %}
+            <td>{% if column == 'name' %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route and the numeric report id. #}
+                <a href="{{ path('reporting_report_edit', {scope: scope.value, id: record.id}) }}">{{ value is same as('') ? 'Unnamed'|trans : value }}</a>
+            {% elseif column == 'enabled' %}{{ (value == 'on' ? 'Enabled' : 'Disabled')|trans }}
+            {% elseif column in ['mailtime', 'lastsent'] %}{% if value == 0 %}{{ 'Never'|trans }}{% else %}{{ ('@' ~ value)|date('Y-m-d H:i:s', 'UTC') }}{% endif %}
+            {% elseif column == 'interval' %}{{ (intervals[value] ?? 'Unknown')|trans }}
+            {% elseif column == 'attachment_type' %}{{ (attachments[value] ?? 'Unknown')|trans }}
+            {% elseif value is null or value is same as('') %}{{ 'None'|trans }}
+            {% else %}{{ value }}{% endif %}</td>
+            {% endfor %}
+        </tr>
+    {% else %}<tr><td colspan="{{ screen.columns|length + 1 }}">{{ 'No Reports Found'|trans }}</td></tr>{% endfor %}
+    </tbody>
+</table>
+<label for="report-operation">{{ 'Choose an action'|trans }}</label>
+<select id="report-operation" name="operation">
+    {% for operation in operations %}<option value="{{ operation.value }}">{{ operation.label|trans }}</option>{% endfor %}
+</select>
+<button type="submit">{{ 'Go'|trans }}</button>
+</form>
+{{ lists.pagination(scope.listRoute, filters, filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'reporting') }}
+</main>
+{% endblock %}
