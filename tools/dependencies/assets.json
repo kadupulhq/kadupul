@@ -242,9 +242,9 @@
   {
     "file": "jquery.js",
     "package": "jquery",
-    "version": "4.0.0",
-    "url": "https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.js",
-    "sha256": "f5fb077959ca06faa1dc50761d8bbb836c6c78067932537a2b3fea9e401257c5"
+    "version": "4.1.0",
+    "url": "https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.js",
+    "sha256": "3f822571821f3a7dd8074ce06b864986bb7f39dc233ab29242c77143291570ce"
   },
   {
     "file": "jquery-migrate.js",
@@ -272,9 +272,9 @@
   {
     "file": "billboard.js",
     "package": "billboard.js",
-    "version": "4.1.4",
-    "url": "https://cdn.jsdelivr.net/npm/billboard.js@4.1.4/dist/billboard.js",
-    "sha256": "b774674d5e9675ee25c6b67e9f0d9d301bd0cb2ffecbf10d6d16c2593572221e"
+    "version": "4.1.5",
+    "url": "https://cdn.jsdelivr.net/npm/billboard.js@4.1.5/dist/billboard.js",
+    "sha256": "119f531e9239ea1efe58cb17fc569843a6a964a3ce5ac3d0571b01dbf1141bda"
   },
   {
     "file": "dygraph-combined.js",
@@ -394,11 +394,11 @@
   {
     "file": "pace.js",
     "package": "pace-js",
-    "version": "1.2.4",
+    "version": "1.3.1",
     "tracked": true,
-    "source": "https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.js",
-    "sha256": "7489fdb871854fe13c7ed54af7322b59de418d813beaea9d8c3dd22f89e0c45a",
-    "modified": "The class-name regex at line 276 is /(pace-done )/ where upstream has /(pace-done )|/, and a trailing newline is added."
+    "source": "https://cdn.jsdelivr.net/npm/pace-js@1.3.1/pace.js",
+    "sha256": "350658eefaa4bf8be7a0ba71af9d45b268d12d3f30b2674170ea89581b06ee62",
+    "modified": "The class-name regex at line 277 is /(pace-done )/ where upstream has /(pace-done )|/, and a trailing newline is added."
   },
   {
     "file": "screenfull.js",

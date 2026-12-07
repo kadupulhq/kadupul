@@ -45,9 +45,9 @@ eval(test_php_function_source((string) file_get_contents($root . '/lib/html.php'
 foreach (['cacti_session_start', 'cacti_session_regenerate', 'cacti_session_destroy', 'cacti_cookie_logout', 'cacti_cookie_session_logout', 'general_header', 'top_header', 'kill_session_var'] as $name) {
     eval(test_php_function_source($functions, $name));
 }
-$db = new PDO(getenv('KADUPUL_LINK_TEST_DSN') ?: 'sqlite:' . $directory . '/state.sqlite', getenv('KADUPUL_LINK_TEST_USER') ?: null, getenv('KADUPUL_LINK_TEST_PASSWORD') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$db = PDO::connect(getenv('KADUPUL_LINK_TEST_DSN') ?: 'sqlite:' . $directory . '/state.sqlite', getenv('KADUPUL_LINK_TEST_USER') ?: null, getenv('KADUPUL_LINK_TEST_PASSWORD') ?: null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
-    $db->sqliteCreateFunction('NOW', static fn() => date('Y-m-d H:i:s'));
+    $db->createFunction('NOW', static fn() => date('Y-m-d H:i:s'));
 }
 $config = ['base_path' => $root, 'url_path' => '/', 'cacti_db_version' => '1.2.32', 'cacti_session_name' => 'Cacti', 'cookie_options' => []];
 $queries = 0;

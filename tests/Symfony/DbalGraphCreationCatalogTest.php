@@ -25,7 +25,7 @@ final class DbalGraphCreationCatalogTest extends TestCase
     {
         $this->db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         // MySQL has REGEXP built in; SQLite calls a user function with the pattern first.
-        $this->db->getNativeConnection()->sqliteCreateFunction('REGEXP', static fn(string $pattern, string $value): int => preg_match('/' . $pattern . '/i', $value), 2);
+        $this->db->getNativeConnection()->createFunction('REGEXP', static fn(string $pattern, string $value): int => preg_match('/' . $pattern . '/i', $value), 2);
         foreach ([
             'CREATE TABLE host (id INTEGER PRIMARY KEY, hostname TEXT, description TEXT, host_template_id INTEGER)',
             'CREATE TABLE graph_templates (id INTEGER PRIMARY KEY, name TEXT, multiple TEXT DEFAULT "")',

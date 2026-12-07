@@ -4,6 +4,7 @@
 import html
 import re
 
+from cdef_legacy_page_scenarios import verify_page_head
 from permission_denied_scenarios import page
 
 PAGE = '/app.php/utilities/system'
@@ -43,6 +44,9 @@ def verify_plugin_menu(harness, check):
         check(('/plugins/menu_parity/parity_tools.php?action=list', 'Parity Tools') in items,
               'plugin section and query path render in the Twig menu')
         check('Parity &lt;Checks&gt;' in body and 'Parity <Checks>' not in body, 'plugin menu label is escaped as text')
+        status, body, _ = page(session, '/auth_profile.php')
+        check(status == 200 and verify_page_head(body, True) and 'parity_tools.php?action=list' in body,
+              'installed general page head with a plugin user menu names its logo and presents its menu table: /auth_profile.php')
         check(not any('parity.example.invalid' in href or 'unregistered' in href or 'EXTERNAL' in href for href, _ in items),
               'absolute, external and realm-less plugin menu entries are dropped')
 

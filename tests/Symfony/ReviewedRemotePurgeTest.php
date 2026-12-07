@@ -45,11 +45,11 @@ final class ReviewedRemotePurgeTest extends TestCase
     #[DataProvider('modes')]
     public function testReviewedRemoteCleanupPreservesLateUnreviewedChildren(bool $reviewed, bool $queue = true): void
     {
-        $db = new PDO('sqlite::memory:');
+        $db = \PDO::connect('sqlite::memory:');
         $GLOBALS['reviewed_remote_db'] = $db;
         $GLOBALS['reviewed_remote_connections'] = 0;
         $GLOBALS['reviewed_remote_queued'] = [];
-        $db->sqliteCreateFunction('SUBSTRING_INDEX', static fn($text, $separator, $count) => explode($separator, $text)[0]);
+        $db->createFunction('SUBSTRING_INDEX', static fn($text, $separator, $count) => explode($separator, $text)[0]);
         foreach ([
             'host' => 'id INTEGER', 'host_graph' => 'host_id INTEGER', 'host_snmp_query' => 'host_id INTEGER',
             'host_snmp_cache' => 'host_id INTEGER', 'poller_item' => 'host_id INTEGER, local_data_id INTEGER',

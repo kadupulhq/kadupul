@@ -8,7 +8,6 @@ require dirname(__DIR__, 2) . '/lib/installer.php';
 $class = new ReflectionClass('Installer');
 $installer = $class->newInstanceWithoutConstructor();
 $probe = $class->getMethod('probePhpBinary');
-$probe->setAccessible(true);
 
 foreach (array(2, 7, 64) as $input) {
     if ($probe->invoke($installer, PHP_BINARY, $input) !== (string) ($input * $input)) {

@@ -68,7 +68,7 @@ if ($scenario['native_dropdown'] ?? false) {
     // Bootstrap field substitution is a fixture port; labels have no substitution tokens.
     define('VALID_HOST_FIELDS', '(hostname|host_id)');
     foreach (['form_dropdown' => 'lib/html_form.php', 'html_create_list' => 'lib/html.php', 'null_out_substitutions' => 'lib/variables.php', 'escape_page_action' => 'lib/functions.php'] as $name => $file) eval(test_php_function_source(file_get_contents($root . '/' . $file), $name));
-    $db->sqliteCreateFunction('CONCAT_WS', static fn($separator, ...$values) => implode($separator, array_filter($values, static fn($value) => $value !== null)));
+    $db->createFunction('CONCAT_WS', static fn($separator, ...$values) => implode($separator, array_filter($values, static fn($value) => $value !== null)));
     $db->exec("CREATE TABLE graph_tree(id INTEGER PRIMARY KEY,name TEXT);
         INSERT INTO graph_local(id,host_id,graph_template_id) VALUES(101,12,5);
         INSERT INTO graph_templates_graph(id,local_graph_id,graph_template_id,title_cache) VALUES(201,101,5,'Allowed graph');

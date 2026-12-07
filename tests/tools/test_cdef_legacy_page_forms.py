@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'Symfony'))
-from cdef_legacy_page_scenarios import REQUIRED_CHECKS, RenderedForm
+from cdef_legacy_page_scenarios import REQUIRED_CHECKS, RenderedForm, verify_page_head
 
 
 class RenderedFormTest(unittest.TestCase):
@@ -82,6 +82,34 @@ class RenderedFormTest(unittest.TestCase):
         self.assertEqual(['host.php?action=edit&id=7',
                           'data_sources.php?action=ds_edit&id=3&filter=a%26b'], parser.links)
         self.assertEqual([{'id': '7'}], parser.forms)
+
+
+class PageHeadTest(unittest.TestCase):
+    HEAD = "<header id='cactiPageHead' class='cactiPageHead'><div id='tabs'></div></header>"
+    MENU = ("<div id='navigation'><table role='presentation'><tr><td><table width='100%'></table></td></tr>"
+            "<tr><td><a class='cactiLogo pic' href='/about.php' aria-label='About Kadupul'></a></td></tr></table></div>")
+
+    def test_console_head_and_menu_contract(self):
+        self.assertTrue(verify_page_head(self.HEAD + self.MENU, True))
+        self.assertTrue(verify_page_head(self.HEAD + self.MENU))
+        self.assertTrue(verify_page_head(self.HEAD, False))
+
+    def test_previous_banner_division_and_redundant_roles_fail(self):
+        for head in ("<div id='cactiPageHead' class='cactiPageHead' role='banner'></div>",
+                     "<header id='cactiPageHead' role='banner'></header>",
+                     self.HEAD + self.HEAD, ''):
+            with self.subTest(head=head):
+                self.assertFalse(verify_page_head(head))
+                self.assertFalse(verify_page_head(head + self.MENU, True))
+
+    def test_console_menu_requires_presentation_and_named_logo(self):
+        for menu in (self.MENU.replace(" role='presentation'", ''),
+                     self.MENU.replace(" aria-label='About Kadupul'", ''),
+                     self.MENU.replace("aria-label='About Kadupul'", "aria-label=' '"),
+                     self.MENU.replace('cactiLogo pic', 'pic'), ''):
+            with self.subTest(menu=menu):
+                self.assertFalse(verify_page_head(self.HEAD + menu, True))
+        self.assertFalse(verify_page_head(self.HEAD + self.MENU, False))
 
 
 if __name__ == '__main__':

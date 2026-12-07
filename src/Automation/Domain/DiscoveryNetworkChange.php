@@ -89,7 +89,7 @@ final readonly class DiscoveryNetworkChange
         $settings['subnet_range'] = self::subnetRange($fields['subnet_range']);
         [$total, $invalid] = DiscoveryRange::total($settings['subnet_range']);
         if ($total === null) {
-            throw new DiscoveryNetworkRejected("Network '%network%' is invalid.", ['%network%' => (string) $invalid], 'subnet_range');
+            throw new DiscoveryNetworkRejected("Network '%network%' is invalid.", ['%network%' => $invalid], 'subnet_range');
         }
         if ($total > DiscoveryRange::TOTAL_MAX) {
             throw new DiscoveryNetworkRejected('The ranges cover more than %count% addresses.', ['%count%' => (string) DiscoveryRange::TOTAL_MAX], 'subnet_range');

@@ -22,7 +22,7 @@ $_SERVER['REQUEST_METHOD'] = 'POST';
 $config = array('poller_id' => 1, 'connection' => 'online', 'url_path' => '/');
 $user_auth_roles = array('Graph & device roles' => array(7, 8, 101));
 $user_auth_realms = array(7 => 'Configure Graph Management', 8 => 'View Device Management', 101 => 'Plugin -> Special', 10001 => 'First link', 10002 => 'Second link', 120 => 'Plugin -> %s Settings', 900 => 'Legacy -> Old & realm', 0 => 'Legacy -> Zero');
-$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec("CREATE TABLE user_auth_realm(user_id INTEGER, realm_id INTEGER, UNIQUE(user_id,realm_id));
     CREATE TABLE user_auth_group_realm(group_id INTEGER, realm_id INTEGER, UNIQUE(group_id,realm_id));
     CREATE TABLE external_links(id INTEGER, sortorder INTEGER, style TEXT, extendedstyle TEXT, title TEXT);
@@ -43,8 +43,8 @@ $opposite = $group ? 'user_auth_realm' : 'user_auth_group_realm';
 $db->exec('DELETE FROM ' . $opposite . ' WHERE ' . ($group ? 'user_id' : 'group_id') . '=42');
 $db->exec('INSERT INTO ' . $opposite . ' VALUES(42,8)');
 $db->exec('CREATE TABLE user_auth_group(id INTEGER PRIMARY KEY); INSERT INTO user_auth_group(id) VALUES(41),(42),(43),(44); CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms INTEGER DEFAULT 0); CREATE TABLE user_auth_cache(user_id INTEGER, token TEXT); INSERT INTO user_auth(id) VALUES(41),(42),(43),(44); CREATE TABLE user_auth_group_members(group_id INTEGER,user_id INTEGER); INSERT INTO user_auth_group_members VALUES(42,42),(42,44),(43,43)');
-$db->sqliteCreateFunction('RAND', static fn() => 0.5);
-$db->sqliteCreateFunction('FLOOR', static fn($value) => floor($value));
+$db->createFunction('RAND', static fn() => 0.5);
+$db->createFunction('FLOOR', static fn($value) => floor($value));
 $queries = array();
 function realm_statement($sql, $params = array())
 {

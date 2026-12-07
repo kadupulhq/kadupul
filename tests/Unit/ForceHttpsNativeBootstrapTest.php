@@ -56,9 +56,10 @@ final class ForceHttpsNativeBootstrapTest extends TestCase
             self::assertTrue($ready, file_get_contents($directory . '/stderr.log'));
             $context = stream_context_create(array('http' => array('follow_location' => 0, 'ignore_errors' => true, 'timeout' => 5)));
             $body = file_get_contents('http://' . $address . '/test', false, $context);
+            $responseHeaders = http_get_last_response_headers();
             self::assertNotFalse($body);
-            self::assertStringContainsString(' ' . $status . ' ', $http_response_header[0]);
-            $locations = array_values(array_filter($http_response_header, fn($header) => str_starts_with(strtolower($header), 'location:')));
+            self::assertStringContainsString(' ' . $status . ' ', $responseHeaders[0]);
+            $locations = array_values(array_filter($responseHeaders, fn($header) => str_starts_with(strtolower($header), 'location:')));
             self::assertSame($location === null ? array() : array('Location: ' . $location), $locations);
             self::assertSame($status === 200 ? 'NATIVE_BOOTSTRAP_CONTINUED' : '', $body);
             if ($coverage !== null) {

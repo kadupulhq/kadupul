@@ -8,8 +8,8 @@
 .Differences thead th {
 	text-align: left;
 	border-bottom: 1px solid #000;
-	background: rgba(255, 255, 255, 0.2);
-	color: rgb(214, 215, 219);
+	background: #353744;
+	color: #D6D7DB;
 	padding: 4px;
 	font-size: 11px;
 	font-weight: normal;
@@ -33,32 +33,32 @@
 }
 
 .DifferencesSideBySide .ChangeInsert td.Left {
-	background: rgba(46, 160, 67, 0.15);
+	background: #14532D;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeInsert td.Right {
-	background: rgba(46, 160, 67, 0.15);
+	background: #14532D;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeDelete td.Left {
-	background: rgba(248, 81, 73, 0.15);
+	background: #7F1D1D;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeDelete td.Right {
-	background: rgba(46, 160, 67, 0.15);
+	background: #14532D;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeReplace .Left {
-	background: rgba(248, 81, 73, 0.15);
+	background: #7F1D1D;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeReplace .Right {
-	background: rgba(46, 160, 67, 0.15);
+	background: #14532D;
 	color: snow;
 }
 
@@ -67,39 +67,39 @@
 }
 
 .DifferencesSideBySide .ChangeReplace td.Left del {
-	background: rgba(248, 81, 73, 0.40);
+	background: #B91C1C;
 	color: snow;
 }
 
 .DifferencesSideBySide .ChangeReplace td.Right ins {
-	background: rgba(46, 160, 67, 0.40);
+	background: #15803D;
 	color: snow;
 }
 
 .Differences .Skipped {
-	background: rgba(47, 47, 47, 0.6);
+	background: #2F2F2F;
 	color: snow;
 }
 
 .DifferencesInline .ChangeReplace .Left,
 .DifferencesInline .ChangeDelete .Left {
-	background: rgba(248, 81, 73, 0.15);
+	background: #7F1D1D;
 	color: snow;
 }
 
 .DifferencesInline .ChangeReplace .Right,
 .DifferencesInline .ChangeInsert .Right {
-	background: rgba(46, 160, 67, 0.15);
+	background: #14532D;
 	color: snow;
 }
 
 .DifferencesInline .ChangeReplace ins {
-	background: rgba(46, 160, 67, 0.40);
+	background: #15803D;
 	color: snow;
 }
 
 .DifferencesInline .ChangeReplace del {
-	background: rgba(248, 81, 73, 0.40);
+	background: #B91C1C;
 	color: snow;
 }
 

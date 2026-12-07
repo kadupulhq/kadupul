@@ -16,8 +16,8 @@ if (isset($argv[3])) {
     $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-cookie-native.php', $argv[1], array('lib/auth.php', 'src/IdentityAccess/Application/Port/LocalLoginPolicy.php', 'src/IdentityAccess/Application/Command/ApplyLocalLoginPolicy.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php', 'src/IdentityAccess/Domain/PasswordComplexity.php', 'src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php', 'src/IdentityAccess/Application/Port/AccountLockoutStatus.php', 'src/IdentityAccess/Application/Query/IsAccountLocked.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php', 'lib/graph_item_choices.php', 'include/global_constants.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'));
 }
 $config = array();
-$db = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$db->sqliteCreateFunction('NOW', static fn() => date('Y-m-d H:i:s'));
+$db = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db->createFunction('NOW', static fn() => date('Y-m-d H:i:s'));
 $db->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY, username TEXT, realm INTEGER, enabled TEXT, locked TEXT, password TEXT, lastfail INTEGER, failed_attempts INTEGER, password_change TEXT DEFAULT '', must_change_password TEXT DEFAULT '')");
 $db->exec("INSERT INTO user_auth(id,username,realm,enabled,locked,password,lastfail,failed_attempts) VALUES(42,'alice',0,'on','','',0,0),(43,'alice',3,'on','','',0,0),(44,'foreign',0,'on','','',0,0)");
 $db->exec('CREATE TABLE user_auth_cache(user_id INTEGER, hostname TEXT, last_update TEXT, token TEXT)');

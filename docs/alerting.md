@@ -172,6 +172,41 @@ repeated.
 | `failed` | Five attempts failed. It is logged and not retried |
 | `suppressed` | Administrator notification is off or no Primary Admin is set. Never sent |
 
+### Retaining and removing history
+
+History stays until an operator explicitly removes it. On the primary
+collector, preview one page before a chosen midnight UTC cutoff:
+
+```sh
+php bin/console kadupul:alerting:prune --before=2026-01-01 --limit=100
+```
+
+After taking a database backup, repeat that invocation with `--execute` to
+delete the eligible incidents and their notifications. Use the printed
+`--after-id` with the same cutoff and execution mode to inspect the next page.
+An empty page ends the sweep. Start each new sweep with `--after-id=0`; a
+retained incident can become eligible later. Preview and execution are
+separate snapshots and may report different counts.
+
+Only closed or orphaned incidents with an end time before the cutoff qualify.
+Open and acknowledged incidents remain. Every notification for an incident
+must be `sent`, `suppressed` or `failed`, with all recorded queue, lease and
+send timestamps before the cutoff. Pending or sending mail keeps its entire
+incident, including an expired claim. Failed/suppressed settlement times were
+not recorded in Phase 1; this policy uses the timestamps that exist, not age
+since settlement. Recent acknowledgements also retain the incident.
+
+Each call inspects at most 500 incidents and deletes at most 1,000 notifications.
+It reads one extra notification to detect oversized pages. A page with
+too many notifications fails without deletion; lower `--limit`. An individual
+incident over that cap requires investigation. Notifications whose incident
+is already missing are left untouched. There is no automatic schedule, and
+the explicit command works even with `alerting_enable` off. After a failed or
+interrupted execution, inspect the page again before retrying. Deleted history
+can only be recovered from a backup. See [ADR 0012](adr/0012-alert-history-retention.md).
+
+### Delivery and retries
+
 Retries come 60, 300, 900 and 1800 seconds after the previous failure. A
 missing administrator account or address counts as a failed attempt, so fixing
 it while attempts remain lets the mail go out.
