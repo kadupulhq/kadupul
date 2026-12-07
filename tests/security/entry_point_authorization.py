@@ -293,11 +293,12 @@ def route_fixtures(rig, rows, ids):
         forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
         if any(entry == forwarding for entry, _, _ in rows):
             # The forward/stop confirmation needs a real cached notification.
-            # Fresh installs may have none; add one under the net-snmp test arc.
+            # The installer's MIB cache stores OIDs with a leading dot; if the
+            # cache is empty, add one in that form under the net-snmp test arc.
             oid = rig.sql("SELECT MIN(oid) FROM snmpagent_cache WHERE kind = 'Notification'").strip()
             if oid == 'NULL' or oid == '':
-                oid = rig.sql("INSERT INTO snmpagent_cache (oid,name,mib,kind) VALUES ('1.3.6.1.4.1.8072.9999.9999.1','entrySweepNotification','ENTRY-SWEEP-MIB','Notification'); SELECT oid FROM snmpagent_cache WHERE oid = '1.3.6.1.4.1.8072.9999.9999.1'").strip()
-            if len(oid) > 50 or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', oid):
+                oid = rig.sql("INSERT INTO snmpagent_cache (oid,name,mib,kind) VALUES ('.1.3.6.1.4.1.8072.9999.9999.1','entrySweepNotification','ENTRY-SWEEP-MIB','Notification'); SELECT oid FROM snmpagent_cache WHERE oid = '.1.3.6.1.4.1.8072.9999.9999.1'").strip()
+            if len(oid) > 50 or not re.fullmatch(r'\.?[0-9]+(?:\.[0-9]+)*', oid):
                 raise RuntimeError('Missing concrete notification oid')
             ids['utilities/notification-receivers']['query'] = {forwarding: [('oids[]', oid)]}
     if present('data-collection/collectors/'):

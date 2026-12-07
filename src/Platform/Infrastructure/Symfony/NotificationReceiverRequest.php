@@ -109,8 +109,9 @@ final class NotificationReceiverRequest
             throw new \InvalidArgumentException('Invalid notification selection.');
         }
         foreach ($raw as $oid) {
-            // snmpagent_cache.oid is varchar(50) holding a dotted numeric OID.
-            if (!is_string($oid) || strlen($oid) > 50 || preg_match('/\A[0-9]+(\.[0-9]+)*\z/D', $oid) !== 1) {
+            // snmpagent_cache.oid is varchar(50). The MIB parser stores it with
+            // a leading dot (.1.3.6.1...), so accept that form as well as bare.
+            if (!is_string($oid) || strlen($oid) > 50 || preg_match('/\A\.?[0-9]+(\.[0-9]+)*\z/D', $oid) !== 1) {
                 throw new \InvalidArgumentException('Invalid notification selection.');
             }
         }

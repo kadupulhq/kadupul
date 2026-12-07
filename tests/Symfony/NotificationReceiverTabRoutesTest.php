@@ -25,6 +25,8 @@ use Symfony\Component\HttpFoundation\Response;
 /** The managers.php list actions and Notifications and Logs tabs through their Symfony routes. */
 final class NotificationReceiverTabRoutesTest extends TestCase
 {
+    // cactiNotifyDeviceDown exactly as the MIB parser stores CACTI-MIB in snmpagent_cache.
+    private const string STORED_OID = '.1.3.6.1.4.1.23925.3.2.2';
     private const string REVISION = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 
     private Kernel $kernel;
@@ -74,7 +76,7 @@ final class NotificationReceiverTabRoutesTest extends TestCase
             $this->filters[] = $filters;
             return ['records' => [['id' => 1, 'time' => 0, 'severity' => 4, 'notification' => 'linkDown', 'description' => '', 'varbinds' => '<script>x</script>']], 'total' => 1];
         });
-        $activity->method('findNotifications')->willReturnCallback(fn(array $oids): array => array_intersect_key(['1.3.6.1.6.3.1.1.5.3' => ['name' => 'linkDown', 'mib' => 'IF-MIB']], array_flip($oids)));
+        $activity->method('findNotifications')->willReturnCallback(fn(array $oids): array => array_intersect_key(['1.3.6.1.6.3.1.1.5.3' => ['name' => 'linkDown', 'mib' => 'IF-MIB'], self::STORED_OID => ['name' => 'cactiNotifyDeviceDown', 'mib' => 'CACTI-MIB']], array_flip($oids)));
         $activity->method('setForwarding')->willReturnCallback(function (int $actor, int $id, array $oids, bool $forward): void {
             $this->writes[] = ['forward', $actor, $id, $oids, $forward];
         });
@@ -153,6 +155,19 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         self::assertSame(422, $this->post('/utilities/notification-receivers/7/logs/purge', [])->getStatusCode());
         self::assertSame(303, $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode());
         self::assertSame([['forward', 42, 7, ['1.3.6.1.6.3.1.1.5.3'], true], ['purge', 42, 7]], $this->writes);
+    }
+
+    public function testStoredMibOidsCanBeForwardedAndMalformedOnesAreRefused(): void
+    {
+        $url = '/utilities/notification-receivers/7/notifications/forward?oids[]=' . self::STORED_OID;
+        self::assertSame(200, $this->get($url)->getStatusCode());
+        $selection = json_encode([self::STORED_OID], JSON_THROW_ON_ERROR);
+        self::assertSame(303, $this->post($url, ['notification_receiver_selection' => ['selection' => $selection, '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame([['forward', 42, 7, [self::STORED_OID], true]], $this->writes);
+        foreach (['.', '..1.3', '.1.3.', '1..3', ' .1.3', '.1.3 ', '.' . str_repeat('1.', 24) . '11'] as $oid) {
+            self::assertSame(400, $this->get('/utilities/notification-receivers/7/notifications/forward?oids[]=' . rawurlencode($oid))->getStatusCode(), $oid);
+        }
+        self::assertSame([['forward', 42, 7, [self::STORED_OID], true]], $this->writes);
     }
 
     public function testChangesOnARemoteCollectorAreRefusedBeforeTheFormIsProcessed(): void

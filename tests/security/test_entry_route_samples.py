@@ -182,7 +182,8 @@ class RouteSamples(unittest.TestCase):
         forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
         edit = 'app.php/utilities/notification-receivers/{id}/edit'
         detail = 'methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9} operation=forward|stop'
-        for cached, expected in (('1.3.6.1.6.3.1.1.5.1', '1.3.6.1.6.3.1.1.5.1'), ('NULL', '1.3.6.1.4.1.8072.9999.9999.1')):
+        # cactiNotify as the installer's MIB cache stores it, and the fallback row.
+        for cached, expected in (('.1.3.6.1.4.1.23925.3.2.1', '.1.3.6.1.4.1.23925.3.2.1'), ('NULL', '.1.3.6.1.4.1.8072.9999.9999.1')):
             class Rig:
                 inserted = False
                 existing = cached
@@ -193,7 +194,7 @@ class RouteSamples(unittest.TestCase):
                         return self.existing
                     if 'INSERT INTO snmpagent_cache ' in statement:
                         self.inserted = True
-                        return '1.3.6.1.4.1.8072.9999.9999.1'
+                        return '.1.3.6.1.4.1.8072.9999.9999.1'
                     raise AssertionError(statement)
             with self.subTest(cached=cached):
                 rig, ids = Rig(), {'devices': 7, 'sites': 9}
