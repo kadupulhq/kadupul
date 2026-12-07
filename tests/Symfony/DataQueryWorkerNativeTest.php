@@ -191,7 +191,7 @@ final class DataQueryWorkerNativeTest extends TestCase
      *
      * @return list<string>
      */
-    private static function statements(string $script): array
+    public static function statements(string $script): array
     {
         $statements = [];
         $delimiter = ';';

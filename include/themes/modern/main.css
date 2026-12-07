@@ -450,6 +450,7 @@ label {
 }
 
 .deviceUnknownBg {
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #0000ff;
@@ -470,7 +471,7 @@ label {
 }
 
 .deviceErrorBg {
-	color: rgba(22,22,22,0.8);
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #750F7D;
@@ -505,7 +506,7 @@ label {
 }
 
 .deviceAlertBg {
-	color: rgba(22,22,22,0.8);
+	color: #FFFFFF;
 	font-size: 10pt;
 	font-weight: bold;
 	background-color: #660000;
@@ -1828,7 +1829,7 @@ button.iconLink.spikekill {
 	padding: 0px;
 	display: none;
 	overflow: auto;
-	color: snow;
+	color: #000000;
 	background-color: #e5e5e5;
 	border: 1px solid #e5e5e5;
 }
@@ -1848,7 +1849,7 @@ button.iconLink.spikekill {
 }
 
 .textMenuHeader {
-	color: snow;
+	color: #000000;
 	background-color: #9C9C9C;
 	font-family: Verdana, Arial, Helvetica, sans-serif;
 	font-size: 10px;
@@ -2654,8 +2655,8 @@ tr#realtime td:first-child {
 	right: 0;
 	bottom: 0;
 	background-color: rgba(200,200,200,1);
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .checkboxSlider:before {
@@ -2670,8 +2671,8 @@ tr#realtime td:first-child {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .checkboxSlider {
@@ -2738,8 +2739,8 @@ input:checked + .checkboxSlider:before {
 	height: 24px;
 	width: 24px;
 	background-color: rgba(200,200,200,1);
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 }
 
 .radioSlider:before {
@@ -2755,8 +2756,8 @@ input:checked + .checkboxSlider:before {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .radioSlider {
@@ -2830,4 +2831,11 @@ td.center > table {
 
 .tableRowGraph td {
     padding-left: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.checkboxSlider, .radioSlider, .checkboxSlider:before, .radioSlider:before {
+		-webkit-transition: none;
+		transition: none;
+	}
 }

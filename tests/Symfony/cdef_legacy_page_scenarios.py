@@ -32,6 +32,10 @@ REQUIRED_CHECKS = (
     'installed aggregate graph cache refusal preserves cache and reports saved title',
     'installed aggregate graph regeneration refusal preserves generated items and reports saved settings',
     'installed legacy aggregate and color page scenarios completed cleanup',
+    'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /graphs.php',
+    'installed graph page head is one unlabelled header landmark: /graph_view.php',
+    'installed general page head is one unlabelled header landmark without a user menu: /auth_profile.php',
+    'installed general page head with a plugin user menu names its logo and presents its menu table: /auth_profile.php',
 )
 
 
@@ -105,6 +109,61 @@ class RenderedForm(HTMLParser):
         elif tag == 'form' and self.current is not None:
             self.forms.append(self.current)
             self.current = None
+
+
+class PageHead(HTMLParser):
+    """Record the legacy page head landmark and the console menu's accessible names."""
+
+    def __init__(self):
+        super().__init__()
+        self.heads = []
+        self.navigation = 0
+        self.menus = []
+        self.logos = []
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if attrs.get('id') == 'cactiPageHead':
+            self.heads.append((tag, attrs))
+        if attrs.get('id') == 'navigation':
+            self.navigation += 1
+        elif tag == 'table' and self.navigation and len(self.menus) < self.navigation:
+            # The first table inside #navigation holds draw_menu() and the logo.
+            self.menus.append(attrs)
+        if tag == 'a' and 'cactiLogo' in (attrs.get('class') or '').split():
+            self.logos.append(attrs)
+
+
+def verify_page_head(body, console_menu=None):
+    """Return whether a full legacy page renders the header landmark contract.
+
+    console_menu None checks only the landmark, False also requires the page
+    to omit the menu, and True requires its presentational table and named logo.
+    """
+    head = PageHead()
+    head.feed(body)
+    landmark = len(head.heads) == 1 and head.heads[0][0] == 'header' and 'role' not in head.heads[0][1]
+    if console_menu is None:
+        return landmark
+    if not console_menu:
+        return landmark and head.navigation == 0
+    return (landmark and head.navigation == 1 and len(head.menus) == 1
+            and head.menus[0].get('role') == 'presentation' and len(head.logos) == 1
+            and (head.logos[0].get('aria-label') or '').strip() != '')
+
+
+def verify_page_heads(session, check):
+    """Render the console, graph and general page heads through real authenticated pages."""
+    from permission_denied_scenarios import page
+    status, body, _ = page(session, '/graphs.php')
+    check(status == 200 and verify_page_head(body, True),
+          'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /graphs.php')
+    status, body, _ = page(session, '/graph_view.php?action=tree')
+    check(status == 200 and verify_page_head(body),
+          'installed graph page head is one unlabelled header landmark: /graph_view.php')
+    status, body, _ = page(session, '/auth_profile.php')
+    check(status == 200 and verify_page_head(body, False),
+          'installed general page head is one unlabelled header landmark without a user menu: /auth_profile.php')
 
 
 def request(session, path, fields=None):
@@ -536,6 +595,7 @@ def verify_cdef_legacy_pages(harness, session, check):
             status, body, _ = request(session, page)
             check(status == 200 and 'login_username' not in body,
                   'installed legacy page authenticates real cookie: ' + page)
+        verify_page_heads(session, check)
         graph_template = 4
         check(int(harness.sql('SELECT COUNT(*) FROM graph_templates_item WHERE local_graph_id=0 '
                               'AND graph_template_id=4').strip()) > 1,

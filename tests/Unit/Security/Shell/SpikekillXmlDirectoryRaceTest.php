@@ -17,7 +17,6 @@ test('XML and backup creation bind returned paths to the resolved directory', fu
     $reflection = new ReflectionClass(spikekill::class);
     $instance = $reflection->newInstanceWithoutConstructor();
     $method = $reflection->getMethod($operation);
-    $method->setAccessible(true);
     $dir = $root . '/alias/backup';
     $args = $operation === 'copyFileSafely' ? array($root . '/source.rrd', $dir . '/copy.rrd', $dir) : array($dir);
     try {
@@ -75,9 +74,7 @@ test('directory identity rejects replacement before and during exclusive creatio
         $instance->swapDirectory = $root . '/target';
     }
     $method = new ReflectionMethod(spikekill::class, $operation);
-    $method->setAccessible(true);
     $canonical = new ReflectionMethod(spikekill::class, 'canonicalDir');
-    $canonical->setAccessible(true);
     $canonical->invoke($instance, $root . '/target');
     if ($operation === 'copyFileSafely') {
         file_put_contents($root . '/target/copy.rrd', 'collision');
@@ -112,7 +109,6 @@ test('writable leaf directories and ancestors are refused before file creation',
     $class = new ReflectionClass(spikekill::class);
     $instance = $class->newInstanceWithoutConstructor();
     $method = $class->getMethod('createXmlFileExclusively');
-    $method->setAccessible(true);
     try {
         expect($method->invoke($instance, $root . '/target'))->toBeFalse()
             ->and(glob($root . '/target/*'))->toBe(array());
@@ -132,7 +128,6 @@ test('another account cannot supply a privileged work directory', function () {
     chown($root, 65534);
     $class = new ReflectionClass(spikekill::class);
     $method = $class->getMethod('canonicalDir');
-    $method->setAccessible(true);
     try {
         expect($method->invoke($class->newInstanceWithoutConstructor(), $root))->toBeFalse();
     } finally {

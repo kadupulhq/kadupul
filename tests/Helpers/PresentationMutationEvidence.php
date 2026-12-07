@@ -73,7 +73,7 @@ final class PresentationMutationStatement extends PDOStatement
     }
 }
 
-final class PresentationMutationDatabase extends PDO
+final class PresentationMutationDatabase extends \Pdo\Sqlite
 {
     public array $prepared = array();
 

@@ -80,8 +80,8 @@ function db_fetch_cell_prepared(...$args){if($GLOBALS['collector']==='recovery')
 require $root.'/lib/installer.php';
 $cacti_version_codes=array('1.1.6'=>'fixture');
 $reflection=new ReflectionClass('Installer');$installer=$reflection->newInstanceWithoutConstructor();
-$property=$reflection->getProperty('old_cacti_version');$property->setAccessible(true);$property->setValue($installer,'1.1.5');
-$method=$reflection->getMethod('upgradeDatabase');$method->setAccessible(true);
+$property=$reflection->getProperty('old_cacti_version');$property->setValue($installer,'1.1.5');
+$method=$reflection->getMethod('upgradeDatabase');
 ob_start();
 try {
     $result=$method->invoke($installer);

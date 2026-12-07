@@ -150,13 +150,14 @@ PHP;
                         'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
                         'content' => http_build_query($data), 'follow_location' => 0, 'timeout' => 5)));
                     file_get_contents('http://' . $address . '/plugins.php', false, $context);
-                    expect($http_response_header[0])->toContain('302');
+                    $responseHeaders = http_get_last_response_headers();
+                    expect($responseHeaders[0])->toContain('302');
                     $location = 'plugins.php' . ($state >= 0 ? '?state=5' : '');
                     if ($ajax) {
                         $location .= ($state >= 0 ? '&' : '?') . 'header=false';
                     }
-                    expect($http_response_header)->toContain('Location: ' . $location);
-                    expect($http_response_header)->toContain('X-Test-Mutation: ' . (str_starts_with($mode, 'remote_') ? 'remote' : $mode));
+                    expect($responseHeaders)->toContain('Location: ' . $location);
+                    expect($responseHeaders)->toContain('X-Test-Mutation: ' . (str_starts_with($mode, 'remote_') ? 'remote' : $mode));
                     if ($coverage !== null) {
                         $scenario = json_encode(array(json_encode(array('plugin-redirect', $mode, $ajax ? 'false' : '', $state), JSON_THROW_ON_ERROR), hash('sha256', $program)), JSON_THROW_ON_ERROR);
                         admin_mutation_import_coverage($this, $coverage, $dir, $scenario, array('redirect-response-observed', 'fixture-mutation-boundary-observed'), 'plugins.php', $mode === 'install' && !$ajax && $state === -1);
@@ -202,7 +203,7 @@ function read_config_option($name) { return ''; }
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
 // The real permission adapter now opens a transaction on the active PDO.
 // Use actual isolated SQL state so admitted requests reach and complete it.
-$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec('CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms INTEGER NOT NULL, policy_graphs INTEGER);
 CREATE TABLE user_auth_group(id INTEGER PRIMARY KEY, policy_graphs INTEGER);
 CREATE TABLE user_auth_cache(user_id INTEGER, token TEXT);
@@ -236,8 +237,8 @@ function db_fetch_assoc_prepared($sql, $parameters = array()) {
     return $statement->fetchAll(PDO::FETCH_ASSOC);
 }
 function db_execute($sql) { return db_execute_prepared($sql); }
-$db->sqliteCreateFunction('RAND', static fn() => 0.5);
-$db->sqliteCreateFunction('FLOOR', static fn($value) => floor($value), 1);
+$db->createFunction('RAND', static fn() => 0.5);
+$db->createFunction('FLOOR', static fn($value) => floor($value), 1);
 function db_begin_transaction($connection = null) { return ($connection ?? $GLOBALS['db'])->beginTransaction(); }
 function db_commit_transaction($connection = null) { return ($connection ?? $GLOBALS['db'])->commit(); }
 function db_rollback_transaction($connection = null) { return ($connection ?? $GLOBALS['db'])->rollBack(); }

@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "ഇല്ലാതാക്കുക"
 
@@ -75,19 +75,18 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "തുടരുക"
 
@@ -104,9 +103,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "താഴെയുള്ള അഗ്രഗേറ്റ് ഗ്രാഫുകൾ ടെംപ്ലേറ്റ് അധിഷ്ഠിത അഗ്രഗേറ്റിലേക്ക് മൈഗ്രേറ്റ് ചെയ്യുന്നതിന്, അവ ഒരു ഗ്രാഫ് ടെംപ്ലേറ്റ് മാത്രമേ ഉപയോഗിക്കാവൂ.  ദയവായി 'മടങ്ങുക' അമർത്തി ഒരേ ഗ്രാഫ് ടെംപ്ലേറ്റ് ഉപയോഗിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫുകൾ മാത്രം തിരഞ്ഞെടുക്കുക."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "മടങ്ങുക"
@@ -309,10 +308,10 @@ msgid "Matching Graphs"
 msgstr "യോജിക്കുന്ന ഗ്രാഫുകൾ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -327,12 +326,11 @@ msgid "Graphs"
 msgstr "ഗ്രാഫുകൾ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "സ്ഥിരസ്ഥിതി"
@@ -342,10 +340,10 @@ msgid "Part of Aggregate"
 msgstr "അഗ്രഗേറ്റിന്റെ ഭാഗം"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
 msgid "Go"
@@ -361,9 +359,9 @@ msgid "Set/Refresh Filters"
 msgstr "ഫിൽട്ടറുകൾ സജ്ജമാക്കുക/പുതുക്കുക"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -921,11 +919,10 @@ msgstr "പ്രവർത്തനസമയം"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "നില"
 
@@ -969,9 +966,9 @@ msgstr "ശുദ്ധീകരിക്കുക"
 msgid "Purge Discovered Devices"
 msgstr "കണ്ടെത്തിയ ഉപകരണങ്ങൾ ശുദ്ധീകരിക്കുക"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "ബാധകമല്ല"
 
@@ -1046,191 +1043,82 @@ msgstr "ഉപകരണം തിരഞ്ഞെടുക്കാനുള്�
 msgid "Graph Creation Criteria"
 msgstr "ഗ്രാഫ് സൃഷ്ടിക്കാനുള്ള മാനദണ്ഡം"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "പ്രവർത്തനരഹിതമാക്കുക"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "പ്രവർത്തനക്ഷമമാക്കുക"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "ഇപ്പോൾ കണ്ടെത്തുക"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "കണ്ടെത്തൽ റദ്ദാക്കുക"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "ഈ നെറ്റ്‌വർക്ക് കണ്ടെത്തൽ റേഞ്ച് ഫോമിന്റെ കാലാവധി കഴിഞ്ഞു. നെറ്റ്‌വർക്ക് വീണ്ടും തുറന്ന് അതിന്റെ നിലവിലെ ഫോം ഉപയോഗിക്കുക."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "നെറ്റ്‌വർക്ക് '%s'-ന്റെ കണ്ടെത്തൽ പുരോഗമിക്കുന്നതിനാൽ കണ്ടെത്തൽ പുനരാരംഭിക്കാൻ കഴിയില്ല"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "പ്രവർത്തനരഹിതമാക്കിയ നെറ്റ്‌വർക്ക് '%s'-ന് കണ്ടെത്തൽ നടത്താൻ കഴിയില്ല"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന നെറ്റ്‌വർക്ക്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന നെറ്റ്‌വർക്ക്(കൾ) പ്രവർത്തനക്ഷമമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന നെറ്റ്‌വർക്ക്(കൾ) പ്രവർത്തനരഹിതമാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന നെറ്റ്‌വർക്ക്(കൾ) കണ്ടെത്താൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "ഡീബഗ് മോഡിൽ കണ്ടെത്തൽ പ്രവർത്തിപ്പിക്കുക"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "നടന്നുകൊണ്ടിരിക്കുന്ന നെറ്റ്‌വർക്ക് കണ്ടെത്തൽ(കൾ) റദ്ദാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "നെറ്റ്‌വർക്ക് ഫിൽട്ടറുകൾ"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "നെറ്റ്‌വർക്കുകൾ"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "മാനുവൽ"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "ദിവസേന"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "ആഴ്ചതോറും"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "മാസംതോറും"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "മാസത്തിലെ ദിവസം"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "നെറ്റ്‌വർക്ക് പേര്"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "ഡാറ്റ കളക്ടർ"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "ഷെഡ്യൂൾ"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "ആകെ IP-കൾ"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "ഈ നെറ്റ്‌വർക്കിന്റെ കണ്ടെത്തലിന്റെ നിലവിലെ നില"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "തീർപ്പാക്കാനുള്ളത്/പ്രവർത്തിക്കുന്നത്/പൂർത്തിയായത്"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "പുരോഗതി"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "അപ്പ്/SNMP ഹോസ്റ്റുകൾ"
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "ത്രെഡുകൾ"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "അവസാന പ്രവർത്തനസമയം"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "അടുത്ത തുടക്കം"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "അവസാനം ആരംഭിച്ചത്"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "പ്രവർത്തനരഹിതം"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: data_debug.php pollers.php utilities.php
 msgid "Running"
 msgstr "പ്രവർത്തിക്കുന്നു"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "നിഷ്‌ക്രിയം"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "ഒരിക്കലുമില്ല"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "നെറ്റ്‌വർക്കുകളൊന്നും കണ്ടെത്തിയില്ല"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
 msgid "Refresh"
 msgstr "പുതുക്കുക"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d സെക്കൻഡ്"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d മിനിറ്റ്"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d മിനിറ്റ്"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "ഫിൽട്ടർ ചെയ്തവ മായ്ക്കുക"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -5539,7 +5427,8 @@ msgstr "ബാഹ്യ ലിങ്ക്"
 msgid "(Action)"
 msgstr "(പ്രവർത്തനം)"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "Kadupul-നെക്കുറിച്ച്"
 

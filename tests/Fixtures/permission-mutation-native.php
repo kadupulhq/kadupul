@@ -29,7 +29,7 @@ final class PermissionReceiptStatement extends PDOStatement
         $result = parent::closeCursor();
         // Exercise the actual driver's receipt read after its real DELETE completes.
         if (array_key_exists('affected_outcome', $GLOBALS['scenario']) && str_starts_with($this->queryString, 'DELETE FROM user_auth')) {
-            $GLOBALS['affected_rows'][spl_object_hash($GLOBALS['db'])] = $GLOBALS['scenario']['affected_outcome'];
+            $GLOBALS['affected_rows'][spl_object_id($GLOBALS['db'])] = $GLOBALS['scenario']['affected_outcome'];
         }
         return $result;
     }

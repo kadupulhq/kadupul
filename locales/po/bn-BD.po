@@ -114,8 +114,8 @@ msgstr "সকল আইটেম"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "যেকোনো"
 
@@ -128,18 +128,17 @@ msgid "Associate with Aggregate"
 msgstr "অ্যাগ্রিগেটের সাথে সংযুক্ত করুন"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "বাতিল"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -149,9 +148,9 @@ msgstr "পরিষ্কার করুন"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "ফিল্টার পরিষ্কার করুন"
 
@@ -188,10 +187,10 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "নিম্নলিখিত অ্যাগ্রিগেট গ্রাফ(সমূহ)-কে ট্রি ব্রাঞ্চের অধীনে রাখতে 'Continue'-তে ক্লিক করুন।"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "চালিয়ে যান"
 
@@ -208,22 +207,21 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "অ্যাগ্রিগেটগুলো থেকে নতুন অ্যাগ্রিগেট তৈরি করুন"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "ডিফল্ট"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "মুছে ফেলুন"
 
@@ -248,10 +246,10 @@ msgid "Disassociate with Aggregate"
 msgstr "অ্যাগ্রিগেট থেকে বিচ্ছিন্ন করুন"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
 msgid "Go"
@@ -339,8 +337,8 @@ msgstr "কোনো গ্রাফ পাওয়া যায়নি"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "কোনোটিই নয়"
 
@@ -390,30 +388,30 @@ msgid "Report Name"
 msgstr "রিপোর্টের নাম"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "ফিরে যান"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "অনুসন্ধান"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "ফিল্টারসমূহ সেট/রিফ্রেশ করুন"
 
@@ -433,7 +431,7 @@ msgstr "আকার"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "টেমপ্লেট"
 
@@ -935,9 +933,9 @@ msgstr "সর্বশেষ পরীক্ষা"
 msgid "Location"
 msgstr "অবস্থান"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "প্রযোজ্য নয়"
 
@@ -985,11 +983,10 @@ msgstr "SNMP নাম"
 msgid "Select Template"
 msgstr "টেমপ্লেট নির্বাচন করুন"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "অবস্থা"
 
@@ -1072,189 +1069,80 @@ msgstr "নিয়ম পাওয়া যায়নি।"
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "এই গ্রাফ নিয়ম ফর্মটির মেয়াদ শেষ হয়ে গেছে। নিয়মটি আবার খুলুন এবং এর বর্তমান ফর্মটি ব্যবহার করুন।"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d মিনিট"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d মিনিট"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d সেকেন্ড"
 
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "নিষ্ক্রিয় নেটওয়ার্ক '%s'-এর জন্য ডিসকভারি চালানো যাবে না"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "নেটওয়ার্ক '%s'-এর জন্য চলমান ডিসকভারি পুনরায় শুরু করা যাবে না"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "ডিসকভারি বাতিল করুন"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "ফিল্টারকৃত অংশ পরিষ্কার করুন"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "চলমান নেটওয়ার্ক ডিসকভারি(সমূহ) বাতিল করতে 'Continue'-তে ক্লিক করুন।"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "নিম্নলিখিত নেটওয়ার্ক(সমূহ) মুছে ফেলতে 'Continue'-তে ক্লিক করুন।"
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "নিম্নলিখিত নেটওয়ার্ক(সমূহ) নিষ্ক্রিয় করতে 'Continue'-তে ক্লিক করুন।"
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "নিম্নলিখিত নেটওয়ার্ক(সমূহ) ডিসকভার করতে 'Continue'-তে ক্লিক করুন।"
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "নিম্নলিখিত নেটওয়ার্ক(সমূহ) সক্রিয় করতে 'Continue'-তে ক্লিক করুন।"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "দৈনিক"
 
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "ডেটা কালেক্টর"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "নিষ্ক্রিয় করুন"
 
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "নিষ্ক্রিয়"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "এখনই ডিসকভার করুন"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "সক্রিয় করুন"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "নিষ্ক্রিয়/অলস"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "সর্বশেষ রানটাইম"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "সর্বশেষ শুরু"
-
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "ম্যানুয়াল"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "মাসিক"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "মাসের নির্দিষ্ট দিনে"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "নেটওয়ার্ক ফিল্টারসমূহ"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "নেটওয়ার্কের নাম"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "নেটওয়ার্কসমূহ"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "কখনোই নয়"
 
-#: automation_networks.php
-msgid "Next Start"
-msgstr "পরবর্তী শুরু"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "কোনো নেটওয়ার্ক পাওয়া যায়নি"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "অপেক্ষমাণ/চলমান/সম্পন্ন"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "অগ্রগতি"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
 msgid "Refresh"
 msgstr "রিফ্রেশ"
 
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "ডিবাগ মোডে ডিসকভার চালান"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: data_debug.php pollers.php utilities.php
 msgid "Running"
 msgstr "চলমান"
 
-#: automation_networks.php
-msgid "Schedule"
-msgstr "শিডিউল"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "এই নেটওয়ার্ক ডিসকভারির বর্তমান অবস্থা"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "এই নেটওয়ার্ক ডিসকভারি রেঞ্জ ফর্মটির মেয়াদ শেষ হয়ে গেছে। নেটওয়ার্কটি আবার খুলুন এবং এর বর্তমান ফর্মটি ব্যবহার করুন।"
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "থ্রেডসমূহ"
 
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "মোট IP সমূহ"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Up/SNMP হোস্টসমূহ"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "সাপ্তাহিক"
 
@@ -3870,7 +3758,8 @@ msgstr "AES-256"
 msgid "AES-256-C"
 msgstr "AES-256-C"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "Kadupul সম্পর্কে"
 
@@ -18313,5 +18202,3 @@ msgstr "VDEF সমূহ [নতুন]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ব্যবহৃত হচ্ছে এমন VDEFs মুছে ফেলা যাবে না। ব্যবহৃত হচ্ছে বলতে কোনো গ্রাফ বা গ্রাফ টেমপ্লেট দ্বারা নির্দেশিত থাকাকে বোঝায়।"
-
-

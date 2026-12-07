@@ -38,6 +38,9 @@ final class BoostQueueDatabaseTest extends TestCase
         preg_match('/CREATE TABLE poller_output_boost_processes \(.*?\) ENGINE=MEMORY;/s', (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql'), $table);
         self::assertNotEmpty($table);
         $this->admin->exec($table[0]);
+        preg_match('/CREATE TABLE `poller_output_boost_local_data_ids` \(.*?\) ENGINE=InnoDB ROW_FORMAT=Dynamic;/s', (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql'), $assignments);
+        self::assertNotEmpty($assignments);
+        $this->admin->exec($assignments[0]);
         $this->admin->exec('CREATE TABLE settings (name VARCHAR(64) PRIMARY KEY, value VARCHAR(255))');
         $this->connection = [
             'BOOST_QUEUE_DSN' => $host . ';dbname=' . $this->schema,
@@ -156,7 +159,13 @@ final class BoostQueueDatabaseTest extends TestCase
         file_put_contents($dir . '/include/cli_check.php', '<?php require ' . var_export(dirname(__DIR__) . '/Fixtures/boost-queue-database-bootstrap.php', true) . '; $config = array("base_path" => ' . var_export($dir, true) . ');');
         try {
             $process = proc_open([PHP_BINARY, $dir . '/bin/legacy-boost-partition.php'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, array_merge(getenv(), $this->connection));
-            fwrite($pipes[0], json_encode(['run' => $run, 'partition' => 1], JSON_THROW_ON_ERROR));
+            fwrite($pipes[0], json_encode([
+                'run' => $run,
+                'partition' => 1,
+                'archives' => ['poller_output_boost_arch_test'],
+                'total_rows' => 5,
+                'data_sources' => 1,
+            ], JSON_THROW_ON_ERROR));
             fclose($pipes[0]);
             $output = (string) stream_get_contents($pipes[1]);
             stream_get_contents($pipes[2]);

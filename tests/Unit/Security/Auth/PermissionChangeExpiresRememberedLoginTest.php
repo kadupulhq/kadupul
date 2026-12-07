@@ -20,9 +20,9 @@ function remembered_login_reset_run(string $scenario): array
         $program .= test_php_function_source($auth, $name) . "\n";
     }
     $program .= <<<'PHP'
-$db = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$db->sqliteCreateFunction('RAND', static fn() => 0.5);
-$db->sqliteCreateFunction('FLOOR', 'floor');
+$db = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$db->createFunction('RAND', static fn() => 0.5);
+$db->createFunction('FLOOR', 'floor');
 $database_hostname = 'fixture'; $database_port = 0; $database_default = 'auth';
 $database_sessions = array('fixture:0:auth' => $db);
 $db->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms INTEGER NOT NULL DEFAULT 7);

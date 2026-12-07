@@ -1141,7 +1141,7 @@ parameters:
 			path: src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php
 
 		-
-			message: '#^Parameter \#3 \$orderedItemIds of method Kadupul\\GraphDefinition\\Application\\Port\\VdefEditor\:\:reorder\(\) expects list\<int\>, array\<int\<\-1, max\>, mixed\> given\.$#'
+			message: '#^Parameter \#3 \$orderedItemIds of method Kadupul\\GraphDefinition\\Application\\Port\\VdefEditor\:\:reorder\(\) expects list\<int\>, array\<int\<0, max\>, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php
@@ -1391,12 +1391,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Graphing/Domain/PaletteColorFilters.php
-
-		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: src/Graphing/Domain/PaletteCsv.php
 
 		-
 			message: '#^Method Kadupul\\Graphing\\Domain\\PaletteCsv\:\:parse\(\) should return list\<array\{name\: string, hex\: string\}\> but returns non\-empty\-list\<non\-empty\-array\<string, string\|null\>\>\.$#'
@@ -2286,18 +2280,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: src/Graphing/Infrastructure/Persistence/DbalGraphingAdministrationCatalog.php
-
-		-
-			message: '#^Offset ''devices'' might not exist on array\{\}\|array\{graphs\: string, devices\: string\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 2
-			path: src/Graphing/Infrastructure/Persistence/DbalGraphingManagementCatalog.php
-
-		-
-			message: '#^Offset ''graphs'' might not exist on array\{\}\|array\{graphs\: string, devices\: string\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 2
-			path: src/Graphing/Infrastructure/Persistence/DbalGraphingManagementCatalog.php
 
 		-
 			message: '#^Parameter \#1 \$records of class Kadupul\\Navigation\\Contract\\Management\\CatalogPage constructor expects list\<array\<string, float\|int\|string\|null\>\>, list\<array\<string, mixed\>\> given\.$#'
@@ -3656,6 +3638,12 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/LegacyBrowserSession.php
 
 		-
+			message: '#^Call to function password_hash\(\) on a separate line has no effect\.$#'
+			identifier: function.resultUnused
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php
+
+		-
 			message: '#^Function db_fetch_row_prepared not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -3706,18 +3694,6 @@ parameters:
 		-
 			message: '#^Parameter \#3 \$options of function setcookie expects array\{expires\?\: int, path\?\: string, domain\?\: string, secure\?\: bool, httponly\?\: bool, samesite\?\: ''Lax''\|''lax''\|''None''\|''none''\|''Strict''\|''strict''\}, array\{path\: mixed, domain\: mixed, secure\: bool, httponly\: true, samesite\: ''Strict''\} given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between 1 and 1 will always evaluate to false\.$#'
-			identifier: notIdentical.alwaysFalse
-			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between 1 and 2 will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
 			count: 1
 			path: src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php
 
@@ -5312,7 +5288,7 @@ parameters:
 			path: src/Inventory/Infrastructure/Legacy/DeviceDiagnosticText.php
 
 		-
-			message: '#^Parameter \#1 \$string of function mb_convert_encoding expects array\|string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$string of function mb_convert_encoding expects array\<\*RECURSION\*\|bool\|float\|int\|string\|null\>\|string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Inventory/Infrastructure/Legacy/DeviceDiagnosticText.php
@@ -9050,6 +9026,12 @@ parameters:
 			path: src/Platform/Application/Command/WidenIdColumns.php
 
 		-
+			message: '#^Variable \$options on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: src/Platform/Application/Installer/InstallerWorkflow.php
+
+		-
 			message: '#^Call to function is_array\(\) with array\<string, string\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
@@ -9788,7 +9770,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleInstallation.php
 
 		-
-			message: '#^Cannot access offset string on mixed\.$#'
+			message: '#^Cannot access offset int on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
@@ -9842,7 +9824,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
 
 		-
-			message: '#^Parameter \#1 \$object of function spl_object_hash expects object, PDO\|null given\.$#'
+			message: '#^Parameter \#1 \$object of function spl_object_id expects object, PDO\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php
@@ -9992,12 +9974,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/InstallationConfiguration.php
 
 		-
-			message: '#^Method Kadupul\\Platform\\Infrastructure\\Legacy\\InstallationConfiguration\:\:values\(\) should return array but returns array\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/InstallationConfiguration.php
-
-		-
 			message: '#^Only booleans are allowed in \|\|, int\|false given on the right side\.$#'
 			identifier: booleanOr.rightNotBoolean
 			count: 1
@@ -10106,9 +10082,15 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LegacyCommandOutput.php
 
 		-
+			message: '#^Cannot access offset int on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php
+
+		-
 			message: '#^Cannot access offset string on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
+			count: 3
 			path: src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php
 
 		-
@@ -10244,7 +10226,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php
 
 		-
-			message: '#^Cannot access offset string on mixed\.$#'
+			message: '#^Cannot access offset int on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
 			path: src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php

@@ -68,7 +68,7 @@ final class TreeRuleEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the tree rule. Reload before retrying.', [], self::DOMAIN), 502, self::HEADERS);
         }
-        if ($rule === null || $choices === null) {
+        if ($rule === null) {
             return new Response($translator->trans('Tree rule not found.', [], self::DOMAIN), 404, self::HEADERS);
         }
         return $this->edit($actor->id, $rule, ['name' => $rule->name, 'tree_id' => $rule->treeId, 'tree_item_id' => $rule->treeItemId, 'leaf_type' => $rule->leafType,

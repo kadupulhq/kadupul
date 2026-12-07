@@ -28,6 +28,7 @@ $config = array('library_path' => __DIR__, 'rra_path' => __DIR__);
 $writes = array();
 $updates = array();
 $fail = array();
+$dataLocalLookups = 0;
 function cacti_system_zone_set() {}
 function cacti_log(...$args) {}
 function rrd_init(...$args) { return fopen('php://temp', 'r+'); }
@@ -43,6 +44,9 @@ function rrdtool_command_path($path) { return "'" . $path . "'"; }
 function rrdtool_ds_template_is_valid($template) { return true; }
 function rrdtool_execute($command, ...$args) { $GLOBALS['updates'][] = $command; return true; }
 function db_fetch_row_prepared($sql, $params = array()) {
+    if (str_contains($sql, 'FROM data_local')) {
+        $GLOBALS['dataLocalLookups']++;
+    }
     if (in_array('data_local', $GLOBALS['fail'], true)) {
         return false;
     }
@@ -107,6 +111,17 @@ PROBE);
         'data_local' => false,
         'ds_names' => false,
         'missing' => array('rrd_path' => '', 'rrd_template' => ''),
+    ));
+});
+
+test('a scheduled lookup reuses the template id selected with its archive rows', function () {
+    $result = boost_lookup_probe($this->getTestResultObject()->getCodeCoverage(), <<<'PROBE'
+$resolved = boost_get_rrd_filename_and_template(42, 1);
+echo json_encode(array($resolved, $dataLocalLookups));
+PROBE);
+    expect($result)->toBe(array(
+        array('rrd_path' => '/rra/42.rrd', 'rrd_template' => 'value'),
+        0,
     ));
 });
 

@@ -1132,8 +1132,13 @@ finished. Restart the scheduled worker afterward if that is the chosen owner.
 By default Boost forks its own child processes on every run. Setting Boost
 Processing Mode to Message queue workers (`boost_processing_mode=queue`) makes
 the master Boost process dispatch one partition per message to the `boost`
-Messenger transport instead. Each message runs `bin/legacy-boost-partition.php`,
-which starts the same `poller_boost.php --child=N --run=X` process as before.
+Messenger transport instead. Each message carries the run, the partition, the
+archive tables the run claimed and the partition's measured rows and data
+sources. It runs `bin/legacy-boost-partition.php`, which starts the same
+`poller_boost.php --child=N --run=X` process as forked mode, with that archive
+set and workload. Workers never delete archive rows; the master drops the
+claimed archives once every partition has reported success
+([ADR 0013](adr/0013-boost-run-owned-archives.md)).
 Queue mode applies to the main collector (`poller_id` 1) only. Remote collectors
 keep forked children whatever the setting says.
 
@@ -3054,8 +3059,7 @@ through the new route are ordinary sets.
 
 The discovery network editor (`automation_networks.php?action=edit`) uses
 Symfony routes, Forms and Twig at `/automation/networks/new` and
-`/automation/networks/{id}/edit`. The network list, its bulk actions and
-discovery runs stay legacy. Both routes require console access and the
+`/automation/networks/{id}/edit`. Both routes require console access and the
 Automation realm (23) through the reviewed `AutomationTemplateAccess` check
 before anything is read. Saves recheck the account and both realms inside their
 transaction, need the primary collector, lock the network row, take shared locks
@@ -3092,6 +3096,20 @@ Differences from legacy:
   comma-separated without spaces, and multi-selections in ascending order.
 - The script that hid fields for the chosen schedule and ping method and the
   date picker are not carried over; every field is shown.
+
+
+### Discovery network bulk actions
+
+The Network list's Delete, Disable, Enable, Discover Now and Cancel Discovery
+actions use `/automation/networks/actions/{operation}`, and
+`automation_networks.php` forwards to `/automation/networks/legacy`. The
+actions require console access and the Automation realm (23) before any read,
+confirm the selection with a CSRF-protected form carrying a revision per
+network, and write in one audited primary-collector transaction. Discover Now
+runs `bin/legacy-network-discover.php`, which keeps the legacy start and
+remote-collector calls, and lists each network's outcome. See
+[the batch record](migrations/automation-pages-batch.md) for the differences
+from legacy and the verification.
 
 ### Data Source Profile administration
 

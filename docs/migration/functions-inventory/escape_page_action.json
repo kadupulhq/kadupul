@@ -3,8 +3,8 @@
     "name": "escape_page_action",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9226,
-        "end_line": 9233,
+        "start_line": 9228,
+        "end_line": 9235,
         "line_count": 8,
         "signature": {
             "parameters": [

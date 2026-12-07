@@ -17,11 +17,11 @@ if (!isset_request_var('headercontent')) {?>
 </head>
 <body>
 	<a class='skip-link' href='#main' style='display:none'>Skip to main</a>
-	<div id='cactiPageHead' class='cactiPageHead' role='banner'>
+	<header id='cactiPageHead' class='cactiPageHead'>
 		<div id='tabs'><?php html_show_tabs_left();?></div>
 		<div class='cactiGraphHeaderBackground' style='display:none'><div id='gtabs'><?php print html_graph_tabs_right();?></div></div>
 		<div class='cactiConsolePageHeadBackdrop'></div>
-	</div>
+	</header>
 	<div id='breadCrumbBar' class='breadCrumbBar'>
 		<div id='navBar' class='navBar'><?php echo draw_navigation_text();?></div>
 		<div class='scrollBar'></div>
@@ -34,11 +34,11 @@ if (!isset_request_var('headercontent')) {?>
 	<?php } ?>
 	<div id='cactiContent' class='cactiContent'>
 		<div class='cactiConsoleNavigationArea' style='display:none;' id='navigation'>
-			<table style='width:100%;'>
+			<table role='presentation' style='width:100%;'>
 				<?php draw_menu();?>
 				<tr>
 					<td style='text-align:center;'>
-						<a class='cactiLogo pic' href='<?php print html_escape($config['url_path'] . 'about.php');?>'></a>
+						<a class='cactiLogo pic' href='<?php print html_escape($config['url_path'] . 'about.php');?>' aria-label='<?php print html_escape(__('About Kadupul'));?>'></a>
 					</td>
 				</tr>
 			</table>

@@ -29,21 +29,30 @@ $max_run_duration = read_config_option('boost_rrd_update_max_runtime');
 $parms = $_SERVER['argv'];
 array_shift($parms);
 
-$debug    = false;
-$forcerun = false;
-$verbose  = false;
-$child    = false;
-$run_id   = '';
+$debug              = false;
+$forcerun           = false;
+$verbose            = false;
+$child              = false;
+$run_id             = '';
+$archive_table      = '';
+$worker_total_rows  = null;
+$worker_data_sources = null;
 
 /* for releasing lock on SIGNAL */
 $current_lock = false;
 
-global $child, $next_run_time, $archive_table, $current_lock;
+global $child, $next_run_time, $archive_table, $current_lock, $boost_run_arch_tables, $boost_worker_workloads;
+
+/** @var array<int, string> Archive tables claimed by this master run. */
+$boost_run_arch_tables = array();
+
+/** @var array<int, array{total_rows: int, data_sources: int}> Parent-computed child workloads. */
+$boost_worker_workloads = array();
 
 if (cacti_sizeof($parms)) {
     foreach ($parms as $parameter) {
         if (strpos($parameter, '=')) {
-            list($arg, $value) = explode('=', $parameter);
+            list($arg, $value) = explode('=', $parameter, 2);
         } else {
             $arg = $parameter;
             $value = '';
@@ -55,6 +64,22 @@ if (cacti_sizeof($parms)) {
                 break;
             case '--run':
                 $run_id = $value;
+                break;
+            case '--archive-tables':
+                $owned_tables = boost_parse_archive_table_list($value);
+                if ($owned_tables !== false) {
+                    $boost_run_arch_tables = $owned_tables;
+                }
+                break;
+            case '--total-rows':
+                if (preg_match('/^\d+$/D', $value) === 1) {
+                    $worker_total_rows = (int) $value;
+                }
+                break;
+            case '--data-sources':
+                if (preg_match('/^\d+$/D', $value) === 1) {
+                    $worker_data_sources = (int) $value;
+                }
                 break;
             case '-d':
             case '--debug':
@@ -172,8 +197,16 @@ if ($child == false) {
 
         boost_debug('Time to Run Boost, Force Run is ' . ($forcerun ? 'true!' : 'false.'));
 
-        /* Check if processes are running and kill them */
-        boost_kill_running_processes();
+        /* Check if processes are running and stop them before claiming archives. */
+        if (!boost_kill_running_processes()) {
+            set_config_option('boost_poller_status', 'failed - stale workers');
+            set_config_option('boost_last_run_time', $last_run_time);
+            set_config_option('boost_last_end_time', time());
+            cacti_log('ERROR: Boost could not stop every stale worker; archives retained for retry.', true, 'BOOST');
+            unregister_process('boost', 'master', $config['poller_id'], getmypid());
+
+            exit(1);
+        }
 
         /* Truncate the rrd_update_counter table */
         db_execute('TRUNCATE TABLE poller_output_boost_processes');
@@ -193,11 +226,8 @@ if ($child == false) {
 
         /* Launch the boost children */
         if ($continue) {
-            /* Allow mysql to flush the rename transaction */
-            sleep(7);
-
             if ((int) ($config['poller_id'] ?? 1) === 1 && read_config_option('boost_processing_mode') === 'queue') {
-                $expected_children = max(1, (int) read_config_option('boost_parallel'));
+                $expected_children = count($boost_worker_workloads);
                 $deadline = hrtime(true) + max(1, (int) read_config_option('boost_rrd_update_max_runtime')) * 3 * 1000000000;
                 $children_ok = false;
 
@@ -223,7 +253,7 @@ if ($child == false) {
                 set_config_option('boost_active_run', $run_id);
 
                 try {
-                    boost_dispatch_partitions($run_id, $expected_children, $config['base_path']);
+                    boost_dispatch_partitions($run_id, $boost_worker_workloads, $boost_run_arch_tables, $config['base_path']);
 
                     while (true) {
                         $reported = (int) db_fetch_cell_prepared('SELECT COUNT(*) FROM poller_output_boost_processes WHERE run_id = ?', array($run_id));
@@ -253,7 +283,7 @@ if ($child == false) {
                 }
             } else {
                 cacti_log('INFO: Boost spawning child processes ...', true, 'BOOST');
-                $children = boost_launch_children($run_id);
+                $children = boost_launch_children($run_id, $boost_run_arch_tables, $boost_worker_workloads);
                 $expected_children = count($children);
                 $children_ok = boost_wait_children($children, max(1, (int) read_config_option('boost_rrd_update_max_runtime')) * 3);
             }
@@ -262,50 +292,36 @@ if ($child == false) {
 
             /* A sum alone hides a failed child behind successful updates. */
             $failed_children = db_fetch_cell_prepared('SELECT COUNT(*) FROM poller_output_boost_processes WHERE run_id = ? AND status < 0', array($run_id));
-            $rrd_updates = db_fetch_cell_prepared('SELECT SUM(status) FROM poller_output_boost_processes WHERE run_id = ?', array($run_id));
+            $rrd_updates = db_fetch_cell_prepared('SELECT COALESCE(SUM(CAST(status AS SIGNED)), 0) FROM poller_output_boost_processes WHERE run_id = ?', array($run_id));
             $reported_children = db_fetch_cell_prepared('SELECT COUNT(*) FROM poller_output_boost_processes WHERE run_id = ?', array($run_id));
             $run_failed = !$children_ok || !is_numeric($reported_children) || (int) $reported_children !== $expected_children
                 || !($failed_children === 0 || $failed_children === '0')
                 || !is_numeric($rrd_updates) || $rrd_updates < 0;
 
+            if (!$run_failed) {
+                cacti_log('INFO: Boost removing archive tables ...', true, 'BOOST');
+                $run_failed = !boost_drop_owned_archives($boost_run_arch_tables);
+                if (!$run_failed && db_execute('TRUNCATE TABLE poller_output_boost_local_data_ids') === false) {
+                    cacti_log('WARNING: Boost could not reset its completed data source assignment table.', true, 'BOOST');
+                }
+            }
+
             if ($run_failed) {
                 set_config_option('boost_poller_status', 'failed - end time:' . date('Y-m-d H:i:s'));
                 set_config_option('boost_last_run_time', $last_run_time);
-                cacti_log('ERROR: Boost child failure or unverifiable results; archives retained for retry.', true, 'BOOST');
+                cacti_log('ERROR: Boost child failure or unverifiable results; owned archives retained for retry.', true, 'BOOST');
             } else {
                 set_config_option('boost_poller_status', 'complete - end time:' . date('Y-m-d H:i:s'));
                 set_config_option('boost_last_run_time', $current_time);
-                boost_log_statistics($rrd_updates);
+                boost_log_statistics((int) $rrd_updates);
                 $next_run_time = $current_time + $seconds_offset;
-            }
 
-            if (!$run_failed && $rrd_updates > 0) {
-                cacti_log('INFO: Boost removing archive tables ...', true, 'BOOST');
-
-                /* cleanup - remove empty arch tables*/
-                $tables = db_fetch_assoc("SELECT table_name AS name
-					FROM information_schema.tables
-					WHERE TABLE_SCHEMA = SCHEMA()
-					AND TABLE_NAME LIKE 'poller_output_boost_arch_%'");
-
-                if (cacti_sizeof($tables)) {
-                    foreach ($tables as $table) {
-                        cacti_log('INFO: Boost removing archive table: ' . $table['name'], true, 'BOOST');
-
-                        if (boost_archive_is_empty($table['name'])) {
-                            db_execute('DROP TABLE IF EXISTS `' . $table['name'] . '`');
-                        } elseif (boost_requeue_archive($table['name'])) {
-                            cacti_log('WARNING: Boost returned retained samples from ' . $table['name'] . ' to poller_output_boost for retry.', true, 'BOOST');
-                        } else {
-                            cacti_log('WARNING: Retaining a nonempty or unverifiable Boost archive.', true, 'BOOST');
-                        }
-                    }
+                /* As before, the bottom hooks follow archive removal and only a run that wrote samples. */
+                if ($rrd_updates > 0) {
+                    dsstats_boost_bottom();
+                    rrdcheck_boost_bottom();
+                    api_plugin_hook('boost_poller_bottom');
                 }
-
-                dsstats_boost_bottom();
-                rrdcheck_boost_bottom();
-
-                api_plugin_hook('boost_poller_bottom');
             }
         } else {
             $run_failed = true;
@@ -339,8 +355,11 @@ if ($child == false) {
 } else {
     cacti_log('INFO: Boost register child process ' . $child, true, 'BOOST');
 
-    if (preg_match('/^[0-9a-f]{32}$/D', $run_id) !== 1) {
-        print "ERROR: Boost child requires --run=<32 hex characters> from the master process.\n";
+    if (preg_match('/^[0-9a-f]{32}$/D', $run_id) !== 1 || (int) $child < 1
+        || !cacti_sizeof($boost_run_arch_tables) || $worker_total_rows === null || $worker_data_sources === null
+        || $worker_total_rows < 0 || $worker_data_sources < 0
+        || (($worker_total_rows === 0) !== ($worker_data_sources === 0))) {
+        print "ERROR: Boost child requires a valid run, partition, archive ownership and measured workload from the master process.\n";
         exit(1);
     }
 
@@ -350,7 +369,7 @@ if ($child == false) {
     }
 
     /* output all the rrd data to the rrd files */
-    $rrd_updates = boost_output_rrd_data($child);
+    $rrd_updates = boost_output_rrd_data((int) $child, $worker_total_rows, $worker_data_sources, $boost_run_arch_tables);
     if ($rrd_updates === false) {
         $rrd_updates = -1;
     }
@@ -369,6 +388,7 @@ if ($child == false) {
     exit($rrd_updates < 0 ? 1 : 0);
 }
 
+/** Release the current Boost registration and legacy lock after a signal. */
 function sig_handler($signo)
 {
     global $child, $config, $current_lock;
@@ -402,20 +422,59 @@ function sig_handler($signo)
     }
 }
 
-/** Queue mode: hand the run's partitions to the Messenger transport. */
-function boost_dispatch_partitions(string $run_id, int $partitions, string $base_path): void
+/**
+ * Hand the run's measured partitions and immutable archive ownership to Messenger.
+ *
+ * @param array<int, array{total_rows: int, data_sources: int}> $workloads
+ * @param array<int, string> $archive_tables
+ */
+function boost_dispatch_partitions(string $run_id, array $workloads, array $archive_tables, string $base_path): void
 {
+    $archives = new \Kadupul\Graphing\Domain\BoostArchiveSet(array_values($archive_tables));
     $kernel = require $base_path . '/config/bootstrap.php';
 
     try {
         $kernel->boot();
         $kernel->getContainer()->get(\Kadupul\Graphing\Infrastructure\Symfony\BoostPartitionDispatcher::class)
-            ->dispatch($run_id, $partitions);
+            ->dispatch($run_id, $workloads, $archives);
     } finally {
         $kernel->shutdown();
     }
 }
 
+/**
+ * Drop exactly the immutable archive set claimed by a completed run.
+ *
+ * @param array<int, string> $archive_tables
+ */
+function boost_drop_owned_archives(array $archive_tables): bool
+{
+    $owned = boost_parse_archive_table_list(implode(',', $archive_tables));
+    if ($owned === false) {
+        cacti_log('ERROR: Boost refusing to drop an invalid archive ownership set.', true, 'BOOST');
+
+        return false;
+    }
+
+    foreach ($owned as $table) {
+        cacti_log('INFO: Boost removing owned archive table: ' . $table, true, 'BOOST');
+    }
+
+    $quoted = '`' . implode('`, `', $owned) . '`';
+    if (db_execute('DROP TABLE IF EXISTS ' . $quoted) === false) {
+        cacti_log('ERROR: Boost could not drop its completed archive ownership set.', true, 'BOOST');
+
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Stop stale Boost tasks and verify they exited before claiming archives.
+ *
+ * @return bool True only when no previous Boost process remains alive
+ */
 function boost_kill_running_processes()
 {
     $processes = db_fetch_assoc_prepared(
@@ -426,22 +485,44 @@ function boost_kill_running_processes()
         array(getmypid())
     );
 
-    if (cacti_sizeof($processes)) {
-        foreach ($processes as $p) {
-            if (cacti_process_still_running($p['pid'])) {
-                cacti_log(sprintf('WARNING: Killing Boost %s PID %d due to another boost process starting.', ucfirst($p['taskname']), $p['pid']), true, 'BOOST');
-                if (!cacti_process_kill($p['pid'], SIGTERM, 'BOOST') && cacti_process_kill_denied($p['pid'])) {
-                    cacti_log(sprintf('WARNING: Unable to kill Boost %s PID %d owned by another user, leaving it registered.', ucfirst($p['taskname']), $p['pid']), true, 'BOOST');
-
-                    continue;
-                }
-            }
-
+    $remaining = array();
+    foreach ($processes as $p) {
+        if (!cacti_process_still_running($p['pid'])) {
             unregister_process($p['tasktype'], $p['taskname'], $p['taskid'], $p['pid']);
+
+            continue;
+        }
+
+        cacti_log(sprintf('WARNING: Stopping Boost %s PID %d before another boost process starts.', ucfirst($p['taskname']), $p['pid']), true, 'BOOST');
+        if (!cacti_process_kill($p['pid'], SIGTERM, 'BOOST') && !cacti_process_kill_denied($p['pid'])) {
+            unregister_process($p['tasktype'], $p['taskname'], $p['taskid'], $p['pid']);
+
+            continue;
+        }
+        $remaining[(string) $p['pid']] = $p;
+    }
+
+    $deadline = hrtime(true) + 5000000000;
+    while ($remaining && hrtime(true) < $deadline) {
+        foreach ($remaining as $pid => $p) {
+            if (!cacti_process_still_running($pid)) {
+                unregister_process($p['tasktype'], $p['taskname'], $p['taskid'], $p['pid']);
+                unset($remaining[$pid]);
+            }
+        }
+        if ($remaining) {
+            usleep(100000);
         }
     }
+
+    foreach ($remaining as $p) {
+        cacti_log(sprintf('ERROR: Boost %s PID %d did not stop; leaving it registered.', ucfirst($p['taskname']), $p['pid']), true, 'BOOST');
+    }
+
+    return $remaining === array();
 }
 
+/** @return int|false Number of registered native Boost children */
 function boost_processes_running()
 {
     $running = db_fetch_cell('SELECT COUNT(*)
@@ -452,9 +533,156 @@ function boost_processes_running()
     return $running;
 }
 
+/**
+ * Atomically replace the live Boost queue with a new empty table.
+ *
+ * A retry in the same second can encounter an archive retained by an earlier
+ * run, so table-name collisions advance to another suffix. Other DDL failures
+ * fail closed while the live queue remains in place.
+ *
+ * @return string|false The new archive table, or false when rotation failed
+ */
+function boost_rotate_output_table()
+{
+    $base_time = time();
+
+    for ($attempt = 0; $attempt < 64; $attempt++) {
+        $suffix = $base_time + $attempt;
+        $archive = 'poller_output_boost_arch_' . $suffix;
+        $replacement = 'poller_output_boost_' . $suffix;
+
+        if (db_table_exists($archive) || db_table_exists($replacement)) {
+            continue;
+        }
+
+        if (db_execute('CREATE TABLE `' . $replacement . '` LIKE poller_output_boost') === false) {
+            if (db_table_exists($replacement)) {
+                continue;
+            }
+
+            cacti_log('ERROR: Boost could not create its replacement live output table.', true, 'BOOST');
+
+            return false;
+        }
+
+        if (db_execute('RENAME TABLE poller_output_boost TO `' . $archive . '`, `' . $replacement . '` TO poller_output_boost') !== false) {
+            cacti_log('INFO: Boost rotated poller_output_boost into archive table: ' . $archive, true, 'BOOST');
+
+            return $archive;
+        }
+
+        if (db_execute('DROP TABLE IF EXISTS `' . $replacement . '`') === false) {
+            cacti_log('ERROR: Boost could not remove a failed replacement output table.', true, 'BOOST');
+
+            return false;
+        }
+
+        if (!(db_table_exists($archive) && db_table_exists('poller_output_boost'))) {
+            cacti_log('ERROR: Boost could not atomically rotate the live output table.', true, 'BOOST');
+
+            return false;
+        }
+    }
+
+    cacti_log('ERROR: Boost could not allocate a unique archive table name.', true, 'BOOST');
+
+    return false;
+}
+
+/**
+ * Choose the archives one run claims: the oldest tables, in name order, up to
+ * the ownership limit and the size of one child argument. Names sort by
+ * rotation time, so claiming a contiguous oldest prefix keeps every source's
+ * samples in time order across runs; newer archives wait for a later run.
+ *
+ * @param array<string, string> $tables Valid archive names sorted by name
+ * @return array<string, string>
+ */
+function boost_claim_archive_prefix(array $tables, bool $windows): array
+{
+    /* BoostArchiveSet::MAX_TABLES and boost_parse_archive_table_list() hold the same limit. */
+    $claim_limit = 1024;
+    /* Windows limits a whole command line to 32767 characters. */
+    $claim_bytes = $windows ? 24576 : 120000;
+    $claimed     = array();
+    $bytes       = 0;
+    foreach ($tables as $key => $table) {
+        $bytes += strlen($table) + 1;
+        if (count($claimed) >= $claim_limit || $bytes > $claim_bytes) {
+            break;
+        }
+        $claimed[$key] = $table;
+    }
+
+    return $claimed;
+}
+
+/**
+ * Read "Maximum Records" as a row budget. The setting is a free text box, so a
+ * value that is not a whole number from 1 up disables the bound, as before
+ * the budget existed, rather than becoming a budget of one row ("1,000,000")
+ * or a LIMIT that overflows.
+ */
+function boost_row_budget_setting(mixed $value): int
+{
+    $budget = filter_var($value, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1, 'max_range' => PHP_INT_MAX - 1)));
+
+    return $budget === false ? 0 : $budget;
+}
+
+/**
+ * Bound a claim by queued rows: whole archives in name order while their rows
+ * fit $budget, and always the oldest, so a table larger than the budget still
+ * drains. The budget is "Maximum Records", the queue size that already forces
+ * a run, so a backlog above it drains one budget per run instead of failing
+ * every run on its deadline. Each count is exact but reads at most one row
+ * past what is left of the budget; TABLE_ROWS estimates for InnoDB can be far
+ * too low and would let a run claim more than it can finish.
+ *
+ * @param array<string, string> $tables Valid archive names sorted by name
+ * @return array<string, string>|false False when a table cannot be counted
+ */
+function boost_claim_row_budget(array $tables, int $budget): array|false
+{
+    if ($budget <= 0) {
+        return $tables;
+    }
+
+    $claimed = array();
+    $rows    = 0;
+    foreach ($tables as $key => $table) {
+        $remaining = $budget - $rows;
+        $count     = db_fetch_cell('SELECT COUNT(*) FROM (SELECT 1 FROM `' . $table . '` LIMIT ' . ($remaining + 1) . ') AS bounded_rows');
+        if (!is_numeric($count)) {
+            cacti_log('ERROR: Boost could not count the rows of archive table: ' . $table, true, 'BOOST');
+
+            return false;
+        }
+        if ($claimed !== array() && (int) $count > $remaining) {
+            break;
+        }
+        $claimed[$key] = $table;
+        $rows += (int) $count;
+        if ($rows >= $budget) {
+            break;
+        }
+    }
+
+    return $claimed;
+}
+
+/**
+ * Rotate the live queue, freeze archive ownership and measure every partition.
+ *
+ * Sources are assigned by a run-salted hash so sequential source IDs do not
+ * create correlated worker hot spots. Children receive the measured counts
+ * and only read this immutable assignment table.
+ *
+ * @return bool True when ownership and every workload are ready to dispatch
+ */
 function boost_prepare_process_table()
 {
-    global $start_time, $archive_table, $max_run_duration, $config, $database_default, $debug, $get_memory, $memory_used;
+    global $start_time, $archive_table, $max_run_duration, $run_id, $boost_run_arch_tables, $boost_worker_workloads, $config;
 
     boost_debug('Parallel Process Setup Begins.');
 
@@ -463,129 +691,177 @@ function boost_prepare_process_table()
         $boost_poller_status = 'not started';
     }
 
-    /* detect a process that has overrun it's warning time */
+    /* detect a process that has overrun its warning time */
     if (substr_count($boost_poller_status, 'running')) {
         $status_array = explode(':', $boost_poller_status);
 
         if (!empty($status_array[1])) {
             $previous_start_time = strtotime($status_array[1]);
 
-            /* if the runtime was exceeded, allow the next process to run */
             if ($previous_start_time + $max_run_duration < $start_time) {
                 cacti_log('WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash', true, 'BOOST SVR');
-
                 admin_email(__('Kadupul System Warning'), __('WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash', 'BOOST SVR'));
             }
         }
     }
 
-    /* if the poller is not running, or has never run, start */
-    /* mark the boost server as running */
     set_config_option('boost_poller_status', 'running - start time:' . date('Y-m-d H:i:s'));
 
     $delayed_inserts = db_fetch_row("SHOW STATUS LIKE 'Not_flushed_delayed_rows'");
-
     while (cacti_sizeof($delayed_inserts) && $delayed_inserts['Value']) {
         cacti_log('BOOST WAIT: Waiting 1s for delayed inserts are made', true, 'SYSTEM');
         usleep(1000000);
         $delayed_inserts = db_fetch_row("SHOW STATUS LIKE 'Not_flushed_delayed_rows'");
     }
 
-    $time = time();
-
-    /* split poller_output_boost */
-    $archive_table = 'poller_output_boost_arch_' . $time;
-    $interim_table = 'poller_output_boost_' . $time;
-
-    cacti_log('INFO: Boost rotating poller_output_boost into archive table: ' . $archive_table, true, 'BOOST');
-    db_execute("CREATE TABLE $interim_table LIKE poller_output_boost");
-    db_execute("RENAME TABLE poller_output_boost TO $archive_table, $interim_table TO poller_output_boost");
-    db_execute("ANALYZE TABLE $archive_table");
-    cacti_log('INFO: Boost done rotating poller_output_boost', true, 'BOOST');
+    $archive_table = boost_rotate_output_table();
+    if ($archive_table === false) {
+        return false;
+    }
 
     $arch_tables = boost_get_arch_table_names($archive_table);
-
-    if (!cacti_sizeof($arch_tables)) {
-        cacti_log('ERROR: Failed to retrieve archive table name - check poller', true, 'BOOST');
+    $claimed_all = true;
+    if (is_array($arch_tables)) {
+        $claimed = boost_claim_row_budget(
+            boost_claim_archive_prefix($arch_tables, $config['cacti_server_os'] == 'win32'),
+            boost_row_budget_setting(read_config_option('boost_rrd_update_max_records'))
+        );
+        if ($claimed === false) {
+            return false;
+        }
+        $claimed_all = count($claimed) === count($arch_tables);
+        if (!$claimed_all) {
+            cacti_log(sprintf('WARNING: Boost found %d retained archive tables; this run claims the oldest %d within its table and queued row limits.', count($arch_tables), count($claimed)), true, 'BOOST');
+            $arch_tables = $claimed;
+        }
+    }
+    $owned = is_array($arch_tables) ? boost_parse_archive_table_list(implode(',', $arch_tables)) : false;
+    if ($owned === false || ($claimed_all && !in_array($archive_table, $owned, true))) {
+        cacti_log('ERROR: Boost could not freeze a valid archive ownership set.', true, 'BOOST');
 
         return false;
+    }
+    $boost_run_arch_tables = $owned;
+
+    if (db_execute('CREATE TABLE IF NOT EXISTS poller_output_boost_local_data_ids (
+		local_data_id int unsigned NOT NULL default 0,
+		process_handler int unsigned NOT NULL default 0,
+		PRIMARY KEY USING BTREE (process_handler, local_data_id))
+		ENGINE=InnoDB ROW_FORMAT=Dynamic') === false) {
+        cacti_log('ERROR: Boost could not create its data source assignment table.', true, 'BOOST');
+
+        return false;
+    }
+
+    $progress_engine = db_fetch_cell("SELECT ENGINE
+		FROM information_schema.TABLES
+		WHERE TABLE_SCHEMA = SCHEMA()
+		AND TABLE_NAME = 'poller_output_boost_local_data_ids'");
+    if (!is_string($progress_engine) || strtoupper($progress_engine) !== 'INNODB') {
+        if (db_execute('ALTER TABLE poller_output_boost_local_data_ids ENGINE=InnoDB ROW_FORMAT=Dynamic') === false) {
+            cacti_log('ERROR: Boost could not make its data source assignment table durable and scalable.', true, 'BOOST');
+
+            return false;
+        }
+    }
+
+    if (db_execute('TRUNCATE TABLE poller_output_boost_local_data_ids') === false) {
+        cacti_log('ERROR: Boost could not reset its data source assignment table.', true, 'BOOST');
+
+        return false;
+    }
+
+    $processes = boost_clamp_parallel(read_config_option('boost_parallel'));
+    foreach ($owned as $table) {
+        if (db_execute_prepared("INSERT IGNORE INTO poller_output_boost_local_data_ids
+			(local_data_id, process_handler)
+			SELECT DISTINCT local_data_id, MOD(CRC32(CONCAT(local_data_id, ':', ?)), ?) + 1
+			FROM `$table`", array($run_id, $processes)) === false) {
+            cacti_log('ERROR: Boost could not assign data sources from archive table: ' . $table, true, 'BOOST');
+
+            return false;
+        }
+    }
+
+    $data_ids = db_fetch_cell('SELECT COUNT(*) FROM poller_output_boost_local_data_ids');
+    if (!is_numeric($data_ids)) {
+        cacti_log('ERROR: Boost could not count its assigned data sources.', true, 'BOOST');
+
+        return false;
+    }
+    $data_ids = (int) $data_ids;
+
+    $boost_worker_workloads = array();
+    for ($process = 1; $process <= $processes; $process++) {
+        $boost_worker_workloads[$process] = array('total_rows' => 0, 'data_sources' => 0);
+    }
+
+    $worker_sources = db_fetch_assoc('SELECT process_handler, COUNT(*) AS data_sources
+		FROM poller_output_boost_local_data_ids
+		GROUP BY process_handler');
+    if (!is_array($worker_sources)) {
+        cacti_log('ERROR: Boost could not calculate its child data source workloads.', true, 'BOOST');
+
+        return false;
+    }
+    foreach ($worker_sources as $workload) {
+        $process = (int) $workload['process_handler'];
+        if (!isset($boost_worker_workloads[$process])) {
+            cacti_log('ERROR: Boost found a data source assignment outside the configured child range.', true, 'BOOST');
+
+            return false;
+        }
+        $boost_worker_workloads[$process]['data_sources'] = (int) $workload['data_sources'];
     }
 
     $total_rows = 0;
+    foreach ($owned as $table) {
+        $worker_rows = db_fetch_assoc("SELECT bpt.process_handler, COUNT(*) AS total_rows
+			FROM `$table` AS archive_rows
+			INNER JOIN poller_output_boost_local_data_ids AS bpt
+			ON bpt.local_data_id = archive_rows.local_data_id
+			GROUP BY bpt.process_handler");
+        if (!is_array($worker_rows)) {
+            cacti_log('ERROR: Boost could not calculate child workloads for archive table: ' . $table, true, 'BOOST');
 
-    cacti_log('INFO: Boost counting entries in archive tables ...', true, 'BOOST');
-    foreach ($arch_tables as $table) {
-        $table_rows = db_fetch_cell_prepared(
-            'SELECT TABLE_ROWS
-			FROM information_schema.TABLES
-			WHERE TABLE_SCHEMA = SCHEMA()
-			AND TABLE_NAME = ?',
-            array($table)
-        );
+            return false;
+        }
 
+        $table_rows = 0;
+        foreach ($worker_rows as $workload) {
+            $process = (int) $workload['process_handler'];
+            if (!isset($boost_worker_workloads[$process])) {
+                cacti_log('ERROR: Boost found an archive workload outside the configured child range.', true, 'BOOST');
+
+                return false;
+            }
+            $rows = (int) $workload['total_rows'];
+            $boost_worker_workloads[$process]['total_rows'] += $rows;
+            $table_rows += $rows;
+        }
         $total_rows += $table_rows;
-
-        cacti_log('INFO: Boost archive table ' . $table . ' has ' . $table_rows . ' entries.', true, 'BOOST');
+        cacti_log('INFO: Boost owned archive table ' . $table . ' has ' . $table_rows . ' entries.', true, 'BOOST');
     }
 
-    if ($total_rows == 0) {
-        boost_debug('ERROR: Failed to retrieve any rows from archive tables');
-
-        cacti_log('ERROR: Failed to retrieve any rows from archive tables', true, 'BOOST');
+    $workload_rows = array_sum(array_column($boost_worker_workloads, 'total_rows'));
+    $workload_sources = array_sum(array_column($boost_worker_workloads, 'data_sources'));
+    if ($workload_rows !== $total_rows || $workload_sources !== $data_ids
+        || (($total_rows === 0) !== ($data_ids === 0))) {
+        cacti_log(sprintf('ERROR: Boost workloads account for %d rows and %d of %d data sources.', $workload_rows, $workload_sources, $data_ids), true, 'BOOST');
 
         return false;
-    } else {
-        cacti_log('INFO: Boost processing a total of ' . $total_rows . ' entries.', true, 'BOOST');
     }
 
-    db_execute('CREATE TABLE IF NOT EXISTS poller_output_boost_local_data_ids (
-		local_data_id int unsigned default "0",
-		process_handler int unsigned default "0",
-		PRIMARY KEY (local_data_id),
-		INDEX process_handler(process_handler))
-		ENGINE=InnoDB');
-
-    db_execute('TRUNCATE poller_output_boost_local_data_ids');
-
-    foreach ($arch_tables as $table) {
-        db_execute("INSERT IGNORE INTO poller_output_boost_local_data_ids
-			(local_data_id)
-			SELECT DISTINCT local_data_id
-			FROM $table");
-    }
-
-    $data_ids = db_fetch_cell("SELECT
-		COUNT(local_data_id)
-		FROM poller_output_boost_local_data_ids");
-
-    $processes = read_config_option('boost_parallel');
-
-    boost_debug("Data Sources:$data_ids, Concurrent Processes:$processes");
-
-    $data_ids_per_process = ceil($data_ids / $processes);
-
-    $count = 1;
-
-    while ($count <= $processes) {
-        db_execute_prepared(
-            'UPDATE poller_output_boost_local_data_ids
-			SET process_handler = ?
-			WHERE process_handler = 0
-			LIMIT ' . $data_ids_per_process,
-            array($count)
-        );
-
-        $count++;
-    }
-
-    boost_debug('Parallel Process Setup Complete.  Ready to spawn children.');
+    cacti_log('INFO: Boost processing ' . $total_rows . ' entries from ' . $data_ids . ' randomized data sources.', true, 'BOOST');
+    boost_debug('Parallel Process Setup Complete. Ready to spawn children.');
 
     return true;
 }
 
+/** Remove memory statistics for worker slots above the configured parallelism. */
 function boost_prune_memstats()
 {
-    $processes = read_config_option('boost_parallel');
+    $processes = boost_clamp_parallel(read_config_option('boost_parallel'));
 
     db_execute_prepared(
         'DELETE FROM settings
@@ -595,20 +871,31 @@ function boost_prune_memstats()
     );
 }
 
-function boost_launch_children($run_id)
+/**
+ * Launch native workers with the same immutable ownership used by queue mode.
+ *
+ * @param array<int, string> $archive_tables
+ * @param array<int, array{total_rows: int, data_sources: int}> $workloads
+ * @return array<int, array{process: resource|false, pid: int, child: int, exit: int}>
+ */
+function boost_launch_children($run_id, array $archive_tables, array $workloads)
 {
     global $config, $debug;
 
-    $processes = read_config_option('boost_parallel');
+    $owned = boost_parse_archive_table_list(implode(',', $archive_tables));
+    if ($owned === false || $workloads === array() || array_keys($workloads) !== range(1, count($workloads))) {
+        cacti_log('ERROR: Boost refusing to launch children without valid ownership and workloads.', true, 'BOOST');
 
-    if (empty($processes)) {
-        $processes = 1;
+        return array();
     }
+    $processes = count($workloads);
+    $archive_argument = implode(',', $owned);
 
-    $php_binary    = read_config_option('path_php_binary');
-    $boost_log     = boost_debug_log_path();
+    $php_binary = read_config_option('path_php_binary');
+    $boost_log = boost_debug_log_path();
     $children = array();
-    // The master owns native children even if it exits before supervision.
+
+    /* The master owns native children even if it exits before supervision. */
     register_shutdown_function(function () use (&$children) {
         foreach ($children as $child) {
             if (is_resource($child['process'])) {
@@ -639,20 +926,41 @@ function boost_launch_children($run_id)
 
         cacti_log('NOTE: Launching Boost Process Number ' . $i, true, 'BOOST', POLLER_VERBOSITY_MEDIUM);
 
-        $arguments = array($php_binary, $config['base_path'] . '/poller_boost.php', '--child=' . $i, '--run=' . $run_id);
+        $workload = $workloads[$i];
+        if (!isset($workload['total_rows'], $workload['data_sources'])
+            || $workload['total_rows'] < 0 || $workload['data_sources'] < 0
+            || (($workload['total_rows'] === 0) !== ($workload['data_sources'] === 0))) {
+            cacti_log('ERROR: Boost child ' . $i . ' has an invalid measured workload.', true, 'BOOST');
+            $children[] = array('process' => false, 'pid' => 0, 'child' => $i, 'exit' => -1);
+            continue;
+        }
+
+        $arguments = array(
+            $php_binary,
+            $config['base_path'] . '/poller_boost.php',
+            '--child=' . $i,
+            '--run=' . $run_id,
+            '--archive-tables=' . $archive_argument,
+            '--total-rows=' . $workload['total_rows'],
+            '--data-sources=' . $workload['data_sources'],
+        );
         if ($debug) {
             $arguments[] = '--debug';
         }
         $process = proc_open($arguments, $descriptors, $pipes);
         $status = is_resource($process) ? proc_get_status($process) : array();
         $children[] = array('process' => $process, 'pid' => $status['pid'] ?? 0, 'child' => $i, 'exit' => $status['exitcode'] ?? -1);
-
     }
 
     return $children;
 }
 
-/** Supervise actual children, including exits before database registration. */
+/**
+ * Supervise actual children, including exits before database registration.
+ *
+ * @param array<int, array{process: resource|false, pid: int, child: int, exit?: int}> $children
+ * @param int $timeout Maximum supervision time in seconds
+ */
 function boost_wait_children($children, $timeout)
 {
     $deadline = hrtime(true) + max(1, $timeout) * 1000000000;
@@ -700,6 +1008,7 @@ function boost_interval_seconds(): int
     return $minutes * 60;
 }
 
+/** Decide whether the scheduled master should claim a new archive set now. */
 function boost_time_to_run($forcerun, $current_time, $last_run_time, $next_run_time)
 {
     $run_now = false;
@@ -774,27 +1083,42 @@ function boost_time_to_run($forcerun, $current_time, $last_run_time, $next_run_t
     return $run_now;
 }
 
-function boost_output_rrd_data($child)
+/**
+ * Process every source range assigned to one scheduled Boost worker.
+ *
+ * @param int $child Worker partition number
+ * @param int $total_rows Parent-counted archive rows for this worker
+ * @param int $data_sources Parent-counted data sources for this worker
+ * @param array<int, string> $archive_tables Immutable archive ownership
+ * @return int Processed rows, zero for an empty partition, or -1 on failure
+ */
+function boost_output_rrd_data($child, $total_rows, $data_sources, array $archive_tables)
 {
-    global $start, $archive_table, $max_run_duration, $config, $database_default, $debug, $get_memory, $memory_used;
+    global $start, $max_run_duration, $get_memory, $memory_used;
 
-    $rrd_updates       = 0;
-    $rrdtool_pipe      = rrd_init(true, false, true);
+    $owned = boost_parse_archive_table_list(implode(',', $archive_tables));
+    if ($owned === false || $child < 1 || $total_rows < 0 || $data_sources < 0
+        || (($total_rows === 0) !== ($data_sources === 0))) {
+        cacti_log('ERROR: Boost child received invalid archive ownership or workload.', true, 'BOOST');
+
+        return -1;
+    }
+    if ($total_rows === 0) {
+        return 0;
+    }
+
+    $rrdtool_pipe = rrd_init(true, false, true);
     if ($rrdtool_pipe === false) {
         cacti_log('ERROR: RRD initialization failed; pending Boost samples were retained.', true, 'BOOST');
+
         return -1;
     }
 
-    $runtime_exceeded  = false;
-
-    /**
-     * The work list is a MEMORY table that a database restart empties, so a
-     * replaced session would end the loop early as if all work were done.
-     * Session variables do not survive a reconnect.
-     */
+    /* Session variables disappear when the database layer reconnects. */
     $session_token = bin2hex(random_bytes(8));
     if (db_execute_prepared('SET @boost_child_session = ?', array($session_token)) === false) {
         rrd_close($rrdtool_pipe);
+
         return -1;
     }
 
@@ -806,117 +1130,71 @@ function boost_output_rrd_data($child)
         $get_memory   = false;
     }
 
-    boost_debug("Processing RRRtool Output for Boost Process $child");
+    boost_debug("Processes:$child, TotalRows:$total_rows, DataSources:$data_sources");
 
-    $arch_tables = boost_get_arch_table_names($archive_table);
+    $max_per_select = max(1, (int) read_config_option('boost_rrd_update_max_records_per_select'));
+    $passes = max(1, (int) ceil($total_rows / $max_per_select));
+    $ids_per_pass = max(1, (int) ceil($data_sources / $passes));
+    $remaining_sources = $data_sources;
+    $processed_rows = 0;
+    $after_id = 0;
+    $curpass = 1;
+    $runtime_exceeded = false;
 
-    if (!cacti_sizeof($arch_tables)) {
-        cacti_log('ERROR: Failed to retrieve archive table name', true, 'BOOST');
-
-        rrd_close($rrdtool_pipe);
-        return -1;
-    }
-
-    $total_rows = 0;
-
-    foreach ($arch_tables as $table) {
-        $table_rows = db_fetch_cell_prepared(
-            "SELECT COUNT(at.local_data_id)
-			FROM $table AS at
-			INNER JOIN poller_output_boost_local_data_ids AS bpt
-			ON at.local_data_id = bpt.local_data_id
-			AND bpt.process_handler = ?",
-            array($child)
-        );
-        if (!is_numeric($table_rows)) {
+    while ($remaining_sources > 0) {
+        if (db_fetch_cell('SELECT @boost_child_session') !== $session_token) {
+            cacti_log('ERROR: Boost child ' . $child . ' lost its database session; owned archives retained for retry.', true, 'BOOST');
             rrd_close($rrdtool_pipe);
+
             return -1;
         }
-        $total_rows += (int) $table_rows;
-    }
 
-    if ($total_rows == 0) {
-        rrd_close($rrdtool_pipe);
-        return 0;
-    }
-
-    boost_debug("Processes:$child, TotalRows:$total_rows");
-
-    $max_per_select = read_config_option('boost_rrd_update_max_records_per_select');
-
-    $data_ids = db_fetch_cell_prepared(
-        "SELECT
-		COUNT(local_data_id)
-		FROM poller_output_boost_local_data_ids
-		WHERE process_handler = ?",
-        array($child)
-    );
-
-    if (!is_numeric($data_ids)) {
-        rrd_close($rrdtool_pipe);
-        return -1;
-    }
-    $max_per_select = max(1, (int) $max_per_select);
-
-    $passes       = ceil($total_rows / $max_per_select);
-    $ids_per_pass = ceil($data_ids / $passes);
-    $curpass      = 1;
-
-    while ($data_ids > 0) {
+        $pass_sources = min($remaining_sources, $ids_per_pass);
         boost_debug("Processing $curpass of $passes for Boost Process $child");
-
-        $last_id = db_fetch_cell_prepared(
-            "SELECT MAX(local_data_id)
+        $batch = db_fetch_row_prepared("SELECT COUNT(*) AS data_sources, COALESCE(MAX(local_data_id), 0) AS last_id
 			FROM (
 				SELECT local_data_id
 				FROM poller_output_boost_local_data_ids
 				WHERE process_handler = ?
+				AND local_data_id > ?
 				ORDER BY local_data_id ASC
-				LIMIT $ids_per_pass
-			) AS result",
-            array($child)
-        );
-
-        if (empty($last_id)) {
+				LIMIT $pass_sources
+			) AS assigned", array($child, $after_id));
+        $batch_sources = is_array($batch) ? (int) ($batch['data_sources'] ?? 0) : 0;
+        $last_id = is_array($batch) ? (int) ($batch['last_id'] ?? 0) : 0;
+        if ($batch === false || $batch_sources !== $pass_sources || $last_id <= $after_id) {
+            cacti_log(sprintf('ERROR: Boost child %d selected %d of %d expected data sources after ID %d.', $child, $batch_sources, $pass_sources, $after_id), true, 'BOOST');
             rrd_close($rrdtool_pipe);
+
             return -1;
         }
 
-        if (boost_process_local_data_ids($last_id, $child, $rrdtool_pipe) === false) {
+        $pass_rows = boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe, $owned);
+        if (!is_int($pass_rows) || $pass_rows < 0) {
             rrd_close($rrdtool_pipe);
+
             return -1;
         }
 
+        $processed_rows += $pass_rows;
+        $remaining_sources -= $batch_sources;
+        $after_id = $last_id;
         $curpass++;
 
-        $data_ids = db_fetch_cell_prepared(
-            'SELECT COUNT(*)
-			FROM poller_output_boost_local_data_ids
-			WHERE process_handler = ?',
-            array($child)
-        );
-
-        if (!is_numeric($data_ids)) {
-            rrd_close($rrdtool_pipe);
-            return -1;
-        }
-
-        if (((time() - $start) > $max_run_duration) && (!$runtime_exceeded)) {
+        if (((time() - $start) > $max_run_duration) && !$runtime_exceeded) {
             cacti_log('WARNING: RRD On Demand Updater Exceeded Runtime Limits. Continuing to Process!!!', true, 'BOOST');
-
             $runtime_exceeded = true;
         }
     }
 
     if (db_fetch_cell('SELECT @boost_child_session') !== $session_token) {
-        cacti_log('ERROR: Boost child ' . $child . ' lost its database session; unprocessed samples retained for retry.', true, 'BOOST');
+        cacti_log('ERROR: Boost child ' . $child . ' lost its database session; owned archives retained for retry.', true, 'BOOST');
         rrd_close($rrdtool_pipe);
+
         return -1;
     }
 
-    boost_debug("Processing Complete for Boost Process $child.  It took $curpass passed to complete.");
-
-    /* log memory usage */
+    boost_debug('Processing Complete for Boost Process ' . $child . '. It took ' . ($curpass - 1) . ' passes.');
     if (function_exists('memory_get_peak_usage')) {
         set_config_option('boost_peak_memory_' . $child, memory_get_peak_usage());
     } else {
@@ -925,24 +1203,133 @@ function boost_output_rrd_data($child)
 
     rrd_close($rrdtool_pipe);
 
-    return $total_rows;
+    return $processed_rows;
 }
 
-/* boost_process_local_data_ids - grabs data from the 'poller_output' table and feeds the *completed*
-     results to RRDTool for processing
-   @arg $last_id - the last id to process
-   @arg $child - the current process
-   @arg $rrdtool_pipe - the socket that has been opened for the RRDtool operation */
-function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
+/**
+ * Build one archive SELECT for a worker's immutable source range.
+ *
+ * @param string $table Validated archive table name
+ * @param int $after_id Exclusive source cursor
+ * @param int $last_id Inclusive end of the source range
+ * @param int $child Worker partition number
+ */
+function boost_archive_select_sql($table, $after_id, $last_id, $child)
 {
-    global $config, $archive_table, $boost_sock, $boost_timeout, $debug, $get_memory, $memory_used, $current_lock;
+    return "SELECT archive_rows.local_data_id, dl.data_template_id,
+			UNIX_TIMESTAMP(archive_rows.time) AS timestamp, archive_rows.rrd_name, archive_rows.output
+		FROM `$table` AS archive_rows
+		INNER JOIN poller_output_boost_local_data_ids AS bpt
+		ON archive_rows.local_data_id = bpt.local_data_id
+		INNER JOIN data_local AS dl
+		ON archive_rows.local_data_id = dl.id
+		WHERE bpt.local_data_id > " . (int) $after_id . '
+		AND bpt.local_data_id <= ' . (int) $last_id . '
+		AND bpt.process_handler = ' . (int) $child;
+}
+
+/**
+ * Load RRD paths and templates for one worker range in a single query.
+ *
+ * Joining through the assignment table avoids a large IN list and replaces
+ * one metadata query per data source with one query per worker pass.
+ *
+ * @param int $after_id Exclusive source cursor
+ * @param int $last_id Inclusive end of the source range
+ * @param int $child Worker partition number
+ * @return array<int, array{rrd_path: string, rrd_template: string}>|false
+ */
+function boost_get_rrd_metadata_batch($after_id, $last_id, $child)
+{
+    $rows = db_fetch_assoc_prepared(
+        'SELECT bpt.local_data_id, dtr.data_source_name, pi.rrd_name, pi.rrd_path
+		FROM poller_output_boost_local_data_ids AS bpt
+		INNER JOIN data_local AS dl
+		ON dl.id = bpt.local_data_id
+		INNER JOIN data_template_rrd AS dtr
+		ON dtr.local_data_id = bpt.local_data_id
+		INNER JOIN poller_item AS pi
+		ON pi.local_data_id = dtr.local_data_id
+		AND (pi.rrd_name = dtr.data_source_name OR pi.rrd_name = ?)
+		WHERE bpt.process_handler = ?
+		AND bpt.local_data_id > ?
+		AND bpt.local_data_id <= ?
+		AND (dl.data_template_id = 0 OR EXISTS (
+			SELECT 1
+			FROM graph_templates_item AS gti
+			WHERE gti.task_item_id = dtr.id
+		))
+		ORDER BY bpt.local_data_id, dtr.data_source_name',
+        array('', $child, $after_id, $last_id)
+    );
+    if ($rows === false) {
+        return false;
+    }
+
+    $metadata = array();
+    foreach ($rows as $row) {
+        $local_data_id = (int) $row['local_data_id'];
+        if (!isset($metadata[$local_data_id])) {
+            $metadata[$local_data_id] = array(
+                'rrd_path' => '',
+                'all_nulls' => true,
+                'ds_null' => array(),
+                'ds_nnull' => array(),
+            );
+        }
+        if ($metadata[$local_data_id]['rrd_path'] === '') {
+            $metadata[$local_data_id]['rrd_path'] = (string) $row['rrd_path'];
+        }
+
+        $data_source_name = (string) $row['data_source_name'];
+        $rrd_name = (string) $row['rrd_name'];
+        if ($rrd_name === '') {
+            $metadata[$local_data_id]['ds_null'][$data_source_name] = $data_source_name;
+        } elseif ($rrd_name === $data_source_name) {
+            $metadata[$local_data_id]['ds_nnull'][$data_source_name] = $data_source_name;
+            $metadata[$local_data_id]['all_nulls'] = false;
+        }
+    }
+
+    foreach ($metadata as $local_data_id => $entry) {
+        /* The database orders names by its collation, as the per-source lookup does. */
+        $fields = $entry['all_nulls'] ? $entry['ds_null'] : $entry['ds_nnull'];
+        $metadata[$local_data_id] = array(
+            'rrd_path' => $entry['rrd_path'],
+            'rrd_template' => trim(implode(':', $fields)),
+        );
+    }
+
+    return $metadata;
+}
+
+/**
+ * Write one immutable worker range to RRDTool without mutating archive rows.
+ *
+ * @param int $after_id Exclusive source cursor
+ * @param int $last_id Inclusive end of the source range
+ * @param int $child Worker partition number
+ * @param mixed $rrdtool_pipe RRDtool pipe
+ * @param array<int, string> $archive_tables Immutable archive ownership
+ * @return int Processed archive rows, or -1 when any write cannot be verified
+ */
+function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe, array $archive_tables)
+{
+    global $config, $boost_sock, $boost_timeout, $debug, $get_memory, $memory_used, $current_lock;
 
     /* cache this call as it takes time */
-    static $archive_tables  = false;
     static $rrdtool_version = null;
+    static $rrdtool_legacy = null;
     static $rrd_field_names = array();
 
     include_once($config['library_path'] . '/rrd.php');
+
+    $owned = boost_parse_archive_table_list(implode(',', $archive_tables));
+    if ($owned === false || $after_id < 0 || $last_id <= $after_id || $child < 1) {
+        return -1;
+    }
+    $archive_tables = $owned;
+    $previous_error_reporting = error_reporting();
 
     /* suppress warnings */
     if (defined('E_DEPRECATED')) {
@@ -965,27 +1352,15 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
             $rrdtool_version = get_rrdtool_version(true);
         }
     }
+    if ($rrdtool_legacy === null) {
+        $rrdtool_legacy = cacti_version_compare($rrdtool_version, '1.5', '<');
+    }
 
     /* install the boost error handler */
     set_error_handler('boost_error_handler');
 
     /* load system variables needed */
-    $upd_string_len		 = read_config_option('boost_rrd_update_string_length');
-    $rrd_update_interval = read_config_option('boost_rrd_update_interval');
-    $data_ids_to_get     = read_config_option('boost_rrd_update_max_records_per_select');
-
-    if ($archive_tables === false) {
-        $archive_tables = boost_get_arch_table_names($archive_table);
-    }
-
-    if ($archive_tables === false) {
-        boost_debug('Failed to determine archive tables');
-
-        cacti_log('Failed to determine archive tables', true, 'BOOST');
-
-        restore_error_handler();
-        return false;
-    }
+    $upd_string_len = read_config_option('boost_rrd_update_string_length');
 
     if (!cacti_sizeof($rrd_field_names)) {
         $rrd_field_names = array_rekey(
@@ -997,32 +1372,41 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
         );
     }
 
-    $query_string = 'SELECT * FROM (';
-    $query_string_suffix = 'ORDER BY local_data_id ASC, timestamp ASC, rrd_name ASC';
-
-    $sub_query_string = '';
-
-    foreach ($archive_tables as $table) {
-        $sub_query_string .= ($sub_query_string != '' ? ' UNION ALL ' : '') .
-            " SELECT $table.local_data_id, dl.data_template_id, UNIX_TIMESTAMP(time) AS timestamp, rrd_name, output
-			FROM $table
-			INNER JOIN poller_output_boost_local_data_ids AS bpt
-			ON $table.local_data_id = bpt.local_data_id
-			INNER JOIN data_local AS dl
-			ON $table.local_data_id = dl.id
-			WHERE bpt.local_data_id <= $last_id
-			AND bpt.process_handler = $child";
+    if (count($archive_tables) === 1) {
+        $table = reset($archive_tables);
+        $query_string = boost_archive_select_sql($table, $after_id, $last_id, $child)
+            . ' ORDER BY archive_rows.local_data_id ASC, archive_rows.time ASC, archive_rows.rrd_name ASC';
+    } else {
+        $queries = array();
+        foreach ($archive_tables as $table) {
+            $queries[] = boost_archive_select_sql($table, $after_id, $last_id, $child);
+        }
+        $query_string = 'SELECT * FROM (' . implode(' UNION ALL ', $queries)
+            . ') AS owned_rows ORDER BY local_data_id ASC, timestamp ASC, rrd_name ASC';
     }
-
-    $query_string = $query_string . $sub_query_string . ') t ' . $query_string_suffix;
 
     boost_timer('get_records', BOOST_TIMER_START);
     $results = db_fetch_assoc($query_string);
     if ($results === false) {
         restore_error_handler();
-        return false;
+        error_reporting($previous_error_reporting);
+
+        return -1;
     }
     boost_timer('get_records', BOOST_TIMER_END);
+
+    $rrd_metadata = array();
+    if (cacti_sizeof($results)) {
+        boost_timer('rrd_metadata_batch', BOOST_TIMER_START);
+        $rrd_metadata = boost_get_rrd_metadata_batch($after_id, $last_id, $child);
+        boost_timer('rrd_metadata_batch', BOOST_TIMER_END);
+        if ($rrd_metadata === false) {
+            restore_error_handler();
+            error_reporting($previous_error_reporting);
+
+            return -1;
+        }
+    }
 
     /* log memory */
     if ($get_memory) {
@@ -1051,6 +1435,9 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
         /* One unwritable RRD must not hold back the rest of the pass. */
         $failed_ids = array();
 
+        /* A source removed after the archive SELECT is safe to ignore. */
+        $removed_ids = array();
+
         boost_timer('results_cycle', BOOST_TIMER_START);
 
         /* go through each poller_output_boost entries and process */
@@ -1063,15 +1450,21 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
                 continue;
             }
 
+            if (isset($removed_ids[$item['local_data_id']])) {
+                continue;
+            }
+
             $item['timestamp'] = trim($item['timestamp']);
 
             if (!$locked) {
                 /* acquire lock in order to prevent race conditions, only a problem pre-rrdtool 1.5 */
-                if (cacti_version_compare($rrdtool_version, '1.5', '<')) {
+                if ($rrdtool_legacy) {
                     if (!boost_acquire_legacy_lock($item['local_data_id'])) {
                         cacti_log('ERROR: Boost writer lock attempts exhausted for data source ' . (int) $item['local_data_id'] . '; queued samples retained', false, 'BOOST');
                         restore_error_handler();
-                        return false;
+                        error_reporting($previous_error_reporting);
+
+                        return -1;
                     }
                 }
 
@@ -1109,18 +1502,20 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
                 }
 
                 /* release the previous lock */
-                if (cacti_version_compare($rrdtool_version, '1.5', '<')) {
+                if ($rrdtool_legacy) {
                     db_execute("SELECT RELEASE_LOCK('boost.single_ds.$local_data_id')");
                 }
 
                 $current_lock = false;
 
                 /* acquire lock in order to prevent race conditions, only a problem pre-rrdtool 1.5 */
-                if (cacti_version_compare($rrdtool_version, '1.5', '<')) {
+                if ($rrdtool_legacy) {
                     if (!boost_acquire_legacy_lock($item['local_data_id'])) {
                         cacti_log('ERROR: Boost writer lock attempts exhausted for data source ' . (int) $item['local_data_id'] . '; queued samples retained', false, 'BOOST');
                         restore_error_handler();
-                        return false;
+                        error_reporting($previous_error_reporting);
+
+                        return -1;
                     }
                 }
 
@@ -1143,13 +1538,20 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
 
                 /* reset the rrd file path and templates, assume non multi output */
                 boost_timer('rrd_filename_and_template', BOOST_TIMER_START);
-                $rrd_data     = boost_get_rrd_filename_and_template($item['local_data_id']);
+                $rrd_data     = $rrd_metadata[(int) $item['local_data_id']] ??
+                    boost_get_rrd_filename_and_template($item['local_data_id'], (int) $item['data_template_id']);
 
                 /* A failed lookup is not a removed data source; keep its samples queued. */
                 if ($rrd_data === false) {
                     boost_timer('rrd_filename_and_template', BOOST_TIMER_END);
                     $local_data_id = $item['local_data_id'];
                     $failed_ids[$local_data_id] = array('path' => '', 'reason' => null);
+                    continue;
+                }
+                if ($rrd_data['rrd_path'] === '' && $rrd_data['rrd_template'] === '') {
+                    boost_timer('rrd_filename_and_template', BOOST_TIMER_END);
+                    $local_data_id = $item['local_data_id'];
+                    $removed_ids[$local_data_id] = true;
                     continue;
                 }
 
@@ -1168,7 +1570,7 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
                 $rrd_path    = $rrd_data['rrd_path'];
                 boost_timer('rrd_filename_and_template', BOOST_TIMER_END);
 
-                if (cacti_version_compare(get_rrdtool_version(), '1.5', '<')) {
+                if ($rrdtool_legacy) {
                     boost_timer('rrd_lastupdate', BOOST_TIMER_START);
                     $last_update = boost_rrdtool_get_last_update_time($rrd_path, $rrdtool_pipe);
                     boost_timer('rrd_lastupdate', BOOST_TIMER_END);
@@ -1181,7 +1583,7 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
                 $local_data_id = $item['local_data_id'];
                 $time          = $item['timestamp'];
 
-                if ($time > $last_update || cacti_version_compare(get_rrdtool_version(), '1.5', '>=')) {
+                if ($time > $last_update || !$rrdtool_legacy) {
                     $buflen += strlen(' ' . $time);
                 }
 
@@ -1191,7 +1593,7 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
             }
 
             /* don't generate error messages if the RRD has already been updated */
-            if ($time < $last_update && cacti_version_compare(get_rrdtool_version(), '1.5', '<')) {
+            if ($time < $last_update && $rrdtool_legacy) {
                 cacti_log("WARNING: Stale Poller Data Found! Item Time:'" . $time . "', RRD Time:'" . $last_update . "' Ignoring Value!", true, 'BOOST', POLLER_VERBOSITY_HIGH);
 
                 $value = 'DNP';
@@ -1458,7 +1860,7 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
         }
 
         /* release the last lock */
-        if (cacti_version_compare(get_rrdtool_version(), '1.5', '<')) {
+        if ($rrdtool_legacy) {
             db_execute("SELECT RELEASE_LOCK('boost.single_ds." . $item['local_data_id'] . "')");
         }
 
@@ -1467,47 +1869,83 @@ function boost_process_local_data_ids($last_id, $child, $rrdtool_pipe)
         boost_timer('results_cycle', BOOST_TIMER_END);
 
         if (cacti_sizeof($failed_ids)) {
-            cacti_log('WARNING: Boost retained samples for Local Data IDs ' . implode(', ', array_keys($failed_ids)) . ' after RRD update failures.', true, 'BOOST');
+            if (!boost_carry_forward_failed_sources($failed_ids, $archive_tables)) {
+                cacti_log('ERROR: Boost could not carry forward samples for Local Data IDs ' . implode(', ', array_keys($failed_ids)) . '; owned archives retained for retry.', true, 'BOOST');
+                restore_error_handler();
+                error_reporting($previous_error_reporting);
 
-            $results = array_values(array_filter($results, function ($row) use ($failed_ids) {
-                return !isset($failed_ids[$row['local_data_id']]);
-            }));
+                return -1;
+            }
 
-            /* Samples RRDtool refused are bounded like direct writes; a lost reply is not a refusal. */
-            foreach ($failed_ids as $failed_id => $failure) {
-                if (is_string($failure['reason']) && $failure['reason'] !== '' && !rrdtool_rejection_is_permanent($failure['reason'])) {
-                    poller_dead_letter_rejected($failed_id, $failure['path'], $failure['reason'], array_values($archive_tables));
-                }
+            cacti_log('WARNING: Boost returned samples for Local Data IDs ' . implode(', ', array_keys($failed_ids)) . ' to poller_output_boost after RRD update failures.', true, 'BOOST');
+        }
+    }
+
+    /* restore original error handler */
+    restore_error_handler();
+    error_reporting($previous_error_reporting);
+
+    return cacti_sizeof($results);
+}
+
+/**
+ * Return the samples of sources RRDtool did not acknowledge to the live queue.
+ *
+ * The run's archives stay unchanged and are dropped only when every worker
+ * succeeds, so a failed copy leaves them for the next run. A live sample with
+ * the same key supersedes the returned copy, as a newer poll result would.
+ * Samples RRDtool keeps refusing stay bounded by the dead-letter policy; a
+ * lost reply or failed lookup is not a refusal.
+ *
+ * @param array<int|string, array{path: string, reason: mixed}> $failed_ids
+ * @param array<int, string> $archive_tables Immutable archive ownership
+ * @return bool False when any sample could not be returned
+ */
+function boost_carry_forward_failed_sources(array $failed_ids, array $archive_tables)
+{
+    $owned = boost_parse_archive_table_list(implode(',', $archive_tables));
+    if ($owned === false) {
+        return false;
+    }
+
+    /* A run that claimed only the oldest archives leaves newer ones for the
+     * next run. Returned samples go to the oldest of those, which the next run
+     * claims first, so they are never written after a newer sample. */
+    $archives = boost_get_arch_table_names();
+    if (!is_array($archives)) {
+        return false;
+    }
+    $target = 'poller_output_boost';
+    foreach ($archives as $archive) {
+        if (strcmp($archive, end($owned)) > 0) {
+            $target = $archive;
+            break;
+        }
+    }
+
+    foreach (array_chunk(array_map('intval', array_keys($failed_ids)), 500) as $chunk) {
+        $placeholders = implode(', ', array_fill(0, count($chunk), '?'));
+        foreach ($owned as $table) {
+            if (db_execute_prepared("INSERT IGNORE INTO `$target`
+				(local_data_id, rrd_name, time, output)
+				SELECT local_data_id, rrd_name, time, output
+				FROM `$table`
+				WHERE local_data_id IN ($placeholders)", $chunk) === false) {
+                return false;
             }
         }
     }
 
-    /* Archive samples are immutable, but delete only observed keys after writes. */
-    foreach ($archive_tables as $table) {
-        if (!boost_delete_samples($table, $results)) {
-            restore_error_handler();
-            return false;
+    foreach ($failed_ids as $failed_id => $failure) {
+        if (is_string($failure['reason']) && $failure['reason'] !== '' && !rrdtool_rejection_is_permanent($failure['reason'])) {
+            poller_dead_letter_rejected($failed_id, $failure['path'], $failure['reason'], array($target));
         }
     }
 
-    /* remove the entries from the table */
-    boost_timer('delete', BOOST_TIMER_START);
-
-    $deleted = db_execute_prepared(
-        "DELETE FROM poller_output_boost_local_data_ids
-		WHERE local_data_id <= ?
-		AND process_handler = ?",
-        array($last_id, $child)
-    );
-
-    boost_timer('delete', BOOST_TIMER_END);
-
-    /* restore original error handler */
-    restore_error_handler();
-
-    return $deleted === false ? false : cacti_sizeof($results);
+    return true;
 }
 
+/** Write one buffered data source to RRDtool and require an acknowledgement. */
 function boost_process_output($local_data_id, $outarray, $rrd_path, $rrd_tmplp, $rrdtool_pipe)
 {
     $outbuf = '';
@@ -1536,6 +1974,7 @@ function boost_process_output($local_data_id, $outarray, $rrd_path, $rrd_tmplp, 
     return trim((string) $return_value) === 'OK';
 }
 
+/** Persist aggregate timing and row statistics for a successful master run. */
 function boost_log_statistics($rrd_updates)
 {
     global $start, $boost_stats_log, $verbose;
@@ -1561,6 +2000,7 @@ function boost_log_statistics($rrd_updates)
         'RRDUpdates',
         'TotalTime',
         'get_records',
+        'rrd_metadata_batch',
         'results_cycle',
         'rrd_filename_and_template',
         'rrd_lastupdate',
@@ -1629,6 +2069,7 @@ function boost_log_statistics($rrd_updates)
     db_execute('DELETE FROM settings WHERE name LIKE "stats_detail_boost_%"');
 }
 
+/** Persist timing and peak-memory statistics for one child partition. */
 function boost_log_child_statistics($rrd_updates, $child)
 {
     global $start, $boost_stats_log, $verbose;
@@ -1688,6 +2129,7 @@ function boost_log_child_statistics($rrd_updates, $child)
     }
 }
 
+/** Remove stale graph-cache images while confining deletion to the cache root. */
 function boost_purge_cached_png_files($forcerun)
 {
     global $config;
@@ -1786,14 +2228,14 @@ function boost_purge_cached_png_files($forcerun)
 }
 
 /* do NOT run this script through a web browser */
-/*  display_version - displays version information */
+/** Display the Boost CLI version. */
 function display_version()
 {
     $version = get_cacti_version();
     print "Kadupul Boost RRD Update Poller, Version $version " . COPYRIGHT_YEARS . "\n";
 }
 
-/*	display_help - displays the usage of the function */
+/** Display public Boost master options. */
 function display_help()
 {
     display_version();

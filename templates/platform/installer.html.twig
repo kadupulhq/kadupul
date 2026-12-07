@@ -83,8 +83,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {% endfor %}
             </tbody></table></details>
             <a href="/{{ view.action|trim('/') }}">{{ 'Check again'|trans }}</a>
-            {% for advisory in plan.advisories|default([]) %}<aside class="next-action">
-                <h3>{{ advisory.name|trans }}: {{ advisory.status|trans }}</h3>
+            {% for advisory in plan.advisories|default([]) %}<aside class="next-action" aria-labelledby="installer-advisory-{{ loop.index }}">
+                <h3 id="installer-advisory-{{ loop.index }}">{{ advisory.name|trans }}: {{ advisory.status|trans }}</h3>
                 <p>{{ advisory.observed|trans }}</p><p>{{ advisory.remedy|trans }}</p>
             </aside>{% endfor %}
         </section>
@@ -137,7 +137,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     {% for field in plan.snmp %}
                         <label for="snmp-{{ field.name }}">{{ field.label }}</label>
                         {% if field.choices %}<select id="snmp-{{ field.name }}" name="options[SnmpOptions][{{ field.name }}]">{% for value, label in field.choices %}<option value="{{ value }}"{% if field.value == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-                        {% else %}<input id="snmp-{{ field.name }}" type="{{ field.secret ? 'password' : 'text' }}" autocomplete="{{ field.secret ? 'new-password' : 'off' }}" name="options[SnmpOptions][{{ field.name }}]" value="{{ field.value }}" maxlength="{{ field.limit }}">{% endif %}
+                        {% else %}<input id="snmp-{{ field.name }}" type="{{ field.secret ? 'password' : 'text' }}"{% if field.secret %} autocomplete="new-password"{% endif %} name="options[SnmpOptions][{{ field.name }}]" value="{{ field.value }}" maxlength="{{ field.limit }}">{% endif %}
                     {% endfor %}
                     </fieldset>
                 </details>

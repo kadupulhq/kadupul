@@ -16,8 +16,8 @@ function logout_cookie_race_probe(bool $revoke): array
     }
     $program .= <<<'PHP'
 $revoke = $argv[1] === 'revoke';
-$db = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-$db->sqliteCreateFunction('NOW', static fn() => '2026-10-14 00:00:00');
+$db = new \Pdo\Sqlite('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$db->createFunction('NOW', static fn() => '2026-10-14 00:00:00');
 $database_hostname='fixture'; $database_port=0; $database_default='auth';
 $database_sessions=['fixture:0:auth'=>$db];
 $db->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY,username TEXT,realm INTEGER,enabled TEXT,locked TEXT,password TEXT);

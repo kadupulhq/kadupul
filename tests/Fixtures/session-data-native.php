@@ -8,13 +8,16 @@ declare(strict_types=1);
 // C: remains a supported legacy wire value on both maintained PHP lines.
 error_reporting(E_ALL & ~E_DEPRECATED);
 require dirname(__DIR__, 2) . '/lib/session_data.php';
-final class SessionDataMemory implements SessionHandlerInterface {
+final class SessionDataMemory implements SessionHandlerInterface, SessionIdInterface {
     public function open(string $path, string $name): bool { return true; }
     public function close(): bool { return true; }
     public function read(string $id): string|false { return ''; }
     public function write(string $id, string $data): bool { return true; }
     public function destroy(string $id): bool { return true; }
     public function gc(int $maximum): int|false { return 0; }
+    // PHP's defaults: a generated ID, and every ID accepted.
+    public function create_sid(): string { return session_create_id(); }
+    public function validateId(string $id): bool { return true; }
 }
 final class SessionDataWake {
     public static int $awoken = 0;

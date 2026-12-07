@@ -78,11 +78,19 @@ final class GraphViewListNativeTest extends TestCase
         $request = array('action' => 'tree_content', 'node' => 'tree_anchor-5');
         $denied = $this->runController(array('request' => $request, 'tree_allowed' => false));
         $allowed = $this->runController(array('request' => $request, 'tree_allowed' => true));
-        self::assertSame(array(array('5', 0, true)), $denied['tree_checks']);
-        self::assertSame(array(array('5', 0, true)), $allowed['tree_checks']);
+        self::assertSame(array(array(5, 0, true)), $denied['tree_checks']);
+        self::assertSame(array(array(5, 0, true)), $allowed['tree_checks']);
         self::assertStringNotContainsString('<x-tree-pane>', $denied['html']);
         self::assertStringContainsString('<x-tree-pane>5</x-tree-pane>', $allowed['html']);
         self::assertStringContainsString('refreshMSeconds = 300000;', $allowed['html']);
+    }
+
+    /** Only the numeric part of a tree anchor reaches the tree lookup and pane. */
+    public function testNativeTreeContentUsesTheNumericTreeId(): void
+    {
+        $result = $this->runController(array('request' => array('action' => 'tree_content', 'node' => 'tree_anchor-5 & 6'), 'tree_allowed' => true));
+        self::assertSame(array(array(5, 0, true)), $result['tree_checks']);
+        self::assertStringContainsString('<x-tree-pane>5</x-tree-pane>', $result['html']);
     }
 
     private function runController(array $scenario): array

@@ -361,11 +361,11 @@ switch (get_nfilter_request_var('action')) {
 
             // Check for tree anchor
             if (strpos(get_nfilter_request_var('node'), 'tree_anchor') !== false) {
-                $tree_id = $parts[1];
+                $tree_id = (int) $parts[1];
                 $node_id = 0;
             } elseif (strpos(get_nfilter_request_var('node'), 'tbranch') !== false) {
                 // Check for branch
-                $node_id = $parts[1];
+                $node_id = (int) $parts[1];
                 $tree_id = db_fetch_cell_prepared(
                     'SELECT graph_tree_id
 				FROM graph_tree_items
@@ -475,9 +475,9 @@ switch (get_nfilter_request_var('action')) {
         }
 
         if (!isempty_request_var('graph_template_id') && get_request_var('graph_template_id') != '-1' && get_request_var('graph_template_id') != '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . implode(',', array_map('intval', preg_split('/,/', (string) get_request_var('graph_template_id'), -1, PREG_SPLIT_NO_EMPTY))) . '))';
         } elseif (get_request_var('graph_template_id') == '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (0))';
         }
 
         $limit      = (get_request_var('graphs') * (get_request_var('page') - 1)) . ',' . get_request_var('graphs');
@@ -790,9 +790,9 @@ switch (get_nfilter_request_var('action')) {
         }
 
         if (!isempty_request_var('graph_template_id') && get_request_var('graph_template_id') != '-1' && get_request_var('graph_template_id') != '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . implode(',', array_map('intval', preg_split('/,/', (string) get_request_var('graph_template_id'), -1, PREG_SPLIT_NO_EMPTY))) . '))';
         } elseif (get_request_var('graph_template_id') == '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (0))';
         }
 
         $total_rows = 0;

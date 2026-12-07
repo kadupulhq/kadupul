@@ -264,7 +264,7 @@ jobs:
       uses: ./.github/actions/setup-php # zizmor: ignore[self-repository]
       with:
         php-version: '8.4'
-        extensions: dom, gd, gmp, intl, ldap, mbstring, mysqlnd, pdo_mysql, sockets, sqlite3, xml
+        extensions: dom, gd, gmp, intl, ldap, mbstring, mysqlnd, pcntl, pdo_mysql, posix, sockets, sqlite3, xml
         coverage: none
 
     - name: Cache Composer downloads
@@ -276,6 +276,11 @@ jobs:
     - name: Install test dependencies
       working-directory: tests
       run: composer install --no-interaction --no-progress --prefer-dist
+
+    - name: Install RRDtool for the Boost application contracts
+      run: |
+        sudo apt-get update -o Acquire::Retries=3
+        sudo apt-get install -y --no-install-recommends rrdtool
 
     - name: Allow failure-injection triggers in the disposable MySQL service
       if: startsWith(matrix.database, 'mysql')
@@ -299,6 +304,7 @@ jobs:
         php -d error_reporting=24575 vendor/bin/pest --test-directory=. --fail-on-empty-test-suite --configuration=phpunit-database.xml --colors=never
         php vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped Unit/Database/DbUpdateTableUniqueNativeTest.php
         php Symfony/data_input_lock_probe.php
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/Alerting/Infrastructure/IncidentHistoryDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/DatabaseTargetNativeTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/NativeSessionDataTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php Symfony/NativeSessionPersistenceTest.php
@@ -323,6 +329,13 @@ jobs:
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-query-worker-phpunit.cache" Symfony/DataQueryWorkerNativeTest.php
+        # The Boost application test also loads cacti.sql into its own random
+        # schema, then runs poller_boost.php, bin/console kadupul:boost:run, a
+        # Messenger consumer and cli/upgrade_database.php against it.
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          RRDTOOL_TEST_BINARY=/usr/bin/rrdtool \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/boost-application-phpunit.cache" Symfony/BoostApplicationNativeTest.php
         # Use the disposable matrix server's existing administrator identity;
         # the probe creates/drops only its own random schema in a finally block.
         KADUPUL_REFERENCE_TEST_DSN="$KADUPUL_TEST_MYSQL_DSN" \
@@ -858,7 +871,7 @@ jobs:
         run: |
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends autoconf bison build-essential curl gettext git libgd-dev libcurl4-openssl-dev libedit-dev libicu-dev libjpeg-dev libonig-dev libpng-dev libpq-dev libreadline-dev libsqlite3-dev libssl-dev libxml2-dev libzip-dev openssl pkg-config re2c zlib1g-dev
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install_args: php@8.4.25
           plugins: php https://github.com/mise-plugins/asdf-php.git#e361a2c912a431393b7deb3ecf44b877900d889c

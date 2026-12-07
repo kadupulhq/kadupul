@@ -7,8 +7,8 @@ declare(strict_types=1);
 
 // Owned real SQLite records. Only SQL dialect and permission dropdown visibility
 // differ from the installed controller; no RRD file or device is contacted.
-$db->sqliteCreateFunction('REGEXP', static fn($pattern, $value): int => preg_match('~' . str_replace('~', '\\~', (string) $pattern) . '~i', (string) $value) === 1 ? 1 : 0, 2);
-$db->sqliteCreateFunction('CONCAT', static fn(...$values): string => implode('', $values));
+$db->createFunction('REGEXP', static fn($pattern, $value): int => preg_match('~' . str_replace('~', '\\~', (string) $pattern) . '~i', (string) $value) === 1 ? 1 : 0, 2);
+$db->createFunction('CONCAT', static fn(...$values): string => implode('', $values));
 $config['rra_path'] = $directory . '/rra';
 $config['config_options_array']['auth_cache_enabled'] = '';
 $config['config_options_array']['user_auto_logout_time'] = 0;

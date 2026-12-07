@@ -10,16 +10,18 @@ $writes = array();
 $updates = array();
 $messages = array();
 $dead_letters = array();
+$metadata_fallbacks = 0;
 define('COPYRIGHT_YEARS', '2026');
 define('BOOST_TIMER_START', 0);
 define('BOOST_TIMER_END', 1);
 define('SQL_NO_CACHE', '');
 define('POLLER_VERBOSITY_HIGH', 4);
 define('POLLER_VERBOSITY_NONE', 1);
-// The batched delete is production code, not a fixture boundary.
 require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
-eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), 'boost_delete_samples'));
 eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/functions.php'), 'array_rekey'));
+foreach (array('boost_is_valid_archive_table', 'boost_parse_archive_table_list') as $function) {
+    eval(test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/boost.php'), $function));
+}
 function get_cacti_version()
 {
     return 'fixture';
@@ -61,16 +63,34 @@ function boost_get_arch_table_names(...$args)
 {
     return $GLOBALS['mode'] === 'archive-failure' ? false : array('poller_output_boost_arch_fixture');
 }
-function boost_get_rrd_filename_and_template($id)
+function boost_get_rrd_filename_and_template($id, $data_template_id = null)
 {
+    $GLOBALS['metadata_fallbacks']++;
     // A lookup that failed with the session is not a removed data source.
     if ($GLOBALS['mode'] === 'lookup-failure' && $id === 42) {
         return false;
+    }
+    if ($GLOBALS['mode'] === 'deleted-source' && $id === 42) {
+        return array('rrd_template' => '', 'rrd_path' => '');
     }
     return array('rrd_template' => $GLOBALS['mode'] === 'finite-sample' ? 'value:peer' : 'value', 'rrd_path' => 'sample-' . $id . '.rrd');
 }
 function db_fetch_assoc_prepared($sql, $params = array())
 {
+    if (str_contains($sql, 'FROM poller_output_boost_local_data_ids AS bpt')) {
+        $ids = $GLOBALS['mode'] === 'finite-sample' ? array(42) : array(42, 43);
+        if (in_array($GLOBALS['mode'], array('lookup-failure', 'deleted-source'), true)) {
+            $ids = array(43);
+        }
+        $rows = array();
+        foreach ($ids as $id) {
+            foreach ($GLOBALS['mode'] === 'finite-sample' ? array('value', 'peer') : array('value') as $name) {
+                $rows[] = array('local_data_id' => $id, 'data_source_name' => $name, 'rrd_name' => $name, 'rrd_path' => 'sample-' . $id . '.rrd');
+            }
+        }
+
+        return $rows;
+    }
     if ($GLOBALS['mode'] === 'finite-sample') {
         if (str_contains($sql, 'poller_data_template_field_mappings')) {
             return array(array('keyname' => '1_cached', 'data_source_name' => 'value'), array('keyname' => '1_peer', 'data_source_name' => 'peer'));
@@ -100,7 +120,7 @@ function db_fetch_assoc($sql)
     }
     return array(
         array('local_data_id' => 42, 'data_template_id' => 1, 'timestamp' => '1699999800', 'rrd_name' => 'value', 'output' => '21'),
-        array('local_data_id' => in_array($GLOBALS['mode'], array('next-id-failure', 'lookup-failure'), true) ? 43 : 42,
+        array('local_data_id' => in_array($GLOBALS['mode'], array('next-id-failure', 'lookup-failure', 'deleted-source'), true) ? 43 : 42,
             'data_template_id' => 1, 'timestamp' => '1699999860', 'rrd_name' => 'value', 'output' => '22')
     );
 }
@@ -114,6 +134,9 @@ function db_execute_prepared($sql, $params)
     $GLOBALS['writes'][] = array($sql, $params);
     if (str_contains($sql, 'DELETE FROM poller_output_boost_arch_')) {
         return $GLOBALS['mode'] !== 'delete-failure';
+    }
+    if (str_contains($sql, 'INSERT IGNORE INTO `poller_output_boost`')) {
+        return $GLOBALS['mode'] !== 'carry-failure';
     }
     return $GLOBALS['mode'] !== 'assignment-failure';
 }
@@ -136,20 +159,19 @@ function boost_rrdtool_function_update($id, $path, $template, $output, $pipe)
 {
     $GLOBALS['updates'][] = array($id, $template, $output);
     // Only the first data source fails; a later one must still be written.
-    return in_array($GLOBALS['mode'], array('next-id-failure', 'split-failure', 'last-failure'), true) && $id === 42 ? 'ERROR injected' : 'OK';
+    return in_array($GLOBALS['mode'], array('next-id-failure', 'split-failure', 'last-failure', 'carry-failure'), true) && $id === 42 ? 'ERROR injected' : 'OK';
 }
 register_shutdown_function(function () use ($fixture) {
-    $GLOBALS['archive_table'] = 'fixture';
     $GLOBALS['get_memory'] = false;
     $handler = function () {
         throw new RuntimeException('Unexpected warning');
     };
     set_error_handler($handler);
-    $result = boost_process_local_data_ids(43, 2, false);
+    $result = boost_process_local_data_ids(0, 43, 2, false, array('poller_output_boost_arch_fixture'));
     $restored = set_error_handler($handler) === $handler;
     restore_error_handler();
     file_put_contents($fixture . '/result.json', json_encode(array(
         'result' => $result, 'writes' => $GLOBALS['writes'], 'updates' => $GLOBALS['updates'], 'handler_restored' => $restored,
-        'messages' => $GLOBALS['messages'], 'dead_letters' => $GLOBALS['dead_letters']
+        'messages' => $GLOBALS['messages'], 'dead_letters' => $GLOBALS['dead_letters'], 'metadata_fallbacks' => $GLOBALS['metadata_fallbacks']
     )));
 });

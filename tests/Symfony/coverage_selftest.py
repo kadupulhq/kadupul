@@ -286,7 +286,7 @@ def main():
         'src/Platform/Infrastructure/Legacy/InstallationProductVersion.php',
         'vdef.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
-        'automation_graph_rules.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
+        'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefActionController.php',
@@ -544,7 +544,8 @@ def main():
         'src/Platform/Infrastructure/Symfony/Console/AuditDatabaseCommand.php',
         'src/Platform/Infrastructure/Legacy/LegacyInstallationUpgrade.php',
         'src/Platform/Infrastructure/Legacy/LegacyWorkerProcess.php')]
-    legacy_pages = ('graphs.php', 'cdef.php', 'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php')
+    legacy_pages = ('graphs.php', 'cdef.php', 'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
+                    'include/top_header.php', 'include/top_graph_header.php', 'include/top_general_header.php')
     wrapper_line = buffered_wrapper_line()
     required += [prefix + path for path in legacy_pages]
     required += [prefix + path for path in additional_required_native_sources(ROOT)]

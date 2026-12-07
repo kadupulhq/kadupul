@@ -6,10 +6,12 @@ declare(strict_types=1);
 // SPDX-License-Identifier: GPL-2.0-or-later
 $argv[1] = $argv[1] ?? dirname(__DIR__, 2);
 require $argv[1] . '/lib/session_store.php';
-final class StoreAssessmentMemory implements SessionHandlerInterface {
+final class StoreAssessmentMemory implements SessionHandlerInterface, SessionIdInterface {
  public function open(string $p,string $n):bool{return true;} public function close():bool{return true;}
  public function read(string $id):string|false{return '';} public function write(string $id,string $data):bool{return true;}
  public function destroy(string $id):bool{return true;} public function gc(int $max):int|false{return 0;}
+ // PHP's defaults: a generated ID, and every ID accepted.
+ public function create_sid():string{return session_create_id();} public function validateId(string $id):bool{return true;}
 }
 session_set_save_handler(new StoreAssessmentMemory());session_start();
 $encode=static function(array $state):string{$_SESSION=$state;$data=session_encode();if(!is_string($data))throw new RuntimeException('Encode failed.');return $data;};
@@ -57,6 +59,11 @@ try{
  $database->rollBack();$check($database->query("SELECT data FROM sessions WHERE id='borrowed'")->fetchColumn()===$old,'caller rollback retains prior blob');
  $check($store->read('anonymous')===''&&$store->write('anonymous',$anonymous,'127.0.0.1','fixture'),'anonymous acknowledgement');
  $check((int)$database->query("SELECT COUNT(*) FROM sessions WHERE id='anonymous'")->fetchColumn()===0,'anonymous no row');
+ $check($store->exists('owned'),'stored id exists');
+ $check(!$store->exists('anonymous')&&!$store->exists('new-login'),'unstored and destroyed ids are free');
+ $database->exec("INSERT INTO sessions (id, access, data) VALUES ('bad id', 1000, '')");
+ $check(!$store->exists(str_repeat('a',40))&&!$store->exists('bad id'),'unusable ids are free without a lookup');
+ $closed=new CactiSessionStore($database,$schema,'php',static fn():PDO=>$database,static fn():int=>1000);$check(!$closed->exists('owned'),'unopened store reports no id');
  $database_hostname='session-fixture';$database_port=1;$database_default=$schema;$database_sessions=['session-fixture:1:'.$schema=>$database];
  $config=['base_path'=>$argv[1], 'library_path'=>$argv[1].'/lib', 'include_path'=>$argv[1].'/include', 'proxy_headers'=>[], 'is_web'=>false, 'config_options_array'=>['log_verbosity'=>0,'selective_debug'=>'']];
  $database_total_queries=0;$_SERVER['REMOTE_ADDR']='127.0.0.1';

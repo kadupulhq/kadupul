@@ -63,7 +63,7 @@ function boost_archive_run($coverage, $mode, bool $renamed = false, array $envir
     }
 }
 
-test('the scheduled Boost writer normalizes scalar and both MULTI sample mappings', function ($sample, $expected, $format) {
+test('the scheduled Boost writer normalizes scalar and both MULTI sample mappings without deleting archive rows', function ($sample, $expected, $format) {
     $result = boost_archive_run(
         $this->getTestResultObject()->getCodeCoverage(),
         'finite-sample',
@@ -72,49 +72,46 @@ test('the scheduled Boost writer normalizes scalar and both MULTI sample mapping
     );
 
     expect($result['result'])->toBe($format === 'scalar' ? 2 : 1)
-        ->and($result['updates'][0][2])->toBe('1699999800:' . $expected . ':7');
-    $archive = array_values(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'DELETE FROM poller_output_boost_arch_')));
-    expect($archive)->toHaveCount(1)
-        ->and($archive[0][1][3])->toBe($format === 'scalar' ? $sample : $format . ':' . $sample . ' peer:7');
+        ->and($result['updates'][0][2])->toBe('1699999800:' . $expected . ':7')
+        ->and($result['metadata_fallbacks'])->toBe(0)
+        ->and(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'DELETE')))->toBe([]);
 })->with(array(
     array('1e999', 'U'), array('-1e999', 'U'), array('0', '0'),
     array('-1.5', '-1.5'), array('1e3', '1e3'), array('U', 'U'),
 ))->with(array('scalar', 'cached', 'uncached'));
 
-test('production Boost archive consumer deletes only acknowledged samples and isolates failed data sources', function ($mode) {
+test('scheduled Boost returns failed sources to the live queue and leaves archive rows to the parent', function ($mode) {
     $result = boost_archive_run($this->getTestResultObject()->getCodeCoverage(), $mode);
-    $expectedResult = array('archive-failure' => false, 'next-id-failure' => 1, 'split-failure' => 0,
-        'last-failure' => 0, 'delete-failure' => false, 'assignment-failure' => false, 'lookup-failure' => 1, 'success' => 2)[$mode];
-    expect($result['result'])->toBe($expectedResult)
+    $failed = in_array($mode, array('next-id-failure', 'split-failure', 'last-failure', 'lookup-failure', 'carry-failure'), true);
+    expect($result['result'])->toBe($mode === 'carry-failure' ? -1 : 2)
         ->and($result['handler_restored'])->toBeTrue();
     $deletes = array_values(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'DELETE')));
-    $archive = array_values(array_filter($deletes, fn($write) => str_contains($write[0], 'poller_output_boost_arch_')));
-    $first = array(42, 'value', '1699999800', '21');
-    $second = array(in_array($mode, array('next-id-failure', 'lookup-failure'), true) ? 43 : 42, 'value', '1699999860', '22');
-    // Samples of a failed data source stay queued; later data sources are still acknowledged.
-    $expectedArchive = array('delete-failure' => array($first, $second), 'assignment-failure' => array($first, $second),
-        'success' => array($first, $second), 'next-id-failure' => array($second), 'lookup-failure' => array($second))[$mode] ?? array();
-    // Every acknowledged tuple of a table is removed by one statement.
-    expect($archive)->toHaveCount($expectedArchive ? 1 : 0)
-        ->and($result['updates'])->toHaveCount(array('archive-failure' => 0, 'next-id-failure' => 2)[$mode] ?? 1);
+    expect($deletes)->toBe([])
+        ->and($result['updates'])->toHaveCount($mode === 'next-id-failure' ? 2 : 1)
+        ->and($result['metadata_fallbacks'])->toBe(in_array($mode, array('lookup-failure', 'deleted-source'), true) ? 1 : 0);
     if ($mode === 'lookup-failure') {
         expect(array_column($result['updates'], 0))->toBe(array(43));
     }
-    if ($expectedArchive) {
-        expect($archive[0][0])->toBe('DELETE FROM poller_output_boost_arch_fixture WHERE ' . implode(' OR ', array_fill(0, count($expectedArchive), '(local_data_id = ? AND rrd_name = ? AND time = FROM_UNIXTIME(?) AND CAST(CONVERT(output USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY))')))
-            ->and($archive[0][1])->toBe(array_merge(...$expectedArchive));
+
+    // Only the failed source's samples are copied, from every owned archive, into the live queue.
+    $returned = array_values(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'INSERT IGNORE INTO `poller_output_boost`')));
+    expect($returned)->toHaveCount($failed ? 1 : 0);
+    if ($failed) {
+        expect($returned[0][0])->toContain('FROM `poller_output_boost_arch_fixture`')
+            ->and($returned[0][1])->toBe(array(42));
     }
-    if (!in_array($mode, array('archive-failure', 'delete-failure'), true)) {
-        expect(end($deletes)[0])->toContain('DELETE FROM poller_output_boost_local_data_ids')
-            ->and(end($deletes)[1])->toBe(array(43, 2));
-    }
-    // Refused samples are handed to the bounded dead-letter move; a lost reply is not.
+
+    // A refusal with a reason is bounded by the dead-letter policy in the live queue;
+    // a lost reply or a failed lookup is not a refusal.
     expect($result['dead_letters'])->toBe(in_array($mode, array('next-id-failure', 'split-failure'), true)
-        ? array(array(42, 'sample-42.rrd', "unknown DS name 'value'", array('poller_output_boost_arch_fixture'))) : array());
-    $retained = array_values(array_filter($result['messages'], fn($message) => str_contains($message, 'retained samples')));
-    expect($retained)->toBe(in_array($mode, array('next-id-failure', 'split-failure', 'last-failure', 'lookup-failure'), true)
-        ? array('WARNING: Boost retained samples for Local Data IDs 42 after RRD update failures.') : array());
-})->with(array('archive-failure', 'next-id-failure', 'split-failure', 'last-failure', 'delete-failure', 'assignment-failure', 'lookup-failure', 'success'));
+        ? array(array(42, 'sample-42.rrd', "unknown DS name 'value'", array('poller_output_boost'))) : array());
+    $returnedMessages = array_values(array_filter($result['messages'], fn($message) => str_contains($message, 'Local Data IDs 42')));
+    expect($returnedMessages)->toBe(match (true) {
+        $mode === 'carry-failure' => array('ERROR: Boost could not carry forward samples for Local Data IDs 42; owned archives retained for retry.'),
+        $failed => array('WARNING: Boost returned samples for Local Data IDs 42 to poller_output_boost after RRD update failures.'),
+        default => array(),
+    });
+})->with(array('next-id-failure', 'split-failure', 'last-failure', 'lookup-failure', 'carry-failure', 'deleted-source', 'success'));
 
 test('unmapped MULTI and invalid Boost outputs are acknowledged without an RRD write', function () {
     $result = boost_archive_run($this->getTestResultObject()->getCodeCoverage(), 'multi');
@@ -122,9 +119,8 @@ test('unmapped MULTI and invalid Boost outputs are acknowledged without an RRD w
     expect($result['result'])->toBe(4)
         ->and($result['updates'])->toBe(array())
         ->and($result['dead_letters'])->toBe(array())
-        ->and($invalid)->toHaveCount(2);
-    $archive = array_values(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'DELETE FROM poller_output_boost_arch_')));
-    expect($archive)->toHaveCount(1)->and(array_chunk($archive[0][1], 4))->toHaveCount(4);
+        ->and($invalid)->toHaveCount(2)
+        ->and(array_filter($result['writes'], fn($write) => str_starts_with($write[0], 'DELETE')))->toBe([]);
 });
 
 

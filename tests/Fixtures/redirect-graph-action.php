@@ -135,9 +135,10 @@ if ($mode === 'referer') {
     $rendered = ob_get_clean();
     $document = new DOMDocument();
     if (!$document->loadHTML($rendered, LIBXML_NONET)) throw new RuntimeException('Cannot parse the rendered refresh script');
-    if (!preg_match("/var\\s+refreshPage\\s*=\\s*'([^']*)';/", $document->textContent, $page)) throw new RuntimeException('Missing rendered refresh destination');
-    if ($page[1] !== $myrefresh['page']) throw new RuntimeException('Refresh destination differs from its rendered value');
-    $safe = $page[1];
+    if (!preg_match('/var\\s+refreshPage\\s*=\\s*("(?:[^"\\\\]|\\\\.)*");/', $document->textContent, $page)) throw new RuntimeException('Missing rendered refresh destination');
+    $page = json_decode($page[1], true, 2, JSON_THROW_ON_ERROR);
+    if ($page !== $myrefresh['page']) throw new RuntimeException('Refresh destination differs from its rendered value');
+    $safe = $page;
 } else {
     $safe = validate_redirect_url($input['url'], $input['default'] ?? 'graph_view.php');
 }

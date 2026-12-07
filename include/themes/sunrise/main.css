@@ -2635,8 +2635,8 @@ tr#realtime td:first-child {
 	background-image: -moz-linear-gradient(left, rgba(147, 206, 255, 0.2) 0%, rgba(147, 206, 255, 0.2) 60%, black 100%) !important;
 	background-image: -o-linear-gradient(left, rgba(147, 206, 255, 0.2) 0%, rgba(147, 206, 255, 0.2) 60%, black 100%) !important;
 	background-image: -ms-linear-gradient(left, rgba(147, 206, 255, 0.2) 0%, rgba(147, 206, 255, 0.2) 60%, black 100%) !important;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 	border: 1px solid #7F83A2;
 }
 
@@ -2652,8 +2652,8 @@ tr#realtime td:first-child {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .checkboxSlider {
@@ -2714,8 +2714,8 @@ input:checked + .checkboxSlider:before {
 	width: 24px;
 	height: 24px;
 	background-color: #FFAA00;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: background .4s;
+	transition: background .4s;
 	border: 1px solid #7f83a2;
 	background-image: -webkit-radial-gradient(50% 50%, ellipse cover, #000000 1%, #04335b 35%, #000000 65%);
 	background-image: -moz-radial-gradient(50% 50%, ellipse cover, #ffa254 1%, #04335b 35%, #000000 65%);
@@ -2736,8 +2736,8 @@ input:checked + .checkboxSlider:before {
 	background-repeat: no-repeat;
 	background-size: 7px;
 	background-position: center;
-	-webkit-transition: .4s;
-	transition: .4s;
+	-webkit-transition: -webkit-transform .4s;
+	transition: transform .4s;
 }
 
 input:checked + .radioSlider {
@@ -3017,4 +3017,11 @@ circle {
 
 .tableRowGraph {
      border: 2px solid rgba(0,0,0,0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.checkboxSlider, .radioSlider, .checkboxSlider:before, .radioSlider:before {
+		-webkit-transition: none;
+		transition: none;
+	}
 }

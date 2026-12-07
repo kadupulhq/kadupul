@@ -9,10 +9,9 @@ declare(strict_types=1);
 // real lib/database.php and lib/boost.php against a MariaDB or MySQL schema
 // the test seeded from cacti.sql. RRDtool is the only replaced boundary.
 //
-// When RRDtool receives its first update the fixture does to the child what a
-// database restart does: the server drops the child's session, and the MEMORY
-// work list poller_output_boost_local_data_ids comes back empty. The child's
-// outcome and every update it sent are printed as JSON.
+// When RRDtool receives its first update the fixture drops the child's session,
+// as a database restart would. The InnoDB assignment list survives, while the
+// session token does not. The child's outcome and updates are printed as JSON.
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -51,7 +50,7 @@ foreach (['rrd_check_path', 'rrd_path_is_contained', 'rrd_resolve_missing_path',
     eval(test_php_function_source(file_get_contents($loss_root . '/lib/rrd.php'), $function));
 }
 require $loss_root . '/lib/boost.php';
-foreach (['boost_output_rrd_data', 'boost_process_local_data_ids', 'boost_process_output'] as $function) {
+foreach (['boost_output_rrd_data', 'boost_archive_select_sql', 'boost_get_rrd_metadata_batch', 'boost_process_local_data_ids', 'boost_carry_forward_failed_sources', 'boost_process_output'] as $function) {
     eval(test_php_function_source(file_get_contents($loss_root . '/poller_boost.php'), $function));
 }
 
@@ -142,8 +141,6 @@ function rrdtool_execute($command, $output_flag, $output_type, $rrdtool_pipe = f
         $GLOBALS['restarted'] = true;
         $observer = new PDO('mysql:host=' . $GLOBALS['loss_host'] . ';port=' . $GLOBALS['loss_port'] . ';dbname=' . $GLOBALS['loss_options']['schema'], $GLOBALS['loss_user'], $GLOBALS['loss_password'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
         $observer->exec('KILL ' . (int) db_fetch_cell('SELECT CONNECTION_ID()'));
-        // A restart empties every MEMORY table; InnoDB archives survive it.
-        $observer->exec('DELETE FROM poller_output_boost_local_data_ids');
         usleep(200000);
     }
     $GLOBALS['updates'][] = $command;
@@ -163,6 +160,6 @@ if (db_connect_real($loss_host, $loss_user, $loss_password, $database_default, '
 $start = time();
 $archive_table = (string) $loss_options['archive'];
 $max_run_duration = 3600;
-$result = boost_output_rrd_data(1);
+$result = boost_output_rrd_data(1, 6, 3, [$archive_table]);
 
 print json_encode(['result' => $result, 'updates' => $updates, 'logged' => $logged], JSON_THROW_ON_ERROR);

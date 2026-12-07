@@ -33,12 +33,10 @@ require $argv[1] . '/lib/installer.php';
 $class = new ReflectionClass('Installer');
 $installer = $class->newInstanceWithoutConstructor();
 $paths = $class->getProperty('paths');
-$paths->setAccessible(true);
 $optional = str_starts_with($argv[3], 'optional_');
 $name = $optional ? 'path_spine_config' : 'path_php_binary';
 $paths->setValue($installer, array($name => array('install_check' => 'file_exists', 'install_optional' => $optional)));
 $method = $class->getMethod('setPaths');
-$method->setAccessible(true);
 $submitted = $argv[3] === 'array' ? array($argv[2]) : ($argv[3] === 'nul' ? $argv[2] . "\0" : $argv[2]);
 if ($argv[3] === 'optional_false') $submitted = false;
 if ($argv[3] === 'optional_null') $submitted = null;
@@ -119,7 +117,6 @@ if ($argv[3] === 'invalid_allowlist') $installer_allowed_php_binaries = 'not-an-
 $class = new ReflectionClass('Installer');
 $installer = $class->newInstanceWithoutConstructor();
 $probe = $class->getMethod('probePhpBinary');
-$probe->setAccessible(true);
 echo json_encode($probe->invoke($installer, $argv[2], 7, in_array($argv[3], array('timeout', 'flood'), true) ? 0.1 : 5));
 PHP;
     try {

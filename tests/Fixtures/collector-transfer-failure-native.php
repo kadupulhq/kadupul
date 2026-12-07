@@ -14,7 +14,7 @@ use Kadupul\Inventory\Domain\DeviceState;
 use Kadupul\Inventory\Infrastructure\Legacy\DeviceBulkAssignmentWriter;
 use Kadupul\Inventory\Infrastructure\Legacy\DeviceCollectorTransfer;
 
-final class TransferFailureDatabase extends PDO
+final class TransferFailureDatabase extends \Pdo\Sqlite
 {
     public array $queries = [];
 
@@ -22,7 +22,7 @@ final class TransferFailureDatabase extends PDO
     {
         parent::__construct('sqlite::memory:');
         $this->exec('CREATE TABLE poller_command (poller_id INTEGER, action INTEGER, command TEXT)');
-        $this->sqliteCreateFunction('SUBSTRING_INDEX', static fn(string $value, string $delimiter, int $count): string => explode($delimiter, $value)[$count - 1], 3);
+        $this->createFunction('SUBSTRING_INDEX', static fn(string $value, string $delimiter, int $count): string => explode($delimiter, $value)[$count - 1], 3);
     }
 
     public function prepare(string $query, array $options = []): PDOStatement|false

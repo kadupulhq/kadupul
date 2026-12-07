@@ -11,7 +11,10 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from http.cookiejar import Cookie
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'Support/Behavior'))
@@ -286,8 +289,9 @@ def cdefs(fixture):
 
 
 def automation_templates(fixture):
-    from automation_template_scenarios import verify_automation_templates
+    from automation_template_scenarios import verify_automation_templates, verify_discovery_networks
     verify_automation_templates(fixture.harness, fixture.session, fixture.user_id, check)
+    verify_discovery_networks(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def session_cookie(session):
@@ -373,9 +377,64 @@ def account_lifecycle(fixture):
     check(fixture.actor(session)['status'] == 401, 'deleted account cannot use persisted session')
 
 
+def session_jar(session):
+    return next(handler.cookiejar for handler in session.opener.handlers if hasattr(handler, 'cookiejar'))
+
+
+def session_cookie(session):
+    return next((cookie.value for cookie in session_jar(session) if cookie.name == 'Cacti'), None)
+
+
+def legacy_strict_session(fixture):
+    harness = fixture.harness
+    forged = 'fedcba9876543210' * 2
+    request = Request(harness.base + '/index.php', headers={'Cookie': 'Cacti=' + forged})
+    try:
+        response = Session(harness.base).opener.open(request)
+    except HTTPError as error:
+        response = error
+    with response:
+        issued = [value for value in response.headers.get_all('Set-Cookie', []) if value.startswith('Cacti=')]
+        check(response.status == 200 and 'login_username' in response.read().decode('utf-8', errors='replace'),
+              'legacy console shows the login form for an unknown session')
+    if fixture.database_sessions:
+        # The database store keeps no anonymous rows, so the presented ID
+        # stays in use until login replaces it; it gains no stored session.
+        check(harness.sql(f"SELECT COUNT(*) FROM sessions WHERE id='{forged}'").strip() == '0',
+              'legacy console stores no row for an unknown database session')
+    else:
+        # The native file handler applies strict mode itself.
+        check(len(issued) == 1 and not issued[0].startswith('Cacti=' + forged + ';'),
+              'legacy console replaces an unknown file session ID')
+
+    # Login from a browser that carries the attacker-chosen ID regenerates it,
+    # and the new session then opens a legacy page, also concurrently.
+    session = Session(harness.base)
+    jar = session_jar(session)
+    jar.set_cookie(Cookie(0, 'Cacti', forged, None, False, urlsplit(harness.base).hostname, False, False, '/', True,
+                          False, None, False, None, None, {}))
+    check(not session.login('behavior-admin')['login_form'], 'login succeeds from a presented session ID')
+    sid = session_cookie(session)
+    check(sid is not None and sid != forged, 'login replaces the presented session ID')
+    if fixture.database_sessions:
+        check(harness.sql(f"SELECT COUNT(*) FROM sessions WHERE id='{forged}'").strip() == '0'
+              and harness.sql(f"SELECT COUNT(*) FROM sessions WHERE id='{sid}' AND user_id={fixture.user_id}").strip() == '1',
+              'login stores the database session only under the new ID')
+    page = session.request('/graph_view.php')
+    check(not page['login_form'] and page['status'] == 200, 'legacy page opens with the new session')
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pages = list(pool.map(lambda _: session.request('/graph_view.php'), range(8)))
+    check(all(not result['login_form'] and result['status'] == 200 for result in pages),
+          'concurrent legacy requests keep the session')
+    check(session_cookie(session) == sid, 'concurrent legacy requests keep the session ID')
+    if fixture.database_sessions:
+        check(harness.sql(f"SELECT COUNT(*) FROM sessions WHERE id='{sid}'").strip() == '1',
+              'concurrent legacy requests keep one database session row')
+
 STEPS = (
     console_home, console_collectors, console_prefix, permission_denied, plugin_menu, anonymous_entry,
     script_server, cli_parity, tree_cli, schema_parity, audit_parity, user_parity, graph_parity, forged_session,
+    legacy_strict_session,
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
@@ -443,7 +502,7 @@ SHARDS = (
     ('schema_parity', 'audit_parity'),
     ('cdef_legacy_pages', 'inventory', 'device_create'),
     ('console_home', 'console_collectors', 'console_prefix', 'permission_denied', 'plugin_menu', 'anonymous_entry',
-     'script_server', 'tree_cli', 'forged_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
+     'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
      'color_templates', 'vdefs', 'rrdcheck', 'cdefs', 'automation_templates', 'account_lifecycle'),

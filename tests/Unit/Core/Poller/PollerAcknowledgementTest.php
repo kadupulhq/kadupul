@@ -103,9 +103,9 @@ beforeEach(function () {
     file_put_contents($GLOBALS['ack_dir'] . '/rrd.php', '<?php');
     file_put_contents($GLOBALS['ack_dir'] . '/user_1_1.rrd', 'fixture');
     $GLOBALS['config'] = array('library_path' => $GLOBALS['ack_dir']);
-    $GLOBALS['ack_db'] = new \PDO('sqlite::memory:');
+    $GLOBALS['ack_db'] = new \Pdo\Sqlite('sqlite::memory:');
     $GLOBALS['ack_db']->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-    $GLOBALS['ack_db']->sqliteCreateFunction('UNIX_TIMESTAMP', 'strtotime', 1);
+    $GLOBALS['ack_db']->createFunction('UNIX_TIMESTAMP', 'strtotime', 1);
     $GLOBALS['ack_db']->exec("CREATE TABLE data_local(id INTEGER,data_template_id INTEGER); INSERT INTO data_local VALUES(1,0)");
     $GLOBALS['ack_db']->exec("CREATE TABLE poller_item(local_data_id INTEGER,rrd_name TEXT,rrd_num INTEGER,rrd_path TEXT); INSERT INTO poller_item VALUES(1,'value',1,'fixture.rrd')");
     $GLOBALS['ack_db']->exec('CREATE TABLE poller_output(local_data_id INTEGER,rrd_name TEXT,time TEXT,output TEXT)');

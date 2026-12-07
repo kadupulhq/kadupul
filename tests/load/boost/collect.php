@@ -186,13 +186,22 @@ function digest_class(string $text): string
     if (preg_match('/^DELETE FROM `?poller_output_boost_arch_/i', trim($text)) === 1) {
         return 'archive delete';
     }
-    if (stripos($text, 'SELECT * FROM ( SELECT `poller_output_boost_arch_') !== false) {
+    if (preg_match('/^DELETE FROM `?poller_output_boost_local_data_ids/i', trim($text)) === 1) {
+        return 'assignment delete';
+    }
+    if (preg_match('/^DELETE FROM `?poller_output_boost`?\b/i', trim($text)) === 1) {
+        return 'live boost delete';
+    }
+    if (preg_match('/^DROP TABLE (?:IF EXISTS )?.*poller_output_boost_arch_/i', trim($text)) === 1) {
+        return 'archive drop';
+    }
+    if (preg_match('/^SELECT\b/i', trim($text)) === 1 && stripos($text, 'poller_output_boost_arch_') !== false) {
         return 'archive select';
     }
-    if (preg_match('/^(RENAME TABLE `?poller_output_boost`?|ANALYZE TABLE `?poller_output_boost_arch_|CREATE TABLE `?poller_output_boost_\d)/i', trim($text)) === 1) {
+    if (preg_match('/^(RENAME TABLE `?poller_output_boost`?|CREATE TABLE `?poller_output_boost_\d)/i', trim($text)) === 1) {
         return 'rotation';
     }
-    if (stripos($text, '`data_template_rrd`') !== false || stripos($text, 'FROM `data_local` WHERE ID') !== false) {
+    if (stripos($text, 'data_template_rrd') !== false || stripos($text, 'FROM `data_local` WHERE ID') !== false) {
         return 'template lookup';
     }
 
@@ -258,7 +267,9 @@ foreach (glob($dir . '/cells/*', GLOB_ONLYDIR) ?: [] as $cellDir) {
 
     $digests = read_table($dir . '/db/' . $name . '/digests.tsv', "\t");
     $byClass = [];
+    $callsByClass = [];
     $appTotal = 0.0;
+    $digestCalls = 0;
     $top = [];
     foreach ($digests as $row) {
         // The recorder runs without a default schema; Boost and Messenger use the
@@ -267,9 +278,12 @@ foreach (glob($dir . '/cells/*', GLOB_ONLYDIR) ?: [] as $cellDir) {
             continue;
         }
         $latency = (float) $row['SUM_TIMER_WAIT'] / 1e12;
+        $calls = (int) $row['COUNT_STAR'];
         $appTotal += $latency;
+        $digestCalls += $calls;
         $class = digest_class($row['DIGEST_TEXT']);
         $byClass[$class] = ($byClass[$class] ?? 0.0) + $latency;
+        $callsByClass[$class] = ($callsByClass[$class] ?? 0) + $calls;
         if (count($top) < 20) {
             $top[] = $row;
         }
@@ -296,18 +310,25 @@ foreach (glob($dir . '/cells/*', GLOB_ONLYDIR) ?: [] as $cellDir) {
     // Doctrine runs the Messenger transport through native prepared
     // statements, which never reach the digest table; count them by event name.
     $recorder = 0.0;
+    $recorderCalls = 0;
     foreach ($digests as $row) {
         if (($row['SCHEMA_NAME'] ?? '') === 'NULL' || ($row['SCHEMA_NAME'] ?? '') === '') {
             $recorder += (float) $row['SUM_TIMER_WAIT'] / 1e12;
+            $recorderCalls += (int) $row['COUNT_STAR'];
         }
     }
     $eventTotal = 0.0;
+    $eventCalls = 0;
     $prepared = 0.0;
+    $preparedCalls = 0;
     foreach (read_table($dir . '/db/' . $name . '/statement-events.tsv', "\t") as $row) {
         $latency = (float) $row['SUM_TIMER_WAIT'] / 1e12;
+        $calls = (int) $row['COUNT_STAR'];
         $eventTotal += $latency;
+        $eventCalls += $calls;
         if (in_array($row['EVENT_NAME'], ['statement/com/Prepare', 'statement/com/Execute', 'statement/com/Close stmt'], true)) {
             $prepared += $latency;
+            $preparedCalls += $calls;
         }
     }
     if ($eventTotal > 0) {
@@ -358,7 +379,11 @@ foreach (glob($dir . '/cells/*', GLOB_ONLYDIR) ?: [] as $cellDir) {
         'rrd_not_final' => isset($params['rrd_not_final']) ? $params['rrd_not_final'] . ' of ' . $params['rrd_files'] : 'n/a',
         'deadlock_captures' => count(glob($dir . '/db/' . $name . '/innodb-status-deadlock-*') ?: []),
         'by_class' => $byClass,
+        'calls_by_class' => $callsByClass,
         'app_db_seconds' => $appTotal,
+        'app_db_calls' => $eventTotal > 0 ? max(0, $eventCalls - $recorderCalls) : $digestCalls,
+        'prepared_seconds' => $prepared,
+        'prepared_calls' => $preparedCalls,
         'errors' => $errors,
     ];
 }
@@ -366,13 +391,25 @@ uksort($cells, static function (string $a, string $b): int {
     return [(int) $a, $a] <=> [(int) $b, $b];
 });
 
+foreach ($cells as $name => $cell) {
+    $successfulFeature = ($cell['params']['tree'] ?? '') === 'feat'
+        && ($cell['params']['fault'] ?? '') === 'none'
+        && str_starts_with($cell['status'], 'complete');
+    if ($successfulFeature && (($cell['calls_by_class']['live boost delete'] ?? 0) > 0
+        || ($cell['calls_by_class']['archive delete'] ?? 0) > 0
+        || ($cell['calls_by_class']['assignment delete'] ?? 0) > 0)) {
+        throw new RuntimeException('Scheduled Boost issued a forbidden row DELETE in cell ' . $name . '.');
+    }
+}
+
 $csv = fopen($dir . '/cells.csv', 'w');
 $columns = ['cell', 'scale', 'tree', 'mode', 'boost_parallel', 'consumers', 'fault', 'master_rc', 'wall_s', 'rrd_updates', 'rows_per_s', 'rrd_files_per_s',
     'rss_master_mib', 'rss_child_mib', 'rss_partition_mib', 'rss_consumer_mib', 'rss_rrdtool_mib', 'app_busy_avg_pct', 'app_busy_max_pct', 'app_iowait_avg_pct',
     'app_iowait_max_pct', 'db_busy_avg_pct', 'db_iowait_avg_pct', 'db_qps_avg', 'db_qps_peak', 'row_lock_waits', 'row_lock_ms', 'deadlocks', 'slow_queries',
     'tmp_disk_tables', 'handler_read_rnd_next', 'buffer_pool_hit', 'threads_running_peak', 'data_fsyncs', 'redo_mib', 'messenger_rows_peak',
     'final_status', 'active_run_cleared', 'leftover_rows', 'archive_tables_left', 'messages_left', 'processes_rows', 'leftover_procs', 'consumer_restarts',
-    'db_time_s', 'messenger_db_s', 'run_status_db_s'];
+    'db_statements', 'db_time_s', 'pdo_prepared_calls', 'pdo_prepared_s', 'archive_drop_calls', 'live_boost_delete_calls', 'archive_delete_calls', 'assignment_delete_calls',
+    'messenger_db_s', 'run_status_db_s'];
 fputcsv($csv, $columns, ',', '"', '');
 foreach ($cells as $name => $c) {
     $p = $c['params'];
@@ -382,7 +419,10 @@ foreach ($cells as $name => $c) {
         $c['db_cpu']['wa_avg'], $c['qps_avg'], $c['qps_peak'], $c['row_lock_waits'], $c['row_lock_ms'], $c['deadlocks'], $c['slow'], $c['tmp_disk'],
         $c['rnd_next'], $c['bp_hit'], $c['threads_running_peak'], $c['fsyncs'], $c['redo_mib'], $c['messenger_peak'], $c['status'],
         $c['active_run'] === '' ? 'yes' : 'no', $c['leftover_rows'], $c['archives'], $c['messages_left'], $c['processes_rows'], $c['leftover_procs'],
-        $c['consumer_restarts'], $c['app_db_seconds'], ($c['by_class']['messenger transport'] ?? 0) + ($c['by_class']['doctrine prepared'] ?? 0), $c['by_class']['run-scoped status'] ?? 0], ',', '"', '');
+        $c['consumer_restarts'], $c['app_db_calls'], $c['app_db_seconds'], $c['prepared_calls'], $c['prepared_seconds'],
+        $c['calls_by_class']['archive drop'] ?? 0, $c['calls_by_class']['live boost delete'] ?? 0,
+        $c['calls_by_class']['archive delete'] ?? 0, $c['calls_by_class']['assignment delete'] ?? 0,
+        ($c['by_class']['messenger transport'] ?? 0) + ($c['by_class']['doctrine prepared'] ?? 0), $c['by_class']['run-scoped status'] ?? 0], ',', '"', '');
 }
 fclose($csv);
 
@@ -406,7 +446,7 @@ $md .= sprintf(
     $environment['rrdtool'] ?? '?',
     $environment['mariadb'] ?? '?',
 );
-$md .= "Wall time is the master `poller_boost.php --force` from start to exit, and includes the fixed 7 s the master sleeps after rotating the table. "
+$md .= "Wall time is the master `poller_boost.php --force` from start to exit. "
     . "Rows/s is Boost's own RRDUpdates count (queued rows) over wall time; files/s is RRD files updated over wall time. "
     . "Peak RSS is the largest VmHWM seen for any process of the class, sampled every 0.5 s. CPU and iowait are vmstat averages (and peaks) over the master's run. "
     . "Database figures are `SHOW GLOBAL STATUS` deltas over 5 s samples.\n\n";
@@ -441,7 +481,7 @@ $cycles = array_filter($cells, static fn(array $c): bool => ($c['params']['resto
 if ($cycles !== []) {
     $md .= "\n## One Boost cycle at scale\n\nEach cell is one `boost_rrd_update_interval` (60 minutes, 12 samples per source) of queued samples for every source, flushed by one `poller_boost.php --force`. "
         . "Cycle time is the master's wall time; within interval means it is shorter than the 3,600 s before the next cycle's samples are due. "
-        . "The statement shares are of database statement time; rotation is the RENAME, CREATE and ANALYZE of the archive.\n\n";
+        . "The statement shares are of database statement time; rotation is the atomic RENAME and replacement CREATE.\n\n";
     $md .= md_row(['Cell', 'Mode', 'Parallel / consumers', 'Rows', 'Queueing s', 'Cycle s', 'Within interval', 'Rows/s', 'Files/s', 'App CPU avg (max) %', 'App iowait avg (max) %', 'DB CPU avg %', 'DB QPS avg', 'Row lock waits', 'Archive SELECT', 'Archive DELETE', 'Template lookups', 'Rotation s', 'Queue path', 'Peak archive GiB']);
     $md .= md_row(array_fill(0, 20, '---'));
     foreach ($cycles as $name => $c) {
@@ -473,8 +513,8 @@ $md .= "\n## Database time by statement class\n\nStatement latency over each cel
     . "Doctrine runs the Messenger transport through native prepared statements, which MariaDB counts only by event name (`statement/com/Prepare`, `Execute`, `Close stmt`), so that column comes from "
     . "`events_statements_summary_global_by_event_name`. Legacy Cacti code uses emulated prepares and never produces those events. Transaction control is `START TRANSACTION` and `COMMIT`, "
     . "which only the Doctrine transport issues during a Boost run. The run-scoped status is the master's `COUNT(*) ... WHERE run_id = ?` poll.\n\n";
-$md .= md_row(['Cell', 'DB time s', 'Doctrine prepared s', 'Transaction control s', 'Run-scoped status s', 'Queue path share', 'Buffer pool hit', 'Tmp disk tables', 'Peak threads running']);
-$md .= md_row(array_fill(0, 9, '---'));
+$md .= md_row(['Cell', 'Statements', 'DB time s', 'PDO prepared calls / s', 'Archive DROP calls', 'Live Boost DELETE calls', 'Archive DELETE calls', 'Assignment DELETE calls', 'Queue path share', 'Buffer pool hit', 'Tmp disk tables', 'Peak threads running']);
+$md .= md_row(array_fill(0, 12, '---'));
 foreach ($cells as $name => $c) {
     if ($c['params']['fault'] !== 'none' || !in_array($c['params']['restore'], ['1', '2'], true)) {
         continue;
@@ -483,7 +523,9 @@ foreach ($cells as $name => $c) {
     $txn = $c['by_class']['transaction control'] ?? 0;
     $status = $c['by_class']['run-scoped status'] ?? 0;
     $queue = $prepared + $txn + $status;
-    $md .= md_row([$name, fmt($c['app_db_seconds'], 2), fmt($prepared, 3), fmt($txn, 3), fmt($status, 3),
+    $md .= md_row([$name, fmt($c['app_db_calls']), fmt($c['app_db_seconds'], 2), fmt($c['prepared_calls']) . ' / ' . fmt($c['prepared_seconds'], 3),
+        fmt($c['calls_by_class']['archive drop'] ?? 0), fmt($c['calls_by_class']['live boost delete'] ?? 0),
+        fmt($c['calls_by_class']['archive delete'] ?? 0), fmt($c['calls_by_class']['assignment delete'] ?? 0),
         $c['app_db_seconds'] > 0 ? fmt(100 * $queue / $c['app_db_seconds'], 2) . ' %' : 'n/a', $c['bp_hit'] === null ? 'n/a' : fmt(100 * $c['bp_hit'], 3) . ' %',
         fmt($c['tmp_disk']), fmt($c['threads_running_peak'])]);
 }

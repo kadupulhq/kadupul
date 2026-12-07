@@ -47,6 +47,9 @@ if (defined('SNMP_QUERY_NATIVE_TEST_COVERAGE')) {
     foreach (array('lib/data_query.php', 'lib/data_query_runtime.php', 'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',
         'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/xml.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
 }
+if (defined('LEGACY_DATABASE_RUNTIME_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
+}
 if (defined('UPGRADE_BOUNDARY_TEST_COVERAGE') || defined('INSTALLER_VERSION_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/installer.php');
     $coverageFilter->includeFile($coverageRoot . '/src/Platform/Infrastructure/Persistence/InstallerVersionWriter.php');
@@ -384,6 +387,10 @@ if (defined('AUTH_HARDENING_TEST_COVERAGE')) {
     foreach (array('include/csrf.php', 'lib/csrf_rotation.php', 'include/auth.php', 'include/global_session.php', 'lib/auth.php', 'lib/functions.php', 'lib/clog_webapi.php', 'logout.php', 'data_debug.php', 'managers.php', 'utilities.php', 'rrdcleaner.php', 'cli/refresh_csrf.php', 'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php') as $coverageFile) {
         $coverageFilter->includeFile($coverageRoot . '/' . $coverageFile);
     }
+}
+if (defined('LEGACY_RUNTIME_LIBRARY_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/aggregate.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
 }
 if (defined('MIB_CACHE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/mib_cache.php');
