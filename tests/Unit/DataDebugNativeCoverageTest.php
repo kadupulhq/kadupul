@@ -558,9 +558,9 @@ final class DataDebugNativeCoverageTest extends TestCase
                 static $omissionsVerified = array();
                 $mode = $refusedStatus !== null ? 'debug-method-refusal' : (($options['debug_rejects_before_policy'] ?? false) ? 'debug-early-denial' : ($nonRendering ? 'debug-controller-outcome' : (isset($options['debug_purge_policy']) ? 'debug-purge-policy' : ($options['view'] ?? 'debug'))));
                 if (!isset($omissionsVerified[$mode])) {
-                    // 4 identity fields + 39 sources + producer + 5 report controls,
+                    // 4 identity fields + 38 sources + producer + 5 report controls,
                     // plus one per marker; the required hits do not change the count.
-                    self::assertSame(49 + count($markers), NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/utility-view-native.php', $scenario, $sources, $markers, $hits, 'lib/boost.php'));
+                    self::assertSame(48 + count($markers), NativeChildCoverageEvidence::verifyRejections($reports[0], $root, 'tests/Fixtures/utility-view-native.php', $scenario, $sources, $markers, $hits, 'lib/boost.php'));
                     $omissionsVerified[$mode] = true;
                 }
                 $coverage->merge($child);
