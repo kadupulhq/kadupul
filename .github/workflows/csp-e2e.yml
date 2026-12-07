@@ -55,6 +55,8 @@ jobs:
             tests/Unit/HelpLocalDocumentationTest.php
             tests/Unit/HelpSsrFTest.php
             help.php
+            src/Platform/Infrastructure/Legacy/LegacyHelpTopics.php
+            src/Platform/Domain/Help/HelpPageName.php
             include/global_languages.php
             src/Platform/Application/Locale/*
             src/Platform/Infrastructure/Symfony/LocaleSubscriber.php
