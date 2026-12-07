@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Åtkomst nekad."
+"FATAL: Spike Kill method '%method%' is Invalid": "ALLVARLIGT FEL: Spike Kill-metoden '%method%' är ogiltig"
+"Graph access denied": "Grafåtkomst nekad"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Resultatet av borttagningen av toppar är okänt. Kontrollera grafen innan du försöker igen."

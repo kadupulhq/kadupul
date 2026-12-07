@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Accés denegat."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAL: el mètode de Spike Kill '%method%' no és vàlid"
+"Graph access denied": "Accés al gràfic denegat"
+"Spike removal outcome is unknown. Check the graph before retrying.": "El resultat de l'eliminació de pics és desconegut. Comproveu el gràfic abans de tornar-ho a provar."

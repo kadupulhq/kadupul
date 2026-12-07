@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Erişim reddedildi."
+"FATAL: Spike Kill method '%method%' is Invalid": "ÖNEMLİ HATA: Spike Kill yöntemi '%method%' geçersiz"
+"Graph access denied": "Grafik erişimi reddedildi"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Sıçrama kaldırmanın sonucu bilinmiyor. Yeniden denemeden önce grafiği kontrol edin."

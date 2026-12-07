@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "መዳረሻ ተከልክሏል።"
+"FATAL: Spike Kill method '%method%' is Invalid": "ከባድ ስህተት፦ የSpike Kill ዘዴ '%method%' ልክ አይደለም"
+"Graph access denied": "የግራፍ መዳረሻ ተከልክሏል"
+"Spike removal outcome is unknown. Check the graph before retrying.": "የስፓይክ ማስወገድ ውጤት አይታወቅም። እንደገና ከመሞከርዎ በፊት ግራፉን ይፈትሹ።"

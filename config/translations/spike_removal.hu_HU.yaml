@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "A hozzáférés megtagadva."
+"FATAL: Spike Kill method '%method%' is Invalid": "VÉGZETES HIBA: A(z) '%method%' Spike Kill módszer érvénytelen"
+"Graph access denied": "A grafikon elérése megtagadva"
+"Spike removal outcome is unknown. Check the graph before retrying.": "A tüskeeltávolítás eredménye ismeretlen. Ellenőrizze a grafikont, mielőtt újra próbálkozna."

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Dostop zavrnjen."
+"FATAL: Spike Kill method '%method%' is Invalid": "USODNA NAPAKA: Metoda Spike Kill '%method%' ni veljavna"
+"Graph access denied": "Dostop do grafa zavrnjen"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Izid odstranjevanja konic ni znan. Pred ponovnim poskusom preverite graf."

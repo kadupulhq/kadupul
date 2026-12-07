@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Odmowa dostępu."
+"FATAL: Spike Kill method '%method%' is Invalid": "BŁĄD KRYTYCZNY: Metoda Spike Kill '%method%' jest nieprawidłowa"
+"Graph access denied": "Odmowa dostępu do wykresu"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Wynik usuwania skoków jest nieznany. Sprawdź wykres przed ponowną próbą."

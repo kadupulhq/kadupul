@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Akses ditolak."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAL: Metode Spike Kill '%method%' tidak valid"
+"Graph access denied": "Akses grafik ditolak"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Hasil penghapusan lonjakan tidak diketahui. Periksa grafik sebelum mencoba lagi."

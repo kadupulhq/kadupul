@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Uburenganzira bwanzwe."
+"FATAL: Spike Kill method '%method%' is Invalid": "IKOSA RIKOMEYE: Uburyo bwa Spike Kill '%method%' ntibwemewe"
+"Graph access denied": "Uburenganzira ku gishushanyo bwanzwe"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Ibyavuye mu gukuraho ibisimbuka ntibizwi. Reba igishushanyo mbere yo kongera kugerageza."

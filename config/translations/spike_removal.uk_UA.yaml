@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Доступ заборонено."
+"FATAL: Spike Kill method '%method%' is Invalid": "КРИТИЧНА ПОМИЛКА: Неприпустимий метод Spike Kill '%method%'"
+"Graph access denied": "Доступ до графіка заборонено"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Результат видалення викидів невідомий. Перевірте графік перед повторною спробою."

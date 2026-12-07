@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Tsy nahazo alalana."
+"FATAL: Spike Kill method '%method%' is Invalid": "HADISOANA MATOTRA: Tsy mety ny fomba Spike Kill '%method%'"
+"Graph access denied": "Voarara ny fidirana amin'ny kisary"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Tsy fantatra ny vokatry ny fanesorana spike. Jereo ny sary alohan'ny hanandramana indray."

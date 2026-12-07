@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Toegang geweier."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAAL: Spike Kill-metode '%method%' is ongeldig"
+"Graph access denied": "Grafiektoegang geweier"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Die uitkoms van piekverwydering is onbekend. Gaan die grafiek na voordat u weer probeer."

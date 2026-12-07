@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Tinanggihan ang access."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAL: Hindi wasto ang Spike Kill method na '%method%'"
+"Graph access denied": "Tinanggihan ang access sa Graph"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Hindi alam ang resulta ng pag-alis ng spike. Suriin ang graph bago subukang muli."

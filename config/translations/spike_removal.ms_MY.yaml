@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Akses dinafikan."
+"FATAL: Spike Kill method '%method%' is Invalid": "MAUT: Kaedah Spike Kill '%method%' tidak sah"
+"Graph access denied": "Akses graf dinafikan"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Hasil penyingkiran lonjakan tidak diketahui. Semak graf sebelum mencuba semula."

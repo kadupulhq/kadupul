@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "הגישה נדחתה."
+"FATAL: Spike Kill method '%method%' is Invalid": "שגיאה חמורה: שיטת Spike Kill '%method%' אינה תקינה"
+"Graph access denied": "הגישה לגרף נדחתה"
+"Spike removal outcome is unknown. Check the graph before retrying.": "תוצאת הסרת החריגות אינה ידועה. בדקו את הגרף לפני ניסיון חוזר."

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Ukufinyelela kwenqatshiwe."
+"FATAL: Spike Kill method '%method%' is Invalid": "IPHUTHA ELIBUCAYI: Indlela ye-Spike Kill '%method%' ayivumelekile"
+"Graph access denied": "Ukufinyelela egrafini kunqatshelwe"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Umphumela wokususa ukweqa awaziwa. Hlola igrafu ngaphambi kokuzama futhi."

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "拒絕存取。"
+"FATAL: Spike Kill method '%method%' is Invalid": "嚴重錯誤：Spike Kill 方法「%method%」無效"
+"Graph access denied": "圖表存取遭拒"
+"Spike removal outcome is unknown. Check the graph before retrying.": "尖峰移除的結果不明。重試前請檢查圖表。"

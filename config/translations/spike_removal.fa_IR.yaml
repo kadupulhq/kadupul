@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "دسترسی رد شد."
+"FATAL: Spike Kill method '%method%' is Invalid": "خطای مهلک: روش Spike Kill '%method%' نامعتبر است"
+"Graph access denied": "دسترسی به نمودار رد شد"
+"Spike removal outcome is unknown. Check the graph before retrying.": "نتیجه حذف جهش‌ها نامشخص است. پیش از تلاش دوباره، نمودار را بررسی کنید."

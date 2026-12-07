@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "அணுகல் மறுக்கப்பட்டது."
+"FATAL: Spike Kill method '%method%' is Invalid": "கடுமையான பிழை: Spike Kill முறை '%method%' தவறானது"
+"Graph access denied": "வரைபட அணுகல் மறுக்கப்பட்டது"
+"Spike removal outcome is unknown. Check the graph before retrying.": "ஸ்பைக் நீக்கத்தின் முடிவு தெரியவில்லை. மீண்டும் முயலும் முன் வரைபடத்தைச் சரிபார்க்கவும்."

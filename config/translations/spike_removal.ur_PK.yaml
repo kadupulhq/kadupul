@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "رسائی مسترد کر دی گئی۔"
+"FATAL: Spike Kill method '%method%' is Invalid": "سنگین خرابی: Spike Kill طریقہ '%method%' غلط ہے"
+"Graph access denied": "گراف تک رسائی مسترد کر دی گئی"
+"Spike removal outcome is unknown. Check the graph before retrying.": "اسپائک ہٹانے کا نتیجہ نامعلوم ہے۔ دوبارہ کوشش سے پہلے گراف چیک کریں۔"

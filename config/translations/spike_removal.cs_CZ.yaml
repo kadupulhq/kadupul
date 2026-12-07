@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Přístup byl odepřen."
+"FATAL: Spike Kill method '%method%' is Invalid": "KRITICKÁ CHYBA: Metoda Spike Kill '%method%' je neplatná"
+"Graph access denied": "Přístup ke grafu odepřen"
+"Spike removal outcome is unknown. Check the graph before retrying.": "Výsledek odstranění špiček není znám. Před dalším pokusem zkontrolujte graf."

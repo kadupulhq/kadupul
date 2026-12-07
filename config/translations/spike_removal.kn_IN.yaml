@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ."
+"FATAL: Spike Kill method '%method%' is Invalid": "ಗಂಭೀರ ದೋಷ: Spike Kill ವಿಧಾನ '%method%' ಅಮಾನ್ಯವಾಗಿದೆ"
+"Graph access denied": "ಗ್ರಾಫ್ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ"
+"Spike removal outcome is unknown. Check the graph before retrying.": "ಸ್ಪೈಕ್ ತೆಗೆಯುವಿಕೆಯ ಫಲಿತಾಂಶ ತಿಳಿದಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಗ್ರಾಫ್ ಪರಿಶೀಲಿಸಿ."
