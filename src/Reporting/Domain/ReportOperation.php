@@ -39,7 +39,7 @@ enum ReportOperation: string
     {
         return match ($this) {
             self::Send => "Click 'Continue' to send the following Report(s) now.",
-            self::Duplicate => "Click 'Continue' to duplicate the following Report(s).  You may optionally change the title for the new Reports.",
+            self::Duplicate => "Click 'Continue' to duplicate the following Report(s).  You may optionally change the title for the new Reports",
             self::Enable => "Click 'Continue' to enable the following Report(s).",
             self::Disable => "Click 'Continue' to disable the following Reports.",
             self::Delete => "Click 'Continue' to delete the following Report(s).",
