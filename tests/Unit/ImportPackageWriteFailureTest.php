@@ -192,10 +192,12 @@ function run_page($base, array $files, $mode = '', $target = '')
         function html_escape($text) { return $text; }
         function raise_message($id, $message, $level) { $GLOBALS['page']['messages'][] = array($id, $message); }
         function header($value) { $GLOBALS['page']['header'] = $value; }
+        // The page's own upload check runs; PHP's record of uploads is the boundary.
+        function is_uploaded_file($path) { return getenv('NOT_UPLOADED') !== '1'; }
 
         $_SESSION = array();
         $_POST    = array();
-        $_FILES   = array('import_file' => array('tmp_name' => getenv('OUT') . '/upload.xml'));
+        $_FILES   = array('import_file' => array('tmp_name' => getenv('OUT') . '/upload.xml', 'error' => (int) getenv('UPLOAD_ERROR')));
         $preview_only = false;
 
         file_put_contents(getenv('OUT') . '/upload.xml', 'uploaded package');
@@ -207,7 +209,7 @@ function run_page($base, array $files, $mode = '', $target = '')
         PHP;
 
     $root   = dirname(__DIR__, 2);
-    $result = run_child($base, extract_functions($root . '/package_import.php', array('package_import_normalize_selected_file', 'form_save')) . 'form_save();', $prologue, $files, $mode, $target);
+    $result = run_child($base, extract_functions($root . '/package_import.php', array('package_import_normalize_selected_file', 'form_save')) . extract_functions($root . '/lib/html_utility.php', array('cacti_uploaded_file_path')) . 'form_save();', $prologue, $files, $mode, $target);
 
     $result['page']   = json_decode((string) @file_get_contents($result['dir'] . '/page.json'), true);
     $result['upload'] = file_exists($result['dir'] . '/upload.xml');
@@ -339,6 +341,27 @@ test('the page removes the uploaded package after a successful import', function
         expect(file_get_contents($this->base . '/' . $name))->toBe($content);
     }
 });
+
+test('the page imports nothing from an upload PHP reports as failed or did not receive', function (string $variable, string $value) {
+    putenv($variable . '=' . $value);
+
+    try {
+        $result = run_page($this->base, $this->files);
+    } finally {
+        putenv($variable);
+    }
+
+    expect($result['page']['header'] ?? null)->toBe('Location: package_import.php')
+        ->and($result['page']['messages'] ?? null)->toBeNull()
+        ->and($result['page']['session'])->toBeFalse();
+
+    foreach (array_keys($this->files) as $name) {
+        expect(file_exists($this->base . '/' . $name))->toBeFalse();
+    }
+})->with(array(
+    'partial upload' => array('UPLOAD_ERROR', (string) UPLOAD_ERR_PARTIAL),
+    'not an upload' => array('NOT_UPLOADED', '1'),
+));
 
 test('the CLI exits non-zero and names the file that was not written', function () {
     $result = run_cli($this->base, $this->files, 'short', 'query.xml');

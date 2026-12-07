@@ -770,7 +770,7 @@ function poller_update_poller_cache_from_buffer($local_data_ids, &$poller_items,
             $config['config_options_array']['time_last_change_poller_item'] = $changed;
         }
         if (!empty($config['DEBUG_SET_CONFIG_OPTION'])) {
-            file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace('time_last_change_poller_item', false, false, 0, 1) . "\n", FILE_APPEND);
+            cacti_debug_file_append('cacti-option.log', get_debug_prefix() . cacti_debug_backtrace('time_last_change_poller_item', false, false, 0, 1) . "\n");
         }
     }
 }

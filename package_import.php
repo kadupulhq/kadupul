@@ -97,11 +97,11 @@ function form_save()
     if (isset_request_var('save_component_import')) {
         $session_tmpfile = false;
 
-        if (isset($_FILES['import_file']['tmp_name']) &&
-            ($_FILES['import_file']['tmp_name'] != 'none') &&
-            ($_FILES['import_file']['tmp_name'] != '')) {
+        $uploaded = cacti_uploaded_file_path('import_file');
+
+        if ($uploaded !== false) {
             /* file upload */
-            $xmlfile = $_FILES['import_file']['tmp_name'];
+            $xmlfile = $uploaded;
 
             $_SESSION['sess_import_package'] = file_get_contents($xmlfile);
         } elseif (isset($_SESSION['sess_import_package'])) {
@@ -379,15 +379,18 @@ function package_get_details()
             $data = get_repo_file($package_location, $filename, false);
 
             if ($data !== false) {
-                $tmp_dir = sys_get_temp_dir() . '/package' . $_SESSION['sess_user_id'];
+                /* tempnam() creates a new file with mode 0600, so another local
+                 * user can not have prepared the path the package is written to. */
+                $xmlfile = tempnam(sys_get_temp_dir(), 'kadupul-package-');
 
-                if (!is_dir($tmp_dir)) {
-                    mkdir($tmp_dir);
+                if ($xmlfile === false || file_put_contents($xmlfile, $data) !== strlen($data)) {
+                    if ($xmlfile !== false) {
+                        unlink($xmlfile);
+                    }
+
+                    /* raise_message_javascript() ends the request */
+                    raise_message_javascript(__('Error in Package'), __('The package "%s" download or validation failed', html_escape($package_name)), __('See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available.'));
                 }
-
-                $xmlfile = $tmp_dir . '/' . $filename;
-
-                file_put_contents($xmlfile, $data);
 
                 $validated = import_validate_public_key($xmlfile, false);
 

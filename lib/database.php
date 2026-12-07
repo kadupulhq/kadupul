@@ -104,11 +104,10 @@ function db_connect_real(
         if (!defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
             if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
                 $prefix = get_debug_prefix();
-                file_put_contents(
-                    sys_get_temp_dir() . '/cacti-option.log',
+                cacti_debug_file_append(
+                    'cacti-option.log',
                     "$prefix\n$prefix ************* DATABASE MODULE MISSING ****************\n" .
-                    "$prefix session name: $odevice:$port:$db_name\n$prefix\n",
-                    FILE_APPEND
+                    "$prefix session name: $odevice:$port:$db_name\n$prefix\n"
                 );
             }
 
@@ -238,11 +237,10 @@ function db_connect_real(
 
             if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
                 $prefix = get_debug_prefix();
-                file_put_contents(
-                    sys_get_temp_dir() . '/cacti-option.log',
+                cacti_debug_file_append(
+                    'cacti-option.log',
                     "$prefix\n$prefix ************* DATABASE OPEN ****************\n" .
-                    "$prefix session name: $odevice:$port:$db_name\n$prefix\n",
-                    FILE_APPEND
+                    "$prefix session name: $odevice:$port:$db_name\n$prefix\n"
                 );
             }
 
@@ -2589,7 +2587,7 @@ function db_check_password_length()
 }
 
 /**
- * db_echo_sql - log the database call SQL to the systems tmpdir
+ * db_echo_sql - log the database call SQL to the log directory
  *
  * @param  (string) The SQL data to be executed
  * @param  (bool)   Not used
@@ -2603,7 +2601,29 @@ function db_echo_sql($line, $force = false)
     }
     global $config;
 
-    file_put_contents(sys_get_temp_dir() . '/cacti-sql.log', get_debug_prefix() . $line, FILE_APPEND);
+    cacti_debug_file_append('cacti-sql.log', get_debug_prefix() . $line);
+}
+
+/**
+ * cacti_debug_file_append - append developer debug output to a file in the log
+ *   directory. A fixed name in the shared temporary directory could already
+ *   be a link another local user placed there.
+ *
+ * @param  (string) The file name inside the log directory
+ * @param  (string) The text to append
+ * @param  (string|null) The log directory, by default the installation's
+ *
+ * @return (void)
+ */
+function cacti_debug_file_append($name, $text, $log_dir = null)
+{
+    $path = ($log_dir ?? dirname(__DIR__) . '/log') . '/' . basename($name);
+
+    if (is_link($path)) {
+        return;
+    }
+
+    @file_put_contents($path, $text, FILE_APPEND | LOCK_EX);
 }
 
 /**

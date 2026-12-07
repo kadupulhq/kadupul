@@ -25,6 +25,9 @@ if (!function_exists(__NAMESPACE__ . '\form_save')) {
     // The production escaper, so the message assertions see the real encoding.
     $html = file_get_contents(dirname(__DIR__, 2) . '/lib/html.php');
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($html, 'html_escape_charset') . \test_php_function_source($html, 'html_escape')); // nosemgrep: php.lang.security.eval-use.eval-use
+
+    // test-only eval of source read from this repository, not external input
+    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 2) . '/lib/html_utility.php'), 'cacti_uploaded_file_path')); // nosemgrep: php.lang.security.eval-use.eval-use
 }
 
 foreach (array('MESSAGE_LEVEL_INFO' => 1, 'MESSAGE_LEVEL_ERROR' => 3) as $constant => $value) {
@@ -51,6 +54,12 @@ function get_filter_request_var($name)
 function get_nfilter_request_var($name)
 {
     return $GLOBALS['tir_request'][$name] ?? '';
+}
+
+/* The page's own upload check runs; PHP's record of uploads is the boundary. */
+function is_uploaded_file($path)
+{
+    return in_array($path, $GLOBALS['tir_uploaded'], true);
 }
 
 function db_fetch_cell($sql)
@@ -123,7 +132,8 @@ beforeEach(function () {
     $this->upload = tempnam(sys_get_temp_dir(), 'tpl-import-');
     file_put_contents($this->upload, '<cacti></cacti>');
 
-    $_FILES = array('import_file' => array('tmp_name' => $this->upload, 'name' => 'Uptime_Probe.xml'));
+    $_FILES = array('import_file' => array('tmp_name' => $this->upload, 'name' => 'Uptime_Probe.xml', 'error' => UPLOAD_ERR_OK));
+    $GLOBALS['tir_uploaded'] = array($this->upload);
     $_POST  = array();
 
     $GLOBALS['messages']            = array();

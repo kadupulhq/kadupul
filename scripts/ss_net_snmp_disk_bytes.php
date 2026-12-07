@@ -32,25 +32,24 @@ function ss_net_snmp_disk_bytes($host_id_or_hostname = '') {
 		$host_id = $host_id_or_hostname;
 	}
 
-	$tmpdir = sys_get_temp_dir();
+	$store = \Kadupul\Platform\Infrastructure\Legacy\PrivateStateStore::fromEnvironment();
 
 	if ($environ != 'realtime') {
-		$tmpdir = $tmpdir . '/cacti/net-snmp-devio';
+		$tmpdir = $store->directory('kadupul-net-snmp-devio');
 		$tmpfile = $host_id . '_bytes';
 	} else {
-		$tmpdir = $tmpdir . '/cacti-rt/net-snmp-devio';
+		$tmpdir = $store->directory('kadupul-net-snmp-devio-rt');
 		$tmpfile = $host_id . '_' . $poller_id . '_bytes_rt';
-	}
-
-	if (!is_dir($tmpdir)) {
-		mkdir($tmpdir, 0777, true);
 	}
 
 	$found    = false;
 	$previous = array();
 
-	if (is_file("$tmpdir/$tmpfile")) {
-		$previous = json_decode(file_get_contents("$tmpdir/$tmpfile"), true);
+	/* Without a private state directory every run reports no previous sample. */
+	$state = $tmpdir !== null ? $store->read("$tmpdir/$tmpfile") : null;
+
+	if ($state !== null) {
+		$previous = json_decode($state, true);
 		$found = true;
 	}
 
@@ -206,7 +205,9 @@ function ss_net_snmp_disk_bytes($host_id_or_hostname = '') {
 		}
 
 		$data = json_encode($current);
-		file_put_contents("$tmpdir/$tmpfile", $data);
+		if ($tmpdir !== null) {
+			$store->write("$tmpdir/$tmpfile", $data);
+		}
 	}
 
 	if ($found) {
