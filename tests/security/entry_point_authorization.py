@@ -286,6 +286,13 @@ def route_fixtures(rig, rows, ids):
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}
+    if present('data-collection/collectors/'):
+        # Fresh installs always have the main collector; reuse it rather than
+        # seeding a remote one the sweep could try to reach.
+        collector = rig.sql('SELECT MIN(id) FROM poller').strip()
+        if not collector.isdecimal() or int(collector) < 1:
+            raise RuntimeError('Missing concrete collector')
+        ids['data-collection/collectors'] = {'id': int(collector)}
     if present('graphing/colors'):
         ids['graphing/colors'] = {'id': int(rig.sql('SELECT MIN(id) FROM colors').strip())}
     if present('links'):
