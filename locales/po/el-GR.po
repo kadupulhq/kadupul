@@ -113,10 +113,7 @@ msgstr "Στοίχιση"
 msgid "All Items"
 msgstr "Όλα τα Είδη"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Οποιοδήποτε"
 
@@ -137,22 +134,11 @@ msgstr "Συνεργάστηκε με το Σύνολο"
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
@@ -208,14 +194,7 @@ msgstr "Μετατροπή σε γράφημα LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
@@ -248,13 +227,7 @@ msgstr "Αποσυνδεδεμένος Γράφος (ες)"
 msgid "Disassociate with Aggregate"
 msgstr "Διαχωρίστε το με το Σύνολο"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
 
@@ -278,10 +251,7 @@ msgstr "Γραφήματα"
 msgid "Hide Item Details"
 msgstr "Απόκρυψη λεπτομερειών στοιχείου"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -334,14 +304,7 @@ msgstr "Δεν βρέθηκαν συγκεντρωτικά γραφήματα"
 msgid "No Graphs Found"
 msgstr "Δεν βρέθηκαν γραφήματα"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
 msgid "None"
 msgstr "Κανένα"
 
@@ -398,23 +361,11 @@ msgstr "Όνομα αναφοράς"
 msgid "Return"
 msgstr "Επιστροφή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ρύθμιση / Ανανέωση φίλτρων"
 
@@ -431,10 +382,7 @@ msgstr "Εμφάνιση στοιχείων στοιχείου"
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Πρότυπο"
 
@@ -479,11 +427,7 @@ msgstr "Απενεργοποίηση λειτουργίας εντοπισμού
 msgid "Turn On Graph Debug Mode"
 msgstr "Ενεργοποίηση λειτουργίας εντοπισμού σφαλμάτων γραφήματος"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ναι"
 
@@ -936,9 +880,7 @@ msgstr "Τελευταία Έλεγχος"
 msgid "Location"
 msgstr "Τοποθεσία"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php automation_networks.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Μη Διαθέσιμο"
 
@@ -962,7 +904,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Συλλέκτες"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Διαγραφή"
 
@@ -986,11 +928,7 @@ msgstr "Όνομα SNMP"
 msgid "Select Template"
 msgstr "Επιλογή Πρότυπου"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php automation_networks.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php package_import.php plugins.php pollers.php templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -1032,11 +970,7 @@ msgstr "Μην εμφανίζεται"
 msgid "Edit Rule Settings"
 msgstr "Επεξεργασία ρυθμίσεων κανόνα"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Ενεργοποιημένο"
 
@@ -1143,11 +1077,7 @@ msgstr "Συλλέκτης δεδομένων"
 msgid "Disable"
 msgstr "Απενεργοποίηση"
 
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_networks.php data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
@@ -1218,8 +1148,7 @@ msgstr "Εκκρεμεί / Εκτέλεση / Τερματισμός"
 msgid "Progress"
 msgstr "Εξέλιξη"
 
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: automation_networks.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php utilities.php
 msgid "Refresh"
 msgstr "Ανανέωση"
 
@@ -1227,7 +1156,7 @@ msgstr "Ανανέωση"
 msgid "Run discover in debug mode"
 msgstr "Εκτελέστε εντοπισμό στη λειτουργία εντοπισμού σφαλμάτων"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php pollers.php utilities.php
 msgid "Running"
 msgstr "Τρέχουσες"
 
@@ -1457,342 +1386,59 @@ msgstr "Ο αριθμός του γραφήματος χρησιμοποιώντ
 msgid "Unnamed Color"
 msgstr "Ανώνυμο χρώμα"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Ενεργό"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Όλα"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Όλες οι συσκευές"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Όλες οι επισκευές RRDfile πέτυχαν."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Εφαρμογή προτεινόμενων επιδιορθώσεων"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Η αυτόματη εντοπισμός σφαλμάτων πηγής δεδομένων επαναλαμβάνεται μετά την επισκευή."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Ελεγχος"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Εντολή"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Ανεπεξέργαστη πηγή"
 
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Πεδία προέλευσης δεδομένων"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Αντιμετώπιση προβλημάτων πηγής δεδομένων [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Αντιμετώπιση προβλημάτων πηγής δεδομένων [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Αντιμετώπιση προβλημάτων πηγής δεδομένων [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Αντιμετώπιση προβλημάτων πηγής δεδομένων [ %s]"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Η επιδιόρθωση πηγής δεδομένων έλαβε ένα μη έγκυρο αναγνωριστικό προέλευσης δεδομένων."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Ξεκίνησε ο εντοπισμός σφαλμάτων της πηγής δεδομένων."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Η πηγή δεδομένων αντιστοιχεί στο αρχείο RRD;"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Η επιδιόρθωση της προέλευσης δεδομένων έλαβε ένα μη έγκυρο αναγνωριστικό προέλευσης δεδομένων."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Πηγές δεδομένων"
 
-#: data_debug.php
-msgid "Debugging"
-msgstr "Εντοπισμός Σφαλμάτων"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Διαγραφή ελέγχου"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Διαγραφή ελέγχου"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Προσδιορίζει εάν ο συλλέκτης δεδομένων ή ο ιστότοπος έχουν πρόσβαση στην εγγραφή."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Προσδιορίζει εάν είναι ενεργοποιημένη η πηγή δεδομένων."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Προσδιορίζει αν η πηγή δεδομένων βρίσκεται στην προσωρινή μνήμη Poller."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Καθορίζει αν το αρχείο RRD έχει πάρει καλά πρόσφατα δεδομένα."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Προσδιορίζει αν έχει καταχωρηθεί σωστά το αρχείο RRD."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Προσδιορίζει αν το αρχείο RRD αντιστοιχεί στο πρότυπο προέλευσης δεδομένων."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Το poller έλαβε έγκυρα δεδομένα;"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Υπάρχει το αρχείο RRD;"
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Υπάρχει"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Απέτυχε"
 
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Πρώτα έλεγχος χρόνου"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Για το attrbitute ' %s', βρέθηκε το θέμα ' %s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Είναι ο φάκελος RRA εγγράψιμος από το poller;"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Είναι το RRDfile εγγράψιμο από poller;"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Η πηγή δεδομένων είναι ενεργή;"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Πρόβλημα"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Προβλήματα"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Εντοπίστηκαν ζητήματα! Αναμονή για την ενημέρωση του RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Δεν υπάρχουν έλεγχοι"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Καμία συσκευή"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Δεν βρέθηκε αρχικά! Αναμονή για την ενημέρωση του RRDfile"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Μη διαθέσιμη"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Δεν υπάρχουν έλεγχοι"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Χωρίς εντοπισμό σφαλμάτων"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Δεν βρέθηκε"
 
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Μία ή περισσότερες επισκευές RRDfile απέτυχαν. Δείτε το αρχείο καταγραφής Kadupul για σφάλματα."
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Πέτυχε"
 
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Ο Poller τρέχει ως"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Προφίλ"
 
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Αγώνας RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD Ενημερώθηκε"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Ιδιοκτήτης RRDfile"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Ανανέωση"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Βήματα επιδιόρθωσης [ %s]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Βήματα επιδιόρθωσης [Εκτέλεση επιδιόρθωσης από γραμμή εντολών]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Ανάλυση αναστροφής"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Αποτελέσματα"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Εκτέλεση όλων"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Εκτέλεση ελέγχου"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Εκτελέστε ελέγχους στις τρέχουσες φιλτραρισμένες προελεύσεις δεδομένων και διατηρήστε άλλα αποτελέσματα"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Δεύτερο χρονικό σημείο ελέγχου"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Ξεκίνησε"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Οποιαδήποτε τυχόν περιληπτικά ζητήματα βρέθηκαν για την Πηγή δεδομένων."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Το εσωτερικό αναγνωριστικό πηγής δεδομένων."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Η πηγή δεδομένων για την επιδιόρθωση"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Η ημερομηνία που ξεκίνησε το Debug."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Η κατάσταση του ελέγχου σφαλμάτων πηγής δεδομένων."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Ο χρήστης που ζήτησε το Debug."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Η ζητούμενη πηγή δεδομένων δεν είναι διαθέσιμη."
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Χρήστης"
 
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Ισχύοντα δεδομένα"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Αξία"
 
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Αναμονή για την Πηγή δεδομένων Έλεγχος για ολοκλήρωση"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Αναμονή για ανάλυση και ενημέρωση αρχείου RRD"
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Προσοχή"
 
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Το ενημερωμένο αρχείο RRD ενημερώθηκε;"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Ο ιστότοπος λειτουργεί ως"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Μπορέσαμε να μετατρέψουμε τον τίτλο;"
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Εγγράψιμος"
 

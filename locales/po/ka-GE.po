@@ -308,14 +308,7 @@ msgstr "ელემენტის დეტალების დამალ�
 msgid "Matching Graphs"
 msgstr "შესაბამისი გრაფიკები"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "ძებნა"
 
@@ -326,14 +319,7 @@ msgstr "ძებნა"
 msgid "Graphs"
 msgstr "გრაფიკები"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
@@ -341,41 +327,19 @@ msgstr "ნაგულისხმევი"
 msgid "Part of Aggregate"
 msgstr "აგრეგატის ნაწილი"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "გადასვლა"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "გასუფთავება"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "ფილტრების გასუფთავება"
 
@@ -384,10 +348,7 @@ msgstr "ფილტრების გასუფთავება"
 msgid "Graph Title"
 msgstr "გრაფიკის სათაური"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -408,11 +369,7 @@ msgstr "ზომა"
 msgid "No"
 msgstr "არა"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "დიახ"
 
@@ -428,28 +385,15 @@ msgstr " [ გამოყენებულია გრაფიკები�
 msgid "Aggregate Graphs"
 msgstr "აგრეგატული გრაფიკები"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "შაბლონი"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ნებისმიერი"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "არცერთი"
 
@@ -921,11 +865,7 @@ msgstr "მუშაობის ხანგრძლივობა"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php automation_networks.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php package_import.php plugins.php pollers.php templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "სტატუსი"
 
@@ -961,7 +901,7 @@ msgstr "ექსპორტი"
 msgid "Export to a file"
 msgstr "ფაილში ექსპორტი"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "გასუფთავება"
 
@@ -969,9 +909,7 @@ msgstr "გასუფთავება"
 msgid "Purge Discovered Devices"
 msgstr "აღმოჩენილი მოწყობილობების გასუფთავება"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php automation_networks.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "არ არის ხელმისაწვდომი"
 
@@ -1026,11 +964,7 @@ msgstr "მონაცემთა მოთხოვნა"
 msgid "Graph Type"
 msgstr "გრაფიკის ტიპი"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "ჩართულია"
 
@@ -1181,15 +1115,11 @@ msgstr "შემდეგი დაწყება"
 msgid "Last Started"
 msgstr "ბოლოს დაწყებული"
 
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_networks.php data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "გამორთულია"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php pollers.php utilities.php
 msgid "Running"
 msgstr "მიმდინარეობს"
 
@@ -1206,8 +1136,7 @@ msgstr "არასდროს"
 msgid "No Networks Found"
 msgstr "ქსელები ვერ მოიძებნა"
 
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: automation_networks.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php utilities.php
 msgid "Refresh"
 msgstr "განახლება"
 
@@ -1313,344 +1242,61 @@ msgstr "პარამეტრების შენახვა მონა�
 msgid "Settings save to Data Collector %d Failed."
 msgstr "პარამეტრების შენახვა მონაცემთა შემგროვებელზე %d ვერ მოხერხდა."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "შემოწმების გაშვება"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "შემოწმების წაშლა"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "მონაცემთა წყაროს გამართვა დაიწყო."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "მონაცემთა წყაროს გამართვამ მიიღო მონაცემთა წყაროს არასწორი ID."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "RRDfile-ის ყველა შეკეთება წარმატებით შესრულდა."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "RRDfile-ის ერთი ან მეტი შეკეთება ვერ შესრულდა.  შეცდომებისთვის იხილეთ Kadupul-ის ჟურნალი."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "მონაცემთა წყაროს ავტომატური გამართვა ხელახლა გაიშვება შეკეთების შემდეგ."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "მონაცემთა წყაროს შეკეთებამ მიიღო მონაცემთა წყაროს არასწორი ID."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "მოთხოვნილი მონაცემთა წყარო მიუწვდომელია."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "მონაცემთა წყარო"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "გასამართი მონაცემთა წყარო"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "მომხმარებელი"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "მომხმარებელი, რომელმაც გამართვა მოითხოვა."
-
-#: data_debug.php
-msgid "Started"
-msgstr "დაწყებულია"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "გამართვის დაწყების თარიღი."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "მონაცემთა წყაროს შიდა ID."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "მონაცემთა წყაროს გამართვის შემოწმების სტატუსი."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "ჩაწერადი"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "განსაზღვრავს, აქვს თუ არა მონაცემთა შემგროვებელს ან ვებსაიტს ჩაწერის წვდომა."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "არსებობს"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "განსაზღვრავს, მდებარეობს თუ არა მონაცემთა წყარო პოლერის ქეშში."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "აქტიური"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "განსაზღვრავს, ჩართულია თუ არა მონაცემთა წყარო."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD-ის თანხვედრა"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "განსაზღვრავს, შეესაბამება თუ არა RRDfile მონაცემთა წყაროს შაბლონს."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "სწორი მონაცემები"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "განსაზღვრავს, იღებს თუ არა RRDfile ბოლო დროს კარგ მონაცემებს."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD განახლებულია"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "განსაზღვრავს, სწორად ჩაიწერა თუ არა RRDfile-ში."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "პრობლემები"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "მონაცემთა წყაროსთვის აღმოჩენილი პრობლემების შეჯამება."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "მონაცემთა წყაროები"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "გამართვა არ მიმდინარეობს"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "შემოწმებები არ არის"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "ვერ მოიძებნა"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "ჯერ არ შემოწმებულა"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "აღმოჩენილია პრობლემები!  ველოდებით RRDfile-ის განახლებას"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "საწყისი მნიშვნელობა ვერ მოიძებნა!  ველოდებით RRDfile-ის განახლებას"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "ველოდებით ანალიზსა და RRDfile-ის განახლებას"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile-ის მფლობელი"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "ვებსაიტი მუშაობს მომხმარებლით"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "პოლერი მუშაობს მომხმარებლით"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "არის თუ არა RRA საქაღალდე ჩაწერადი პოლერისთვის?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "არის თუ არა RRDfile ჩაწერადი პოლერისთვის?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "არსებობს თუ არა RRDfile?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "არის თუ არა მონაცემთა წყარო დაყენებული როგორც აქტიური?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "მიიღო თუ არა პოლერმა სწორი მონაცემები?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "განახლდა თუ არა RRDfile?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "პირველი შემოწმების დროის ანაბეჭდი"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "მეორე შემოწმების დროის ანაბეჭდი"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "შევძელით თუ არა სათაურის გარდაქმნა?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "შეესაბამება თუ არა მონაცემთა წყარო RRDfile-ს?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "მონაცემთა წყაროს პრობლემების აღმოფხვრა [ ავტომატური განახლება დასრულებამდე ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "განახლება ახლავე"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "მონაცემთა წყაროს პრობლემების აღმოფხვრა [ ავტომატური განახლება RRDfile-ის განახლებამდე ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "მონაცემთა წყაროს პრობლემების აღმოფხვრა [ ანალიზი დასრულებულია! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "ანალიზის ხელახლა გაშვება"
-
-#: data_debug.php
-msgid "Check"
-msgstr "შემოწმება"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "მნიშვნელობა"
 
-#: data_debug.php
-msgid "Results"
-msgstr "შედეგები"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<არ არის დაყენებული>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "მონაცემთა წყაროს შეკეთების რეკომენდაციები"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "პრობლემა"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "ატრიბუტისთვის „%s“ აღმოჩენილია პრობლემა „%s“"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "შემოთავაზებული გამოსწორებების გამოყენება"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "შეკეთების ნაბიჯები [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "შეკეთების ნაბიჯები [ გამოსწორების გაშვება ბრძანების სტრიქონიდან ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "ბრძანება"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "ველოდებით მონაცემთა წყაროს შემოწმების დასრულებას"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "არ ვრცელდება"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "ჩაიშალა"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "გავლილია"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "გაფრთხილება"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "ყველა მოწყობილობა"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "მონაცემთა წყაროს პრობლემების აღმოფხვრა [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "მოწყობილობის გარეშე"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "ყველა შემოწმების წაშლა"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "ყველას გაშვება"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "შემოწმებების გაშვება ამჟამად გაფილტრულ მონაცემთა წყაროებზე და სხვა შედეგების შენარჩუნება"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "პროფილი"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "ყველა"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "გამართვა მიმდინარეობს"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
