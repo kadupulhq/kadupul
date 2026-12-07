@@ -18,6 +18,7 @@
         <include>
             <directory suffix=".php">src</directory>
             <directory suffix=".php">tools/phpstan</directory>
+            <file>tools/composer-dependency-analyser.php</file>
             <file>bin/legacy-console-home.php</file>
             <file>bin/legacy-console-menu.php</file>
             <file>bin/legacy-console-handoff.php</file>

@@ -58,7 +58,7 @@ final class Accepted
         $statement->execute([$sort]);
     }
 
-    public function build(QueryBuilder $qb, string $value): void
+    public function build(QueryBuilder $qb, string $value, Connection $db, bool $lock): void
     {
         $qb->select('id', 'name')
             ->from(self::TABLE)
