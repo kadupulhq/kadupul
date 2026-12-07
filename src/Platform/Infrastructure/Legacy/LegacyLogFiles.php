@@ -54,7 +54,9 @@ final readonly class LegacyLogFiles implements LogFiles
 
     private function page(): string
     {
-        return rtrim((string) ($this->configuration->values()['url_path'] ?? '/'), '/') . '/about.php';
+        $path = $this->configuration->values()['url_path'] ?? '/';
+
+        return rtrim(is_string($path) ? $path : '/', '/') . '/about.php';
     }
 
     /** @param array<string, mixed> $result */
@@ -63,15 +65,24 @@ final readonly class LegacyLogFiles implements LogFiles
         $files = $result['files'] ?? null;
         $rows = $result['rows'] ?? null;
         $filters = $result['filters'] ?? null;
-        if (!is_array($files) || !array_is_list($files) || !array_all($files, static fn(mixed $file): bool => is_string($file))
-            || !is_array($rows) || !array_is_list($rows)
-            || !is_int($result['total'] ?? null) || !is_int($result['lines_per_page'] ?? null)
-            || !is_bool($result['threshold'] ?? null) || !is_bool($result['limited'] ?? null)
-            || !in_array($result['scope'] ?? null, [LogView::SCOPE_ADMIN, LogView::SCOPE_FILTERED, LogView::SCOPE_UNFILTERED], true)
-            || !(is_string($result['regex_error'] ?? null) || ($result['regex_error'] ?? null) === null)
-            || !is_array($filters) || !is_string($filters['filename'] ?? null) || !is_string($filters['rfilter'] ?? null)
-            || !array_all(['page', 'tail_lines', 'message_type', 'refresh', 'reverse', 'matches'], static fn(string $key): bool => is_int($filters[$key] ?? null))) {
+        $error = $result['regex_error'] ?? null;
+        $scope = $result['scope'] ?? null;
+        $total = $result['total'] ?? null;
+        $perPage = $result['lines_per_page'] ?? null;
+        $threshold = $result['threshold'] ?? null;
+        $limited = $result['limited'] ?? null;
+        if (!is_array($files) || !array_is_list($files) || !is_array($rows) || !array_is_list($rows)
+            || !is_int($total) || !is_int($perPage) || !is_bool($threshold) || !is_bool($limited)
+            || !is_string($scope) || !in_array($scope, [LogView::SCOPE_ADMIN, LogView::SCOPE_FILTERED, LogView::SCOPE_UNFILTERED], true)
+            || ($error !== null && !is_string($error)) || !is_array($filters)) {
             throw new \RuntimeException('The log page could not be confirmed.');
+        }
+        $names = [];
+        foreach ($files as $file) {
+            if (!is_string($file)) {
+                throw new \RuntimeException('The log page could not be confirmed.');
+            }
+            $names[] = $file;
         }
         $lines = [];
         foreach ($rows as $row) {
@@ -81,10 +92,27 @@ final readonly class LegacyLogFiles implements LogFiles
             $lines[] = new LogLine($row[0], LogLineMarkup::segments($row[1]));
         }
 
-        return new LogView($files, $lines, $result['total'], max(1, $result['lines_per_page']), [
-            'page' => $filters['page'], 'tail_lines' => $filters['tail_lines'], 'message_type' => $filters['message_type'],
-            'filename' => $filters['filename'], 'refresh' => $filters['refresh'], 'reverse' => $filters['reverse'],
-            'matches' => $filters['matches'], 'rfilter' => $filters['rfilter'],
-        ], $result['threshold'], $result['scope'], $result['regex_error'], $result['limited']);
+        return new LogView($names, $lines, $total, max(1, $perPage), [
+            'page' => self::int($filters, 'page'), 'tail_lines' => self::int($filters, 'tail_lines'),
+            'message_type' => self::int($filters, 'message_type'), 'filename' => self::string($filters, 'filename'),
+            'refresh' => self::int($filters, 'refresh'), 'reverse' => self::int($filters, 'reverse'),
+            'matches' => self::int($filters, 'matches'), 'rfilter' => self::string($filters, 'rfilter'),
+        ], $threshold, $scope, $error, $limited);
+    }
+
+    /** @param array<mixed> $values */
+    private static function int(array $values, string $key): int
+    {
+        $value = $values[$key] ?? null;
+
+        return is_int($value) ? $value : throw new \RuntimeException('The log page could not be confirmed.');
+    }
+
+    /** @param array<mixed> $values */
+    private static function string(array $values, string $key): string
+    {
+        $value = $values[$key] ?? null;
+
+        return is_string($value) ? $value : throw new \RuntimeException('The log page could not be confirmed.');
     }
 }

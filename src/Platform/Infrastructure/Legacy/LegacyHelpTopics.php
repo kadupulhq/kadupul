@@ -60,6 +60,8 @@ final readonly class LegacyHelpTopics implements HelpTopics
         }
         require_once __DIR__ . '/../../../../lib/documentation.php';
 
-        return \cacti_documentation_url($page);
+        $url = \cacti_documentation_url($page);
+
+        return is_string($url) ? $url : null;
     }
 }
