@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Gelitaanka waa la diiday."
+"Confirm %label%": "Xaqiiji %label%"
+"Invalid settings request.": "Codsi dejimeed aan sax ahayn."
+"Leave blank to keep the stored value.": "Ka tag madhan si aad u ilaaliso qiimaha kaydsan."
+"Save outcome is uncertain. Reload before retrying.": "Natiijada kaydinta lama hubo. Dib u soo rar ka hor intaadan isku dayin mar kale."
+"Settings are unavailable until this Data Collector can reach the main database.": "Dejimuhu lama heli karo ilaa Ururiyahan Xogtu uu gaari karo kaydka xogta ee ugu weyn."
+"Settings tab not found.": "Tabka dejimaha lama helin."
+"Test email outcome is uncertain. Check the log before retrying.": "Natiijada iimaylka tijaabada lama hubo. Hubi diiwaanka ka hor intaadan isku dayin mar kale."
+"The form has expired. Reload the page and try again.": "Foomku wuu dhacay. Dib u soo rar bogga oo isku day mar kale."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Dejimaha waa la kaydiyay, laakiin tallaabo xigta ma dhammaan. Hubi diiwaanka."
+"Unable to load the settings. Reload before retrying.": "Dejimaha lama soo rari karo. Dib u soo rar ka hor intaadan isku dayin mar kale."
+"Use the Mail tab to send a test email.": "Isticmaal tabka Boostada si aad u dirto iimayl tijaabo ah."

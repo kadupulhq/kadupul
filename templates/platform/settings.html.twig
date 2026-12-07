@@ -1,0 +1,112 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% block title %}{{ page.labels.title }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ page.labels.title }}</h1>
+    <nav aria-label="{{ page.labels.title }}">
+        <ul>
+            {% for key, label in page.tabs %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the tab key is checked against the route requirement. #}
+                <li><a href="{{ path('platform_settings_tab', {tab: key}) }}"{% if key == page.tab %} aria-current="page"{% endif %}>{{ label }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    {% if result %}
+        <div role="{{ result.status == 'saved' ? 'status' : 'alert' }}">
+            {% for message in result.messages %}<p class="message-{{ message.level }}">{{ message.text }}</p>{% endfor %}
+            {% if result.followup %}<p class="message-warning">{{ 'The settings were saved, but a follow-up step did not complete. Check the log.'|trans({}, 'settings') }}</p>{% endif %}
+        </div>
+    {% endif %}
+    {% if report is not null %}
+        <section role="status" aria-labelledby="test-email-results">
+            <h2 id="test-email-results">{{ page.labels.test_email_results }}</h2>
+            {% for line in report %}<p>{{ line }}</p>{% endfor %}
+        </section>
+    {% endif %}
+    {% if page.localPaths %}<p>{{ page.labels.local_paths }}</p>{% endif %}
+    {% set invalid = result ? result.invalid : [] %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the tab key is checked against the route requirement. #}
+    <form method="post" action="{{ path('platform_settings_tab', {tab: page.tab}) }}" autocomplete="off">
+        <input type="hidden" name="_token" value="{{ csrf_token('platform_settings') }}">
+        {% for field in page.fields %}
+            {% set kind = field.kind() %}
+            {% set id = 'setting-' ~ field.name %}
+            {% set value = values[field.name] is defined ? values[field.name] : field.value %}
+            {% set wrong = field.name in invalid %}
+            {% if kind == 'section' %}
+                <h2>{{ field.label }}</h2>
+                {% if field.description %}<p>{{ field.description }}</p>{% endif %}
+            {% elseif kind != 'hidden' %}
+                <div class="setting{% if wrong %} setting-invalid{% endif %}">
+                {% if kind == 'checkbox' %}
+                    <input type="checkbox" id="{{ id }}" name="{{ field.name }}" value="on"{% if value == 'on' %} checked{% endif %}{% if field.locked %} disabled{% endif %}{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                    <label for="{{ id }}">{{ field.label }}</label>
+                {% elseif kind == 'group' %}
+                    <fieldset{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                        <legend>{{ field.label }}</legend>
+                        {% for item in field.items %}
+                            {% set itemValue = values[item.name] is defined ? values[item.name] : item.value %}
+                            <input type="checkbox" id="setting-{{ item.name }}" name="{{ item.name }}" value="on"{% if itemValue == 'on' %} checked{% endif %}{% if item.name in invalid %} aria-invalid="true"{% endif %}>
+                            <label for="setting-{{ item.name }}">{{ item.label }}</label>
+                        {% endfor %}
+                    </fieldset>
+                {% elseif kind == 'radio' %}
+                    <fieldset{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                        <legend>{{ field.label }}</legend>
+                        {% for option in field.options %}
+                            <input type="radio" id="{{ id }}-{{ loop.index }}" name="{{ field.name }}" value="{{ option.value }}"{% if option.value == value %} checked{% endif %}{% if wrong %} aria-invalid="true"{% endif %}>
+                            <label for="{{ id }}-{{ loop.index }}">{{ option.label }}</label>
+                        {% endfor %}
+                    </fieldset>
+                {% else %}
+                    <label for="{{ id }}">{{ field.label }}</label>
+                    {% if kind == 'secret' %}
+                        {# A stored secret is never sent to the browser; leaving the box blank keeps it. #}
+                        <input type="password" id="{{ id }}" name="{{ field.name }}" value="" autocomplete="new-password"{% if field.maxLength %} maxlength="{{ field.maxLength }}"{% endif %}{% if wrong %} aria-invalid="true"{% endif %} aria-describedby="{{ id }}-keep{% if field.description %} {{ id }}-help{% endif %}">
+                        <p id="{{ id }}-keep">{{ 'Leave blank to keep the stored value.'|trans({}, 'settings') }}</p>
+                        {% if field.method == 'textbox_password' %}
+                            <label for="{{ id }}-confirm">{{ 'Confirm %label%'|trans({'%label%': field.label}, 'settings') }}</label>
+                            <input type="password" id="{{ id }}-confirm" name="{{ field.name }}_confirm" value="" autocomplete="new-password"{% if field.maxLength %} maxlength="{{ field.maxLength }}"{% endif %}{% if wrong %} aria-invalid="true"{% endif %}>
+                        {% endif %}
+                    {% elseif kind == 'select' %}
+                        <select id="{{ id }}" name="{{ field.name }}"{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                            {% set listed = false %}
+                            {% for option in field.options %}
+                                {% if option.value == value %}{% set listed = true %}{% endif %}
+                                <option value="{{ option.value }}"{% if option.value == value %} selected{% endif %}>{{ option.label }}</option>
+                            {% endfor %}
+                            {% if not listed and value is not same as('') %}<option value="{{ value }}" selected>{{ value }}</option>{% endif %}
+                        </select>
+                    {% elseif kind == 'multiple' %}
+                        <select id="{{ id }}" name="{{ field.name }}[]" multiple{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                            {% for option in field.options %}
+                                <option value="{{ option.value }}"{% if option.value in value %} selected{% endif %}>{{ option.label }}</option>
+                            {% endfor %}
+                        </select>
+                    {% elseif kind == 'textarea' %}
+                        <textarea id="{{ id }}" name="{{ field.name }}" rows="{{ field.rows }}" cols="{{ field.columns }}"{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>{{ value }}</textarea>
+                    {% elseif kind == 'text' %}
+                        <input type="text" id="{{ id }}" name="{{ field.name }}" value="{{ value }}"{% if field.maxLength %} maxlength="{{ field.maxLength }}"{% endif %}{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                    {% else %}
+                        {# Methods without a native control are shown but not changed here. #}
+                        <output id="{{ id }}">{{ value is iterable ? value|join(', ') : value }}</output>
+                    {% endif %}
+                {% endif %}
+                {% if field.description %}<p id="{{ id }}-help">{{ field.description }}</p>{% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+        <button type="submit">{{ page.labels.save }}</button>
+    </form>
+    {% if page.tab == 'mail' %}
+        <form method="post" action="{{ path('platform_settings_test_email') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('platform_settings_test_email') }}">
+            <button type="submit">{{ page.labels.test_email }}</button>
+        </form>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "அணுகல் மறுக்கப்பட்டது."
+"Confirm %label%": "%label% உறுதிப்படுத்தவும்"
+"Invalid settings request.": "தவறான அமைப்புகள் கோரிக்கை."
+"Leave blank to keep the stored value.": "சேமித்த மதிப்பை வைத்திருக்க காலியாக விடவும்."
+"Save outcome is uncertain. Reload before retrying.": "சேமிப்பின் முடிவு உறுதியற்றது. மீண்டும் முயற்சிக்கும் முன் மீண்டும் ஏற்றவும்."
+"Settings are unavailable until this Data Collector can reach the main database.": "இந்தத் தரவு சேகரிப்பான் முதன்மைத் தரவுத்தளத்தை அணுகும் வரை அமைப்புகள் கிடைக்காது."
+"Settings tab not found.": "அமைப்புகள் தாவல் கிடைக்கவில்லை."
+"Test email outcome is uncertain. Check the log before retrying.": "சோதனை மின்னஞ்சலின் முடிவு நிச்சயமற்றது. மீண்டும் முயலும் முன் பதிவைச் சரிபார்க்கவும்."
+"The form has expired. Reload the page and try again.": "படிவம் காலாவதியானது. பக்கத்தை மீண்டும் ஏற்றி மீண்டும் முயலவும்."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "அமைப்புகள் சேமிக்கப்பட்டன, ஆனால் ஒரு தொடர் படி நிறைவடையவில்லை. பதிவைச் சரிபார்க்கவும்."
+"Unable to load the settings. Reload before retrying.": "அமைப்புகளை ஏற்ற முடியவில்லை. மீண்டும் முயலும் முன் மீண்டும் ஏற்றவும்."
+"Use the Mail tab to send a test email.": "சோதனை மின்னஞ்சல் அனுப்ப அஞ்சல் தாவலைப் பயன்படுத்தவும்."

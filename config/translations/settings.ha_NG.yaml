@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "An hana shiga."
+"Confirm %label%": "Tabbatar da %label%"
+"Invalid settings request.": "Buƙatar saituna mara inganci."
+"Leave blank to keep the stored value.": "Bar shi babu komai don riƙe ƙimar da aka ajiye."
+"Save outcome is uncertain. Reload before retrying.": "Sakamakon ajiye ba shi da tabbas. Sake lodawa kafin sake gwadawa."
+"Settings are unavailable until this Data Collector can reach the main database.": "Saituna ba su samuwa har sai wannan Mai Tattara Bayanai ya iya isa babban rumbun bayanai."
+"Settings tab not found.": "Ba a sami shafin saituna ba."
+"Test email outcome is uncertain. Check the log before retrying.": "Sakamakon imel ɗin gwaji ba tabbatacce ba ne. Duba rajistar kafin a sake gwadawa."
+"The form has expired. Reload the page and try again.": "Fom ɗin ya ƙare. Sake loda shafin kuma a sake gwadawa."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "An ajiye saitunan, amma wani mataki na gaba bai kammala ba. Duba rajistar."
+"Unable to load the settings. Reload before retrying.": "Ba a iya loda saitunan ba. Sake loda kafin a sake gwadawa."
+"Use the Mail tab to send a test email.": "Yi amfani da shafin Saƙo don aika imel na gwaji."

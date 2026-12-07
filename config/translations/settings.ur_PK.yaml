@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "رسائی مسترد کر دی گئی۔"
+"Confirm %label%": "%label% کی تصدیق کریں"
+"Invalid settings request.": "ترتیبات کی غلط درخواست۔"
+"Leave blank to keep the stored value.": "محفوظ شدہ قدر رکھنے کے لیے خالی چھوڑ دیں۔"
+"Save outcome is uncertain. Reload before retrying.": "محفوظ کرنے کا نتیجہ غیر یقینی ہے۔ دوبارہ کوشش کرنے سے پہلے دوبارہ لوڈ کریں۔"
+"Settings are unavailable until this Data Collector can reach the main database.": "جب تک یہ ڈیٹا کلیکٹر مرکزی ڈیٹا بیس تک نہیں پہنچ سکتا، ترتیبات دستیاب نہیں ہیں۔"
+"Settings tab not found.": "ترتیبات کا ٹیب نہیں ملا۔"
+"Test email outcome is uncertain. Check the log before retrying.": "آزمائشی ای میل کا نتیجہ غیر یقینی ہے۔ دوبارہ کوشش کرنے سے پہلے لاگ دیکھیں۔"
+"The form has expired. Reload the page and try again.": "فارم کی میعاد ختم ہو گئی ہے۔ صفحہ دوبارہ لوڈ کریں اور دوبارہ کوشش کریں۔"
+"The settings were saved, but a follow-up step did not complete. Check the log.": "ترتیبات محفوظ ہو گئیں، لیکن ایک بعد کا مرحلہ مکمل نہیں ہوا۔ لاگ دیکھیں۔"
+"Unable to load the settings. Reload before retrying.": "ترتیبات لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کرنے سے پہلے دوبارہ لوڈ کریں۔"
+"Use the Mail tab to send a test email.": "آزمائشی ای میل بھیجنے کے لیے میل ٹیب استعمال کریں۔"

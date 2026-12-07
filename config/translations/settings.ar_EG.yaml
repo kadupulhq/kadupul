@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "تم رفض الوصول."
+"Confirm %label%": "تأكيد %label%"
+"Invalid settings request.": "طلب إعدادات غير صالح."
+"Leave blank to keep the stored value.": "اتركه فارغًا للاحتفاظ بالقيمة المخزنة."
+"Save outcome is uncertain. Reload before retrying.": "نتيجة الحفظ غير مؤكدة. أعد التحميل قبل إعادة المحاولة."
+"Settings are unavailable until this Data Collector can reach the main database.": "الإعدادات غير متاحة حتى يتمكن جامع البيانات هذا من الوصول إلى قاعدة البيانات الرئيسية."
+"Settings tab not found.": "لم يتم العثور على علامة تبويب الإعدادات."
+"Test email outcome is uncertain. Check the log before retrying.": "نتيجة البريد الإلكتروني التجريبي غير مؤكدة. راجع السجل قبل إعادة المحاولة."
+"The form has expired. Reload the page and try again.": "انتهت صلاحية النموذج. أعد تحميل الصفحة وحاول مرة أخرى."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "تم حفظ الإعدادات، لكن خطوة متابعة لم تكتمل. راجع السجل."
+"Unable to load the settings. Reload before retrying.": "تعذر تحميل الإعدادات. أعد التحميل قبل إعادة المحاولة."
+"Use the Mail tab to send a test email.": "استخدم علامة تبويب البريد لإرسال بريد إلكتروني تجريبي."

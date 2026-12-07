@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Acceso denegado."
+"Confirm %label%": "Confirmar %label%"
+"Invalid settings request.": "Solicitud de configuración no válida."
+"Leave blank to keep the stored value.": "Déjelo en blanco para conservar el valor guardado."
+"Save outcome is uncertain. Reload before retrying.": "El resultado al guardar es incierto. Recargue antes de volver a intentarlo."
+"Settings are unavailable until this Data Collector can reach the main database.": "La configuración no está disponible hasta que este recolector de datos pueda acceder a la base de datos principal."
+"Settings tab not found.": "No se encontró la pestaña de configuración."
+"Test email outcome is uncertain. Check the log before retrying.": "El resultado del correo de prueba es incierto. Revise el registro antes de volver a intentarlo."
+"The form has expired. Reload the page and try again.": "El formulario ha caducado. Vuelva a cargar la página e inténtelo de nuevo."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "La configuración se guardó, pero un paso posterior no se completó. Revise el registro."
+"Unable to load the settings. Reload before retrying.": "No se pudo cargar la configuración. Vuelva a cargar antes de intentarlo de nuevo."
+"Use the Mail tab to send a test email.": "Use la pestaña Correo para enviar un correo de prueba."

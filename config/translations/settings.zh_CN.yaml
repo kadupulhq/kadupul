@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "拒绝访问。"
+"Confirm %label%": "确认%label%"
+"Invalid settings request.": "无效的设置请求。"
+"Leave blank to keep the stored value.": "留空以保留已存储的值。"
+"Save outcome is uncertain. Reload before retrying.": "保存结果不确定。重试前请先重新加载。"
+"Settings are unavailable until this Data Collector can reach the main database.": "在此数据收集器能够连接主数据库之前，设置不可用。"
+"Settings tab not found.": "未找到设置选项卡。"
+"Test email outcome is uncertain. Check the log before retrying.": "测试邮件的结果不确定。请在重试前检查日志。"
+"The form has expired. Reload the page and try again.": "表单已过期。请重新加载页面后重试。"
+"The settings were saved, but a follow-up step did not complete. Check the log.": "设置已保存，但后续步骤未完成。请检查日志。"
+"Unable to load the settings. Reload before retrying.": "无法加载设置。请在重试前重新加载。"
+"Use the Mail tab to send a test email.": "请使用邮件选项卡发送测试邮件。"

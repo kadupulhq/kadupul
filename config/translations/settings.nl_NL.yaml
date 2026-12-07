@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Toegang geweigerd."
+"Confirm %label%": "%label% bevestigen"
+"Invalid settings request.": "Ongeldig instellingenverzoek."
+"Leave blank to keep the stored value.": "Laat leeg om de opgeslagen waarde te behouden."
+"Save outcome is uncertain. Reload before retrying.": "Het opslagresultaat is onzeker. Herlaad voordat u het opnieuw probeert."
+"Settings are unavailable until this Data Collector can reach the main database.": "De instellingen zijn niet beschikbaar totdat deze gegevensverzamelaar de hoofddatabase kan bereiken."
+"Settings tab not found.": "Instellingentabblad niet gevonden."
+"Test email outcome is uncertain. Check the log before retrying.": "Het resultaat van de test-e-mail is onzeker. Controleer het logboek voordat u het opnieuw probeert."
+"The form has expired. Reload the page and try again.": "Het formulier is verlopen. Laad de pagina opnieuw en probeer het nogmaals."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "De instellingen zijn opgeslagen, maar een vervolgstap is niet voltooid. Controleer het logboek."
+"Unable to load the settings. Reload before retrying.": "Kan de instellingen niet laden. Laad opnieuw voordat u het nogmaals probeert."
+"Use the Mail tab to send a test email.": "Gebruik het tabblad E-mail om een test-e-mail te verzenden."

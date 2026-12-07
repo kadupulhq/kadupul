@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "הגישה נדחתה."
+"Confirm %label%": "אישור %label%"
+"Invalid settings request.": "בקשת הגדרות לא תקינה."
+"Leave blank to keep the stored value.": "השאירו ריק כדי לשמור על הערך המאוחסן."
+"Save outcome is uncertain. Reload before retrying.": "תוצאת השמירה אינה ודאית. טען מחדש לפני שתנסה שוב."
+"Settings are unavailable until this Data Collector can reach the main database.": "ההגדרות אינן זמינות עד שאוסף הנתונים הזה יוכל להגיע למסד הנתונים הראשי."
+"Settings tab not found.": "לשונית ההגדרות לא נמצאה."
+"Test email outcome is uncertain. Check the log before retrying.": "התוצאה של הודעת הדוא״ל לבדיקה אינה ודאית. בדקו את היומן לפני ניסיון חוזר."
+"The form has expired. Reload the page and try again.": "תוקף הטופס פג. טענו מחדש את הדף ונסו שוב."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "ההגדרות נשמרו, אך שלב המשך לא הושלם. בדקו את היומן."
+"Unable to load the settings. Reload before retrying.": "לא ניתן לטעון את ההגדרות. טענו מחדש לפני ניסיון חוזר."
+"Use the Mail tab to send a test email.": "השתמשו בלשונית דואר כדי לשלוח הודעת בדיקה."

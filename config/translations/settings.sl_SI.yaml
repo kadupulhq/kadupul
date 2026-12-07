@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Dostop zavrnjen."
+"Confirm %label%": "Potrdite %label%"
+"Invalid settings request.": "Neveljavna zahteva za nastavitve."
+"Leave blank to keep the stored value.": "Pustite prazno, da ohranite shranjeno vrednost."
+"Save outcome is uncertain. Reload before retrying.": "Izid shranjevanja ni gotov. Pred ponovnim poskusom znova naložite stran."
+"Settings are unavailable until this Data Collector can reach the main database.": "Nastavitve niso na voljo, dokler ta zbiralnik podatkov ne more doseči glavne zbirke podatkov."
+"Settings tab not found.": "Zavihka z nastavitvami ni mogoče najti."
+"Test email outcome is uncertain. Check the log before retrying.": "Izid preizkusnega e-poštnega sporočila je negotov. Pred ponovnim poskusom preverite dnevnik."
+"The form has expired. Reload the page and try again.": "Obrazec je potekel. Znova naložite stran in poskusite znova."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Nastavitve so bile shranjene, vendar nadaljnji korak ni bil dokončan. Preverite dnevnik."
+"Unable to load the settings. Reload before retrying.": "Nastavitev ni bilo mogoče naložiti. Pred ponovnim poskusom znova naložite."
+"Use the Mail tab to send a test email.": "Za pošiljanje preizkusnega e-poštnega sporočila uporabite zavihek Pošta."

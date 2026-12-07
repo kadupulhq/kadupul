@@ -94,4 +94,30 @@ final class InstallationConfigurationTest extends TestCase
             rmdir($directory);
         }
     }
+
+    public function testSettingsRoutesUseOnlyTheOnlinePrimaryDatabaseOnCollectors(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-settings-configuration-' . bin2hex(random_bytes(8));
+        mkdir($directory . '/include', 0700, true);
+        file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
+        try {
+            foreach (['platform_settings', 'platform_settings_tab', 'platform_settings_test_email', 'platform_settings_legacy'] as $route) {
+                $requests = new RequestStack();
+                $request = Request::create('/settings');
+                $request->attributes->set('_route', $route);
+                $requests->push($request);
+                try {
+                    (new InstallationConfiguration($directory, $requests))->values();
+                    self::fail('An offline collector must not show or save settings from its local database: ' . $route);
+                } catch (\RuntimeException $error) {
+                    // Admitted to the online primary, then refused because this collector is offline.
+                    self::assertSame('Online primary configuration is required for collector administration.', $error->getMessage(), $route);
+                }
+            }
+        } finally {
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
+    }
 }

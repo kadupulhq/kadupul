@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Ajụrụ ohere."
+"Confirm %label%": "Kwado %label%"
+"Invalid settings request.": "Arịrịọ ntọala na-adịghị mma."
+"Leave blank to keep the stored value.": "Hapụ ya oghere ka ịnọgide na uru echekwara."
+"Save outcome is uncertain. Reload before retrying.": "Nsonaazụ nchekwa edoghị anya. Butegharịa tupu ịnwaa ọzọ."
+"Settings are unavailable until this Data Collector can reach the main database.": "Ntọala adịghị ruo mgbe Onye Nchịkọta Data a nwere ike iru nchekwa data bụ isi."
+"Settings tab not found.": "Ahụghị taabụ ntọala."
+"Test email outcome is uncertain. Check the log before retrying.": "Nsonaazụ ozi-e nnwale ejighị n'aka. Lelee ndekọ ahụ tupu ịnwaa ọzọ."
+"The form has expired. Reload the page and try again.": "Fọm ahụ agwụla. Bugharịa peeji ahụ ma nwaa ọzọ."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Echekwara ntọala ndị ahụ, mana otu nzọụkwụ na-esote emechaghị. Lelee ndekọ ahụ."
+"Unable to load the settings. Reload before retrying.": "Enweghị ike ibunye ntọala ndị ahụ. Bugharịa tupu ịnwaa ọzọ."
+"Use the Mail tab to send a test email.": "Jiri taabụ Mail zipu ozi-e nnwale."

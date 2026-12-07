@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "መዳረሻ ተከልክሏል።"
+"Confirm %label%": "%label% ያረጋግጡ"
+"Invalid settings request.": "ልክ ያልሆነ የቅንብሮች ጥያቄ።"
+"Leave blank to keep the stored value.": "የተቀመጠውን እሴት ለማቆየት ባዶ ይተዉት።"
+"Save outcome is uncertain. Reload before retrying.": "የማስቀመጥ ውጤቱ እርግጠኛ አይደለም። እንደገና ከመሞከርዎ በፊት ዳግም ይጫኑ።"
+"Settings are unavailable until this Data Collector can reach the main database.": "ይህ የውሂብ ሰብሳቢ ዋናውን የውሂብ ጎታ እስኪደርስ ድረስ ቅንብሮች አይገኙም።"
+"Settings tab not found.": "የቅንብሮች ትር አልተገኘም።"
+"Test email outcome is uncertain. Check the log before retrying.": "የሙከራ ኢሜይሉ ውጤት እርግጠኛ አይደለም። እንደገና ከመሞከርዎ በፊት ምዝግብ ማስታወሻውን ይፈትሹ።"
+"The form has expired. Reload the page and try again.": "ቅጹ ጊዜው አልፎበታል። ገጹን እንደገና ይጫኑ እና እንደገና ይሞክሩ።"
+"The settings were saved, but a follow-up step did not complete. Check the log.": "ቅንብሮቹ ተቀምጠዋል፣ ነገር ግን የክትትል ደረጃ አልተጠናቀቀም። ምዝግብ ማስታወሻውን ይፈትሹ።"
+"Unable to load the settings. Reload before retrying.": "ቅንብሮቹን መጫን አልተቻለም። እንደገና ከመሞከርዎ በፊት ገጹን እንደገና ይጫኑ።"
+"Use the Mail tab to send a test email.": "የሙከራ ኢሜይል ለመላክ የደብዳቤ ትሩን ይጠቀሙ።"

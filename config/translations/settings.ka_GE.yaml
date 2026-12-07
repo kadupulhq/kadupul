@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "წვდომა აკრძალულია."
+"Confirm %label%": "დაადასტურეთ %label%"
+"Invalid settings request.": "პარამეტრების არასწორი მოთხოვნა."
+"Leave blank to keep the stored value.": "შენახული მნიშვნელობის შესანარჩუნებლად დატოვეთ ცარიელი."
+"Save outcome is uncertain. Reload before retrying.": "შენახვის შედეგი გაურკვეველია. ხელახლა ცდამდე თავიდან ჩატვირთეთ გვერდი."
+"Settings are unavailable until this Data Collector can reach the main database.": "პარამეტრები მიუწვდომელია, სანამ ეს მონაცემთა შემგროვებელი ვერ დაუკავშირდება მთავარ მონაცემთა ბაზას."
+"Settings tab not found.": "პარამეტრების ჩანართი ვერ მოიძებნა."
+"Test email outcome is uncertain. Check the log before retrying.": "სატესტო ელფოსტის შედეგი გაურკვეველია. ხელახლა ცდამდე შეამოწმეთ ჟურნალი."
+"The form has expired. Reload the page and try again.": "ფორმას ვადა გაუვიდა. გადატვირთეთ გვერდი და სცადეთ ხელახლა."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "პარამეტრები შენახულია, მაგრამ შემდგომი ნაბიჯი არ დასრულდა. შეამოწმეთ ჟურნალი."
+"Unable to load the settings. Reload before retrying.": "პარამეტრების ჩატვირთვა ვერ მოხერხდა. ხელახლა ცდამდე გადატვირთეთ."
+"Use the Mail tab to send a test email.": "სატესტო ელფოსტის გასაგზავნად გამოიყენეთ ფოსტის ჩანართი."

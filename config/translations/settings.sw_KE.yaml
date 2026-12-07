@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Ufikiaji umekataliwa."
+"Confirm %label%": "Thibitisha %label%"
+"Invalid settings request.": "Ombi batili la mipangilio."
+"Leave blank to keep the stored value.": "Acha wazi ili kuhifadhi thamani iliyohifadhiwa."
+"Save outcome is uncertain. Reload before retrying.": "Matokeo ya kuhifadhi hayana uhakika. Pakia upya kabla ya kujaribu tena."
+"Settings are unavailable until this Data Collector can reach the main database.": "Mipangilio haipatikani hadi Kikusanya Data hiki kiweze kufikia hifadhidata kuu."
+"Settings tab not found.": "Kichupo cha mipangilio hakikupatikana."
+"Test email outcome is uncertain. Check the log before retrying.": "Matokeo ya barua pepe ya majaribio hayana uhakika. Angalia kumbukumbu kabla ya kujaribu tena."
+"The form has expired. Reload the page and try again.": "Fomu imeisha muda wake. Pakia upya ukurasa na ujaribu tena."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Mipangilio imehifadhiwa, lakini hatua inayofuata haikukamilika. Angalia kumbukumbu."
+"Unable to load the settings. Reload before retrying.": "Imeshindwa kupakia mipangilio. Pakia upya kabla ya kujaribu tena."
+"Use the Mail tab to send a test email.": "Tumia kichupo cha Barua kutuma barua pepe ya majaribio."

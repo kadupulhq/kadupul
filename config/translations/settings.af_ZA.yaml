@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Toegang geweier."
+"Confirm %label%": "Bevestig %label%"
+"Invalid settings request.": "Ongeldige instellingsversoek."
+"Leave blank to keep the stored value.": "Laat leeg om die gestoorde waarde te behou."
+"Save outcome is uncertain. Reload before retrying.": "Stoor-uitkoms is onseker. Herlaai voordat jy weer probeer."
+"Settings are unavailable until this Data Collector can reach the main database.": "Instellings is nie beskikbaar nie totdat hierdie Data-insamelaar die hoofdatabasis kan bereik."
+"Settings tab not found.": "Instellingsoortjie nie gevind nie."
+"Test email outcome is uncertain. Check the log before retrying.": "Die uitkoms van die toets-e-pos is onseker. Gaan die log na voordat jy weer probeer."
+"The form has expired. Reload the page and try again.": "Die vorm het verval. Herlaai die bladsy en probeer weer."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Die instellings is gestoor, maar 'n opvolgstap is nie voltooi nie. Gaan die log na."
+"Unable to load the settings. Reload before retrying.": "Kan nie die instellings laai nie. Herlaai voordat jy weer probeer."
+"Use the Mail tab to send a test email.": "Gebruik die Pos-oortjie om 'n toets-e-pos te stuur."

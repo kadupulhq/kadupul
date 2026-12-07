@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "యాక్సెస్ నిరాకరించబడింది."
+"Confirm %label%": "%label% నిర్ధారించండి"
+"Invalid settings request.": "చెల్లని సెట్టింగ్‌ల అభ్యర్థన."
+"Leave blank to keep the stored value.": "నిల్వ చేసిన విలువను ఉంచడానికి ఖాళీగా వదిలేయండి."
+"Save outcome is uncertain. Reload before retrying.": "సేవ్ ఫలితం అనిశ్చితంగా ఉంది. మళ్లీ ప్రయత్నించే ముందు మళ్లీ లోడ్ చేయండి."
+"Settings are unavailable until this Data Collector can reach the main database.": "ఈ డేటా కలెక్టర్ ప్రధాన డేటాబేస్‌ను చేరుకునే వరకు సెట్టింగ్‌లు అందుబాటులో లేవు."
+"Settings tab not found.": "సెట్టింగ్‌ల ట్యాబ్ కనుగొనబడలేదు."
+"Test email outcome is uncertain. Check the log before retrying.": "పరీక్ష ఇమెయిల్ ఫలితం అనిశ్చితంగా ఉంది. మళ్లీ ప్రయత్నించే ముందు లాగ్‌ను తనిఖీ చేయండి."
+"The form has expired. Reload the page and try again.": "ఫారమ్ గడువు ముగిసింది. పేజీని మళ్లీ లోడ్ చేసి మళ్లీ ప్రయత్నించండి."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "సెట్టింగ్‌లు సేవ్ అయ్యాయి, కానీ ఒక తదుపరి దశ పూర్తి కాలేదు. లాగ్‌ను తనిఖీ చేయండి."
+"Unable to load the settings. Reload before retrying.": "సెట్టింగ్‌లను లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించే ముందు మళ్లీ లోడ్ చేయండి."
+"Use the Mail tab to send a test email.": "పరీక్ష ఇమెయిల్ పంపడానికి మెయిల్ ట్యాబ్‌ను ఉపయోగించండి."

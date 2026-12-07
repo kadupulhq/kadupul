@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "ปฏิเสธการเข้าถึง"
+"Confirm %label%": "ยืนยัน %label%"
+"Invalid settings request.": "คำขอการตั้งค่าไม่ถูกต้อง"
+"Leave blank to keep the stored value.": "เว้นว่างไว้เพื่อคงค่าที่จัดเก็บไว้"
+"Save outcome is uncertain. Reload before retrying.": "ผลลัพธ์ของการบันทึกไม่แน่นอน โปรดโหลดหน้าใหม่ก่อนลองอีกครั้ง"
+"Settings are unavailable until this Data Collector can reach the main database.": "การตั้งค่าจะใช้งานไม่ได้จนกว่าตัวรวบรวมข้อมูลนี้จะเข้าถึงฐานข้อมูลหลักได้"
+"Settings tab not found.": "ไม่พบแท็บการตั้งค่า"
+"Test email outcome is uncertain. Check the log before retrying.": "ผลลัพธ์ของอีเมลทดสอบไม่แน่นอน ตรวจสอบบันทึกก่อนลองอีกครั้ง"
+"The form has expired. Reload the page and try again.": "แบบฟอร์มหมดอายุแล้ว โหลดหน้าใหม่แล้วลองอีกครั้ง"
+"The settings were saved, but a follow-up step did not complete. Check the log.": "บันทึกการตั้งค่าแล้ว แต่ขั้นตอนต่อเนื่องหนึ่งไม่เสร็จสมบูรณ์ ตรวจสอบบันทึก"
+"Unable to load the settings. Reload before retrying.": "ไม่สามารถโหลดการตั้งค่าได้ โหลดใหม่ก่อนลองอีกครั้ง"
+"Use the Mail tab to send a test email.": "ใช้แท็บอีเมลเพื่อส่งอีเมลทดสอบ"

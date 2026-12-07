@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Akses dinafikan."
+"Confirm %label%": "Sahkan %label%"
+"Invalid settings request.": "Permintaan tetapan tidak sah."
+"Leave blank to keep the stored value.": "Biarkan kosong untuk mengekalkan nilai yang disimpan."
+"Save outcome is uncertain. Reload before retrying.": "Hasil simpanan tidak pasti. Muat semula sebelum mencuba lagi."
+"Settings are unavailable until this Data Collector can reach the main database.": "Tetapan tidak tersedia sehingga Pengumpul Data ini dapat mencapai pangkalan data utama."
+"Settings tab not found.": "Tab tetapan tidak ditemui."
+"Test email outcome is uncertain. Check the log before retrying.": "Keputusan e-mel ujian tidak pasti. Semak log sebelum mencuba semula."
+"The form has expired. Reload the page and try again.": "Borang telah tamat tempoh. Muat semula halaman dan cuba lagi."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Tetapan telah disimpan, tetapi satu langkah susulan tidak selesai. Semak log."
+"Unable to load the settings. Reload before retrying.": "Tidak dapat memuatkan tetapan. Muat semula sebelum mencuba semula."
+"Use the Mail tab to send a test email.": "Gunakan tab Mel untuk menghantar e-mel ujian."

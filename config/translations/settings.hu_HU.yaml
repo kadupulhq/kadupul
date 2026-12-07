@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "A hozzáférés megtagadva."
+"Confirm %label%": "%label% megerősítése"
+"Invalid settings request.": "Érvénytelen beállítási kérés."
+"Leave blank to keep the stored value.": "Hagyja üresen a tárolt érték megtartásához."
+"Save outcome is uncertain. Reload before retrying.": "A mentés eredménye bizonytalan. Újrapróbálkozás előtt töltse újra az oldalt."
+"Settings are unavailable until this Data Collector can reach the main database.": "A beállítások nem érhetők el, amíg ez az adatgyűjtő nem éri el a fő adatbázist."
+"Settings tab not found.": "A beállítások lap nem található."
+"Test email outcome is uncertain. Check the log before retrying.": "A teszt e-mail eredménye bizonytalan. Újrapróbálkozás előtt ellenőrizze a naplót."
+"The form has expired. Reload the page and try again.": "Az űrlap lejárt. Töltse be újra az oldalt, és próbálja újra."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "A beállítások mentése megtörtént, de egy további lépés nem fejeződött be. Ellenőrizze a naplót."
+"Unable to load the settings. Reload before retrying.": "A beállítások nem tölthetők be. Újrapróbálkozás előtt töltse be újra."
+"Use the Mail tab to send a test email.": "Teszt e-mail küldéséhez használja a Levelezés lapot."

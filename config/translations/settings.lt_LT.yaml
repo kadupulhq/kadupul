@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Prieiga uždrausta."
+"Confirm %label%": "Patvirtinkite %label%"
+"Invalid settings request.": "Netinkama nustatymų užklausa."
+"Leave blank to keep the stored value.": "Palikite tuščią, kad būtų išsaugota saugoma reikšmė."
+"Save outcome is uncertain. Reload before retrying.": "Įrašymo rezultatas neaiškus. Prieš kartodami įkelkite iš naujo."
+"Settings are unavailable until this Data Collector can reach the main database.": "Nustatymai nepasiekiami, kol šis duomenų rinktuvas negali pasiekti pagrindinės duomenų bazės."
+"Settings tab not found.": "Nustatymų skirtukas nerastas."
+"Test email outcome is uncertain. Check the log before retrying.": "Bandomojo el. laiško rezultatas neaiškus. Prieš bandydami dar kartą, patikrinkite žurnalą."
+"The form has expired. Reload the page and try again.": "Formos galiojimas baigėsi. Iš naujo įkelkite puslapį ir bandykite dar kartą."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Nustatymai išsaugoti, bet tolesnis veiksmas nebuvo baigtas. Patikrinkite žurnalą."
+"Unable to load the settings. Reload before retrying.": "Nepavyko įkelti nustatymų. Prieš bandydami dar kartą, įkelkite iš naujo."
+"Use the Mail tab to send a test email.": "Norėdami išsiųsti bandomąjį el. laišką, naudokite skirtuką Paštas."

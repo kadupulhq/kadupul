@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Tinanggihan ang access."
+"Confirm %label%": "Kumpirmahin ang %label%"
+"Invalid settings request.": "Di-wastong kahilingan sa mga setting."
+"Leave blank to keep the stored value.": "Iwanang blangko para panatilihin ang naka-imbak na halaga."
+"Save outcome is uncertain. Reload before retrying.": "Hindi tiyak ang kinalabasan ng pag-save. I-reload bago muling subukan."
+"Settings are unavailable until this Data Collector can reach the main database.": "Hindi available ang mga setting hangga't hindi naaabot ng Data Collector na ito ang pangunahing database."
+"Settings tab not found.": "Hindi nahanap ang tab ng mga setting."
+"Test email outcome is uncertain. Check the log before retrying.": "Hindi tiyak ang resulta ng test email. Tingnan ang log bago subukang muli."
+"The form has expired. Reload the page and try again.": "Nag-expire na ang form. I-reload ang pahina at subukang muli."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Na-save ang mga setting, pero hindi natapos ang isang kasunod na hakbang. Tingnan ang log."
+"Unable to load the settings. Reload before retrying.": "Hindi ma-load ang mga setting. Mag-reload bago subukang muli."
+"Use the Mail tab to send a test email.": "Gamitin ang tab na Mail para magpadala ng test email."

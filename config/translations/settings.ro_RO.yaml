@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Acces refuzat."
+"Confirm %label%": "Confirmați %label%"
+"Invalid settings request.": "Cerere de setări nevalidă."
+"Leave blank to keep the stored value.": "Lăsați necompletat pentru a păstra valoarea stocată."
+"Save outcome is uncertain. Reload before retrying.": "Rezultatul salvării este incert. Reîncărcați înainte de a reîncerca."
+"Settings are unavailable until this Data Collector can reach the main database.": "Setările nu sunt disponibile până când acest colector de date nu poate accesa baza de date principală."
+"Settings tab not found.": "Fila de setări nu a fost găsită."
+"Test email outcome is uncertain. Check the log before retrying.": "Rezultatul e-mailului de test este incert. Verificați jurnalul înainte de a reîncerca."
+"The form has expired. Reload the page and try again.": "Formularul a expirat. Reîncărcați pagina și încercați din nou."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Setările au fost salvate, dar un pas ulterior nu s-a finalizat. Verificați jurnalul."
+"Unable to load the settings. Reload before retrying.": "Setările nu au putut fi încărcate. Reîncărcați înainte de a reîncerca."
+"Use the Mail tab to send a test email.": "Folosiți fila Mail pentru a trimite un e-mail de test."
