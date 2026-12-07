@@ -2374,7 +2374,7 @@ const REPORT_GATE_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => 'a254a9fc42de6fe3ac6695c9870c159a49170b20cb45c511048236e83dc5b700',
     'src/IdentityAccess/Infrastructure/Persistence/DbalRealmAccessChecker.php' => 'ca890ee51dbfc884eecbb2d63b3af3401653abcecf0d0422ca812c6aeb45b230',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '405b9c79a9e7db5c0071ed65b0881a8a12b73eb13fe56a6521edd50997d26a69',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '70171ff91c0b5dc26c5f79fdb68b2d286b4adf90bd3653e80b1c83488aab92ee',
     'src/IdentityAccess/Domain/AuthRealm.php' => 'b7990690fb8252e06df82d2bd733343501ab3eeec592c256c222fa0913ca1f95',
 ];
 
