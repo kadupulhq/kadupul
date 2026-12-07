@@ -837,9 +837,14 @@ function is_refusal_condition(Expr $cond): bool
             && is_string_node($cond->right, '/\A[A-Z]+\z/');
     }
 
-    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [
-        fn(Expr $e) => $field($e, '_POST', '/\A\w+\z/') && is_const($e->right, 'null'),
-    ]);
+    // !is_string($_POST['k'] ?? null), or a chain such as the CSRF token's
+    // $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['k'] ?? $_POST['k2'] ?? null.
+    $chain = function (Expr $e) use (&$chain, $field): bool {
+        return ($field($e, '_POST', '/\A\w+\z/') || $field($e, '_SERVER', '/\AHTTP_\w+\z/'))
+            && (is_const($e->right, 'null') || $chain($e->right));
+    };
+
+    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [$chain]);
 }
 
 // if (function_exists('pcntl_async_signals')) { pcntl_async_signals(true); } else { declare(ticks = N); }
