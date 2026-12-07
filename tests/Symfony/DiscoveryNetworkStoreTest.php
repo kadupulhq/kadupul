@@ -55,6 +55,9 @@ final class DiscoveryNetworkStoreTest extends TestCase
             // The network cacti.sql seeds.
             "INSERT INTO automation_networks VALUES (1,1,0,'Test Network','192.168.1.0/24','','on','','','','',1,'on','on','',254,0,0,1,22,400,1,2,10,1200,
                 '0000-00-00 00:00:00','0000-00-00 00:00:00',2,'4','','','','',0,'0000-00-00 00:00:00','','on')",
+            "CREATE TABLE automation_devices (id INTEGER PRIMARY KEY AUTOINCREMENT, network_id INT NOT NULL DEFAULT 0, ip TEXT NOT NULL DEFAULT '')",
+            "CREATE TABLE automation_processes (pid INT NOT NULL, poller_id INT DEFAULT 1, network_id INT NOT NULL DEFAULT 0, task TEXT DEFAULT '',
+                status TEXT DEFAULT NULL, command TEXT DEFAULT NULL, PRIMARY KEY (pid, network_id))",
             'CREATE TABLE poller (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE sites (id INTEGER PRIMARY KEY, name TEXT)',
             'CREATE TABLE automation_snmp (id INTEGER PRIMARY KEY, name TEXT)',
@@ -220,5 +223,69 @@ final class DiscoveryNetworkStoreTest extends TestCase
         self::assertSame([], (new DiscoveryNetworkChange(['sched_type' => 3, 'enabled' => false] + self::FIELDS))->settings['day_of_week']);
         $this->expectExceptionMessage('incomplete');
         new DiscoveryNetworkChange(['extra' => 1] + self::FIELDS);
+    }
+
+    public function testBulkActionsMakeTheLegacyChanges(): void
+    {
+        $second = $this->store->save(7, null, new DiscoveryNetworkChange(['name' => 'Edge <b>', 'enabled' => false] + self::FIELDS), null);
+        $this->database->executeStatement("INSERT INTO automation_devices (network_id, ip) VALUES (1, '192.168.1.1'), (1, '192.168.1.2'), ($second, '10.0.0.1'), (9, '10.9.9.9')");
+        $this->database->executeStatement("INSERT INTO automation_processes (pid, network_id, task, status) VALUES (10, 1, 'tmaster', 'running'), (11, 1, 'tpoller', 'running'), (12, $second, 'tmaster', 'running')");
+        $this->audit = [];
+        $networks = $this->store->findNetworks([1, $second, 99]);
+        self::assertSame([1, $second], array_keys($networks));
+        self::assertSame('Edge <b>', $networks[$second]->name);
+        $revisions = [1 => $networks[1]->revision, $second => $networks[$second]->revision];
+
+        $this->store->setEnabled(7, [1, $second], $revisions, true);
+        self::assertSame(['on', 'on'], $this->database->fetchFirstColumn('SELECT enabled FROM automation_networks ORDER BY id'));
+        $revisions = array_map(static fn($network): string => $network->revision, $this->store->findNetworks([1, $second]));
+        $this->store->setEnabled(7, [$second], [$second => $revisions[$second]], false);
+        self::assertSame(['on', ''], $this->database->fetchFirstColumn('SELECT enabled FROM automation_networks ORDER BY id'));
+
+        // Only the selected network's master process is asked to stop.
+        $this->store->cancelDiscovery(7, [1], [1 => $revisions[1]]);
+        self::assertSame(['10:cancel', '11:', '12:'], $this->database->fetchFirstColumn("SELECT pid || ':' || COALESCE(command, '') FROM automation_processes ORDER BY pid"));
+
+        // Delete removes the network and its discovered devices, nothing else.
+        $this->store->deleteNetworks(7, [1], [1 => $revisions[1]]);
+        self::assertSame([(string) $second], array_map('strval', $this->database->fetchFirstColumn('SELECT id FROM automation_networks')));
+        self::assertSame(['10.0.0.1', '10.9.9.9'], $this->database->fetchFirstColumn('SELECT ip FROM automation_devices ORDER BY ip'));
+        self::assertSame(3, (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_processes'));
+        self::assertSame(
+            ['automation.discovery_network.enable', 'automation.discovery_network.disable', 'automation.discovery_network.cancel', 'automation.discovery_network.delete'],
+            array_map(static fn(AuditEvent $event): string => $event->action, $this->audit)
+        );
+        self::assertSame([AuditEvent::SUCCEEDED], array_values(array_unique(array_map(static fn(AuditEvent $event): string => $event->outcome, $this->audit))));
+    }
+
+    public function testBulkActionsRefuseStaleMissingAndMalformedSelections(): void
+    {
+        $network = $this->store->find(1);
+        self::assertNotNull($network);
+        $before = $this->database->fetchAllAssociative('SELECT * FROM automation_networks');
+        foreach ([
+            'stale' => [[1], [1 => 'stale'], 'changed since'],
+            'missing' => [[1, 5], [1 => $network->revision, 5 => $network->revision], 'no longer exist'],
+            'unsorted' => [[5, 1], [1 => $network->revision, 5 => $network->revision], 'Invalid Network selection.'],
+            'empty' => [[], [], 'Invalid Network selection.'],
+            'revisions for another selection' => [[1], [2 => $network->revision], 'changed since'],
+        ] as $case => [$ids, $revisions, $message]) {
+            foreach (['deleteNetworks', 'cancelDiscovery'] as $method) {
+                try {
+                    $this->store->{$method}(7, $ids, $revisions);
+                    self::fail($case . ' was applied by ' . $method);
+                } catch (\InvalidArgumentException $error) {
+                    self::assertStringContainsString($message, $error->getMessage(), $case);
+                }
+            }
+        }
+        $this->revoked = true;
+        try {
+            $this->store->setEnabled(7, [1], [1 => $network->revision], false);
+            self::fail('A revoked administrator disabled a network.');
+        } catch (AutomationTemplateAccessDenied) {
+        }
+        self::assertEquals($before, $this->database->fetchAllAssociative('SELECT * FROM automation_networks'));
+        self::assertSame([], $this->store->findNetworks([]));
     }
 }
