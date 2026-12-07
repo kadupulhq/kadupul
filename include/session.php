@@ -101,6 +101,12 @@ function cacti_db_session_read(mixed $id): string|false
     return is_string($id) && $backend !== false ? $backend->read($id) : false;
 }
 
+function cacti_db_session_exists(mixed $id): bool
+{
+    $backend = cacti_db_session_backend();
+    return is_string($id) && $backend !== false && $backend->exists($id);
+}
+
 function cacti_db_session_write(mixed $id, #[SensitiveParameter] mixed $data): bool
 {
     if (!is_string($id) || !is_string($data)) return false;
@@ -143,6 +149,9 @@ final class CactiDatabaseSessionHandler implements SessionHandlerInterface
 
     public function read(string $id): string|false
     {
+        // A session now runs under this ID, so a later session_start() in the
+        // same request presents it like any other ID.
+        unset($this->generated[$id]);
         return cacti_db_session_read($id);
     }
 
@@ -161,6 +170,36 @@ final class CactiDatabaseSessionHandler implements SessionHandlerInterface
         // The historical callback acknowledges cleanup with true, which the
         // callback API converted to integer 1. Retain that acknowledgement.
         return cacti_db_session_clean($max_lifetime);
+    }
+
+    /** @var array<string, true> IDs create_sid() issued during this request. */
+    private array $generated = [];
+
+    // PHP 8.6 warns when these are missing and PHP 9 requires them. Without
+    // updateTimestamp(), PHP still sends unchanged data through write().
+    public function create_sid(): string
+    {
+        // Inside a save-handler call this is PHP's own generator, so the ID
+        // length, alphabet and entropy follow session.sid_* as before.
+        $id = session_create_id();
+        if (!is_string($id)) throw new RuntimeException('Session ID generation failed.');
+        $this->generated[$id] = true;
+        return $id;
+    }
+
+    public function validateId(string $id): bool
+    {
+        // PHP asks about two kinds of ID. For one it just generated, during
+        // session_regenerate_id() or session_create_id(), true means the ID
+        // is already taken and PHP draws another.
+        if (isset($this->generated[$id])) return cacti_db_session_exists($id);
+        // The other is the ID the client presented, checked at session start
+        // under use_strict_mode. The store keeps no anonymous rows, so an
+        // existence check here would issue a new ID on every anonymous request
+        // and break the login form's session-bound CSRF token. Accept it as
+        // PHP did before this method existed; login regenerates the ID. Only
+        // an ID the store cannot hold at all is replaced.
+        return CactiSessionStore::validId($id);
     }
 }
 
