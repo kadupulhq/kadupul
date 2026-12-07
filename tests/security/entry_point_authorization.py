@@ -250,6 +250,13 @@ def route_fixtures(rig, rows, ids):
         if present('graph-definitions/' + kind + 's'):
             parent, child = map(int, rig.sql('SELECT ' + kind + '_id,id FROM ' + kind + '_items ORDER BY id LIMIT 1').split())
             ids['graph-definitions/' + kind + 's'] = {'id': parent, kind + 'Id': parent, 'itemId': child}
+    if present('reports/{scope}/{id}'):
+        # A disabled report with one text item: nothing is mailed or rendered from it.
+        report = rig.sql("SELECT MIN(r.id) FROM reports r INNER JOIN user_auth u ON u.id = r.user_id WHERE u.username = 'admin'").strip()
+        if not report.isdecimal() or int(report) < 1:
+            report = rig.sql("INSERT INTO reports (user_id,name,from_name,from_email,email,bcc,enabled) SELECT id,'entry-sweep','','','','','' FROM user_auth WHERE username = 'admin'; SELECT LAST_INSERT_ID()").strip()
+        item = rig.sql("INSERT INTO reports_items (report_id,item_type,item_text,sequence) VALUES (%d,2,'entry-sweep',1); SELECT LAST_INSERT_ID()" % int(report)).strip()
+        ids['reports'] = {'id': int(report), 'item': int(item)}
     if present('automation/templates'):
         template = int(rig.sql("INSERT INTO automation_templates (host_template,availability_method,sysDescr,sequence) SELECT MIN(id),2,'entry-sweep',1 FROM host_template; SELECT LAST_INSERT_ID()").strip())
         ids['automation/templates'] = {'id': template}
