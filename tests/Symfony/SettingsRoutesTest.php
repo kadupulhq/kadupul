@@ -22,6 +22,7 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\Settings\SettingsField;
 use Kadupul\Platform\Domain\Settings\SettingsPage;
 use Kadupul\Platform\Domain\Settings\SettingsSaveResult;
+use Kadupul\Platform\Domain\Settings\SettingsTestEmail;
 use Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacySettings;
 use PHPUnit\Framework\TestCase;
@@ -75,7 +76,7 @@ final class SettingsRoutesTest extends TestCase
                 return $this->test->savePage($actorId, $tab, $fields);
             }
 
-            public function sendTestEmail(int $actorId): array
+            public function sendTestEmail(int $actorId): SettingsTestEmail
             {
                 return $this->test->sendMail();
             }
@@ -298,6 +299,11 @@ final class SettingsRoutesTest extends TestCase
 
     public function readPage(int $actor, ?string $tab): SettingsPage
     {
+        // LegacyBrowserWorkerRunner refuses a read worker during a POST, so a
+        // POST must take its page from the save or test-mail worker instead.
+        if ($this->kernel->getContainer()->get('test.service_container')->get(RequestStack::class)->getCurrentRequest()?->getMethod() !== 'GET') {
+            throw new \RuntimeException('Console compatibility requires the admitted native session.');
+        }
         $this->reads[] = [$actor, $tab];
 
         return self::page($tab ?? 'general');
@@ -311,15 +317,16 @@ final class SettingsRoutesTest extends TestCase
         }
         $this->saves[] = [$actor, $tab, $fields];
 
-        return $this->result ?? new SettingsSaveResult('saved', [['level' => 'info', 'text' => 'Save Successful.']], [], false);
+        $result = $this->result ?? new SettingsSaveResult('saved', [['level' => 'info', 'text' => 'Save Successful.']], [], false);
+
+        return $result->status === 'not_found' ? $result : $result->withPage(self::page($tab));
     }
 
-    /** @return list<string> */
-    public function sendMail(): array
+    public function sendMail(): SettingsTestEmail
     {
         ++$this->mails;
 
-        return ['Checking Configuration...', 'Sending <b>Message</b>'];
+        return new SettingsTestEmail(['Checking Configuration...', 'Sending <b>Message</b>'], self::page('mail'));
     }
 
     private static function page(string $tab): SettingsPage

@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Domain\Settings;
 
-/** The outcome of one settings save, with messages already in the user's language. */
+/**
+ * The outcome of one settings save, with messages already in the user's
+ * language, and the tab as stored afterwards for every status but not_found.
+ */
 final readonly class SettingsSaveResult
 {
     public const array STATUSES = ['saved', 'invalid', 'not_found'];
@@ -26,6 +29,7 @@ final readonly class SettingsSaveResult
         public array $messages,
         public array $invalid,
         public bool $followup,
+        public ?SettingsPage $page = null,
     ) {
         if (!in_array($status, self::STATUSES, true)) {
             throw new \InvalidArgumentException('Invalid settings save result.');
@@ -54,5 +58,10 @@ final readonly class SettingsSaveResult
         }
 
         return new self($result['status'], $messages, $invalid, $result['followup']);
+    }
+
+    public function withPage(SettingsPage $page): self
+    {
+        return new self($this->status, $this->messages, $this->invalid, $this->followup, $page);
     }
 }

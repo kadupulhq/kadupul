@@ -76,14 +76,17 @@ final readonly class SettingsController
             } catch (\Throwable) {
                 return $this->text('Save outcome is uncertain. Reload before retrying.', 502);
             }
-            if ($result->status === 'not_found') {
+            if ($result->status === 'not_found' || $result->page === null) {
                 return $this->text('Settings tab not found.', 404);
             }
-        }
-        try {
-            $page = $this->catalog->page($actor->id, $tab);
-        } catch (\Throwable) {
-            return $this->text('Unable to load the settings. Reload before retrying.', 502);
+            // The save worker read the stored tab back; a POST cannot start a read worker.
+            $page = $result->page;
+        } else {
+            try {
+                $page = $this->catalog->page($actor->id, $tab);
+            } catch (\Throwable) {
+                return $this->text('Unable to load the settings. Reload before retrying.', 502);
+            }
         }
         if ($tab !== null && $page->tab !== $tab) {
             return $this->text('Settings tab not found.', 404);
@@ -110,18 +113,12 @@ final readonly class SettingsController
             return $this->text('The form has expired. Reload the page and try again.', 403);
         }
         try {
-            $lines = $this->editor->sendTestEmail($actor->id);
+            $report = $this->editor->sendTestEmail($actor->id);
         } catch (\Throwable) {
             return $this->text('Test email outcome is uncertain. Check the log before retrying.', 502);
         }
 
-        try {
-            $page = $this->catalog->page($actor->id, 'mail');
-        } catch (\Throwable) {
-            return $this->text('Unable to load the settings. Reload before retrying.', 502);
-        }
-
-        return $this->render($request, $page, null, [], 200, $lines);
+        return $this->render($request, $report->page, null, [], 200, $report->lines);
     }
 
     /** A remote collector that cannot reach the main database has no settings to show. */

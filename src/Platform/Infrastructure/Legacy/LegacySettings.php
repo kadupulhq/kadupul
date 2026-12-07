@@ -15,6 +15,7 @@ use Kadupul\Platform\Contract\BrowserWorkerMode;
 use Kadupul\Platform\Contract\BrowserWorkerRunner;
 use Kadupul\Platform\Domain\Settings\SettingsPage;
 use Kadupul\Platform\Domain\Settings\SettingsSaveResult;
+use Kadupul\Platform\Domain\Settings\SettingsTestEmail;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 
 /**
@@ -51,23 +52,28 @@ final readonly class LegacySettings implements SettingsCatalog, SettingsEditor
         // An empty map must still travel as a JSON object of field names.
         $answer = $this->runner->run(self::WORKER, $this->entry('save', $tab, $fields), $actorId, 120, true, BrowserWorkerMode::Mutation);
         try {
-            return SettingsSaveResult::fromArray($answer['result'] ?? null);
+            $result = SettingsSaveResult::fromArray($answer['result'] ?? null);
+
+            return $result->status === 'not_found' ? $result : $result->withPage(SettingsPage::fromArray($answer['page'] ?? null));
         } catch (\InvalidArgumentException $error) {
             throw new \RuntimeException('The settings worker returned an invalid result.', 0, $error);
         }
     }
 
     #[\Override]
-    public function sendTestEmail(int $actorId): array
+    public function sendTestEmail(int $actorId): SettingsTestEmail
     {
         $answer = $this->runner->run(self::WORKER, $this->entry('test_mail', null, []), $actorId, 120, true, BrowserWorkerMode::Mutation);
         $lines = $answer['lines'] ?? null;
         if (!is_array($lines) || !array_is_list($lines) || count($lines) > 500 || array_any($lines, static fn(mixed $line): bool => !is_string($line))) {
             throw new \RuntimeException('The settings worker returned an invalid report.');
         }
-
-        /** @var list<string> $lines */
-        return $lines;
+        try {
+            /** @var list<string> $lines */
+            return new SettingsTestEmail($lines, SettingsPage::fromArray($answer['page'] ?? null));
+        } catch (\InvalidArgumentException $error) {
+            throw new \RuntimeException('The settings worker returned an invalid page.', 0, $error);
+        }
     }
 
     /**

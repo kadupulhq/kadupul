@@ -102,6 +102,8 @@ final class SettingsWorkerTest extends TestCase
         $run = $this->worker(['operation' => 'save', 'tab' => 'fixture', 'fields' => ['fixture_mode' => "fast", 'fixture_enabled' => 'on', 'unrelated' => 'x']]);
         self::assertSame(0, $run['exit'], $run['stderr']);
         self::assertSame('saved', $run['answer']['result']['status']);
+        // The POST cannot start a read worker, so the saved tab comes back with the result.
+        self::assertSame('fixture', $run['answer']['page']['tab']);
         self::assertSame([
             ['begin'],
             ['execute', 'REPLACE INTO settings (name, value) VALUES (?, ?)', ['fixture_mode', 'fast'], 'main'],
@@ -138,6 +140,7 @@ final class SettingsWorkerTest extends TestCase
 
         self::assertSame(0, $run['exit'], $run['stderr']);
         self::assertSame(['Checking Configuration...', 'Method: SMTP', 'alert(1)'], $run['answer']['lines']);
+        self::assertSame('mail', $run['answer']['page']['tab']);
         self::assertSame([['email_test']], $run['calls']);
     }
 

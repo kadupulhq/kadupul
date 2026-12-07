@@ -171,7 +171,10 @@ function settings_worker_run(array $command): array
         ob_start();
         email_test();
 
-        return ['lines' => \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime::textLines((string) ob_get_clean())];
+        $lines = \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime::textLines((string) ob_get_clean());
+
+        // The caller is a POST, which may not start a second (read) worker, so the Mail tab comes back here.
+        return ['lines' => $lines, 'page' => $runtime->page($settings, $tabs, 'mail', $spikeTemplates)->toArray()];
     }
     if ($command['operation'] === 'page') {
         $tab = \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime::chooseTab($tabs, $command['tab'], $_SESSION['sess_settings_tab'] ?? null);
@@ -204,5 +207,10 @@ function settings_worker_run(array $command): array
         }
     };
 
-    return ['result' => $runtime->save($settings, $command['tab'], $posted, $paths, $spikeTemplates)];
+    $result = $runtime->save($settings, $command['tab'], $posted, $paths, $spikeTemplates);
+    // The caller is a POST, which may not start a second (read) worker, so the
+    // tab as now stored comes back with the result. settings.php redirected to it.
+    $_SESSION['sess_settings_tab'] = $command['tab'];
+
+    return ['result' => $result, 'page' => $runtime->page($settings, $tabs, $command['tab'], $spikeTemplates)->toArray()];
 }
