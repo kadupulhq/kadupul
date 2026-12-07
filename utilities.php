@@ -1150,7 +1150,7 @@ function utilities_view_user_log()
 
     $user_log = db_fetch_assoc_prepared($user_log_sql, $params);
 
-    $nav = html_nav_bar('utilities.php?action=view_user_log&username=' . get_request_var('username') . '&filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 6, __('User Logins'), 'page', 'main');
+    $nav = html_nav_bar('utilities.php?action=view_user_log&username=' . rawurlencode((string) get_request_var('username')) . '&filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 6, __('User Logins'), 'page', 'main');
 
     print $nav;
 
@@ -1625,6 +1625,8 @@ function utilities_view_logfile()
 
 function utilities_clear_logfile()
 {
+    get_filter_request_var('refresh');
+
     load_current_session_value('refresh', 'sess_logfile_refresh', read_config_option('log_refresh_interval'));
 
     $refresh['seconds'] = get_request_var('refresh');
@@ -1876,14 +1878,14 @@ function utilities_view_snmp_cache()
     } elseif (get_request_var('host_id') == '0') {
         $sql_where .= ' AND h.id=0';
     } elseif (!isempty_request_var('host_id')) {
-        $sql_where .= ' AND h.id=' . get_request_var('host_id');
+        $sql_where .= ' AND h.id=' . (int) get_request_var('host_id');
     }
 
     /* filter by query name */
     if (get_request_var('snmp_query_id') == '-1') {
         /* Show all items */
     } elseif (!isempty_request_var('snmp_query_id')) {
-        $sql_where .= ' AND hsc.snmp_query_id=' . get_request_var('snmp_query_id');
+        $sql_where .= ' AND hsc.snmp_query_id=' . (int) get_request_var('snmp_query_id');
     }
 
     /* filter by search string */
@@ -1925,7 +1927,7 @@ function utilities_view_snmp_cache()
 
     $snmp_cache = db_fetch_assoc($snmp_cache_sql);
 
-    $nav = html_nav_bar('utilities.php?action=view_snmp_cache&host_id=' . get_request_var('host_id') . '&filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 6, __('Entries'), 'page', 'main');
+    $nav = html_nav_bar('utilities.php?action=view_snmp_cache&host_id=' . get_request_var('host_id') . '&filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 6, __('Entries'), 'page', 'main');
 
     print $nav;
 
@@ -2100,7 +2102,7 @@ function utilities_view_poller_cache()
 							<?php
                             $sql_where = 'WHERE (dl.host_id = 0 OR ' . utilities_allowed_host_sql('dl.host_id') . ')';
     if (get_request_var('host_id') >= 0) {
-        $sql_where .= ' AND dl.host_id = ' . get_request_var('host_id');
+        $sql_where .= ' AND dl.host_id = ' . (int) get_request_var('host_id');
     }
 
     $templates = db_fetch_assoc("SELECT DISTINCT dt.id, dt.name
@@ -2272,7 +2274,7 @@ function utilities_view_poller_cache()
 
     $poller_cache = db_fetch_assoc_prepared($poller_sql, $params);
 
-    $nav = html_nav_bar('utilities.php?action=view_poller_cache&filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 3, __('Entries'), 'page', 'main');
+    $nav = html_nav_bar('utilities.php?action=view_poller_cache&filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 3, __('Entries'), 'page', 'main');
 
     print $nav;
 
@@ -3177,7 +3179,7 @@ function snmpagent_utilities_run_cache()
     if (get_request_var('mib') == '-1') {
         /* Show all items */
     } elseif (!isempty_request_var('mib')) {
-        $sql_where .= " AND snmpagent_cache.mib='" . get_request_var('mib') . "'";
+        $sql_where .= ' AND snmpagent_cache.mib=' . db_qstr(get_request_var('mib'));
     }
 
     /* filter by search string */
@@ -3197,7 +3199,7 @@ function snmpagent_utilities_run_cache()
     $snmp_cache = db_fetch_assoc($snmp_cache_sql);
 
     /* generate page list */
-    $nav = html_nav_bar('utilities.php?action=view_snmpagent_cache&mib=' . get_request_var('mib') . '&filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 11, __('Entries'), 'page', 'main');
+    $nav = html_nav_bar('utilities.php?action=view_snmpagent_cache&mib=' . rawurlencode((string) get_request_var('mib')) . '&filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 11, __('Entries'), 'page', 'main');
 
     print $nav;
 
@@ -3452,14 +3454,14 @@ function snmpagent_utilities_run_eventlog()
 
     /* filter by severity */
     if (get_request_var('receiver') != '-1') {
-        $sql_where .= " AND snl.manager_id='" . get_request_var('receiver') . "'";
+        $sql_where .= ' AND snl.manager_id=' . (int) get_request_var('receiver');
     }
 
     /* filter by severity */
     if (get_request_var('severity') == '-1') {
         /* Show all items */
     } elseif (!isempty_request_var('severity')) {
-        $sql_where .= " AND snl.severity='" . get_request_var('severity') . "'";
+        $sql_where .= ' AND snl.severity=' . (int) get_request_var('severity');
     }
 
     /* filter by search string */
@@ -3489,7 +3491,7 @@ function snmpagent_utilities_run_eventlog()
 
     $logs = db_fetch_assoc($sql_query);
 
-    $nav = html_nav_bar('utilities.php?action=view_snmpagent_events&severity=' . get_request_var('severity') . '&receiver=' . get_request_var('receiver') . '&filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 11, __('Log Entries'), 'page', 'main');
+    $nav = html_nav_bar('utilities.php?action=view_snmpagent_events&severity=' . get_request_var('severity') . '&receiver=' . get_request_var('receiver') . '&filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 11, __('Log Entries'), 'page', 'main');
 
     form_start('managers.php', 'chk');
 

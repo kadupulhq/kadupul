@@ -82,7 +82,7 @@ function update_policies(): never
         raise_message(2);
     }
 
-    header('Location: user_admin.php?action=user_edit&header=false&tab=' . get_nfilter_request_var('tab') . '&id=' . get_filter_request_var('id'));
+    header('Location: user_admin.php?action=user_edit&header=false&tab=' . rawurlencode((string) get_nfilter_request_var('tab')) . '&id=' . get_filter_request_var('id'));
     exit;
 }
 
@@ -2233,7 +2233,7 @@ function user()
 		$sql_order
 		$sql_limit", $sql_params);
 
-    $nav = html_nav_bar('user_admin.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 9, __('Users'), 'page', 'main');
+    $nav = html_nav_bar('user_admin.php?filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 9, __('Users'), 'page', 'main');
 
     form_start('user_admin.php', 'chk');
 
