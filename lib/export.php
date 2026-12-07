@@ -910,6 +910,7 @@ function resolve_dependencies($type, $id, $dep_array) {
 		$recursive = true;
 		/* in the first turn, search all inherited cdef items related to all cdef's known on highest recursion level */
 		$search_cdef_items = array_rekey($cdef_items, 'cdef_id', 'cdef_id');
+		$seen_cdef_ids     = array_fill_keys(array_keys($search_cdef_items), true);
 		if (cacti_sizeof($cdef_items) > 0) {
 			while ($recursive) {
 				/* are there any inherited cdef's within those referenced by any graph item?
@@ -922,6 +923,18 @@ function resolve_dependencies($type, $id, $dep_array) {
 
 				$inherited_cdef_items = db_fetch_assoc($sql);
 
+				/* a cdef that includes itself, directly or through others, would be
+				 * found again on every turn, so only follow cdef's not seen yet */
+				$inherited_cdef_items = array_values(array_filter($inherited_cdef_items, function ($item) use (&$seen_cdef_ids) {
+					if (isset($seen_cdef_ids[$item['cdef_id']])) {
+						return false;
+					}
+
+					$seen_cdef_ids[$item['cdef_id']] = true;
+
+					return true;
+				}));
+
 				/* in case we found any */
 				if (cacti_sizeof($inherited_cdef_items) > 0) {
 					/* join all cdef's found
@@ -932,8 +945,8 @@ function resolve_dependencies($type, $id, $dep_array) {
 					 * that is, the inherited items must be placed first so that they are "resolved" (decoded)
 					 * first during re-import */
 					$cdef_items = array_merge_recursive($inherited_cdef_items, $cdef_items);
-					/* for the next turn, search only new cdef's */
-					$search_cdef_items = $inherited_cdef_items;
+					/* for the next turn, search only new cdef's, by id */
+					$search_cdef_items = array_column($inherited_cdef_items, 'cdef_id');
 				} else {
 					/* else stop recursion */
 					$recursive = false;

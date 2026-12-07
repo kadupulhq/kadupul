@@ -27,6 +27,7 @@ Cacti CHANGELOG
 -security: Check the realm of a page that allows the guest account, for the guest and for a signed-in user, instead of opening it to any session
 -security: Require POST with the CSRF token for the RRD Cleaner's Rescan, Delete All and Archive All
 -security: On Windows, remove the characters cmd.exe acts on, and percent signs except in SNMP credentials, from device values in data input, data query script, ping and SNMP commands
+-issue: Refuse moving a tree branch under itself or its own descendant, and stop CDEF and VDEF resolution and template export at a CDEF or VDEF that includes itself
 
 1.2.32
 -issue: Retain the previous poller cache on failed reads or transactional replacement and report rebuild failures; tables that are not InnoDB keep the 1.2.31 non-transactional writes

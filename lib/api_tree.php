@@ -481,6 +481,29 @@ function api_tree_leaf_in_tree($tree_id, $leaf_id) {
 		array($leaf_id, $tree_id)) > 0;
 }
 
+/* api_tree_leaf_is_within - whether $leaf_id is $ancestor_id or lies below it.
+ *   A parent loop would detach the branch from the tree and make every walk up
+ *   its parents run forever, so a loop already in the table also counts. */
+function api_tree_leaf_is_within($tree_id, $leaf_id, $ancestor_id) {
+	$seen = array();
+
+	while ($leaf_id > 0) {
+		if ($leaf_id == $ancestor_id || isset($seen[$leaf_id])) {
+			return true;
+		}
+
+		$seen[$leaf_id] = true;
+
+		$leaf_id = db_fetch_cell_prepared('SELECT parent
+			FROM graph_tree_items
+			WHERE id = ?
+			AND graph_tree_id = ?',
+			array($leaf_id, $tree_id));
+	}
+
+	return false;
+}
+
 /* api_tree_move_node - given the current node information and it's new branch, move it.
  * @arg $variable - The request variable to parse
  * @returns - array of information about the variable */
@@ -520,6 +543,11 @@ function api_tree_move_node($tree_id, $node_id, $new_parent, $new_position) {
 
 	if (empty($data['leaf_id']) || !api_tree_leaf_in_tree($tree_id, $data['leaf_id']) || !api_tree_leaf_in_tree($tree_id, $pdata['leaf_id'])) {
 		cacti_log("ERROR: Branch '" . (int) $data['leaf_id'] . "' or Parent '" . (int) $pdata['leaf_id'] . "' is not in TreeID: '$tree_id', Function move_node", false);
+		return;
+	}
+
+	if (api_tree_leaf_is_within($tree_id, $pdata['leaf_id'], $data['leaf_id'])) {
+		cacti_log("ERROR: Branch '" . (int) $data['leaf_id'] . "' can not be moved under itself or its own branch '" . (int) $pdata['leaf_id'] . "' in TreeID: '$tree_id', Function move_node", false);
 		return;
 	}
 

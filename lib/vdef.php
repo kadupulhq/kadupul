@@ -40,9 +40,33 @@ function get_vdef_item_name($vdef_item_id) 	{
 
 /* get_vdef - resolves an entire VDEF into its text-based representation for use in the RRDtool 'graph'
      string. this name will be resolved recursively if necessary
-   @param $vdef_id - the id of the vdef to resolve
+   @param $vdef_id - the id of the vdef to resolve; a vdef that includes itself,
+     directly or through others, resolves to nothing there instead of recursing
+     without end (see get_vdef_resolve())
+   @param $display - passed to get_vdef_item_name()
    @returns - a text-based representation of the vdef */
 function get_vdef($vdef_id, $display = false) {
+	return get_vdef_resolve($vdef_id, $display, array());
+}
+
+/**
+ * get_vdef_resolve - resolve a VDEF, refusing one that includes itself
+ *
+ * @param  (int)   $vdef_id - the VDEF to resolve
+ * @param  (bool)  $display - as for get_vdef()
+ * @param  (array) $seen    - the VDEFs being resolved further up, by id
+ *
+ * @return (string) the VDEF string, or '' for a VDEF already in $seen
+ */
+function get_vdef_resolve($vdef_id, $display, array $seen) {
+	if (isset($seen[$vdef_id])) {
+		cacti_log('ERROR: VDEF ' . (int) $vdef_id . ' includes itself', false);
+
+		return '';
+	}
+
+	$seen[$vdef_id] = true;
+
 	$vdef_items = db_fetch_assoc_prepared('SELECT * FROM vdef_items WHERE vdef_id = ? ORDER BY sequence', array($vdef_id));
 
 	$i = 0; $vdef_string = '';
@@ -55,7 +79,7 @@ function get_vdef($vdef_id, $display = false) {
 
 			if ($vdef_item['type'] == 5) {
 				$current_vdef_id = $vdef_item['value'];
-				$vdef_string .= get_vdef($current_vdef_id, $display);
+				$vdef_string .= get_vdef_resolve($current_vdef_id, $display, $seen);
 			} else {
 				$vdef_string .= get_vdef_item_name($vdef_item['id']);
 			}
