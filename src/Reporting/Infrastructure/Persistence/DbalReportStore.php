@@ -14,6 +14,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\Reporting\Application\Port\ReportStore;
 use Kadupul\Reporting\Domain\ReportChanged;
+use Kadupul\Reporting\Domain\ReportNameTooLong;
 use Kadupul\Reporting\Domain\ReportOperation;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -206,6 +207,10 @@ final readonly class DbalReportStore implements ReportStore
         }
         $copy = array_intersect_key($report, array_flip(self::DUPLICATED));
         $copy['name'] = str_replace('<name>', is_scalar($report['name']) ? (string) $report['name'] : '', $nameFormat);
+        // Strict mode would refuse the row anyway; refusing first rolls back every earlier copy with a clear reason.
+        if (mb_strlen($copy['name']) > ReportNameTooLong::LIMIT) {
+            throw new ReportNameTooLong();
+        }
         // A copy starts disabled and belongs to whoever made it.
         $copy['enabled'] = '';
         $copy['user_id'] = $actorId;

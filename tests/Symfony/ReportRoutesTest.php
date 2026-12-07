@@ -216,6 +216,11 @@ final class ReportRoutesTest extends TestCase
         self::assertSame(422, $this->post($path, ['report' => ['name' => ''] + $this->details('X', $revision)])->getStatusCode());
         self::assertSame(422, $this->post($path, ['report' => ['subject' => str_repeat('s', 65)] + $this->details('X', $revision)])->getStatusCode());
         self::assertSame(422, $this->post($path, ['report' => ['attachment_type' => '99'] + $this->details('X', $revision)])->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => ['name' => str_repeat('n', 100)] + $this->details('X', $revision)])->getStatusCode());
+        foreach (['subject', 'from_name', 'from_email'] as $header) {
+            self::assertSame(422, $this->post($path, ['report' => [$header => "a\r\nBcc: b@example.test"] + $this->details('X', $revision)])->getStatusCode(), $header);
+        }
+        self::assertSame(422, $this->post($path, ['report' => ['bcc' => str_repeat('b', 65536)] + $this->details('X', $revision)])->getStatusCode());
         self::assertSame(422, $this->post($path, ['report' => $this->details('X', $revision) + ['user_id' => '8']])->getStatusCode());
         self::assertSame(400, $this->post($path, ['other' => []])->getStatusCode());
         self::assertSame(400, $this->get($path . '?tab=secrets')->getStatusCode());
@@ -225,6 +230,13 @@ final class ReportRoutesTest extends TestCase
         self::assertSame(303, $saved->getStatusCode());
         self::assertStringStartsWith($path . '?', (string) $saved->headers->get('Location'));
         self::assertSame(['Renamed', 'Renamed'], [$this->column($this->own, 'name'), $this->column($this->own, 'subject')]);
+        // Recipient lists may fill the TEXT column, as legacy stored them.
+        $recipients = implode(',', array_map(static fn(int $n): string => 'person' . $n . '@example.test', range(1, 40)));
+        self::assertGreaterThan(255, strlen($recipients));
+        $long = $this->post($path, ['report' => ['email' => $recipients, 'bcc' => $recipients] + $this->details('Renamed', $this->revision($this->own))]);
+        self::assertSame(303, $long->getStatusCode(), (string) $long->getContent());
+        self::assertSame($recipients, $this->column($this->own, 'bcc'));
+        self::assertSame(303, $this->post($path, ['report' => $this->details('Renamed', $this->revision($this->own))])->getStatusCode());
         // The same form again carries a stale revision.
         $stale = $this->post($path, ['report' => $this->details('Lost', $revision)]);
         self::assertSame(409, $stale->getStatusCode());
@@ -312,6 +324,19 @@ final class ReportRoutesTest extends TestCase
             self::assertStringNotContainsString($name, $page);
         }
         self::assertGreaterThan(0, $graph);
+    }
+
+    public function testADuplicateNameThatWouldNotFitIsRefusedWithoutWriting(): void
+    {
+        $before = $this->snapshot();
+        $refused = $this->post('/reports/user/action/duplicate', ['report_action' => ['selection' => (string) $this->own, 'name_format' => '<name>' . str_repeat('x', 100), '_token' => 'csrf-token']]);
+        self::assertSame(422, $refused->getStatusCode());
+        self::assertStringContainsString('no-store', (string) $refused->headers->get('Cache-Control'));
+        self::assertStringContainsString('This value is too long. It should have 100 characters or less.', (string) $refused->getContent());
+        self::assertSame($before, $this->snapshot());
+
+        $copied = $this->post('/reports/user/action/duplicate', ['report_action' => ['selection' => (string) $this->own, 'name_format' => '<name> (1)', '_token' => 'csrf-token']]);
+        self::assertSame(303, $copied->getStatusCode());
     }
 
     public function testItemOperationsNeedPostAndTheToken(): void

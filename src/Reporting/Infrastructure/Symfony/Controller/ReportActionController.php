@@ -11,16 +11,20 @@ namespace Kadupul\Reporting\Infrastructure\Symfony\Controller;
 
 use Kadupul\Reporting\Application\Port\ReportEngine;
 use Kadupul\Reporting\Application\Port\ReportStore;
+use Kadupul\Reporting\Domain\ReportNameTooLong;
 use Kadupul\Reporting\Domain\ReportOperation;
 use Kadupul\Reporting\Domain\ReportScope;
 use Kadupul\Reporting\Infrastructure\Symfony\Form\ReportActionType;
 use Kadupul\Reporting\Infrastructure\Symfony\ReportGate;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 /**
@@ -32,7 +36,7 @@ final readonly class ReportActionController
     private const int MAX_SELECTION = 1000;
 
     #[Route('/reports/{scope}/action/{operation}', name: 'reporting_report_action', requirements: ['scope' => 'admin|user', 'operation' => 'send|duplicate|enable|disable|delete|own'], methods: ['GET', 'HEAD', 'POST'])]
-    public function __invoke(ReportScope $scope, ReportOperation $operation, Request $request, ReportGate $gate, ReportStore $store, ReportEngine $engine, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls): Response
+    public function __invoke(ReportScope $scope, ReportOperation $operation, Request $request, ReportGate $gate, ReportStore $store, ReportEngine $engine, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $gate->admit($scope);
         if ($actor instanceof Response) {
@@ -65,6 +69,17 @@ final readonly class ReportActionController
                     ]), 200, ReportGate::HEADERS);
                 }
                 $store->apply($operation, $ids, $actor->id, $data['name_format'] ?? '');
+            } catch (ReportNameTooLong) {
+                // The validator's own message, so every locale already translates it.
+                $form->get('name_format')->addError(new FormError($translator->trans((new Length(max: ReportNameTooLong::LIMIT))->maxMessage, ['{{ limit }}' => ReportNameTooLong::LIMIT, '%count%' => ReportNameTooLong::LIMIT], 'validators')));
+                try {
+                    $names = $store->names($ids);
+                } catch (\Throwable) {
+                    return $gate->refuse(502, 'Unable to load this list. Reload before retrying.');
+                }
+                return new Response($request->isMethod('HEAD') ? '' : $twig->render('reporting/action.html.twig', [
+                    'scope' => $scope, 'operation' => $operation, 'names' => $names, 'form' => $form->createView(), 'return' => $list,
+                ]), 422, ReportGate::HEADERS);
             } catch (\Throwable) {
                 return $gate->refuse(502, 'Save outcome is uncertain. Reload before retrying.');
             }

@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 use Doctrine\DBAL\Connection;
 use Kadupul\Reporting\Domain\ReportChanged;
+use Kadupul\Reporting\Domain\ReportNameTooLong;
 use Kadupul\Reporting\Domain\ReportOperation;
 use Kadupul\Reporting\Infrastructure\Persistence\DbalReportStore;
 use PHPUnit\Framework\TestCase;
@@ -123,6 +124,20 @@ class ReportStoreTest extends TestCase
         // duplicate_reports(): the copy is disabled, owned by the actor, and keeps the items.
         self::assertSame(['', 3, 'Ops'], [$row['enabled'], (int) $row['user_id'], $row['subject']]);
         self::assertSame(['one', 'two'], array_column($this->store->items($copy), 'item_text'));
+
+        // A copy whose name would overflow varchar(100) refuses the whole batch before any write.
+        $long = ReportSchema::report($this->database, 7, str_repeat('é', 95));
+        $reports = (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports');
+        try {
+            $this->store->apply(ReportOperation::Duplicate, [$daily, $long], 3, '<name> (copy)');
+            self::fail('A 102-character copy name was accepted.');
+        } catch (ReportNameTooLong) {
+        }
+        self::assertSame($reports, (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports'));
+        // Exactly 100 characters, counted as characters rather than bytes, still fits.
+        $this->store->apply(ReportOperation::Duplicate, [$long], 3, '<name> (2)');
+        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports WHERE name = ?', [str_repeat('é', 95) . ' (2)']));
+        $this->store->apply(ReportOperation::Delete, [$long, (int) $this->database->fetchOne('SELECT MAX(id) FROM reports')], 3, '');
 
         $this->store->apply(ReportOperation::Own, [$daily], 3, '');
         self::assertEquals([$daily => 3, $kept => 9], $this->store->owners([$daily, $kept]));

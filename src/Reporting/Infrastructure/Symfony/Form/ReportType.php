@@ -32,7 +32,15 @@ final class ReportType extends AbstractType
             'attr' => ['maxlength' => $max],
             'constraints' => [new Assert\Length(max: max(1, $max)), ...($required ? [new Assert\NotBlank()] : [])],
         ];
+        // Mail header fields are single lines; a line break would only corrupt the sent message.
+        $line = static fn(string $label, int $max): array => array_merge_recursive($text($label, $max), ['constraints' => [new Assert\Regex(pattern: '/[\r\n]/', match: false)]]);
+        // Recipient lists are TEXT columns (65,535 bytes); the legacy 255-character maxlength was only a browser hint.
+        $list = static fn(string $label, bool $required = false): array => [
+            'label' => $label, 'required' => $required, 'empty_data' => '', 'trim' => false, 'attr' => ['rows' => 5, 'cols' => 60],
+            'constraints' => [new Assert\Length(max: 65535, countUnit: Assert\Length::COUNT_BYTES), ...($required ? [new Assert\NotBlank()] : [])],
+        ];
         $builder
+            // 99, as the legacy form allowed: one short of the varchar(100) column.
             ->add('name', TextType::class, $text('Report Name', 99, true))
             ->add('enabled', CheckboxType::class, ['label' => 'Enable Report', 'required' => false])
             ->add('cformat', CheckboxType::class, ['label' => 'Use Custom Format HTML', 'required' => false])
@@ -47,11 +55,11 @@ final class ReportType extends AbstractType
             ->add('mailtime', TextType::class, $text('Next Timestamp for Sending Mail Report', 20, true))
             ->add('intrvl', ChoiceType::class, ['label' => 'Report Interval'] + LabelledChoices::options([], ReportChoices::INTERVALS))
             ->add('count', IntegerType::class, ['label' => 'Interval Frequency', 'constraints' => [new Assert\NotNull(), new Assert\Range(min: 0, max: 65535)], 'attr' => ['min' => 0, 'max' => 65535]])
-            ->add('subject', TextType::class, $text('Subject', 64))
-            ->add('from_name', TextType::class, $text('From Name', 40))
-            ->add('from_email', TextType::class, $text('From Email Address', 255))
-            ->add('email', TextareaType::class, $text('To Email Address(es)', 255, true) + ['attr' => ['maxlength' => 255, 'rows' => 5, 'cols' => 60]])
-            ->add('bcc', TextareaType::class, $text('BCC Address(es)', 255) + ['attr' => ['maxlength' => 255, 'rows' => 5, 'cols' => 60]])
+            ->add('subject', TextType::class, $line('Subject', 64))
+            ->add('from_name', TextType::class, $line('From Name', 40))
+            ->add('from_email', TextType::class, $line('From Email Address', 255))
+            ->add('email', TextareaType::class, $list('To Email Address(es)', true))
+            ->add('bcc', TextareaType::class, $list('BCC Address(es)'))
             ->add('revision', HiddenType::class, ['required' => false, 'empty_data' => '', 'constraints' => [new Assert\Regex('/\A([0-9a-f]{64})?\z/')]])
             ->add('attachment_type', ChoiceType::class, ['label' => 'Image attach type'] + LabelledChoices::options([], $options['attachment_types']));
     }

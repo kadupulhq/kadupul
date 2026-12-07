@@ -71,6 +71,7 @@ interface ReportStore
      * Applies a bulk action, except Send, to reports the caller has authorized.
      *
      * @param list<int> $ids
+     * @throws \Kadupul\Reporting\Domain\ReportNameTooLong when a duplicate's name would not fit; nothing is written
      */
     public function apply(ReportOperation $operation, array $ids, int $actorId, string $nameFormat): void;
 }
