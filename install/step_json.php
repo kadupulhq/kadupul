@@ -16,6 +16,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 ob_start();
 
+// Refuse a missing or non-string token with 403 before the bootstrap, whose
+// CSRF check redirects a refused non-XHR request instead.
+if (!is_string($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['_csrf_token'] ?? $_POST['__csrf_magic'] ?? null)) {
+	http_response_code(403);
+	exit;
+}
+
 // Prevent redirect to /install/
 define('IN_CACTI_INSTALL', 1);
 chdir(__DIR__ . '/../');

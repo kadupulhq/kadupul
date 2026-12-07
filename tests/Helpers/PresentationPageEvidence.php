@@ -22,7 +22,7 @@ final class PresentationPageEvidence
         $scenarios = require dirname(__DIR__) . '/Fixtures/legacy-form-golden-scenarios.php';
         $goldens = array_map(static fn($name) => 'tests/Golden/forms/pages/' . $name . '.html', array_keys($scenarios['pages']));
         return array_values(array_unique(array_merge(self::measuredSources(), $goldens, array(
-            'composer.json', 'composer.lock', 'tests/composer.json', 'tests/composer.lock', 'config/icons.json',
+            'composer.json', 'composer.lock', 'tests/composer.json', 'tests/composer.lock', 'config/icons.json', 'cli/md5sum.php',
             'include/vendor/composer/installed.json', 'tests/vendor/composer/installed.json',
             'include/runtime.php', 'lib/database.php', 'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
             'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',

@@ -104,7 +104,13 @@ ob_start();
 require $argv[1] . '/graph_realtime.php';
 PHP;
 
-    $registration = child_coverage_registration(__FILE__, 'realtime-controller', $options, array('realtime-state-readback'), array('graph_realtime.php', 'include/csrf.php', 'lib/html_utility.php'), array('include/global_constants.php', 'graph_realtime.php', 'lib/headers_secure.php'));
+    // include/csrf.php only declares functions, so it records executed lines
+    // only when graph_realtime.php reaches its cross-site GET guard.
+    $polling = array('init', 'timespan', 'interval', 'countdown');
+    $guarded = in_array($options['action'], $polling, true)
+        || ($options['action'] !== 'view' && array_intersect_key($options['request'], array_flip(array('ds_step', 'graph_start', 'size', 'graph_nolegend'))) !== array());
+    $hits = $guarded ? array('graph_realtime.php', 'include/csrf.php', 'lib/html_utility.php') : array('graph_realtime.php', 'lib/html_utility.php');
+    $registration = child_coverage_registration(__FILE__, 'realtime-controller', $options, array('realtime-state-readback'), $hits, array('include/global_constants.php', 'graph_realtime.php', 'lib/headers_secure.php'));
     $registration['collectorPrelude'] = 'define("REALTIME_AUTH_TEST_COVERAGE", true);';
     try {
         $process = proc_open(
