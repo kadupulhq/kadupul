@@ -37,6 +37,7 @@ Files are named `NNNN-short-title.md`. Add a row to the index when adding a reco
 | [0009](0009-durable-binding-and-ownership-store.md) | Durable binding and ownership store | Proposed |
 | [0010](0010-symfony-security-authentication.md) | Symfony Security for login and logout | Accepted; request authentication, shared password hasher, local credential/policy coordination, shared complexity/lockout checks and login/logout presentation implemented |
 | [0011](0011-native-alert-evaluation.md) | Native alert evaluation | Proposed |
+| [0012](0012-alert-history-retention.md) | Opt-in alert history retention | Proposed |
 | [0013](0013-boost-run-owned-archives.md) | Boost runs own their archive tables | Accepted |
 
 The design these records support is in [model-driven monitoring](../model-driven-monitoring.md).
