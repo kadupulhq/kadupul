@@ -181,11 +181,21 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertSame(['branch_id'], $check(['tree_id' => 5, 'branch_id' => 8]));
         self::assertSame(['host_id', 'local_graph_id'], $check(['host_id' => 999, 'local_graph_id' => 999]));
 
-        // The Items tab hides the same stored ids: a closed tree and its branch, and a denied device.
+        // The Items tab hides the same stored ids: a closed tree and its branch, a denied
+        // device, a denied graph template and a graph outside the default-deny graph policy.
+        $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
+        // Graph method 2 allows a graph that is allowed itself, or whose device and template both are:
+        // graph 30 uses the denied template. Legacy also shows a template or device that has a visible
+        // graph, so graph 31 uses the open template.
+        $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10)');
+        $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open graph', 'Open graph')");
+        // Templates are default-allow with 20 as the exception; graphs are default-deny with 31 as the exception.
+        $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
         $item = $this->database->prepare("INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, site_id, host_template_id, host_id, graph_template_id, local_graph_id, timespan, align, item_text, font_size, sequence)
-            VALUES (1, ?, ?, ?, '', '', -1, -1, ?, -1, 0, 7, 1, '', 10, 2)");
+            VALUES (1, ?, ?, ?, '', '', -1, -1, ?, ?, ?, 7, 1, '', 10, 2)");
         $ids = [];
-        foreach ([[3, 6, 8, -1], [3, 5, 7, -1], [5, 0, 0, 11], [5, 0, 0, 10]] as $row) {
+        foreach ([[3, 6, 8, -1, -1, 0], [3, 5, 7, -1, -1, 0], [5, 0, 0, 11, -1, 0], [5, 0, 0, 10, -1, 0],
+            [5, 0, 0, 10, 20, 0], [5, 0, 0, 10, 21, 0], [1, 0, 0, -1, -1, 30], [1, 0, 0, -1, -1, 31]] as $row) {
             self::assertTrue($item->execute($row));
             $ids[] = (int) $this->database->lastInsertId();
         }
@@ -194,7 +204,11 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertSame([], $hidden[$ids[1]]);
         self::assertSame(['host_id'], $hidden[$ids[2]]);
         self::assertSame([], $hidden[$ids[3]]);
-        self::assertCount(5, $hidden);
+        self::assertSame(['graph_template_id'], $hidden[$ids[4]]);
+        self::assertSame([], $hidden[$ids[5]]);
+        self::assertSame(['local_graph_id'], $hidden[$ids[6]]);
+        self::assertSame([], $hidden[$ids[7]]);
+        self::assertCount(9, $hidden);
         self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]));
     }
 
