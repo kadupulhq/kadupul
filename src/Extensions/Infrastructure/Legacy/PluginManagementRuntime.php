@@ -155,7 +155,7 @@ final class PluginManagementRuntime
      * Runs one plugins.php mode with the checks and lib/plugins.php call that
      * mode made, and reports what it changed instead of redirecting.
      *
-     * @return array{outcome: string, status: int|null, show_installed: bool, messages: list<array{level: int, text: string}>}
+     * @return array{outcome: string, plugin_status: int|null, show_installed: bool, messages: list<array{level: int, text: string}>}
      */
     public function apply(string $action, string $directory): array
     {
@@ -181,11 +181,14 @@ final class PluginManagementRuntime
                     \raise_message('dependency_check', ucfirst(trim(self::text($blocker))), 3);
                     $outcome = 'refused';
                 } else {
-                    if (!defined('IN_PLUGIN_INSTALL')) {
-                        define('IN_PLUGIN_INSTALL', 1);
-                    }
+                    // api_plugin_install() defines IN_CACTI_INSTALL and
+                    // IN_PLUGIN_INSTALL itself; plugins.php defined the latter
+                    // only afterwards.
                     \api_plugin_install($directory);
                 }
+            }
+            if (!defined('IN_PLUGIN_INSTALL')) {
+                define('IN_PLUGIN_INSTALL', 1);
             }
             $showInstalled = self::number($session['sess_plugins_state'] ?? '-99') >= 0;
         } elseif (!$recorded) {
@@ -237,7 +240,8 @@ final class PluginManagementRuntime
 
         return [
             'outcome' => $outcome,
-            'status' => is_int($status) || (is_string($status) && is_numeric($status)) ? (int) $status : null,
+            // The handoff envelope owns 'status'.
+            'plugin_status' => is_int($status) || (is_string($status) && is_numeric($status)) ? (int) $status : null,
             'show_installed' => $showInstalled,
             'messages' => $messages,
         ];

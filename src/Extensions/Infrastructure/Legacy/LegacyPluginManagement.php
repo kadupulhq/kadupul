@@ -75,7 +75,7 @@ final readonly class LegacyPluginManagement implements PluginManagement
         ], $administrator->id, 120, false, BrowserWorkerMode::Mutation);
 
         $outcome = $result['outcome'] ?? null;
-        $status = $result['status'] ?? null;
+        $status = $result['plugin_status'] ?? null;
         $showInstalled = $result['show_installed'] ?? null;
         $messages = $result['messages'] ?? null;
         if (!in_array($outcome, PluginActionResult::OUTCOMES, true) || ($status !== null && !is_int($status))

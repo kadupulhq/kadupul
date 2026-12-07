@@ -54,7 +54,7 @@ final readonly class LegacyPluginController
             return new RedirectResponse($urls->generate('extensions_plugin_uninstall', ['plugin' => $directory->value]), 302, PluginManagementGate::HEADERS);
         }
         if ($action !== null || in_array($mode, ['installold', 'uninstallold'], true)) {
-            // plugins.php refused a plugin change that was not a POST.
+            // plugins.php answered 405 to a plugin change that was not a POST.
             return new Response('', 405, PluginManagementGate::HEADERS + ['Allow' => 'POST']);
         }
         // Any other mode, including check, only showed the list.
