@@ -89,10 +89,17 @@ final readonly class DbalDataQueryTemplateStore implements DataQueryTemplateStor
             $this->lockQueries($ids, $revisions);
             // A locking read takes next-key locks on graph_local.snmp_query_id, so a graph
             // created from these queries waits for this transaction instead of racing it.
-            if (array_sum($this->graphCounts($ids, $this->shareLock())) > 0) {
+            $associations = 'SELECT id FROM snmp_query_graph WHERE snmp_query_id IN (?)';
+            // A graph can also reference one of the associations deleted below through
+            // graph_local.snmp_query_graph_id; that would leave it pointing at nothing.
+            if (array_sum($this->graphCounts($ids, $this->shareLock())) > 0
+                || $this->database->fetchOne(
+                    "SELECT id FROM graph_local WHERE snmp_query_graph_id IN ($associations) LIMIT 1" . $this->shareLock(),
+                    [$ids],
+                    [ArrayParameterType::INTEGER]
+                ) !== false) {
                 throw new \InvalidArgumentException(self::IN_USE);
             }
-            $associations = 'SELECT id FROM snmp_query_graph WHERE snmp_query_id IN (?)';
             foreach (['snmp_query_graph_rrd', 'snmp_query_graph_rrd_sv', 'snmp_query_graph_sv'] as $table) {
                 $this->database->executeStatement("DELETE FROM $table WHERE snmp_query_graph_id IN ($associations)", [$ids], [ArrayParameterType::INTEGER]);
             }
@@ -222,7 +229,7 @@ final readonly class DbalDataQueryTemplateStore implements DataQueryTemplateStor
             $retarget = $stored->graphTemplateId !== $change->graphTemplateId;
             if ($retarget) {
                 // Graphs keep the association's ID, so a used association keeps its graph template.
-                if ($this->graphsUsing($graphId) > 0) {
+                if ($this->referenced($graphId)) {
                     throw new \InvalidArgumentException(self::GRAPH_IN_USE);
                 }
                 if ($change->mappings !== []) {
@@ -249,7 +256,7 @@ final readonly class DbalDataQueryTemplateStore implements DataQueryTemplateStor
         $this->writes->run($actorId, 'graph_delete', $queryId . ':' . $graphId, function () use ($queryId, $graphId, $revision): void {
             $this->lockQuery($queryId);
             $this->lockGraph($queryId, $graphId, $revision);
-            if ($this->graphsUsing($graphId) > 0) {
+            if ($this->referenced($graphId)) {
                 throw new \InvalidArgumentException(self::GRAPH_IN_USE);
             }
             foreach (['snmp_query_graph_rrd', 'snmp_query_graph_rrd_sv', 'snmp_query_graph_sv'] as $table) {
@@ -330,25 +337,41 @@ final readonly class DbalDataQueryTemplateStore implements DataQueryTemplateStor
         if ($templates === []) {
             throw new \InvalidArgumentException(self::NO_DATA_TEMPLATES);
         }
-        $expected = [];
+        $offered = [];
         foreach ($templates as $template) {
             foreach ($template['sources'] as $source) {
-                $expected[$template['id'] . ':' . $source['id']] = $source['name'];
+                $offered[$template['id'] . ':' . $source['id']] = $source['name'];
             }
         }
         $given = [];
         foreach ($change->mappings as $mapping) {
             $key = $mapping->dataTemplateId . ':' . $mapping->dataSourceId;
-            if (!isset($expected[$key]) || isset($given[$key])) {
+            if (!isset($offered[$key]) || isset($given[$key])) {
                 throw new \InvalidArgumentException(self::STALE);
             }
             $given[$key] = true;
         }
-        foreach ($expected as $key => $name) {
+        // Only the data sources the graph template draws must be mapped, as
+        // api_data_query_errors() required; the others may stay unmapped.
+        foreach ($this->database->fetchAllAssociative('SELECT DISTINCT r.data_template_id, r.id FROM data_template_rrd r
+            INNER JOIN graph_templates_item gti ON gti.task_item_id = r.id
+            WHERE r.local_data_id = 0 AND gti.local_graph_id = 0 AND gti.graph_template_id = ? ORDER BY r.data_template_id, r.id', [$change->graphTemplateId]) as $row) {
+            $key = self::int($row['data_template_id']) . ':' . self::int($row['id']);
             if (!isset($given[$key])) {
-                throw new DataQueryMappingRequired(self::UNMAPPED, $name);
+                throw new DataQueryMappingRequired(self::UNMAPPED, $offered[$key] ?? '');
             }
         }
+    }
+
+    /**
+     * Whether any graph references the association, read with a share lock so
+     * a graph being created from it waits for this transaction instead of
+     * racing it. Stricter than graphsUsing(), which counts for display only
+     * the graphs that still share the association's graph template.
+     */
+    private function referenced(int $graphId): bool
+    {
+        return $this->database->fetchOne('SELECT id FROM graph_local WHERE snmp_query_graph_id = ? LIMIT 1' . $this->shareLock(), [$graphId]) !== false;
     }
 
     private function graph(int $queryId, int $graphId, string $lock): ?DataQueryGraph

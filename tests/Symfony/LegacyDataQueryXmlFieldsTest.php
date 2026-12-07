@@ -9,56 +9,95 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use Kadupul\Graphing\Application\Port\DataQueryXmlFields;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyDataQueryXmlFields;
-use Kadupul\Platform\Contract\LegacyWorkerRunner;
+use Kadupul\Kernel;
+use Kadupul\Platform\Contract\DatabaseConnection;
 use PHPUnit\Framework\TestCase;
 
-/** The XML output columns come from the worker's protocol line, and any malformed answer is an error, not a missing file. */
+/** The handoff to bin/legacy-data-query-fields.php, with a stub worker in a temporary project directory. */
 final class LegacyDataQueryXmlFieldsTest extends TestCase
 {
-    /** @var array<string, mixed> */
-    private array $run = [];
-    /** @var list<array{string, string, array<string, mixed>, ?float}> */
-    private array $calls = [];
+    private string $directory = '';
+
+    protected function setUp(): void
+    {
+        $this->directory = sys_get_temp_dir() . '/kadupul-dq-fields-' . bin2hex(random_bytes(6));
+        mkdir($this->directory . '/bin', 0o700, true);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (glob($this->directory . '/bin/*') ?: [] as $file) {
+            unlink($file);
+        }
+        rmdir($this->directory . '/bin');
+        rmdir($this->directory);
+    }
 
     public function testFoundAndMissingFilesAreReported(): void
     {
-        $fields = $this->fields();
-        $this->run = ['ok' => true, 'result' => ['status' => 'ok', 'result' => ['xml' => 'found', 'fields' => ['ifIndex' => 'ifIndex (Index)', '7' => '7 (Numeric)']]]];
-        self::assertSame(['ifIndex' => 'ifIndex (Index)', '7' => '7 (Numeric)'], $fields->outputs(7));
-        self::assertSame([['legacy-data-query-fields.php', LegacyDataQueryXmlFields::MARKER, ['snmp_query_id' => 7], 30.0]], $this->calls);
-        $this->run = ['ok' => true, 'result' => ['status' => 'ok', 'result' => ['xml' => 'missing', 'fields' => []]]];
-        self::assertNull($fields->outputs(7));
+        $this->worker('echo "legacy output\n", "' . LegacyDataQueryXmlFields::MARKER . '=", json_encode(["status" => "ok", "result" => ["xml" => "found",'
+            . ' "fields" => ["ifIndex" => "ifIndex (Index)", "7" => "id " . $c["snmp_query_id"]]]]), PHP_EOL;');
+        self::assertSame(['ifIndex' => 'ifIndex (Index)', '7' => 'id 7'], $this->fields(PHP_BINARY)->outputs(7));
+        $this->worker('echo "' . LegacyDataQueryXmlFields::MARKER . '=", json_encode(["status" => "ok", "result" => ["xml" => "missing", "fields" => []]]), PHP_EOL;');
+        self::assertNull($this->fields(PHP_BINARY)->outputs(7));
     }
 
-    public function testMalformedAnswersFail(): void
+    public function testMalformedOrFailedAnswersFail(): void
     {
-        $fields = $this->fields();
+        $answer = static fn(array $value): string => 'echo "' . LegacyDataQueryXmlFields::MARKER . '=", ' . var_export(json_encode($value, JSON_THROW_ON_ERROR), true) . ', PHP_EOL;';
         foreach ([
-            ['ok' => false, 'result' => ['status' => 'ok', 'result' => ['xml' => 'found', 'fields' => []]]],
-            ['ok' => true, 'result' => ['status' => 'failed', 'result' => []]],
-            ['ok' => true, 'result' => ['status' => 'ok', 'result' => ['xml' => 'maybe', 'fields' => []]]],
-            ['ok' => true, 'result' => ['status' => 'ok', 'result' => ['xml' => 'found']]],
-            ['ok' => true, 'result' => ['status' => 'ok', 'result' => ['xml' => 'found', 'fields' => ['a' => ['b']]]]],
-            ['ok' => true, 'result' => []],
-        ] as $run) {
-            $this->run = $run;
+            'nothing' => 'echo "no marker\n";',
+            'broken' => 'echo "' . LegacyDataQueryXmlFields::MARKER . '=broken\n";',
+            'exit' => $answer(['status' => 'ok', 'result' => ['xml' => 'found', 'fields' => []]]) . ' exit(1);',
+            'failed' => $answer(['status' => 'failed', 'result' => []]),
+            'maybe' => $answer(['status' => 'ok', 'result' => ['xml' => 'maybe', 'fields' => []]]),
+            'no fields' => $answer(['status' => 'ok', 'result' => ['xml' => 'found']]),
+            'nested' => $answer(['status' => 'ok', 'result' => ['xml' => 'found', 'fields' => ['a' => ['b']]]]),
+        ] as $case => $body) {
+            $this->worker($body);
             try {
-                $fields->outputs(7);
-                self::fail('A malformed worker answer was accepted: ' . json_encode($run, JSON_THROW_ON_ERROR));
+                $this->fields(PHP_BINARY)->outputs(7);
+                self::fail('A malformed worker answer was accepted: ' . $case);
             } catch (\RuntimeException $error) {
-                self::assertSame('The data query XML file could not be read.', $error->getMessage());
+                self::assertSame('The data query XML file could not be read.', $error->getMessage(), $case);
             }
         }
     }
 
-    private function fields(): LegacyDataQueryXmlFields
+    public function testTheWorkerRunsUnderTheConfiguredOrDefaultInterpreter(): void
     {
-        $runner = $this->createMock(LegacyWorkerRunner::class);
-        $runner->method('run')->willReturnCallback(function (string $script, string $marker, array $command, ?float $timeout): array {
-            $this->calls[] = [$script, $marker, $command, $timeout];
-            return $this->run + ['output' => '', 'errors' => ''];
-        });
-        return new LegacyDataQueryXmlFields($runner);
+        // The stub answers with the interpreter that ran it.
+        $this->worker('echo "' . LegacyDataQueryXmlFields::MARKER . '=", json_encode(["status" => "ok", "result" => ["xml" => "found", "fields" => [PHP_BINARY => "x"]]]), PHP_EOL;');
+        foreach ([' ' . PHP_BINARY . ' ' => PHP_BINARY, '' => PHP_BINDIR . '/php'] as $configured => $expected) {
+            self::assertSame([realpath($expected)], array_map('realpath', array_keys((array) $this->fields($configured)->outputs(9))));
+        }
+    }
+
+    public function testTheContainerWiresTheAdapter(): void
+    {
+        $kernel = new Kernel('test', true);
+        $kernel->boot();
+        try {
+            self::assertInstanceOf(LegacyDataQueryXmlFields::class, $kernel->getContainer()->get('test.service_container')->get(DataQueryXmlFields::class));
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
+    private function worker(string $body): void
+    {
+        file_put_contents($this->directory . '/bin/legacy-data-query-fields.php', '<?php $c = json_decode(stream_get_contents(STDIN), true); ' . $body);
+    }
+
+    private function fields(string $configured): LegacyDataQueryXmlFields
+    {
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+        $pdo->prepare('INSERT INTO settings VALUES (?, ?)')->execute(['path_php_binary', $configured]);
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        return new LegacyDataQueryXmlFields($database, $this->directory);
     }
 }

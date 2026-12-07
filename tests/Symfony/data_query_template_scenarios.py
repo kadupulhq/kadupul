@@ -50,8 +50,8 @@ def verify_data_query_templates(harness, session, user_id, check):
         check(fetch('/data_queries.php', {'action': 'actions'}, client=anonymous)[0] == 401, 'data query anonymous legacy post refused')
 
         status, body, url = fetch(f'/data_queries.php?action=edit&id={source}')
-        check(status == 200 and urlsplit(url).path == f'{BASE}/{source}/graphs' and 'Successfully located XML file' in body,
-              'legacy data_queries.php edit forwards to the associations page with the XML file located')
+        check(status == 200 and urlsplit(url).path == f'{BASE}/{source}/graphs', 'legacy data_queries.php edit forwards to the associations page')
+        check('Successfully located XML file' in body, 'the associations page locates the XML file through the worker')
         status, _, url = fetch('/data_queries.php?header=false')
         check(status == 200 and urlsplit(url).path == BASE, 'legacy data_queries.php list forwards to the Symfony list')
         before = children(source)
@@ -76,17 +76,17 @@ def verify_data_query_templates(harness, session, user_id, check):
         graph = int(scalar(f'SELECT MIN(id) FROM snmp_query_graph WHERE snmp_query_id={copy}'))
         edit = f'{BASE}/{copy}/graphs/{graph}/edit'
         fields, body = form(edit, 'data_query_graph')
-        mapped = harness.rows(f"SELECT CONCAT(data_template_id,'_',data_template_rrd_id,'=',snmp_field_name) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} AND snmp_field_name<>''")
+        mapped = harness.rows(f"SELECT JSON_QUOTE(CONCAT(data_template_id,'_',data_template_rrd_id,'=',snmp_field_name)) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} AND snmp_field_name<>''")
         submitted = {k: v for k, v in fields.items() if not k.endswith('[enabled]')}
         for row in mapped:
             key, field = row.split('=', 1)
             submitted[f'data_query_graph[mappings][s{key}][field]'] = field
             submitted[f'data_query_graph[mappings][s{key}][enabled]'] = '1'
-        stored = harness.rows(f"SELECT CONCAT_WS('|', data_template_rrd_id, snmp_field_name) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} ORDER BY 1")
+        stored = harness.rows(f"SELECT JSON_QUOTE(CONCAT_WS('|', data_template_rrd_id, snmp_field_name)) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} ORDER BY 1")
         status, _, url = fetch(edit, submitted | {'data_query_graph[name]': 'Scenario association'})
         check(status == 200 and urlsplit(url).path == edit
               and scalar(f'SELECT name FROM snmp_query_graph WHERE id={graph}') == 'Scenario association'
-              and harness.rows(f"SELECT CONCAT_WS('|', data_template_rrd_id, snmp_field_name) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} ORDER BY 1") == stored,
+              and harness.rows(f"SELECT JSON_QUOTE(CONCAT_WS('|', data_template_rrd_id, snmp_field_name)) FROM snmp_query_graph_rrd WHERE snmp_query_graph_id={graph} ORDER BY 1") == stored,
               'an association save keeps its mapped data sources')
         status, _, _ = fetch(edit, submitted | {'data_query_graph[revision]': 'stale'})
         check(status == 409, 'a stale association form is refused')
@@ -95,7 +95,7 @@ def verify_data_query_templates(harness, session, user_id, check):
         fields, _ = form(edit, 'suggestion_graph')
         for text in ('scenario first', 'scenario second'):
             fetch(f'{BASE}/{copy}/graphs/{graph}/suggestions/graph/0/new', fields | {'suggestion_graph[field]': 'scenario_field', 'suggestion_graph[text]': text})
-        order = lambda: harness.rows(f"SELECT text FROM snmp_query_graph_sv WHERE snmp_query_graph_id={graph} AND field_name='scenario_field' ORDER BY sequence")
+        order = lambda: harness.rows(f"SELECT JSON_QUOTE(text) FROM snmp_query_graph_sv WHERE snmp_query_graph_id={graph} AND field_name='scenario_field' ORDER BY sequence")
         check(order() == ['scenario first', 'scenario second'], 'suggested values are added at the end of their field')
         token = Inputs()
         token.feed(fetch(edit)[1])

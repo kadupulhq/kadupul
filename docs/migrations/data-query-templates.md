@@ -37,7 +37,8 @@ revision per data query; a query that changed since the confirmation page was
 rendered refuses the whole selection with 409, and nothing is written. The
 association form carries its revision as well. The output columns of the XML
 file come from `bin/legacy-data-query-fields.php`, which runs the unchanged
-`get_data_query_array()` in a worker. That function owns the `<path_cacti>`
+`get_data_query_array()` in a worker started with the `path_php_binary`
+interpreter, since `PHP_BINARY` names the web server in a request. That function owns the `<path_cacti>`
 substitution and the `resource/` containment, so a path it refuses reads as a
 missing file and the editor offers no columns. The settings editor and its
 worker are unchanged.
@@ -67,6 +68,10 @@ AJAX fragments. `data_queries.php` had no plugin hooks.
 - Deleting a data query that a graph uses is refused on the server, for the
   whole selection. Legacy only disabled the list checkbox. The checkbox is now
   enabled, so a used query can still be duplicated.
+- A data query is also refused when a graph references one of its
+  associations, and an association when any graph references it, whatever
+  graph template that graph has. These checks take share locks, so a graph
+  being created at the same time waits for the delete.
 - Deleting a data query also removes the suggested values of its associations,
   which `data_query_remove()` left behind.
 - Duplicating a data query also updates `poller_replicate_snmp_query_crc`, so
@@ -86,7 +91,7 @@ AJAX fragments. `data_queries.php` had no plugin hooks.
 
 ## Verification
 
-- `DataQueryTemplateStoreTest` (10 cases, 70 assertions, SQLite) covers delete
+- `DataQueryTemplateStoreTest` (10 cases, 76 assertions, SQLite) covers delete
   with every child table, refusal of used and missing queries, stale revisions,
   duplicate with children and name formats, association create, retarget and
   in-use refusal, mapping replacement, suggested value add, move and delete,
@@ -95,7 +100,7 @@ AJAX fragments. `data_queries.php` had no plugin hooks.
   403 before any read, selection validation, escaping, CSRF and extra-field
   refusal, outcome mapping, association save and delete, suggested values, the
   legacy redirects and the 400, 405 and 409 legacy answers.
-- `LegacyDataQueryXmlFieldsTest` (2 cases) checks the worker handoff.
+- `LegacyDataQueryXmlFieldsTest` (4 cases) checks the worker handoff, the interpreter choice and the container wiring.
   `DataQueryFieldsWorkerNativeTest` (3 cases, MariaDB) runs the real worker with
   the `include/global.php` bootstrap for found, missing and outside-`resource`
   paths and malformed commands, and runs in the database contracts job.
@@ -121,3 +126,20 @@ every request, and a form posted to the old page during deployment gets 409.
 Reverting restores the PHP page. Rows written through either path use the same
 tables. Application rollback does not undo a delete or duplicate already made.
 LTS is unchanged.
+
+## Final diff review
+
+An independent review compared the routes with the legacy page and
+`lib/data_query.php`. It found that saving an association required every data
+source of each data template to be mapped, while `api_data_query_errors()`
+required only the sources the graph template draws; the store now uses the
+legacy rule and a regression saves a template with an unused source. It found
+that the association in-use check read without a lock; deletion and retargeting
+now take a share lock on the referencing graphs, and deleting a data query also
+checks graphs that reference its associations. Regressions for both fail against
+the previous store. The installed-app scenario then found that the XML column
+worker started `PHP_BINARY`, which is the web server under Apache; it now uses
+the configured interpreter, and a test checks the container wiring. An existing
+association whose graph template no longer qualifies still cannot be saved
+unchanged, which matches the legacy form, whose drop-down applied the same
+filter.

@@ -42,7 +42,7 @@ final class DataQueryGraphType extends AbstractType
                 'choice_label' => static fn(int|string $id): string => $templates[$id] ?? '',
                 'choice_translation_domain' => false,
                 'placeholder' => 'Choose a Graph Template',
-                'constraints' => [new NotBlank(message: 'Choose a Graph Template.')],
+                'constraints' => [new NotBlank()],
             ])
             ->add('name', TextType::class, [
                 'label' => 'Name',

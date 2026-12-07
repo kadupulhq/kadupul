@@ -202,7 +202,8 @@ final class DataQueryTemplateStoreTest extends TestCase
         self::assertSame(['3', 'Traffic', '10'], array_map('strval', array_values((array) $this->database->fetchAssociative('SELECT snmp_query_id, name, graph_template_id FROM snmp_query_graph WHERE id = ?', [$id]))));
         $graph = $this->store->findGraph(3, $id);
         self::assertNotNull($graph);
-        // Every data source of the template must be mapped.
+        // Every data source the graph template draws must be mapped; a data source it does not draw may stay unmapped.
+        $this->database->executeStatement("INSERT INTO data_template_rrd VALUES (202, 20, 0, 'traffic_unused')");
         try {
             $this->store->saveGraph(7, 3, $id, new DataQueryGraphChange('Traffic', 10, [new DataQueryMapping(20, 200, 'ifInOctets')]), $graph->revision);
             self::fail('A partly mapped association was saved.');
@@ -212,6 +213,10 @@ final class DataQueryTemplateStoreTest extends TestCase
         $mappings = [new DataQueryMapping(20, 200, 'ifHCInOctets'), new DataQueryMapping(20, 201, 'ifHCOutOctets')];
         self::assertSame($id, $this->store->saveGraph(7, 3, $id, new DataQueryGraphChange('Traffic 64', 10, $mappings), $graph->revision));
         self::assertSame(['ifHCInOctets', 'ifHCOutOctets'], $this->column('SELECT snmp_field_name FROM snmp_query_graph_rrd WHERE snmp_query_graph_id = ' . $id . ' ORDER BY data_template_rrd_id'));
+        $optional = [...$mappings, new DataQueryMapping(20, 202, 'ifSpeed')];
+        self::assertSame($id, $this->store->saveGraph(7, 3, $id, new DataQueryGraphChange('Traffic 64', 10, $optional), (string) $this->store->findGraph(3, $id)?->revision));
+        self::assertSame(['ifHCInOctets', 'ifHCOutOctets', 'ifSpeed'], $this->column('SELECT snmp_field_name FROM snmp_query_graph_rrd WHERE snmp_query_graph_id = ' . $id . ' ORDER BY data_template_rrd_id'));
+        $this->store->saveGraph(7, 3, $id, new DataQueryGraphChange('Traffic 64', 10, $mappings), (string) $this->store->findGraph(3, $id)?->revision);
         // The old revision is stale now, and a data source of another template is refused.
         foreach ([[$graph->revision, $mappings], [$this->store->findGraph(3, $id)?->revision, [...$mappings, new DataQueryMapping(21, 210, 'load')]]] as [$revision, $given]) {
             try {
@@ -245,6 +250,24 @@ final class DataQueryTemplateStoreTest extends TestCase
             }
         }
         self::assertSame('10', (string) $this->database->fetchOne('SELECT graph_template_id FROM snmp_query_graph WHERE id = 5'));
+        // Any graph that references the association blocks its removal, even one whose own template differs.
+        $graph = $this->store->findGraph(2, 6);
+        self::assertNotNull($graph);
+        $this->database->executeStatement('INSERT INTO graph_local VALUES (41, 13, 0, 6)');
+        try {
+            $this->store->deleteGraph(7, 2, 6, $graph->revision);
+            self::fail('A referenced association was deleted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame(DataQueryTemplateStore::GRAPH_IN_USE, $error->getMessage());
+        }
+        // Deleting the data query would delete that association too, so it is refused as well.
+        try {
+            $this->store->deleteQueries(7, [2], $this->revisions([2]));
+            self::fail('A data query whose association a graph references was deleted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame(DataQueryTemplateStore::IN_USE, $error->getMessage());
+        }
+        self::assertSame('1', (string) $this->database->fetchOne('SELECT COUNT(*) FROM snmp_query_graph WHERE id = 6'));
     }
 
     public function testRetargetingDropsMappingsAndSuggestedValuesAndDeleteRemovesChildren(): void
