@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "ገጹ ሊጫን አልቻለም። እንደገና ከመሞከርዎ በፊት ዳግም ይጫኑ።"
 "Page is not defined.  Therefore, it cannot be displayed.": "ገጹ አልተገለጸም። ስለዚህ ሊታይ አይችልም።"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ውጫዊ አገናኝ መታወቂያ '%id%' ርዕስ '%title%' ያለው ልክ ያልሆነ URL ለማስገባት ሞክሯል እና ታግዷል!"
+"The file '%file%' does not exist!!": "ፋይሉ '%file%' የለም!!"

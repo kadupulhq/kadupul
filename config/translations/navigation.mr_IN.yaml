@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "पृष्ठ लोड करता आले नाही. पुन्हा प्रयत्न करण्यापूर्वी रीलोड करा."
 "Page is not defined.  Therefore, it cannot be displayed.": "पृष्ठ परिभाषित केलेले नाही. त्यामुळे ते प्रदर्शित केले जाऊ शकत नाही."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "बाह्य लिंक ID '%id%' (शीर्षक '%title%') ने अवैध URL इंजेक्ट करण्याचा प्रयत्न केला आणि ती अवरोधित केली गेली!"
+"The file '%file%' does not exist!!": "'%file%' फाइल अस्तित्वात नाही!!"

@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Az oldal nem tölthető be. Újbóli próbálkozás előtt töltse be újra."
 "Page is not defined.  Therefore, it cannot be displayed.": "Az oldal nincs definiálva.  Ezért nem jeleníthető meg."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "A(z) '%id%' azonosítójú külső hivatkozás a(z) '%title%' címmel érvénytelen URL beszúrását kísérelte meg, és le lett tiltva!"
+"The file '%file%' does not exist!!": "A(z) '%file%' fájl nem létezik!!"

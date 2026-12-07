@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "페이지를 불러올 수 없습니다. 다시 시도하기 전에 새로 고치십시오."
 "Page is not defined.  Therefore, it cannot be displayed.": "페이지가 정의되지 않았습니다. 따라서 표시 할 수 없습니다."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "외부 링크 ID '%id%'(제목: '%title%')이(가) 잘못된 URL 주입을 시도하여 차단되었습니다!"
+"The file '%file%' does not exist!!": "'%file%' 파일이 존재하지 않습니다!!"

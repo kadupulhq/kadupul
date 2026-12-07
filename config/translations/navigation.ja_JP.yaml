@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "ページを読み込めませんでした。再試行する前に再読み込みしてください。"
 "Page is not defined.  Therefore, it cannot be displayed.": "ページが定義されていません。そのため、表示できません。"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "外部リンク ID '%id%'（タイトル '%title%'）が無効な URL を挿入しようとしたためブロックされました！"
+"The file '%file%' does not exist!!": "ファイル '%file%' は存在しません!!"

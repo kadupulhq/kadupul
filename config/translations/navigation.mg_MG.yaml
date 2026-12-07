@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Tsy azo nalaina ny pejy. Avereno alaina alohan'ny hanandramana indray."
 "Page is not defined.  Therefore, it cannot be displayed.": "Tsy voafaritra ny pejy. Noho izany, tsy azo aseho izy io."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ny ID Rohy ivelany '%id%' miaraka amin'ny Lohateny '%title%' dia nanandrana nampiditra URL tsy manan-kery ka nosakanana!"
+"The file '%file%' does not exist!!": "Tsy misy ny rakitra '%file%'!!"

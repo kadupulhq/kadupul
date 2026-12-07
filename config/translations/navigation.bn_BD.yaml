@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "পৃষ্ঠাটি লোড করা যায়নি। আবার চেষ্টা করার আগে রিলোড করুন।"
 "Page is not defined.  Therefore, it cannot be displayed.": "পৃষ্ঠাটি নির্ধারিত নয়। তাই এটি প্রদর্শন করা যাবে না।"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "বাহ্যিক লিংক আইডি '%id%' ('%title%' শিরোনামসহ) একটি অবৈধ URL ইনজেক্ট করার চেষ্টা করেছিল এবং ব্লক করা হয়েছে!"
+"The file '%file%' does not exist!!": "'%file%' ফাইলটি বিদ্যমান নেই!!"

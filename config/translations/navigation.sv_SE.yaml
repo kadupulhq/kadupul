@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Sidan kunde inte läsas in. Läs in igen innan du försöker på nytt."
 "Page is not defined.  Therefore, it cannot be displayed.": "Sidan är inte definierad.  Därför kan den inte visas."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externt länk-ID '%id%' med titeln '%title%' försökte injicera en ogiltig URL och blockerades!"
+"The file '%file%' does not exist!!": "Filen '%file%' finns inte!!"

@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "పేజీని లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించే ముందు రీలోడ్ చేయండి."
 "Page is not defined.  Therefore, it cannot be displayed.": "పేజీ నిర్వచించబడలేదు. అందువల్ల, దాన్ని ప్రదర్శించలేరు."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "బాహ్య లింక్ ID '%id%' (శీర్షిక: '%title%') చెల్లని URL ను ఇంజెక్ట్ చేయడానికి ప్రయత్నించింది మరియు బ్లాక్ చేయబడింది!"
+"The file '%file%' does not exist!!": "'%file%' ఫైల్ ఉనికిలో లేదు!!"

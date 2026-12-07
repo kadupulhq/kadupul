@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Hindi ma-load ang pahina. Mag-reload bago subukang muli."
 "Page is not defined.  Therefore, it cannot be displayed.": "Hindi nakatakda ang Pahina.  Samakatuwid, hindi ito maipapakita."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Sinubukan ng External Link ID '%id%' na may Pamagat na '%title%' na magpasok ng di-wastong URL at hinarang ito!"
+"The file '%file%' does not exist!!": "Hindi umiiral ang file na '%file%'!!"

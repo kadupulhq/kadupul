@@ -82,3 +82,4 @@ Disabled: Onemogućeno
 "The page could not be loaded. Reload before retrying.": "Stranicu nije moguće učitati. Ponovo učitajte prije novog pokušaja."
 "Page is not defined.  Therefore, it cannot be displayed.": "Stranica nije definisana.  Stoga se ne može prikazati."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Vanjski link ID '%id%' s naslovom '%title%' pokušao je ubaciti neispravan URL i blokiran je!"
+"The file '%file%' does not exist!!": "Datoteka '%file%' ne postoji!!"

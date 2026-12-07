@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Lehte ei saanud laadida. Laadige uuesti enne uut katset."
 "Page is not defined.  Therefore, it cannot be displayed.": "Lehte pole määratud.  Seetõttu ei saa seda kuvada."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Välise lingi ID '%id%' pealkirjaga '%title%' üritas lisada kehtetu URL-i ja blokeeriti!"
+"The file '%file%' does not exist!!": "Faili '%file%' ei ole olemas!!"

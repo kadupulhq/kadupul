@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Halaman tidak dapat dimuat. Muat ulang sebelum mencoba lagi."
 "Page is not defined.  Therefore, it cannot be displayed.": "Halaman tidak didefinisikan.  Oleh karena itu, tidak dapat ditampilkan."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID Tautan Eksternal '%id%' dengan Judul '%title%' mencoba menyuntikkan URL yang tidak valid dan diblokir!"
+"The file '%file%' does not exist!!": "Berkas '%file%' tidak ada!!"

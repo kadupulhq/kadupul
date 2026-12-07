@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "无法加载页面。请重新加载后再试。"
 "Page is not defined.  Therefore, it cannot be displayed.": "页面未定义。因此，它无法显示。"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "外部链接 ID '%id%'（标题为 '%title%'）尝试注入无效 URL 并已被阻止！"
+"The file '%file%' does not exist!!": "文件 '%file%' 不存在!!"

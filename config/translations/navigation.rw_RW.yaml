@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Paji ntiyashoboye gufunguka. Ongera uyifungure mbere yo kongera kugerageza."
 "Page is not defined.  Therefore, it cannot be displayed.": "Ipaji ntiyagenwe. Kubw'ibyo, ntishobora kugaragazwa."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ID y'Ihuza ryo hanze '%id%' ifite umutwe '%title%' yagerageje kwinjiza URL itemewe kandi yahagaritswe!"
+"The file '%file%' does not exist!!": "Dosiye '%file%' ntibaho!!"

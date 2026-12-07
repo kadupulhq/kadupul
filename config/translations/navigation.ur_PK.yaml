@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "صفحہ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کرنے سے پہلے ری لوڈ کریں۔"
 "Page is not defined.  Therefore, it cannot be displayed.": "صفحہ متعین نہیں ہے۔ اس لیے، اسے دکھایا نہیں جا سکتا۔"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "بیرونی لنک ID '%id%' (عنوان '%title%') نے ایک غلط URL انجیکٹ کرنے کی کوشش کی اور اسے بلاک کر دیا گیا!"
+"The file '%file%' does not exist!!": "فائل '%file%' موجود نہیں ہے!!"

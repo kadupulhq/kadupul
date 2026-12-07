@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "تعذر تحميل الصفحة. أعد التحميل قبل المحاولة مرة أخرى."
 "Page is not defined.  Therefore, it cannot be displayed.": "الصفحة غير معرفة. لذلك، لا يمكن عرضها."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "حاول معرّف الرابط الخارجي '%id%' بعنوان '%title%' حقن URL غير صالح وتم حظره!"
+"The file '%file%' does not exist!!": "الملف '%file%' غير موجود!!"

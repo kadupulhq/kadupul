@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Sivua ei voitu ladata. Lataa uudelleen ennen kuin yrität uudelleen."
 "Page is not defined.  Therefore, it cannot be displayed.": "Sivua ei ole määritetty.  Siksi sitä ei voida näyttää."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ulkoinen linkki, tunnus '%id%' otsikolla '%title%', yritti syöttää virheellisen URL-osoitteen, ja se estettiin!"
+"The file '%file%' does not exist!!": "Tiedostoa '%file%' ei ole olemassa!!"

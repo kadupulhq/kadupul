@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Ukurasa haukuweza kupakiwa. Pakia upya kabla ya kujaribu tena."
 "Page is not defined.  Therefore, it cannot be displayed.": "Ukurasa haujabainishwa.  Kwa hivyo, hauwezi kuonyeshwa."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Kiungo cha Nje ID '%id%' chenye Kichwa '%title%' kilijaribu kuingiza URL batili na kikazuiwa!"
+"The file '%file%' does not exist!!": "Faili '%file%' haipo!!"

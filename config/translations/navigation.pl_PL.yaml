@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Nie można załadować strony. Odśwież przed ponowną próbą."
 "Page is not defined.  Therefore, it cannot be displayed.": "Strona nie ustawiona. W związku z tym nie może zostać wyświetlona."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Link zewnętrzny o ID '%id%' i tytule '%title%' próbował wstrzyknąć nieprawidłowy adres URL i został zablokowany!"
+"The file '%file%' does not exist!!": "Plik '%file%' nie istnieje!!"

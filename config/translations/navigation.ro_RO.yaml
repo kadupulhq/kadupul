@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Pagina nu a putut fi încărcată. Reîncărcați înainte de a încerca din nou."
 "Page is not defined.  Therefore, it cannot be displayed.": "Pagina nu este definită.  Prin urmare, nu poate fi afișată."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Linkul extern cu ID-ul '%id%' și titlul '%title%' a încercat să injecteze o adresă URL nevalidă și a fost blocat!"
+"The file '%file%' does not exist!!": "Fișierul '%file%' nu există!!"
