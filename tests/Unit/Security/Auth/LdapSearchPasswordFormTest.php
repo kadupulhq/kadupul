@@ -203,8 +203,12 @@ $settings = array('authentication' => array(
 	'ldap_mode'              => array('friendly_name' => 'Mode', 'method' => 'drop_array', 'default' => '0', 'array' => array('0' => 'No Searching', '1' => 'Anonymous', '2' => 'Specific')),
 	'ldap_specific_dn'       => array('friendly_name' => 'Search Distinguished Name (DN)', 'method' => 'textbox', 'max_length' => '255'),
 	'ldap_specific_password' => array('friendly_name' => 'Search Password', 'method' => 'textbox_password', 'max_length' => '255'),
+), 'mail' => array(
+	'settings_smtp_host'     => array('friendly_name' => 'SMTP Hostname', 'method' => 'textbox', 'max_length' => '100'),
+	'settings_smtp_password' => array('friendly_name' => 'SMTP Password', 'method' => 'textbox_password', 'max_length' => '50'),
+	'snmp_password'          => array('friendly_name' => 'Auth Passphrase', 'method' => 'textbox_password', 'max_length' => '50'),
 ));
-$tabs                 = array('authentication' => 'Authentication');
+$tabs                 = array('authentication' => 'Authentication', 'mail' => 'Mail');
 $config               = array('poller_id' => 1);
 $disable_log_rotation = false;
 $local_db_cnn_id      = false;
@@ -543,4 +547,39 @@ test('a domain that inherits the global server is not refused when the form show
 
 	expect($result['messages'])->toBe(array(1, 1))
 		->and($result['writes']['user_domains_ldap']['specific_password'])->toBe(LDAP_FORM_SECRET);
+});
+
+/* the other saved passwords on the settings pages follow the same rules */
+function ldap_form_mail_settings() : array {
+	return array('settings_smtp_host' => 'mail.example.com', 'settings_smtp_password' => 'Smtp-' . LDAP_FORM_SECRET, 'snmp_password' => 'Snmp-' . LDAP_FORM_SECRET);
+}
+
+test('a settings page does not render any saved password', function () {
+	$result = ldap_form_settings_run(array('request' => array('tab' => 'mail'), 'settings' => ldap_form_mail_settings()));
+
+	expect($result['html'])->toContain("name='settings_smtp_password_confirm'")
+		->and($result['html'])->toContain("name='snmp_password_confirm'")
+		->and($result['html'])->toContain("value='mail.example.com'")
+		->and($result['html'])->not->toContain(LDAP_FORM_SECRET);
+});
+
+test('saving a settings page with blank passwords keeps the saved ones', function () {
+	$result = ldap_form_settings_run(array(
+		'request'  => array('action' => 'save', 'tab' => 'mail', 'settings_smtp_host' => 'mail.example.com', 'settings_smtp_password' => '', 'settings_smtp_password_confirm' => '', 'snmp_password' => '', 'snmp_password_confirm' => ''),
+		'settings' => ldap_form_mail_settings(),
+	));
+
+	expect($result['writes']['settings_smtp_host'])->toBe('mail.example.com')
+		->and($result['writes'])->not->toHaveKey('settings_smtp_password')
+		->and($result['writes'])->not->toHaveKey('snmp_password');
+});
+
+test('a password whose confirmation differs is not retained for the redisplay', function () {
+	$result = ldap_form_settings_run(array(
+		'request'  => array('action' => 'save', 'tab' => 'mail', 'settings_smtp_host' => 'mail.example.com', 'settings_smtp_password' => 'Typed-' . LDAP_FORM_SECRET, 'settings_smtp_password_confirm' => 'other'),
+		'settings' => ldap_form_mail_settings(),
+	));
+
+	expect($result['writes'])->not->toHaveKey('settings_smtp_password')
+		->and(json_encode($result['retained']))->not->toContain(LDAP_FORM_SECRET);
 });

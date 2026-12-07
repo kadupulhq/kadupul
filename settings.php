@@ -176,8 +176,8 @@ case 'save':
 			}
 		} elseif ($field_array['method'] == 'textbox_password') {
 			if (get_nfilter_request_var($field_name) != get_nfilter_request_var($field_name . '_confirm')) {
+				/* the error is shown on an empty field; the password is not kept for it */
 				$_SESSION['sess_error_fields'][$field_name] = $field_name;
-				$_SESSION['sess_field_values'][$field_name] = get_nfilter_request_var($field_name);
 				$errors[4] = 4;
 				break;
 			} elseif (!isempty_request_var($field_name)) {
@@ -489,8 +489,8 @@ default:
 						array($field_name));
 				}
 
-				/* the saved search password stays on the server; a blank field keeps it */
-				if ($field_name == 'ldap_specific_password') {
+				/* saved passwords stay on the server; a blank field keeps them */
+				if ($field_array['method'] == 'textbox_password') {
 					$form_array[$field_name]['value'] = '';
 				}
 			}

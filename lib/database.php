@@ -474,7 +474,7 @@ function db_execute($sql, $log = true, $db_conn = false) {
  */
 function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = false, $execute_name = 'Exec', $default_value = true, $return_func = 'no_return_function', $return_params = array()) {
 	global $database_sessions, $error_logged, $database_default, $config, $database_hostname, $database_port, $database_total_queries, $database_last_error, $database_log, $affected_rows, $database_details;
-	global $database_fail_fast;
+	global $database_fail_fast, $database_log_sql;
 
 	$database_total_queries++;
 
@@ -524,8 +524,11 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 
 	$sql = db_strip_control_chars($sql);
 
+	/* a caller that inlined credentials supplies a redacted copy to log */
+	$log_sql = (is_string($database_log_sql) && $database_log_sql !== '') ? $database_log_sql : $sql;
+
 	if (!empty($config['DEBUG_SQL_CMD'])) {
-		db_echo_sql('db_' . $execute_name . ': "' . $sql . "\"\n");
+		db_echo_sql('db_' . $execute_name . ': "' . $log_sql . "\"\n");
 	}
 
 	$errors = 0;
@@ -619,7 +622,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 				if ($en == 1213 || $en == 1205 || $en == 1020) {
 					$errors++;
 					if ($errors > 30) {
-						cacti_log("ERROR: Too many Lock/Deadlock errors occurred! SQL:'" . clean_up_lines($sql) . "'", true, 'DBCALL', POLLER_VERBOSITY_DEBUG);
+						cacti_log("ERROR: Too many Lock/Deadlock errors occurred! SQL:'" . clean_up_lines($log_sql) . "'", true, 'DBCALL', POLLER_VERBOSITY_DEBUG);
 						$database_last_error = 'Too many Lock/Deadlock errors occurred!';
 					} else {
 						usleep(200000);
@@ -627,11 +630,11 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 						continue;
 					}
 				} elseif ($en == 1153) {
-					if (strlen($sql) > 1024) {
-						$sql = substr($sql, 0, 1024) . '...';
+					if (strlen($log_sql) > 1024) {
+						$log_sql = substr($log_sql, 0, 1024) . '...';
 					}
 
-					cacti_log('ERROR: A DB ' . $execute_name . ' Too Large!, Error: ' . $en . ', SQL: \'' . clean_up_lines($sql) . '\'', false, 'DBCALL', POLLER_VERBOSITY_DEBUG);
+					cacti_log('ERROR: A DB ' . $execute_name . ' Too Large!, Error: ' . $en . ', SQL: \'' . clean_up_lines($log_sql) . '\'', false, 'DBCALL', POLLER_VERBOSITY_DEBUG);
 					cacti_log('ERROR: A DB ' . $execute_name . ' Too Large!, Error: ' . $errorinfo[2], false, 'DBCALL', POLLER_VERBOSITY_DEBUG);
 					cacti_debug_backtrace('SQL', false, true, 0, 1);
 
@@ -650,7 +653,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 						}
 					}
 				} else {
-					cacti_log('ERROR: A DB ' . $execute_name . ' Failed!, Error: ' . $en . ', SQL: \'' . clean_up_lines($sql) . '\'', false, 'DBCALL', POLLER_VERBOSITY_DEBUG);
+					cacti_log('ERROR: A DB ' . $execute_name . ' Failed!, Error: ' . $en . ', SQL: \'' . clean_up_lines($log_sql) . '\'', false, 'DBCALL', POLLER_VERBOSITY_DEBUG);
 					cacti_log('ERROR: A DB ' . $execute_name . ' Failed!, Error: ' . $errorinfo[2], false);
 					cacti_debug_backtrace('SQL', false, true, 0, 1);
 
@@ -2273,7 +2276,7 @@ function cacti_safe_column_name($col) {
 }
 
 function _db_replace($db_conn, $table, $fieldArray, $keyCols) {
-	global $database_sessions, $database_default, $database_hostname, $database_port;
+	global $database_sessions, $database_default, $database_hostname, $database_port, $database_log_sql;
 
 	/* check for a connection being passed, if not use legacy behavior */
 	if (!is_object($db_conn)) {
@@ -2292,6 +2295,10 @@ function _db_replace($db_conn, $table, $fieldArray, $keyCols) {
 	$sql2 = '';
 	$sql3 = '';
 
+	/* the values are inlined, so failures log a copy without credentials */
+	$log_sql2  = '';
+	$sensitive = false;
+
 	$first  = true;
 	$first3 = true;
 	foreach($fieldArray as $k => $v) {
@@ -2306,6 +2313,13 @@ function _db_replace($db_conn, $table, $fieldArray, $keyCols) {
 		$sql2  .= $v;
 		$first  = false;
 
+		if (cacti_is_sensitive_key($k)) {
+			$log_sql2 .= ($log_sql2 === '' ? '' : ', ') . "'********'";
+			$sensitive = true;
+		} else {
+			$log_sql2 .= ($log_sql2 === '' ? '' : ', ') . $v;
+		}
+
 		if (in_array($k, $keyCols, true)) {
 			continue;
 		} // skip UPDATE if is key
@@ -2319,12 +2333,19 @@ function _db_replace($db_conn, $table, $fieldArray, $keyCols) {
 		$first3 = false;
 	}
 
-	$sql .= ") VALUES ($sql2)" . ($sql3 != '' ? " ON DUPLICATE KEY UPDATE $sql3" : '');
+	$log_sql = $sql . ") VALUES ($log_sql2)" . ($sql3 != '' ? " ON DUPLICATE KEY UPDATE $sql3" : '');
+	$sql    .= ") VALUES ($sql2)" . ($sql3 != '' ? " ON DUPLICATE KEY UPDATE $sql3" : '');
 
-	$return_code = db_execute($sql, true, $db_conn);
+	$database_log_sql = $sensitive ? $log_sql : null;
+
+	try {
+		$return_code = db_execute($sql, true, $db_conn);
+	} finally {
+		$database_log_sql = null;
+	}
 
 	if (!$return_code) {
-		cacti_log("ERROR: SQL Save Failed for Table '$table'.  SQL:'" . clean_up_lines($sql) . "'", false, 'DBCALL');
+		cacti_log("ERROR: SQL Save Failed for Table '$table'.  SQL:'" . clean_up_lines($log_sql) . "'", false, 'DBCALL');
 		return false;
 	}
 
