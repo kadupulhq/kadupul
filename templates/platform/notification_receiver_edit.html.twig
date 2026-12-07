@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
     <p><a href="{{ path('admin_notification_receivers') }}">{{ 'Back to SNMP Notification Receivers'|trans({}, 'notification_receiver') }}</a></p>
     <h1>{% if receiver %}{{ 'SNMP Notification Receiver [edit: %name%]'|trans({'%name%': receiver.description}, 'notification_receiver') }}{% else %}{{ 'SNMP Notification Receiver [new]'|trans({}, 'notification_receiver') }}{% endif %}</h1>
-    {% if receiver %}{% include 'platform/_notification_receiver_tabs.html.twig' with {current: 'general'} only %}{% endif %}
+    {% if receiver %}{% include 'platform/_notification_receiver_tabs.html.twig' with {receiver: receiver, current: 'general'} only %}{% endif %}
     {% if saved %}<p role="status">{{ 'Notification receiver saved.'|trans({}, 'notification_receiver') }}</p>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
