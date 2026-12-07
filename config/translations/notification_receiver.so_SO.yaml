@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Meelaha qaataha ogeysiisku waa inay ka koobnaadaan qoraal hal sadar ah oo sax ah."
 "Notification receiver not found.": "Qaataha ogeysiiska lama helin."
 "Notification receiver saved.": "Qaataha ogeysiiska waa la keydiyay."
+"Notification receivers can only be changed on the Main Data Collector.": "Qaatayaasha ogeysiisyada waxaa lagu beddeli karaa oo keliya ururiyaha xogta ee ugu weyn."
 "Notifications": "Ogeysiisyada"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Hal ama ka badan oo qaatayaasha ogeysiiska la doortay ayaa isbeddelay tan iyo markii aad furtay boggan. Dib u soo rar ka hor intaadan isku dayin mar kale."

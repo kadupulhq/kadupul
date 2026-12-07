@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Velden van de meldingsontvanger moeten geldige tekst op één regel bevatten."
 "Notification receiver not found.": "Meldingsontvanger niet gevonden."
 "Notification receiver saved.": "Meldingsontvanger opgeslagen."
+"Notification receivers can only be changed on the Main Data Collector.": "Meldingsontvangers kunnen alleen op de hoofdgegevensverzamelaar worden gewijzigd."
 "Notifications": "Notificaties"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Een of meer geselecteerde meldingsontvangers zijn gewijzigd sinds u deze pagina opende. Herlaad voordat u het opnieuw probeert."

@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "שדות מקבל ההתראות חייבים להכיל טקסט חוקי בשורה אחת."
 "Notification receiver not found.": "מקבל ההתראות לא נמצא."
 "Notification receiver saved.": "מקבל ההתראות נשמר."
+"Notification receivers can only be changed on the Main Data Collector.": "ניתן לשנות מקבלי התראות רק באוסף הנתונים הראשי."
 "Notifications": "התראות"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "מקבל התראות נבחר אחד או יותר השתנה מאז שפתחת דף זה. טען מחדש לפני שתנסה שוב."

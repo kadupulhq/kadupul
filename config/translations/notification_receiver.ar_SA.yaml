@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "يجب أن تحتوي حقول مستقبِل الإشعارات على نص صالح من سطر واحد."
 "Notification receiver not found.": "لم يتم العثور على مستقبِل الإشعارات."
 "Notification receiver saved.": "تم حفظ مستقبِل الإشعارات."
+"Notification receivers can only be changed on the Main Data Collector.": "لا يمكن تغيير مستلمي الإشعارات إلا على جامع البيانات الرئيسي."
 "Notifications": "تنبيهات"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "تغيّر مستقبل إشعارات محدد واحد أو أكثر منذ فتحت هذه الصفحة. أعد التحميل قبل المحاولة مرة أخرى."

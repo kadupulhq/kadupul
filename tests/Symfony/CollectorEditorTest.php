@@ -31,6 +31,7 @@ final class CollectorEditorTest extends TestCase
     private Connection $database;
     private DbalCollectorEditor $editor;
     private bool $revoked = false;
+    private bool $logFails = false;
     /** @var list<string> */
     private array $logged = [];
     /** @var list<string> */
@@ -72,6 +73,9 @@ final class CollectorEditorTest extends TestCase
         $configuration->method('values')->willReturn(['collector_id' => 1]);
         $log = $this->createMock(OperatorLog::class);
         $log->method('record')->willReturnCallback(function (string $environ, string $message): void {
+            if ($this->logFails) {
+                throw new \RuntimeException('log unavailable');
+            }
             $this->logged[] = $environ . ' ' . $message;
         });
         $this->editor = new DbalCollectorEditor($this->database, $access, $this->createMock(AuditTrail::class), $configuration, $log, self::KEY);
@@ -105,6 +109,22 @@ final class CollectorEditorTest extends TestCase
         $this->save(1, ['hostname' => $hostname], null);
         self::assertSame($hostname, $this->database->fetchOne('SELECT hostname FROM poller WHERE id = 1'));
         self::assertSame(3, (int) $this->database->fetchOne('SELECT COUNT(*) FROM poller'));
+    }
+
+    public function testDatabaseHostTextIsBoundSoItMatchesOnlyItself(): void
+    {
+        foreach (["db.example.net' OR '1'='1", 'db"x', "fe80::3%x') OR 1=1 OR ('", 'db!%', "db\\'"] as $dbhost) {
+            $this->save(2, ['dbhost' => $dbhost], null);
+            self::assertSame($dbhost, $this->database->fetchOne('SELECT dbhost FROM poller WHERE id = 2'), $dbhost);
+        }
+        self::assertSame(['', 'db.branch.example.net'], $this->database->fetchFirstColumn('SELECT dbhost FROM poller WHERE id != 2 ORDER BY id'));
+        // A stored hostile host is a duplicate only of itself.
+        try {
+            $this->save(3, ['dbhost' => "db\\'"], null);
+            self::fail('A duplicate database host was accepted.');
+        } catch (CollectorRefused $refused) {
+            self::assertSame('You have already used this database hostname \'%hostname%\'. Please enter a non-duplicate database hostname.', $refused->reasons[0][0]);
+        }
     }
 
     public function testAnUnusedAddressSavesAndKeepsTheStoredPasswordWhenBlank(): void
@@ -154,13 +174,22 @@ final class CollectorEditorTest extends TestCase
 
     public function testDeleteReassignsDevicesAndWorkToTheMainCollectorAndLogsIt(): void
     {
-        $this->editor->apply(7, 'delete', [3], [3 => $this->revision(3)]);
+        self::assertTrue($this->editor->apply(7, 'delete', [3], [3 => $this->revision(3)]));
         self::assertFalse($this->database->fetchOne('SELECT id FROM poller WHERE id = 3'));
         self::assertSame([[10, 1], [11, 3], [12, 2]], array_map(static fn(array $row): array => array_map('intval', $row), $this->database->fetchAllNumeric('SELECT id, poller_id FROM host ORDER BY id')));
         self::assertSame(1, (int) $this->database->fetchOne('SELECT poller_id FROM automation_networks'));
         self::assertSame(1, (int) $this->database->fetchOne('SELECT poller_id FROM poller_item'));
         self::assertSame(1, (int) $this->database->fetchOne('SELECT poller_id FROM automation_processes'));
         self::assertSame(['WEBUI NOTE: The poller(s) with the id(s): 3 deleted by user 7'], $this->logged);
+    }
+
+    public function testAFailedFollowUpAfterTheCommitIsReportedWithoutUndoingTheDelete(): void
+    {
+        $this->logFails = true;
+        $this->database->executeStatement('DROP TABLE automation_processes');
+        self::assertFalse($this->editor->apply(7, 'delete', [3], [3 => $this->revision(3)]));
+        self::assertFalse($this->database->fetchOne('SELECT id FROM poller WHERE id = 3'));
+        self::assertSame(1, (int) $this->database->fetchOne('SELECT poller_id FROM host WHERE id = 10'));
     }
 
     public function testTheMainCollectorCannotBeDeletedOrDisabledButCanBeEnabled(): void

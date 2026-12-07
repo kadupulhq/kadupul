@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "შეტყობინებების მიმღების ველები უნდა შეიცავდეს ვარგის ერთსტრიქონიან ტექსტს."
 "Notification receiver not found.": "შეტყობინებების მიმღები ვერ მოიძებნა."
 "Notification receiver saved.": "შეტყობინებების მიმღები შენახულია."
+"Notification receivers can only be changed on the Main Data Collector.": "შეტყობინებების მიმღებების შეცვლა შესაძლებელია მხოლოდ მთავარ მონაცემთა შემგროვებელზე."
 "Notifications": "შეტყობინებები"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ერთი ან მეტი არჩეული შეტყობინებების მიმღები შეიცვალა ამ გვერდის გახსნის შემდეგ. ხელახლა ცდამდე გადატვირთეთ."

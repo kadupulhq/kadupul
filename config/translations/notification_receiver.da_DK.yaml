@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Felter for notifikationsmodtagere skal indeholde gyldig tekst på én linje."
 "Notification receiver not found.": "Notifikationsmodtageren blev ikke fundet."
 "Notification receiver saved.": "Notifikationsmodtageren blev gemt."
+"Notification receivers can only be changed on the Main Data Collector.": "Notifikationsmodtagere kan kun ændres på hoveddataindsamleren."
 "Notifications": "Notifikationer"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "En eller flere valgte notifikationsmodtagere er ændret, siden du åbnede denne side. Genindlæs, før du prøver igen."

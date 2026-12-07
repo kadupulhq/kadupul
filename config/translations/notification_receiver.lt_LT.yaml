@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Pranešimų gavėjo laukai turi būti tinkamas vienos eilutės tekstas."
 "Notification receiver not found.": "Pranešimų gavėjas nerastas."
 "Notification receiver saved.": "Pranešimų gavėjas įrašytas."
+"Notification receivers can only be changed on the Main Data Collector.": "Pranešimų gavėjus galima keisti tik pagrindiniame duomenų rinktuve."
 "Notifications": "Pranešimai"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Vienas ar daugiau pasirinktų pranešimų gavėjų pasikeitė po to, kai atidarėte šį puslapį. Prieš bandydami dar kartą, įkelkite iš naujo."

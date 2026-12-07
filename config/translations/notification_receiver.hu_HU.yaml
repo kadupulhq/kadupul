@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Az értesítésfogadó mezőinek érvényes egysoros szöveget kell tartalmazniuk."
 "Notification receiver not found.": "Az értesítésfogadó nem található."
 "Notification receiver saved.": "Az értesítésfogadó mentve."
+"Notification receivers can only be changed on the Main Data Collector.": "Az értesítési címzettek csak a fő adatgyűjtőn módosíthatók."
 "Notifications": "Értesítések"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Egy vagy több kijelölt értesítéscímzett megváltozott az oldal megnyitása óta. Újrapróbálás előtt töltse be újra az oldalt."

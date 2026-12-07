@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "የማሳወቂያ ተቀባይ መስኮች ትክክለኛ ነጠላ-መስመር ጽሑፍ መያዝ አለባቸው።"
 "Notification receiver not found.": "የማሳወቂያ ተቀባይ አልተገኘም።"
 "Notification receiver saved.": "የማሳወቂያ ተቀባይ ተቀምጧል።"
+"Notification receivers can only be changed on the Main Data Collector.": "የማሳወቂያ ተቀባዮች መቀየር የሚችሉት በዋናው የውሂብ ሰብሳቢ ላይ ብቻ ነው።"
 "Notifications": "ማሳወቂያዎች"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ይህን ገጽ ከከፈቱ በኋላ አንድ ወይም ከዚያ በላይ የተመረጡ የማሳወቂያ ተቀባዮች ተለውጠዋል። እንደገና ከመሞከርዎ በፊት ገጹን እንደገና ይጫኑ።"

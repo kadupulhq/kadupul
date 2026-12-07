@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Bildirim alıcısı alanları geçerli tek satırlık metin içermelidir."
 "Notification receiver not found.": "Bildirim alıcısı bulunamadı."
 "Notification receiver saved.": "Bildirim alıcısı kaydedildi."
+"Notification receivers can only be changed on the Main Data Collector.": "Bildirim alıcıları yalnızca ana veri toplayıcıda değiştirilebilir."
 "Notifications": "Bildirimler"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Seçilen bir veya daha fazla bildirim alıcısı bu sayfayı açtığınızdan beri değişti. Yeniden denemeden önce sayfayı yeniden yükleyin."

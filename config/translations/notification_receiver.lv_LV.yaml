@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Paziņojumu saņēmēja laukiem jāsatur derīgs vienas rindiņas teksts."
 "Notification receiver not found.": "Paziņojumu saņēmējs nav atrasts."
 "Notification receiver saved.": "Paziņojumu saņēmējs saglabāts."
+"Notification receivers can only be changed on the Main Data Collector.": "Paziņojumu saņēmējus var mainīt tikai galvenajā datu savācējā."
 "Notifications": "Paziņojumi"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Viens vai vairāki atlasītie paziņojumu saņēmēji ir mainīti kopš šīs lapas atvēršanas. Pirms mēģināt vēlreiz, ielādējiet lapu no jauna."

@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Fagagen mai karɓar sanarwa dole ne su ƙunshi rubutu mai layi ɗaya mai inganci."
 "Notification receiver not found.": "Ba a sami mai karɓar sanarwa ba."
 "Notification receiver saved.": "An ajiye mai karɓar sanarwa."
+"Notification receivers can only be changed on the Main Data Collector.": "Za a iya canza masu karɓar sanarwa a kan babban mai tattara bayanai kawai."
 "Notifications": "Sanarwa"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Mai karɓar sanarwa ɗaya ko fiye da aka zaɓa sun canza tun lokacin da kuka buɗe wannan shafi. Sake lodawa kafin sake gwadawa."

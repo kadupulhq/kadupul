@@ -20,6 +20,7 @@ use Kadupul\Collection\Domain\CollectorChange;
 use Kadupul\Collection\Domain\CollectorRecord;
 use Kadupul\Collection\Infrastructure\Symfony\Form\CollectorType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
@@ -42,7 +43,7 @@ final readonly class CollectorEditController
     private const string DOMAIN = 'collector';
 
     #[Route('/data-collection/collectors/{id}/edit', name: 'collection_collector_edit', requirements: ['id' => '[1-9][0-9]{0,4}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function edit(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorAddressResolver $resolver, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function edit(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorAddressResolver $resolver, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -54,6 +55,9 @@ final readonly class CollectorEditController
             return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        }
+        if ($request->isMethod('POST') && ($refused = self::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
         }
         [$collector, $denied] = $this->load($id, $editor, $translator);
         if ($denied !== null) {
@@ -84,7 +88,7 @@ final readonly class CollectorEditController
         return $this->render($request, $twig, $editor, $collector, $form, $status, null);
     }
 
-    /** The Test Connection button: the submitted remote database settings, or the stored password when its field is blank. */
+    /** The Test Connection button: the submitted remote database settings, with the stored password only when they match the stored ones. */
     #[Route('/data-collection/collectors/{id}/connection-test', name: 'collection_collector_connection_test', requirements: ['id' => '[1-9][0-9]{0,4}'], methods: ['POST'])]
     public function test(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorConnectionTester $tester, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
@@ -112,16 +116,23 @@ final readonly class CollectorEditController
             return $this->render($request, $twig, $editor, $collector, $form, 422, null);
         }
         $data = self::data($form);
+        $settings = [
+            'dbhost' => self::field($data, 'dbhost'), 'dbuser' => self::field($data, 'dbuser'), 'dbdefault' => self::field($data, 'dbdefault'),
+            'dbport' => (int) self::field($data, 'dbport'), 'dbretries' => (int) self::field($data, 'dbretries'), 'dbssl' => ($data['dbssl'] ?? false) === true,
+            'dbsslkey' => self::field($data, 'dbsslkey'), 'dbsslcert' => self::field($data, 'dbsslcert'), 'dbsslca' => self::field($data, 'dbsslca'),
+        ];
+        $password = self::field($data, 'dbpass');
+        $stored = $password === '' && ($data['dbpass_clear'] ?? false) !== true;
+        // The stored password is only sent to the server and account it was saved for.
+        if ($stored && !self::sameConnection($collector, $settings)) {
+            $form->get('dbpass')->addError(new FormError($translator->trans('Enter the remote database password to test changed connection settings.', [], self::DOMAIN)));
+            return $this->render($request, $twig, $editor, $collector, $form, 422, null);
+        }
         try {
-            $password = self::field($data, 'dbpass');
-            if ($password === '') {
+            if ($stored) {
                 $password = $editor->storedPassword($id) ?? '';
             }
-            $connected = $tester->connects([
-                'dbhost' => self::field($data, 'dbhost'), 'dbuser' => self::field($data, 'dbuser'), 'dbdefault' => self::field($data, 'dbdefault'),
-                'dbport' => (int) self::field($data, 'dbport'), 'dbretries' => (int) self::field($data, 'dbretries'), 'dbssl' => ($data['dbssl'] ?? false) === true,
-                'dbsslkey' => self::field($data, 'dbsslkey'), 'dbsslcert' => self::field($data, 'dbsslcert'), 'dbsslca' => self::field($data, 'dbsslca'),
-            ], $password);
+            $connected = $tester->connects($settings, $password);
         } catch (\Throwable) {
             $connected = false;
         }
@@ -221,7 +232,8 @@ final readonly class CollectorEditController
         $settings['dbretries'] = (int) self::field($data, 'dbretries');
         $settings['dbssl'] = ($data['dbssl'] ?? false) === true ? 'on' : '';
         $password = self::field($data, 'dbpass');
-        return new CollectorChange($settings, $password === '' ? null : $password);
+        // A typed password wins over the clear box; a blank one keeps the stored password unless cleared.
+        return new CollectorChange($settings, $password !== '' ? $password : (($data['dbpass_clear'] ?? false) === true ? '' : null));
     }
 
     /** @param FormInterface<array<string, mixed>> $form */
@@ -256,10 +268,28 @@ final readonly class CollectorEditController
         return $form->getData();
     }
 
+    /** @param array{dbhost: string, dbuser: string, dbdefault: string, dbport: int, dbretries: int, dbssl: bool, dbsslkey: string, dbsslcert: string, dbsslca: string} $settings */
+    private static function sameConnection(CollectorRecord $collector, array $settings): bool
+    {
+        $stored = $collector->settings;
+        foreach (['dbhost', 'dbuser', 'dbdefault', 'dbsslkey', 'dbsslcert', 'dbsslca'] as $field) {
+            if ((string) ($stored[$field] ?? '') !== $settings[$field]) {
+                return false;
+            }
+        }
+        return (int) ($stored['dbport'] ?? 0) === $settings['dbport'] && (($stored['dbssl'] ?? '') === 'on') === $settings['dbssl'];
+    }
+
     /** @param array<string, mixed> $data */
     private static function field(array $data, string $key): string
     {
         return is_string($data[$key] ?? null) ? $data[$key] : '';
+    }
+
+    /** The poller table is replicated from the primary, and the audited write runs only there. */
+    private static function refuseOffPrimary(LegacyConfiguration $configuration, TranslatorInterface $translator): ?Response
+    {
+        return ($configuration->values()['collector_id'] ?? null) === 1 ? null : self::message('Data Collectors can only be changed on the Main Data Collector.', 409, $translator);
     }
 
     private static function message(string $message, int $status, TranslatorInterface $translator): Response

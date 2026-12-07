@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Τα πεδία του δέκτη ειδοποιήσεων πρέπει να περιέχουν έγκυρο κείμενο μίας γραμμής."
 "Notification receiver not found.": "Ο δέκτης ειδοποιήσεων δεν βρέθηκε."
 "Notification receiver saved.": "Ο δέκτης ειδοποιήσεων αποθηκεύτηκε."
+"Notification receivers can only be changed on the Main Data Collector.": "Οι παραλήπτες ειδοποιήσεων μπορούν να αλλάξουν μόνο στον κύριο συλλέκτη δεδομένων."
 "Notifications": "Ειδοποιήσεις"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Ένας ή περισσότεροι επιλεγμένοι παραλήπτες ειδοποιήσεων άλλαξαν από τότε που ανοίξατε αυτή τη σελίδα. Επαναφορτώστε πριν δοκιμάσετε ξανά."

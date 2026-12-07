@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Kolom penerima notifikasi harus berisi teks satu baris yang valid."
 "Notification receiver not found.": "Penerima notifikasi tidak ditemukan."
 "Notification receiver saved.": "Penerima notifikasi disimpan."
+"Notification receivers can only be changed on the Main Data Collector.": "Penerima notifikasi hanya dapat diubah pada pengumpul data utama."
 "Notifications": "Notifikasi"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Satu atau beberapa penerima notifikasi yang dipilih telah berubah sejak Anda membuka halaman ini. Muat ulang sebelum mencoba lagi."

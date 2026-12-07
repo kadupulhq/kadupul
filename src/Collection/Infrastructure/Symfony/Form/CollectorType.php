@@ -65,6 +65,8 @@ final class CollectorType extends AbstractType
                     'help' => 'The stored password is never shown. Leave this blank to keep it.',
                     'attr' => ['maxlength' => 64, 'autocomplete' => 'new-password'], 'constraints' => [new Length(max: 64)],
                 ])
+                // pollers.php saved a blanked password field as an empty password.
+                ->add('dbpass_clear', CheckboxType::class, ['label' => 'Clear the stored password', 'required' => false])
                 ->add('dbport', TextType::class, ['constraints' => [new NotBlank(), new Regex(pattern: '/\A[0-9]{1,5}\z/D'), new Range(min: 1, max: 65535)]]
                     + $count('Remote Database Port', 5))
                 ->add('dbretries', TextType::class, ['constraints' => [new NotBlank(), new Regex(pattern: '/\A[0-9]{1,5}\z/D')]]

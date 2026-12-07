@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Imihlaba yomamkeli wesaziso kufuneka iqulethe umbhalo osebenzayo womgca omnye."
 "Notification receiver not found.": "Umamkeli wesaziso akafumanekanga."
 "Notification receiver saved.": "Umamkeli wesaziso ugciniwe."
+"Notification receivers can only be changed on the Main Data Collector.": "Abamkeli bezaziso banokutshintshwa kuphela kumqokeleli wedatha ophambili."
 "Notifications": "Izaziso"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Umamkeli wezaziso omnye okanye ngaphezulu okhethiweyo utshintshile ukususela oko uvule eli phepha. Layisha kwakhona phambi kokuzama kwakhona."

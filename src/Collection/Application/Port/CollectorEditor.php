@@ -44,9 +44,10 @@ interface CollectorEditor
      *
      * @param list<int> $ids ascending and distinct
      * @param array<int, string> $revisions
+     * @return bool false when the change committed but a follow-up step (discovery reassignment or the log line) failed
      * @throws \InvalidArgumentException when the selection changed or contains the primary collector where that is refused
      */
-    public function apply(int $actorId, string $operation, array $ids, array $revisions): void;
+    public function apply(int $actorId, string $operation, array $ids, array $revisions): bool;
 
     /**
      * MySQL time zone names containing the term, as the old autocomplete returned them.

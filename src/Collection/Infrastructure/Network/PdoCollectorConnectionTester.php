@@ -16,16 +16,22 @@ use Symfony\Component\DependencyInjection\Attribute\AsAlias;
  * db_connect_real() as the Test Connection button used it: TCP to the remote
  * database with a two-second timeout and the SSL files that exist, retried
  * up to the collector's retry count. Unlike db_connect_real() it never
- * opens a local socket path, and it caps the retries so one request stays
- * bounded.
+ * opens a local socket path, it bounds each read as well as the connect,
+ * and it stops retrying once RETRY_WINDOW seconds have passed, so one
+ * request takes at most about RETRY_WINDOW + 2 * TIMEOUT seconds.
  */
 #[AsAlias(CollectorConnectionTester::class)]
 final readonly class PdoCollectorConnectionTester implements CollectorConnectionTester
 {
     public const int MAX_ATTEMPTS = 3;
+    public const int TIMEOUT = 2;
+    public const int RETRY_WINDOW = 6;
 
-    /** @param \Closure(string, string, string, array<int, mixed>): object $connect */
-    public function __construct(private ?\Closure $connect = null) {}
+    /**
+     * @param \Closure(string, string, string, array<int, mixed>): object $connect
+     * @param \Closure(): float $seconds a monotonic clock
+     */
+    public function __construct(private ?\Closure $connect = null, private ?\Closure $seconds = null) {}
 
     public function connects(array $settings, #[\SensitiveParameter] string $password): bool
     {
@@ -33,7 +39,7 @@ final readonly class PdoCollectorConnectionTester implements CollectorConnection
         if (strcasecmp($settings['dbhost'], 'localhost') === 0) {
             return false;
         }
-        $options = [\PDO::ATTR_TIMEOUT => 2, \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION];
+        $options = [\PDO::ATTR_TIMEOUT => self::TIMEOUT, \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION];
         if ($settings['dbssl']) {
             if ($settings['dbsslca'] !== '' && is_file($settings['dbsslca'])) {
                 $options[\Pdo\Mysql::ATTR_SSL_CA] = $settings['dbsslca'];
@@ -46,16 +52,30 @@ final readonly class PdoCollectorConnectionTester implements CollectorConnection
         $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8', self::dsnValue($settings['dbhost']), $settings['dbport'], self::dsnValue($settings['dbdefault']));
         $connect = $this->connect ?? static fn(string $dsn, string $user, string $password, array $options): object => new \PDO($dsn, $user, $password, $options);
         $attempts = max(1, min($settings['dbretries'], self::MAX_ATTEMPTS));
-        for ($attempt = 1; $attempt <= $attempts; $attempt++) {
-            try {
-                $connection = $connect($dsn, $settings['dbuser'], $password, $options);
-                unset($connection);
-                return true;
-            } catch (\PDOException) {
-                // Try again, as db_connect_real() did, up to the cap.
+        // ATTR_TIMEOUT covers the connect only; mysqlnd reads this for each new connection's handshake reads.
+        $readTimeout = ini_get('mysqlnd.net_read_timeout');
+        ini_set('mysqlnd.net_read_timeout', (string) self::TIMEOUT);
+        $seconds = $this->seconds ?? static fn(): float => hrtime(true) / 1e9;
+        $started = $seconds();
+        try {
+            for ($attempt = 1; $attempt <= $attempts; $attempt++) {
+                try {
+                    $connection = $connect($dsn, $settings['dbuser'], $password, $options);
+                    unset($connection);
+                    return true;
+                } catch (\PDOException) {
+                    // Try again, as db_connect_real() did, up to the cap and the retry window.
+                }
+                if ($seconds() - $started >= self::RETRY_WINDOW) {
+                    break;
+                }
+            }
+            return false;
+        } finally {
+            if ($readTimeout !== false) {
+                ini_set('mysqlnd.net_read_timeout', $readTimeout);
             }
         }
-        return false;
     }
 
     /** A DSN value cannot carry ';', which would add a DSN option. */

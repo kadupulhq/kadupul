@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Medan penerima pemberitahuan mesti mengandungi teks satu baris yang sah."
 "Notification receiver not found.": "Penerima pemberitahuan tidak ditemui."
 "Notification receiver saved.": "Penerima pemberitahuan disimpan."
+"Notification receivers can only be changed on the Main Data Collector.": "Penerima pemberitahuan hanya boleh diubah pada pengumpul data utama."
 "Notifications": "Pemberitahuan"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Satu atau lebih penerima pemberitahuan yang dipilih telah berubah sejak anda membuka halaman ini. Muat semula sebelum mencuba lagi."

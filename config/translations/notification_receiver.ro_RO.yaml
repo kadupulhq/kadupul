@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Câmpurile receptorului de notificări trebuie să conțină text valid pe o singură linie."
 "Notification receiver not found.": "Receptorul de notificări nu a fost găsit."
 "Notification receiver saved.": "Receptorul de notificări a fost salvat."
+"Notification receivers can only be changed on the Main Data Collector.": "Destinatarii notificărilor pot fi modificați numai pe colectorul de date principal."
 "Notifications": "Notificări"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Unul sau mai mulți destinatari ai notificărilor selectați s-au modificat de când ați deschis această pagină. Reîncărcați înainte de a reîncerca."

@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Ny sahan'ny mpandray fampandrenesana dia tsy maintsy ahitana lahatsoratra manan-kery amin'ny andalana tokana."
 "Notification receiver not found.": "Tsy hita ny mpandray fampandrenesana."
 "Notification receiver saved.": "Voatahiry ny mpandray fampandrenesana."
+"Notification receivers can only be changed on the Main Data Collector.": "Ny mpandray fampahafantarana dia tsy azo ovaina afa-tsy amin'ny mpanangona angona lehibe."
 "Notifications": "Fampahafantarana"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Mpandray fampandrenesana iray na maromaro voafidy no niova hatramin’ny nanokafanao ity pejy ity. Ampidiro indray alohan’ny hamerenana."

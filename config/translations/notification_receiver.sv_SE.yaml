@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Fält för aviseringsmottagare måste innehålla giltig enradig text."
 "Notification receiver not found.": "Aviseringsmottagaren hittades inte."
 "Notification receiver saved.": "Aviseringsmottagaren sparades."
+"Notification receivers can only be changed on the Main Data Collector.": "Aviseringsmottagare kan bara ändras på huvuddatainsamlaren."
 "Notifications": "Aviseringar"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "En eller flera valda aviseringsmottagare har ändrats sedan du öppnade sidan. Läs in sidan igen innan du försöker på nytt."

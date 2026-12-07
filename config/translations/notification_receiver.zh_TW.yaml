@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "通知接收器欄位必須包含有效的單行文字。"
 "Notification receiver not found.": "找不到通知接收器。"
 "Notification receiver saved.": "已儲存通知接收器。"
+"Notification receivers can only be changed on the Main Data Collector.": "通知接收者只能在主資料收集器上變更。"
 "Notifications": "通知"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "自您開啟此頁面後，一個或多個選取的通知接收者已變更。請先重新載入再重試。"

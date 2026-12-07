@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "ಅಧಿಸೂಚನೆ ಸ್ವೀಕರಿಸುವವರ ಕ್ಷೇತ್ರಗಳು ಮಾನ್ಯ ಒಂದೇ ಸಾಲಿನ ಪಠ್ಯವನ್ನು ಹೊಂದಿರಬೇಕು."
 "Notification receiver not found.": "ಅಧಿಸೂಚನೆ ಸ್ವೀಕರಿಸುವವರು ಕಂಡುಬಂದಿಲ್ಲ."
 "Notification receiver saved.": "ಅಧಿಸೂಚನೆ ಸ್ವೀಕರಿಸುವವರನ್ನು ಉಳಿಸಲಾಗಿದೆ."
+"Notification receivers can only be changed on the Main Data Collector.": "ಅಧಿಸೂಚನೆ ಸ್ವೀಕರಿಸುವವರನ್ನು ಮುಖ್ಯ ಡೇಟಾ ಸಂಗ್ರಾಹಕದಲ್ಲಿ ಮಾತ್ರ ಬದಲಾಯಿಸಬಹುದು."
 "Notifications": "ಅಧಿಸೂಚನೆಗಳು"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ಈ ಪುಟ ತೆರೆದ ನಂತರ ಆಯ್ಕೆ ಮಾಡಿದ ಒಬ್ಬರು ಅಥವಾ ಹೆಚ್ಚು ಅಧಿಸೂಚನೆ ಸ್ವೀಕರಿಸುವವರು ಬದಲಾಗಿದ್ದಾರೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ."

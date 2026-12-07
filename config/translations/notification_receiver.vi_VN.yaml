@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Các trường của trình nhận thông báo phải chứa văn bản một dòng hợp lệ."
 "Notification receiver not found.": "Không tìm thấy trình nhận thông báo."
 "Notification receiver saved.": "Đã lưu trình nhận thông báo."
+"Notification receivers can only be changed on the Main Data Collector.": "Chỉ có thể thay đổi người nhận thông báo trên bộ thu thập dữ liệu chính."
 "Notifications": "Thông báo"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Một hoặc nhiều người nhận thông báo đã chọn đã thay đổi kể từ khi bạn mở trang này. Hãy tải lại trước khi thử lại."

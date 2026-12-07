@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Polja primaoca obavještenja moraju sadržavati ispravan tekst u jednom redu."
 "Notification receiver not found.": "Primalac obavještenja nije pronađen."
 "Notification receiver saved.": "Primalac obavještenja je sačuvan."
+"Notification receivers can only be changed on the Main Data Collector.": "Primaoci obavještenja mogu se mijenjati samo na glavnom sakupljaču podataka."
 "Notifications": "Obavijesti"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Jedan ili više odabranih primalaca obavještenja promijenilo se otkako ste otvorili ovu stranicu. Ponovo učitajte prije novog pokušaja."

@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Notification receiver fields must contain valid single-line text."
 "Notification receiver not found.": "Notification receiver not found."
 "Notification receiver saved.": "Notification receiver saved."
+"Notification receivers can only be changed on the Main Data Collector.": "Notification receivers can only be changed on the Main Data Collector."
 "Notifications": "Notifications"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "One or more selected notification receivers changed since you opened this page. Reload before retrying."

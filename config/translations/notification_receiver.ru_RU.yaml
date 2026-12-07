@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Поля получателя уведомлений должны содержать допустимый однострочный текст."
 "Notification receiver not found.": "Получатель уведомлений не найден."
 "Notification receiver saved.": "Получатель уведомлений сохранён."
+"Notification receivers can only be changed on the Main Data Collector.": "Получателей уведомлений можно изменять только на главном сборщике данных."
 "Notifications": "Уведомления"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Один или несколько выбранных получателей уведомлений изменились с момента открытия этой страницы. Перезагрузите её перед повторной попыткой."

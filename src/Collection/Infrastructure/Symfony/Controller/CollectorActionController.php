@@ -56,6 +56,10 @@ final readonly class CollectorActionController
         if ($operation === 'sync' && ($configuration->values()['collector_id'] ?? null) !== 1) {
             return self::message('Data Collector synchronization must be initiated from the main Kadupul server.', 409, $translator);
         }
+        // The poller table is replicated from the primary, and the audited write runs only there.
+        if ($request->isMethod('POST') && ($configuration->values()['collector_id'] ?? null) !== 1) {
+            return self::message('Data Collectors can only be changed on the Main Data Collector.', 409, $translator);
+        }
         try {
             $ids = CollectorSelection::ids($request->query->all()['ids'] ?? null);
         } catch (\InvalidArgumentException $error) {
@@ -90,7 +94,9 @@ final readonly class CollectorActionController
                         }
                         return $this->synchronized($request, $synchronizer->synchronize($actor->id, $ids), $selected, $twig);
                     }
-                    $editor->apply($actor->id, $operation, $ids, $revisions);
+                    if (!$editor->apply($actor->id, $operation, $ids, $revisions)) {
+                        return new Response($request->isMethod('HEAD') ? '' : $twig->render('collection/collector_action_warning.html.twig', ['operation' => $operation]), 200, self::HEADERS);
+                    }
                     return new RedirectResponse($urls->generate('admin_collectors'), 303, self::HEADERS);
                 } catch (CollectorAccessDenied $error) {
                     return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);

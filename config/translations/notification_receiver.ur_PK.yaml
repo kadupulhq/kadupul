@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "نوٹیفکیشن وصول کنندہ کی فیلڈز میں درست یک سطری متن ہونا ضروری ہے۔"
 "Notification receiver not found.": "نوٹیفکیشن وصول کنندہ نہیں ملا۔"
 "Notification receiver saved.": "نوٹیفکیشن وصول کنندہ محفوظ ہو گیا۔"
+"Notification receivers can only be changed on the Main Data Collector.": "اطلاع وصول کنندگان کو صرف مرکزی ڈیٹا کلیکٹر پر تبدیل کیا جا سکتا ہے۔"
 "Notifications": "نوٹیفکیشنز"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "اس صفحے کو کھولنے کے بعد ایک یا زیادہ منتخب اطلاع وصول کنندگان تبدیل ہو گئے ہیں۔ دوبارہ کوشش سے پہلے صفحہ دوبارہ لوڈ کریں۔"

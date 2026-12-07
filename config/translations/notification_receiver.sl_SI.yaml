@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Polja prejemnika obvestil morajo vsebovati veljavno enovrstično besedilo."
 "Notification receiver not found.": "Prejemnik obvestil ni bil najden."
 "Notification receiver saved.": "Prejemnik obvestil je shranjen."
+"Notification receivers can only be changed on the Main Data Collector.": "Prejemnike obvestil je mogoče spreminjati samo na glavnem zbiralniku podatkov."
 "Notifications": "Obvestila"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Eden ali več izbranih prejemnikov obvestil se je spremenilo, odkar ste odprli to stran. Pred ponovnim poskusom znova naložite stran."

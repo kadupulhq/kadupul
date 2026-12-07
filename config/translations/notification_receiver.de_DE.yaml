@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Felder des Benachrichtigungsempfängers müssen gültigen einzeiligen Text enthalten."
 "Notification receiver not found.": "Benachrichtigungsempfänger nicht gefunden."
 "Notification receiver saved.": "Benachrichtigungsempfänger gespeichert."
+"Notification receivers can only be changed on the Main Data Collector.": "Benachrichtigungsempfänger können nur auf dem Haupt-Datensammler geändert werden."
 "Notifications": "Benachrichtigungen"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Mindestens ein ausgewählter Benachrichtigungsempfänger wurde geändert, seit Sie diese Seite geöffnet haben. Laden Sie neu, bevor Sie es erneut versuchen."

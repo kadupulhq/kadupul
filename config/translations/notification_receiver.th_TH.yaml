@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "ฟิลด์ผู้รับการแจ้งเตือนต้องมีข้อความบรรทัดเดียวที่ถูกต้อง"
 "Notification receiver not found.": "ไม่พบผู้รับการแจ้งเตือน"
 "Notification receiver saved.": "บันทึกผู้รับการแจ้งเตือนแล้ว"
+"Notification receivers can only be changed on the Main Data Collector.": "เปลี่ยนผู้รับการแจ้งเตือนได้เฉพาะบนตัวรวบรวมข้อมูลหลักเท่านั้น"
 "Notifications": "การแจ้งเตือน"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ผู้รับการแจ้งเตือนที่เลือกอย่างน้อยหนึ่งรายการมีการเปลี่ยนแปลงตั้งแต่คุณเปิดหน้านี้ โปรดโหลดใหม่ก่อนลองอีกครั้ง"

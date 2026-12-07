@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "নোটিফিকেশন রিসিভার ফিল্ডগুলোতে অবশ্যই বৈধ এক-লাইনের টেক্সট থাকতে হবে।"
 "Notification receiver not found.": "নোটিফিকেশন রিসিভার পাওয়া যায়নি।"
 "Notification receiver saved.": "নোটিফিকেশন রিসিভার সংরক্ষিত হয়েছে।"
+"Notification receivers can only be changed on the Main Data Collector.": "বিজ্ঞপ্তি প্রাপকদের শুধুমাত্র প্রধান ডেটা সংগ্রাহকে পরিবর্তন করা যায়।"
 "Notifications": "নোটিফিকেশনসমূহ"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "এই পৃষ্ঠা খোলার পর এক বা একাধিক নির্বাচিত বিজ্ঞপ্তি প্রাপক পরিবর্তিত হয়েছে। আবার চেষ্টা করার আগে পৃষ্ঠাটি পুনরায় লোড করুন।"

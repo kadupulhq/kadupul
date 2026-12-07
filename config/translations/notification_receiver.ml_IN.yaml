@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "അറിയിപ്പ് സ്വീകർത്താവ് ഫീൽഡുകളിൽ സാധുവായ ഒറ്റ വരി ടെക്സ്റ്റ് ഉണ്ടായിരിക്കണം."
 "Notification receiver not found.": "അറിയിപ്പ് സ്വീകർത്താവ് കണ്ടെത്തിയില്ല."
 "Notification receiver saved.": "അറിയിപ്പ് സ്വീകർത്താവ് സംരക്ഷിച്ചു."
+"Notification receivers can only be changed on the Main Data Collector.": "അറിയിപ്പ് സ്വീകർത്താക്കളെ പ്രധാന ഡാറ്റ ശേഖരണിയിൽ മാത്രമേ മാറ്റാൻ കഴിയൂ."
 "Notifications": "അറിയിപ്പുകൾ"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ഈ പേജ് തുറന്നതിനുശേഷം തിരഞ്ഞെടുത്ത ഒന്നോ അതിലധികമോ അറിയിപ്പ് സ്വീകർത്താക്കൾ മാറിയിട്ടുണ്ട്. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് പേജ് റീലോഡ് ചെയ്യുക."

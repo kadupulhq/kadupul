@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Los campos del receptor de notificaciones deben contener texto válido de una sola línea."
 "Notification receiver not found.": "Receptor de notificaciones no encontrado."
 "Notification receiver saved.": "Receptor de notificaciones guardado."
+"Notification receivers can only be changed on the Main Data Collector.": "Los receptores de notificaciones solo se pueden cambiar en el recolector de datos principal."
 "Notifications": "Notificaciones"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Uno o más receptores de notificaciones seleccionados cambiaron desde que abrió esta página. Recargue antes de volver a intentarlo."

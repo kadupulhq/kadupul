@@ -15,6 +15,7 @@ use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverActivity;
 use Kadupul\Platform\Application\Port\NotificationReceiverStore;
 use Kadupul\Platform\Application\Query\NotificationReceiverAccessDenied;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -33,6 +34,18 @@ final class NotificationReceiverRequest
     public static function message(string $message, int $status, TranslatorInterface $translator): Response
     {
         return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
+    }
+
+    /**
+     * Refuses a change made on a Remote Data Collector. Its receiver tables
+     * are replicated from the primary, and the audited write runs only there.
+     */
+    public static function refuseOffPrimary(LegacyConfiguration $configuration, TranslatorInterface $translator): ?Response
+    {
+        if (($configuration->values()['collector_id'] ?? null) === 1) {
+            return null;
+        }
+        return self::message('Notification receivers can only be changed on the Main Data Collector.', 409, $translator);
     }
 
     /**

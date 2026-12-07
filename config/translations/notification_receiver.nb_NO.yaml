@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Felt for varselmottaker må inneholde gyldig tekst på én linje."
 "Notification receiver not found.": "Varselmottakeren ble ikke funnet."
 "Notification receiver saved.": "Varselmottakeren ble lagret."
+"Notification receivers can only be changed on the Main Data Collector.": "Varslingsmottakere kan bare endres på hoveddatainnsamleren."
 "Notifications": "Varsler"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Én eller flere valgte varslingsmottakere er endret siden du åpnet denne siden. Last inn på nytt før du prøver igjen."

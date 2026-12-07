@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Поља примаоца обавештења морају садржати исправан текст у једном реду."
 "Notification receiver not found.": "Прималац обавештења није пронађен."
 "Notification receiver saved.": "Прималац обавештења је сачуван."
+"Notification receivers can only be changed on the Main Data Collector.": "Примаоци обавештења могу се мењати само на главном сакупљачу података."
 "Notifications": "Обавештења"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Један или више изабраних прималаца обавештења промењено је откад сте отворили ову страницу. Поново учитајте пре новог покушаја."

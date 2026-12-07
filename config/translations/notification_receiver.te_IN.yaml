@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "నోటిఫికేషన్ రిసీవర్ ఫీల్డ్‌లు చెల్లుబాటు అయ్యే సింగిల్-లైన్ టెక్స్ట్‌ను కలిగి ఉండాలి."
 "Notification receiver not found.": "నోటిఫికేషన్ రిసీవర్ కనుగొనబడలేదు."
 "Notification receiver saved.": "నోటిఫికేషన్ రిసీవర్ సేవ్ చేయబడింది."
+"Notification receivers can only be changed on the Main Data Collector.": "నోటిఫికేషన్ గ్రహీతలను ప్రధాన డేటా సేకరణకర్తపై మాత్రమే మార్చవచ్చు."
 "Notifications": "నోటిఫికేషన్లు"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ఈ పేజీని తెరిచిన తర్వాత ఎంచుకున్న ఒకటి లేదా అంతకంటే ఎక్కువ నోటిఫికేషన్ గ్రహీతలు మారారు. మళ్లీ ప్రయత్నించే ముందు పేజీని మళ్లీ లోడ్ చేయండి."

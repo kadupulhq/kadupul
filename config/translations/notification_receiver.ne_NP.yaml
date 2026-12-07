@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "सूचना प्राप्तकर्ताका फिल्डहरूमा मान्य एक-पङ्क्तिको पाठ हुनुपर्छ।"
 "Notification receiver not found.": "सूचना प्राप्तकर्ता फेला परेन।"
 "Notification receiver saved.": "सूचना प्राप्तकर्ता सुरक्षित गरियो।"
+"Notification receivers can only be changed on the Main Data Collector.": "सूचना प्रापकहरू मुख्य डेटा सङ्कलकमा मात्र परिवर्तन गर्न सकिन्छ।"
 "Notifications": "सूचनाहरू"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "यो पृष्ठ खोलेपछि एक वा बढी चयन गरिएका सूचना प्रापकहरू परिवर्तन भएका छन्। फेरि प्रयास गर्नुअघि पृष्ठ पुनः लोड गर्नुहोस्।"

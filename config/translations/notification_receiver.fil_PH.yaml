@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Dapat maglaman ng wastong tekstong isang linya ang mga field ng notification receiver."
 "Notification receiver not found.": "Hindi nakita ang notification receiver."
 "Notification receiver saved.": "Na-save ang notification receiver."
+"Notification receivers can only be changed on the Main Data Collector.": "Ang mga tatanggap ng abiso ay mababago lamang sa pangunahing data collector."
 "Notifications": "Mga Notification"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Nagbago ang isa o higit pang napiling tagatanggap ng notification mula nang buksan mo ang pahinang ito. Mag-reload bago subukang muli."

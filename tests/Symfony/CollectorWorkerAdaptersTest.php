@@ -66,6 +66,24 @@ final class CollectorWorkerAdaptersTest extends TestCase
         self::assertTrue($succeeded->connects(self::SETTINGS, ''));
     }
 
+    public function testTheConnectionTestBoundsReadsAndStopsRetryingAfterTheWindow(): void
+    {
+        $before = ini_get('mysqlnd.net_read_timeout');
+        $seen = [];
+        $now = 0.0;
+        $slow = new PdoCollectorConnectionTester(static function () use (&$seen, &$now): object {
+            $seen[] = ini_get('mysqlnd.net_read_timeout');
+            // Each attempt uses up the retry window, as a hung server would.
+            $now += PdoCollectorConnectionTester::RETRY_WINDOW;
+            throw new \PDOException('timed out');
+        }, static function () use (&$now): float {
+            return $now;
+        });
+        self::assertFalse($slow->connects(self::SETTINGS, ''));
+        self::assertSame([(string) PdoCollectorConnectionTester::TIMEOUT], $seen);
+        self::assertSame($before, ini_get('mysqlnd.net_read_timeout'));
+    }
+
     public function testTheConnectionTestNeverReachesALocalSocketOrAddsDsnOptions(): void
     {
         $attempts = 0;

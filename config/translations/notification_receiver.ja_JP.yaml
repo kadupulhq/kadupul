@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "通知受信側のフィールドには有効な 1 行テキストを含める必要があります。"
 "Notification receiver not found.": "通知受信側が見つかりません。"
 "Notification receiver saved.": "通知受信側を保存しました。"
+"Notification receivers can only be changed on the Main Data Collector.": "通知受信者はメインデータコレクターでのみ変更できます。"
 "Notifications": "通知"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "このページを開いた後に、選択した1つ以上の通知レシーバーが変更されました。再試行する前に再読み込みしてください。"

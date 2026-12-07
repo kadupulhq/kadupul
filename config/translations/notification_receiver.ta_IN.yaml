@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "அறிவிப்புப் பெறுநர் புலங்கள் சரியான ஒற்றை வரி உரையைக் கொண்டிருக்க வேண்டும்."
 "Notification receiver not found.": "அறிவிப்புப் பெறுநர் கிடைக்கவில்லை."
 "Notification receiver saved.": "அறிவிப்புப் பெறுநர் சேமிக்கப்பட்டது."
+"Notification receivers can only be changed on the Main Data Collector.": "அறிவிப்பு பெறுநர்களை முதன்மை தரவு சேகரிப்பானில் மட்டுமே மாற்ற முடியும்."
 "Notifications": "அறிவிப்புகள்"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "இந்தப் பக்கத்தைத் திறந்த பிறகு தேர்ந்தெடுத்த ஒன்று அல்லது அதற்கு மேற்பட்ட அறிவிப்புப் பெறுநர்கள் மாறியுள்ளனர். மீண்டும் முயலும் முன் பக்கத்தை மீண்டும் ஏற்றவும்."

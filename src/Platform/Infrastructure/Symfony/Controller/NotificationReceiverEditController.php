@@ -13,9 +13,11 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverStore;
 use Kadupul\Platform\Application\Query\NotificationReceiverAccessDenied;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\NotificationReceiver;
 use Kadupul\Platform\Domain\NotificationReceiverChange;
 use Kadupul\Platform\Infrastructure\Symfony\Form\NotificationReceiverType;
+use Kadupul\Platform\Infrastructure\Symfony\NotificationReceiverRequest;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
@@ -33,7 +35,7 @@ final class NotificationReceiverEditController
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
 
     #[Route('/utilities/notification-receivers/new', name: 'notification_receiver_create', methods: ['GET', 'HEAD', 'POST'])]
-    public function create(Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function create(Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -47,11 +49,14 @@ final class NotificationReceiverEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
         }
+        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
+        }
         return $this->edit($actor->id, null, $defaults, $request, $store, $forms, $twig, $urls, $translator);
     }
 
     #[Route('/utilities/notification-receivers/{id}/edit', name: 'notification_receiver_edit', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function update(int $id, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function update(int $id, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -64,6 +69,9 @@ final class NotificationReceiverEditController
             return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        }
+        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
         }
         if ($receiver === null) {
             return new Response($translator->trans('Notification receiver not found.', [], 'notification_receiver'), 404, self::HEADERS);

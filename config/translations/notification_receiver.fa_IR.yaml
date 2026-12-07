@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "فیلدهای گیرنده اعلان باید شامل متن تک‌خطی معتبر باشند."
 "Notification receiver not found.": "گیرنده اعلان یافت نشد."
 "Notification receiver saved.": "گیرنده اعلان ذخیره شد."
+"Notification receivers can only be changed on the Main Data Collector.": "گیرندگان اعلان فقط در گردآورنده داده اصلی قابل تغییر هستند."
 "Notifications": "اعلان‌ها"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "یک یا چند گیرنده اعلان انتخاب‌شده از زمان باز کردن این صفحه تغییر کرده‌اند. پیش از تلاش دوباره، صفحه را بارگذاری مجدد کنید."

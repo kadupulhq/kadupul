@@ -39,6 +39,7 @@ final class CollectorRoutesTest extends TestCase
     private ?Actor $actor;
     private bool $denied = false;
     private int $collector = 1;
+    private bool $complete = true;
     private int $reads = 0;
     /** @var list<list<mixed>> */
     private array $writes = [];
@@ -75,8 +76,9 @@ final class CollectorRoutesTest extends TestCase
         $editor->method('save')->willReturnCallback(function (int $actor, int $id, CollectorChange $change, string $revision): void {
             $this->writes[] = ['save', $actor, $id, $change->password, $revision];
         });
-        $editor->method('apply')->willReturnCallback(function (int $actor, string $operation, array $ids): void {
+        $editor->method('apply')->willReturnCallback(function (int $actor, string $operation, array $ids): bool {
             $this->writes[] = ['apply', $actor, $operation, $ids];
+            return $this->complete;
         });
         $container->set(CollectorEditor::class, $editor);
         $resolver = $this->createMock(CollectorAddressResolver::class);
@@ -135,6 +137,10 @@ final class CollectorRoutesTest extends TestCase
         self::assertSame('/data-collection/collectors/2/edit?saved=1', $saved->headers->get('Location'));
         // A blank password keeps the stored one.
         self::assertSame([['save', 42, 2, null, self::REVISION]], $this->writes);
+        // The clear box empties it, as blanking the old prefilled field did; a typed password wins.
+        $this->post('/data-collection/collectors/2/edit', ['collector' => ['dbpass_clear' => '1'] + self::FIELDS]);
+        $this->post('/data-collection/collectors/2/edit', ['collector' => ['dbpass_clear' => '1', 'dbpass' => 'typed-password'] + self::FIELDS]);
+        self::assertSame(['', 'typed-password'], [$this->writes[1][3], $this->writes[2][3]]);
     }
 
     public function testTheConnectionTestIsAPostThatNeverSavesOrEchoesThePassword(): void
@@ -145,9 +151,23 @@ final class CollectorRoutesTest extends TestCase
         $page = $this->post('/data-collection/collectors/2/connection-test', ['collector' => ['dbpass' => 'typed-password'] + self::FIELDS]);
         self::assertSame(200, $page->getStatusCode());
         self::assertStringNotContainsString('typed-password', (string) $page->getContent());
+        // Unchanged settings reuse the stored password.
         $this->post('/data-collection/collectors/2/connection-test', ['collector' => self::FIELDS]);
         self::assertSame(['typed-password', self::SECRET], $this->tested);
         self::assertSame([], $this->writes);
+    }
+
+    public function testTheStoredPasswordIsOnlyTestedAgainstTheStoredConnectionSettings(): void
+    {
+        foreach (['dbhost' => 'other.example.net', 'dbport' => '3307', 'dbuser' => 'other', 'dbdefault' => 'other', 'dbssl' => '1', 'dbsslca' => '/tmp/ca.pem'] as $field => $value) {
+            $page = $this->post('/data-collection/collectors/2/connection-test', ['collector' => [$field => $value] + self::FIELDS]);
+            self::assertSame(422, $page->getStatusCode(), $field);
+            self::assertStringContainsString('Enter the remote database password to test changed connection settings.', (string) $page->getContent());
+        }
+        self::assertSame([], $this->tested);
+        $this->post('/data-collection/collectors/2/connection-test', ['collector' => ['dbhost' => 'other.example.net', 'dbpass' => 'typed-password'] + self::FIELDS]);
+        $this->post('/data-collection/collectors/2/connection-test', ['collector' => ['dbhost' => 'other.example.net', 'dbpass_clear' => '1'] + self::FIELDS]);
+        self::assertSame(['typed-password', ''], $this->tested);
     }
 
     public function testBulkActionsConfirmThenApplyWithCsrf(): void
@@ -160,6 +180,33 @@ final class CollectorRoutesTest extends TestCase
         self::assertSame([], $this->writes);
         $done = $this->post('/data-collection/collectors/actions/disable?ids[]=2', ['collection_collector_action' => $fields + ['_token' => 'csrf-token']]);
         self::assertSame([303, [['apply', 42, 'disable', [2]]]], [$done->getStatusCode(), $this->writes]);
+    }
+
+    public function testACommittedChangeWithAFailedFollowUpIsReportedAsSaved(): void
+    {
+        $this->complete = false;
+        $fields = ['selection' => '[2]', 'revisions' => '{"2":"' . self::REVISION . '"}', '_token' => 'csrf-token'];
+        $done = $this->post('/data-collection/collectors/actions/delete?ids[]=2', ['collection_collector_action' => $fields]);
+        self::assertSame(200, $done->getStatusCode());
+        self::assertStringContainsString('The change was saved, but a follow-up step failed. Check the log.', (string) $done->getContent());
+        self::assertSame([['apply', 42, 'delete', [2]]], $this->writes);
+    }
+
+    public function testChangesOnARemoteCollectorAreRefusedBeforeTheFormIsProcessed(): void
+    {
+        $this->collector = 2;
+        self::assertSame(200, $this->get('/data-collection/collectors/2/edit')->getStatusCode());
+        $fields = ['selection' => '[2]', 'revisions' => '{"2":"' . self::REVISION . '"}', '_token' => 'csrf-token'];
+        foreach ([
+            '/data-collection/collectors/2/edit' => ['collector' => self::FIELDS],
+            '/data-collection/collectors/actions/disable?ids[]=2' => ['collection_collector_action' => $fields],
+            '/data-collection/collectors/actions/delete?ids[]=2' => ['collection_collector_action' => $fields],
+        ] as $path => $body) {
+            $refused = $this->post($path, $body);
+            self::assertSame(409, $refused->getStatusCode(), $path);
+            self::assertSame('Data Collectors can only be changed on the Main Data Collector.', $refused->getContent(), $path);
+        }
+        self::assertSame([], $this->writes);
     }
 
     public function testFullSyncReportsFailuresAndRunsOnlyOnTheMainCollector(): void

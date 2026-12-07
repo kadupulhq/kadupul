@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Kennisgewingontvangervelde moet geldige enkelreël-teks bevat."
 "Notification receiver not found.": "Kennisgewingontvanger nie gevind nie."
 "Notification receiver saved.": "Kennisgewingontvanger gestoor."
+"Notification receivers can only be changed on the Main Data Collector.": "Kennisgewingontvangers kan slegs op die hoofdataversamelaar verander word."
 "Notifications": "Kennisgewings"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Een of meer gekose kennisgewingontvangers het verander sedert u hierdie bladsy oopgemaak het. Herlaai voordat u weer probeer."

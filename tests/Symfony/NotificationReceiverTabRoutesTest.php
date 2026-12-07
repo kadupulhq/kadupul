@@ -31,6 +31,7 @@ final class NotificationReceiverTabRoutesTest extends TestCase
     private ?Actor $actor;
     private bool $denied = false;
     private int $reads = 0;
+    private int $collector = 1;
     /** @var list<list<mixed>> */
     private array $writes = [];
     /** @var list<array<string, mixed>> */
@@ -82,7 +83,7 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         });
         $container->set(NotificationReceiverActivity::class, $activity);
         $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['collector_id' => 1]);
+        $configuration->method('values')->willReturnCallback(fn(): array => ['collector_id' => $this->collector]);
         $container->set(LegacyConfiguration::class, $configuration);
     }
 
@@ -152,6 +153,25 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         self::assertSame(422, $this->post('/utilities/notification-receivers/7/logs/purge', [])->getStatusCode());
         self::assertSame(303, $this->post('/utilities/notification-receivers/7/logs/purge', ['notification_receiver_selection' => ['_token' => 'csrf-token']])->getStatusCode());
         self::assertSame([['forward', 42, 7, ['1.3.6.1.6.3.1.1.5.3'], true], ['purge', 42, 7]], $this->writes);
+    }
+
+    public function testChangesOnARemoteCollectorAreRefusedBeforeTheFormIsProcessed(): void
+    {
+        $this->collector = 2;
+        self::assertSame(200, $this->get('/utilities/notification-receivers/7/logs')->getStatusCode());
+        $token = ['_token' => 'csrf-token'];
+        foreach ([
+            '/utilities/notification-receivers/actions/delete?ids[]=7' => ['notification_receiver_selection' => ['selection' => '[7]', 'revisions' => '{"7":"' . self::REVISION . '"}'] + $token],
+            '/utilities/notification-receivers/7/notifications/forward?oids[]=1.3.6.1.6.3.1.1.5.3' => ['notification_receiver_selection' => ['selection' => '["1.3.6.1.6.3.1.1.5.3"]'] + $token],
+            '/utilities/notification-receivers/7/logs/purge' => ['notification_receiver_selection' => $token],
+            '/utilities/notification-receivers/7/edit' => ['notification_receiver' => $token],
+            '/utilities/notification-receivers/new' => ['notification_receiver' => $token],
+        ] as $path => $body) {
+            $refused = $this->post($path, $body);
+            self::assertSame(409, $refused->getStatusCode(), $path);
+            self::assertSame('Notification receivers can only be changed on the Main Data Collector.', $refused->getContent(), $path);
+        }
+        self::assertSame([], $this->writes);
     }
 
     public function testLegacyUrlsReachTheMatchingPagesAndOldPostsDoNotWrite(): void

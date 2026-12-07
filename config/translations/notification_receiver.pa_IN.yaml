@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ ਖੇਤਰਾਂ ਵਿੱਚ ਵੈਧ ਇੱਕ-ਲਾਈਨ ਟੈਕਸਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
 "Notification receiver not found.": "ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ ਨਹੀਂ ਮਿਲਿਆ।"
 "Notification receiver saved.": "ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ ਸੰਭਾਲਿਆ ਗਿਆ।"
+"Notification receivers can only be changed on the Main Data Collector.": "ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ ਸਿਰਫ਼ ਮੁੱਖ ਡਾਟਾ ਕੁਲੈਕਟਰ 'ਤੇ ਬਦਲੇ ਜਾ ਸਕਦੇ ਹਨ।"
 "Notifications": "ਸੂਚਨਾਵਾਂ"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "ਇਹ ਪੰਨਾ ਖੋਲ੍ਹਣ ਤੋਂ ਬਾਅਦ ਇੱਕ ਜਾਂ ਵੱਧ ਚੁਣੇ ਸੂਚਨਾ ਪ੍ਰਾਪਤਕਰਤਾ ਬਦਲ ਗਏ ਹਨ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੰਨਾ ਮੁੜ ਲੋਡ ਕਰੋ।"

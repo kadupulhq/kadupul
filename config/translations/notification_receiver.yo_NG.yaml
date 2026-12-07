@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Àwọn ààyè olùgbà ìfitọ́nilétí gbọ́dọ̀ ní ọ̀rọ̀ ìlà-kan tí ó tọ́."
 "Notification receiver not found.": "A kò rí olùgbà ìfitọ́nilétí."
 "Notification receiver saved.": "A ti fipamọ́ olùgbà ìfitọ́nilétí."
+"Notification receivers can only be changed on the Main Data Collector.": "Awọn olugba iwifunni le yipada lori olugba data akọkọ nikan."
 "Notifications": "Àwọn Ìfitọ́nilétí"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Ọ̀kan tàbí ju bẹ́ẹ̀ lọ nínú àwọn olùgbà ìfitónilétí tí a yàn ti yípadà láti ìgbà tí o ṣí ojú-ìwé yìí. Tún un gbé kí o tó tún gbìyànjú."

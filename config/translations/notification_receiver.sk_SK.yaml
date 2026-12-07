@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Polia príjemcu oznámení musia obsahovať platný jednoriadkový text."
 "Notification receiver not found.": "Príjemca oznámení sa nenašiel."
 "Notification receiver saved.": "Príjemca oznámení bol uložený."
+"Notification receivers can only be changed on the Main Data Collector.": "Príjemcov oznámení možno meniť iba na hlavnom zberači údajov."
 "Notifications": "Oznámenia"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Jeden alebo viac vybraných príjemcov upozornení sa od otvorenia tejto stránky zmenilo. Pred opakovaním stránku znova načítajte."

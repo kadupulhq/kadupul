@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Ilmoitusten vastaanottajan kenttien on sisällettävä kelvollista yksirivistä tekstiä."
 "Notification receiver not found.": "Ilmoitusten vastaanottajaa ei löytynyt."
 "Notification receiver saved.": "Ilmoitusten vastaanottaja tallennettiin."
+"Notification receivers can only be changed on the Main Data Collector.": "Ilmoitusten vastaanottajia voi muuttaa vain päätiedonkerääjässä."
 "Notifications": "Ilmoitukset"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Yksi tai useampi valittu ilmoitusten vastaanottaja on muuttunut sen jälkeen, kun avasit tämän sivun. Lataa sivu uudelleen ennen kuin yrität uudelleen."

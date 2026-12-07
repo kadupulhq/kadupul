@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Sehemu za mpokeaji wa arifa lazima ziwe na maandishi halali ya mstari mmoja."
 "Notification receiver not found.": "Mpokeaji wa arifa hakupatikana."
 "Notification receiver saved.": "Mpokeaji wa arifa amehifadhiwa."
+"Notification receivers can only be changed on the Main Data Collector.": "Wapokeaji arifa wanaweza kubadilishwa tu kwenye kikusanya data kikuu."
 "Notifications": "Arifa"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Mpokeaji arifa mmoja au zaidi aliyechaguliwa amebadilika tangu ulipofungua ukurasa huu. Pakia upya kabla ya kujaribu tena."

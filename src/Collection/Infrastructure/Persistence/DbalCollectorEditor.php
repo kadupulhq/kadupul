@@ -128,7 +128,7 @@ final readonly class DbalCollectorEditor implements CollectorEditor
         });
     }
 
-    public function apply(int $actorId, string $operation, array $ids, array $revisions): void
+    public function apply(int $actorId, string $operation, array $ids, array $revisions): bool
     {
         AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, CollectorId::MAX_ID, self::INVALID, self::SELECTION_CHANGED);
         if (!in_array($operation, ['delete', 'disable', 'enable', 'clear-statistics'], true)) {
@@ -155,14 +155,25 @@ final readonly class DbalCollectorEditor implements CollectorEditor
                 default => $this->database->executeStatement('UPDATE poller SET total_time = 0, max_time = 0, min_time = 9999999, avg_time = 0, total_polls = 0 WHERE id IN (?)', [$ids], $types),
             };
         });
+        // The change is committed; a failed follow-up is reported, not treated as an uncertain outcome.
+        $complete = true;
         if ($operation === 'delete') {
-            // Running discovery processes follow their network; MEMORY tables cannot join the transaction.
-            $this->database->executeStatement('UPDATE automation_processes SET poller_id = 1 WHERE poller_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+            try {
+                // Running discovery processes follow their network; MEMORY tables cannot join the transaction.
+                $this->database->executeStatement('UPDATE automation_processes SET poller_id = 1 WHERE poller_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+            } catch (\Throwable) {
+                $complete = false;
+            }
         }
         if ($operation !== 'clear-statistics') {
             $verb = ['delete' => 'deleted', 'disable' => 'disabled', 'enable' => 'enabled'][$operation];
-            $this->log->record('WEBUI', 'NOTE: The poller(s) with the id(s): ' . implode(',', $ids) . ' ' . $verb . ' by user ' . $actorId);
+            try {
+                $this->log->record('WEBUI', 'NOTE: The poller(s) with the id(s): ' . implode(',', $ids) . ' ' . $verb . ' by user ' . $actorId);
+            } catch (\Throwable) {
+                $complete = false;
+            }
         }
+        return $complete;
     }
 
     public function timezones(string $term, ?int $limit = null): array

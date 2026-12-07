@@ -15,6 +15,7 @@ use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverActivity;
 use Kadupul\Platform\Application\Port\NotificationReceiverStore;
 use Kadupul\Platform\Application\Query\NotificationReceiverAccessDenied;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\NotificationReceiver;
 use Kadupul\Platform\Infrastructure\Symfony\Form\NotificationReceiverSelectionType;
 use Kadupul\Platform\Infrastructure\Symfony\NotificationReceiverRequest;
@@ -85,7 +86,7 @@ final readonly class NotificationReceiverTabController
     }
 
     #[Route('/utilities/notification-receivers/{id}/notifications/{operation}', name: 'notification_receiver_forwarding', requirements: ['id' => '[1-9][0-9]{0,9}', 'operation' => 'forward|stop'], methods: ['GET', 'HEAD', 'POST'])]
-    public function forwarding(int $id, string $operation, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, NotificationReceiverActivity $activity, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function forwarding(int $id, string $operation, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, NotificationReceiverActivity $activity, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -97,6 +98,9 @@ final readonly class NotificationReceiverTabController
             return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        }
+        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
         }
         [$receiver, $denied] = $this->receiver($id, $store, $translator);
         if ($denied !== null) {
@@ -192,7 +196,7 @@ final readonly class NotificationReceiverTabController
     }
 
     #[Route('/utilities/notification-receivers/{id}/logs/purge', name: 'notification_receiver_log_purge', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['POST'])]
-    public function purge(int $id, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverActivity $activity, FormFactoryInterface $forms, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function purge(int $id, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverActivity $activity, LegacyConfiguration $configuration, FormFactoryInterface $forms, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -204,6 +208,9 @@ final readonly class NotificationReceiverTabController
             return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        }
+        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
         }
         $form = $forms->create(NotificationReceiverSelectionType::class, [], ['csrf_token_id' => 'notification_receiver_log_purge']);
         $form->handleRequest($request);

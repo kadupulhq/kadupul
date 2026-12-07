@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "अधिसूचना रिसीवर फ़ील्ड में मान्य एकल-पंक्ति पाठ होना चाहिए।"
 "Notification receiver not found.": "अधिसूचना रिसीवर नहीं मिला।"
 "Notification receiver saved.": "अधिसूचना रिसीवर सहेजा गया।"
+"Notification receivers can only be changed on the Main Data Collector.": "सूचना प्राप्तकर्ताओं को केवल मुख्य डेटा संग्राहक पर बदला जा सकता है।"
 "Notifications": "अधिसूचनाएँ"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "इस पेज को खोलने के बाद एक या अधिक चयनित सूचना प्राप्तकर्ता बदल गए हैं। फिर से प्रयास करने से पहले पेज रीलोड करें।"

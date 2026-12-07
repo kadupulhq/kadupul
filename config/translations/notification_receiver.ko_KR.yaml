@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "알림 수신기 필드에는 유효한 한 줄 텍스트를 입력해야 합니다."
 "Notification receiver not found.": "알림 수신기를 찾을 수 없습니다."
 "Notification receiver saved.": "알림 수신기가 저장되었습니다."
+"Notification receivers can only be changed on the Main Data Collector.": "알림 수신자는 기본 데이터 수집기에서만 변경할 수 있습니다."
 "Notifications": "알림"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "이 페이지를 연 후 선택한 알림 수신자 중 하나 이상이 변경되었습니다. 다시 시도하기 전에 새로 고치세요."

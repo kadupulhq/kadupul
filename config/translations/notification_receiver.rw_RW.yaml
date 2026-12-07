@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Imyanya y'uwakira amamenyesha igomba kuba irimo inyandiko yemewe iri ku murongo umwe."
 "Notification receiver not found.": "Uwakira amamenyesha ntiyabonetse."
 "Notification receiver saved.": "Uwakira amamenyesha yabitswe."
+"Notification receivers can only be changed on the Main Data Collector.": "Abakira imenyesha bashobora guhindurwa gusa ku mukusanya amakuru mukuru."
 "Notifications": "Imenyesha"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Uwakira imenyesha umwe cyangwa benshi watoranyijwe yahindutse kuva wafungura uru rupapuro. Ongera upakire mbere yo kongera kugerageza."

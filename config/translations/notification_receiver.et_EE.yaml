@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Teavituse vastuvõtja väljad peavad sisaldama kehtivat üherealist teksti."
 "Notification receiver not found.": "Teavituse vastuvõtjat ei leitud."
 "Notification receiver saved.": "Teavituse vastuvõtja salvestatud."
+"Notification receivers can only be changed on the Main Data Collector.": "Teavituste vastuvõtjaid saab muuta ainult peamises andmekogujas."
 "Notifications": "Teavitused"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Üks või mitu valitud teavituste vastuvõtjat on pärast selle lehe avamist muutunud. Laadi leht uuesti enne uuesti proovimist."

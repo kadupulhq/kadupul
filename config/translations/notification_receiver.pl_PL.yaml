@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Pola odbiorcy powiadomień muszą zawierać prawidłowy tekst jednowierszowy."
 "Notification receiver not found.": "Nie znaleziono odbiorcy powiadomień."
 "Notification receiver saved.": "Zapisano odbiorcę powiadomień."
+"Notification receivers can only be changed on the Main Data Collector.": "Odbiorców powiadomień można zmieniać tylko na głównym kolektorze danych."
 "Notifications": "Powiadomienia"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Co najmniej jeden wybrany odbiorca powiadomień zmienił się od otwarcia tej strony. Odśwież przed ponowną próbą."

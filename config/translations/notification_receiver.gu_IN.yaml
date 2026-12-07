@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "સૂચના પ્રાપ્તકર્તા ફીલ્ડ્સમાં માન્ય એક-લીટીનો ટેક્સ્ટ હોવો જોઈએ."
 "Notification receiver not found.": "સૂચના પ્રાપ્તકર્તા મળ્યો નથી."
 "Notification receiver saved.": "સૂચના પ્રાપ્તકર્તા સાચવવામાં આવ્યો."
+"Notification receivers can only be changed on the Main Data Collector.": "સૂચના પ્રાપ્તકર્તાઓ ફક્ત મુખ્ય ડેટા સંગ્રાહક પર બદલી શકાય છે."
 "Notifications": "સૂચનાઓ"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "આ પૃષ્ઠ ખોલ્યા પછી એક અથવા વધુ પસંદ કરેલા સૂચના પ્રાપ્તકર્તાઓ બદલાયા છે. ફરી પ્રયાસ કરતા પહેલાં પૃષ્ઠ ફરી લોડ કરો."

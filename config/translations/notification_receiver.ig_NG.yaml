@@ -54,6 +54,7 @@
 "Notification receiver fields must contain valid single-line text.": "Ubi onye nnata ọkwa ga-enwerịrị ederede otu ahịrị ziri ezi."
 "Notification receiver not found.": "Ahụghị onye nnata ọkwa."
 "Notification receiver saved.": "Echekwara onye nnata ọkwa."
+"Notification receivers can only be changed on the Main Data Collector.": "Enwere ike ịgbanwe ndị na-anata ọkwa naanị na isi onye na-anakọta data."
 "Notifications": "Ọkwa"
 "OID": "OID"
 "One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Otu ma ọ bụ karịa ndị nnata ọkwa ahọpụtara agbanweela kemgbe i meghere ibe a. Bugharịa tupu ịnwaa ọzọ."

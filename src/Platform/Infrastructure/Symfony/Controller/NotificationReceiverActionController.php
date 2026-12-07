@@ -13,6 +13,7 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverStore;
 use Kadupul\Platform\Application\Query\NotificationReceiverAccessDenied;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\NotificationReceiver;
 use Kadupul\Platform\Infrastructure\Symfony\Form\NotificationReceiverSelectionType;
 use Kadupul\Platform\Infrastructure\Symfony\NotificationReceiverRequest;
@@ -31,7 +32,7 @@ final readonly class NotificationReceiverActionController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     #[Route('/utilities/notification-receivers/actions/{operation}', name: 'notification_receiver_action', requirements: ['operation' => 'delete|enable|disable'], methods: ['GET', 'HEAD', 'POST'])]
-    public function __invoke(string $operation, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function __invoke(string $operation, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -43,6 +44,9 @@ final readonly class NotificationReceiverActionController
             return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        }
+        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+            return $refused;
         }
         try {
             $ids = NotificationReceiverRequest::ids($request->query->all()['ids'] ?? null);
