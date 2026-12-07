@@ -3277,9 +3277,10 @@ Connection, the time zone lookup and the bulk Delete, Disable, Enable, Full Sync
 and Clear Statistics actions are Symfony routes below `/data-collection/collectors`.
 They require console access and the Data Collector realm (3), checked before any
 read. Saves and bulk changes run through `AuditedPrimaryWrite` with a keyed
-revision per collector. Full Sync keeps `replicate_out()` behind
-`bin/legacy-collector-sync.php` and reports each collector's outcome separately.
-Routes, behavior differences and verification are in
+revision per collector. On a remote collector, the pages read the online
+primary, and posts that would write answer 409 before the form is processed.
+Full Sync keeps `replicate_out()` behind `bin/legacy-collector-sync.php` and
+reports each collector's outcome separately. Routes, behavior differences and verification are in
 [Data Collectors and SNMP notification receivers](migrations/administration-collectors-receivers.md).
 
 ### SNMP notification receiver editor

@@ -33,11 +33,15 @@ row answers 409 and nothing is written. Every form, including Test Connection,
 the forwarding actions and the log purge, carries a CSRF token.
 
 On a remote collector, these routes join the online-primary allowlist in
-`InstallationConfiguration`, as the lists already did, so they read and write the
-primary database. An offline collector refuses them.
+`InstallationConfiguration`, as the lists already did, so their pages read the
+primary database. An offline collector refuses them. Changes are made only on the
+main collector: a POST that would write, on a remote collector, answers 409
+before the form is processed.
 
 The collector delete reassigns devices, discovery networks and queued poller work
-to the main collector and writes the same `WEBUI` log line as `pollers.php`. Full
+to the main collector and writes the same `WEBUI` log line as `pollers.php`.
+Reassigning running discovery processes and the log line follow the commit; if
+either fails, the page says the change was saved and a follow-up step failed. Full
 Sync runs `bin/legacy-collector-sync.php`, which calls `replicate_out()` for each
 selected remote collector as before. The result page lists synchronized, failed
 and skipped collectors separately, and any failure answers 502, because a
@@ -54,9 +58,22 @@ searches escape their wildcards.
   themselves. A legacy edit URL without an ID answers 400.
 - Test Connection is a POST with a CSRF token that renders its result on the
   editor. It never saves, never echoes the password, makes at most three
-  attempts, and never uses a local socket: `localhost` fails.
+  attempts within a bounded time, limits each read as well as the connect, and
+  never uses a local socket: `localhost` fails.
+- Test Connection uses the stored password only when the host, port, user,
+  database name and SSL settings all match the stored collector. With any of
+  them changed, it asks for the password (422).
 - A blank password keeps the stored one; the stored password is never sent to
-  the browser. The SSL fields are always shown.
+  the browser. `pollers.php` prefilled the password, so blanking it cleared the
+  stored password; a "Clear the stored password" box now does that. A typed
+  password wins over the box. The SSL fields are always shown.
+- On a remote collector, `pollers.php` and `managers.php` wrote through the
+  online primary. The new routes refuse those writes with 409 and a message to
+  make the change on the main collector, because the audited write runs only
+  there.
+- The duplicate database host message now names the submitted host.
+- Notification and log searches match `%` and `_` literally; `managers.php`
+  passed them to LIKE as wildcards.
 - Sync Interval accepts only the listed choices, and the port must be 1 to 65535.
 - A short hostname is compared with the other collectors as `pollers.php`
   intended; a typo there made it match every collector.
@@ -78,7 +95,11 @@ searches escape their wildcards.
   stale revisions, revoked access, delete reassignment, bulk updates,
   forwarding, purge, and MIB-scoped log descriptions.
 - `CollectorWorkerAdaptersTest` covers the Full Sync handoff, including partial
-  and unknown outcomes, and the connection test.
+  and unknown outcomes, and the connection test's retry cap, read timeout and
+  retry window. `CollectorSyncWorkerNativeTest` runs a copy of
+  `bin/legacy-collector-sync.php` with a fixture bootstrap.
+- `CollectorAddressesTest` covers the reverse, forward, DNS-record and short-name
+  branches of the duplicate candidates with injected resolvers.
 - `InstallationConfigurationTest` checks the collector allowlist with the real
   configuration loader.
 - The entry-point classifier certifies every new route, and the sink, hotspot
