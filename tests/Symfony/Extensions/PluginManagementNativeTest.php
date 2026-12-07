@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests\Extensions;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Runner\CodeCoverage;
 use Symfony\Component\Process\Process;
 
 /**
@@ -23,6 +24,8 @@ final class PluginManagementNativeTest extends TestCase
 {
     private const int ACTOR = 42;
 
+    private static ?bool $childPcovLoaded = null;
+    private static bool $coverageRejectionsVerified = false;
     private ?\PDO $database = null;
     private string $schema = '';
     private string $directory = '';
@@ -274,6 +277,34 @@ final class PluginManagementNativeTest extends TestCase
         return array_map(static fn(array $row): array => [$row['hook'], $row['function'], (int) $row['status']], $statement->fetchAll(\PDO::FETCH_ASSOC));
     }
 
+    private function importCoverage(string $worker, string $scenario): void
+    {
+        require_once dirname(__DIR__, 2) . '/Helpers/NativeChildCoverageEvidence.php';
+        require_once __DIR__ . '/PluginManagementCoverageRegistration.php';
+        $root = dirname(__DIR__, 3);
+        $reports = glob($this->directory . '/coverage/*.coverage');
+        self::assertIsArray($reports);
+        self::assertCount(1, $reports);
+        $r = PluginManagementCoverageRegistration::class;
+        $coverage = \NativeChildCoverageEvidence::load($reports[0], $root, $r::PRODUCER, $scenario, $r::SOURCES, $r::MARKERS, [$worker]);
+        if (!self::$coverageRejectionsVerified) {
+            self::assertSame(count($r::SOURCES) + count($r::MARKERS) + 10, \NativeChildCoverageEvidence::verifyRejections(
+                $reports[0],
+                $root,
+                $r::PRODUCER,
+                $scenario,
+                $r::SOURCES,
+                $r::MARKERS,
+                [$worker],
+                'include/auth.php'
+            ));
+            self::$coverageRejectionsVerified = true;
+        }
+        CodeCoverage::instance()->codeCoverage()->merge($coverage);
+        self::assertTrue(unlink($reports[0] . '.json'));
+        self::assertTrue(unlink($reports[0]));
+    }
+
     /** @param array<string, mixed> $entry */
     private function worker(string $script, array $entry): Process
     {
@@ -289,8 +320,31 @@ final class PluginManagementNativeTest extends TestCase
         $packet = ['actor' => self::ACTOR, 'credential' => $this->credential, 'session_id' => $session, 'session_path' => $this->directory . '/sessions',
             'page_path' => '/fixture/about.php', 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],
             'cookies' => ['BrowserRealmDenialFixture' => $session], 'query' => []] + $entry;
-        $child = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', $this->directory . '/bin/' . $script], null, $environment, json_encode($packet, JSON_THROW_ON_ERROR), 60);
+        $options = ['-d', 'auto_prepend_file='];
+        $scenario = hash('sha256', json_encode([$script, $packet], JSON_THROW_ON_ERROR));
+        $measured = CodeCoverage::instance()->isActive();
+        if ($measured) {
+            if (!is_dir($this->directory . '/coverage')) {
+                self::assertTrue(mkdir($this->directory . '/coverage', 0700));
+            }
+            $options = ['-d', 'extension=pcov.so', '-d', 'pcov.enabled=1', '-d', 'pcov.directory=/',
+                '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'auto_prepend_file=' . dirname(__DIR__, 2) . '/Fixtures/plugin-management-coverage.php'];
+            if (self::$childPcovLoaded === null) {
+                $probe = new Process([PHP_BINARY, '-r', 'exit(extension_loaded("pcov") ? 0 : 1);'], timeout: 5);
+                $probe->run();
+                self::assertContains($probe->getExitCode(), [0, 1]);
+                self::$childPcovLoaded = $probe->isSuccessful();
+            }
+            if (self::$childPcovLoaded) {
+                array_splice($options, 0, 2);
+            }
+            $environment += ['KADUPUL_PLUGIN_COVERAGE_FIXTURE' => $this->directory, 'KADUPUL_PLUGIN_COVERAGE_SCENARIO' => $scenario];
+        }
+        $child = new Process([PHP_BINARY, ...$options, $this->directory . '/bin/' . $script], null, $environment, json_encode($packet, JSON_THROW_ON_ERROR), 60);
         $child->run();
+        if ($measured) {
+            $this->importCoverage('bin/' . $script, $scenario);
+        }
 
         return $child;
     }
