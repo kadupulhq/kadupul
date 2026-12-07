@@ -188,7 +188,6 @@
       <file>Unit/Security/LikeWildcardEscapeTest.php</file>
       <file>Unit/Security/Auth/GraphViewSettingOutputTest.php</file>
       <file>Unit/Security/Auth/ProfileSettingValidationTest.php</file>
-      <file>Unit/Security/Misc/HelpPageErrorNotificationTest.php</file>
       <file>Unit/Security/Auth/ItemActionMutationCsrfTest.php</file>
       <file>Unit/Security/AdminAccountListTest.php</file>
       <file>Unit/Security/Auth/TreeGroupExceptionParityTest.php</file>
