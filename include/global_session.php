@@ -120,10 +120,10 @@ if (read_config_option('auth_method') == 2) {
 	var cactiVersion='<?php print $config['cacti_version'];?>';
 	var cactiNonce='<?php print CactiSecureHeaders::getNonce();?>';
 	var cactiServerOS='<?php print $config['cacti_server_os'];?>';
-	var cactiAction='<?php print get_filter_request_var('action', FILTER_VALIDATE_REGEXP, array('options' => array('regexp' => '/^([-a-zA-Z0-9_\s]+)$/')));?>';
+	var cactiAction=<?php print json_encode((string) get_filter_request_var('action', FILTER_VALIDATE_REGEXP, array('options' => array('regexp' => '/^([-a-zA-Z0-9_\s]+)$/'))), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);?>;
 	var theme='<?php print get_selected_theme();?>';
 	var refreshIsLogout=<?php print $refreshIsLogout;?>;
-	var refreshPage='<?php print $myrefresh['page'];?>';
+	var refreshPage=<?php print json_encode((string) $myrefresh['page'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);?>;
 	var refreshMSeconds=<?php print $myrefresh['seconds'] * 1000;?>;
 	var urlPath='<?php print $config['url_path'];?>';
 	var previousPage='';
