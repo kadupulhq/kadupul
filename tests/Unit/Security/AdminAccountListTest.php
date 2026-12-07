@@ -8,7 +8,7 @@
  * Template dropdown queries as an id list. The shipped
  * include/global_settings.php runs in a child process with the database
  * stubbed, so the assertions are made on the SQL text it would execute. The
- * save side runs the shipped settings.php against those same settings.
+ * save side runs the settings runtime against those same settings.
  */
 
 require_once dirname(__DIR__, 2) . '/Helpers/PhpSource.php';
@@ -137,125 +137,43 @@ print json_encode(array(
 PHP);
 }
 
-/** Save the Authentication tab through the shipped settings.php. */
+/**
+ * Save the Authentication tab through the settings runtime the Symfony
+ * settings page uses, over the shipped include/global_settings.php.
+ */
 function admin_account_save(string $posted): array
 {
-    $stubs = sys_get_temp_dir() . '/admin-account-' . bin2hex(random_bytes(6));
+    $scenario = array('admin_user' => '1', 'session' => array(), 'posted' => array('admin_user' => $posted));
 
-    mkdir($stubs . '/include', 0700, true);
-    mkdir($stubs . '/lib', 0700, true);
-    file_put_contents($stubs . '/include/auth.php', "<?php\n");
-    file_put_contents($stubs . '/lib/poller.php', "<?php\n");
+    return admin_account_child(admin_account_prelude($scenario) . "\nrequire " . var_export(dirname(__DIR__, 3) . '/include/vendor/autoload.php', true) . ";\n" . <<<'PHP'
+$backend = new class implements \Kadupul\Platform\Infrastructure\Legacy\SettingsBackend {
+    public array $writes = array();
+    public function stored(string $name, bool $local): ?string { return $name === 'admin_user' ? '1' : null; }
+    // The Primary Admin choices: one local account besides No User.
+    public function rows(string $sql): array { return str_contains($sql, 'FROM user_auth') ? array(array('id' => '7', 'name' => 'admin')) : array(); }
+    public function languages(): array { return array(); }
+    public function colors(): array { return array(); }
+    public function treeBranches(int $treeId): array { return array(); }
+    public function collectors(): int { return 1; }
+    public function save(\Kadupul\Platform\Domain\Settings\SettingsChange $change): void { $this->writes = array_column($change->writes, 'value', 'name'); }
+    public function afterSave(): void {}
+    public function replicate(array $rows): array { return array(); }
+    public function forgetCachedSettings(): void {}
+    public function phrases(string $tabLabel): array { return array(); }
+    public function translate(string $message, int|string ...$arguments): string { return $message; }
+};
+$paths = new class implements \Kadupul\Platform\Domain\Settings\SettingsPaths {
+    public function isDirectory(string $path): bool { return false; }
+    public function exists(string $path): bool { return false; }
+};
+$result = (new \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime($backend, 1))->save($settings, 'authentication', $scenario['posted'], $paths, static fn(): array => array());
 
-    $scenario = array(
-        'admin_user' => '1',
-        'session' => array(),
-        'request' => array('action' => 'save', 'tab' => 'authentication', 'admin_user' => $posted),
-    );
-
-    $code = admin_account_prelude($scenario) . <<<'PHP'
-
-$disable_log_rotation = false;
-$local_db_cnn_id = false;
-
-function set_default_action($default = '')
-{
-}
-
-function get_request_var($name, $default = '')
-{
-    return $GLOBALS['scenario']['request'][$name] ?? $default;
-}
-
-function get_filter_request_var($name, $filter = FILTER_VALIDATE_INT, $options = array())
-{
-    return $GLOBALS['scenario']['request'][$name] ?? '';
-}
-
-function get_nfilter_request_var($name, $default = '')
-{
-    return $GLOBALS['scenario']['request'][$name] ?? $default;
-}
-
-function isset_request_var($name)
-{
-    return isset($GLOBALS['scenario']['request'][$name]);
-}
-
-function isempty_request_var($name)
-{
-    return empty($GLOBALS['scenario']['request'][$name]);
-}
-
-function raise_message($id, $text = '', $level = 0)
-{
-    $GLOBALS['messages'][] = $id;
-}
-
-function cacti_sizeof($array)
-{
-    return is_array($array) ? count($array) : 0;
-}
-
-function db_execute_prepared($sql, $params = array(), $log = true, $conn = false)
-{
-    $GLOBALS['writes'][$params[0]] = $params[1] ?? '';
-
-    return true;
-}
-
-function db_execute($sql)
-{
-    return true;
-}
-
-function db_fetch_assoc($sql)
-{
-    return array();
-}
-
-function array_rekey($array, $key, $value)
-{
-    return array();
-}
-
-function is_remote_path_setting($name)
-{
-    return false;
-}
-
-function kill_session_var($name)
-{
-}
-
-function snmpagent_global_settings_update()
-{
-}
-
-register_shutdown_function(function () {
-    ob_end_clean();
-
-    print json_encode(array(
-        'writes' => $GLOBALS['writes'],
-        'messages' => $GLOBALS['messages'],
-        'errors' => $_SESSION['sess_error_fields'] ?? array(),
-    ));
-});
-
-ob_start();
-PHP;
-
-    $code .= "\nchdir(" . var_export($stubs, true) . ");\ninclude " . var_export(dirname(__DIR__, 3) . '/settings.php', true) . ";\n";
-
-    try {
-        return admin_account_child($code);
-    } finally {
-        unlink($stubs . '/include/auth.php');
-        unlink($stubs . '/lib/poller.php');
-        rmdir($stubs . '/include');
-        rmdir($stubs . '/lib');
-        rmdir($stubs);
-    }
+print json_encode(array(
+    'writes' => $backend->writes,
+    'messages' => array_map(static fn(array $message): int|false => array_search($message['text'], \Kadupul\Platform\Infrastructure\Legacy\SettingsRuntime::MESSAGES, true), $result['messages']),
+    'errors' => array_combine($result['invalid'], $result['invalid']),
+));
+PHP);
 }
 
 /** The id list inside NOT IN, or the whole statement when it does not match. */
@@ -360,7 +278,7 @@ test('a non-integer Primary Admin is not saved', function ($posted) {
     'huge' => array('99999999999999999999'),
 ));
 
-test('a user id, No User and an empty value still save', function ($posted) {
+test('a listed user id and No User still save', function ($posted) {
     $result = admin_account_save($posted);
 
     expect($result['writes'])->toHaveKey('admin_user')
@@ -370,5 +288,16 @@ test('a user id, No User and an empty value still save', function ($posted) {
 })->with(array(
     'id' => array('7'),
     'no user' => array('0'),
+));
+
+// The page offers only the listed accounts, so an id it never listed is refused too.
+test('an empty value or an unlisted id is not saved', function ($posted) {
+    $result = admin_account_save($posted);
+
+    expect($result['writes'])->toBe(array())
+        ->and($result['errors'])->toBe(array('admin_user' => 'admin_user'))
+        ->and($result['messages'])->toBe(array(35, 3));
+})->with(array(
     'empty' => array(''),
+    'unlisted id' => array('8'),
 ));

@@ -8,8 +8,8 @@ declare(strict_types=1);
 /*
  * Boost appends its debug output to path_boost_log, so the settings page must
  * refuse a name that does not end in .log, and Boost must ignore such a value
- * if one is already stored (GHSA-m6wx-f538-m6q3). Each case runs the shipped
- * page or function in a child process.
+ * if one is already stored (GHSA-m6wx-f538-m6q3). The settings cases run the
+ * shipped save rules; the Boost cases run the shipped functions in a child process.
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
@@ -48,52 +48,28 @@ function boost_log_functions(string $file, array $names): string
     return $code;
 }
 
+/**
+ * Save path_boost_log through the settings rules the Symfony settings page
+ * uses, in a child process, and report the writes, the settings.php message
+ * IDs and the fields marked in error.
+ */
 function boost_log_settings_save(string $value): array
 {
-    $root = dirname(__DIR__, 4);
-    $work = sys_get_temp_dir() . '/kadupul-boostlog-' . bin2hex(random_bytes(6));
-    mkdir($work . '/include', 0700, true);
-    mkdir($work . '/lib', 0700);
-
-    // settings.php includes ./include/auth.php and ./lib/poller.php from the
-    // working directory; these stand in for the bootstrap and the database.
-    $auth = '<?php' . "\n"
-        . '$GLOBALS["input"] = json_decode(stream_get_contents(STDIN), true);' . "\n"
-        . '$config = array("poller_id" => 1);' . "\n"
-        . '$_SESSION = array();' . "\n"
-        . '$GLOBALS["calls"] = array("saved" => array(), "messages" => array());' . "\n"
-        . '$settings = array("boost" => array("path_boost_log" => array("method" => "filepath", "file_type" => "ascii")));' . "\n"
-        . 'register_shutdown_function(function () { print json_encode(array("calls" => $GLOBALS["calls"], "error_fields" => array_keys($_SESSION["sess_error_fields"] ?? array()))); });' . "\n"
-        . 'function set_default_action($default = "") {}' . "\n"
-        . 'function get_filter_request_var(...$args) { return "boost"; }' . "\n"
-        . 'function get_request_var($name) { return array("action" => "save", "tab" => "boost")[$name] ?? ""; }' . "\n"
-        . 'function isset_request_var($name) { return $name === "path_boost_log"; }' . "\n"
-        . 'function get_nfilter_request_var($name, $default = "") { return $name === "path_boost_log" ? $GLOBALS["input"]["value"] : $default; }' . "\n"
-        . 'function read_config_option($name, $force = false) { return $name === "poller_interval" ? 300 : ""; }' . "\n"
-        . 'function db_qstr($value) { return "\'" . addslashes((string) $value) . "\'"; }' . "\n"
-        . 'function db_execute_prepared($sql, $params = array(), ...$rest) { $GLOBALS["calls"]["saved"][] = $params; return true; }' . "\n"
-        . 'function db_execute(...$args) { return true; }' . "\n"
-        . 'function db_fetch_assoc(...$args) { return array(); }' . "\n"
-        . 'function array_rekey($array, ...$args) { return array(); }' . "\n"
-        . 'function snmpagent_global_settings_update() {}' . "\n"
-        . 'function api_plugin_hook_function($name, $data = null) { return $data; }' . "\n"
-        . 'function raise_message($id, ...$args) { $GLOBALS["calls"]["messages"][] = $id; }' . "\n"
-        . 'function kill_session_var($name) {}' . "\n"
-        . 'function cacti_sizeof($array) { return is_array($array) ? count($array) : 0; }' . "\n"
-        . boost_log_functions('lib/functions.php', array('is_remote_path_setting', 'is_valid_pathname'));
-
-    file_put_contents($work . '/include/auth.php', $auth);
-    file_put_contents($work . '/lib/poller.php', "<?php\n");
-
-    try {
-        return boost_log_child('require ' . var_export($root . '/settings.php', true) . ';', array('value' => $value), $work);
-    } finally {
-        unlink($work . '/include/auth.php');
-        unlink($work . '/lib/poller.php');
-        rmdir($work . '/include');
-        rmdir($work . '/lib');
-        rmdir($work);
-    }
+    return boost_log_child('require ' . var_export(dirname(__DIR__, 4) . '/include/vendor/autoload.php', true) . ';
+        $value = json_decode(stream_get_contents(STDIN), true)["value"];
+        $paths = new class implements \Kadupul\Platform\Domain\Settings\SettingsPaths {
+            public function isDirectory(string $path): bool { return false; }
+            public function exists(string $path): bool { return false; }
+        };
+        $field = new \Kadupul\Platform\Domain\Settings\SettingsField("path_boost_log", "filepath", "Boost debug log", "", "", "");
+        $change = (new \Kadupul\Platform\Domain\Settings\SettingsSubmission($paths, static fn(): bool => false))->evaluate(array($field), array("path_boost_log" => $value), "");
+        print json_encode(array(
+            "calls" => array(
+                "saved" => array_map(static fn(array $write): array => array($write["name"], $write["value"]), $change->writes),
+                "messages" => $change->valid() ? array(1) : array(35, ...$change->errors),
+            ),
+            "error_fields" => $change->invalid,
+        ));', array('value' => $value));
 }
 
 test('the settings page saves a blank or .log Boost debug log path', function (string $value) {
