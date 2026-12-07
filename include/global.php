@@ -560,6 +560,11 @@ kadupul_register_request_profile();
 kadupul_csrf_enforce();
 
 if ($config['is_web']) {
+    /* Buffer the whole response, as csrf-magic's rewriting buffer did. Pages
+     * still send headers after their markup has started, such as the
+     * permission_denied.php redirect in graph_view.php or a session cookie. */
+    ob_start();
+
     /* raise a message and perform a page refresh if we've changed modes */
     if ($config['poller_id'] > 1) {
         if (isset($_SESSION['connection_mode'])) {

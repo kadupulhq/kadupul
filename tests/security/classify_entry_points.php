@@ -154,7 +154,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Legacy/InstallerReviewSigner.php' => '8b65ff4392619b813b3cd43b8f2c8028e13ed38697ec858254f9c901cc759124',
     'src/Platform/Infrastructure/Symfony/InstallerWebContext.php' => 'f41b35432ad9702c688b86283a474cd3bc11a39a6f68cae7f5169b5db539a725',
     'src/Platform/Infrastructure/Symfony/Controller/InstallerController.php' => 'ceb30d4a494fa90f949aef9ae67aaee3502ef2e4c4f2fec0be41ba5c5c9ccbf7',
-    'include/global.php' => 'b550825a1a027e53ced5d0b0314a9c40fab747bd64aa082c38059299f90e39d4',
+    'include/global.php' => '5c8de6acf0313ac081675e0334c74aa85bb591250a572751d5b8b8f55ca45cba',
     'bin/legacy-installer-verification.php' => '590649346f748a87b593da5eaa8aed20eacdb3b67c7aa890ff6222c120dc4fbd',
     'src/Platform/Application/Installer/VerifyInstallationOperation.php' => '61a12e8468fa852d35686b98c02a64efb5a3ecd2530abb75dd717faf02fc1510',
     'src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php' => '8f213f004b5ae9df6ed20d3436502918c5b9b6dcfc5c198beff5aa885e217a4e',
@@ -324,9 +324,9 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php' => '4ea5051e7f3c5a3811fc5a451cf29caa5cb448c74bdfcfbd3fb7544076d89146',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '99fc9466a26a1acbdd3063dc16193cf7020c885eab30be97c962e17b59f9b2bf',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
-    'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => '441e248c750fb0aade8791c3359addf72c7974fd1f10d14db7a9b3319aa403b4',
+    'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
-    'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '20a937028f23c90d9b4d128f793111becd6ffafac82531096684882eaf3263e9',
+    'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
     'config/services.yaml' => 'ce34cf2840513d5fdd9a7c10222eb6788c5b17eda96cc7540cd627b5d1e3338f',
 ];
 
@@ -837,9 +837,14 @@ function is_refusal_condition(Expr $cond): bool
             && is_string_node($cond->right, '/\A[A-Z]+\z/');
     }
 
-    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [
-        fn(Expr $e) => $field($e, '_POST', '/\A\w+\z/') && is_const($e->right, 'null'),
-    ]);
+    // !is_string($_POST['k'] ?? null), or a chain such as the CSRF token's
+    // $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['k'] ?? $_POST['k2'] ?? null.
+    $chain = function (Expr $e) use (&$chain, $field): bool {
+        return ($field($e, '_POST', '/\A\w+\z/') || $field($e, '_SERVER', '/\AHTTP_\w+\z/'))
+            && (is_const($e->right, 'null') || $chain($e->right));
+    };
+
+    return $cond instanceof Expr\BooleanNot && is_call($cond->expr, 'is_string', [$chain]);
 }
 
 // if (function_exists('pcntl_async_signals')) { pcntl_async_signals(true); } else { declare(ticks = N); }
@@ -1419,8 +1424,8 @@ function reviewed_native_session_facade(string $root): bool
 {
     $source = parse_file($root, 'include/session.php');
     $registry = $root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php';
-    return $source !== null && digest($source, true) === '0a600b73fb2fcc958b3c2dbcf1d7be0b3b9df2f139377b4eba4da211fbe49f5d'
-        && is_file($registry) && hash_file('sha256', $registry) === 'd27dc70a6b2b9d8edad121613abd1b4a34586afabf8a50d94b90ca4e7f12ef38';
+    return $source !== null && digest($source, true) === '7ce9b27d504eab0eee584a07ff8112fd15250bd5c203391f012088875277804a'
+        && is_file($registry) && hash_file('sha256', $registry) === '97d88ebf34dc1e6b796189f7671e598e89e82e080a8edb48249198f6648f29b7';
 }
 
 function reviewed_call(string $root, string $path, Node $node): bool
@@ -1453,7 +1458,7 @@ function reviewed_call(string $root, string $path, Node $node): bool
                     if (!$stmt instanceof Stmt\Class_ || $stmt->name?->toString() !== 'CactiDatabaseSessionHandler') continue;
                     // Reviewed native delegate signatures and bodies, including
                     // open/read before authentication, are part of admission.
-                    return digest([$stmt]) === 'abf2cc497ef1';
+                    return digest([$stmt]) === '23e9048e67e5';
                 }
                 return false;
             }
@@ -2361,7 +2366,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
     'templates/platform/logout_message.html.twig' => '9eb1e4a7eeb57166f3a59facc70c86826a214bfc5a78d5651ebd1fbce86ed561',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
-    'include/global.php' => 'b550825a1a027e53ced5d0b0314a9c40fab747bd64aa082c38059299f90e39d4',
+    'include/global.php' => '5c8de6acf0313ac081675e0334c74aa85bb591250a572751d5b8b8f55ca45cba',
     'include/csrf.php' => '5962b4fd1a2a519f597b0059a03deb89c46c3256a0c0d3d6bbf1500c5eda9a77',
     'src/Platform/Application/Port/RequestForgeryProtection.php' => 'c3f99ca535ea2f9c52d718ce47337cea5a9edc6db80955d1c660b9bae8cbf4b1',
     'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php' => '260a539e53d2c490d1adf22f2b78b87ca2fcfbb15747b79c42972821570f26ee',

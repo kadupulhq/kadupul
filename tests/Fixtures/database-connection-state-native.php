@@ -93,7 +93,7 @@ function state_sessions(array $handles): array
         $row = [];
         foreach ($detail as $field => $value) {
             if ($field === 'database_conn') {
-                $row[$field] = spl_object_hash($value) === $hash ? 'own handle' : 'other handle';
+                $row[$field] = spl_object_id($value) === $hash ? 'own handle' : 'other handle';
             } elseif ($field === 'database_password') {
                 $row[$field] = [get_debug_type($value), $value === $GLOBALS['state_password']];
             } else {
