@@ -182,6 +182,9 @@ function template_exchange_installed_path(string $name, string $basePath): ?stri
 
 $status = 'failed';
 $result = [];
+// Once lib/import.php starts writing, no exception means the request was invalid:
+// a plugin hook may throw InvalidArgumentException after part of an import applied.
+$started = false;
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 1048576, 8, InvalidArgumentException::class, 'Payload too large');
     $operation = is_array($command) ? ($command['operation'] ?? null) : null;
@@ -278,6 +281,7 @@ try {
         if ($kind === 'template') {
             $preview_only = $preview;
             $xml = template_exchange_read($command['path'], 16 * 1024 * 1024);
+            $started = !$preview;
             $debug = import_xml_data($xml, $asNew, $profile, $options['remove_orphans'], $options['replace_svalues'], $hashes);
             // $messages is lib's message catalog at this scope; keep the texts apart.
             $result = template_exchange_template_result($preview, $debug, template_exchange_codes($import_messages));
@@ -293,6 +297,7 @@ try {
                 $files = ['dont import'];
             }
             $class = is_string($details['class'] ?? null) ? $details['class'] : '';
+            $started = !$preview;
             $data = import_package($command['path'], $profile, $options['remove_orphans'], $options['replace_svalues'], $preview, false, false, $hashes, $files, $class);
             $fileStatus = is_array($data) && is_array($data[1] ?? null) ? $data[1] : [];
             if ($preview) {
@@ -326,8 +331,12 @@ try {
         }
         $status = 'ok';
     }
-} catch (InvalidArgumentException) {
-    $status = 'invalid';
+} catch (InvalidArgumentException $error) {
+    if ($started) {
+        cacti_log('ERROR: Template exchange worker failed: ' . get_class($error), false, 'IMPORT');
+    } else {
+        $status = 'invalid';
+    }
 } catch (Throwable $error) {
     if ($status !== 'denied') {
         cacti_log('ERROR: Template exchange worker failed: ' . get_class($error), false, 'IMPORT');
