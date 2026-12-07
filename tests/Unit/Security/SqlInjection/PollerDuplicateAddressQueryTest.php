@@ -10,7 +10,7 @@ require_once dirname(__DIR__, 4) . '/tests/Helpers/PhpSource.php';
 /*
  * pollers.php checks a submitted collector hostname against the existing
  * collectors. An address-shaped hostname reached the query as an SQL literal,
- * and is_ipaddress() accepts any text after an IPv6 zone separator. The check
+ * and is_ipaddress() once accepted any text after an IPv6 zone separator. The check
  * runs here from its real source against an SQLite copy of the poller table.
  */
 
@@ -65,13 +65,22 @@ test('an unused address is not a duplicate', function (): void {
     expect(poller_duplicate_address_run('192.0.2.10')['duplicate'])->toBeFalse();
 });
 
-test('address text after a zone separator stays a bound value', function (): void {
-    $hostname = "fe80::2%x') OR 1=1 OR ('";
+test('a zoned address stays a bound value', function (): void {
+    $hostname = 'fe80::2%eth9';
     $run = poller_duplicate_address_run($hostname);
 
     expect($run['duplicate'])->toBeFalse()
-        ->and($run['sql'])->not->toContain('OR 1=1')
         ->and($run['params'])->toContain($hostname)
         ->and(substr_count($run['sql'], '?'))->toBe(count($run['params']))
+        ->and($run['rows'])->toBe(2);
+});
+
+test('text after a zone separator that is not an interface name is not an address', function (): void {
+    // is_ipaddress() checks the whole string, so this never reaches the address query.
+    $hostname = "fe80::2%x') OR 1=1 OR ('";
+    $run = poller_duplicate_address_run($hostname);
+
+    expect($run['sql'])->not->toContain('OR 1=1')
+        ->and($run['params'])->not->toContain($hostname)
         ->and($run['rows'])->toBe(2);
 });

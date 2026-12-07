@@ -222,3 +222,21 @@ test('command redaction covers quoted, escaped and joined values', function (str
     'win32 double quoted' => ['snmpget -c "a\\"b c" -v 1 h', 'snmpget -c [REDACTED] -v 1 h'],
     'v3' => ["snmpwalk -u 'bob' -a 'SHA' -A 'p w' -X 'q' -x 'AES' -Cr10 -Cc h", "snmpwalk -u 'bob' -a 'SHA' -A [REDACTED] -X [REDACTED] -x 'AES' -Cr10 -Cc h"],
 ]);
+
+test('option parsing ends before the target, so a stored hostname is never read as an option', function (string $function, array $args) {
+    $args[0] = '-dhost.example';
+    call_user_func_array(__NAMESPACE__ . '\\' . $function, $args);
+
+    foreach ($GLOBALS['snmp_redaction_exec'] as $command) {
+        // Split the command the way the shell will.
+        $shell = proc_open(array('/bin/sh', '-c', 'eval "set -- $1"; printf "%s\n" "$@"', 'sh', preg_replace('/^exec /', '', $command)), array(1 => array('pipe', 'w')), $pipes);
+        $argv = explode("\n", rtrim((string) stream_get_contents($pipes[1]), "\n"));
+        fclose($pipes[1]);
+        proc_close($shell);
+
+        $target = array_search('-dhost.example:161', $argv, true);
+        expect($target)->toBeInt()
+            ->and($argv[$target - 1])->toBe('--')
+            ->and(array_search('--', $argv, true))->toBe($target - 1);
+    }
+})->with('snmp binary calls');
