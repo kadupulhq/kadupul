@@ -53,6 +53,10 @@ def verify_data_query_templates(harness, session, user_id, check):
         check(status == 200 and urlsplit(url).path == f'{BASE}/{source}/graphs', 'legacy data_queries.php edit forwards to the associations page')
         check('Successfully located XML file' in body, 'the associations page locates the XML file through the worker')
         check(fetch('/bin/legacy-data-query-fields.php')[0] in (403, 404), 'the XML fields worker is not reachable over HTTP')
+        # The worker takes exactly one positive snmp_query_id; anything else fails without reading a file.
+        for command in ('{"snmp_query_id": 0}', '{"snmp_query_id": "1"}', '{"snmp_query_id": 1, "extra": 1}'):
+            result = harness.compose('exec', '-T', '-u', 'www-data', 'web', 'php', 'bin/legacy-data-query-fields.php', data=command, check=False)
+            check(result['exit'] != 0 and '"status":"failed"' in result['stdout'], 'the XML fields worker refuses a malformed command: ' + command)
         status, _, url = fetch('/data_queries.php?header=false')
         check(status == 200 and urlsplit(url).path == BASE, 'legacy data_queries.php list forwards to the Symfony list')
         before = children(source)

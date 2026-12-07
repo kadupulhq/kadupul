@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -127,15 +127,29 @@ msgstr "Husisha Grafu"
 msgid "Associate with Aggregate"
 msgstr "Husisha na Mjumuisho"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ghairi"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Safisha"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Safisha Vichujio"
 
@@ -171,7 +185,11 @@ msgstr "Bofya 'Endelea' ili kutenganisha Grafu zifuatazo na Mjumuisho."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Bofya 'Endelea' ili kuweka Grafu za Mjumuisho zifuatazo chini ya Tawi la Mti."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Endelea"
 
@@ -187,11 +205,21 @@ msgstr "Geuza kuwa Grafu za kawaida"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Chaguomsingi"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Futa"
 
@@ -215,7 +243,12 @@ msgstr "Tenganisha Grafu"
 msgid "Disassociate with Aggregate"
 msgstr "Tenganisha na Mjumuisho"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Nenda"
 
@@ -239,7 +272,9 @@ msgstr "Grafu"
 msgid "Hide Item Details"
 msgstr "Ficha Maelezo ya Kipengee"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Kitambulisho"
 
@@ -276,7 +311,11 @@ msgstr "Hamisha Mjumuisho kutumia Kiolezo"
 msgid "New Aggregate"
 msgstr "Mjumuisho Mpya"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Hapana"
 
@@ -288,7 +327,14 @@ msgstr "Hakuna Grafu za Mjumuisho Zilizopatikana"
 msgid "No Graphs Found"
 msgstr "Hakuna Grafu Zilizopatikana"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Hakuna"
 
@@ -337,15 +383,31 @@ msgstr "RRDtool Inasema:"
 msgid "Report Name"
 msgstr "Jina la Ripoti"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Rudi"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tafuta"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Weka/Onyesha Upya Vichujio"
 
@@ -410,7 +472,11 @@ msgstr "Zima Hali ya Utatuzi wa Grafu"
 msgid "Turn On Graph Debug Mode"
 msgstr "Washa Hali ya Utatuzi wa Grafu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ndiyo"
 
@@ -460,7 +526,8 @@ msgstr "Mipangilio ya kiolezo cha mjumuisho haikuweza kuthibitishwa. Kagua mipan
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Bofya 'Endelea' ili Kufuta Violezo vya Grafu ya Mjumuisho vifuatavyo."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Inaweza Kufutwa"
 
@@ -803,7 +870,8 @@ msgstr "Futa Kifaa"
 msgid "Delete Device(s)"
 msgstr "Futa Vifaa"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Maelezo"
 
@@ -860,9 +928,9 @@ msgstr "Ukaguzi wa Mwisho"
 msgid "Location"
 msgstr "Mahali"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "Haipatikani"
 
@@ -910,11 +978,10 @@ msgstr "Jina la SNMP"
 msgid "Select Template"
 msgstr "Chagua Kiolezo"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Hali"
 
@@ -996,192 +1063,6 @@ msgstr "Kanuni haikupatikana."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Fomu hii ya Kanuni ya Grafu muda wake umeisha. Fungua kanuni tena na utumie fomu yake ya sasa."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "Dakika %d"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "Dakika %d"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Sekunde %d"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Haiwezi Kufanya Ugunduzi kwa Mtandao Uliolemazwa '%s'"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Haiwezi Kuanzisha Tena Ugunduzi kwa Ugunduzi Unaoendelea kwa Mtandao '%s'"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Ghairi Ugunduzi"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Safisha Vilivyochujwa"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Bofya 'Endelea' ili kughairi Ugunduzi wa Mtandao unaoendelea."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Bofya 'Endelea' ili kufuta Mitandao ifuatayo."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Bofya 'Endelea' ili kulemaza Mitandao ifuatayo."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Bofya 'Endelea' ili kugundua Mitandao ifuatayo."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Bofya 'Endelea' ili kuwezesha Mitandao ifuatayo."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "Kila siku"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Kikusanya Data"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Lemaza"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "Imelemazwa"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Gundua Sasa"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Wezesha"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "Tulivu"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Muda wa Mwisho wa Kuendesha"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Ilianza Mwisho"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "Kwa mkono"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "Kila mwezi"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Kila Mwezi kwa Siku"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Vichujio vya Mtandao"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Jina la Mtandao"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "Mitandao"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "Kamwe"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Mwanzo Ujao"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Hakuna Mitandao Iliyopatikana"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Inasubiri/Inaendeshwa/Imekamilika"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Maendeleo"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "Onyesha Upya"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Endesha ugunduzi katika hali ya utatuzi"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Inaendeshwa"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Ratiba"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Hali ya Sasa ya Ugunduzi wa Mitandao hii"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Fomu hii ya Masafa ya Ugunduzi wa Mtandao muda wake umeisha. Fungua mtandao tena na utumie fomu yake ya sasa."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "Nyuzi"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Jumla ya IPs"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Wenyeji wa Hewani/SNMP"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "Kila wiki"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1419,7 +1300,9 @@ msgstr "Kagua"
 msgid "Command"
 msgstr "Amri"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "Chanzo cha Data"
 
@@ -1507,6 +1390,13 @@ msgstr "Huamua ikiwa RRDfile inalingana na Kiolezo cha Chanzo cha Data."
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "Je, poller ilipokea data halali?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Imelemazwa"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1609,6 +1499,11 @@ msgstr "RRD Imesasishwa"
 msgid "RRDfile Owner"
 msgstr "Mmiliki wa RRDfile"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "Onyesha Upya"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "Onyesha Upya Sasa"
@@ -1641,6 +1536,10 @@ msgstr "Endesha Ukaguzi"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "Endesha ukaguzi kwenye Vyanzo vya Data vilivyochujwa sasa na uhifadhi matokeo mengine"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "Inaendeshwa"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1875,69 +1774,17 @@ msgstr "Uthibitishaji wa Orodha Iliyoidhinishwa Umeshingikana.  Endesha hati ya 
 msgid "White List Verification Succeeded."
 msgstr "Uthibitishaji wa Orodha Iliyoidhinishwa Umefaulu."
 
-#: utilities.php
-msgid "Action"
-msgstr "Kitendo"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "Dakika %d"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Ongeza"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Violezo vya Grafu Vinavyohusishwa"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Mbinu ya Kuingiza Data"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Hoja za Data"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Jina la Hoja ya Data"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Nakili"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "Jina la Sehemu"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Jina la Kiolezo cha Grafu"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "Sogeza Chini"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "Sogeza Juu"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Jina"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "Umbizo la Jina:"
-
-#: tree.php
-msgid "Order"
-msgstr "Mpangilio"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID ya ndani ya Kiolezo hiki cha Grafu.  Inafaa unapofanya otomatiki au utatuzi wa hitilafu."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "Njia ya XML"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Sekunde %d"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2078,6 +1925,11 @@ msgstr[1] "Futa <strong>Grafu zote</strong> zinazorejelea Vyanzo hivi vya Data."
 msgid "Device"
 msgstr "Kifaa"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Lemaza"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2100,6 +1952,12 @@ msgstr "Hariri Kifaa."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Hariri Grafu: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Wezesha"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2315,6 +2173,11 @@ msgstr "Violezo vya Data vinavyotumika haviwezi Kufutwa. Vinavyotumika vinafafan
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Futa Violezo vya Data"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Nakili"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2544,6 +2407,10 @@ msgstr "Maingizo ya Kipengee cha Grafu"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Vipengee vya Kiolezo cha Grafu [hariri: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Jina la Kiolezo cha Grafu"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Chaguo za Kiolezo cha Grafu"
@@ -2577,6 +2444,11 @@ msgstr "Upana wa Grafu"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Umbizo la Picha"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Jina"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2615,6 +2487,10 @@ msgstr "Umbizo chaguo-msingi la picha kwa Grafu zinazotokana."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Ukubwa chaguo-msingi wa Grafu zinazotokana."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "ID ya ndani ya Kiolezo hiki cha Grafu.  Inafaa unapofanya otomatiki au utatuzi wa hitilafu."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3219,6 +3095,10 @@ msgstr "Ukurasa wa hati '%s' haukuweza kufikiwa ndani ya mfumo."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ONYO: Ukurasa wa Kadupul:%s kwa Mtumiaji:%s Ulizalisha Hitilafu Mbaya %d!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Ongeza"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "Ongeza Hoja ya Data"
@@ -3238,6 +3118,10 @@ msgstr "Ongeza Kiolezo cha Grafu kwenye Kiolezo cha Kifaa"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "Hoja za Data Zilizohusishwa"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Violezo vya Grafu Vinavyohusishwa"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3939,6 +3823,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Kiwango cha Utatuzi cha Msanidi Programu"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Kila siku"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Giza"
@@ -3979,6 +3867,10 @@ msgstr "Uga wa Kuingiza Data Umehifadhiwa. Lazima usasishe Violezo vya Data vina
 msgid "Data Input Fields"
 msgstr "Nyuga za Kuingiza Data"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Mbinu ya Kuingiza Data"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Mbinu za Kuingiza Data"
@@ -3998,6 +3890,10 @@ msgstr "Ingizo la Data kwa mbinu halionekani kuwa kwenye orodha iliyoidhinishwa.
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Wasifu wa Data"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Hoja za Data"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4683,6 +4579,10 @@ msgid "Month(s), Day of Week"
 msgstr "Miezi, Siku ya Wiki"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Kila mwezi"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Vikoa Vingi vya LDAP/AD"
 
@@ -4709,6 +4609,15 @@ msgstr "Ruta ya Mtandao"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Swichi ya Mtandao"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Mitandao"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Kamwe"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5477,6 +5386,10 @@ msgid "Week(s)"
 msgstr "Wiki"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "Kila wiki"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "Magharibi"
 
@@ -6122,6 +6035,10 @@ msgstr "Kitambulisho cha Nje"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID ya Nje ya kuunganisha data ya Kadupul na mifumo ya nje ya ufuatiliaji."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Jina la Sehemu"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7083,6 +7000,10 @@ msgid "X-Files Factor"
 msgstr "Kipengele cha X-Files"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "Njia ya XML"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: Thamani ya kipengee cha grafu.<br/> [TICK]: Sehemu ya mstari wa tiki.<br/> [SHIFT]: Mchepuko wa muda kwa sekunde."
 
@@ -7121,6 +7042,11 @@ msgstr "Safu wima %d"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "Sampuli za Juu/Chini %d"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "Dakika %d"
 
 #: include/global_settings.php
 #, php-format
@@ -10050,6 +9976,14 @@ msgstr "Vipengee Vinavyolingana"
 msgid "Matching Objects [ %s ]"
 msgstr "Vipengee Vinavyolingana [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "Sogeza Chini"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "Sogeza Juu"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Hakuna Vigezo vya Uchaguzi wa Kifaa"
@@ -12013,6 +11947,10 @@ msgstr "Mwendesho wa Mwisho"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Nyingi"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Umbizo la Jina:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15362,6 +15300,10 @@ msgstr[1] "Wezesha Wakusanyaji Data"
 msgid "Full Sync"
 msgstr "Usawazishaji Kamili"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Tulivu"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Ikiwa hifadhidata ya mbali inatumia SSL kuunganisha, weka tiki kwenye kisanduku hapa chini."
@@ -15594,6 +15536,10 @@ msgstr "Jina la mtumiaji la kutumia kuunganisha kwenye hifadhidata ya mbali."
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Nenosiri la mtumiaji la kutumia kuunganisha kwenye hifadhidata ya mbali."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Nyuzi"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16278,6 +16224,10 @@ msgid "Last Edited"
 msgstr "Ilihaririwa Mwisho"
 
 #: tree.php
+msgid "Manual"
+msgstr "Kwa mkono"
+
+#: tree.php
 msgid "Natural"
 msgstr "Asilia"
 
@@ -16288,6 +16238,10 @@ msgstr "Nodi Mpya"
 #: tree.php
 msgid "No Trees Found"
 msgstr "Hakuna Miti Iliyopatikana"
+
+#: tree.php
+msgid "Order"
+msgstr "Mpangilio"
 
 #: tree.php
 msgid "Paste"
@@ -17207,6 +17161,10 @@ msgid "(User Removed)"
 msgstr "(Mtumiaji Ameondolewa)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Kitendo"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Kitendo[%s]"
@@ -17331,6 +17289,10 @@ msgstr "Urefu wa Data"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Vipengee vya Hifadhi muda ya Hoja ya Data"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Jina la Hoja ya Data"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18070,5 +18032,3 @@ msgstr "VDEFs [mpya]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF zinazotumika haziwezi Kufutwa. Inatumika inafafanuliwa kama kurejelewa na Grafu au Kiolezo cha Grafu."
-
-

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Afrikaans Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Afrikaans\n"
@@ -127,15 +127,29 @@ msgstr "Assosieer grafiek(e)"
 msgid "Associate with Aggregate"
 msgstr "Assosieer met aggregaat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselleer"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Maak skoon"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Maak filters skoon"
 
@@ -171,7 +185,11 @@ msgstr "Klik op 'Gaan voort' om die volgende grafiek(e) van die aggregaat te ont
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Klik op 'Gaan voort' om die volgende aggregaatgrafiek(e) onder die boomtak te plaas."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Gaan voort"
 
@@ -187,11 +205,21 @@ msgstr "Skakel om na normale grafiek(e)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Skep nuwe aggregaat vanaf aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Verstek"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Skrap"
 
@@ -215,7 +243,12 @@ msgstr "Ontkoppel grafiek(e)"
 msgid "Disassociate with Aggregate"
 msgstr "Ontkoppel van aggregaat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Gaan"
 
@@ -239,7 +272,9 @@ msgstr "Grafieke"
 msgid "Hide Item Details"
 msgstr "Versteek itembesonderhede"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -276,7 +311,11 @@ msgstr "Migreer saamgestelde grafiek om 'n sjabloon te gebruik"
 msgid "New Aggregate"
 msgstr "Nuwe saamgestelde"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Nee"
 
@@ -288,7 +327,14 @@ msgstr "Geen saamgestelde grafieke gevind nie"
 msgid "No Graphs Found"
 msgstr "Geen grafieke gevind nie"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Geen"
 
@@ -337,15 +383,31 @@ msgstr "RRDtool sê:"
 msgid "Report Name"
 msgstr "Verslagnaam"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Keer terug"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Soek"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Stel/Verfris filters"
 
@@ -410,7 +472,11 @@ msgstr "Skakel grafiek-ontfoutmodus af"
 msgid "Turn On Graph Debug Mode"
 msgstr "Skakel grafiek-ontfoutmodus aan"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ja"
 
@@ -460,7 +526,8 @@ msgstr "Aggregaatsjablooninstellings kon nie bevestig word nie. Hersien die graf
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Klik op 'Gaan voort' om die volgende aggregaatgrafieksjabloon(e) te skrap."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Skrapbaar"
 
@@ -803,7 +870,8 @@ msgstr "Skrap toestel"
 msgid "Delete Device(s)"
 msgstr "Skrap toestel(le)"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Beskrywing"
 
@@ -860,9 +928,9 @@ msgstr "Laaste kontrole"
 msgid "Location"
 msgstr "Ligging"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "NVT"
 
@@ -910,11 +978,10 @@ msgstr "SNMP-naam"
 msgid "Select Template"
 msgstr "Kies sjabloon"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -996,192 +1063,6 @@ msgstr "Reël nie gevind nie."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Hierdie Grafiekreël-vorm het verval. Maak die reël weer oop en gebruik sy huidige vorm."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d minuut"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d minute"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d sekondes"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Kan nie ontdekking uitvoer vir gedeaktiveerde netwerk '%s' nie"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Kan nie ontdekking herbegin vir ontdekking wat aan die gang is vir netwerk '%s' nie"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Kanselleer ontdekking"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Maak gefiltreerde skoon"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Klik op 'Gaan voort' om voortgaande netwerkontdekking(s) te kanselleer."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Klik op 'Gaan voort' om die volgende netwerk(e) te skrap."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Klik op 'Gaan voort' om die volgende netwerk(e) te deaktiveer."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Klik op 'Gaan voort' om die volgende netwerk(e) te ontdek."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Klik op 'Gaan voort' om die volgende netwerk(e) te aktiveer."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "Daagliks"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Dataversamelaar"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Deaktiveer"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "Gedeaktiveer"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Ontdek nou"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Aktiveer"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "Ledig"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Laaste looptyd"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Laas begin"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "Handmatig"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "Maandeliks"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Maandeliks op dag"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Netwerkfilters"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Netwerknaam"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "Netwerke"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "Nooit"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Volgende begin"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Geen netwerke gevind nie"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Hangende/Loop/Klaar"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Vordering"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "Verfris"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Laat loop ontdekking in ontfoutingsmodus"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Loop tans"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Skedule"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Die huidige status van hierdie netwerk se ontdekking"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Hierdie Netwerkontdekkingsreeks-vorm het verval. Maak die netwerk weer oop en gebruik sy huidige vorm."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "Drade"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Totale IP's"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Op/SNMP-gashere"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "Weekliks"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1419,7 +1300,9 @@ msgstr "Kontroleer"
 msgid "Command"
 msgstr "Opdrag"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "Databron"
 
@@ -1507,6 +1390,13 @@ msgstr "Bepaal of die RRD-lêer ooreenstem met die databronsjabloon."
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "Het die poller geldige data ontvang?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Gedeaktiveer"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1609,6 +1499,11 @@ msgstr "RRD bygewerk"
 msgid "RRDfile Owner"
 msgstr "RRDfile-eienaar"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "Verfris"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "Verfris nou"
@@ -1641,6 +1536,10 @@ msgstr "Laat loop kontrole"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "Laat loop kontroles op tans gefilterde databronne en behou ander resultate"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "Loop tans"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1875,69 +1774,17 @@ msgstr "Witlys-verifikasie het misluk.  Voer CLI-skrip input_whitelist.php uit o
 msgid "White List Verification Succeeded."
 msgstr "Witlys-verifikasie het geslaag."
 
-#: utilities.php
-msgid "Action"
-msgstr "Aksie"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d minute"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Voeg by"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Geassosieerde grafieksjablone"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Data-invoermetode"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Datanavrae"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Datanavraagnaam"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Dupliseer"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "Veldnaam"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafieksjabloonnaam"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "Skuif af"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "Skuif op"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Naam"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "Naamformaat:"
-
-#: tree.php
-msgid "Order"
-msgstr "Volgorde"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Die interne ID vir hierdie Grafieksjabloon.  Nuttig wanneer outomatisering of ontfouting uitgevoer word."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "XML-pad"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d sekondes"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2078,6 +1925,11 @@ msgstr[1] "Skrap alle <strong>grafieke</strong> wat na hierdie databronne verwys
 msgid "Device"
 msgstr "Toestel"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Deaktiveer"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2100,6 +1952,12 @@ msgstr "Wysig toestel."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Wysig grafiek: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Aktiveer"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2315,6 +2173,11 @@ msgstr "Datasjablone wat in gebruik is, kan nie geskrap word nie. In gebruik wor
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Skrap datasjabloon(e)"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Dupliseer"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2544,6 +2407,10 @@ msgstr "Grafiekitem-invoere"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Grafieksjabloonitems [wysig: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafieksjabloonnaam"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Grafieksjabloonopsies"
@@ -2577,6 +2444,11 @@ msgstr "Grafiekbreedte"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Beeldformaat"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Naam"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2615,6 +2487,10 @@ msgstr "Die verstek beeldformaat vir die gevolglike Grafieke."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Die verstek grootte van die gevolglike Grafieke."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Die interne ID vir hierdie Grafieksjabloon.  Nuttig wanneer outomatisering of ontfouting uitgevoer word."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3219,6 +3095,10 @@ msgstr "Die dokumentbladsy '%s' kon nie plaaslik bereik word nie."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "WAARSKUWING: Kadupul-bladsy:%s vir Gebruiker:%s het 'n Fatale Fout %d gegenereer!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Voeg by"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "Voeg datanavraag by"
@@ -3238,6 +3118,10 @@ msgstr "Voeg grafieksjabloon by toestelsjabloon"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "Geassosieerde datanavrae"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Geassosieerde grafieksjablone"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3939,6 +3823,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Ontwikkelaar-DEBUG-vlak"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Daagliks"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Donker"
@@ -3979,6 +3867,10 @@ msgstr "Data-invoerveld gestoor. Jy moet die datasjablone wat na hierdie data-in
 msgid "Data Input Fields"
 msgstr "Data-invoervelde"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Data-invoermetode"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Data-invoermetodes"
@@ -3998,6 +3890,10 @@ msgstr "Data-invoer vir metode blyk nie op die witlys te wees nie."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Dataprofiele"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Datanavrae"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4683,6 +4579,10 @@ msgid "Month(s), Day of Week"
 msgstr "Maand(e), dag van week"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Maandeliks"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Veelvuldige LDAP/AD-domeine"
 
@@ -4709,6 +4609,15 @@ msgstr "Netwerkroeteerder"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Netwerkskakelaar"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Netwerke"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Nooit"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5477,6 +5386,10 @@ msgid "Week(s)"
 msgstr "Week/Weke"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "Weekliks"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "Wes"
 
@@ -6122,6 +6035,10 @@ msgstr "Eksterne ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Eksterne ID om Kadupul-data aan eksterne moniteringstelsels te koppel."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Veldnaam"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7083,6 +7000,10 @@ msgid "X-Files Factor"
 msgstr "X-Files-faktor"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "XML-pad"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: Die waarde van die grafiekitem.<br/> [TICK]: Die breukdeel vir die merklyn.<br/> [SHIFT]: Die tydverskuiwing in sekondes."
 
@@ -7121,6 +7042,11 @@ msgstr "%d kolomme"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d hoë/lae monsters"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d minuut"
 
 #: include/global_settings.php
 #, php-format
@@ -10050,6 +9976,14 @@ msgstr "Passende objekte"
 msgid "Matching Objects [ %s ]"
 msgstr "Passende objekte [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "Skuif af"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "Skuif op"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Geen toestelseleksiekriteria"
@@ -12013,6 +11947,10 @@ msgstr "Laaste lopie"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Veelvoudig"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Naamformaat:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15362,6 +15300,10 @@ msgstr[1] "Aktiveer dataversamelaars"
 msgid "Full Sync"
 msgstr "Volle sinchronisasie"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Ledig"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "As die afgeleë databasis SSL gebruik om te koppel, merk die merkblokkie hieronder."
@@ -15594,6 +15536,10 @@ msgstr "Die gebruikersnaam om te gebruik om aan die afgeleë databasis te koppel
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Die gebruikerswagwoord om te gebruik om aan die afgeleë databasis te koppel."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Drade"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16278,6 +16224,10 @@ msgid "Last Edited"
 msgstr "Laas gewysig"
 
 #: tree.php
+msgid "Manual"
+msgstr "Handmatig"
+
+#: tree.php
 msgid "Natural"
 msgstr "Natuurlik"
 
@@ -16288,6 +16238,10 @@ msgstr "Nuwe nodus"
 #: tree.php
 msgid "No Trees Found"
 msgstr "Geen bome gevind nie"
+
+#: tree.php
+msgid "Order"
+msgstr "Volgorde"
 
 #: tree.php
 msgid "Paste"
@@ -17207,6 +17161,10 @@ msgid "(User Removed)"
 msgstr "(Gebruiker verwyder)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Aksie"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Aksie[%s]"
@@ -17331,6 +17289,10 @@ msgstr "Datalengte"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Datanavraagkas-items"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Datanavraagnaam"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18070,5 +18032,3 @@ msgstr "VDEFs [nuut]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs wat gebruik word, kan nie geskrap word nie. In gebruik word gedefinieer as verwys deur 'n Grafiek of 'n Grafieksjabloon."
-
-

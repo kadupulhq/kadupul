@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2024-04-20 18:53-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,15 +128,29 @@ msgstr "גרף שותף (ים)"
 msgid "Associate with Aggregate"
 msgstr "חבר עם צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ביטול"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "נקה"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "מחיקת מסננים"
 
@@ -172,7 +186,11 @@ msgstr "לחץ על 'המשך' כדי לנתק את הגרפים הבאים מה
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "לחץ על 'המשך' כדי להציב את הגרפים המצטברים הבאים מתחת לעץ העץ."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "המשך"
 
@@ -188,11 +206,21 @@ msgstr "המר לגרפים רגילים"
 msgid "Create New Aggregate from Aggregates"
 msgstr "צור צבירה חדשה מתוך צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ברירת מחדל"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "מחק"
 
@@ -216,7 +244,12 @@ msgstr "בטל שיוך גרף(ים)"
 msgid "Disassociate with Aggregate"
 msgstr "להתנתק עם צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "עבור"
 
@@ -240,7 +273,9 @@ msgstr "גרפים"
 msgid "Hide Item Details"
 msgstr "הסתר פרטי פריט"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "מזהה"
 
@@ -277,7 +312,11 @@ msgstr "הגדל צבירה כדי להשתמש בתבנית"
 msgid "New Aggregate"
 msgstr "צבירה חדשה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "לא"
 
@@ -289,7 +328,14 @@ msgstr "לא נמצאו גרפים מצטברים"
 msgid "No Graphs Found"
 msgstr "לא נמצאו גרפים"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "ללא"
 
@@ -338,15 +384,31 @@ msgstr "RRDtool אומר:"
 msgid "Report Name"
 msgstr "שם הדוח"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "חזרה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "חיפוש"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "הגדר / רענן מסננים"
 
@@ -411,7 +473,11 @@ msgstr "כיבוי גרף מצב באגים"
 msgid "Turn On Graph Debug Mode"
 msgstr "הפעל מצב גרף Debug"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "כן"
 
@@ -461,7 +527,8 @@ msgstr "לא ניתן היה לאשר את הגדרות תבנית הצבירה.
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "לחץ על 'המשך' כדי למחוק את התבניות הבאות של גרף מצטבר."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "ניתן למחוק"
 
@@ -804,7 +871,8 @@ msgstr "מחק מכשירים"
 msgid "Delete Device(s)"
 msgstr "מחק מכשירים"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "תיאור"
 
@@ -861,9 +929,9 @@ msgstr "בדיקה אחרונה"
 msgid "Location"
 msgstr "מיקום"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "לא זמין"
 
@@ -911,11 +979,10 @@ msgstr "שם SNMP"
 msgid "Select Template"
 msgstr "בחירת טמפלייט"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "סטטוס"
 
@@ -997,192 +1064,6 @@ msgstr "כלל לא נמצא."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "פג תוקפו של טופס כלל גרף זה. פתח שוב את הכלל והשתמש בטופס הנוכחי שלו."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d דקה"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "דקות %d"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d שניות"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "לא ניתן לבצע גילוי עבור רשת מושבתת ' %s'"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "לא ניתן להפעיל מחדש גילוי עבור גילוי בתהליך של ' %s'"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "ביטול גילוי"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "נקה מסונן"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "לחץ על 'המשך' כדי לבטל את האפשרות 'גילוי רשת' (s)."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "לחץ על 'המשך' כדי למחוק את הרשתות הבאות."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "לחץ על 'המשך' כדי להשבית את הרשתות הבאות."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "לחץ על 'המשך' כדי לגלות את הרשתות הבאות."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "לחץ על 'המשך' כדי להפעיל את הרשתות הבאות."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "יומי"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "אספן נתונים"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "כיבוי"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "לא זמין"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "גלה עכשיו"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "אפשר"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "ממתין"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "זמן ריצה אחרון"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "תאריך התחלה אחרונה"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "ידני"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "באופן חודשי"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "חודשי ביום"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "מסנני רשת"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "שם רשת"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "רשתות"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "לעולם לא"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "התחלה הבאה"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "לא נמצאו רשתות"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "בהמתנה / ריצה / בוצע"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "התקדמות"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "רענן"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "הפעל גלה במצב Debug"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "פועל"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "תאריך משלוח"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "המצב הנוכחי של רשתות גילוי"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "פג תוקפו של טופס טווח גילוי רשת זה. פתח שוב את הרשת והשתמש בטופס הנוכחי שלה."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "תהליכונים"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "סה\"כ כתובות IP"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "למעלה / SNMP מארחים"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "שבועי"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1424,7 +1305,9 @@ msgstr "בדוק"
 msgid "Command"
 msgstr "פקודה"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "מקור"
 
@@ -1512,6 +1395,13 @@ msgstr "קובע אם ה- RRDfile מתאים לתבנית מקור הנתוני�
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "האם הסוקר קיבל נתונים תקפים?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "לא זמין"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1614,6 +1504,11 @@ msgstr "RRD עודכן"
 msgid "RRDfile Owner"
 msgstr "בעל RRDfile"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "רענן"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "רענן"
@@ -1646,6 +1541,10 @@ msgstr "הפעל בדיקה"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "הרץ בדיקות על מקורות הנתונים המסוננים כעת ושמור על תוצאות אחרות"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "פועל"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1884,69 +1783,17 @@ msgstr "אימות רשימה לבנה נכשל. הפעל את סקריפט CLI 
 msgid "White List Verification Succeeded."
 msgstr "אימות רשימה לבנה עלה בהצלחה."
 
-#: utilities.php
-msgid "Action"
-msgstr "פעולה"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "דקות %d"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "הוסף"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "תבניות גרף משויכות"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "שיטת קלט נתונים"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "שאילתות נתונים"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "שם שאילתה של נתונים"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "שכפל"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "שדה שם"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "שם תבנית גרף"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "עבור מטה"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "עבור מעלה"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "שם"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "פורמט שם:"
-
-#: tree.php
-msgid "Order"
-msgstr "הזמנה"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "מזהה פנימי של תבנית גרף זו. שימושי בעת ביצוע אוטומציה או איתור באגים."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "נתיב XML"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d שניות"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2103,6 +1950,11 @@ msgstr[3] "מחק את כל <strong>הגרפים</strong> המפנים למקו�
 msgid "Device"
 msgstr "התקן"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "כיבוי"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2127,6 +1979,12 @@ msgstr "ערוך את המכשיר."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "עריכת גרף: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "אפשר"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2350,6 +2208,11 @@ msgstr "לא ניתן למחוק תבניות נתונים הנמצאות בשי
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "מחק תבניות נתונים"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "שכפל"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2579,6 +2442,10 @@ msgstr "קלט פריט גרף"
 msgid "Graph Template Items [edit: %s]"
 msgstr "פריטי תבנית גרף [עריכה: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "שם תבנית גרף"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "אפשרויות תבנית גרף"
@@ -2612,6 +2479,11 @@ msgstr "רוחב גרף"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "פורמט תמונה"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "שם"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2650,6 +2522,10 @@ msgstr "תבנית ברירת המחדל של התמונה עבור הגרפים
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "גודל ברירת המחדל של הגרפים שהתקבלו."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "מזהה פנימי של תבנית גרף זו. שימושי בעת ביצוע אוטומציה או איתור באגים."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3254,6 +3130,10 @@ msgstr "לא ניתן היה להגיע מקומית לדף התיעוד '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "אזהרה: דף Kadupul:%s עבור משתמש:%s יצר שגיאה קריטית %d!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "הוסף"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "הוסף שאילתת נתונים"
@@ -3273,6 +3153,10 @@ msgstr "הוסף תבנית גרף לתבנית מכשיר"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "שאילתות נתונים משויכות"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "תבניות גרף משויכות"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3974,6 +3858,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "התפתחות - רמת DEBUG של מפתח"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "יומי"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "כהה"
@@ -4014,6 +3902,10 @@ msgstr "שדה קלט נתונים נשמר. עליך לעדכן את תבניו
 msgid "Data Input Fields"
 msgstr "שדות קלט נתונים"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "שיטת קלט נתונים"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "שיטות קלט נתונים"
@@ -4033,6 +3925,10 @@ msgstr "נראה כי שיטת קלט הנתונים אינה מופיעה בר�
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "פרופילי נתונים"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "שאילתות נתונים"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4718,6 +4614,10 @@ msgid "Month(s), Day of Week"
 msgstr "חודש (ים), יום בשבוע"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "באופן חודשי"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "מרובות LDAP / AD תחומים"
 
@@ -4744,6 +4644,15 @@ msgstr "נתב רשת"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "מתג רשת"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "רשתות"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "לעולם לא"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5512,6 +5421,10 @@ msgid "Week(s)"
 msgstr "שבוע/ות"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "שבועי"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "מערב"
 
@@ -6157,6 +6070,10 @@ msgstr "מזהה חיצוני"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "מזהה חיצוני לקישור נתוני Kadupul למערכות ניטור חיצוניות."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "שדה שם"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7118,6 +7035,10 @@ msgid "X-Files Factor"
 msgstr "X- קבצים פקטור"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "נתיב XML"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE: VRULE]: הערך של פריט התרשים. <br/> [TICK]: את השבר עבור קו תווית. <br/> [SHIFT]: הזמן מקזז בשניות."
 
@@ -7156,6 +7077,11 @@ msgstr "%d עמודות"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d גבוה / נמוך דוגמאות"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d דקה"
 
 #: include/global_settings.php
 #, php-format
@@ -10085,6 +10011,14 @@ msgstr "אובייקטים תואמים"
 msgid "Matching Objects [ %s ]"
 msgstr "אובייקטים תואמים [ %s]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "עבור מטה"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "עבור מעלה"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "אין קריטריונים לבחירת התקן"
@@ -12048,6 +11982,10 @@ msgstr "הורץ לאחרונה"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "בחירה מרובה"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "פורמט שם:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15421,6 +15359,10 @@ msgstr[3] "הפעל אוספי נתונים"
 msgid "Full Sync"
 msgstr "סנכרון מלא"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "ממתין"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "אם מסד הנתונים המרוחק משתמש ב- SSL כדי להתחבר, סמן את תיבת הסימון שבהמשך."
@@ -15653,6 +15595,10 @@ msgstr "שם המשתמש שישמש לחיבור למסד הנתונים המר
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "סיסמת המשתמש לשימוש כדי להתחבר למסד הנתונים המרוחק."
+
+#: pollers.php
+msgid "Threads"
+msgstr "תהליכונים"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16355,6 +16301,10 @@ msgid "Last Edited"
 msgstr "נערך לאחרונה"
 
 #: tree.php
+msgid "Manual"
+msgstr "ידני"
+
+#: tree.php
 msgid "Natural"
 msgstr "טבע"
 
@@ -16365,6 +16315,10 @@ msgstr "צומת חדש"
 #: tree.php
 msgid "No Trees Found"
 msgstr "לא נמצאו עצים"
+
+#: tree.php
+msgid "Order"
+msgstr "הזמנה"
 
 #: tree.php
 msgid "Paste"
@@ -17316,6 +17270,10 @@ msgid "(User Removed)"
 msgstr "(המשתמש הוסר)"
 
 #: utilities.php
+msgid "Action"
+msgstr "פעולה"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "פעולה [ %s]"
@@ -17440,6 +17398,10 @@ msgstr "אורך נתונים"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "פריטים מטמון שאילתת נתונים"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "שם שאילתה של נתונים"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18187,5 +18149,3 @@ msgstr "VDEFs [חדש]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "לא ניתן למחוק VDEFs שנמצאים בשימוש. בשימוש מוגדר להיות מופנה על ידי גרף או תבנית גרף."
-
-

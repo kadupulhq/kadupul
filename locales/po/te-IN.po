@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -127,15 +127,29 @@ msgstr "గ్రాఫ్(లు) అనుబంధించు"
 msgid "Associate with Aggregate"
 msgstr "అగ్రిగేట్‌తో అనుబంధించు"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "రద్దు చేయి"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "తుడిచివేయి"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ఫిల్టర్లను క్లియర్ చేయి"
 
@@ -171,7 +185,11 @@ msgstr "అగ్రిగేట్ నుండి కింది గ్రా
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "ట్రీ బ్రాంచ్ కింద కింది అగ్రిగేట్ గ్రాఫ్(ల) ను ఉంచడానికి 'Continue' పై క్లిక్ చేయండి."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "కొనసాగించు"
 
@@ -187,11 +205,21 @@ msgstr "సాధారణ గ్రాఫ్(లు) గా మార్చు"
 msgid "Create New Aggregate from Aggregates"
 msgstr "అగ్రిగేట్‌ల నుండి కొత్త అగ్రిగేట్‌ను సృష్టించు"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "డిఫాల్ట్"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "తొలగించు"
 
@@ -215,7 +243,12 @@ msgstr "గ్రాఫ్(ల) ను వేరు చేయి"
 msgid "Disassociate with Aggregate"
 msgstr "అగ్రిగేట్ నుండి వేరు చేయి"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "వెళ్ళు"
 
@@ -239,7 +272,9 @@ msgstr "గ్రాఫ్‌లు"
 msgid "Hide Item Details"
 msgstr "అంశం వివరాలను దాచు"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -276,7 +311,11 @@ msgstr "టెంప్లేట్‌ను ఉపయోగించడాన�
 msgid "New Aggregate"
 msgstr "కొత్త అగ్రిగేట్"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "కాదు"
 
@@ -288,7 +327,14 @@ msgstr "అగ్రిగేట్ గ్రాఫ్‌లేవీ కను�
 msgid "No Graphs Found"
 msgstr "గ్రాఫ్‌లేవీ కనుగొనబడలేదు"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "ఏదీ లేదు"
 
@@ -337,15 +383,31 @@ msgstr "RRDtool ఇలా చెబుతోంది:"
 msgid "Report Name"
 msgstr "నివేదిక పేరు"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "తిరిగి వెళ్లు"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "శోధించు"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ఫిల్టర్‌లను సెట్/రిఫ్రెష్ చేయి"
 
@@ -410,7 +472,11 @@ msgstr "గ్రాఫ్ డీబగ్ మోడ్‌ను ఆఫ్ చ�
 msgid "Turn On Graph Debug Mode"
 msgstr "గ్రాఫ్ డీబగ్ మోడ్‌ను ఆన్ చేయి"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "అవును"
 
@@ -460,7 +526,8 @@ msgstr "అగ్రిగేట్ టెంప్లేట్ సెట్ట�
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "కింది అగ్రిగేట్ గ్రాఫ్ టెంప్లేట్(ల) ను తొలగించడానికి 'Continue' పై క్లిక్ చేయండి."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "తొలగించదగినది"
 
@@ -803,7 +870,8 @@ msgstr "పరికరాన్ని తొలగించు"
 msgid "Delete Device(s)"
 msgstr "పరికరం(ల) ను తొలగించు"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "వివరణ"
 
@@ -860,9 +928,9 @@ msgstr "చివరి తనిఖీ"
 msgid "Location"
 msgstr "స్థానం"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "వర్తించదు (N/A)"
 
@@ -910,11 +978,10 @@ msgstr "SNMP పేరు"
 msgid "Select Template"
 msgstr "టెంప్లేట్‌ను ఎంచుకో"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "స్థితి"
 
@@ -996,192 +1063,6 @@ msgstr "నియమం కనుగొనబడలేదు."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "ఈ గ్రాఫ్ నియమం ఫారమ్ గడువు ముగిసింది. నియమాన్ని మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d నిమిషం"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d నిమిషాలు"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d సెకన్లు"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "నిలిపివేయబడిన నెట్‌వర్క్ '%s' కోసం ఆవిష్కరణను నిర్వహించలేరు"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "నెట్‌వర్క్ '%s' కోసం ఆవిష్కరణ ప్రక్రియలో ఉన్నందున పునఃప్రారంభించలేరు"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "ఆవిష్కరణను రద్దు చేయి"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "ఫిల్టర్ చేసినవి క్లియర్ చేయి"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "కొనసాగుతున్న నెట్‌వర్క్ ఆవిష్కరణ(ల) ను రద్దు చేయడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "కింది నెట్‌వర్క్(ల) ను తొలగించడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "కింది నెట్‌వర్క్(ల) ను నిలిపివేయడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "కింది నెట్‌వర్క్(ల) ను కనుగొనడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "కింది నెట్‌వర్క్(ల) ను ప్రారంభించడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "రోజువారీ"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "డేటా కలెక్టర్"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "నిలిపివేయి"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "నిలిపివేయబడింది"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "ఇప్పుడే కనుగొను"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "ప్రారంభించు"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "నిష్క్రియం"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "చివరి రన్‌టైమ్"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "చివరిగా ప్రారంభమైంది"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "మాన్యువల్"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "నెలవారీ"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "రోజు ఆధారిత నెలవారీ"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "నెట్‌వర్క్ ఫిల్టర్లు"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "నెట్‌వర్క్ పేరు"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "నెట్‌వర్క్‌లు"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "ఎప్పుడూ కాదు"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "తదుపరి ప్రారంభం"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "నెట్‌వర్క్‌లు కనుగొనబడలేదు"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "పెండింగ్/నడుస్తున్నది/పూర్తయింది"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "పురోగతి"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "రిఫ్రెష్"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "డీబగ్ మోడ్‌లో ఆవిష్కరణను అమలు చేయి"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "నడుస్తోంది"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "షెడ్యూల్"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "ఈ నెట్‌వర్క్ ఆవిష్కరణ యొక్క ప్రస్తుత స్థితి"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "ఈ నెట్‌వర్క్ ఆవిష్కరణ పరిధి ఫారమ్ గడువు ముగిసింది. నెట్‌వర్క్‌ను మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "థ్రెడ్‌లు"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "మొత్తం IPలు"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "అప్/SNMP హోస్ట్‌లు"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "వారపు"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1419,7 +1300,9 @@ msgstr "తనిఖీ చేయి"
 msgid "Command"
 msgstr "ఆదేశం"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "డేటా మూలం"
 
@@ -1507,6 +1390,13 @@ msgstr "RRDfile డేటా సోర్స్ టెంప్లేట్‌�
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "పోలర్‌కు చెల్లుబాటు అయ్యే డేటా అందిందా?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "నిలిపివేయబడింది"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1609,6 +1499,11 @@ msgstr "RRD నవీకరించబడింది"
 msgid "RRDfile Owner"
 msgstr "RRDfile యజమాని"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "రిఫ్రెష్"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "ఇప్పుడే రిఫ్రెష్ చేయి"
@@ -1641,6 +1536,10 @@ msgstr "తనిఖీని అమలు చేయి"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "ప్రస్తుతం ఫిల్టర్ చేయబడిన డేటా సోర్స్‌లపై తనిఖీలను అమలు చేసి, ఇతర ఫలితాలను భద్రపరచండి"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "నడుస్తోంది"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1875,69 +1774,17 @@ msgstr "వైట్ లిస్ట్ ధృవీకరణ విఫలమై
 msgid "White List Verification Succeeded."
 msgstr "వైట్ లిస్ట్ ధృవీకరణ విజయవంతమైంది."
 
-#: utilities.php
-msgid "Action"
-msgstr "చర్య"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d నిమిషాలు"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "జోడించు"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "అనుబంధిత గ్రాఫ్ టెంప్లేట్లు"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "డేటా ఇన్‌పుట్ పద్ధతి"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "డేటా క్వెరీలు"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "డేటా క్వెరీ పేరు"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "నకిలీ చేయి"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "ఫీల్డ్ పేరు"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "గ్రాఫ్ టెంప్లేట్ పేరు"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "కిందికి జరుపు"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "పైకి జరుపు"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "పేరు"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "పేరు ఫార్మాట్:"
-
-#: tree.php
-msgid "Order"
-msgstr "క్రమం"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ఈ గ్రాఫ్ టెంప్లేట్ కోసం అంతర్గత ID. ఆటోమేషన్ లేదా డీబగ్గింగ్ చేసేటప్పుడు ఉపయోగపడుతుంది."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "XML మార్గం"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d సెకన్లు"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2078,6 +1925,11 @@ msgstr[1] "ఈ డేటా సోర్స్‌లను సూచించే
 msgid "Device"
 msgstr "పరికరం"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "నిలిపివేయి"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2100,6 +1952,12 @@ msgstr "పరికరాన్ని సవరించండి."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "గ్రాఫ్‌ను సవరించండి: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "ప్రారంభించు"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2315,6 +2173,11 @@ msgstr "వాడుకలో ఉన్న డేటా టెంప్లేట
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "డేటా టెంప్లేట్(ల) ను తొలగించు"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "నకిలీ చేయి"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2544,6 +2407,10 @@ msgstr "గ్రాఫ్ అంశం ఇన్‌పుట్‌లు"
 msgid "Graph Template Items [edit: %s]"
 msgstr "గ్రాఫ్ టెంప్లేట్ అంశాలు [సవరించు: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "గ్రాఫ్ టెంప్లేట్ పేరు"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "గ్రాఫ్ టెంప్లేట్ ఎంపికలు"
@@ -2577,6 +2444,11 @@ msgstr "గ్రాఫ్ వెడల్పు"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "చిత్రం ఫార్మాట్"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "పేరు"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2615,6 +2487,10 @@ msgstr "ఫలిత గ్రాఫ్‌ల కోసం డిఫాల్ట
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "ఫలిత గ్రాఫ్‌ల డిఫాల్ట్ పరిమాణం."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "ఈ గ్రాఫ్ టెంప్లేట్ కోసం అంతర్గత ID. ఆటోమేషన్ లేదా డీబగ్గింగ్ చేసేటప్పుడు ఉపయోగపడుతుంది."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3219,6 +3095,10 @@ msgstr "పత్రం పేజీ '%s' ను స్థానికంగా 
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "హెచ్చరిక: వినియోగదారు:%s కోసం Kadupul పేజీ:%s ప్రాణాంతక లోపం %d ను ఉత్పత్తి చేసింది!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "జోడించు"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "డేటా క్వెరీని జోడించు"
@@ -3238,6 +3118,10 @@ msgstr "పరికర టెంప్లేట్‌కు గ్రాఫ్ 
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "అనుబంధ డేటా క్వెరీలు"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "అనుబంధిత గ్రాఫ్ టెంప్లేట్లు"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3939,6 +3823,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - డెవలపర్ DEBUG స్థాయి"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "రోజువారీ"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "చీకటి"
@@ -3979,6 +3867,10 @@ msgstr "డేటా ఇన్‌పుట్ ఫీల్డ్ సేవ్ �
 msgid "Data Input Fields"
 msgstr "డేటా ఇన్‌పుట్ ఫీల్డ్‌లు"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "డేటా ఇన్‌పుట్ పద్ధతి"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "డేటా ఇన్‌పుట్ పద్ధతులు"
@@ -3998,6 +3890,10 @@ msgstr "ఈ పద్ధతి కోసం డేటా ఇన్‌పుట�
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "డేటా ప్రొఫైళ్లు"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "డేటా క్వెరీలు"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4683,6 +4579,10 @@ msgid "Month(s), Day of Week"
 msgstr "నెల(లు), వారం రోజు"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "నెలవారీ"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "బహుళ LDAP/AD డొమైన్లు"
 
@@ -4709,6 +4609,15 @@ msgstr "నెట్‌వర్క్ రూటర్"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "నెట్‌వర్క్ స్విచ్"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "నెట్‌వర్క్‌లు"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "ఎప్పుడూ కాదు"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5477,6 +5386,10 @@ msgid "Week(s)"
 msgstr "వారం(లు)"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "వారపు"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "పడమర"
 
@@ -6122,6 +6035,10 @@ msgstr "బాహ్య ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "బాహ్య పర్యవేక్షణ సిస్టమ్‌లకు Kadupul డేటాను లింక్ చేయడానికి బాహ్య ID."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "ఫీల్డ్ పేరు"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7083,6 +7000,10 @@ msgid "X-Files Factor"
 msgstr "X-Files ఫ్యాక్టర్"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "XML మార్గం"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: గ్రాఫ్ అంశం విలువ.<br/> [TICK]: టిక్ లైన్ కోసం భిన్నం.<br/> [SHIFT]: సెకన్లలో సమయ ఆఫ్‌సెట్."
 
@@ -7121,6 +7042,11 @@ msgstr "%d నిలువు వరుసలు"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d హై/లో నమూనాలు"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d నిమిషం"
 
 #: include/global_settings.php
 #, php-format
@@ -10050,6 +9976,14 @@ msgstr "సరిపోలే ఆబ్జెక్ట్‌లు"
 msgid "Matching Objects [ %s ]"
 msgstr "సరిపోలే ఆబ్జెక్ట్‌లు [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "కిందికి జరుపు"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "పైకి జరుపు"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "పరికర ఎంపిక ప్రమాణాలు లేవు"
@@ -12013,6 +11947,10 @@ msgstr "చివరి రన్"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "బహుళ"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "పేరు ఫార్మాట్:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15362,6 +15300,10 @@ msgstr[1] "డేటా కలెక్టర్లను ప్రారంభ�
 msgid "Full Sync"
 msgstr "పూర్తి సమకాలీకరణ"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "నిష్క్రియం"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "రిమోట్ డేటాబేస్ కనెక్ట్ చేయడానికి SSL ఉపయోగిస్తుంటే, దిగువ ఉన్న చెక్‌బాక్స్‌ను తనిఖీ చేయండి."
@@ -15594,6 +15536,10 @@ msgstr "రిమోట్ డేటాబేస్‌కు కనెక్ట�
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "రిమోట్ డేటాబేస్‌కు కనెక్ట్ చేయడానికి ఉపయోగించాల్సిన వినియోగదారు పాస్‌వర్డ్."
+
+#: pollers.php
+msgid "Threads"
+msgstr "థ్రెడ్‌లు"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16278,6 +16224,10 @@ msgid "Last Edited"
 msgstr "చివరిగా సవరించినది"
 
 #: tree.php
+msgid "Manual"
+msgstr "మాన్యువల్"
+
+#: tree.php
 msgid "Natural"
 msgstr "సహజమైన"
 
@@ -16288,6 +16238,10 @@ msgstr "కొత్త నోడ్"
 #: tree.php
 msgid "No Trees Found"
 msgstr "ట్రీలు కనుగొనబడలేదు"
+
+#: tree.php
+msgid "Order"
+msgstr "క్రమం"
 
 #: tree.php
 msgid "Paste"
@@ -17207,6 +17161,10 @@ msgid "(User Removed)"
 msgstr "(వినియోగదారు తొలగించారు)"
 
 #: utilities.php
+msgid "Action"
+msgstr "చర్య"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "చర్య[%s]"
@@ -17331,6 +17289,10 @@ msgstr "డేటా పొడవు"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "డేటా క్వెరీ క్యాష్ అంశాలు"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "డేటా క్వెరీ పేరు"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18070,5 +18032,3 @@ msgstr "VDEFలు [కొత్తది]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ఉపయోగంలో ఉన్న VDEFలను తొలగించలేరు. ఉపయోగంలో ఉండటం అంటే గ్రాఫ్ లేదా గ్రాఫ్ టెంప్లేట్ ద్వారా సూచించబడటం."
-
-

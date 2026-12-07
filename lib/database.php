@@ -101,7 +101,8 @@ function db_connect_real(
             $device = '127.0.0.1';
         }
 
-        if (!defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
+        // Pdo\Mysql exists only when pdo_mysql is loaded (PHP 8.4+).
+        if (!class_exists('Pdo\Mysql', false)) {
             if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
                 $prefix = get_debug_prefix();
                 file_put_contents(
@@ -119,17 +120,17 @@ function db_connect_real(
             $flags[PDO::ATTR_PERSISTENT] = true;
         }
 
-        $flags[PDO::MYSQL_ATTR_FOUND_ROWS] = true;
+        $flags[Pdo\Mysql::ATTR_FOUND_ROWS] = true;
         if ($db_ssl) {
             if ($db_ssl_ca != '') {
                 if (file_exists($db_ssl_ca)) {
-                    $flags[PDO::MYSQL_ATTR_SSL_CA] = $db_ssl_ca;
+                    $flags[Pdo\Mysql::ATTR_SSL_CA] = $db_ssl_ca;
                 }
             }
             if ($db_ssl_key != '' && $db_ssl_cert != '') {
                 if (file_exists($db_ssl_key) && file_exists($db_ssl_cert)) {
-                    $flags[PDO::MYSQL_ATTR_SSL_KEY]  = $db_ssl_key;
-                    $flags[PDO::MYSQL_ATTR_SSL_CERT] = $db_ssl_cert;
+                    $flags[Pdo\Mysql::ATTR_SSL_KEY]  = $db_ssl_key;
+                    $flags[Pdo\Mysql::ATTR_SSL_CERT] = $db_ssl_cert;
                 }
             }
         }
@@ -299,7 +300,7 @@ function db_check_reconnect($db_conn = false, $log = true)
 
     if (cacti_sizeof($connection_settings) && $db_conn !== false) {
         foreach ($connection_settings as $det) {
-            if (spl_object_hash($det['database_conn']) == spl_object_hash($db_conn)) {
+            if ($det['database_conn'] === $db_conn) {
                 $database_hostname = $det['database_hostname'];
                 $database_username = $det['database_username'];
                 $database_password = $det['database_password'];
@@ -542,7 +543,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
         }
     } elseif (!empty($config['DEBUG_SQL_CONNECT'])) {
         $id   = spl_object_id($db_conn);
-        $hash = spl_object_hash($db_conn);
+        $hash = $id;
         $connection_settings = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::settings();
 
         if (!isset($error_logged[$id])) {
@@ -570,7 +571,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
 
     $errors = 0;
 
-    $affected_rows[spl_object_hash($db_conn)] = 0;
+    $affected_rows[spl_object_id($db_conn)] = 0;
 
     while (true) {
         $query = $db_conn->prepare($sql);
@@ -618,7 +619,7 @@ function db_execute_prepared($sql, $params = array(), $log = true, $db_conn = fa
         }
 
         if ($en == '') {
-            $affected_rows[spl_object_hash($db_conn)] = $query->rowCount();
+            $affected_rows[spl_object_id($db_conn)] = $query->rowCount();
 
             $return_value = $default_value;
             if (function_exists($return_func)) {
@@ -969,7 +970,7 @@ function db_affected_rows($db_conn = false)
         return false;
     }
 
-    return $affected_rows[spl_object_hash($db_conn)];
+    return $affected_rows[spl_object_id($db_conn)];
 }
 
 /**

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Yoruba Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Yoruba\n"
@@ -127,15 +127,29 @@ msgstr "So (Àwọn) Àwòrán ìtọ́ka Pọ̀"
 msgid "Associate with Aggregate"
 msgstr "So pọ̀ mọ́ Àkójọpọ̀"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Fagilé"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nu kúrò"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
 
@@ -171,7 +185,11 @@ msgstr "Tẹ 'Tẹ̀síwájú' láti yọ (Àwọn) Àwòrán ìtọ́ka tó t�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Tẹ 'Tẹ̀síwájú' láti fi (Àwọn) Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e sábẹ́ Ẹ̀ka Igi náà."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Tẹ̀síwájú"
 
@@ -187,11 +205,21 @@ msgstr "Yí padà sí (Àwọn) Àwòrán ìtọ́ka déédéé"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ìpilẹ̀ṣẹ̀"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Pa rẹ́"
 
@@ -215,7 +243,12 @@ msgstr "Yọ (Àwọn) Àwòrán ìtọ́ka Kúrò Ní Ìsopọ̀"
 msgid "Disassociate with Aggregate"
 msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Lọ"
 
@@ -239,7 +272,9 @@ msgstr "Àwọn Àtẹ àwòrán"
 msgid "Hide Item Details"
 msgstr "Fi Àlàyé Ohun Èlò Pamọ́"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -276,7 +311,11 @@ msgstr "Ṣí Àkójọpọ̀ Lọ sí lílo Àdàkọ"
 msgid "New Aggregate"
 msgstr "Àkójọpọ̀ Tuntun"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Rárá"
 
@@ -288,7 +327,14 @@ msgstr "Kò Rí Àwọn Àtẹ àwòrán Àkójọpọ̀ Kankan"
 msgid "No Graphs Found"
 msgstr "Kò Rí Àwọn Àtẹ àwòrán Kankan"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Kò sí"
 
@@ -337,15 +383,31 @@ msgstr "RRDtool Wí Pé:"
 msgid "Report Name"
 msgstr "Orúkọ Ìjábọ̀"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Padà"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Wá"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
 
@@ -410,7 +472,11 @@ msgstr "Pa Ipò Debug Gíráfù"
 msgid "Turn On Graph Debug Mode"
 msgstr "Tan Ipò Debug Gíráfù"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Bẹ́ẹ̀ ni"
 
@@ -460,7 +526,8 @@ msgstr "A kò lè fìdí àwọn ètò àdàkọ àkójọpọ̀ múlẹ̀. Ṣ�
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Tẹ 'Tẹ̀síwájú' láti Pa (Àwọn) Àdàkọ Àwòrán ìtọ́ka Àkójọpọ̀ tó tẹ̀lé e rẹ́."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Ṣeé pa rẹ́"
 
@@ -803,7 +870,8 @@ msgstr "Pa Ẹ̀rọ Rẹ́"
 msgid "Delete Device(s)"
 msgstr "Pa (Àwọn) Ẹ̀rọ Rẹ́"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Àpèjúwe"
 
@@ -860,9 +928,9 @@ msgstr "Àyẹ̀wò Ìkẹyìn"
 msgid "Location"
 msgstr "Ibùdó"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -910,11 +978,10 @@ msgstr "Orúkọ SNMP"
 msgid "Select Template"
 msgstr "Yan Àdàkọ"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Ipò"
 
@@ -996,192 +1063,6 @@ msgstr "A kò rí òfin."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Fọ́ọ̀mù Òfin Gíráfù yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "Ìṣẹ́jú %d"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "Ìṣẹ́jú %d"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Ìṣẹ́jú-àáyá %d"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Kò Lè Ṣe Ìwárí fún Nẹ́ẹ̀tìwọ́ọ̀kì Tí A Ti Pa Lẹ́nu Iṣẹ́ '%s'"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Kò Lè Tún Ìwárí Bẹ̀rẹ̀ fún Ìwárí Tí Ó Ń Lọ Lọ́wọ́ fún Nẹ́ẹ̀tìwọ́ọ̀kì '%s'"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Fagilé Ìwárí"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Nu Èyí Tí A Ṣe Àlẹ̀mọ́ Rẹ̀ Kúrò"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti fagilé (Àwọn) Ìwárí Nẹ́ẹ̀tìwọ́ọ̀kì tí ó ń lọ lọ́wọ́."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Nẹ́ẹ̀tìwọ́ọ̀kì tó tẹ̀lé e rẹ́."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa (Àwọn) Nẹ́ẹ̀tìwọ́ọ̀kì tó tẹ̀lé e lẹ́nu iṣẹ́."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti ṣe ìwárí (Àwọn) Nẹ́ẹ̀tìwọ́ọ̀kì tó tẹ̀lé e."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Tẹ 'Tẹ̀síwájú' láti mú (Àwọn) Nẹ́ẹ̀tìwọ́ọ̀kì tó tẹ̀lé e ṣiṣẹ́."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "Lójoojúmọ́"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Olùkó Dátà"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Pa lẹ́nu iṣẹ́"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "Ti Pa Lẹ́nu Iṣẹ́"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Ṣe Ìwárí Báyìí"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Mú ṣiṣẹ́"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "Àìṣiṣẹ́"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Àkókò Ìṣiṣẹ́ Ìkẹyìn"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Ìbẹ̀rẹ̀ Ìkẹyìn"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "Ti Ọwọ́"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "Lóṣooṣù"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Lóṣooṣù lórí Ọjọ́"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Àwọn Àṣẹ̀ Nẹ́tíwọ́ọ̀kì"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Orúkọ Nẹ́tíwọ́ọ̀kì"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "Àwọn Nẹ́tíwọ́ọ̀kì"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "Kò sí láé"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Ìbẹ̀rẹ̀ Tókàn"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Kò Rí Àwọn Nẹ́tíwọ́ọ̀kì Kankan"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Ń dúró dè/Ń ṣiṣẹ́/Ti parí"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Ìlọsíwájú"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "Sọ di tuntun"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Ṣiṣẹ́ ìwádìí ní ipò àtúnṣe"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Ń ṣiṣẹ́"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Ìtòlẹ́sẹẹsẹ Àkókò"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Ipò Lọ́wọ́lọ́wọ́ ti Ìwádìí Nẹ́tíwọ́ọ̀kì yìí"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Fọ́ọ̀mù Ààlà Ìwádìí Nẹ́tíwọ́ọ̀kì yìí ti kọjá àkókò. Tún nẹ́tíwọ́ọ̀kì ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "Àwọn Okùn"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Àpapọ̀ Àwọn IP"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Àwọn Agbàlejò Lókè/SNMP"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "Lọ́sọ̀ọ̀sẹ̀"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1417,7 +1298,9 @@ msgstr "Ṣàyẹ̀wò"
 msgid "Command"
 msgstr "Àṣẹ"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "Orísun Dátà"
 
@@ -1505,6 +1388,13 @@ msgstr "Ó ń pinnu bóyá RRDfile bá Àdàkọ Orísun Dátà mu."
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "Ṣé olùṣàyẹ̀wò gba dátà tó tọ́?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Ti Pa Lẹ́nu Iṣẹ́"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1607,6 +1497,11 @@ msgstr "A Ti Ṣe Àtúnṣe RRD"
 msgid "RRDfile Owner"
 msgstr "Olùní RRDfile"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "Sọ di tuntun"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "Sọ Di Tuntun Nísinsìnyí"
@@ -1639,6 +1534,10 @@ msgstr "Ṣiṣẹ́ Àyẹ̀wò"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "Ṣiṣẹ́ àwọn àyẹ̀wò lórí Àwọn Orísun Dátà tí a ṣẹ̀ lọ́wọ́lọ́wọ́ kí o sì pa àwọn èsì mìíràn mọ́"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "Ń ṣiṣẹ́"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1871,69 +1770,17 @@ msgstr "Ìfìdí Múlẹ̀ Àtòjọ Àṣẹ Kùnà. Ṣiṣẹ́ síkíríìt�
 msgid "White List Verification Succeeded."
 msgstr "Ìfìdí Múlẹ̀ Àtòjọ Àṣẹ Yọrí Sí Rere."
 
-#: utilities.php
-msgid "Action"
-msgstr "Ìgbésẹ̀"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "Ìṣẹ́jú %d"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Fi kún"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Àwọn Àdàkọ Àwòrán ìtọ́ka Tí Ó Somọ́"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Ọ̀nà Ìfisínú Dátà"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Àwọn Ìbéèrè Dátà"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Orúkọ Ìbéèrè Dátà"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Ṣe ẹ̀dà"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "Orúkọ Ààyè"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "Gbe Sísàlẹ̀"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "Gbe Sókè"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Orúkọ"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "Ọ̀nà Ìṣètò Orúkọ:"
-
-#: tree.php
-msgid "Order"
-msgstr "Ètò ìtẹ̀léra"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID inú fún Àdàkọ Gíráfù yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "Ọ̀nà XML"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Ìṣẹ́jú-àáyá %d"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2066,6 +1913,11 @@ msgstr[0] "Pa gbogbo <strong>Àwọn Àwòrán ìtọ́ka</strong> tí ó tọ́
 msgid "Device"
 msgstr "Ẹ̀rọ"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Pa lẹ́nu iṣẹ́"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2087,6 +1939,12 @@ msgstr "Ṣàtúnṣe Ẹ̀rọ."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Ṣàtúnṣe Àwòrán ìtọ́ka: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Mú ṣiṣẹ́"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2298,6 +2156,11 @@ msgstr "A kò lè Pa Àwọn Àdàkọ Dátà tí ó wà nínú lílò rẹ́. N
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Pa (Àwọn) Àdàkọ Dátà Rẹ́"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Ṣe ẹ̀dà"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2527,6 +2390,10 @@ msgstr "Àwọn Àbáwọlé Ohun Èlò Àtẹ àwòrán"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Àwọn Ohun Èlò Àdàkọ Àtẹ àwòrán [ṣàtúnṣe: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Àwọn Àṣàyàn Àdàkọ Àtẹ àwòrán"
@@ -2560,6 +2427,11 @@ msgstr "Ìbú Àtẹ àwòrán"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Ọ̀nà Ìṣètò Àwòrán"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Orúkọ"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2598,6 +2470,10 @@ msgstr "Ìtòlẹ́sẹẹsẹ àwòrán àìyípadà fún Àwọn Gíráfù tó
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Ìwọ̀n àìyípadà ti Àwọn Gíráfù tó jáde."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "ID inú fún Àdàkọ Gíráfù yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3202,6 +3078,10 @@ msgstr "A kò lè dé ojú-òpó ìwé '%s' ní àdúgbò."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ÌKÌLỌ̀: Ojú-òpó Kadupul:%s fún Olùlò:%s Ṣẹ̀dá Àṣìṣe Pàtàkì %d!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Fi kún"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "Fi Ìbéèrè Dátà kún"
@@ -3221,6 +3101,10 @@ msgstr "Fi Àdàkọ Àwòrán ìtọ́ka kún Àdàkọ Ẹ̀rọ"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "Àwọn Ìbéèrè Dátà Tí Ó Somọ́"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Àwọn Àdàkọ Àwòrán ìtọ́ka Tí Ó Somọ́"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3922,6 +3806,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Ìpele DEBUG Olùgbédàgbà"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Lójoojúmọ́"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Dúdú"
@@ -3962,6 +3850,10 @@ msgstr "A ti fi Pápá Ìfisínú Dátà Pamọ́. O gbọ́dọ̀ sọ Àwọn 
 msgid "Data Input Fields"
 msgstr "Àwọn Pápá Ìfisínú Dátà"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Ọ̀nà Ìfisínú Dátà"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Àwọn Ọ̀nà Ìfisínú Dátà"
@@ -3981,6 +3873,10 @@ msgstr "Ìfisínú Dátà fún ọ̀nà náà kò dà bí ẹni pé ó wà nín�
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Àwọn Àkọsílẹ̀ Dátà"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Àwọn Ìbéèrè Dátà"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4666,6 +4562,10 @@ msgid "Month(s), Day of Week"
 msgstr "Oṣù, Ọjọ́ Ọ̀sẹ̀"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Lóṣooṣù"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Ọ̀pọ̀lọpọ̀ Àwọn Agbègbè LDAP/AD"
 
@@ -4692,6 +4592,15 @@ msgstr "Router Nẹ́tíwọ́ọ̀kì"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Switch Nẹ́tíwọ́ọ̀kì"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Àwọn Nẹ́tíwọ́ọ̀kì"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Kò sí láé"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5460,6 +5369,10 @@ msgid "Week(s)"
 msgstr "Ọ̀sẹ̀"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "Lọ́sọ̀ọ̀sẹ̀"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "Ìwọ̀-oòrùn"
 
@@ -6105,6 +6018,10 @@ msgstr "ID Ìta"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "ID Ìta fún síso dátà Kadupul pọ̀ mọ́ àwọn ètò àbójútó ìta."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Orúkọ Ààyè"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7066,6 +6983,10 @@ msgid "X-Files Factor"
 msgstr "X-Files Factor"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "Ọ̀nà XML"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: Iye ohun gíráfù.<br/> [TICK]: Ìdá fún ìlà àmì.<br/> [SHIFT]: Ìyàtọ̀ àkókò ní ìṣẹ́jú-àáyá."
 
@@ -7104,6 +7025,11 @@ msgstr "Àwọn òpó %d"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "Àpẹẹrẹ Gíga/Kékèké %d"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "Ìṣẹ́jú %d"
 
 #: include/global_settings.php
 #, php-format
@@ -10033,6 +9959,14 @@ msgstr "Àwọn Ohun Tí Ó Báramu"
 msgid "Matching Objects [ %s ]"
 msgstr "Àwọn Ohun Tí Ó Báramu [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "Gbe Sísàlẹ̀"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "Gbe Sókè"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Kò Sí Àwọn Ìlànà Yíyan Ẹ̀rọ"
@@ -11996,6 +11930,10 @@ msgstr "Ìṣiṣẹ́ Ìkẹyìn"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Ọ̀pọ̀lọpọ̀"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Ọ̀nà Ìṣètò Orúkọ:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15333,6 +15271,10 @@ msgstr[0] "Mú Olùkó Dátà Ṣiṣẹ́"
 msgid "Full Sync"
 msgstr "Ìṣàṣọ̀kan Kíkún"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Àìṣiṣẹ́"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Tí ibi-ìpamọ́ dátà òkèèrè bá ń lo SSL láti sopọ̀, ṣàmì sí àpótí àyẹ̀wò ìsàlẹ̀."
@@ -15565,6 +15507,10 @@ msgstr "Orúkọ olùlò láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn.
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Ọ̀rọ̀ aṣínà olùlò láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Àwọn Okùn"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16240,6 +16186,10 @@ msgid "Last Edited"
 msgstr "Ṣíṣàtúnṣe Ìkẹyìn"
 
 #: tree.php
+msgid "Manual"
+msgstr "Ti Ọwọ́"
+
+#: tree.php
 msgid "Natural"
 msgstr "Àdánidá"
 
@@ -16250,6 +16200,10 @@ msgstr "Nóòdù Tuntun"
 #: tree.php
 msgid "No Trees Found"
 msgstr "Kò Rí Àwọn Igi Kankan"
+
+#: tree.php
+msgid "Order"
+msgstr "Ètò ìtẹ̀léra"
 
 #: tree.php
 msgid "Paste"
@@ -17153,6 +17107,10 @@ msgid "(User Removed)"
 msgstr "(A Ti Yọ Olùlò Kúrò)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Ìgbésẹ̀"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Ìgbésẹ̀[%s]"
@@ -17277,6 +17235,10 @@ msgstr "Gígùn Dátà"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Àwọn Ohun Àkójọ Ìpamọ́ Ìbéèrè Dátà"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Orúkọ Ìbéèrè Dátà"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18012,5 +17974,3 @@ msgstr "Àwọn VDEF [tuntun]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "A kò lè Pa àwọn VDEF tó wà ní lílò Rẹ́. Wà ní lílò túmọ̀ sí pé Gíráfù tàbí Àdàkọ Gíráfù kan ń tọ́ka sí i."
-
-

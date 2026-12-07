@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 14:15-0800\n"
 "PO-Revision-Date: 2024-04-20 19:13-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,15 +128,29 @@ msgstr "Wykres(-y) powiązane(-e)"
 msgid "Associate with Aggregate"
 msgstr "Powiąż z Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Wyczyść"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Wyczyść filtry"
 
@@ -172,7 +186,11 @@ msgstr "Kliknij 'Kontynuuj', aby oddzielić poniższy wykres(y) od wykresu zagre
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kliknij 'Kontynuuj', aby umieścić poniższą wykres(y) zagregowany(e) pod Oddziałem na drzewie."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Kontynuuj"
 
@@ -188,11 +206,21 @@ msgstr "Konwertuj na zwykły(-e) wykres(-y)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Utwórz nowy wykres zbiorczy z wykresów zbiorczych"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Domyślny"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Usuń"
 
@@ -216,7 +244,12 @@ msgstr "Usuń powiązanie wykresu(-ów)"
 msgid "Disassociate with Aggregate"
 msgstr "Odwiąż z Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Idź"
 
@@ -240,7 +273,9 @@ msgstr "Wykresy"
 msgid "Hide Item Details"
 msgstr "Ukryj szczegóły pozycji"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -277,7 +312,11 @@ msgstr "Migruj Aggregate, aby użyć szablonu"
 msgid "New Aggregate"
 msgstr "Nowa agregacja"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Nie"
 
@@ -289,7 +328,14 @@ msgstr "Nie znaleziono wykresów zagregowanych"
 msgid "No Graphs Found"
 msgstr "Nie znaleziono wykresów"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
+#: graphs.php graphs_items.php include/global_arrays.php
+#: include/global_form.php include/global_settings.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
+#: package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Brak"
 
@@ -338,15 +384,31 @@ msgstr "RRDtool mówi:"
 msgid "Report Name"
 msgstr "Nazwa raportu"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
+#: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Powróć"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_debug.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Szukaj"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ustaw / odśwież filtry"
 
@@ -411,7 +473,11 @@ msgstr "Wyłącz tryb debugowania wykresu"
 msgid "Turn On Graph Debug Mode"
 msgstr "Włącz tryb debugowania wykresu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Tak"
 
@@ -461,7 +527,8 @@ msgstr "Nie można potwierdzić ustawień szablonu zagregowanego. Sprawdź ustaw
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Kliknij \"Continue\" (Kontynuuj), aby usunąć następujący(-e) szablon(-y) wykresu zagregowanego (Szablon wykresów zagregowanych)."
 
-#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Możliwe do usunięcia"
 
@@ -804,7 +871,8 @@ msgstr "Usuń urządzenie(-a)"
 msgid "Delete Device(s)"
 msgstr "Usuń urządzenie(-a)"
 
-#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Opis"
 
@@ -861,9 +929,9 @@ msgstr "Ostatnie sprawdzenie"
 msgid "Location"
 msgstr "Lokalizacja"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -911,11 +979,10 @@ msgstr "Nazwa SNMP"
 msgid "Select Template"
 msgstr "Wybierz szablon"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -997,192 +1064,6 @@ msgstr "Nie znaleziono reguły."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Ten formularz reguły wykresu wygasł. Otwórz regułę ponownie i użyj bieżącego formularza."
-
-#: automation_networks.php include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d minuta"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d minut"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d sekund"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Nie można przeprowadzić wyszukiwania dla sieci wyłączonej \"%s"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Nie można ponownie rozpocząć odkrywania odkrywanie jest w toku dla sieci \"%s"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Anuluj odkrycie"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Przezroczysty, filtrowany"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Kliknij \"Continue\" (Kontynuuj), aby anulować przejście do opcji Network Discovery (s)."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Kliknij \"Kontynuuj\", aby usunąć następujące sieci."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Kliknij 'Kontynuuj', aby wyłączyć następujące sieci."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Kliknij 'Kontynuuj', aby odkryć następującą sieć (sieci)."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Kliknij \"Continue\" (Kontynuuj), aby włączyć następujące sieci."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
-msgid "Daily"
-msgstr "Dziennie"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Kolektor danych"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Disable"
-msgstr "Wyłącz"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
-msgid "Disabled"
-msgstr "Wyłączone"
-
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Odkryj teraz"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "Włącz"
-
-#: automation_networks.php pollers.php utilities.php
-msgid "Idle"
-msgstr "Bezczynny"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Ostatnia runda"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Ostatnio uruchomiony"
-
-#: automation_networks.php tree.php
-msgid "Manual"
-msgstr "Ręcznie"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Monthly"
-msgstr "Miesięcznie"
-
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Miesięcznie w dniu"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Filtry sieciowe"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Nazwa sieci"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Networks"
-msgstr "Sieci"
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
-msgid "Never"
-msgstr "Nigdy"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Następny start"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Nie znaleziono sieci"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Oczekujące/W trakcie/Zakończone"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Postęp"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
-msgid "Refresh"
-msgstr "Odśwież"
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Wykrywanie błędów w trybie debugowania"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Pracuje"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Harmonogram"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Bieżący status tego odkrycia sieci"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Ten formularz zakresu wykrywania sieci wygasł. Otwórz sieć ponownie i użyj bieżącego formularza."
-
-#: automation_networks.php pollers.php
-msgid "Threads"
-msgstr "Tematy"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Łączna liczba IP"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Gospodarze Up/SNMP"
-
-#: automation_networks.php include/global_arrays.php
-msgid "Weekly"
-msgstr "Tygodniowo"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1422,7 +1303,9 @@ msgstr "Sprawdź"
 msgid "Command"
 msgstr "Komenda"
 
-#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
 msgid "Data Source"
 msgstr "Źródło danych"
 
@@ -1510,6 +1393,13 @@ msgstr "Określa, czy plik RRD odpowiada szablonowi źródła danych."
 #: data_debug.php
 msgid "Did the poller receive valid data?"
 msgstr "Czy poller otrzymał prawidłowe dane?"
+
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Wyłączone"
 
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
@@ -1612,6 +1502,11 @@ msgstr "Aktualizacja RRD"
 msgid "RRDfile Owner"
 msgstr "Właściciel pliku RRD"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "Odśwież"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "Odśwież teraz"
@@ -1644,6 +1539,10 @@ msgstr "Kontrola działania"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "Przeprowadź kontrole aktualnie filtrowanych źródeł danych i zachowaj inne wyniki"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "Pracuje"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1880,69 +1779,17 @@ msgstr "Weryfikacja na białej liście nie powiodła się.  Uruchom skrypt CLI i
 msgid "White List Verification Succeeded."
 msgstr "Weryfikacja na białej liście zakończyła się sukcesem."
 
-#: utilities.php
-msgid "Action"
-msgstr "Akcja"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d minut"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Dodaj"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Powiązane szablony wykresów"
-
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Metoda wprowadzania danych"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Zapytania o dane"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Nazwa zapytania o dane"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Duplikuj"
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "Nazwa pola"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Nazwa szablonu wykresu"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "Przesuń w dół"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "Przesuń w górę"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Nazwa"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "Format nazwy:"
-
-#: tree.php
-msgid "Order"
-msgstr "Zamówienie"
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Wewnętrzny identyfikator dla tego szablonu wykresu.  Przydatne podczas automatyzacji lub debugowania."
-
-#: include/global_form.php
-msgid "XML Path"
-msgstr "Ścieżka XML"
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d sekund"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -2091,6 +1938,11 @@ msgstr[2] "Usuń wszystkie <strong>wykresy</strong> odwołujące się do tych ź
 msgid "Device"
 msgstr "Urządzenie"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Wyłącz"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2114,6 +1966,12 @@ msgstr "Edytuj urządzenie."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Edytuj wykres: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Włącz"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2333,6 +2191,11 @@ msgstr "Szablonów danych, które są w użyciu, nie można usunąć.  W użyciu
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Usuń szablon (szablony) danych"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Duplikuj"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2562,6 +2425,10 @@ msgstr "Wejścia elementów wykresu"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Elementy szablonu wykresu [edytuj: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Nazwa szablonu wykresu"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Opcje szablonów wykresów"
@@ -2595,6 +2462,11 @@ msgstr "Szerokość wykresu"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Format obrazu"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Nazwa"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2633,6 +2505,10 @@ msgstr "Domyślny format obrazu dla wynikowych wykresów."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Domyślny rozmiar wykresów wynikowych."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Wewnętrzny identyfikator dla tego szablonu wykresu.  Przydatne podczas automatyzacji lub debugowania."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3237,6 +3113,10 @@ msgstr "Nie można uzyskać lokalnego dostępu do strony dokumentacji '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "OSTRZEŻENIE: Strona Kadupul:%s dla użytkownika:%s Wygenerowano błąd krytyczny %d!"
 
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Dodaj"
+
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "Dodaj zapytanie o dane"
@@ -3256,6 +3136,10 @@ msgstr "Dodaj szablon wykresu do szablonu urządzenia"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "Powiązane zapytania o dane"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Powiązane szablony wykresów"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3957,6 +3841,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - poziom DEBUG dla deweloperów"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Dziennie"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Ciemny"
@@ -3997,6 +3885,10 @@ msgstr "Zapisane pole wprowadzania danych.  Przed rozpoczęciem korzystania z no
 msgid "Data Input Fields"
 msgstr "Pola wprowadzania danych"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Metoda wprowadzania danych"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Metody wprowadzania danych"
@@ -4016,6 +3908,10 @@ msgstr "Dane wejściowe dla metody nie wydają się być białe."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Profile danych"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Zapytania o dane"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4701,6 +4597,10 @@ msgid "Month(s), Day of Week"
 msgstr "Miesiąc (miesiące), dzień tygodnia"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Miesięcznie"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Wiele domen LDAP/AD"
 
@@ -4727,6 +4627,15 @@ msgstr "Router sieciowy"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Przełącznik sieciowy"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Sieci"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Nigdy"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5495,6 +5404,10 @@ msgid "Week(s)"
 msgstr "Tydzień(tygodnie)"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "Tygodniowo"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "Lewa"
 
@@ -6140,6 +6053,10 @@ msgstr "Zewnętrzne ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Zewnętrzny identyfikator do łączenia danych Kadupul z zewnętrznymi systemami monitorowania."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Nazwa pola"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7101,6 +7018,10 @@ msgid "X-Files Factor"
 msgstr "Współczynnik X-Files"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "Ścieżka XML"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: Wartość pozycji wykresu <br/> [TICK]: Frakcja dla kleszcza line.<br/> [SHIFT]: Przesunięcie czasu w sekundach."
 
@@ -7139,6 +7060,11 @@ msgstr "%d kolumn"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d Próbki wysokie/niskie"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d minuta"
 
 #: include/global_settings.php
 #, php-format
@@ -10068,6 +9994,14 @@ msgstr "Dopasowywanie obiektów"
 msgid "Matching Objects [ %s ]"
 msgstr "Dopasowane obiekty [ %s]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "Przesuń w dół"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "Przesuń w górę"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Brak kryteriów wyboru urządzenia"
@@ -12031,6 +11965,10 @@ msgstr "Ostatnio uruchomione"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Wielokrotny"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Format nazwy:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15392,6 +15330,10 @@ msgstr[2] "Włącz kolektory danych"
 msgid "Full Sync"
 msgstr "Pełna synchronizacja"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Bezczynny"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Jeśli zdalna baza danych używa SSL do połączenia, zaznacz pole wyboru poniżej."
@@ -15624,6 +15566,10 @@ msgstr "Nazwa użytkownika, której należy użyć do połączenia ze zdalną ba
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Hasło użytkownika, którego należy użyć do połączenia ze zdalną bazą danych."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Tematy"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16317,6 +16263,10 @@ msgid "Last Edited"
 msgstr "Ostatnio edytowane"
 
 #: tree.php
+msgid "Manual"
+msgstr "Ręcznie"
+
+#: tree.php
 msgid "Natural"
 msgstr "Naturalne"
 
@@ -16327,6 +16277,10 @@ msgstr "Nowy węzeł"
 #: tree.php
 msgid "No Trees Found"
 msgstr "Nie znaleziono drzew"
+
+#: tree.php
+msgid "Order"
+msgstr "Zamówienie"
 
 #: tree.php
 msgid "Paste"
@@ -17262,6 +17216,10 @@ msgid "(User Removed)"
 msgstr "(usunięty użytkownik)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Akcja"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Działanie[%s]"
@@ -17386,6 +17344,10 @@ msgstr "Data Length"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Pozycje pamięci podręcznej zapytania o dane"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Nazwa zapytania o dane"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
@@ -18129,5 +18091,3 @@ msgstr "VDEFs [nowe]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Używane VDEF-y nie mogą być usunięte. W użyciu jest zdefiniowany jako odniesienie do wykresu lub szablonu wykresu."
-
-
