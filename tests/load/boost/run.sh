@@ -235,7 +235,7 @@ for scale in $SCALES; do
         # time a healthy partition needs at this scale.
         a_wall="$(wall_of "$scale-A")"
         runtime="$(awk -v w="$a_wall" 'BEGIN { r = int(w * 2) + 1; print (r < 60 ? 60 : r) }')"
-        delay="$(awk -v w="$a_wall" 'BEGIN { d = (w - 7) / 4; print (d < 1 ? 1 : d) }')"
+        delay="$(awk -v w="$a_wall" 'BEGIN { d = w / 4; print (d < 1 ? 1 : d) }')"
         log "fault cells: MAX_RUNTIME=$runtime, FAULT_DELAY=$delay"
 
         run_cell "$scale-F1-noconsumer" "$scale" feat queue 8 8 noconsumer 1 0 "MAX_RUNTIME=$runtime"

@@ -8,6 +8,7 @@
 namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Application\Command\FlushBoostPartition;
+use Kadupul\Graphing\Domain\BoostArchiveSet;
 use Kadupul\Graphing\Infrastructure\Symfony\BoostPartitionDispatcher;
 use Kadupul\Kernel;
 use PHPUnit\Framework\TestCase;
@@ -23,14 +24,33 @@ use Symfony\Component\Messenger\Transport\Sender\SenderInterface;
 final class BoostPartitionDispatcherTest extends TestCase
 {
     private const string RUN = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    private const array ARCHIVES = ['poller_output_boost_arch_10', 'poller_output_boost_arch_20'];
 
     public function testDispatchesOneMessagePerPartitionNumberedFromOne(): void
     {
         $transport = new InMemoryTransport();
-        (new BoostPartitionDispatcher($this->bus($transport)))->dispatch(self::RUN, 3);
+        (new BoostPartitionDispatcher($this->bus($transport)))->dispatch(
+            self::RUN,
+            [
+                1 => ['total_rows' => 10, 'data_sources' => 2],
+                2 => ['total_rows' => 20, 'data_sources' => 4],
+                3 => ['total_rows' => 0, 'data_sources' => 0],
+            ],
+            new BoostArchiveSet(self::ARCHIVES),
+        );
 
-        $sent = array_map(static fn(Envelope $envelope): array => [$envelope->getMessage()->runId, $envelope->getMessage()->partition], $transport->getSent());
-        self::assertSame([[self::RUN, 1], [self::RUN, 2], [self::RUN, 3]], $sent);
+        $sent = array_map(static fn(Envelope $envelope): array => [
+            $envelope->getMessage()->runId,
+            $envelope->getMessage()->partition,
+            $envelope->getMessage()->archiveTables,
+            $envelope->getMessage()->totalRows,
+            $envelope->getMessage()->dataSources,
+        ], $transport->getSent());
+        self::assertSame([
+            [self::RUN, 1, self::ARCHIVES, 10, 2],
+            [self::RUN, 2, self::ARCHIVES, 20, 4],
+            [self::RUN, 3, self::ARCHIVES, 0, 0],
+        ], $sent);
     }
 
     public function testUnreachableTransportRaisesRuntimeExceptionWithoutLeakingTheCause(): void
@@ -51,7 +71,11 @@ final class BoostPartitionDispatcherTest extends TestCase
         $dispatcher = new BoostPartitionDispatcher($this->bus($sender));
 
         try {
-            $dispatcher->dispatch(self::RUN, 3);
+            $dispatcher->dispatch(self::RUN, [
+                1 => ['total_rows' => 10, 'data_sources' => 2],
+                2 => ['total_rows' => 20, 'data_sources' => 4],
+                3 => ['total_rows' => 30, 'data_sources' => 6],
+            ], new BoostArchiveSet(self::ARCHIVES));
             self::fail('A failed send was reported as success.');
         } catch (\RuntimeException $failure) {
             self::assertStringContainsString('partition 2 of 3', $failure->getMessage());
@@ -63,7 +87,17 @@ final class BoostPartitionDispatcherTest extends TestCase
     public function testRejectsAnEmptyRun(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        (new BoostPartitionDispatcher($this->bus(new InMemoryTransport())))->dispatch(self::RUN, 0);
+        (new BoostPartitionDispatcher($this->bus(new InMemoryTransport())))->dispatch(self::RUN, [], new BoostArchiveSet(self::ARCHIVES));
+    }
+
+    public function testRejectsAnInvalidMeasuredWorkload(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        (new BoostPartitionDispatcher($this->bus(new InMemoryTransport())))->dispatch(
+            self::RUN,
+            [1 => ['total_rows' => '10', 'data_sources' => 2]],
+            new BoostArchiveSet(self::ARCHIVES),
+        );
     }
 
     public function testContainerExposesTheDispatcherToLegacyCode(): void

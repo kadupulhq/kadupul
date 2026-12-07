@@ -28,6 +28,8 @@ $state = is_file($stateFile) ? json_decode(file_get_contents($stateFile), true) 
 $state['dispatched'] = array(); $state['activeAtDispatch'] = null; $state['log'] = array(); $state['effects'] = array(); $state['sleeps'] = array();
 $clock = 0;
 $child = false; $forcerun = true; $rrd_updates = -1; $run_failed = false;
+$boost_run_arch_tables = array('poller_output_boost_arch_test');
+$boost_worker_workloads = array(1 => array('total_rows' => 5, 'data_sources' => 1), 2 => array('total_rows' => 5, 'data_sources' => 1));
 $config = array('poller_id' => $scenario['poller_id'] ?? 1, 'base_path' => '/kadupul');
 $state['options']['boost_last_run_time'] ??= 1234;
 function active_run() { return $GLOBALS['state']['options']['boost_active_run'] ?? ''; }
@@ -35,9 +37,9 @@ function consume() {
     // A consumer that is up: reports every partition of the run the master is waiting on.
     $run = active_run();
     $consumer = $GLOBALS['scenario']['consumer'] ?? 'none';
-    // 'last-second' reports in the sleep that reaches the 3 s deadline (clock 7 + 3).
+    // 'last-second' reports in the sleep that reaches the 3 s deadline.
     if ($run !== '' && $consumer === 'one') { $GLOBALS['state']['rows'][$run][1] = 5; }
-    if ($run !== '' && ($consumer === 'ok' || ($consumer === 'last-second' && $GLOBALS['clock'] >= 10))) {
+    if ($run !== '' && ($consumer === 'ok' || ($consumer === 'last-second' && $GLOBALS['clock'] >= 3))) {
         foreach ($GLOBALS['state']['dispatched'] as $partition) {
             $GLOBALS['state']['rows'][$run][$partition] = 5;
         }
@@ -76,19 +78,19 @@ function boost_debug(...$args) {}
 function boost_time_to_run(...$args) { return true; }
 function register_process_start(...$args) { return true; }
 function unregister_process(...$args) {}
-function boost_kill_running_processes() {}
+function boost_kill_running_processes() { return true; }
 function boost_prepare_process_table() { return true; }
 function boost_prune_memstats() {}
-function boost_dispatch_partitions($run, $partitions, $base_path) {
+function boost_dispatch_partitions($run, $workloads, $archives, $base_path) {
     $GLOBALS['state']['activeAtDispatch'] = active_run() === $run;
     $GLOBALS['state']['dispatchBase'] = $base_path;
     if (($GLOBALS['scenario']['dispatch'] ?? 'ok') === 'fail') {
         throw new \RuntimeException('Boost partition 1 of 2 could not be queued.');
     }
-    $GLOBALS['state']['dispatched'] = range(1, $partitions);
+    $GLOBALS['state']['dispatched'] = array_keys($workloads);
     $GLOBALS['state']['effects'][] = 'dispatch';
 }
-function boost_launch_children($run) {
+function boost_launch_children($run, $archives, $workloads) {
     $GLOBALS['state']['effects'][] = 'launch';
     $GLOBALS['state']['archiveWrites']++;
     // The consumer of an earlier, timed-out run started its child after this run began.
@@ -102,7 +104,7 @@ function boost_wait_children(...$args) { return true; }
 function boost_processes_running() { return 0; }
 function boost_log_statistics(...$args) { $GLOBALS['state']['effects'][] = 'statistics'; }
 function boost_get_arch_table_names() { return array('poller_output_boost_arch_test'); }
-function boost_archive_is_empty($name) { return true; }
+function boost_drop_owned_archives($tables) { $GLOBALS['state']['effects'][] = 'drop'; return true; }
 function dsstats_boost_bottom() {}
 function rrdcheck_boost_bottom() {}
 function api_plugin_hook(...$args) {}
@@ -110,14 +112,13 @@ function boost_purge_cached_png_files(...$args) {}
 function db_fetch_row(...$args) { return array('pending' => 1); }
 function db_fetch_assoc(...$args) { return array(array('name' => 'poller_output_boost_arch_test')); }
 function db_execute($sql) {
-    if (strpos($sql, 'TRUNCATE') !== false) { $GLOBALS['state']['rows'] = array(); }
-    if (strpos($sql, 'DROP TABLE') !== false) { $GLOBALS['state']['effects'][] = 'drop'; }
+    if (strpos($sql, 'TRUNCATE TABLE poller_output_boost_processes') !== false) { $GLOBALS['state']['rows'] = array(); }
     return true;
 }
 function db_fetch_cell_prepared($sql, $params = array()) {
     $rows = $GLOBALS['state']['rows'][$params[0]] ?? array();
     if (strpos($sql, 'status < 0') !== false) { return count(array_filter($rows, fn($s) => $s < 0)); }
-    if (strpos($sql, 'SUM(status)') !== false) { return $rows ? array_sum($rows) : null; }
+    if (str_contains($sql, 'SUM(')) { return $rows ? array_sum($rows) : null; }
     return count($rows);
 }
 // Registered from a shutdown function so it runs after the master's own cleanup.
@@ -174,7 +175,7 @@ test('queue mode with no consumer times out, fails the run and keeps archives', 
         ->and($state['effects'])->not->toContain('drop', 'statistics', 'launch')
         ->and(implode("\n", $state['log']))->toContain('no Boost queue worker reported; run "bin/console messenger:consume boost"');
     // The wait ends at the children-mode deadline (3 * 1 s runtime), polling once a second.
-    expect(array_slice($state['sleeps'], 1))->toBe(array(1, 1, 1));
+    expect($state['sleeps'])->toBe(array(1, 1, 1));
 });
 
 test('dispatch failure falls back to failed run without launching children', function () {
@@ -186,7 +187,7 @@ test('dispatch failure falls back to failed run without launching children', fun
         ->and($state['options']['boost_last_run_time'])->toBe(1234)
         ->and($state['options']['boost_active_run'])->toBe('')
         ->and($state['effects'])->not->toContain('launch', 'drop')
-        ->and($state['sleeps'])->toBe(array(7))
+        ->and($state['sleeps'])->toBe(array())
         ->and(implode("\n", $state['log']))->toContain('could not queue its partitions (RuntimeException)');
 });
 
@@ -240,7 +241,7 @@ test('partial timeout names the reported count and the consumer', function () {
 });
 
 test('SIGTERM during the wait clears the active run', function () {
-    $run = boost_queue_master_run($this->stateFile, array('mode' => 'queue', 'consumer' => 'none', 'at' => 9, 'signal' => true));
+    $run = boost_queue_master_run($this->stateFile, array('mode' => 'queue', 'consumer' => 'none', 'at' => 2, 'signal' => true));
 
     expect($run['error'])->toBe('')
         ->and($run['state']['options']['boost_active_run'])->toBe('')
@@ -258,7 +259,7 @@ test('SIGTERM right after the run id is published still clears it', function () 
 
 test('a newer run id set meanwhile is not cleared', function ($signal) {
     $newer = str_repeat('f', 32);
-    $run = boost_queue_master_run($this->stateFile, array('mode' => 'queue', 'consumer' => 'none', 'at' => 9, 'signal' => $signal, 'newer' => $newer));
+    $run = boost_queue_master_run($this->stateFile, array('mode' => 'queue', 'consumer' => 'none', 'at' => 2, 'signal' => $signal, 'newer' => $newer));
 
     expect($run['error'])->toBe('')
         ->and($run['state']['options']['boost_active_run'])->toBe($newer);

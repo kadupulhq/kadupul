@@ -1132,8 +1132,13 @@ finished. Restart the scheduled worker afterward if that is the chosen owner.
 By default Boost forks its own child processes on every run. Setting Boost
 Processing Mode to Message queue workers (`boost_processing_mode=queue`) makes
 the master Boost process dispatch one partition per message to the `boost`
-Messenger transport instead. Each message runs `bin/legacy-boost-partition.php`,
-which starts the same `poller_boost.php --child=N --run=X` process as before.
+Messenger transport instead. Each message carries the run, the partition, the
+archive tables the run claimed and the partition's measured rows and data
+sources. It runs `bin/legacy-boost-partition.php`, which starts the same
+`poller_boost.php --child=N --run=X` process as forked mode, with that archive
+set and workload. Workers never delete archive rows; the master drops the
+claimed archives once every partition has reported success
+([ADR 0013](adr/0013-boost-run-owned-archives.md)).
 Queue mode applies to the main collector (`poller_id` 1) only. Remote collectors
 keep forked children whatever the setting says.
 
