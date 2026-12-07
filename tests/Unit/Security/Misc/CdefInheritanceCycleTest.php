@@ -150,3 +150,97 @@ test('a VDEF cycle renders once around the cycle and is logged', function () {
         ->and(get_vdef(1, true))->toBe('VITEM100, ')
         ->and($GLOBALS['cic_log'])->toHaveCount(2);
 });
+
+/*
+ * The shipped lib/cdef.php, lib/vdef.php and lib/export.php in a child
+ * process, over the same in-memory item tables, so the cycle guards are
+ * measured where they ship.
+ */
+function cic_native(array $items): array
+{
+    require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
+    $root = dirname(__DIR__, 4);
+    $program = <<<'PHP'
+$items = json_decode($argv[2], true, 512, JSON_THROW_ON_ERROR);
+$GLOBALS['cic_items'] = array();
+foreach ($items as $id => $rows) {
+    $GLOBALS['cic_items'][(int) $id] = $rows;
+}
+$GLOBALS['cic_log'] = array();
+$GLOBALS['cic_queries'] = 0;
+function db_fetch_assoc_prepared($sql, $params = array()) {
+    if (str_contains($sql, 'FROM cdef_items') || str_contains($sql, 'FROM vdef_items')) {
+        $rows = array();
+        foreach ($GLOBALS['cic_items'][$params[0]] ?? array() as $index => $item) {
+            $rows[] = array('id' => $params[0] * 100 + $index, 'type' => $item[0], 'value' => $item[1]);
+        }
+        return $rows;
+    }
+    return str_contains($sql, 'SELECT cdef_id') ? array(array('cdef_id' => 1)) : array();
+}
+function db_fetch_assoc($sql) {
+    if (++$GLOBALS['cic_queries'] > 20) {
+        throw new RuntimeException('inheritance search did not stop');
+    }
+    preg_match('/IN\(([^)]*)\)/', $sql, $match);
+    $rows = array();
+    foreach (array_map('intval', explode(',', str_replace("'", '', $match[1]))) as $cdef_id) {
+        foreach ($GLOBALS['cic_items'][$cdef_id] ?? array() as $item) {
+            if ($item[0] == 5) {
+                $rows[] = array('cdef_id' => (string) $item[1]);
+            }
+        }
+    }
+    return $rows;
+}
+function db_fetch_row_prepared($sql, $params = array()) {
+    $id = (int) $params[0];
+    $item = $GLOBALS['cic_items'][intdiv($id, 100)][$id % 100] ?? null;
+    return $item === null ? array() : array('type' => $item[0], 'value' => $item[1]);
+}
+function array_to_sql_or($array, $sql_column) {
+    return '(' . $sql_column . ' IN(' . implode(',', array_map(fn($value) => "'" . $value . "'", $array)) . '))';
+}
+function array_rekey($array, $key, $key_value) {
+    return array_column($array, $key_value, $key);
+}
+function cacti_sizeof($array) { return is_array($array) ? count($array) : 0; }
+function cacti_log($message, $output = false, $environ = 'CMDPHP', $level = '') { $GLOBALS['cic_log'][] = $message; }
+function api_plugin_hook_function($name, $param) { return $param; }
+require $argv[1] . '/lib/cdef.php';
+require $argv[1] . '/lib/vdef.php';
+require $argv[1] . '/lib/export.php';
+$result = array(
+    'cdef' => get_cdef(1),
+    'vdef' => get_vdef(1, true),
+    'deps' => array_keys(resolve_dependencies('graph_template', 9, array())['cdef'] ?? array()),
+    'log' => $GLOBALS['cic_log'],
+);
+$GLOBALS['nativeChildCoverageMarkers'][] = 'cdef-cycle-resolved';
+print json_encode($result);
+PHP;
+    $process = proc_open(
+        child_coverage_command(array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-r', $program, $root, json_encode($items, JSON_THROW_ON_ERROR)), $coverage_dir, child_coverage_registration(__FILE__, 'cdef-inheritance-cycle', $items, array('cdef-cycle-resolved'), array('lib/cdef.php', 'lib/vdef.php', 'lib/export.php'), array('lib/cdef.php', 'lib/vdef.php', 'lib/export.php')) + array('collectorPrelude' => 'define("CDEF_INHERITANCE_NATIVE_TEST_COVERAGE", true);')),
+        array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+        $pipes
+    );
+    expect(is_resource($process))->toBeTrue();
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
+    child_coverage_collect($coverage_dir);
+
+    return json_decode($output, true, 16, JSON_THROW_ON_ERROR);
+}
+
+test('the shipped resolvers stop at a CDEF or VDEF cycle', function () {
+    /* item types: 4 custom string, 5 inherited CDEF or VDEF */
+    $result = cic_native(array(1 => array(array(4, 'CURRENT_DATA_SOURCE'), array(5, '2')), 2 => array(array(5, '3')), 3 => array(array(5, '1'))));
+
+    expect($result['cdef'])->toBe('CURRENT_DATA_SOURCE,')
+        ->and($result['vdef'])->toBe('CURRENT_DATA_SOURCE, ')
+        ->and($result['deps'])->toEqualCanonicalizing(array(1, 2, 3))
+        ->and($result['log'])->toHaveCount(2);
+});
