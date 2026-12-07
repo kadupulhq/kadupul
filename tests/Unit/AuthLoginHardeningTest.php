@@ -156,6 +156,8 @@ test('login referer and server redirect keep safe local destinations', function 
     array('REDIRECT_URL', '//elsewhere.example/app/graph_view.php', 'index.php'),
     array('HTTP_REFERER', 'https://elsewhere.example/app/graph_view.php', '/app/index.php'),
     array('REDIRECT_URL', 'https://elsewhere.example/app/graph_view.php', 'index.php'),
+    array('REQUEST_URI', '//elsewhere.example/app/graph_view.php', '/app/index.php'),
+    array('REQUEST_URI', '/app/host.php?id=2', '/app/host.php?id=2'),
     // Redirect destinations preserve their own query without inheriting a source action.
     array('HTTP_REFERER', '/app/graph_view.php?id=2', '/app/graph_view.php?id=2'),
     array('REDIRECT_URL', '/app/graph_view.php?id=2', '/app/graph_view.php?id=2'),
