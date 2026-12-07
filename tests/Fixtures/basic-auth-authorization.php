@@ -59,7 +59,8 @@ if (strpos($scenario, 'guest') !== false) {
     if (str_ends_with($scenario, 'guest_missing')) $db->exec('DELETE FROM user_auth');
     $guest_account = true;
 }
-if ($scenario === 'allowed') {
+// A guest page still checks the page realm, so the usable guest holds it.
+if (in_array($scenario, array('allowed', 'guest', 'existing_guest'), true)) {
     $db->exec('INSERT INTO user_auth_realm VALUES (42, 7)');
 } elseif (in_array($scenario, array('group', 'disabled_group'), true)) {
     $db->exec("INSERT INTO user_auth_group VALUES (1, 'on')");
