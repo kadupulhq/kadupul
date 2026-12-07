@@ -2342,7 +2342,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'de8c463f0d86b9513973471ad2bacfa963639e1861451d0e9f53b1eb790ac3a7',
+    'config/packages/framework.yaml' => 'b12945933ae8b02c9e047f04f998545d3fda71f0742ff2f1cc588756afad775b',
     'config/packages/security.yaml' => 'de6bcda8a99c6c8e5541db70b46dc328170b3e7dfe9105804f009ec85fc57a20',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -3211,6 +3211,27 @@ const REVIEWED_FEATURE_ACCESS = [
         'sources' => [
             'src/Graphing/Infrastructure/Legacy/LegacyColorTemplateAccess.php' => '08d987e0995c5c09916bcb5d6980917c7558ae4fd93f8e395734fc390aec196c',
             'src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php' => 'a97eae170ec6008d41b208437686d11230c3eab13f1f56f692699af0747e27cd',
+        ],
+    ],
+    // Settings delegate to the reviewed RRD check realm 15 policy.
+    '/settings' => [
+        'label' => 'settings',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\SettingsAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalSettingsAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalSettingsAccess.php' => '44f6bf650ae70eba3d223dc184f4e8873a5784deb5bf00cb441ac1648c0096b0',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/legacy/settings' => [
+        'label' => 'settings',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\SettingsAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalSettingsAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalSettingsAccess.php' => '44f6bf650ae70eba3d223dc184f4e8873a5784deb5bf00cb441ac1648c0096b0',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
         ],
     ],
     '/utilities/rrd-check' => [

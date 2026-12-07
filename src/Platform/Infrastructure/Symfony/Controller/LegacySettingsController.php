@@ -38,14 +38,15 @@ final readonly class LegacySettingsController
     #[Route('/legacy/settings', name: 'platform_settings_legacy', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request): Response
     {
+        $actor = $this->console->consoleActor();
+        if ($actor === null) {
+            return $this->text('Access denied.', 401);
+        }
         try {
-            if ($this->console->consoleActor() === null) {
-                return $this->text('Access denied.', 401);
-            }
             $this->access->authorize();
         } catch (SettingsAccessDenied $error) {
             return $this->text('Access denied.', $error->unauthenticated ? 401 : 403);
-        } catch (\RuntimeException) {
+        } catch (\Throwable) {
             return $this->text('Settings are unavailable until this Data Collector can reach the main database.', 503);
         }
         if ($request->isMethod('POST')) {

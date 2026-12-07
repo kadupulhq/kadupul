@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Infrastructure\Symfony\Controller;
 
-use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Application\Port\SettingsAccess;
 use Kadupul\Platform\Application\Port\SettingsCatalog;
@@ -51,9 +50,16 @@ final readonly class SettingsController
     #[Route('/settings/{tab}', name: 'platform_settings_tab', requirements: ['tab' => '[A-Za-z0-9_-]{1,64}'], methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, ?string $tab): Response
     {
-        $actor = $this->admit();
-        if ($actor instanceof Response) {
-            return $actor;
+        $actor = $this->console->consoleActor();
+        if ($actor === null) {
+            return $this->text('Access denied.', 401);
+        }
+        try {
+            $actor = $this->access->authorize();
+        } catch (SettingsAccessDenied $error) {
+            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403);
+        } catch (\Throwable) {
+            return $this->unavailable();
         }
         $result = null;
         $submitted = [];
@@ -89,9 +95,16 @@ final readonly class SettingsController
     #[Route('/settings/mail/test-email', name: 'platform_settings_test_email', methods: ['POST'])]
     public function testEmail(Request $request): Response
     {
-        $actor = $this->admit();
-        if ($actor instanceof Response) {
-            return $actor;
+        $actor = $this->console->consoleActor();
+        if ($actor === null) {
+            return $this->text('Access denied.', 401);
+        }
+        try {
+            $actor = $this->access->authorize();
+        } catch (SettingsAccessDenied $error) {
+            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403);
+        } catch (\Throwable) {
+            return $this->unavailable();
         }
         if (!$this->tokenValid($request, 'platform_settings_test_email')) {
             return $this->text('The form has expired. Reload the page and try again.', 403);
@@ -111,20 +124,10 @@ final readonly class SettingsController
         return $this->render($request, $page, null, [], 200, $lines);
     }
 
-    private function admit(): Actor|Response
+    /** A remote collector that cannot reach the main database has no settings to show. */
+    private function unavailable(): Response
     {
-        try {
-            if ($this->console->consoleActor() === null) {
-                return $this->text('Access denied.', 401);
-            }
-
-            return $this->access->authorize();
-        } catch (SettingsAccessDenied $error) {
-            return $this->text('Access denied.', $error->unauthenticated ? 401 : 403);
-        } catch (\RuntimeException) {
-            // A remote collector that cannot reach the main database has no settings to show.
-            return $this->text('Settings are unavailable until this Data Collector can reach the main database.', 503);
-        }
+        return $this->text('Settings are unavailable until this Data Collector can reach the main database.', 503);
     }
 
     private function tokenValid(Request $request, string $id): bool
