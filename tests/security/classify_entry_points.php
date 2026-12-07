@@ -2420,12 +2420,12 @@ const VOTER_ROUTE_SOURCES = [
     'src/Platform/Infrastructure/Symfony/RrdCleanerGate.php' => '637628b586ba29d0abf1ff8f0b1f1f9962b07766dc780306804bb614423f480f',
     'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php' => '07e97d08893407cac34143420c775d2dfe2b81bcc204413e6aa8ccd8d0b1e162',
     'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php' => 'edd9db011b309675505cd531ddeee2fc93d2a92c2cb08414a10b5cdc87651069',
-    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php' => 'd542324e923b01fc0604c41b584906e2cffdb8e1cab652a73973aa96fba66d0a',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php' => '90481d213814f188ea7545c01315b8cf3ea59b02deb1274d808a9205eefffbfc',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php' => 'afb8edf1cad2dfbad964ca323dd25c48c730d9510f817f3e3b48aaff8d51d8c9',
-    'src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php' => 'c6bcee77e3ff5dd9d601004cda259024060e563edbfb9b4b78639c160934e694',
+    'src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php' => '05c9561d7c9ba0f7ed0773e0049251d11e69cf0a1f7478acd2ea6e6a44f5a09a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
-    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '3eb2be91844a56247015e06aebd910966752c2c71649890441246effeec63b86',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
 ];
 
 function voter_routes_reviewed(string $root): bool

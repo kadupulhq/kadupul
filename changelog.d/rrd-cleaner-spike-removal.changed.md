@@ -1,1 +1,1 @@
-- Serve the RRD Cleaner and spike removal through Symfony. Queueing RRD files for deletion or archiving and rescanning now need a confirmed POST, and the old links open that confirmation. A failed RRA listing keeps the previous list and queue.
+- Serve the RRD Cleaner and spike removal through Symfony. Queueing RRD files for deletion or archiving and rescanning now need a confirmed POST, and the old links open that confirmation. A failed RRA listing keeps the previous list and queue. The RRD Cleaner list now shows at most 100 files a page, the most one action accepts.
