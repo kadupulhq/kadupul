@@ -14,8 +14,8 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
 /**
- * bin/legacy-settings.php run as the real child process behind the shared
- * console handoff. Byte-identical copies sit beside a stand-in
+ * bin/legacy-settings.php and lib/settings_worker.php run as the real child
+ * process behind the shared console handoff. Byte-identical copies sit beside a stand-in
  * include/auth.php that declares a core tab and a plugin tab and records the
  * database calls, so each case asserts what the worker wrote, not only its exit.
  */
@@ -31,10 +31,10 @@ final class SettingsWorkerTest extends TestCase
     {
         $this->root = dirname(__DIR__, 2);
         $this->directory = (string) realpath(sys_get_temp_dir()) . '/settings-worker-' . bin2hex(random_bytes(8));
-        foreach (['', '/bin', '/include', '/sessions'] as $folder) {
+        foreach (['', '/bin', '/include', '/lib', '/sessions'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['bin/legacy-console-handoff.php', 'bin/legacy-settings.php'] as $file) {
+        foreach (['bin/legacy-console-handoff.php', 'bin/legacy-settings.php', 'lib/settings_worker.php'] as $file) {
             self::assertTrue(copy($this->root . '/' . $file, $this->directory . '/' . $file));
         }
         self::assertTrue(copy($this->root . '/tests/Fixtures/settings-worker-bootstrap.php', $this->directory . '/include/auth.php'));
@@ -42,7 +42,7 @@ final class SettingsWorkerTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach (['/sessions/*', '/bin/*', '/include/*', '/*'] as $pattern) {
+        foreach (['/sessions/*', '/bin/*', '/include/*', '/lib/*', '/*'] as $pattern) {
             foreach (glob($this->directory . $pattern) ?: [] as $file) {
                 is_dir($file) ? rmdir($file) : unlink($file);
             }
