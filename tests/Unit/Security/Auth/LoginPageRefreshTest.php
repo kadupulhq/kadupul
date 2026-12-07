@@ -12,7 +12,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
  * logout page when the session lifetime passes.
  */
 
-function login_page_refresh_run(string $uri, array $session, ?string $script = null, array $options = array()): array
+function login_page_refresh_run(string $uri, array $session, ?string $script = null, array $options = array(), bool $with_script = false): array
 {
     $root = dirname(__DIR__, 4);
     $program = <<<'PHP'
@@ -30,7 +30,7 @@ ini_set('session.gc_maxlifetime', '1440');
 function kill_session_var($name) { unset($_SESSION[$name]); }
 function isset_request_var($name) { return false; }
 function get_nfilter_request_var($name, $default = '') { return $default; }
-function get_filter_request_var($name, $filter = 0, $options = array()) { return ''; }
+function get_filter_request_var($name, $filter = 0, $options = array()) { global $options; return $options['action'] ?? ''; }
 function api_plugin_hook_function($name, $arg = null) { return $arg; }
 function read_user_setting($name, $default = false) { return 0; }
 function read_config_option($name, $force = false) {
@@ -51,7 +51,7 @@ ob_start();
 require $argv[1] . '/include/global_session.php';
 $rendered = ob_get_clean();
 echo $rendered;
-if (preg_match('/var refreshIsLogout=(\\w+);/', $rendered) && str_contains($rendered, "var refreshPage='")) {
+if (preg_match('/var refreshIsLogout=(\\w+);/', $rendered) && str_contains($rendered, 'var refreshPage="')) {
     $GLOBALS['nativeChildCoverageMarkers'][] = 'refresh-render-readback';
 }
 PHP;
@@ -72,9 +72,16 @@ PHP;
     expect($status)->toBe(0);
     expect($stderr)->toBe('');
     expect(preg_match("/var refreshIsLogout=(\\w+);/", $stdout, $logout))->toBe(1);
-    expect(preg_match("/var refreshPage='([^']*)';/", $stdout, $page))->toBe(1);
+    expect(preg_match('/var refreshPage=("(?:[^"\\\\]|\\\\.)*");/', $stdout, $page))->toBe(1);
+    expect(preg_match('/var cactiAction=("(?:[^"\\\\]|\\\\.)*");/', $stdout, $action))->toBe(1);
 
-    return array('logout' => $logout[1], 'page' => $page[1]);
+    $result = array('logout' => $logout[1], 'page' => json_decode($page[1], true, 2, JSON_THROW_ON_ERROR));
+    if ($with_script) {
+        $result['action'] = json_decode($action[1], true, 2, JSON_THROW_ON_ERROR);
+        $result['script'] = $stdout;
+    }
+
+    return $result;
 }
 
 test('an anonymous visitor on the login page stays there', function () {
@@ -117,3 +124,18 @@ test('refresh paths retain the request URI or an empty fallback without changing
     'guest session' => array(array('sess_user_id' => 7), array('config' => array('guest_user' => 7))),
     'Basic authentication' => array(array('sess_user_id' => 7), array('config' => array('auth_method' => 2))),
 ))->with(array(true, false));
+
+test('script values stay JavaScript string data whatever the destination contains', function (): void {
+    $page = "/kadupul/host.php?a='b\"c\\d</script><b>&x=1";
+    $result = login_page_refresh_run('/kadupul/host.php', array(), null, array('refresh' => array('seconds' => 30, 'page' => $page), 'action' => "edit\n"), true);
+
+    expect($result['page'])->toBe($page)
+        ->and($result['action'])->toBe("edit\n");
+
+    $document = new DOMDocument();
+    expect(@$document->loadHTML($result['script'], LIBXML_NONET))->toBeTrue();
+    $scripts = $document->getElementsByTagName('script');
+    expect($scripts->length)->toBe(1)
+        ->and($document->getElementsByTagName('b')->length)->toBe(0)
+        ->and($scripts->item(0)->textContent)->not->toContain('</');
+});

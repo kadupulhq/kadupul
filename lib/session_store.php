@@ -116,6 +116,19 @@ final class CactiSessionStore
         return $result['value']['data'];
     }
 
+    /**
+     * Whether a row is stored under exactly this ID. The handler asks this
+     * only about IDs PHP just generated, to detect a collision. An unavailable
+     * database answers false: PHP then keeps the new random ID, and read() and
+     * write() still decide whether the session can be used.
+     */
+    public function exists(string $id): bool
+    {
+        if (!$this->opened || !self::validId($id)) return false;
+        $result = $this->operation(fn(): bool => $this->row($id) !== null);
+        return $result !== false && $result['value'] === true;
+    }
+
     public function write(string $id, #[SensitiveParameter] string $data, string $address, string $agent): bool
     {
         $this->confirmed[$id] = false;
@@ -370,7 +383,7 @@ final class CactiSessionStore
         if ($this->database->exec($sql) === false) throw new RuntimeException('Native session transaction command failed.');
     }
 
-    private static function validId(string $id): bool
+    public static function validId(string $id): bool
     {
         return preg_match('/\A[A-Za-z0-9,-]{1,32}\z/D', $id) === 1;
     }
