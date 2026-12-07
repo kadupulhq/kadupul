@@ -358,10 +358,10 @@ dynamic_include	./lib/rrd.php:2812	    include_once($config['library_path'] . '/
 dynamic_include	./lib/rrd.php:2813	    include_once($config['library_path'] . '/boost.php');
 dynamic_include	./lib/rrd.php:2814	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/rrd.php:2815	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/rrd.php:4042	        include($rrdtheme);
-dynamic_include	./lib/rrd.php:4112	    include($rrdtheme);
-dynamic_include	./lib/rrd.php:4719	    include_once($config['library_path'] . '/time.php');
-dynamic_include	./lib/rrd.php:5628	        include($themefile);
+dynamic_include	./lib/rrd.php:4046	        include($rrdtheme);
+dynamic_include	./lib/rrd.php:4116	    include($rrdtheme);
+dynamic_include	./lib/rrd.php:4723	    include_once($config['library_path'] . '/time.php');
+dynamic_include	./lib/rrd.php:5632	        include($themefile);
 dynamic_include	./lib/rrdcheck.php:767	        include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./lib/rrdcheck.php:798	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
