@@ -2352,7 +2352,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => 'b1281db6c041663f843acca9128954fffa334e2e315204efca6da818a20c63e0',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '79f99466f3a81db83919a1df75a9d3038061708b109ee30324c5bea7599ec4d7',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '72697e038d90700b7620a1e5c4d799e7f9367f6a2228cbc85fca59412d2a6ff1',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
@@ -3260,14 +3260,16 @@ const REVIEWED_FEATURE_ACCESS = [
             'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
-    // Plugin Management: realm 101 before the list or any plugin worker.
+    // Plugin Management: RealmVoter realms 8 and 101 before the list or any plugin worker.
     '/plugins' => [
         'label' => 'plugin management',
         'realm' => 101,
         'contract' => 'Kadupul\\Extensions\\Application\\Port\\PluginManagementAccess',
-        'adapter' => 'Kadupul\\Extensions\\Infrastructure\\Persistence\\DbalPluginManagementAccess',
+        'adapter' => 'Kadupul\\Extensions\\Infrastructure\\Symfony\\SecurityPluginManagementAccess',
         'sources' => [
-            'src/Extensions/Infrastructure/Persistence/DbalPluginManagementAccess.php' => 'ebab52005f9f3cfc5afd60136346b60a64dea082c8ff5a60a42696fdfbae3292',
+            'src/Extensions/Infrastructure/Symfony/SecurityPluginManagementAccess.php' => 'f5655ee0704fe7785d8175d31518db6643423a277ffa58c337b3cad273f3008c',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '72697e038d90700b7620a1e5c4d799e7f9367f6a2228cbc85fca59412d2a6ff1',
         ],
     ],
     '/utilities/rrd-check' => [
