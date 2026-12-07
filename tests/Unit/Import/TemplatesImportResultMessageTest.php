@@ -28,6 +28,11 @@ if (!function_exists(__NAMESPACE__ . '\form_save')) {
 
 	// test-only eval of source read from this repository, not external input
 	eval('namespace ' . __NAMESPACE__ . '; ' . $match[0]);
+
+	// The production escaper, so the message assertions see the real encoding.
+	require_once dirname(__DIR__, 2) . '/Helpers/PhpSource.php';
+	$html = file_get_contents(dirname(__DIR__, 3) . '/lib/html.php');
+	eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($html, 'html_escape'));
 }
 
 foreach (array('MESSAGE_LEVEL_INFO' => 1, 'MESSAGE_LEVEL_ERROR' => 3) as $constant => $value) {
@@ -174,4 +179,13 @@ test('an import that leaves nothing to change still reports success as in 1.2.31
 	form_save();
 
 	expect($GLOBALS['tir_events'])->toBe(array('message:import_success', 'header:Location: templates_import.php'));
+});
+
+test('the uploaded file name is HTML text in the validation error', function () {
+	$GLOBALS['tir_result'] = false;
+	$_FILES['import_file']['name'] = 'a<b>&"c".xml';
+
+	form_save();
+
+	expect($GLOBALS['tir_events'])->toContain('javascript:The Template XML file "a&lt;b&gt;&amp;&quot;c&quot;.xml" validation failed');
 });

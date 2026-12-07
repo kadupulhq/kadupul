@@ -980,7 +980,7 @@ header_redirect	./tree.php:694			header("Location: tree.php?header=false&action=
 header_redirect	./tree.php:814			header('Location: tree.php?header=false');
 header_redirect	./tree.php:881			header('Location: tree.php?header=false');
 header_redirect	./user_admin.php:1022				header('Location: user_admin.php&header=false');
-header_redirect	./user_admin.php:105		header('Location: user_admin.php?action=user_edit&header=false&tab=' .  get_nfilter_request_var('tab') . '&id=' . get_filter_request_var('id'));
+header_redirect	./user_admin.php:105		header('Location: user_admin.php?action=user_edit&header=false&tab=' . rawurlencode((string) get_nfilter_request_var('tab')) . '&id=' . get_filter_request_var('id'));
 header_redirect	./user_admin.php:1119				header('Location: user_admin.php&header=false');
 header_redirect	./user_admin.php:1286				header('Location: user_admin.php&header=false');
 header_redirect	./user_admin.php:137			header('Location: user_admin.php?action=user_edit&header=false&tab=permsd&id=' . get_nfilter_request_var('id'));
@@ -1002,7 +1002,7 @@ header_redirect	./user_admin.php:823				header('Location: user_admin.php&header=
 header_redirect	./user_domains.php:112				header('Location: user_domains.php?header=false&action=edit&domain_id=' . get_nfilter_request_var('domain_id'));
 header_redirect	./user_domains.php:131					header('Location: user_domains.php?header=false&action=edit&domain_id=' . get_request_var('domain_id'));
 header_redirect	./user_domains.php:218				header('Location: user_domains.php?header=false&action=edit&domain_id=' . get_nfilter_request_var('domain_id'));
-header_redirect	./user_domains.php:239		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_nfilter_request_var('domain_id') : $domain_id));
+header_redirect	./user_domains.php:239		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_filter_request_var('domain_id') : $domain_id));
 header_redirect	./user_domains.php:273			header('Location: user_domains.php?header=false');
 header_redirect	./user_domains.php:339			header('Location: user_domains.php?header=false');
 header_redirect	./user_group_admin.php:1952				header('Location: user_group_admin.php&header=false');
@@ -1010,7 +1010,7 @@ header_redirect	./user_group_admin.php:1960				header('Location: user_group_admi
 header_redirect	./user_group_admin.php:1971				header('Location: user_group_admin.php&header=false');
 header_redirect	./user_group_admin.php:1979				header('Location: user_group_admin.php&header=false');
 header_redirect	./user_group_admin.php:201		header('Location: user_group_admin.php?header=false');
-header_redirect	./user_group_admin.php:318		header('Location: user_group_admin.php?action=edit&header=false&tab=' .  get_nfilter_request_var('tab') . '&id=' . get_filter_request_var('id'));
+header_redirect	./user_group_admin.php:318		header('Location: user_group_admin.php?action=edit&header=false&tab=' . rawurlencode((string) get_nfilter_request_var('tab')) . '&id=' . get_filter_request_var('id'));
 header_redirect	./user_group_admin.php:362			header('Location: user_group_admin.php?action=edit&header=false&tab=permsd&id=' . get_nfilter_request_var('id'));
 header_redirect	./user_group_admin.php:392			header('Location: user_group_admin.php?action=edit&header=false&tab=permsg&id=' . get_nfilter_request_var('id'));
 header_redirect	./user_group_admin.php:422			header('Location: user_group_admin.php?action=edit&header=false&tab=permste&id=' . get_nfilter_request_var('id'));
@@ -1018,9 +1018,9 @@ header_redirect	./user_group_admin.php:452			header('Location: user_group_admin.
 header_redirect	./user_group_admin.php:480			header('Location: user_group_admin.php?action=edit&header=false&tab=members&id=' . get_nfilter_request_var('id'));
 header_redirect	./user_group_admin.php:521			header('Location: user_group_admin.php?header=false');
 header_redirect	./user_group_admin.php:604			header('Location: user_group_admin.php?header=false');
-header_redirect	./user_group_admin.php:678			header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_nfilter_request_var('id')));
+header_redirect	./user_group_admin.php:678			header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_filter_request_var('id')));
 header_redirect	./user_group_admin.php:712			header('Location: user_group_admin.php?action=edit&header=false&tab=realms&id=' . get_request_var('id'));
-header_redirect	./user_group_admin.php:737			header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_nfilter_request_var('id'));
+header_redirect	./user_group_admin.php:737			header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_filter_request_var('id'));
 header_redirect	./user_group_admin.php:744		header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' .  get_nfilter_request_var('id'));
 header_redirect	./user_group_admin.php:773		header('Location: user_group_admin.php?action=edit&header=false&tab=gperms&id=' . get_request_var('group_id'));
 header_redirect	./utilities.php:126			header('Location: utilities.php');

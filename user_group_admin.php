@@ -315,7 +315,7 @@ function update_policies(): never {
 
 	reset_group_perms(get_filter_request_var('id'));
 
-	header('Location: user_group_admin.php?action=edit&header=false&tab=' .  get_nfilter_request_var('tab') . '&id=' . get_filter_request_var('id'));
+	header('Location: user_group_admin.php?action=edit&header=false&tab=' . rawurlencode((string) get_nfilter_request_var('tab')) . '&id=' . get_filter_request_var('id'));
 	exit;
 }
 
@@ -675,7 +675,7 @@ function form_save() {
 
 		}
 
-		header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_nfilter_request_var('id')));
+		header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_filter_request_var('id')));
 		exit;
 	} elseif (isset_request_var('save_component_realm_perms')) {
 		if (!user_group_exists(get_filter_request_var('id'))) {
@@ -734,7 +734,7 @@ function form_save() {
 
 		raise_message(1);
 
-		header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_nfilter_request_var('id'));
+		header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_filter_request_var('id'));
 		exit;
 	} else {
 		api_plugin_hook('user_group_admin_save');
@@ -2162,7 +2162,7 @@ function user_group() {
 		" . get_order_string(array('name', 'members', 'description', 'policy_graphs', 'policy_hosts', 'policy_graph_templates', 'enabled')) . "
 		LIMIT " . ($rows * (get_request_var('page') - 1)) . ',' . $rows, $params);
 
-	$nav = html_nav_bar('user_group_admin.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 8, __('Groups'), 'page', 'main');
+	$nav = html_nav_bar('user_group_admin.php?filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 8, __('Groups'), 'page', 'main');
 
 	form_start('user_group_admin.php', 'chk');
 
