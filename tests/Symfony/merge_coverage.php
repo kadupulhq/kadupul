@@ -679,6 +679,7 @@ foreach ([2 => 'files', 3 => 'database', 4 => 'none'] as $argument => $handler) 
         'VDEF unknown item deletion uses French catalog label',
         'VDEF nested reference refuses function overwrite', 'VDEF browser type change and save pass under CSP',
         'VDEF oversized legacy parent ID falls back',
+        'Report browser script, picker, tree reload and save pass under CSP',
         'VDEF nontransactional table refused: vdef', 'VDEF nontransactional table refused: graph_templates_item',
         'VDEF duplicate preserves all item rows', 'VDEF item deletion persists',
         'VDEF failure rolls back parent deletion', 'VDEF console-only actor refused before malformed query',

@@ -275,6 +275,11 @@ def vdefs(fixture):
     verify_vdefs(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def reports(fixture):
+    from report_scenarios import verify_reports
+    verify_reports(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def rrdcheck(fixture):
     from rrdcheck_scenarios import verify_rrdcheck
     verify_rrdcheck(fixture.harness, fixture.session, fixture.user_id, check)
@@ -379,7 +384,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, rrdcheck, cdefs, automation_templates,
+    color_templates, vdefs, reports, rrdcheck, cdefs, automation_templates,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -424,6 +429,8 @@ LASTING_STATE = {
     'site_create': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'site_lifecycle': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     # Default SNMP credentials stay at the creation fixture's values.
+    # Grants the report realms the admin page and its owner checks need.
+    'reports': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},21),({user_id},22)',
     'device_create': "REPLACE INTO settings (name,value) VALUES ('snmp_community','create-test-community'),"
                      "('snmp_password','create-test-auth'),('snmp_priv_passphrase','create-test-privacy'); "
                      "INSERT IGNORE INTO settings (name,value) VALUES ('enable_snmp_agent',''),('rrd_autoclean',''),"
@@ -446,7 +453,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'rrdcheck', 'cdefs', 'automation_templates', 'account_lifecycle'),
+     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'cdefs', 'automation_templates', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )

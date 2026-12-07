@@ -8,9 +8,12 @@ const { createCoverageMap } = require('istanbul-lib-coverage');
 
 const root = path.resolve(__dirname, '../..');
 
-const measuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
+const measuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
+
+// Producers that live with the Symfony HTTP harness rather than the Playwright suite.
+const frameworkProducers = ['vdef_browser_probe.cjs', 'console_browser_probe.cjs', 'report_browser_probe.cjs'];
 
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const sourceHashes = sources => Object.fromEntries(sources.map(source => [source, hash(fs.readFileSync(path.join(root, source)))]));
@@ -18,7 +21,7 @@ const sourceHashes = sources => Object.fromEntries(sources.map(source => [source
 // Producer inventory is captured before navigation. The merger below keeps its
 // own required inventory rather than trusting the report's claimed sources.
 function producerSources() {
-  return ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
+  return ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/report_browser_probe.cjs', 'tests/Symfony/report_scenarios.py', 'tests/Symfony/session_bridge.py', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
     'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
     'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'utilities.php', 'include/js/jstree.js',
     'lib/html.php', 'include/js/jquery.js', 'include/js/jquery-migrate.js', 'include/js/jquery-ui.js', 'include/js/js.storage.js',
@@ -29,7 +32,7 @@ function producerSources() {
     'include/themes/midwinter/vendor/ua-parser/ua-parser.js', ...measuredSources];
 }
 
-const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'include/js/console-home.js', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'public/js/vdef-item.js', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
+const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony/console_home_http.py', 'include/js/console-home.js', 'tests/Symfony/vdef_browser_probe.cjs', 'tests/Symfony/vdef_scenarios.py', 'tests/Symfony/session_bridge.py', 'public/js/vdef-item.js', 'tests/Symfony/report_browser_probe.cjs', 'tests/Symfony/report_scenarios.py', 'public/js/reports.js', 'package-lock.json', 'tests/e2e/package-lock.json', 'tests/e2e/browser-coverage.js',
   'tests/e2e/midwinter-listeners.spec.js', 'tests/e2e/layout-interactions.spec.js', 'tests/e2e/html-sink-escaping.spec.js', 'tests/e2e/theme-smoke.html', 'tests/e2e/playwright.config.js',
   'user_admin.php', 'user_group_admin.php', 'tree.php', 'managers.php', 'utilities.php', 'include/js/jstree.js',
   'lib/html.php', 'include/js/jquery.js', 'include/js/jquery-migrate.js', 'include/js/jquery-ui.js', 'include/js/js.storage.js',
@@ -42,12 +45,13 @@ const mergerSources = ['tests/Symfony/console_browser_probe.cjs', 'tests/Symfony
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
 
-const mergerMeasuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
+const mergerMeasuredSources = ['include/js/console-home.js', 'public/js/vdef-item.js', 'public/js/reports.js', 'include/realtime.js', 'include/layout.js', 'include/themes/classic/main.js', 'include/themes/modern/main.js',
   'include/themes/midwinter/main.js', 'include/themes/paw/main.js', 'include/themes/sunrise/main.js',
   'include/themes/paper-plane/main.js', 'include/themes/dark/main.js'];
 
 const scenarios = {
   'console_browser_probe.cjs': ['files', 'database'].flatMap(handler => ['default', 'nonce'].map(mode => `${handler}:${mode}`)),
+  'report_browser_probe.cjs': ['files', 'database'].flatMap(handler => ['/app.php', '/public/index.php'].map(front => `${handler}:${front}`)),
   'vdef_browser_probe.cjs': ['files', 'database'].flatMap(handler =>
     ['/app.php', '/public/index.php', '/cacti/app.php', '/cacti/public/index.php'].map(front => `${handler}:${front}`)),
   'midwinter-listeners.spec.js': [
@@ -163,7 +167,7 @@ function nativeScenarioLines(scenario) {
 
 function loadEvidence(file, expectedProducer, expectedScenario) {
   const driver = path.basename(expectedProducer);
-  const registeredProducer = ['vdef_browser_probe.cjs', 'console_browser_probe.cjs'].includes(driver) ? `tests/Symfony/${driver}` : `tests/e2e/${driver}`;
+  const registeredProducer = frameworkProducers.includes(driver) ? `tests/Symfony/${driver}` : `tests/e2e/${driver}`;
   if (expectedProducer !== registeredProducer || !scenarios[driver]?.includes(expectedScenario)) throw new Error('Unregistered browser scenario');
   const receipt = JSON.parse(fs.readFileSync(`${file}.receipt`, 'utf8'));
   const bytes = fs.readFileSync(file);
@@ -172,7 +176,8 @@ function loadEvidence(file, expectedProducer, expectedScenario) {
     : expectedProducer.endsWith('midwinter-listeners.spec.js')
     ? ['include/themes/midwinter/main.js']
     : expectedProducer.endsWith('console_browser_probe.cjs') ? ['include/js/console-home.js']
-    : expectedProducer.endsWith('vdef_browser_probe.cjs') ? ['public/js/vdef-item.js'] : ['include/layout.js'];
+    : expectedProducer.endsWith('vdef_browser_probe.cjs') ? ['public/js/vdef-item.js']
+    : expectedProducer.endsWith('report_browser_probe.cjs') ? ['public/js/reports.js'] : ['include/layout.js'];
   if (receipt.version !== 1 || receipt.producer !== expectedProducer || receipt.scenario !== expectedScenario
       || receipt.root !== fs.realpathSync(root) || receipt.digest !== hash(bytes)
       || receipt.completed !== 'browser-test-passed-and-production-measured') throw new Error('Browser report identity or completion mismatch');
@@ -206,6 +211,14 @@ function loadEvidence(file, expectedProducer, expectedScenario) {
   for (const [source, line] of nativeScenarioLines(expectedScenario)) {
     if (!(map.fileCoverageFor(path.join(root, source)).getLineCoverage()[line] > 0)) {
       throw new Error(`Missing actual native browser statement: ${source}:${line}`);
+    }
+  }
+  if (expectedProducer.endsWith('report_browser_probe.cjs')) {
+    const coverage = map.fileCoverageFor(path.join(root, 'public/js/reports.js'));
+    const line = fs.readFileSync(path.join(root, 'public/js/reports.js'), 'utf8').split('\n')
+      .findIndex(value => value.includes('window.location.assign(target)')) + 1;
+    if (line < 1 || !(coverage.getLineCoverage()[line] > 0) || coverage.toSummary().lines.pct < 80) {
+      throw new Error('Missing actual report tree reload or incomplete report script coverage');
     }
   }
   if (expectedProducer.endsWith('vdef_browser_probe.cjs')) {
@@ -425,7 +438,7 @@ function merge(directory, output, runControls = true) {
     const report = path.join(directory, file);
     const receipt = JSON.parse(fs.readFileSync(`${report}.receipt`, 'utf8'));
     const driver = path.basename(receipt.producer || '');
-    const expectedProducer = ['vdef_browser_probe.cjs', 'console_browser_probe.cjs'].includes(driver) ? `tests/Symfony/${driver}` : `tests/e2e/${driver}`;
+    const expectedProducer = frameworkProducers.includes(driver) ? `tests/Symfony/${driver}` : `tests/e2e/${driver}`;
     if (receipt.producer !== expectedProducer || !scenarios[driver]?.includes(receipt.scenario)) throw new Error('Unregistered browser scenario');
     const identity = `${driver}:${receipt.scenario}`;
     if (observed.has(identity)) throw new Error('Duplicate browser scenario');
@@ -469,7 +482,8 @@ function publishFrameworkCoverage(map, snapshot, scenario, driver) {
 
 const publishVdefCoverage = (map, snapshot, scenario) => publishFrameworkCoverage(map, snapshot, scenario, 'vdef_browser_probe.cjs');
 const publishConsoleCoverage = (map, snapshot, scenario) => publishFrameworkCoverage(map, snapshot, scenario, 'console_browser_probe.cjs');
+const publishReportCoverage = (map, snapshot, scenario) => publishFrameworkCoverage(map, snapshot, scenario, 'report_browser_probe.cjs');
 
-module.exports = { collectThemeCoverage, publishVdefCoverage, publishConsoleCoverage, browserSourceSnapshot: () => sourceHashes(producerSources()),
+module.exports = { collectThemeCoverage, publishVdefCoverage, publishConsoleCoverage, publishReportCoverage, browserSourceSnapshot: () => sourceHashes(producerSources()),
   verifyBrowserReport: loadEvidence, verifyBrowserRejections: verifyRejections };
 if (require.main === module) merge(process.argv[2], process.argv[3]);

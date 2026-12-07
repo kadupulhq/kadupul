@@ -29,6 +29,7 @@ Each action begins with `ReportGate::admit()`. It requires an authenticated acto
 - `ReportStoreTest` and `ReportStoreNativeTest` (MariaDB 11.8, strict mode) cover revisions, item scoping, renumbering and the bulk operations.
 - `ReportWorkerNativeTest` runs the unchanged workers with the real `include/global.php` and `include/auth.php` against `cacti.sql` and a real session. It uses a sendmail stand-in that keeps or refuses mail. It also covers send, preview, events, choices, checks and Items-tab masking under a deny-by-default device policy, and the realm refusal.
 - `ReportCollectorTest` uses the real `InstallationConfiguration`.
+- The Symfony HTTP harness step `reports` (`tests/Symfony/report_scenarios.py`) follows native bookmarks through both root shims, then drives `public/js/reports.js` in Chromium under the served CSP, with file and database sessions, through `app.php` and `public/index.php`. It covers the format toggle, the item type fields, the device picker, the tree reload and an item save. `report_browser_probe.cjs` publishes that browser coverage to the Sonar merger, which requires all four scenarios.
 - The entry-point classifier admits the twelve routes only through the pinned gate. Its fail-closed fixtures cover changed pins and a missing gate call.
 
 ## Deployment and rollback
