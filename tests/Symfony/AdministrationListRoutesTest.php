@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -119,6 +119,20 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/automation/' . $screen->value . '/new', $links);
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::NotificationReceivers) {
+                self::assertContains('/utilities/notification-receivers/new', $links);
+                self::assertContains('/utilities/notification-receivers/7/edit', $links);
+            }
+            if ($screen === ListScreen::Collectors) {
+                // Collectors register themselves, so there is no Create link.
+                self::assertContains('/data-collection/collectors/7/edit', $links);
+                self::assertStringNotContainsString('>Create</a>', $html);
+            }
+            if (in_array($screen, [ListScreen::NotificationReceivers, ListScreen::Collectors], true)) {
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
@@ -269,6 +283,10 @@ final class AdministrationListRoutesTest extends TestCase
             if (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
+                self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+                self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
+            } elseif (in_array($screen, [ListScreen::NotificationReceivers, ListScreen::Collectors], true)) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
             } else {
