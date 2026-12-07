@@ -33,6 +33,8 @@ Cacti CHANGELOG
 -security: Import a template, package or color file only when PHP reports a complete upload it received in that request
 -security: Mask credential columns in the statement logged when saving a device or other row with credentials fails
 -security: Settings pages no longer render saved passwords, and a password whose confirmation differs is not kept for the redisplay
+-issue: A percent sign in the text of an AVERAGE, LAST, MAX or MIN GPRINT item, or graph item text ending in a backslash, no longer breaks the graph
+-security: Remove quotes, backslashes and control characters from the graph title used as the CSV export filename
 
 1.2.32
 -issue: Retain the previous poller cache on failed reads or transactional replacement and report rebuild failures; tables that are not InnoDB keep the 1.2.31 non-transactional writes
