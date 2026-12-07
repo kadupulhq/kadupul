@@ -77,8 +77,9 @@ set_default_action();
 
 /* poller_realtime.php polls every device behind the graph and view returns the
  * image that poll cached, so refuse both when real-time is off, the user lacks
- * the Realtime realm, or the graph render would deny this user. The page is a
- * guest page, so include/auth.php never checks its realm. is_graph_allowed()
+ * the Realtime realm, or the graph render would deny this user. include/auth.php
+ * checks the realm of this guest page as well; this check does not depend on it.
+ * is_graph_allowed()
  * filters on the graph only for a positive id, so a zero or negative id is
  * refused like a missing one */
 if (in_array(get_request_var('action'), array('init', 'timespan', 'interval', 'countdown', 'view'), true)) {
