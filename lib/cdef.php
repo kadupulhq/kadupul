@@ -43,9 +43,31 @@ function get_cdef_item_name($cdef_item_id) 	{
 
 /* get_cdef - resolves an entire CDEF into its text-based representation for use in the RRDtool 'graph'
      string. this name will be resolved recursively if necessary
-   @arg $cdef_id - the id of the cdef to resolve
+   @arg $cdef_id - the id of the cdef to resolve; a cdef that includes itself,
+     directly or through others, resolves to nothing there instead of recursing
+     without end (see get_cdef_resolve())
    @returns - a text-based representation of the cdef */
 function get_cdef($cdef_id) {
+	return get_cdef_resolve($cdef_id, array());
+}
+
+/**
+ * get_cdef_resolve - resolve a CDEF, refusing one that includes itself
+ *
+ * @param  (int)   $cdef_id - the CDEF to resolve
+ * @param  (array) $seen    - the CDEFs being resolved further up, by id
+ *
+ * @return (string) the CDEF string, or '' for a CDEF already in $seen
+ */
+function get_cdef_resolve($cdef_id, array $seen) {
+	if (isset($seen[$cdef_id])) {
+		cacti_log('ERROR: CDEF ' . (int) $cdef_id . ' includes itself', false);
+
+		return '';
+	}
+
+	$seen[$cdef_id] = true;
+
 	$cdef_items = db_fetch_assoc_prepared('SELECT id, type, value FROM cdef_items WHERE cdef_id = ? ORDER BY sequence', array($cdef_id));
 
 	$i = 0; $cdef_string = '';
@@ -57,7 +79,7 @@ function get_cdef($cdef_id) {
 			}
 			if ($cdef_item['type'] == 5) {
 				$current_cdef_id = $cdef_item['value'];
-				$cdef_string .= get_cdef($current_cdef_id);
+				$cdef_string .= get_cdef_resolve($current_cdef_id, $seen);
 			} else {
 				$cdef_string .= get_cdef_item_name($cdef_item['id']);
 			}
