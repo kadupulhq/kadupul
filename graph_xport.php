@@ -93,7 +93,9 @@ $xport_array = rrdtool_function_xport(get_request_var('local_graph_id'), get_req
 
 /* Make graph title the suggested file name */
 if (is_array($xport_array) && isset($xport_array['meta']) && is_array($xport_array['meta'])) {
-	$filename = $xport_array['meta']['title_cache'] . '.csv';
+	/* the title carries device and query data; keep it inside the quoted
+	 * Content-Disposition filename */
+	$filename = preg_replace('/[\x00-\x1f\x7f"\\\\]/', '', (string) $xport_array['meta']['title_cache']) . '.csv';
 } else {
 	$filename = 'graph_export.csv';
 }
