@@ -14,6 +14,7 @@ use Kadupul\Graphing\Application\Port\SpikeRemover;
 use Kadupul\Graphing\Domain\SpikeRemovalRequest;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Runs the spikekill class in the legacy worker, which rechecks the realm and
@@ -24,7 +25,11 @@ final readonly class LegacySpikeRemover implements SpikeRemover
 {
     public const string MARKER = 'KADUPUL_SPIKE_REMOVAL_RESULT';
 
-    public function __construct(private LegacyWorkerRunner $worker) {}
+    public function __construct(
+        // Started from a web request, so not under PHP_BINARY.
+        #[Autowire(service: 'kadupul.web_legacy_worker')]
+        private LegacyWorkerRunner $worker,
+    ) {}
 
     #[\Override]
     public function remove(int $actorId, SpikeRemovalRequest $request): string

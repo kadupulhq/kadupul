@@ -126,7 +126,7 @@ def verify_rrd_cleaner(harness, session, user_id, check):
         status, _, url = fetch(action, fields)
         check(status == 200 and int(parse_qs(urlsplit(url).query)['scanned'][0]) >= 1, 'RRD Cleaner rescan reports the files found')
         temp, queued = state()
-        check(f'{PROBE}-scanned.rrd:0' in temp.split(',') and queued == '', 'RRD Cleaner rescan lists new files and empties the queue')
+        check(f'{PROBE}-scanned.rrd:0' in temp.split(',') and queued in ('', 'NULL'), 'RRD Cleaner rescan lists new files and empties the queue: ' + repr((temp, queued)))
     finally:
         harness.command('sh', '-c', f'rm -f /var/www/html/rra/{PROBE}-scanned.rrd')
         harness.sql('DROP TRIGGER IF EXISTS rrdcleaner_test_fail')

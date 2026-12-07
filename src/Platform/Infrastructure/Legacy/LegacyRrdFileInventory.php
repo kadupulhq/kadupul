@@ -30,6 +30,7 @@ final readonly class LegacyRrdFileInventory implements RrdFileInventory
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
         private Connection $database,
+        #[Autowire(service: 'kadupul.web_legacy_worker')]
         private LegacyWorkerRunner $worker,
         #[Autowire('%kernel.project_dir%')]
         private string $projectDir,

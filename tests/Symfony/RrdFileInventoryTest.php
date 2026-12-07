@@ -13,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Kadupul\Platform\Domain\RrdCleaner\RrdFileRecord;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyRrdFileInventory;
+use Kadupul\Platform\Infrastructure\Legacy\WebLegacyWorkerProcess;
 use PHPUnit\Framework\TestCase;
 
 /** The RRD Cleaner's scan reads names, sizes and times from a temporary RRA tree; no real RRD file is touched. */
@@ -82,6 +83,41 @@ final class RrdFileInventoryTest extends TestCase
             '/srv/rra/' . str_repeat('x', 129) . ',1,1', '/srv/rra/,1,1', '']);
         $files = LegacyRrdFileInventory::proxyFiles($listing, '/srv/rra/');
         self::assertSame([['a.rrd', 10, 1700000000], ['host/b.rrd', 0, 0]], array_map(static fn(RrdFileRecord $file): array => [$file->name, $file->bytes, $file->modified], $files));
+    }
+
+    public function testWebWorkerRunsUnderTheConfiguredInterpreter(): void
+    {
+        self::assertTrue(mkdir($this->root . '/bin'));
+        self::assertNotFalse(file_put_contents(
+            $this->root . '/bin/legacy-probe.php',
+            "<?php echo 'noise', PHP_EOL, 'PROBE=', json_encode(['status' => 'ok', 'sapi' => PHP_SAPI, 'input' => stream_get_contents(STDIN)]), PHP_EOL;"
+        ));
+        $database = $this->createMock(Connection::class);
+        $database->method('fetchOne')->willReturn(' ' . PHP_BINARY . ' ');
+        $run = (new WebLegacyWorkerProcess($database, $this->root))->run('legacy-probe.php', 'PROBE', ['graph' => 5], 30.0);
+        self::assertTrue($run['ok']);
+        self::assertSame(['status' => 'ok', 'sapi' => 'cli', 'input' => '{"graph":5}'], $run['result']);
+        self::assertSame('noise' . PHP_EOL, $run['output']);
+    }
+
+    public function testWebWorkerRefusesAMissingInterpreter(): void
+    {
+        $database = $this->createMock(Connection::class);
+        $database->method('fetchOne')->willReturn($this->root . '/missing-php');
+        $this->expectException(\RuntimeException::class);
+        (new WebLegacyWorkerProcess($database, $this->root))->run('legacy-probe.php', 'PROBE', [], 30.0);
+    }
+
+    public function testWebWorkerFallsBackToTheCliBesideThisPhp(): void
+    {
+        if (!is_executable(PHP_BINDIR . '/php')) {
+            self::markTestSkipped('No php binary in PHP_BINDIR.');
+        }
+        self::assertTrue(mkdir($this->root . '/bin'));
+        self::assertNotFalse(file_put_contents($this->root . '/bin/legacy-probe.php', "<?php echo 'PROBE={\"status\":\"ok\"}', PHP_EOL;"));
+        $database = $this->createMock(Connection::class);
+        $database->method('fetchOne')->willReturn(false);
+        self::assertTrue((new WebLegacyWorkerProcess($database, $this->root))->run('legacy-probe.php', 'PROBE', [], 30.0)['ok']);
     }
 
     public function testStorageSettingSelectsTheProxyWorker(): void
