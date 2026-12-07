@@ -10999,6 +10999,23 @@ parameters:
 			count: 1
 			path: src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php
 
+		-
+			message: '#^Function db_fetch_assoc not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function db_fetch_cell_prepared not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
+			message: '#^Function db_fetch_row_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
 
 
 
@@ -11018,6 +11035,11 @@ parameters:
 
 
 
+		-
+			message: '#^Function read_config_option not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
 
 		-
 			message: '#^Instanceof between Kadupul\\Telemetry\\Contract\\CounterWidth and Kadupul\\Telemetry\\Contract\\CounterWidth will always evaluate to true\.$#'
