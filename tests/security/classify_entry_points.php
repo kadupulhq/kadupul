@@ -51,8 +51,6 @@ use PhpParser\PrettyPrinter\Standard;
  * - refusal: the whole condition of an if with no other branch whose body
  *   reaches exit, return or throw (see exits()), at the top level or opening the default case of a top-level switch
  *   whose other cases all exit;
- * - admission: the whole condition of an if whose else exits, at the top
- *   level or ending the else of a top-level if whose own branch exits;
  * - anchor: anywhere outside functions. It only marks the end of the pinned
  *   code, so it is allowed only on a page that claims no gate.
  */
@@ -74,12 +72,6 @@ const SELF_GATED = [
         '$user_id < 1 || !is_realm_allowed(25)',
         'guest identity from include/auth.php; own realm 25 check for every caller',
         'refusal',
-    ],
-    'link.php' => [
-        'realm:10000+id',
-        "is_realm_allowed(\$page['id'] + 10000)",
-        'persisted session eligibility before protected lookup; own realm check per external link id',
-        'admission',
     ],
     'remote_agent.php' => [
         'anonymous-allowed',
@@ -1158,12 +1150,6 @@ function refusal_if(?Stmt $stmt, Expr $check): bool
         && same_node($stmt->cond, $check) && exits($stmt->stmts);
 }
 
-function admission_if(?Stmt $stmt, Expr $check): bool
-{
-    return $stmt instanceof Stmt\If_ && $stmt->elseifs === [] && $stmt->else !== null
-        && same_node($stmt->cond, $check) && exits($stmt->else->stmts);
-}
-
 function guards(Stmt $stmt, Expr $check, string $shape): bool
 {
     if ($shape === 'anchor') {
@@ -1193,14 +1179,6 @@ function guards(Stmt $stmt, Expr $check, string $shape): bool
             }
         }
         return $guarded;
-    }
-    if ($shape === 'admission') {
-        if (admission_if($stmt, $check)) {
-            return true;
-        }
-        $else = $stmt instanceof Stmt\If_ && $stmt->elseifs === [] && $stmt->else !== null && exits($stmt->stmts)
-            ? $stmt->else->stmts : [];
-        return $else !== [] && admission_if($else[count($else) - 1], $check);
     }
     fail('unknown self-gated shape ' . $shape);
 }
@@ -2375,6 +2353,23 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '7a698b2c545ad6b5eacb18ee7a601eece56fadd5ecb9148224b492f5b9bfc776',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
+    'src/IdentityAccess/Contract/AccessAttribute.php' => '2f1f311eb007c611f0e9a7bcafec7056ee2d35d0fc9dcbf1ee9138ca5c053e0d',
+    'src/IdentityAccess/Contract/SecurityActor.php' => '6ad5ccdbd850352ffc13ef05c62c0a94c4103a6f9e30ccb4b46c4882bd848c56',
+    'src/IdentityAccess/Contract/ViewerAccess.php' => '531cbc6c157fbdfd9a43f526d4573aaca987c7e35425c7634b74e8f46bda7355',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyViewerAccess.php' => 'd7663477e7a7596c3b026223d750166b1afd540b4a143fb523555acdc205b407',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/TokenSecurityActor.php' => '7429bdf4c0ed24607c433f13a1b93b605af4fcb478a3b502073484cb28ea86a3',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ExternalLinkVoter.php' => '1db5d6a0c44939c5911bd5f11ff90f775733a24b5e40515de10913930adfe49e',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyHelpController.php' => 'b7693a6de1008e18a241143ad57b74428dc08f36205e4e12e26c2e4927057192',
+    'src/Platform/Infrastructure/Symfony/LogPage.php' => '2580ea627b8d6dbf30027ad2cb52573584e2862afa64e1a0dd8014bd339fa432',
+    'src/Platform/Infrastructure/Symfony/LegacyLogForward.php' => '9cdd1b468dff955b9341f4da529aa2fc660b554eaa3e92ae711caa83d4c33fef',
+    'src/Platform/Infrastructure/Symfony/Controller/LogController.php' => 'c00cc391ad4c940dfda9955135d91d11b139410e761fbf1f7d1bf5e952a1aa34',
+    'src/Platform/Infrastructure/Symfony/Controller/UserLogController.php' => '400c43524a75376bf7fa999bb8adea93d26f46702df6892026d7912fd3ce4abb',
+    'src/Platform/Infrastructure/Symfony/Controller/LogPurgeController.php' => '9f16c87f74cb242fb08564daf6cd54dcf81c80b02aeac02cd605dd2af07a574a',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyLogController.php' => 'a3b6d7b266b2d6773f153fde18fdcf027f3c7294adce02f033247bbde85db7b5',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyUserLogController.php' => '1f974d63565ba4374d0d3621355bd5ab752426a549e2c923f994fa2296eefbb3',
+    'src/Navigation/Infrastructure/Symfony/Controller/ExternalLinkViewController.php' => '144db68f2f7b8f6c6cb9753c8cd3d85de4eeb42f70ce639b94c4745ed25908df',
+    'src/Navigation/Infrastructure/Symfony/Controller/LegacyExternalLinkViewController.php' => 'ecaf73038e69b80e6f6ac96c734cd5b18f12cd78c38831cf6fcd0546f9d164ba',
 ];
 
 // Report routes admit through ReportGate::admit(): AuthenticatedAccess, then
@@ -2502,6 +2497,27 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
     'session' => ['src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php', '/session'],
     'platform_about' => ['src/Platform/Infrastructure/Symfony/Controller/AboutController.php', '/about'],
     'platform_about_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php', '/about/legacy'],
+    'platform_help_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyHelpController.php', '/help/legacy'],
+    'platform_logs' => ['src/Platform/Infrastructure/Symfony/Controller/LogController.php', '/logs'],
+    'platform_logs_user' => ['src/Platform/Infrastructure/Symfony/Controller/UserLogController.php', '/logs/user'],
+    'platform_log_purge' => ['src/Platform/Infrastructure/Symfony/Controller/LogPurgeController.php', '/logs/purge'],
+    'platform_logs_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyLogController.php', '/logs/legacy'],
+    'platform_logs_user_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyUserLogController.php', '/logs/user/legacy'],
+    'navigation_link_view' => ['src/Navigation/Infrastructure/Symfony/Controller/ExternalLinkViewController.php', '/links/{id}/view'],
+    'navigation_link_view_legacy' => ['src/Navigation/Infrastructure/Symfony/Controller/LegacyExternalLinkViewController.php', '/links/view/legacy'],
+];
+
+// What each reviewed firewall route admits beyond the signed-in account.
+// Guest-capable routes accept an established guest session, never create one.
+const NATIVE_SESSION_FIREWALL_GRANTS = [
+    'platform_help_legacy' => 'signed-in account or established guest session; no realm required',
+    'platform_logs' => 'signed-in account or established guest session; RealmVoter realm 18',
+    'platform_logs_user' => 'signed-in account or established guest session; RealmVoter realm 18 or 19',
+    'platform_log_purge' => 'signed-in account or established guest session; RealmVoter realm 18; CSRF before mutation',
+    'platform_logs_legacy' => 'signed-in account or established guest session; RealmVoter realm 18; redirect only',
+    'platform_logs_user_legacy' => 'signed-in account or established guest session; RealmVoter realm 18 or 19; redirect only',
+    'navigation_link_view' => 'signed-in account or established guest session; ExternalLinkVoter realm 10000 + link id',
+    'navigation_link_view_legacy' => 'signed-in account or established guest session; redirect only',
 ];
 
 // ADR 0015 stage b sign-in firewall. The routes are served only while
@@ -5287,7 +5303,7 @@ function symfony_routes(string $root, array $files): array
                             [$controller, $routePath] = NATIVE_SESSION_FIREWALL_ROUTES[$route['name']];
                             $valid = $path === $controller && $route['path'] === $routePath
                                 && $method->name->toString() === '__invoke' && native_session_firewall_reviewed($root);
-                            $grant = 'signed-in account; no realm required';
+                            $grant = NATIVE_SESSION_FIREWALL_GRANTS[$route['name']] ?? 'signed-in account; no realm required';
                             if ($valid && $route['name'] === 'session') {
                                 $realms ??= session_realms($root, $sources);
                                 $grant = 'ConsoleAccess realm ' . $realms['consoleActor'];

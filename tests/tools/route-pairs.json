@@ -28,6 +28,14 @@
     "symfony": "app.php/graph-definitions/cdefs/legacy"
   },
   {
+    "legacy": "clog.php",
+    "symfony": "app.php/logs/legacy"
+  },
+  {
+    "legacy": "clog_user.php",
+    "symfony": "app.php/logs/user/legacy"
+  },
+  {
     "legacy": "color.php",
     "symfony": "app.php/graphing/colors/legacy"
   },
@@ -62,6 +70,10 @@
   {
     "legacy": "graph_templates.php",
     "symfony": "app.php/templates/graphs/legacy"
+  },
+  {
+    "legacy": "help.php",
+    "symfony": "app.php/help/legacy"
   },
   {
     "legacy": "host.php",
