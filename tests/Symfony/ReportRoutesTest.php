@@ -337,7 +337,7 @@ final class ReportRoutesTest extends TestCase
     public function testTheItemsTabShowsOnlyNamesTheActorMaySee(): void
     {
         $this->database->insert('host', ['id' => 40, 'description' => 'Hidden device']);
-        $this->database->insert('host', ['id' => 41, 'description' => 'Open device']);
+        $this->database->insert('host', ['id' => 41, 'description' => 'Open <b>device</b>']);
         $this->database->insert('graph_tree', ['id' => 9, 'name' => 'Hidden tree']);
         $this->database->insert('graph_tree_items', ['id' => 19, 'title' => 'Hidden branch']);
         $this->database->insert('graph_templates_graph', ['id' => 1, 'local_graph_id' => 30, 'title_cache' => 'Hidden graph']);
@@ -351,7 +351,9 @@ final class ReportRoutesTest extends TestCase
         $page = (string) $this->get('/reports/user/' . $this->own . '?tab=items')->getContent();
         self::assertSame(['hiddenItemFields', $this->own], end($this->engineCalls));
         self::assertStringContainsString('Device: #40', $page);
-        self::assertStringContainsString('Device: Open device', $page);
+        // Stored names are untrusted; the native list escaped them too.
+        self::assertStringContainsString('Device: Open &lt;b&gt;device&lt;/b&gt;', $page);
+        self::assertStringNotContainsString('<b>device', $page);
         self::assertStringContainsString('Tree: #9, Branch: #19', $page);
         // The graph item was not covered by the check, so its name stays hidden too.
         self::assertStringContainsString('Graph: #30', $page);
@@ -459,6 +461,45 @@ final class ReportRoutesTest extends TestCase
         self::assertSame(409, $this->post($legacy, ['action' => 'actions', 'drp_action' => '99', 'selected_items' => '1'])->getStatusCode());
         self::assertSame($before, $this->snapshot());
         self::assertSame([], $this->engineCalls);
+    }
+
+    /**
+     * Carries over the native controllers' rules: no mutation runs on GET on either page,
+     * and a mutation returns to the page it came from.
+     */
+    public function testMutationsNeedPostAndStayOnTheirPageInBothScopes(): void
+    {
+        $this->realms = [21, 22];
+        $first = ReportSchema::item($this->database, $this->own, 1);
+        $second = ReportSchema::item($this->database, $this->own, 2);
+        $before = $this->snapshot();
+        foreach (['admin', 'user'] as $scope) {
+            self::assertSame(405, $this->get('/reports/' . $scope . '/' . $this->own . '/send')->getStatusCode(), $scope);
+            foreach (['up', 'down', 'remove'] as $operation) {
+                self::assertSame(405, $this->get('/reports/' . $scope . '/' . $this->own . '/items/' . $second . '/' . $operation)->getStatusCode(), $scope . ' ' . $operation);
+            }
+            // A GET of a bulk action only asks for confirmation.
+            foreach (['send', 'duplicate', 'enable', 'disable', 'delete', 'own'] as $operation) {
+                self::assertSame(200, $this->get('/reports/' . $scope . '/action/' . $operation . '?ids[]=' . $this->own)->getStatusCode(), $scope . ' ' . $operation);
+            }
+            // The native mutation actions, bookmarked or linked, change nothing.
+            foreach (['save', 'send', 'ajax_dnd', 'actions', 'item_movedown', 'item_moveup', 'item_remove'] as $action) {
+                $query = http_build_query(['action' => $action, 'id' => $this->own, 'item_id' => $second, 'drp_action' => '1', 'selected_items' => (string) $this->own]);
+                self::assertSame(400, $this->get('/reports/' . $scope . '/legacy?' . $query)->getStatusCode(), $scope . ' ' . $action);
+            }
+        }
+        self::assertSame($before, $this->snapshot());
+        self::assertSame([], array_filter($this->engineCalls, static fn(array $call): bool => $call[0] === 'send'));
+
+        foreach (['admin', 'user'] as $scope) {
+            // Up on one page and down on the other puts the items back.
+            $moved = $this->post('/reports/' . $scope . '/' . $this->own . '/items/' . $second . '/' . ($scope === 'admin' ? 'up' : 'down'), ['_token' => 'csrf-token']);
+            self::assertSame(303, $moved->getStatusCode(), $scope);
+            self::assertSame('/reports/' . $scope . '/' . $this->own . '?tab=items', $moved->headers->get('Location'));
+            $done = $this->post('/reports/' . $scope . '/action/disable', ['report_action' => ['selection' => (string) $this->own, '_token' => 'csrf-token']]);
+            self::assertSame('/reports/' . $scope . '?done=disable', $done->headers->get('Location'));
+        }
+        self::assertSame([$first, $second], $this->items());
     }
 
     public function testSubdirectoryInstallsKeepLinksAndRedirectsBelowTheirPath(): void
