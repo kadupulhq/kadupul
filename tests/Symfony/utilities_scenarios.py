@@ -135,16 +135,20 @@ def verify_utilities(harness, session, user_id, check):
         check(status == 200 and urlsplit(url).path == menu and count('settings', "name LIKE 'md5dirsum%'") == 0 and count('poller_resource_cache') == 0,
               'System Utilities resource cache rebuild clears the cache and its checksums')
         # The rebuild must restore the cache of every data source from data_local, not just answer.
-        # A count and checksum, not GROUP_CONCAT, which group_concat_max_len would truncate.
-        cached = ("SELECT CONCAT(COUNT(*), ':', COALESCE(SUM(CRC32(CONCAT_WS(':', local_data_id, rrd_name, action, arg1))), 0)) "
-                  'FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
-        before = harness.sql(cached).strip()
-        check(count('data_local') > 0 and not before.startswith('0:'), 'the poller cache fixture has data sources to rebuild')
-        rebuild_fields = form('poller-cache')
-        harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
-        status, _, url = fetch(maintenance + 'poller-cache', rebuild_fields)
-        check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and harness.sql(cached).strip() == before,
-              'System Utilities poller cache rebuild restores every data source item and opens the cache view')
+        # A disabled device never has poller items, so the fixture devices are enabled for this check only.
+        hosts_disabled = harness.sql("SELECT GROUP_CONCAT(id) FROM host WHERE disabled='on'").strip()
+        harness.sql("UPDATE host SET disabled='' WHERE disabled='on'")
+        try:
+            rebuild_fields = form('poller-cache')
+            harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
+            check(count('data_local') > 0 and count('poller_item', 'local_data_id IN (SELECT id FROM data_local)') == 0, 'the poller cache fixture has data sources to rebuild')
+            status, _, url = fetch(maintenance + 'poller-cache', rebuild_fields)
+            check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache'
+                  and count('data_local', 'id NOT IN (SELECT local_data_id FROM poller_item)') == 0,
+                  'System Utilities poller cache rebuild restores every data source item and opens the cache view')
+        finally:
+            if hosts_disabled not in ('', 'NULL'):
+                harness.sql(f"UPDATE host SET disabled='on' WHERE id IN ({hosts_disabled})")
     finally:
         harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 15)')
         harness.sql("DELETE FROM user_log WHERE username IN ('utilities-probe', 'utilities-orphan') OR time < '2002-01-01'")

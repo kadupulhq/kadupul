@@ -41,7 +41,8 @@ SETTINGS = ("i18n_language_support", "i18n_auto_detection", "i18n_default_langua
 # plugin loader runs only enabled plugins, so no plugin code is needed.
 PROBE_PLUGIN = "localeprobe"
 
-LEGACY_PAGE = "/utilities.php"
+# A console page that still renders through the legacy gettext catalogs; utilities.php now forwards to Symfony.
+LEGACY_PAGE = "/rrdcleaner.php"
 SYMFONY_ROUTE = "/app.php/inventory/sites"
 
 TEXT = {
