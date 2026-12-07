@@ -106,17 +106,17 @@ function form_save(): never {
 			header('Location: color.php?header=false');
 		}
 	} elseif (isset_request_var('save_component_import')) {
-		if (isset($_FILES['import_file']['tmp_name'])) {
-			if (($_FILES['import_file']['tmp_name'] != 'none') && ($_FILES['import_file']['tmp_name'] != '')) {
-				$csv_data = file($_FILES['import_file']['tmp_name']);
-				$debug_data = color_import_processor($csv_data);
+		$upload_file = cacti_uploaded_file('import_file');
 
-				if (cacti_sizeof($debug_data)) {
-					$_SESSION['import_debug_info'] = $debug_data;
-				}
+		if ($upload_file !== false) {
+			$csv_data = file($upload_file);
+			$debug_data = color_import_processor($csv_data);
 
-				header('Location: color.php?action=import');
+			if (cacti_sizeof($debug_data)) {
+				$_SESSION['import_debug_info'] = $debug_data;
 			}
+
+			header('Location: color.php?action=import');
 		} else {
 			raise_message(35);
 

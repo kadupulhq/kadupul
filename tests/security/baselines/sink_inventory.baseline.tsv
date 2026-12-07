@@ -560,16 +560,11 @@ fs_write	./lib/clog_webapi.php:135					$log_fh = fopen($logfile, 'w');
 fs_write	./lib/csp_report_endpoint.php:165	$input   = @fopen('php://input', 'rb');
 fs_write	./lib/csp_report_endpoint.php:200		   leaving a symlink there gave fopen() somewhere else to write. */
 fs_write	./lib/csp_report_endpoint.php:238		$fh = @fopen($bucket, 'c+');
-fs_write	./lib/database.php:207					file_put_contents(sys_get_temp_dir() . '/cacti-option.log',
-fs_write	./lib/database.php:2600		file_put_contents(sys_get_temp_dir() . '/cacti-sql.log', get_debug_prefix() . $line, FILE_APPEND);
 fs_write	./lib/database.php:2813		if (!chmod($path, 0600) || file_put_contents($path, $contents) !== strlen($contents)) {
-fs_write	./lib/database.php:75					file_put_contents(sys_get_temp_dir() . '/cacti-option.log',
+fs_write	./lib/database.php:2635			$created = @fopen($path, 'x');
+fs_write	./lib/database.php:2652		return @file_put_contents($path, $text, FILE_APPEND) !== false;
 fs_write	./lib/functions.php:1439			$fp = @fopen($logfile, 'a');
 fs_write	./lib/functions.php:1516		$fp = fopen($file_name, 'r');
-fs_write	./lib/functions.php:524			file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
-fs_write	./lib/functions.php:739			file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
-fs_write	./lib/functions.php:751				file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
-fs_write	./lib/functions.php:760					file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
 fs_write	./lib/functions.php:7809			if (($f = @fopen($path, 'a'))) {
 fs_write	./lib/functions.php:7818		if (($f = @fopen($path, 'w'))) {
 fs_write	./lib/functions.php:7892				file_put_contents($tmp_file, 'cacti');
@@ -599,11 +594,9 @@ fs_write	./package_import.php:97		if (file_put_contents($xmlfile, $_SESSION['ses
 fs_write	./package_import.php:374					file_put_contents($xmlfile, $data);
 fs_write	./script_server.php:56		define('STDIN', fopen('php://stdin', 'r'));
 fs_write	./script_server.php:57		define('STDOUT', fopen('php://stdout', 'w'));
-fs_write	./scripts/ss_net_snmp_disk_bytes.php:251			file_put_contents("$tmpdir/$tmpfile", $data);
-fs_write	./scripts/ss_net_snmp_disk_io.php:250			file_put_contents("$tmpdir/$tmpfile", $data);
 fs_write	./snmpagent_mibcachechild.php:90		$lock = fopen($path_mibcache_lock, 'w');
 fs_write	./snmpagent_mibcachechild.php:94			file_put_contents($path_mibcache, '<?php $cache = ' . var_export($cache, true) . ';', LOCK_EX);
-fs_write	./templates_import.php:68				$fp = fopen($_FILES['import_file']['tmp_name'],'r');
+fs_write	./templates_import.php:70				$fp = fopen($upload_file,'r');
 fs_write	./utilities.php:1671				$log_fh = fopen($logfile, 'w');
 header_redirect	./aggregate_graphs.php:102			header('Location: aggregate_graphs.php?header=false&action=edit&id=' . $local_graph_id);
 header_redirect	./aggregate_graphs.php:121			header('Location: aggregate_graphs.php?header=false&action=edit&id=' . $local_graph_id);
@@ -702,7 +695,7 @@ header_redirect	./clog_user.php:40			header('Location: logout.php?action=remote'
 header_redirect	./clog_user.php:42			header('Location: permission_denied.php');
 header_redirect	./color.php:110				header('Location: color.php?header=false&action=edit&id=' . (empty($color_id) ? get_nfilter_request_var('id') : $color_id));
 header_redirect	./color.php:112				header('Location: color.php?header=false');
-header_redirect	./color.php:124					header('Location: color.php?action=import');
+header_redirect	./color.php:119				header('Location: color.php?action=import');
 header_redirect	./color.php:129				header('Location: color.php?action=import');
 header_redirect	./color.php:225			header('Location: color.php?header=false');
 header_redirect	./color.php:268			header('Location: color.php?header=false');
@@ -1041,3 +1034,5 @@ header_redirect	./vdef.php:64			header('Location: vdef.php?header=false&action=e
 xml_parse	./install/functions.php:518				$xmlget = simplexml_load_string($xml);
 xml_parse	./lib/import.php:525		$xmlget = simplexml_load_string($data);
 xml_parse	./lib/import.php:655		$xmlget = simplexml_load_string($xml);
+fs_write	./scripts/ss_net_snmp_disk_bytes.php:256				file_put_contents($tmppath, $data);
+fs_write	./scripts/ss_net_snmp_disk_io.php:255				file_put_contents($tmppath, $data);

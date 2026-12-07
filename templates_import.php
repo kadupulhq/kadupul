@@ -63,10 +63,12 @@ function form_save() {
 
 	if (isset_request_var('save_component_import')) {
 		//print '<pre>';print_r($_FILES);print '</pre>';exit;
-		if (($_FILES['import_file']['tmp_name'] != 'none') && ($_FILES['import_file']['tmp_name'] != '')) {
+		$upload_file = cacti_uploaded_file('import_file');
+
+		if ($upload_file !== false) {
 			/* file upload */
-			$fp = fopen($_FILES['import_file']['tmp_name'],'r');
-			$xml_data = fread($fp,filesize($_FILES['import_file']['tmp_name']));
+			$fp = fopen($upload_file,'r');
+			$xml_data = fread($fp,filesize($upload_file));
 			fclose($fp);
 		} else {
 			header('Location: templates_import.php'); exit;

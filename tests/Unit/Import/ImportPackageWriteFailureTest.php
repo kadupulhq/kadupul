@@ -194,6 +194,8 @@ function import_package_get_details($xmlfile) { return array('class' => ''); }
 function html_escape($text) { return $text; }
 function raise_message($id, $message, $level) { $GLOBALS['page']['messages'][] = array($id, $message); }
 function header($value) { $GLOBALS['page']['header'] = $value; }
+/* the CLI receives no real upload; ImportUploadFileTest covers the check */
+function cacti_uploaded_file($field) { return $_FILES[$field]['tmp_name'] ?? false; }
 
 $_SESSION = array();
 $_POST    = array();

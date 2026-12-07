@@ -72,9 +72,9 @@ function db_connect_real($device, $user, $pass, $db_name, $db_type = 'mysql', $p
 		if (!defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
 			if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
 				$prefix = get_debug_prefix();
-				file_put_contents(sys_get_temp_dir() . '/cacti-option.log',
+				cacti_debug_log_append('cacti-option.log',
 					"$prefix\n$prefix ************* DATABASE MODULE MISSING ****************\n" .
-					"$prefix session name: $odevice:$port:$db_name\n$prefix\n", FILE_APPEND);
+					"$prefix session name: $odevice:$port:$db_name\n$prefix\n");
 			}
 
 			return false;
@@ -204,9 +204,9 @@ function db_connect_real($device, $user, $pass, $db_name, $db_type = 'mysql', $p
 
 			if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
 				$prefix = get_debug_prefix();
-				file_put_contents(sys_get_temp_dir() . '/cacti-option.log',
+				cacti_debug_log_append('cacti-option.log',
 					"$prefix\n$prefix ************* DATABASE OPEN ****************\n" .
-					"$prefix session name: $odevice:$port:$db_name\n$prefix\n", FILE_APPEND);
+					"$prefix session name: $odevice:$port:$db_name\n$prefix\n");
 			}
 
 			if (!empty($config['DEBUG_READ_CONFIG_OPTION_DB_OPEN'])) {
@@ -2611,7 +2611,91 @@ function db_check_password_length() {
 function db_echo_sql($line, $force = false) {
 	global $config;
 
-	file_put_contents(sys_get_temp_dir() . '/cacti-sql.log', get_debug_prefix() . $line, FILE_APPEND);
+	cacti_debug_log_append('cacti-sql.log', get_debug_prefix() . $line);
+}
+
+/**
+ * cacti_process_uid - the user id this process creates files as
+ *
+ * posix_geteuid() is optional, so without it the owner of a file this process
+ * has just created is used instead.
+ *
+ * @return (int|bool) the user id, or false when it can not be established
+ */
+function cacti_process_uid() {
+	static $uid = null;
+
+	if ($uid !== null) {
+		return $uid;
+	}
+
+	if (function_exists('posix_geteuid')) {
+		return $uid = posix_geteuid();
+	}
+
+	$probe = @tempnam(sys_get_temp_dir(), 'cacti-uid-');
+
+	if ($probe === false) {
+		return false;
+	}
+
+	$owner = @fileowner($probe);
+
+	@unlink($probe);
+
+	return $uid = $owner;
+}
+
+/**
+ * cacti_owned_regular_file - whether a path is a regular file, not a link,
+ *   owned by this process user with no other name
+ *
+ * @param  (string) $path - the path to check
+ *
+ * @return (bool) true when it is
+ */
+function cacti_owned_regular_file($path) {
+	clearstatcache(true, $path);
+
+	$stat = @lstat($path);
+	$uid  = cacti_process_uid();
+
+	return $stat !== false && $uid !== false
+		&& ($stat['mode'] & 0170000) === 0100000
+		&& $stat['uid'] === $uid
+		&& $stat['nlink'] === 1;
+}
+
+/**
+ * cacti_debug_log_append - append to a developer debug log in the system
+ *   temporary directory
+ *
+ * Other local users can write that directory, so the log is created
+ * exclusively and appended to only while it is a regular file owned by this
+ * user with no other name. In a sticky temporary directory no one else can
+ * then replace it, so the append can not be sent through a planted link.
+ *
+ * @param  (string) $name - the log file name
+ * @param  (string) $text - the text to append
+ *
+ * @return (bool) whether the text was written
+ */
+function cacti_debug_log_append($name, $text) {
+	$path = sys_get_temp_dir() . '/' . $name;
+
+	if (!is_link($path) && !file_exists($path)) {
+		$created = @fopen($path, 'x');
+
+		if (is_resource($created)) {
+			fclose($created);
+		}
+	}
+
+	if (!cacti_owned_regular_file($path)) {
+		return false;
+	}
+
+	return @file_put_contents($path, $text, FILE_APPEND) !== false;
 }
 
 /**

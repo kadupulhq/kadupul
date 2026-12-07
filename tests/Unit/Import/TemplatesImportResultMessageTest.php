@@ -45,6 +45,11 @@ function isset_request_var($name) {
 	return isset($GLOBALS['tir_request'][$name]);
 }
 
+/* the CLI receives no real upload; ImportUploadFileTest covers the check */
+function cacti_uploaded_file($field) {
+	return $_FILES[$field]['tmp_name'] ?? false;
+}
+
 function get_request_var($name) {
 	return $GLOBALS['tir_request'][$name] ?? '';
 }

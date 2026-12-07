@@ -112,11 +112,11 @@ function form_save() {
 	if (isset_request_var('save_component_import')) {
 		$session_tmpfile = false;
 
-		if (isset($_FILES['import_file']['tmp_name']) &&
-			($_FILES['import_file']['tmp_name'] != 'none') &&
-			($_FILES['import_file']['tmp_name'] != '')) {
+		$upload_file = cacti_uploaded_file('import_file');
+
+		if ($upload_file !== false) {
 			/* file upload */
-			$xmlfile = $_FILES['import_file']['tmp_name'];
+			$xmlfile = $upload_file;
 
 			$_SESSION['sess_import_package'] = file_get_contents($xmlfile);
 		} elseif (isset($_SESSION['sess_import_package'])) {
