@@ -7,7 +7,7 @@
 
 namespace Kadupul\Tests;
 
-use Kadupul\IdentityAccess\Contract\ManagementVisibility;
+use Doctrine\DBAL\DriverManager;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyResourceAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use PHPUnit\Framework\TestCase;
@@ -45,23 +45,28 @@ final class ResourceAccessTest extends TestCase
         self::assertFalse($access->canManageReport(42, 99), 'Group-only realm 1 must not grant administrator access');
     }
 
-    public function testGraphVisibilityUsesTheSharedManagementProjection(): void
+    public function testGraphVisibilityIsEvaluatedOnTheProjectionsConnection(): void
     {
-        $pdo = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('CREATE TABLE graph_local (id INT, owner INT); INSERT INTO graph_local VALUES (5, 42), (6, 7)');
-        $db = $this->createMock(DatabaseConnection::class);
-        $db->method('get')->willReturn($pdo);
-        $visibility = $this->createMock(ManagementVisibility::class);
-        $visibility->method('forActor')->willReturnCallback(static fn(int $actor): array => $actor === 404
-            ? throw new \RuntimeException('Management actor is unavailable.')
-            : ['graphs' => 'SELECT id FROM graph_local WHERE owner = ' . $actor, 'devices' => 'SELECT 0']);
-        $access = new LegacyResourceAccess($db, $visibility);
+        $graphs = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        foreach (['CREATE TABLE user_auth (id INT, policy_graphs INT, policy_hosts INT, policy_graph_templates INT)',
+            'CREATE TABLE user_auth_group (id INT, enabled TEXT, policy_graphs INT, policy_hosts INT, policy_graph_templates INT)',
+            'CREATE TABLE user_auth_group_members (group_id INT, user_id INT)', 'CREATE TABLE user_auth_perms (user_id INT, item_id INT, type INT)',
+            'CREATE TABLE settings (name TEXT, value TEXT)', 'CREATE TABLE host (id INT)', 'CREATE TABLE graph_local (id INT, host_id INT)',
+            'CREATE TABLE graph_templates_graph (local_graph_id INT)', 'INSERT INTO user_auth VALUES (42, 1, 1, 1)',
+            'INSERT INTO graph_local VALUES (5, 0)', 'INSERT INTO graph_templates_graph VALUES (5)'] as $statement) {
+            $graphs->executeStatement($statement);
+        }
+        // The legacy connection holds none of these tables: a query sent there would fail closed.
+        $legacy = $this->createMock(DatabaseConnection::class);
+        $legacy->expects(self::never())->method('get');
+        $access = new LegacyResourceAccess($legacy, $graphs);
         self::assertTrue($access->canViewGraph(42, 5));
-        self::assertFalse($access->canViewGraph(42, 6));
-        self::assertTrue($access->canViewGraph(7, 6));
+        self::assertFalse($access->canViewGraph(42, 6), 'A graph that does not exist is not visible');
         self::assertFalse($access->canViewGraph(404, 5), 'An unknown account fails closed');
         self::assertFalse($access->canViewGraph(0, 5));
         self::assertFalse($access->canViewGraph(42, 0));
-        self::assertFalse((new LegacyResourceAccess($db))->canViewGraph(42, 5), 'Without a visibility policy nothing is visible');
+        self::assertFalse((new LegacyResourceAccess($legacy))->canViewGraph(42, 5), 'Without a connection nothing is visible');
+        $graphs->executeStatement('DROP TABLE user_auth_perms');
+        self::assertFalse($access->canViewGraph(42, 5), 'An unreadable policy fails closed');
     }
 }

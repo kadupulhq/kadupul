@@ -9,14 +9,22 @@ declare(strict_types=1);
 
 namespace Kadupul\IdentityAccess\Infrastructure\Legacy;
 
-use Kadupul\IdentityAccess\Contract\ManagementVisibility;
+use Doctrine\DBAL\Connection;
 use Kadupul\IdentityAccess\Contract\ResourceAccess;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalManagementVisibility;
 use Kadupul\Platform\Contract\DatabaseConnection;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /** Resource ownership complements the caller's authenticated console boundary. */
 final readonly class LegacyResourceAccess implements ResourceAccess
 {
-    public function __construct(private DatabaseConnection $database, private ?ManagementVisibility $visibility = null) {}
+    public function __construct(
+        private DatabaseConnection $database,
+        // Graph visibility is projected and evaluated on this one connection,
+        // as ManagementVisibility requires.
+        #[Autowire(service: 'doctrine.dbal.web_connection')]
+        private ?Connection $graphs = null,
+    ) {}
     public function canManageTree(int $actorId, int $ownerId): bool
     {
         return $this->realm($actorId, 1, false) || ($this->realm($actorId, 4) && $actorId === $ownerId);
@@ -28,17 +36,15 @@ final readonly class LegacyResourceAccess implements ResourceAccess
     }
     public function canViewGraph(int $actorId, int $localGraphId): bool
     {
-        if ($actorId < 1 || $localGraphId < 1 || $this->visibility === null) {
+        if ($actorId < 1 || $localGraphId < 1 || $this->graphs === null) {
             return false;
         }
         // The same projection of get_allowed_graphs() without view filters
         // that is_graph_allowed() evaluates, so the two cannot drift apart.
         try {
-            $graphs = $this->visibility->forActor($actorId)['graphs'];
-            $query = $this->database->get()->prepare('SELECT 1 FROM (' . $graphs . ') AS visible WHERE visible.id = ? LIMIT 1');
-            $query->execute([$localGraphId]);
-            return $query->fetchColumn() !== false;
-        } catch (\RuntimeException) {
+            $visible = (new DbalManagementVisibility($this->graphs))->forActor($actorId)['graphs'];
+            return $this->graphs->fetchOne('SELECT 1 FROM (' . $visible . ') AS visible WHERE visible.id = ? LIMIT 1', [$localGraphId]) !== false;
+        } catch (\RuntimeException|\Doctrine\DBAL\Exception) {
             // An unknown account or an unreadable policy grants nothing.
             return false;
         }
