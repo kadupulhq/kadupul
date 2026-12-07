@@ -250,6 +250,9 @@ def route_fixtures(rig, rows, ids):
         if present('graph-definitions/' + kind + 's'):
             parent, child = map(int, rig.sql('SELECT ' + kind + '_id,id FROM ' + kind + '_items ORDER BY id LIMIT 1').split())
             ids['graph-definitions/' + kind + 's'] = {'id': parent, kind + 'Id': parent, 'itemId': child}
+    if present('settings/{tab}'):
+        # Every installation has the General tab; the route needs no row.
+        ids['settings'] = {'tab': 'general'}
     if present('automation/templates'):
         template = int(rig.sql("INSERT INTO automation_templates (host_template,availability_method,sysDescr,sequence) SELECT MIN(id),2,'entry-sweep',1 FROM host_template; SELECT LAST_INSERT_ID()").strip())
         ids['automation/templates'] = {'id': template}
