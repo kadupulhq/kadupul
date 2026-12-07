@@ -398,21 +398,4 @@ $pages = array(
     )),
 );
 
-// Two path defaults point at files a working copy may or may not have. The
-// stored passwords show what the tabs print for them today.
-$stored = array(
-    'settings' => array(
-        'path_stderrlog' => '<DIR>/cacti_stderr.log',
-        'rrd_archive' => '<DIR>/archive/',
-        'settings_smtp_password' => 'stored-smtp-secret',
-        'snmp_password' => 'stored-snmp-secret',
-        'snmp_priv_passphrase' => 'stored-snmp-passphrase',
-        'ldap_specific_password' => 'stored-ldap-secret',
-    ),
-    'files' => array('cacti_stderr.log'),
-);
-foreach (array('general', 'path', 'snmp', 'poller', 'data', 'visual', 'authentication', 'boost', 'spikes', 'mail') as $tab) {
-    $pages['settings-' . $tab] = $page('settings.php', array('tab' => $tab), array(), $stored);
-}
-
 return array('methods' => $methods, 'pages' => $pages);

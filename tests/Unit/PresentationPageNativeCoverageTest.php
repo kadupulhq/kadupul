@@ -57,7 +57,7 @@ final class PresentationPageNativeCoverageTest extends TestCase
                 $hits = array($scenario['page'], 'include/global_settings.php', 'lib/html_form.php');
                 $report = $directory . '/page.coverage';
                 $child = NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/presentation-pages-native.php', $name, $sources, $markers, $hits);
-                if ($name === 'settings-visual') {
+                if ($name === 'graphs-graph_edit') {
                     self::assertSame(count($sources) + count($markers) + 10, NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-pages-native.php', $name, $sources, $markers, $hits, 'cli/refresh_csrf.php'));
                 }
                 $coverage->merge($child);
@@ -90,7 +90,7 @@ final class PresentationPageNativeCoverageTest extends TestCase
             $environment = getenv();
             $environment['PRESENTATION_PAGE_COVERAGE'] = '0';
             $process = proc_open(
-                array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-d', 'date.timezone=UTC', $directory . '/producer.php', $root, $directory, 'settings-visual'),
+                array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-d', 'date.timezone=UTC', $directory . '/producer.php', $root, $directory, 'graphs-graph_edit'),
                 array(0 => array('file', '/dev/null', 'r'), 1 => array('file', $directory . '/stdout', 'w'), 2 => array('file', $directory . '/stderr', 'w')),
                 $pipes,
                 $root,
