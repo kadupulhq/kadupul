@@ -267,7 +267,7 @@ function cacti_snmp_get($hostname, $community, $oid, $version, $auth_user = '', 
 			' -v ' . $version .
 			' -t ' . $timeout_s .
 			' -r ' . $retries .
-			' '    . snmp_format_target($hostname, $port) .
+			' -- ' . snmp_format_target($hostname, $port) .
 			' '    . cacti_escapeshellarg($oid);
 
 		if (isset($_SESSION)) {
@@ -367,7 +367,7 @@ function cacti_snmp_get_raw($hostname, $community, $oid, $version, $auth_user = 
 			' -v ' . $version .
 			' -t ' . $timeout_s .
 			' -r ' . $retries .
-			' '    . snmp_format_target($hostname, $port) .
+			' -- ' . snmp_format_target($hostname, $port) .
 			' '    . cacti_escapeshellarg($oid);
 
 		if (isset($_SESSION)) {
@@ -462,7 +462,7 @@ function cacti_snmp_getnext($hostname, $community, $oid, $version, $auth_user = 
 			' -v ' . $version .
 			' -t ' . $timeout_s .
 			' -r ' . $retries .
-			' '    . snmp_format_target($hostname, $port) .
+			' -- ' . snmp_format_target($hostname, $port) .
 			' '    . cacti_escapeshellarg($oid);
 
 		if (isset($_SESSION)) {
@@ -908,7 +908,7 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 				' -r '     . $retries .
 				' -Cr'     . $bulk_walk_size .
 				' '        . $oidCheck . ' ' .
-				snmp_format_target($hostname, $port) . ' ' .
+				'-- ' . snmp_format_target($hostname, $port) . ' ' .
 				cacti_escapeshellarg($oid);
 
 			if (isset($_SESSION)) {
@@ -923,7 +923,7 @@ function cacti_snmp_walk($hostname, $community, $oid, $version, $auth_user = '',
 				' -t '     . $timeout_s .
 				' -r '     . $retries .
 				' '        . $oidCheck . ' ' .
-				' '        . snmp_format_target($hostname, $port) .
+				' -- '      . snmp_format_target($hostname, $port) .
 				' '        . cacti_escapeshellarg($oid);
 
 			if (isset($_SESSION)) {
@@ -1191,7 +1191,8 @@ function format_snmp_string($string, $snmp_oid_included, $value_output_format = 
 
 /**
  * snmp_format_target - format hostname:port for binary SNMP commands,
- * forcing udp6: transport for IPv6 to prevent DNS ambiguity.
+ * forcing udp6: transport for IPv6 to prevent DNS ambiguity. Callers put
+ * '--' before it so a stored hostname is always read as the target.
  *
  * @param string $hostname - The target hostname or IP
  * @param int    $port     - The SNMP port

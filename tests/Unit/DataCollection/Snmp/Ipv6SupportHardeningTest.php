@@ -32,14 +32,16 @@ test('binary SNMP commands use snmp_format_target', function () use ($snmpSource
 	expect($count)->toBeGreaterThanOrEqual(5);
 });
 
-test('ping.php is_ipaddress strips zone index', function () use ($pingSource) {
+test('ping.php is_ipaddress validates the zone index', function () use ($pingSource) {
 	$start = strpos($pingSource, 'function is_ipaddress(');
-	$body = substr($pingSource, $start, 500);
-	expect($body)->toContain("explode('%', \$clean_ip, 2)");
+	$body = substr($pingSource, $start, 1200);
+	expect($body)->toContain("explode('%', (string) \$ip_address, 2)")
+		->and($body)->toContain("preg_match('/\\A[A-Za-z0-9_.-]{1,64}\\z/', \$parts[1])");
 });
 
-test('functions.php is_ipaddress strips zone index', function () use ($funcSource) {
+test('functions.php is_ipaddress validates the zone index', function () use ($funcSource) {
 	$start = strpos($funcSource, 'function is_ipaddress(');
-	$body = substr($funcSource, $start, 500);
-	expect($body)->toContain("explode('%', \$clean_ip, 2)");
+	$body = substr($funcSource, $start, 1200);
+	expect($body)->toContain("explode('%', (string) \$ip_address, 2)")
+		->and($body)->toContain("preg_match('/\\A[A-Za-z0-9_.-]{1,64}\\z/', \$parts[1])");
 });
