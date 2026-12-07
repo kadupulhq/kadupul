@@ -39,9 +39,14 @@ $rra_path = $config['rra_path'] . '/';
 set_default_action();
 
 if (isset_request_var('rescan')) {
-	/* a rescan rebuilds the RRDfile list, so refuse one another site starts */
-	csrf_require_post();
 	set_request_var('action', 'restart');
+}
+
+/* a rescan rebuilds the RRDfile list and empties the queued actions, and
+ * remall/arcall queue every unknown file, so none of them may run from a GET
+ * that csrf-magic does not check */
+if (in_array(get_request_var('action'), array('restart', 'remall', 'arcall'), true)) {
+	csrf_require_post(true);
 }
 
 if (!rrd_maintenance_cleanup_supported()) {
@@ -620,6 +625,13 @@ function filter() {
 			</table>
 			</form>
 			<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
+			/* these requests change state, so they carry the CSRF token in a POST */
+			function rrdcleanPost(href) {
+				var request = cactiPreparePostRequestFromUrl(href);
+
+				return $.post(request.url, request.data);
+			}
+
 			function refreshForm() {
 				strURL = 'rrdcleaner.php?header=false'+
 					'&filter='+$('#filter').val()+
@@ -646,7 +658,7 @@ function filter() {
 				$('#rescan').on('click', function() {
 					$('#text').text('Rebuilding RRDfile Listing');
 					pulsate('#text');
-					$.get('rrdcleaner.php?header=false&rescan=1&clear=1')
+					rrdcleanPost('rrdcleaner.php?header=false&rescan=1&clear=1')
 						.done(function(data) {
 							checkForLogout(data);
 
@@ -662,7 +674,7 @@ function filter() {
 				$('#arcall').on('click', function() {
 					$('#text').text('Scheduling Archiving of All Unknowns');
 					pulsate('#text');
-					$.get('rrdcleaner.php?header=false&action=arcall&raction=3&clear=1')
+					rrdcleanPost('rrdcleaner.php?header=false&action=arcall&raction=3&clear=1')
 						.done(function(data) {
 							checkForLogout(data);
 
@@ -678,7 +690,7 @@ function filter() {
 				$('#remall').on('click', function() {
 					$('#text').text('Scheduling Purging of All Unknowns');
 					pulsate('#text');
-					$.get('rrdcleaner.php?header=false&action=remall&raction=1&clear=1')
+					rrdcleanPost('rrdcleaner.php?header=false&action=remall&raction=1&clear=1')
 						.done(function(data) {
 							checkForLogout(data);
 

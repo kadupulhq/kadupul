@@ -231,20 +231,20 @@ test('graph input removal answers any GET with 405 before the caller redirects',
 		->and(run_checked($check, 'POST', array(), array('__csrf_magic' => 'sid:x'), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('pass:removed');
 });
 
-test('an RRD cleaner rescan refuses a GET only from another site', function () {
+test('an RRD cleaner rescan refuses every GET', function () {
 	$source = file_get_contents(dirname(__DIR__, 4) . '/rrdcleaner.php');
 
-	/* rescan=1 carries no action for the global guard, and rebuilds the RRDfile list */
-	expect(preg_match("/\nif \(isset_request_var\('rescan'\)\) \{\n.*?\n}\n/s", $source, $matches))->toBe(1);
+	/* rescan=1 becomes action=restart, which rebuilds the RRDfile list and empties the queued actions */
+	expect(preg_match("/\nif \(isset_request_var\('rescan'\)\) \{\n.*?\n\tcsrf_require_post\(true\);\n}\n/s", $source, $matches))->toBe(1);
 
+	$check  = 'if (!function_exists("get_request_var")) { function get_request_var($v) { return $_REQUEST[$v] ?? ""; } }' . "\n" . $matches[0];
 	$rescan = array('rescan' => '1');
 
-	expect(run_checked($matches[0], 'GET', $rescan))->toBe('pass:restart')
-		->and(run_checked($matches[0], 'GET', $rescan, array(), array('HTTP_SEC_FETCH_SITE' => 'same-origin')))->toBe('pass:restart')
-		->and(run_checked($matches[0], 'GET', $rescan, array(), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('405')
-		->and(run_checked($matches[0], 'GET', $rescan, array(), array('HTTP_REFERER' => 'https://attacker.example/')))->toBe('405')
-		->and(run_checked($matches[0], 'POST', $rescan, array('__csrf_magic' => 'sid:x'), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('pass:restart')
-		->and(run_checked($matches[0], 'GET', array(), array(), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('pass');
+	expect(run_checked($check, 'GET', $rescan))->toBe('405')
+		->and(run_checked($check, 'GET', $rescan, array(), array('HTTP_SEC_FETCH_SITE' => 'same-origin')))->toBe('405')
+		->and(run_checked($check, 'GET', $rescan, array(), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('405')
+		->and(run_checked($check, 'POST', $rescan, array('__csrf_magic' => 'sid:x'), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('pass:restart')
+		->and(run_checked($check, 'GET', array(), array(), array('HTTP_SEC_FETCH_SITE' => 'cross-site')))->toBe('pass');
 });
 
 test('user_admin.php and user_group_admin.php refuse a GET default policy change', function () {
