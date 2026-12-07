@@ -9407,6 +9407,33 @@ function cacti_redact_snmp_command($command) {
 }
 
 /**
+ * cacti_uploaded_file - the temporary path of a file that PHP received in
+ *   this request's upload field, or false when the field holds no complete
+ *   upload. A path that PHP did not write for this request is never returned.
+ *
+ * @param  (string) $field - the upload field name
+ *
+ * @return (string|bool) the temporary file path, or false
+ */
+function cacti_uploaded_file($field) {
+	if (!isset($_FILES[$field]) || !is_array($_FILES[$field])) {
+		return false;
+	}
+
+	$upload = $_FILES[$field];
+
+	if (!isset($upload['error'], $upload['tmp_name']) || !is_scalar($upload['error']) || !is_string($upload['tmp_name'])) {
+		return false;
+	}
+
+	if ((int) $upload['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'])) {
+		return false;
+	}
+
+	return $upload['tmp_name'];
+}
+
+/**
  * cacti_private_temp_base - where cacti_private_temp_dir() keeps its
  *   directories, and the first directory to create there
  *

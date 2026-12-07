@@ -596,7 +596,7 @@ fs_write	./script_server.php:56		define('STDIN', fopen('php://stdin', 'r'));
 fs_write	./script_server.php:57		define('STDOUT', fopen('php://stdout', 'w'));
 fs_write	./snmpagent_mibcachechild.php:90		$lock = fopen($path_mibcache_lock, 'w');
 fs_write	./snmpagent_mibcachechild.php:94			file_put_contents($path_mibcache, '<?php $cache = ' . var_export($cache, true) . ';', LOCK_EX);
-fs_write	./templates_import.php:68				$fp = fopen($_FILES['import_file']['tmp_name'],'r');
+fs_write	./templates_import.php:70				$fp = fopen($upload_file,'r');
 fs_write	./utilities.php:1671				$log_fh = fopen($logfile, 'w');
 header_redirect	./aggregate_graphs.php:102			header('Location: aggregate_graphs.php?header=false&action=edit&id=' . $local_graph_id);
 header_redirect	./aggregate_graphs.php:121			header('Location: aggregate_graphs.php?header=false&action=edit&id=' . $local_graph_id);
@@ -695,7 +695,7 @@ header_redirect	./clog_user.php:40			header('Location: logout.php?action=remote'
 header_redirect	./clog_user.php:42			header('Location: permission_denied.php');
 header_redirect	./color.php:110				header('Location: color.php?header=false&action=edit&id=' . (empty($color_id) ? get_nfilter_request_var('id') : $color_id));
 header_redirect	./color.php:112				header('Location: color.php?header=false');
-header_redirect	./color.php:124					header('Location: color.php?action=import');
+header_redirect	./color.php:119				header('Location: color.php?action=import');
 header_redirect	./color.php:129				header('Location: color.php?action=import');
 header_redirect	./color.php:225			header('Location: color.php?header=false');
 header_redirect	./color.php:268			header('Location: color.php?header=false');

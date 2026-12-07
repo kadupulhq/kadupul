@@ -30,6 +30,7 @@ Cacti CHANGELOG
 -issue: Refuse moving a tree branch under itself or its own descendant, and stop CDEF and VDEF resolution and template export at a CDEF or VDEF that includes itself
 -security: Keep the disk counter scripts' state in temporary directories only the poller user can change (on Windows, only under that account's LOCALAPPDATA, so the Windows disk counter scripts need the poller account to have a LOCALAPPDATA profile), log at most one warning an hour when that is not possible, and append the developer debug logs in the temporary directory only to a regular file that user owns
 -issue: The signed NetSNMP_Device and Synology_NAS packages still carry the previous disk counter scripts, and this branch can not re-sign them; importing either package again, or an installer run that does, writes those copies over scripts/ss_net_snmp_disk_io.php and scripts/ss_net_snmp_disk_bytes.php, so restore the scripts from this release afterwards
+-security: Import a template, package or color file only when PHP reports a complete upload it received in that request
 
 1.2.32
 -issue: Retain the previous poller cache on failed reads or transactional replacement and report rebuild failures; tables that are not InnoDB keep the 1.2.31 non-transactional writes
