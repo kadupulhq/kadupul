@@ -31,9 +31,11 @@ its name. Saves, locks, moves and bulk actions recheck the account, realm and
 tree permissions inside their transaction on the primary collector, lock the
 tree rows and are audited as `graphing.tree.<operation>`.
 
-Changing a tree's settings, deleting it or changing its publication needs the
-tree's owner or an account with User Management (realm 1) granted directly, as
-the legacy confirmation required. Saving settings also needs the account's
+Changing a tree's settings, locking or unlocking it, deleting it or changing
+its publication needs the tree's owner or an account with User Management
+(realm 1) granted directly, as the legacy bulk confirmation required. One store
+rule applies it, after the row lock and before any write, for the single-tree
+routes and the bulk actions alike. Saving settings also needs the account's
 own editing lock. Forms carry a Symfony CSRF token and a revision of the tree;
 a tree changed since the form was shown answers 409 and nothing is written. A
 selection holds 1 to 100 trees. A failure the store cannot confirm answers 502
@@ -61,7 +63,21 @@ SQL are cast to integers.
   type changed, in the same request. If the sort fails, the page says the
   tree was saved; reload the page and save again to retry the sort.
 - Locking a tree locked by another account is refused (409); unlock it first.
-  Legacy took the lock over. Anyone with the Trees realm may still unlock.
+  Legacy took the lock over.
+- Locking and unlocking one tree need the owner or direct User Management, the
+  same rule as Un-lock on the list; legacy allowed any account with the Trees
+  realm. Other accounts see the settings read-only, without the lock control.
+  An account that holds a lock on a tree it does not manage cannot release it;
+  the owner or a user administrator can.
+  Because the item editor on `tree.php` is editable only under the account's
+  own lock, accounts that do not manage a tree can no longer edit its items
+  through the page; legacy let any account with the Trees realm lock a tree
+  and edit its items. The item requests themselves still do not require the
+  lock until the item editor moves in the second Trees batch, which applies
+  the same rule to them.
+- Moving trees in the list and sorting the list by name still need only the
+  Trees realm and tree permissions, as in legacy: they change the shared list
+  order, not one tree's settings.
 - A selection containing a tree the account may not change is refused (403)
   as a whole; legacy dropped those trees from the confirmation.
 - The list's drag-and-drop ordering is replaced by Up and Down buttons

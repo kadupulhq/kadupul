@@ -39,10 +39,10 @@ final class TreeStoreTest extends TestCase
     /** @var list<AuditEvent> */
     private array $audit = [];
 
-    protected function setUp(): void
+    /** An in-memory database with the cacti.sql columns the store reads and writes, and three trees. */
+    public static function database(): Connection
     {
-        $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        // The cacti.sql columns the store reads and writes, with their defaults.
+        $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         foreach ([
             "CREATE TABLE graph_tree (id INTEGER PRIMARY KEY AUTOINCREMENT, enabled TEXT DEFAULT 'on', locked INT DEFAULT 0, locked_date TEXT DEFAULT '0000-00-00 00:00:00',
                 sort_type INT NOT NULL DEFAULT 1, name TEXT NOT NULL DEFAULT '', sequence INT DEFAULT 1, user_id INT DEFAULT 1,
@@ -59,8 +59,14 @@ final class TreeStoreTest extends TestCase
                 (3, 'on', 1, '2026-03-01 00:00:00', 1, 'Servers', 3, 7, 9)",
             "INSERT INTO graph_tree_items (graph_tree_id, parent, position, title) VALUES (1, 0, 1, 'Root'), (2, 0, 1, 'Core'), (2, 2, 1, 'Edge')",
         ] as $statement) {
-            $this->database->executeStatement($statement);
+            $database->executeStatement($statement);
         }
+        return $database;
+    }
+
+    protected function setUp(): void
+    {
+        $this->database = self::database();
         $access = $this->createMock(TreeAccess::class);
         $access->method('assertCurrent')->willReturnCallback(function (): void {
             $this->checkedInTransaction[] = $this->database->isTransactionActive();
@@ -180,14 +186,14 @@ final class TreeStoreTest extends TestCase
         self::assertSame(AuditEvent::FAILED, $this->audit[array_key_last($this->audit)]->outcome);
     }
 
-    public function testLockingRefusesAnotherUsersLockAndAnyoneMayUnlock(): void
+    public function testLockingRefusesAnotherUsersLockAndOnlyManagersMayLockOrUnlock(): void
     {
-        $this->store->lock(self::OWNER, 1);
+        $this->store->lock(self::ADMIN, 1);
         $row = $this->database->fetchAssociative('SELECT locked, modified_by, locked_date FROM graph_tree WHERE id = 1');
-        self::assertSame([1, self::OWNER], [$row['locked'] ?? null, $row['modified_by'] ?? null]);
+        self::assertSame([1, self::ADMIN], [$row['locked'] ?? null, $row['modified_by'] ?? null]);
         self::assertNotSame('2026-01-01 00:00:00', $row['locked_date'] ?? null);
         // Taking a lock you already hold is harmless; another user's lock is refused.
-        $this->store->lock(self::OWNER, 1);
+        $this->store->lock(self::ADMIN, 1);
         try {
             $this->store->lock(self::OWNER, 3);
             self::fail('Another user\'s lock was taken.');
@@ -195,13 +201,23 @@ final class TreeStoreTest extends TestCase
             self::assertStringContainsString('locked', $error->getMessage());
         }
         self::assertSame(self::OTHER, $this->database->fetchOne('SELECT modified_by FROM graph_tree WHERE id = 3'));
+        // Locking and unlocking follow the bulk actions' rule: the owner or direct User Management only,
+        // so the account holding tree 3's lock without owning it cannot release it, nor lock another tree.
+        $before = $this->database->fetchAllAssociative('SELECT * FROM graph_tree ORDER BY id');
+        $this->expectDenied(fn() => $this->store->unlock(self::OTHER, 3));
+        $this->expectDenied(fn() => $this->store->lock(self::OTHER, 2));
+        $this->expectDenied(fn() => $this->store->unlock(self::OTHER, 1));
+        self::assertSame($before, $this->database->fetchAllAssociative('SELECT * FROM graph_tree ORDER BY id'));
         $this->store->unlock(self::OWNER, 3);
         self::assertSame([0, self::OWNER], array_values((array) $this->database->fetchAssociative('SELECT locked, modified_by FROM graph_tree WHERE id = 3')));
         $this->store->lock(self::OWNER, 3);
         self::assertTrue($this->store->find(3)?->lockedBy(self::OWNER));
         // Locking leaves the editor's revision alone.
         self::assertSame(TreeRevision::of(['id' => 3, 'name' => 'Servers', 'enabled' => 'on', 'sort_type' => 1]), $this->store->find(3)?->revision);
-        self::assertSame(['graphing.tree.lock', 'graphing.tree.lock', 'graphing.tree.lock', 'graphing.tree.unlock', 'graphing.tree.lock'], array_map(static fn(AuditEvent $event): string => $event->action, $this->audit));
+        self::assertSame(
+            ['graphing.tree.lock', 'graphing.tree.lock', 'graphing.tree.lock', 'graphing.tree.unlock', 'graphing.tree.lock', 'graphing.tree.unlock', 'graphing.tree.unlock', 'graphing.tree.lock'],
+            array_map(static fn(AuditEvent $event): string => $event->action, $this->audit),
+        );
     }
 
     public function testBulkActionsChangeEverySelectedTreeOrNone(): void

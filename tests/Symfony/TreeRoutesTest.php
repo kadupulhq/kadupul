@@ -16,6 +16,8 @@ use Kadupul\Graphing\Application\Port\TreeStore;
 use Kadupul\Graphing\Application\Query\TreeAccessDenied;
 use Kadupul\Graphing\Domain\Tree\GraphTree;
 use Kadupul\Graphing\Domain\Tree\TreeBulkOperation;
+use Kadupul\Graphing\Infrastructure\Persistence\DbalTreeStore;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Kernel;
@@ -43,6 +45,7 @@ final class TreeRoutesTest extends TestCase
     /** @var list<int> */
     private array $resorted = [];
     private ?\Throwable $failure = null;
+    private TreeStore $store;
 
     protected function setUp(): void
     {
@@ -94,7 +97,9 @@ final class TreeRoutesTest extends TestCase
                 $this->writes[] = [$method, ...$arguments];
             });
         }
-        $container->set(TreeStore::class, $store);
+        // A container service can be set only once, so routes reach the store through a delegate a test may retarget.
+        $this->store = $store;
+        $container->set(TreeStore::class, self::delegate(fn(): TreeStore => $this->store));
         $sorter = $this->createMock(TreeBranchSorter::class);
         $sorter->method('resort')->willReturnCallback(function (int $tree): void {
             if ($this->sortFails) {
@@ -183,9 +188,10 @@ final class TreeRoutesTest extends TestCase
         self::assertMatchesRegularExpression('/<option value="2" selected="selected">Alphabetic Ordering<\/option>/', $mine);
         self::assertStringNotContainsString('Inherit Parent Sorting', $mine);
 
+        // Tree 4 belongs to another account: no lock control and read-only settings.
         $unlocked = (string) $this->get('/graphing/trees/4/edit')->getContent();
-        self::assertStringContainsString('To Edit this tree, you must first lock it by pressing the Edit Tree button.', $unlocked);
-        self::assertStringContainsString('action="/graphing/trees/4/lock"', $unlocked);
+        self::assertStringContainsString('Only the owner of this tree or a user administrator can change it.', $unlocked);
+        self::assertStringNotContainsString('graph_tree_lock', $unlocked);
         self::assertStringNotContainsString('<button type="submit">Save</button>', $unlocked);
 
         $new = (string) $this->get('/graphing/trees/new')->getContent();
@@ -311,6 +317,49 @@ final class TreeRoutesTest extends TestCase
         self::assertNull(TreeBulkOperation::fromLegacy('5'));
     }
 
+    public function testOnlyTheOwnerOrAUserAdministratorMayLockUnlockOrActOnATree(): void
+    {
+        // The real store over SQLite: tree 1 is owned by the administrator, tree 2 by account 7, who holds its lock.
+        $database = TreeStoreTest::database();
+        $database->executeStatement("INSERT INTO user_auth VALUES (42, 'operator')");
+        $database->executeStatement('INSERT INTO user_auth_realm VALUES (4, 42)');
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1]);
+        $access = $this->kernel->getContainer()->get('test.service_container')->get(TreeAccess::class);
+        self::assertInstanceOf(TreeAccess::class, $access);
+        $store = new DbalTreeStore($database, $access, $this->createMock(AuditTrail::class), $configuration);
+        $this->store = $store;
+        $state = static fn(): array => $database->fetchAllAssociative('SELECT id, enabled, locked, locked_date, modified_by, last_modified FROM graph_tree ORDER BY id');
+        $lock = ['graph_tree_lock' => ['_token' => 'csrf-token']];
+
+        // Account 42 has the Trees realm but neither owns these trees nor holds User Management.
+        $before = $state();
+        $page = (string) $this->get('/graphing/trees/1/edit')->getContent();
+        self::assertStringNotContainsString('graph_tree_lock', $page, 'no lock control for a non-manager');
+        self::assertStringContainsString('Only the owner of this tree or a user administrator can change it.', $page);
+        self::assertStringNotContainsString('<button type="submit">', $page);
+        self::assertSame(403, $this->post('/graphing/trees/1/lock', $lock)->getStatusCode());
+        self::assertSame(403, $this->post('/graphing/trees/2/unlock', $lock)->getStatusCode());
+        self::assertSame(403, $this->get('/graphing/trees/actions/unlock?ids[]=2')->getStatusCode());
+        $revision = (string) $store->find(2)?->revision;
+        $fields = ['selection' => '[2]', 'revisions' => json_encode(['2' => $revision], JSON_THROW_ON_ERROR), '_token' => 'csrf-token'];
+        self::assertSame(403, $this->post('/graphing/trees/actions/unlock?ids[]=2', ['graph_tree_action' => $fields])->getStatusCode());
+        self::assertSame($before, $state(), 'a refused lock change writes nothing');
+
+        // Once account 42 owns tree 1 the same requests are admitted.
+        $database->executeStatement('UPDATE graph_tree SET user_id = 42 WHERE id = 1');
+        self::assertStringContainsString('action="/graphing/trees/1/lock"', (string) $this->get('/graphing/trees/1/edit')->getContent());
+        self::assertSame(303, $this->post('/graphing/trees/1/lock', $lock)->getStatusCode());
+        self::assertSame(['1', '42'], array_map('strval', array_values((array) $database->fetchAssociative('SELECT locked, modified_by FROM graph_tree WHERE id = 1'))));
+        self::assertSame(303, $this->post('/graphing/trees/1/unlock', $lock)->getStatusCode());
+        self::assertSame('0', (string) $database->fetchOne('SELECT locked FROM graph_tree WHERE id = 1'));
+        $database->executeStatement('UPDATE graph_tree SET locked = 1 WHERE id = 1');
+        $revision = (string) $store->find(1)?->revision;
+        $fields = ['selection' => '[1]', 'revisions' => json_encode(['1' => $revision], JSON_THROW_ON_ERROR), '_token' => 'csrf-token'];
+        self::assertSame(303, $this->post('/graphing/trees/actions/unlock?ids[]=1', ['graph_tree_action' => $fields])->getStatusCode());
+        self::assertSame('0', (string) $database->fetchOne('SELECT locked FROM graph_tree WHERE id = 1'));
+    }
+
     /**
      * @param list<int> $ids
      * @return array<string, string>
@@ -318,6 +367,60 @@ final class TreeRoutesTest extends TestCase
     private static function action(array $ids): array
     {
         return ['selection' => json_encode($ids, JSON_THROW_ON_ERROR), 'revisions' => json_encode(array_fill_keys(array_map('strval', $ids), self::REVISION), JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT), '_token' => 'csrf-token'];
+    }
+
+    /** @param \Closure(): TreeStore $target */
+    private static function delegate(\Closure $target): TreeStore
+    {
+        return new class ($target) implements TreeStore {
+            /** @param \Closure(): TreeStore $target */
+            public function __construct(private \Closure $target) {}
+
+            public function find(int $id): ?GraphTree
+            {
+                return ($this->target)()->find($id);
+            }
+
+            public function findMany(array $ids): array
+            {
+                return ($this->target)()->findMany($ids);
+            }
+
+            public function canManage(int $actorId, GraphTree $tree): bool
+            {
+                return ($this->target)()->canManage($actorId, $tree);
+            }
+
+            public function save(int $actorId, ?int $id, string $name, int $sortType, bool $published, ?string $revision): TreeSaved
+            {
+                return ($this->target)()->save($actorId, $id, $name, $sortType, $published, $revision);
+            }
+
+            public function lock(int $actorId, int $id): void
+            {
+                ($this->target)()->lock($actorId, $id);
+            }
+
+            public function unlock(int $actorId, int $id): void
+            {
+                ($this->target)()->unlock($actorId, $id);
+            }
+
+            public function apply(int $actorId, TreeBulkOperation $operation, array $ids, array $revisions): void
+            {
+                ($this->target)()->apply($actorId, $operation, $ids, $revisions);
+            }
+
+            public function move(int $actorId, int $id, int $offset, int $sequence): void
+            {
+                ($this->target)()->move($actorId, $id, $offset, $sequence);
+            }
+
+            public function sortByName(int $actorId, bool $descending): void
+            {
+                ($this->target)()->sortByName($actorId, $descending);
+            }
+        };
     }
 
     private function get(string $uri): Response

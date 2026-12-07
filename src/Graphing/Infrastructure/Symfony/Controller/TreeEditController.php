@@ -84,7 +84,9 @@ final readonly class TreeEditController
 
     private function edit(Actor $actor, ?GraphTree $tree, Request $request): Response
     {
-        $editable = $tree === null || $tree->lockedBy($actor->id);
+        // The lock controls and the settings follow the store's rule for changing one tree.
+        $manages = $tree !== null && $this->store->canManage($actor->id, $tree);
+        $editable = $tree === null || ($manages && $tree->lockedBy($actor->id));
         $form = $this->forms->create(TreeType::class, $tree === null
             ? ['name' => '', 'sort_type' => TreeSorting::Manual->value, 'enabled' => false, 'revision' => '']
             : ['name' => $tree->name, 'sort_type' => $tree->sortType, 'enabled' => $tree->published, 'revision' => $tree->revision], [
@@ -133,7 +135,7 @@ final readonly class TreeEditController
         return new Response($request->isMethod('HEAD') ? '' : $this->twig->render('graphing/tree_edit.html.twig', [
             'tree' => $tree,
             'form' => $form->createView(),
-            'lock' => $tree === null ? null : $this->forms->createNamed('graph_tree_lock', TreeLockType::class)->createView(),
+            'lock' => $manages ? $this->forms->createNamed('graph_tree_lock', TreeLockType::class)->createView() : null,
             'lockedByOther' => $tree !== null && $tree->locked && !$tree->lockedBy($actor->id),
             'editable' => $editable,
             'saved' => $flag === '1',

@@ -69,3 +69,4 @@
 "Unexpected fields were submitted.": "มีการส่งฟิลด์ที่ไม่คาดคิดเข้ามา"
 "Unknown": "ไม่ทราบ"
 "Up": "ทำงานปกติ (Up)"
+"Only the owner of this tree or a user administrator can change it.": "เฉพาะเจ้าของ Tree นี้หรือผู้ดูแลระบบผู้ใช้เท่านั้นที่เปลี่ยนแปลงได้"

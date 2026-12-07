@@ -69,3 +69,4 @@
 "Unexpected fields were submitted.": "تم إرسال حقول غير متوقعة."
 "Unknown": "غير معروف"
 "Up": "يعمل"
+"Only the owner of this tree or a user administrator can change it.": "لا يمكن تغيير هذه الشجرة إلا من طرف مالكها أو مسؤول المستخدمين."

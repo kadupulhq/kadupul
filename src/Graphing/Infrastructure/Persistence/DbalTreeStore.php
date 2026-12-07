@@ -111,11 +111,10 @@ final readonly class DbalTreeStore implements TreeStore
                 $this->touch(['time_last_change_tree']);
                 return new TreeSaved($created, $sorting !== TreeSorting::Manual);
             }
-            $tree = $this->lockRow($id, $actorId);
+            $tree = $this->lockManagedRow($id, $actorId);
             if ($revision === null || !hash_equals($tree->revision, $revision)) {
                 throw new \InvalidArgumentException(self::STALE);
             }
-            $this->assertManages($actorId, $tree);
             if (!$tree->lockedBy($actorId)) {
                 throw new \InvalidArgumentException('Lock the tree with Edit Tree before changing it.');
             }
@@ -136,7 +135,7 @@ final readonly class DbalTreeStore implements TreeStore
     public function lock(int $actorId, int $id): void
     {
         $this->writes->run($actorId, 'lock', (string) $id, function () use ($actorId, $id): void {
-            $tree = $this->lockRow($id, $actorId);
+            $tree = $this->lockManagedRow($id, $actorId);
             if ($tree->locked && $tree->modifiedBy !== $actorId) {
                 throw new \InvalidArgumentException('Another user has locked this tree. Unlock it before editing.');
             }
@@ -149,7 +148,7 @@ final readonly class DbalTreeStore implements TreeStore
     public function unlock(int $actorId, int $id): void
     {
         $this->writes->run($actorId, 'unlock', (string) $id, function () use ($actorId, $id): void {
-            $this->lockRow($id, $actorId);
+            $this->lockManagedRow($id, $actorId);
             $this->database->update('graph_tree', ['locked' => 0, 'last_modified' => self::now(), 'modified_by' => $actorId], ['id' => $id]);
         });
     }
@@ -160,11 +159,10 @@ final readonly class DbalTreeStore implements TreeStore
         AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, 65535, 'Invalid tree selection.', self::STALE);
         $this->writes->run($actorId, $operation->value, implode(',', $ids), function () use ($actorId, $operation, $ids, $revisions): void {
             foreach ($ids as $id) {
-                $tree = $this->lockRow($id, $actorId);
+                $tree = $this->lockManagedRow($id, $actorId);
                 if (!hash_equals($tree->revision, $revisions[$id])) {
                     throw new \InvalidArgumentException(self::STALE);
                 }
-                $this->assertManages($actorId, $tree);
             }
             $stamp = ['last_modified' => self::now(), 'modified_by' => $actorId];
             $changed = match ($operation) {
@@ -265,6 +263,17 @@ final readonly class DbalTreeStore implements TreeStore
             throw new \InvalidArgumentException(self::NOT_FOUND);
         }
         return self::tree($row);
+    }
+
+    /**
+     * Every change to one tree's settings, lock or publication: the row lock, the account's tree
+     * permissions, then the owner or direct User Management rule, before anything is written.
+     */
+    private function lockManagedRow(int $id, int $actorId): GraphTree
+    {
+        $tree = $this->lockRow($id, $actorId);
+        $this->assertManages($actorId, $tree);
+        return $tree;
     }
 
     private function assertManages(int $actorId, GraphTree $tree): void
