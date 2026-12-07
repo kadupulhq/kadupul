@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Croatian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Croatian\n"
@@ -20,8 +20,8 @@ msgstr ""
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -78,16 +78,15 @@ msgstr "Kliknite 'Nastavi' za brisanje sljedećih agregatnih grafova."
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Odustani"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Nastavi"
 
@@ -106,7 +105,7 @@ msgstr "Da bi se dolje navedeni agregatni grafovi mogli migrirati na agregat tem
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Povratak"
@@ -313,9 +312,9 @@ msgstr "Odgovarajući grafovi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Traži"
 
@@ -330,10 +329,9 @@ msgstr "Grafovi"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Zadano"
 
@@ -346,17 +344,15 @@ msgstr "Dio agregata"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Idi"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Postavi/osvježi filtere"
 
@@ -365,17 +361,15 @@ msgstr "Postavi/osvježi filtere"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Očisti"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Očisti filtere"
 
@@ -386,8 +380,7 @@ msgstr "Naslov grafa"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -431,14 +424,14 @@ msgstr "Agregatni grafovi"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Predložak"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Bilo koji"
 
@@ -448,8 +441,8 @@ msgstr "Bilo koji"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Nijedan"
 
@@ -719,8 +712,8 @@ msgstr "Ostavi me prijavljenim"
 msgid "Login"
 msgstr "Prijava"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Općenito"
 
@@ -823,7 +816,6 @@ msgid "Delete Device"
 msgstr "Izbriši uređaj"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "Ne radi"
 
@@ -853,7 +845,7 @@ msgstr "Uređaji uklonjeni iz baze podataka automatizacije sustava Kadupul"
 msgid "Click 'Continue' to add the following Discovered device(s)."
 msgstr "Kliknite 'Nastavi' za dodavanje sljedećih otkrivenih uređaja."
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "Polleri"
 
@@ -878,7 +870,7 @@ msgid "Delete Device(s)"
 msgstr "Izbriši uređaje"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Uređaji"
 
@@ -904,8 +896,7 @@ msgid "Contact"
 msgstr "Kontakt"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Opis"
 
@@ -923,9 +914,8 @@ msgstr "SNMP"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -961,7 +951,7 @@ msgstr "Izvoz"
 msgid "Export to a file"
 msgstr "Izvezi u datoteku"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "Očisti"
 
@@ -971,7 +961,7 @@ msgstr "Očisti otkrivene uređaje"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/D"
 
@@ -1029,8 +1019,7 @@ msgstr "Vrsta grafa"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Omogućeno"
 
@@ -1047,14 +1036,13 @@ msgid "Graph Creation Criteria"
 msgstr "Kriteriji stvaranja grafova"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Onemogući"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Omogući"
 
@@ -1165,7 +1153,7 @@ msgstr "Napredak"
 msgid "Up/SNMP Hosts"
 msgstr "Dostupni/SNMP domaćini"
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "Niti"
 
@@ -1183,17 +1171,16 @@ msgstr "Zadnje pokretanje"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Onemogućeno"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "Pokrenuto"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "Mirovanje"
 
@@ -1207,23 +1194,23 @@ msgid "No Networks Found"
 msgstr "Nema pronađenih mreža"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "Osvježi"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekundi"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minuta"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minute"
@@ -1733,8 +1720,7 @@ msgid "Suggested Values - Graphs"
 msgstr "Predložene vrijednosti - grafovi"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Naziv"
 
@@ -4279,7 +4265,7 @@ msgstr "Incidenti upozorenja"
 msgid "Data Collection"
 msgstr "Prikupljanje podataka"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Prikupljači podataka"
 
@@ -5797,7 +5783,7 @@ msgstr "Interval prikupljanja"
 msgid "The frequency that data will be collected from the Data Source."
 msgstr "Učestalost kojom će se podaci prikupljati iz izvora podataka."
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -6506,8 +6492,8 @@ msgstr "Opće mogućnosti uređaja"
 msgid "Give this host a meaningful description."
 msgstr "Dajte ovom hostu smislen opis."
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Naziv hosta"
 
@@ -6607,7 +6593,7 @@ msgstr "Nakon početnog neuspjeha, broj ponovnih pokušaja pinga koje će Kadupu
 msgid "Additional Options"
 msgstr "Dodatne mogućnosti"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Bilješke"
 
@@ -9909,7 +9895,7 @@ msgstr "Nadjačaj ovu vrijednost"
 msgid "Not Up"
 msgstr "Nije dostupan"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Oporavlja se"
 
@@ -11162,7 +11148,7 @@ msgstr "Odaberite radnju"
 msgid "Execute Action"
 msgstr "Izvrši radnju"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Zapisnici"
 
@@ -11394,11 +11380,11 @@ msgstr "Razlog:"
 msgid "Action failed"
 msgstr "Radnja nije uspjela"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Povezivanje uspješno"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Povezivanje nije uspjelo"
 
@@ -12497,7 +12483,7 @@ msgstr "Na Windowsima morate slijediti upute ovdje <a target='_blank' href='http
 msgid "Then run the following within MySQL as an administrator:"
 msgstr "Zatim pokrenite sljedeće unutar MySQL-a kao administrator:"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Testiraj vezu"
 
@@ -14535,132 +14521,45 @@ msgstr "Automatska odjava"
 msgid "Version %s"
 msgstr "Verzija %s"
 
-#: managers.php
-msgid "Notifications"
-msgstr "Obavijesti"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "Primatelji SNMP obavijesti"
 
-#: managers.php
-msgid "Receivers"
-msgstr "Primatelji"
-
-#: managers.php
-msgid "Id"
-msgstr "ID"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Nema primatelja SNMP obavijesti"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Primatelj SNMP obavijesti [uredi: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Primatelj SNMP obavijesti [novi]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php
-msgid "Kind"
-msgstr "Vrsta"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
-#: managers.php
-msgid "Monitored"
-msgstr "Nadzirano"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Nema SNMP obavijesti"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "Ozbiljnost"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "Očisti zapisnik obavijesti"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "Vrijeme"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "Obavijest"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbindovi"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "Razina ozbiljnosti"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Nema unosa u zapisniku SNMP obavijesti"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Ovaj obrazac primatelja SNMP obavijesti je istekao. Ponovno otvorite primatelja i koristite njegov trenutni obrazac."
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Kliknite 'Nastavi' za brisanje sljedećeg primatelja obavijesti"
-msgstr[1] "Kliknite 'Nastavi' za brisanje sljedećih primatelja obavijesti"
-msgstr[2] "Kliknite 'Nastavi' za brisanje sljedećih primatelja obavijesti"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Kliknite 'Nastavi' za omogućavanje sljedećeg primatelja obavijesti"
-msgstr[1] "Kliknite 'Nastavi' za omogućavanje sljedećih primatelja obavijesti"
-msgstr[2] "Kliknite 'Nastavi' za omogućavanje sljedećih primatelja obavijesti"
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Kliknite 'Nastavi' za onemogućavanje sljedećeg primatelja obavijesti"
-msgstr[1] "Kliknite 'Nastavi' za onemogućavanje sljedećih primatelja obavijesti"
-msgstr[2] "Kliknite 'Nastavi' za onemogućavanje sljedećih primatelja obavijesti"
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "Primatelji obavijesti: %s"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Kliknite 'Nastavi' za prosljeđivanje sljedećih objekata obavijesti ovom primatelju obavijesti."
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Kliknite 'Nastavi' za onemogućavanje prosljeđivanja sljedećih objekata obavijesti ovom primatelju obavijesti."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Onemogući objekte obavijesti"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Morate odabrati barem jedan objekt obavijesti."
 
 #: package_import.php
 msgid "Key Generation Required to Use Plugin"
@@ -15049,357 +14948,6 @@ msgstr "Kadupul izvješće automatizacije zahtijeva klijent e-pošte temeljen na
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "UPOZORENJE: Otkriveno prekoračenje Poller Boosta, moguće rušenje Boost pollera"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Očisti statistiku"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Potpuna sinkronizacija"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Novo/neaktivno"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Informacije o prikupljaču podataka"
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Primarni naziv ovog prikupljača podataka."
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Novi prikupljač podataka"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Naziv poslužitelja prikupljača podataka"
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Naziv poslužitelja za ovaj prikupljač podataka.  Možda mora biti potpuno kvalificirano ime domene kako bi ga udaljeni polleri mogli kontaktirati za aktivnosti kao što su ponovno indeksiranje, grafovi u stvarnom vremenu itd."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Vremenska zona"
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Vremenska zona prikupljača podataka."
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Bilješke za bazu podataka ovog prikupljača podataka."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Postavke prikupljanja"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Procesi"
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Broj procesa prikupljača podataka koji će se pokrenuti."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Broj Spine niti koje će se koristiti po procesu prikupljača podataka."
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Interval sinkronizacije"
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Interval sinkronizacije prikupljanja koji se koristi.  Ova postavka utječe na to koliko se često ovaj poller provjerava i ažurira."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Veza s udaljenom bazom podataka"
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Naziv poslužitelja udaljenog poslužitelja baze podataka."
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Naziv udaljene baze podataka"
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Naziv udaljene baze podataka."
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Korisnik udaljene baze podataka"
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Korisničko ime za povezivanje s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Lozinka udaljene baze podataka"
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Korisnička lozinka za povezivanje s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Port udaljene baze podataka"
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "TCP port za povezivanje s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Pokušaji udaljene baze podataka"
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Broj pokušaja ponovnog povezivanja s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL udaljene baze podataka"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Ako se udaljena baza podataka povezuje putem SSL-a, označite potvrdni okvir u nastavku."
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "SSL ključ udaljene baze podataka"
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Datoteka s SSL ključem za povezivanje s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "SSL certifikat udaljene baze podataka"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Datoteka s SSL certifikatom za povezivanje s udaljenom bazom podataka."
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "SSL tijelo za izdavanje certifikata udaljene baze podataka"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Datoteka s SSL tijelom za izdavanje certifikata za povezivanje s udaljenom bazom podataka.  To je neobavezan parametar koji može zahtijevati pružatelj baze podataka ako je pokrenuo SSL s opcijom --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "UPOZORENJE: Korištenje naziva poslužitelja prikupljača podataka '%s' nije sigurno!  Koristite potpuno kvalificirano ime domene ili IP adresu kako biste spriječili da ekvivalentni poslužitelji iz drugih domena pristupaju ovoj usluzi"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Već ste koristili ovaj naziv poslužitelja '%s'.  Unesite naziv poslužitelja koji nije duplikat."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Već ste koristili ovaj naziv poslužitelja baze podataka '%s'.  Unesite naziv poslužitelja baze podataka koji nije duplikat."
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Statistika prikupljača podataka očišćena."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Kliknite 'Nastavi' za brisanje sljedećeg prikupljača podataka.  Napomena: svi će uređaji biti odvojeni od ovog prikupljača podataka i vraćeni na glavni Kadupul prikupljač podataka."
-msgstr[1] "Kliknite 'Nastavi' za brisanje svih sljedećih prikupljača podataka.  Napomena: svi će uređaji biti odvojeni od ovih prikupljača podataka i vraćeni na glavni Kadupul prikupljač podataka."
-msgstr[2] "Kliknite 'Nastavi' za brisanje svih sljedećih prikupljača podataka.  Napomena: svi će uređaji biti odvojeni od ovih prikupljača podataka i vraćeni na glavni Kadupul prikupljač podataka."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Izbriši prikupljač podataka"
-msgstr[1] "Izbriši prikupljače podataka"
-msgstr[2] "Izbriši prikupljače podataka"
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Kliknite 'Nastavi' za onemogućavanje sljedećeg prikupljača podataka."
-msgstr[1] "Kliknite 'Nastavi' za onemogućavanje sljedećih prikupljača podataka."
-msgstr[2] "Kliknite 'Nastavi' za onemogućavanje sljedećih prikupljača podataka."
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Onemogući prikupljač podataka"
-msgstr[1] "Onemogući prikupljače podataka"
-msgstr[2] "Onemogući prikupljače podataka"
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Kliknite 'Nastavi' za omogućavanje sljedećeg prikupljača podataka."
-msgstr[1] "Kliknite 'Nastavi' za omogućavanje sljedećih prikupljača podataka."
-msgstr[2] "Kliknite 'Nastavi' za omogućavanje sljedećih prikupljača podataka."
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Omogući prikupljač podataka"
-msgstr[1] "Omogući prikupljače podataka"
-msgstr[2] "Omogući prikupljače podataka"
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Kliknite 'Nastavi' za sinkronizaciju udaljenog prikupljača podataka za izvanmrežni rad."
-msgstr[1] "Kliknite 'Nastavi' za sinkronizaciju udaljenih prikupljača podataka za izvanmrežni rad."
-msgstr[2] "Kliknite 'Nastavi' za sinkronizaciju udaljenih prikupljača podataka za izvanmrežni rad."
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Kliknite 'Nastavi' za brisanje statistike prikupljača podataka za prikupljač podataka."
-msgstr[1] "Kliknite 'Nastavi' za brisanje statistike prikupljača podataka za prikupljače podataka."
-msgstr[2] "Kliknite 'Nastavi' za brisanje statistike prikupljača podataka za prikupljače podataka."
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Očisti statistiku za prikupljač podataka"
-msgstr[1] "Očisti statistiku za prikupljače podataka"
-msgstr[2] "Očisti statistiku za prikupljače podataka"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Lokacija [uredi: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Lokacija [nova]"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Udaljeni prikupljači podataka moraju moći komunicirati s glavnim prikupljačem podataka i obrnuto.  Pomoću ovog gumba provjerite može li glavni prikupljač podataka komunicirati s ovim udaljenim prikupljačem podataka."
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Testiraj vezu s bazom podataka"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Prikupljači"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Naziv prikupljača"
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Naziv ovog prikupljača podataka."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Jedinstveni ID povezan s ovim prikupljačem podataka."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Naziv poslužitelja na kojem radi prikupljač podataka."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Status ovog prikupljača podataka."
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc/niti"
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Broj procesa i niti pollera za ovaj prikupljač podataka."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Vrijeme prikupljanja"
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Zadnje vrijeme prikupljanja podataka za ovaj prikupljač podataka."
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Prosj/maks"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Prosječna i maksimalna vremena prikupljača za ovaj prikupljač podataka."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Broj uređaja povezanih s ovim prikupljačem podataka."
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP get zahtjevi"
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Broj SNMP get zahtjeva povezanih s ovim prikupljačem."
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Skripte"
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Broj poziva skripti povezanih s ovim prikupljačem podataka."
-
-#: pollers.php
-msgid "Servers"
-msgstr "Poslužitelji"
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Broj poziva poslužitelja skripti povezanih s ovim prikupljačem podataka."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Zadnje dovršeno"
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Zadnji put kada je ovaj prikupljač podataka završio."
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Zadnje ažuriranje"
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Zadnji put kada se ovaj prikupljač podataka javio glavnoj Kadupul lokaciji."
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Zadnja sinkronizacija"
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Zadnji put kada je ovaj prikupljač podataka potpuno sinkroniziran s glavnom Kadupul lokacijom."
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Nisu pronađeni prikupljači podataka"
 
 #: rrdcleaner.php tree.php
 msgctxt "dropdown action"

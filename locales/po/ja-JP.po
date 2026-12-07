@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2024-11-22 08:46+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -112,7 +112,7 @@ msgstr "すべてのアイテム"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "任意"
@@ -129,8 +129,7 @@ msgstr "集計と関連付ける"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取り消し"
 
@@ -139,17 +138,15 @@ msgstr "取り消し"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "クリア"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
@@ -188,8 +185,8 @@ msgstr "[続行]をクリックして、次の集計グラフをツリーブラ�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "続ける"
 
@@ -209,8 +206,7 @@ msgstr "集合体から新しい集合体を作成する"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -220,8 +216,8 @@ msgstr "デフォルト"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "削除"
 
@@ -250,8 +246,7 @@ msgstr "集約との関連付け解除"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -277,8 +272,7 @@ msgstr "アイテム詳細を隠す"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -390,7 +384,7 @@ msgstr "レポート名"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "帰還"
@@ -400,16 +394,15 @@ msgstr "帰還"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "検索"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -780,8 +773,8 @@ msgstr "メールアドレス"
 msgid "Full Name"
 msgstr "フルネーム"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "一般"
 
@@ -875,8 +868,7 @@ msgid "Delete Device(s)"
 msgstr "デバイスを削除"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "説明"
 
@@ -895,7 +887,7 @@ msgid "Device Name"
 msgstr "デバイス名"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "デバイス"
 
@@ -908,7 +900,6 @@ msgid "Discovery Filters"
 msgstr "検出フィルタ"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "下"
 
@@ -935,7 +926,7 @@ msgstr "場所"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "該当なし"
 
@@ -955,11 +946,11 @@ msgstr "見つかりませんでした"
 msgid "OS"
 msgstr "OS"
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "収集"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "粛清"
 
@@ -985,9 +976,8 @@ msgstr "テンプレートを選択"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "状態"
 
@@ -1032,8 +1022,7 @@ msgstr "ルール設定を編集"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "有効"
 
@@ -1070,19 +1059,19 @@ msgstr "ルールが見つかりません。"
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "このグラフルールフォームは期限切れです。ルールを再度開き、現在のフォームを使用してください。"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d 分"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d 分"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d 秒"
@@ -1135,16 +1124,14 @@ msgid "Data Collector"
 msgstr "データコレクター"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "無効"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "無効"
 
@@ -1153,12 +1140,12 @@ msgid "Discover Now"
 msgstr "今すぐ発見"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "有効"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "待機"
 
@@ -1216,7 +1203,7 @@ msgid "Progress"
 msgstr "進度"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "更新"
 
@@ -1224,7 +1211,7 @@ msgstr "更新"
 msgid "Run discover in debug mode"
 msgstr "デバッグモードで検出を実行"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "実行中"
 
@@ -1240,7 +1227,7 @@ msgstr "このネットワークディスカバリーの現状"
 msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
 msgstr "このネットワーク検出範囲フォームは期限切れです。ネットワークを再度開き、現在のフォームを使用してください。"
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "スレッド"
 
@@ -2091,8 +2078,7 @@ msgid "Move Up"
 msgstr "上へムーブ"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "名前"
 
@@ -4180,7 +4166,7 @@ msgstr "同期を試みるときにデータコレクタが見つかりません
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "オフライン操作用に同期されたデータコレクタ"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "データコレクタ"
 
@@ -6433,7 +6419,7 @@ msgstr "グリッドオプション"
 msgid "Header Type"
 msgstr "タイプ"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "ハートビート"
 
@@ -6445,8 +6431,8 @@ msgstr "高さ (--height)"
 msgid "Hex Value"
 msgstr "16 進値"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "ホスト名"
 
@@ -6635,7 +6621,7 @@ msgstr "グリッドフィットなし（--no-gridfit）"
 msgid "Not Selected"
 msgstr "選択されていません"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "ノート"
 
@@ -10307,7 +10293,7 @@ msgstr "パターン"
 msgid "Propagate Change"
 msgstr "変更を伝播する"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "復元中"
 
@@ -11476,11 +11462,11 @@ msgstr "閉じる"
 msgid "Compact Mode"
 msgstr "表示倍率変更モード"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "接続失敗"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "操作成功"
 
@@ -11625,7 +11611,7 @@ msgstr "RRAあたりのキル数"
 msgid "Light Color Mode"
 msgstr "一覧モード"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "ログ"
 
@@ -13495,7 +13481,7 @@ msgstr "テーブル"
 msgid "Template Setup"
 msgstr "テンプレート設定"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "テスト接続"
 
@@ -14976,126 +14962,45 @@ msgstr "セッションタイムアウトによりKadupulからログアウト�
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "アカウント停止により、Kadupul からログアウトされました。"
 
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s通知受信者"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "次の通知受信者を削除するには、[続行]をクリックしてください"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "次の通知オブジェクトをこの通知受信者に転送しないようにするには、[続行]をクリックします。"
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "次の通知受信者を無効にするには、[続行]をクリックします"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "次の通知受信者を有効にするには、[続行]をクリックします"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "次の通知オブジェクトをこの通知受信者に転送するには、[続行]をクリックします。"
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "通知オブジェクトを無効にする"
-
-#: managers.php
-msgid "Id"
-msgstr "ID"
-
-#: managers.php
-msgid "Kind"
-msgstr "種別"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "最大アクセス"
 
-#: managers.php
-msgid "Monitored"
-msgstr "監視中"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "SNMP通知ログエントリがない"
 
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "SNMP通知受信者なし"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "SNMP通知なし"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "通知"
 
-#: managers.php
-msgid "Notifications"
-msgstr "通知"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "通知ログの削除"
 
-#: managers.php
-msgid "Receivers"
-msgstr "受信者"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP通知受信者[編集：%s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP 通知受信者 [新規]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "SNMP通知受信者"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "深刻度"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "重大度レベル"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "この SNMP 通知受信者フォームは期限切れです。受信者を再度開き、現在のフォームを使用してください。"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "時間"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "少なくとも1つの通知オブジェクトを選択する必要があります。"
 
 #: package_import.php
 msgid "Automatically Trust Signer"
@@ -15489,339 +15394,6 @@ msgstr "警告: メイン Kadupul データベース %s がオフラインまた
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "警告：検出されたポーラーブーストオーバーラン、ブーストポーラークラッシュの可能性"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "平均/最大"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "統計を消去"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "データコレクタの統計をクリア"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "データコレクタの統計をクリアするには、[続行]をクリックします。"
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "[続行]をクリックして、オフライン操作用にリモートデータコレクタを同期します。"
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "[続行]をクリックして、次のデータコレクタを削除します。すべてのデバイスはこのData Collectorから分離され、Main Kadupul Data Collectorにマッピングされます。"
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "次のデータコレクタを無効にするには、[続行]をクリックします。"
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "次のデータコレクタを有効にするには、[続行]をクリックします。"
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "コースコレクションの設定"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "コレクター名"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "コレクター"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "データコレクタのホスト名"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "データコレクタ情報"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "データコレクタの統計情報を消去しました。"
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "データコレクタを削除"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "データコレクタを無効にする"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "データコレクタを有効にする"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "フル同期"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "リモートデータベースが接続にSSLを使用している場合は、下のチェックボックスをオンにしてください。"
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "最後に終了"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "最新の同期"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "最終更新日"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "新しいデータコレクタ"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "新規/アイドル"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "データコレクタが見つかりません"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "このデータコレクタデータベースに関する注意事項。"
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "ポーリング時間"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc / Threads"
-
-#: pollers.php
-msgid "Processes"
-msgstr "プロセッサー"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "リモートデータコレクタはメインデータコレクタと通信できなければなりません。このボタンを使用して、メインデータコレクタがこのリモートデータコレクタと通信できることを確認します。"
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "リモートデータベース接続"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "リモートデータベース名"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "リモートデータベースパスワード"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "リモートデータベースポート"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "リモートデータベースユーザー"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "リモートデータベースSSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "リモートデータベースのSSL認証局"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "リモートデータベースのSSL証明書"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "リモートデータベースのSSLキー"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "リモートデータベースユーザー"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP取得"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "スクリプト"
-
-#: pollers.php
-msgid "Servers"
-msgstr "サーバー"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "サイト[編集:%s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "サイト[新規]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "同期間隔"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "データベース接続のテスト"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "このデータコレクターの平均および最大コレクターのタイミング。"
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "データコレクタが実行されているホスト名。"
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "このデータコレクタの名前。"
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "このデータコレクターのポーラープロセスとスレッドの数。"
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "このデータコレクタのステータス。"
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "リモートデータベースへの接続に使用するTCPポート。"
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "データコレクタのタイムゾーン。"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "リモートデータベースへの接続に使用するSSL認証局を保持するファイル。これはオプションのパラメーターであり、データベースプロバイダーが--ssl-mode = VERIFY_CAオプションを使用してSSLを開始した場合に必要になる場合があります。"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "リモートデータベースへの接続に使用するSSL証明書を保持しているファイル。"
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "リモートデータベースへの接続に使用するSSLキーを保持しているファイル。"
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "リモートデータベースサーバのホスト名。"
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Data Collectorのホスト名。リモートのPollersが再インデックス作成、リアルタイムグラフ作成などのアクティビティのためにそれに連絡するには、完全修飾ドメイン名である必要があります。"
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "このデータコレクタの最後のデータ収集時間。"
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "このData CollectorがメインのKadupulサイトにチェックインした最後の時間。"
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "このData Collectorが最後に完了した時刻。"
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "このData CollectorがメインのKadupulサイトと完全に同期した最後の時。"
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "リモートデータベースの名前。"
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "生成に使用するData Collectorプロセスの数。"
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "このデータコレクタに関連付けられているデバイスの数。"
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "SNMPの数はこのCollectorと関連付けられます。"
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Data Collectorプロセスごとに使用するSpine Threadsの数。"
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "このデータコレクタに関連付けられているスクリプト呼び出しの数。"
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "このデータコレクタに関連付けられているスクリプトサーバー呼び出しの数。"
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "リモートデータベースへの接続を再試行する回数。"
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "使用中のポーリング同期間隔。この設定は、このポーラーがチェックされ更新される頻度に影響します。"
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "このデータコレクタのプライマリ名。"
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "このデータコレクタに関連付けられている一意のID。"
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "リモートデータベースへの接続に使用するユーザー名。"
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "リモートデータベースへの接続に使用するユーザーパスワード。"
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "タイムゾーン"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "警告: データコレクターホスト名 '%s' の使用は安全ではありません！他のドメインの同等ホストがこのサービスにアクセスするのを防ぐため、完全修飾ドメイン名（FQDN）または IP アドレスのいずれかを使用してください"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "このデータベースホスト名'%s'は既に使用されています。重複しないデータベースホスト名を入力してください。"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "このホスト名'%s'は既に使用されています。重複しないホスト名を入力してください。"
 
 #: rrdcleaner.php
 msgctxt "dropdown action"

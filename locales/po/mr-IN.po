@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Marathi Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Marathi\n"
@@ -114,7 +114,7 @@ msgstr "सर्व घटक"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "कोणतेही"
@@ -131,8 +131,7 @@ msgstr "एकत्रित आलेखाशी संलग्न करा
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "रद्द करा"
 
@@ -141,17 +140,15 @@ msgstr "रद्द करा"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "साफ करा"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "फिल्टर्स साफ करा"
 
@@ -190,8 +187,8 @@ msgstr "खालील एकत्रित आलेख वृक्ष श�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "सुरू ठेवा"
 
@@ -211,8 +208,7 @@ msgstr "एकत्रित आलेखांमधून नवीन एक
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -222,8 +218,8 @@ msgstr "डीफॉल्ट"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "हटवा"
 
@@ -252,8 +248,7 @@ msgstr "एकत्रित आलेखातून विभक्त कर
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "जा"
 
@@ -279,8 +274,7 @@ msgstr "घटक तपशील लपवा"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -392,7 +386,7 @@ msgstr "अहवाल नाव"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "परत जा"
@@ -402,16 +396,15 @@ msgstr "परत जा"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "शोधा"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -782,8 +775,8 @@ msgstr "ईमेल पत्ता"
 msgid "Full Name"
 msgstr "पूर्ण नाव"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "सामान्य"
 
@@ -877,8 +870,7 @@ msgid "Delete Device(s)"
 msgstr "डिव्हाइसेस हटवा"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "वर्णन"
 
@@ -897,7 +889,7 @@ msgid "Device Name"
 msgstr "डिव्हाइस नाव"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "डिव्हाइसेस"
 
@@ -910,7 +902,6 @@ msgid "Discovery Filters"
 msgstr "डिस्कव्हरी फिल्टर्स"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "बंद"
 
@@ -937,7 +928,7 @@ msgstr "स्थान"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "लागू नाही"
 
@@ -957,11 +948,11 @@ msgstr "आढळले नाही"
 msgid "OS"
 msgstr "OS"
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "पोलर्स"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "कायमचे हटवा"
 
@@ -987,9 +978,8 @@ msgstr "टेम्पलेट निवडा"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "स्थिती"
 
@@ -1034,8 +1024,7 @@ msgstr "नियम सेटिंग्ज संपादित करा"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "सक्षम"
 
@@ -1072,19 +1061,19 @@ msgstr "नियम आढळला नाही."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "हा आलेख नियम फॉर्म कालबाह्य झाला आहे. नियम पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d मिनिट"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d मिनिटे"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d सेकंद"
@@ -1137,16 +1126,14 @@ msgid "Data Collector"
 msgstr "डेटा कलेक्टर"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "अक्षम करा"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "अक्षम"
 
@@ -1155,12 +1142,12 @@ msgid "Discover Now"
 msgstr "आता शोधा"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "सक्षम करा"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "निष्क्रिय"
 
@@ -1218,7 +1205,7 @@ msgid "Progress"
 msgstr "प्रगती"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "रीफ्रेश करा"
 
@@ -1226,7 +1213,7 @@ msgstr "रीफ्रेश करा"
 msgid "Run discover in debug mode"
 msgstr "डीबग मोडमध्ये शोध (discover) चालवा"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "सुरू आहे"
 
@@ -1242,7 +1229,7 @@ msgstr "या नेटवर्क शोधाची सद्यस्थि
 msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
 msgstr "हा नेटवर्क शोध श्रेणी फॉर्म कालबाह्य झाला आहे. नेटवर्क पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा."
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "थ्रेड्स"
 
@@ -2101,8 +2088,7 @@ msgid "Move Up"
 msgstr "वर हलवा"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "नाव"
 
@@ -4203,7 +4189,7 @@ msgstr "समक्रमणाचा प्रयत्न करताना 
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "ऑफलाइन ऑपरेशनसाठी डेटा कलेक्टर्स समक्रमित केले"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "डेटा कलेक्टर्स"
 
@@ -6456,7 +6442,7 @@ msgstr "ग्रिड पर्याय"
 msgid "Header Type"
 msgstr "हेडर प्रकार"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "हार्टबीट"
 
@@ -6468,8 +6454,8 @@ msgstr "उंची (--height)"
 msgid "Hex Value"
 msgstr "हेक्स मूल्य"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "होस्टनेम"
 
@@ -6658,7 +6644,7 @@ msgstr "ग्रिडफिट नाही (--no-gridfit)"
 msgid "Not Selected"
 msgstr "निवडलेले नाही"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "नोंदी"
 
@@ -10330,7 +10316,7 @@ msgstr "पॅटर्न"
 msgid "Propagate Change"
 msgstr "बदल प्रसारित करा"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "पुनर्प्राप्त करत आहे"
 
@@ -11499,11 +11485,11 @@ msgstr "बंद करा"
 msgid "Compact Mode"
 msgstr "संक्षिप्त मोड"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "कनेक्शन अयशस्वी"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "कनेक्शन यशस्वी"
 
@@ -11648,7 +11634,7 @@ msgstr "प्रति RRA काढलेले स्पाइक्स"
 msgid "Light Color Mode"
 msgstr "प्रकाश रंग मोड"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "लॉग्स"
 
@@ -13518,7 +13504,7 @@ msgstr "टेबले"
 msgid "Template Setup"
 msgstr "टेम्पलेट सेटअप"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "कनेक्शन तपासा"
 
@@ -14999,129 +14985,45 @@ msgstr "सत्र कालबाह्य झाल्यामुळे त
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "खाते निलंबनामुळे तुम्हाला Kadupul मधून लॉग आउट केले गेले आहे."
 
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s सूचना प्राप्तकर्ते"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "खालील सूचना प्राप्तकर्ता हटवण्यासाठी 'पुढे जा' वर क्लिक करा"
-msgstr[1] "खालील सूचना प्राप्तकर्ते हटवण्यासाठी 'पुढे जा' वर क्लिक करा"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "या सूचना प्राप्तकर्त्याकडे खालील सूचना वस्तू फॉरवर्ड करणे अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "खालील सूचना प्राप्तकर्ता अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा"
-msgstr[1] "खालील सूचना प्राप्तकर्ते अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "खालील सूचना प्राप्तकर्ता सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा"
-msgstr[1] "खालील सूचना प्राप्तकर्ते सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "या सूचना प्राप्तकर्त्याकडे खालील सूचना वस्तू फॉरवर्ड करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "सूचना वस्तू अक्षम करा"
-
-#: managers.php
-msgid "Id"
-msgstr "आयडी"
-
-#: managers.php
-msgid "Kind"
-msgstr "प्रकार"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
-#: managers.php
-msgid "Monitored"
-msgstr "निरीक्षण केलेले"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "कोणत्याही SNMP सूचना लॉग नोंदी नाहीत"
 
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "कोणतेही SNMP सूचना प्राप्तकर्ते नाहीत"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "कोणत्याही SNMP सूचना नाहीत"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "सूचना"
 
-#: managers.php
-msgid "Notifications"
-msgstr "सूचना"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "सूचना लॉग साफ करा"
 
-#: managers.php
-msgid "Receivers"
-msgstr "प्राप्तकर्ते"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP सूचना प्राप्तकर्ता [संपादन: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP सूचना रिसीव्हर [नवीन]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "SNMP सूचना रिसीव्हर्स"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "तीव्रता"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "तीव्रता स्तर"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "हा SNMP सूचना प्राप्तकर्ता फॉर्म कालबाह्य झाला आहे. प्राप्तकर्ता पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा."
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "वेळ"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "तुम्ही किमान एक सूचना ऑब्जेक्ट निवडणे आवश्यक आहे."
 
 #: package_import.php
 msgid "Automatically Trust Signer"
@@ -15515,348 +15417,6 @@ msgstr "चेतावणी: मुख्य Kadupul डेटाबेस %s 
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "चेतावणी: पोलर Boost ओव्हररन आढळला, संभाव्य Boost पोलर क्रॅश"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "सरासरी/कमाल"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "आकडेवारी साफ करा"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "डेटा कलेक्टरसाठी आकडेवारी साफ करा"
-msgstr[1] "डेटा कलेक्टर्ससाठी आकडेवारी साफ करा"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "डेटा कलेक्टरसाठी डेटा कलेक्टर आकडेवारी साफ करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "डेटा कलेक्टर्ससाठी डेटा कलेक्टर आकडेवारी साफ करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "ऑफलाइन ऑपरेशनसाठी रिमोट डेटा कलेक्टर समक्रमित करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "ऑफलाइन ऑपरेशनसाठी रिमोट डेटा कलेक्टर्स समक्रमित करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "खालील डेटा कलेक्टर हटवण्यासाठी 'पुढे जा' वर क्लिक करा. लक्षात घ्या, सर्व डिव्हाइसेस या डेटा कलेक्टरपासून विभक्त केली जातील आणि मुख्य Kadupul डेटा कलेक्टरशी पुन्हा मॅप केली जातील."
-msgstr[1] "खालील सर्व डेटा कलेक्टर्स हटवण्यासाठी 'पुढे जा' वर क्लिक करा. लक्षात घ्या, सर्व डिव्हाइसेस या डेटा कलेक्टर्सपासून विभक्त केली जातील आणि मुख्य Kadupul डेटा कलेक्टरशी पुन्हा मॅप केली जातील."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "खालील डेटा कलेक्टर अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील डेटा कलेक्टर्स अक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "खालील डेटा कलेक्टर सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील डेटा कलेक्टर्स सक्षम करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "संकलन सेटिंग्ज"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "कलेक्टरचे नाव"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "कलेक्टर्स"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "डेटा कलेक्टर होस्टनेम"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "डेटा कलेक्टर माहिती"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "डेटा कलेक्टर आकडेवारी साफ केली."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "डेटा कलेक्टर हटवा"
-msgstr[1] "डेटा कलेक्टर्स हटवा"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "डेटा कलेक्टर अक्षम करा"
-msgstr[1] "डेटा कलेक्टर्स अक्षम करा"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "डेटा कलेक्टर सक्षम करा"
-msgstr[1] "डेटा कलेक्टर्स सक्षम करा"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "पूर्ण सिंक"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "जर रिमोट डेटाबेस कनेक्ट करण्यासाठी SSL वापरत असेल, तर खालील चेकबॉक्स निवडा."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "शेवटचे पूर्ण झालेले"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "शेवटचे सिंक"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "शेवटचे अद्यतन"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "नवीन डेटा कलेक्टर"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "नवीन/निष्क्रिय"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "कोणतेही डेटा कलेक्टर्स सापडले नाहीत"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "या डेटा कलेक्टर डेटाबेससाठी टिपा."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "पोलिंग वेळ"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "प्रक्रिया/थ्रेड्स"
-
-#: pollers.php
-msgid "Processes"
-msgstr "प्रक्रिया"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "रिमोट डेटा कलेक्टर्सना मुख्य डेटा कलेक्टरशी संवाद साधता आला पाहिजे आणि मुख्य डेटा कलेक्टरला रिमोट डेटा कलेक्टर्सशी संवाद साधता आला पाहिजे. मुख्य डेटा कलेक्टर या रिमोट डेटा कलेक्टरशी संवाद साधू शकतो याची खात्री करण्यासाठी हे बटण वापरा."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "रिमोट डेटाबेस कनेक्शन"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "रिमोट डेटाबेस नाव"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "रिमोट डेटाबेस पासवर्ड"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "रिमोट डेटाबेस पोर्ट"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "रिमोट डेटाबेस पुनर्प्रयत्न"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "रिमोट डेटाबेस SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "रिमोट डेटाबेस SSL ऑथॉरिटी"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "रिमोट डेटाबेस SSL प्रमाणपत्र"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "रिमोट डेटाबेस SSL की"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "रिमोट डेटाबेस वापरकर्ता"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Gets"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "स्क्रिप्ट्स"
-
-#: pollers.php
-msgid "Servers"
-msgstr "सर्व्हर्स"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "साइट [संपादन: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "साइट [नवीन]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "सिंक अंतर"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "डेटाबेस कनेक्शन तपासा"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "या डेटा कलेक्टरसाठी सरासरी आणि कमाल कलेक्टर वेळा."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "डेटा कलेक्टर जेथे चालत आहे ते होस्टनाव."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "या डेटा कलेक्टरचे नाव."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "या डेटा कलेक्टरसाठी पोलर प्रक्रिया आणि थ्रेड्सची संख्या."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "या डेटा कलेक्टरची स्थिती."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याचे TCP पोर्ट."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "डेटा कलेक्टरसाठी टाइमझोन."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याची SSL प्रमाणपत्र ऑथॉरिटी असलेली फाइल. डेटाबेस प्रदात्याने --ssl-mode=VERIFY_CA पर्याय वापरून SSL सुरू केले असल्यास त्यांच्याद्वारे आवश्यक असू शकणारा हा एक पर्यायी पॅरामीटर आहे."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याचे SSL प्रमाणपत्र असलेली फाइल."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याची SSL की असलेली फाइल."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "रिमोट डेटाबेस सर्व्हरसाठी होस्टनाव."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "डेटा कलेक्टरसाठी होस्टनाव. री-इंडेक्सिंग, रिअल-टाइम ग्राफिंग इत्यादी क्रियाकलापांसाठी रिमोट पोलर्सना संपर्क साधता यावा म्हणून ते Fully Qualified Domain नाव असणे आवश्यक असू शकते."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "या डेटा कलेक्टरसाठी शेवटची डेटा संकलन वेळ."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "या डेटा कलेक्टरने मुख्य Kadupul साइटसह शेवटचे चेक-इन केलेली वेळ."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "हा डेटा कलेक्टर शेवटचा पूर्ण झाल्याची वेळ."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "हा डेटा कलेक्टर मुख्य Kadupul साइटशी शेवटचा पूर्ण सिंक झाल्याची वेळ."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "रिमोट डेटाबेसचे नाव."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "सुरू करण्यासाठी वापरण्याच्या डेटा कलेक्टर प्रक्रियांची संख्या."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "या डेटा कलेक्टरशी संबंधित डिव्हाइसची संख्या."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "या कलेक्टरशी संबंधित SNMP gets ची संख्या."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "प्रति डेटा कलेक्टर प्रक्रिया वापरण्याच्या Spine थ्रेड्सची संख्या."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "या डेटा कलेक्टरशी संबंधित स्क्रिप्ट कॉल्सची संख्या."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "या डेटा कलेक्टरशी संबंधित स्क्रिप्ट सर्व्हर कॉल्सची संख्या."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी पुन्हा प्रयत्न करण्याची संख्या."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "वापरात असलेले पोलिंग सिंक अंतर. हा पोलर किती वेळा तपासला आणि अद्यतनित केला जातो यावर या सेटिंगचा परिणाम होईल."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "या डेटा कलेक्टरसाठी प्राथमिक नाव."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "या डेटा कलेक्टरशी संबंधित अद्वितीय आयडी."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याचे वापरकर्तानाव."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याचा वापरकर्ता पासवर्ड."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "टाइमझोन"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "चेतावणी: डेटा कलेक्टर होस्टनाव '%s' चा वापर असुरक्षित आहे! इतर डोमेनमधील समतुल्य होस्टना या सेवेत प्रवेश करण्यापासून रोखण्यासाठी एकतर पूर्णपणे पात्र डोमेन नाव (FQDN) किंवा IP पत्ता वापरा"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "तुम्ही हा डेटाबेस होस्टनाव '%s' आधीच वापरला आहे. कृपया डुप्लिकेट नसलेला डेटाबेस होस्टनाव प्रविष्ट करा."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "तुम्ही हा होस्टनाव '%s' आधीच वापरला आहे. कृपया डुप्लिकेट नसलेला होस्टनाव प्रविष्ट करा."
 
 #: rrdcleaner.php
 msgctxt "dropdown action"

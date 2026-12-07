@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Spanish (Mexico) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2026-11-23 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Spanish (Mexico)\n"
@@ -114,7 +114,7 @@ msgstr "Todos los items"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Cualquiera"
@@ -131,8 +131,7 @@ msgstr "Asociar con Agregaciones"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -141,17 +140,15 @@ msgstr "Cancelar"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Restablecer"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Restablecer filtros"
 
@@ -190,8 +187,8 @@ msgstr "Haga click en 'Continuar' para colocar el/los siguiente(s) gráfico(s) A
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Continuar"
 
@@ -211,8 +208,7 @@ msgstr "Crear nuevo Agregado desde Agregados"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -222,8 +218,8 @@ msgstr "Predeterminado"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -252,8 +248,7 @@ msgstr "Desasociar con Agregados"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Ir"
 
@@ -279,8 +274,7 @@ msgstr "Ocultar Detalles de item"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -392,7 +386,7 @@ msgstr "Nombre de Reporte"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Regresar"
@@ -402,16 +396,15 @@ msgstr "Regresar"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Buscar"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -782,8 +775,8 @@ msgstr "Direcciones de correo"
 msgid "Full Name"
 msgstr "Nombre completo"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "General"
 
@@ -877,8 +870,7 @@ msgid "Delete Device(s)"
 msgstr "Eliminar Dispositivo(s)"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Descripción"
 
@@ -897,7 +889,7 @@ msgid "Device Name"
 msgstr "Nombre de dispositivo"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Dispositivos"
 
@@ -910,7 +902,6 @@ msgid "Discovery Filters"
 msgstr "Filtros de descubrimiento"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "Caído"
 
@@ -937,7 +928,7 @@ msgstr "Ubicación"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "n/d"
 
@@ -957,11 +948,11 @@ msgstr "No detectado"
 msgid "OS"
 msgstr "SO"
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "Sondas"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "Purgar"
 
@@ -987,9 +978,8 @@ msgstr "Seleccionar Plantilla"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Estado"
 
@@ -1034,8 +1024,7 @@ msgstr "Editar configuración de regla"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Habilitado"
 
@@ -1072,19 +1061,19 @@ msgstr "Regla no encontrada."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Este formulario de regla de gráfico ha expirado. Abra la regla nuevamente y utilice su formulario actual."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d Minuto"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minutos"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Segundos"
@@ -1137,16 +1126,14 @@ msgid "Data Collector"
 msgstr "Recolector de datos"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Deshabilitar"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Deshabilitado"
 
@@ -1155,12 +1142,12 @@ msgid "Discover Now"
 msgstr "Ejecutar ahora"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Habilitar"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "Ocioso"
 
@@ -1218,7 +1205,7 @@ msgid "Progress"
 msgstr "Progreso"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -1226,7 +1213,7 @@ msgstr "Actualizar"
 msgid "Run discover in debug mode"
 msgstr "Ejecutar Discovery en modo de depuración"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "Ejecutando"
 
@@ -1242,7 +1229,7 @@ msgstr "El estado actual de este descubrimiento de redes"
 msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
 msgstr "Este formulario de rango de descubrimiento de red ha expirado. Abra la red nuevamente y utilice su formulario actual."
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "Procesos simultáneos"
 
@@ -2101,8 +2088,7 @@ msgid "Move Up"
 msgstr "Mover hacia arriba"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Nombre"
 
@@ -4203,7 +4189,7 @@ msgstr "Recolector(es) de datos no encontrados al intentar sincronizarción"
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Recolector(es) de datos sincronizados para operación fuera de línea"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Recolectores de datos"
 
@@ -6456,7 +6442,7 @@ msgstr "Opciones de cuadrícula"
 msgid "Header Type"
 msgstr "Tipo de encabezado"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Señal de vida"
 
@@ -6468,8 +6454,8 @@ msgstr "Altura (--height)"
 msgid "Hex Value"
 msgstr "Valor Hex"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Nombre de equipo"
 
@@ -6658,7 +6644,7 @@ msgstr "No hay Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "No seleccionado"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Notas"
 
@@ -10330,7 +10316,7 @@ msgstr "Patrón"
 msgid "Propagate Change"
 msgstr "Propagar cambio"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Recuperando"
 
@@ -11499,11 +11485,11 @@ msgstr "Cerrar"
 msgid "Compact Mode"
 msgstr "Modo Compacto"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Conexión fallida"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Conexión local exitosa"
 
@@ -11648,7 +11634,7 @@ msgstr "Kills por RRA"
 msgid "Light Color Mode"
 msgstr "Modo de lista"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Logs"
 
@@ -13518,7 +13504,7 @@ msgstr "Tablas"
 msgid "Template Setup"
 msgstr "Configuración de Plantillas"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Probar la conexión"
 
@@ -14999,129 +14985,45 @@ msgstr "Se ha cerrado su sesión en Kadupul debido a que expiró el tiempo de es
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Se ha cerrado su sesión en Kadupul debido a la suspensión de la cuenta."
 
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Receptores de notificaciones"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Haga clic en 'Continuar' para eliminar el siguiente receptor de notificaciones"
-msgstr[1] "Haga clic en 'Continuar' para eliminar los siguientes receptores de notificaciones"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Haga click en 'Continuar' para deshabilitar el reenvio de los siguientes objetos de notificación a este receptor de notificaciones."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Haga clic en 'Continuar' para deshabilitar el siguiente receptor de notificaciones"
-msgstr[1] "Haga clic en 'Continuar' para deshabilitar los siguientes receptores de notificaciones"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Haga clic en 'Continuar' para habilitar el siguiente receptor de notificaciones"
-msgstr[1] "Haga clic en 'Continuar' para habilitar los siguientes receptores de notificaciones"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Haga click en 'Continuar' para reenviar los siguientes objetos de notificación a este receptor de notificaciones."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Desactivar notificaciones de objectos"
-
-#: managers.php
-msgid "Id"
-msgstr "ID"
-
-#: managers.php
-msgid "Kind"
-msgstr "Tipo"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-acceso"
 
-#: managers.php
-msgid "Monitored"
-msgstr "Monitoreado"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "No hay entradas de log de notificaciones SNMP"
 
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "No hay Receptores de notificaciones SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "No hay notificaciones SNMP"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "Notificación"
 
-#: managers.php
-msgid "Notifications"
-msgstr "Notificaciones"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "Pugar log de notificaciones"
 
-#: managers.php
-msgid "Receivers"
-msgstr "Receptores"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Receptor de notificaciones SNMP [editar: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Receptor de notificaciones SNMP [nuevo]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "Receptores de notificaciones SNMP"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "Severidad"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "Nivel de severidad"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Este formulario de receptor de notificaciones SNMP ha expirado. Abra el receptor nuevamente y utilice su formulario actual."
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "Tiempo"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Debes seleccionar al menos un objecto de notificación."
 
 #: package_import.php
 msgid "Automatically Trust Signer"
@@ -15515,348 +15417,6 @@ msgstr "ADVERTENCIA: La base de datos principal de Kadupul %s está fuera de lí
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "ADVERTENCIA: Se detectó desbordamiento de impulso de poller, posible bloqueo de Boost Poller"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Prom/Max"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Borrar estadísticas"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Limpiar estadísticas del recolector de datos"
-msgstr[1] "Limpiar estadísticas de los recolectores de datos"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Haga clic en 'Continuar' para limpiar las estadísticas del recolector de datos."
-msgstr[1] "Haga clic en 'Continuar' para limpiar las estadísticas de los recolectores de datos."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Haga clic en 'Continuar' para sincronizar el recolector de datos remoto para operar sin conexión."
-msgstr[1] "Haga clic en 'Continuar' para sincronizar los recolectores de datos remotos para operar sin conexión."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Haga clic en 'Continuar' para eliminar el siguiente recolector de datos. Nota: todos los dispositivos se desasociarán de este recolector de datos y se reasignarán al recolector de datos principal de Kadupul."
-msgstr[1] "Haga clic en 'Continuar' para eliminar todos los siguientes recolectores de datos. Nota: todos los dispositivos se desasociarán de estos recolectores de datos y se reasignarán al recolector de datos principal de Kadupul."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Haga clic en 'Continuar' para deshabilitar el siguiente recolector de datos."
-msgstr[1] "Haga clic en 'Continuar' para deshabilitar los siguientes recolectores de datos."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Haga clic en 'Continuar' para habilitar el siguiente recolector de datos."
-msgstr[1] "Haga clic en 'Continuar' para habilitar los siguientes recolectores de datos."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Configuración de recolección"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Nombre de la Sonda"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Recolectores de datos"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Nombre de equipo del Recolectores de datos"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Información de la Sonda"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Estadísticas del recopilador de datos borradas."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Eliminar recolector de datos"
-msgstr[1] "Eliminar recolectores de datos"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Deshabilitar recolector de datos"
-msgstr[1] "Deshabilitar recolectores de datos"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Habilitar recolector de datos"
-msgstr[1] "Habilitar recolectores de datos"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Sincronización completa"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Si la base de datos remota usa SSL para conectar, activa esta casilla debajo."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Finalizado"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Última sincronización"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Ultima actualización"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Nueva Sonda"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Nuevo/Ocioso"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "No se encontraron Recolectores de datos"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Notas para esta base de datos del Recolectores de datos."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Tiempo de Sondeo"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc/Subproc"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Procesos"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Los Recolectores de datos remotos deben poder comunicarse con el colector de datos principal y viceversa. Utilice este botón para verificar que el recolector de datos principal pueda comunicarse con este recolector de datos remoto."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Conexión de base de datos remota"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Nombre de la base de datos remota"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Contraseña de la base de datos remota"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Puerto de la base de datos remota"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Reintentos de base de datos remota"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL base de datos remota"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "SSL base de datos remota"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "SSL base de datos remota"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "SSL base de datos remota"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Usuario de la base de datos remota"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP Gets"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Scripts"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Servidores"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Sitio [editar: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Sitio [Nuevo]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Intervalo de envío"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Probar la conexión a la base de datos"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Tiempo promedio y máximo de recolección para este Recolector de Datos."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "El nombre de equipo donde la Sonda está ejecutándose."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "El nombre para esta Sonda."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Número de procesos y subprocesos de sondeo para este recolector de datos."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "El estado de esta Sonda."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "El puerto TCP para conectarse a la base de datos remota."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "La Zona horaria para el Recolector de Datos."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "El archivo que contiene la autoridad de certificación SSL que se utilizará para conectarse a la base de datos remota. Este es un parámetro opcional que puede ser requerido por el proveedor de la base de datos si ha iniciado SSL usando la opción --ssl-mode = VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "El archivo que contiene el certificado SSL que se usará para conectarse a la base de datos remota."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "El archivo que contiene la clave SSL que se usará para conectarse a la base de datos remota."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "El nombre de equipo para el servidor de la base de datos remota."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "El nombre de equipo para el Recolector de datos. Podría ser un nombre de dominio FQDN para que las Sondas remotas se conecten para actividades como re-indexación, gráficos en tiempo real, etc."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Ultima duración de recolección de datos para este Recolector de datos."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "La última vez que este recolector de datos se reportó con el sitio principal de Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "La última vez que este Recolector de datos completó."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "La última vez que este recolector de datos se sincronizó por completo con el sitio principal de Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "El nombre de la base de datos remota."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Número de procesos de Recolector de datos que se utilizarán."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "El número de dispositivos asociados con esta Sonda."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "La cantidad de gets SNMP asociados con este Recolector."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "El número de subprocesos de Spine a usar por proceso de Recolector de datos."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "La cantidad de llamadas de script asociadas con este Recolector de datos."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "La cantidad de llamadas al servidor de script asociadas con este Recolector de datos."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "El número de veces que se reintentará la conexión a la base de datos remota."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "El intervalo de sincronización de sondeo en uso. Esta configuración afectará la frecuencia con la que se verifica y actualiza este sondeador."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "El nombre principal para esta Sonda."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "El ID único asociado con esta Sonda."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "El nombre de usuario para conectarse a la base de datos remota."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "El contraseña del usuario para conectarse a la base de datos remota."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Zona horaria"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "ADVERTENCIA: ¡El uso del nombre de host del recopilador de datos '%s' es inseguro! Utilice un nombre de dominio completo (FQDN) o una dirección IP para evitar que hosts equivalentes de otros dominios accedan a este servicio"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Ya utilizó este nombre de host de base de datos '%s'. Ingrese un nombre de host de base de datos que no esté duplicado."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Ya usó este nombre de host '%s'. Ingrese un nombre de host no duplicado."
 
 #: rrdcleaner.php
 msgctxt "dropdown action"

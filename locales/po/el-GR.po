@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -115,7 +115,7 @@ msgstr "Όλα τα Είδη"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Οποιοδήποτε"
@@ -132,8 +132,7 @@ msgstr "Συνεργάστηκε με το Σύνολο"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -142,17 +141,15 @@ msgstr "Ακύρωση"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
@@ -191,8 +188,8 @@ msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Συνέχεια"
 
@@ -212,8 +209,7 @@ msgstr "Δημιουργία νέου συνόλου από αδρανή"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -223,8 +219,8 @@ msgstr "Προεπιλογή"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -253,8 +249,7 @@ msgstr "Διαχωρίστε το με το Σύνολο"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
 
@@ -280,8 +275,7 @@ msgstr "Απόκρυψη λεπτομερειών στοιχείου"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -393,7 +387,7 @@ msgstr "Όνομα αναφοράς"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Επιστροφή"
@@ -403,16 +397,15 @@ msgstr "Επιστροφή"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -783,8 +776,8 @@ msgstr "Διεύθυνση Email"
 msgid "Full Name"
 msgstr "Ονοματεπώνυμο"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Γενικά"
 
@@ -878,8 +871,7 @@ msgid "Delete Device(s)"
 msgstr "Διαγραφή συσκευών"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Περιγραφή"
 
@@ -898,7 +890,7 @@ msgid "Device Name"
 msgstr "Όνομα συσκευής"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Τύπος Συσκευής"
 
@@ -911,7 +903,6 @@ msgid "Discovery Filters"
 msgstr "Φίλτρα Ανακάλυψης"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "Πεσμένος"
 
@@ -938,7 +929,7 @@ msgstr "Τοποθεσία"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Μη Διαθέσιμο"
 
@@ -958,11 +949,11 @@ msgstr "Δεν εντοπίστηκε"
 msgid "OS"
 msgstr "OS"
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "Συλλέκτες"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "Διαγραφή"
 
@@ -988,9 +979,8 @@ msgstr "Επιλογή Πρότυπου"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -1035,8 +1025,7 @@ msgstr "Επεξεργασία ρυθμίσεων κανόνα"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Ενεργοποιημένο"
 
@@ -1073,19 +1062,19 @@ msgstr "Ο κανόνας δεν βρέθηκε."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Αυτή η φόρμα κανόνα γραφήματος έχει λήξει. Ανοίξτε ξανά τον κανόνα και χρησιμοποιήστε την τρέχουσα φόρμα του."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d λεπτά"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d λεπτά"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d δευτερόλεπτα"
@@ -1138,16 +1127,14 @@ msgid "Data Collector"
 msgstr "Συλλέκτης δεδομένων"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Απενεργοποίηση"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
@@ -1156,12 +1143,12 @@ msgid "Discover Now"
 msgstr "Ανακαλύψτε τώρα"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Ενεργοποίηση"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "Σε αδράνεια"
 
@@ -1219,7 +1206,7 @@ msgid "Progress"
 msgstr "Εξέλιξη"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "Ανανέωση"
 
@@ -1227,7 +1214,7 @@ msgstr "Ανανέωση"
 msgid "Run discover in debug mode"
 msgstr "Εκτελέστε εντοπισμό στη λειτουργία εντοπισμού σφαλμάτων"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "Τρέχουσες"
 
@@ -1243,7 +1230,7 @@ msgstr "Η τρέχουσα κατάσταση αυτής της ανακάλυ�
 msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
 msgstr "Αυτή η φόρμα εύρους ανακάλυψης δικτύου έχει λήξει. Ανοίξτε ξανά το δίκτυο και χρησιμοποιήστε την τρέχουσα φόρμα του."
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "Θέματα"
 
@@ -2102,8 +2089,7 @@ msgid "Move Up"
 msgstr "Προς τα πάνω"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Όνομα"
 
@@ -4204,7 +4190,7 @@ msgstr "Οι συλλέκτες δεδομένων δεν βρέθηκαν κα�
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "Συλλέκτες δεδομένων συγχρονισμένοι για λειτουργία εκτός σύνδεσης"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Συλλέκτες δεδομένων"
 
@@ -6457,7 +6443,7 @@ msgstr "Επιλογές Πλέγματος"
 msgid "Header Type"
 msgstr "Τύπος Κεφαλίδας"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -6469,8 +6455,8 @@ msgstr "Ύψος (--height)"
 msgid "Hex Value"
 msgstr "Δεκαεξαδική Τιμή"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Νέο όνομα φιλοξενίας"
 
@@ -6659,7 +6645,7 @@ msgstr "Όχι Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Μή επιλεγμένα"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Σημειώσεις"
 
@@ -10331,7 +10317,7 @@ msgstr "Σχέδιο"
 msgid "Propagate Change"
 msgstr "Διάφορα Αλλαγή"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "αναληπτικό"
 
@@ -11500,11 +11486,11 @@ msgstr "Κλείσιμο"
 msgid "Compact Mode"
 msgstr "Λειτουργία ζουμ"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Η σύνδεση απέτυχε"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Λειτουργία επιτυχής"
 
@@ -11649,7 +11635,7 @@ msgstr "Σκοτώνει ανά RRA"
 msgid "Light Color Mode"
 msgstr "Λειτουργία ανοιχτών χρωμάτων"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Αρχεία καταγραφής"
 
@@ -13519,7 +13505,7 @@ msgstr "Πίνακες"
 msgid "Template Setup"
 msgstr "Ρύθμιση προτύπου"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Δοκιμή Σύνδεσης"
 
@@ -15000,129 +14986,45 @@ msgstr "Έχετε αποσυνδεθεί από το Kadupul εξαιτίας �
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "Έχετε αποσυνδεθεί από το Kadupul λόγω αναστολής του λογαριασμού."
 
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s Δέκτες ειδοποίησης"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τον ακόλουθο δέκτη ειδοποίησης"
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τον ακόλουθο παραλήπτη ειδοποιήσεων"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε την προώθηση των ακόλουθων αντικειμένων ειδοποίησης σε αυτόν τον δέκτη ειδοποιήσεων."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε τον ακόλουθο δέκτη ειδοποίησης"
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε τον ακόλουθο παραλήπτη ειδοποιήσεων"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να ενεργοποιήσετε τον ακόλουθο δέκτη ειδοποίησης"
-msgstr[1] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να ενεργοποιήσετε τον παρακάτω Δέκτη ειδοποίησης"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να προωθήσετε τα παρακάτω αντικείμενα ειδοποίησης σε αυτόν τον δέκτη ειδοποιήσεων."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Απενεργοποίηση αντικειμένων ειδοποίησης"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Είδος"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
-#: managers.php
-msgid "Monitored"
-msgstr "Παρακολούθησα"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Δεν υπάρχουν καταχωρήσεις καταγραφής ειδοποιήσεων SNMP"
 
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Δεν υπάρχουν δέκτες ειδοποίησης SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Δεν υπάρχουν ειδοποιήσεις SNMP"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "Ειδοποίηση"
 
-#: managers.php
-msgid "Notifications"
-msgstr "Ειδοποιήσεις"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "Έγγραφο ειδοποίησης καθαρισμού"
 
-#: managers.php
-msgid "Receivers"
-msgstr "Παραλήπτες"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Δέκτης ειδοποιήσεων SNMP [επεξεργασία: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Δέκτης ειδοποιήσεων SNMP [νέος]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "Δέκτες ειδοποίησης SNMP"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "Σοβαρότητα"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "Επίπεδο σοβαρότητας"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Αυτή η φόρμα δέκτη ειδοποιήσεων SNMP έχει λήξει. Ανοίξτε ξανά τον δέκτη και χρησιμοποιήστε την τρέχουσα φόρμα του."
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "Ώρα"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbinds"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Πρέπει να επιλέξετε τουλάχιστον ένα αντικείμενο ειδοποίησης."
 
 #: package_import.php
 msgid "Automatically Trust Signer"
@@ -15516,348 +15418,6 @@ msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Η κύρια βάση δεδομένων τ
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Εντοπίστηκε υπέρβαση του Poller Boost, πιθανή κατάρρευση του Boost Poller"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Μέση / Μέγ"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Σαφή στατιστικά στοιχεία"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Εκκαθάριση στατιστικών για τον συλλέκτη δεδομένων"
-msgstr[1] "Εκκαθάριση στατιστικών για τους συλλέκτες δεδομένων"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Κάντε κλικ στο 'Συνέχεια' για να εκκαθαρίσετε τα στατιστικά συλλέκτη δεδομένων για τον συλλέκτη δεδομένων."
-msgstr[1] "Κάντε κλικ στο 'Συνέχεια' για να εκκαθαρίσετε τα στατιστικά συλλέκτη δεδομένων για τους συλλέκτες δεδομένων."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να συγχρονίσετε τον συλλέκτη απομακρυσμένων δεδομένων για λειτουργία εκτός σύνδεσης."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να συγχρονίσετε τους συλλέκτες απομακρυσμένων δεδομένων για λειτουργία εκτός σύνδεσης."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τον ακόλουθο συλλέκτη δεδομένων. Σημειώστε ότι όλες οι συσκευές θα διαχωριστούν από αυτόν τον συλλέκτη δεδομένων και θα αντιστοιχιστούν ξανά στον συλλέκτη δεδομένων Main Kadupul Data Collector."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε όλους τους ακόλουθους συλλέκτες δεδομένων. Σημειώστε ότι όλες οι συσκευές θα διαχωριστούν από αυτούς τους Συλλέκτες Δεδομένων και θα αντιστοιχιστούν πίσω στον συλλέκτη δεδομένων Κύρια κάκεια."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε τον ακόλουθο συλλέκτη δεδομένων."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε τους ακόλουθους συλλέκτες δεδομένων."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να ενεργοποιήσετε τον ακόλουθο συλλέκτη δεδομένων."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να ενεργοποιήσετε τους ακόλουθους συλλέκτες δεδομένων."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Ρυθμίσεις συλλογής"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Όνομα συλλέκτη"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Συλλέκτες"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Όνομα κεντρικού υπολογιστή συλλογής δεδομένων"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Πληροφορίες συλλέκτη δεδομένων"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Τα στατιστικά στοιχεία του συλλέκτη δεδομένων εκκαθαρίστηκαν."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Διαγραφή συλλογής δεδομένων"
-msgstr[1] "Διαγραφή συλλεκτών δεδομένων"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Απενεργοποίηση συλλογής δεδομένων"
-msgstr[1] "Απενεργοποιήστε τους συλλέκτες δεδομένων"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Ενεργοποίηση συλλογής δεδομένων"
-msgstr[1] "Ενεργοποίηση συλλεκτών δεδομένων"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Πλήρης συγχρονισμός"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Εάν η απομακρυσμένη βάση δεδομένων χρησιμοποιεί σύνδεση SSL, ελέγξτε το παρακάτω πλαίσιο ελέγχου."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Το τελευταίο τερμάτισε"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Τελευταίος συγχρονισμός"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Τελευταία Ενημέρωση"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Νέος συλλέκτης δεδομένων"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Νέα / Αναμονή"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Δεν βρέθηκαν συλλέκτες δεδομένων"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Σημειώσεις για αυτή τη βάση δεδομένων συλλογής δεδομένων."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Χρόνος συλλογής"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Proc / Νήματα"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Διαδικασίες"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Οι απομακρυσμένοι συλλέκτες δεδομένων πρέπει να είναι σε θέση να επικοινωνούν με τον κεντρικό συλλέκτη δεδομένων και αντιστρόφως. Χρησιμοποιήστε αυτό το κουμπί για να επαληθεύσετε ότι ο Κύριος Συλλέκτης Δεδομένων μπορεί να επικοινωνήσει με αυτόν τον Απομακρυσμένο Συλλέκτη Δεδομένων."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Απομακρυσμένη σύνδεση βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Όνομα απομακρυσμένης βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Απομακρυσμένος κωδικός βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Απομακρυσμένη θύρα δεδομένων"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Επαναλήψεις απομακρυσμένης βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Απομακρυσμένη βάση δεδομένων SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Αρχή SSL απομακρυσμένης βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Πιστοποιητικό απομακρυσμένης βάσης SSL"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Κλειδί SSL απομακρυσμένης βάσης δεδομένων"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Χρήστη απομακρυσμένης βάσης δεδομένων"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "Το SNMP παίρνει"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "χειρόγραφα"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Διακομιστές"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Τοποθεσία [επεξεργασία: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Ιστοσελίδα [νέο]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Σύστημα συγχρονισμού"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Δοκιμή σύνδεσης βάσης δεδομένων"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Το χρονικό διάστημα μέσου και μέγιστου συλλέκτη για αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Το όνομα κεντρικού υπολογιστή όπου εκτελείται ο συλλέκτης δεδομένων."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Το όνομα αυτού του συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Ο αριθμός των πολλών διεργασιών και των νημάτων για αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Η κατάσταση αυτού του συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Η θύρα TCP που θα χρησιμοποιηθεί για τη σύνδεση με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Η ζώνη ώρας για τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Το αρχείο που διαθέτει την αρχή έκδοσης πιστοποιητικών SSL για χρήση στη σύνδεση απομακρυσμένης βάσης δεδομένων. Αυτή είναι μια προαιρετική παράμετρος που μπορεί να απαιτείται από τον πάροχο βάσης δεδομένων εάν έχουν ξεκινήσει SSL χρησιμοποιώντας την επιλογή --ssl-mode = VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Το αρχείο που περιέχει το πιστοποιητικό SSL που θα χρησιμοποιηθεί για τη σύνδεση με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Το αρχείο που περιέχει το κλειδί SSL για να συνδεθεί με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Το όνομα κεντρικού υπολογιστή για τον απομακρυσμένο διακομιστή βάσης δεδομένων."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Το όνομα κεντρικού υπολογιστή για το Data Collector. Μπορεί να πρέπει να είναι ένα πλήρες όνομα τομέα για τους απομακρυσμένους Pollers για να επικοινωνήσει μαζί του για δραστηριότητες όπως επανεξέταση, γραφική παράσταση σε πραγματικό χρόνο κ.λπ."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Ο τελευταίος χρόνος συλλογής δεδομένων για αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Την τελευταία φορά που αυτός ο Συλλέκτης Δεδομένων έχει συνδεθεί με τον κύριο ιστότοπο Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Την τελευταία φορά που ο συλλέκτης δεδομένων ολοκληρώθηκε."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Την τελευταία φορά που αυτός ο Συλλέκτης Δεδομένων συντάχθηκε πλήρως με τον κύριο ιστότοπο του Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Το όνομα της απομακρυσμένης βάσης δεδομένων."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Ο αριθμός των διεργασιών συλλογής δεδομένων που χρησιμοποιούνται για την αναπαραγωγή."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Ο αριθμός των Συσκευών που σχετίζονται με αυτόν τον Συλλέκτη Δεδομένων."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Ο αριθμός του SNMP συνδέεται με αυτόν τον συλλέκτη."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Ο αριθμός των νημάτων Spine που χρησιμοποιούνται ανά διεργασία Συλλέκτη Δεδομένων."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Ο αριθμός των κλήσεων δέσμης ενεργειών που σχετίζονται με αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Ο αριθμός των κλήσεων διακομιστή σεναρίου που σχετίζονται με αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Ο αριθμός των επαναλήψεων προσπάθειας σύνδεσης με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Το διάστημα συγχρονισμού που χρησιμοποιείται. Αυτή η ρύθμιση θα επηρεάσει πόσο συχνά ελέγχεται και ενημερώνεται αυτό το poller."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Το πρωτεύον όνομα για αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Το μοναδικό αναγνωριστικό που σχετίζεται με αυτόν τον συλλέκτη δεδομένων."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Το όνομα χρήστη που θα χρησιμοποιηθεί για τη σύνδεση με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Ο κωδικός πρόσβασης χρήστη που χρησιμοποιείται για τη σύνδεση με την απομακρυσμένη βάση δεδομένων."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Ζώνη ώρας"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Η χρήση του ονόματος κεντρικού υπολογιστή συλλέκτη δεδομένων '%s' δεν είναι ασφαλής! Χρησιμοποιήστε είτε ένα πλήρως αναγνωρισμένο όνομα τομέα (FQDN) είτε μια διεύθυνση IP για να αποτρέψετε την πρόσβαση σε αυτή την υπηρεσία από ισοδύναμους κεντρικούς υπολογιστές άλλων τομέων"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Έχετε ήδη χρησιμοποιήσει αυτό το όνομα κεντρικού υπολογιστή βάσης δεδομένων '%s'. Εισαγάγετε ένα μη διπλό όνομα κεντρικού υπολογιστή βάσης δεδομένων."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Έχετε ήδη χρησιμοποιήσει αυτό το όνομα κεντρικού υπολογιστή '%s'. Εισαγάγετε ένα μη διπλό όνομα κεντρικού υπολογιστή."
 
 #: rrdcleaner.php
 msgctxt "dropdown action"

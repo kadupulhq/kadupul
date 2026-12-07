@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Estonian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Estonian\n"
@@ -20,8 +20,8 @@ msgstr ""
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Kustuta"
 
@@ -78,16 +78,15 @@ msgstr "Järgmiste koondgraafikute kustutamiseks klõpsa nuppu 'Jätka'."
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Loobu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Jätka"
 
@@ -106,7 +105,7 @@ msgstr "Allolevate koondgraafikute migreerimiseks mallipõhisele koondgraafikule
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Tagasi"
@@ -313,9 +312,9 @@ msgstr "Sobivad graafikud"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Otsing"
 
@@ -330,10 +329,9 @@ msgstr "Graafikud"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Vaikimisi"
 
@@ -346,17 +344,15 @@ msgstr "Koondgraafiku osa"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Mine"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Määra/värskenda filtreid"
 
@@ -365,17 +361,15 @@ msgstr "Määra/värskenda filtreid"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tühjenda"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Tühjenda filtrid"
 
@@ -386,8 +380,7 @@ msgstr "Graafiku pealkiri"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -431,14 +424,14 @@ msgstr "Koondgraafikud"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Mall"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Mis tahes"
 
@@ -448,8 +441,8 @@ msgstr "Mis tahes"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Puudub"
 
@@ -719,8 +712,8 @@ msgstr "Hoia mind sisselogituna"
 msgid "Login"
 msgstr "Logi sisse"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Üldine"
 
@@ -823,7 +816,6 @@ msgid "Delete Device"
 msgstr "Kustuta seade"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "Maas"
 
@@ -853,7 +845,7 @@ msgstr "Seadmed eemaldati Kadupul'i automaatse avastamise andmebaasist"
 msgid "Click 'Continue' to add the following Discovered device(s)."
 msgstr "Järgmiste avastatud seadmete lisamiseks klõpsa nuppu 'Jätka'."
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "Pollijad"
 
@@ -878,7 +870,7 @@ msgid "Delete Device(s)"
 msgstr "Kustuta seadmed"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Seadmed"
 
@@ -904,8 +896,7 @@ msgid "Contact"
 msgstr "Kontakt"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Kirjeldus"
 
@@ -923,9 +914,8 @@ msgstr "SNMP"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Olek"
 
@@ -961,7 +951,7 @@ msgstr "Ekspordi"
 msgid "Export to a file"
 msgstr "Ekspordi faili"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "Puhasta"
 
@@ -971,7 +961,7 @@ msgstr "Puhasta avastatud seadmed"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1029,8 +1019,7 @@ msgstr "Graafiku tüüp"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Lubatud"
 
@@ -1047,14 +1036,13 @@ msgid "Graph Creation Criteria"
 msgstr "Graafikute loomise kriteeriumid"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Keela"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Luba"
 
@@ -1165,7 +1153,7 @@ msgstr "Edenemine"
 msgid "Up/SNMP Hosts"
 msgstr "Üleval/SNMP-hostid"
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "Lõimed"
 
@@ -1183,17 +1171,16 @@ msgstr "Viimati alustatud"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Keelatud"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "Töötab"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "Jõude"
 
@@ -1207,23 +1194,23 @@ msgid "No Networks Found"
 msgstr "Võrke ei leitud"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "Värskenda"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d sekundit"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minut"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minutit"
@@ -1729,8 +1716,7 @@ msgid "Suggested Values - Graphs"
 msgstr "Soovitatud väärtused - graafikud"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Nimi"
 
@@ -4262,7 +4248,7 @@ msgstr "Hoiatusintsidendid"
 msgid "Data Collection"
 msgstr "Andmekogumine"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Andmekogujad"
 
@@ -5780,7 +5766,7 @@ msgstr "Pollimisintervall"
 msgid "The frequency that data will be collected from the Data Source."
 msgstr "Sagedus, millega andmeallikast andmeid kogutakse."
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Pulss"
 
@@ -6489,8 +6475,8 @@ msgstr "Üldised seadme valikud"
 msgid "Give this host a meaningful description."
 msgstr "Anna sellele hostile tähenduslik kirjeldus."
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Hostinimi"
 
@@ -6590,7 +6576,7 @@ msgstr "Pärast esialgset ebaõnnestumist pingi korduskatsete arv, mida Kadupul 
 msgid "Additional Options"
 msgstr "Lisavalikud"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Märkmed"
 
@@ -9892,7 +9878,7 @@ msgstr "Kirjuta see väärtus üle"
 msgid "Not Up"
 msgstr "Ei tööta"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Taastumas"
 
@@ -11145,7 +11131,7 @@ msgstr "Vali tegevus"
 msgid "Execute Action"
 msgstr "Käivita tegevus"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Logid"
 
@@ -11377,11 +11363,11 @@ msgstr "Põhjus:"
 msgid "Action failed"
 msgstr "Tegevus ebaõnnestus"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Ühendus õnnestus"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Ühendus ebaõnnestus"
 
@@ -12480,7 +12466,7 @@ msgstr "Windowsis pead järgima siinseid juhiseid <a target='_blank' href='https
 msgid "Then run the following within MySQL as an administrator:"
 msgstr "Seejärel käivita MySQL-is administraatorina järgmine:"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Testi ühendust"
 
@@ -14518,129 +14504,45 @@ msgstr "Automaatne väljalogimine"
 msgid "Version %s"
 msgstr "Versioon %s"
 
-#: managers.php
-msgid "Notifications"
-msgstr "Teavitused"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "SNMP teavituste vastuvõtjad"
 
-#: managers.php
-msgid "Receivers"
-msgstr "Vastuvõtjad"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "SNMP teavituste vastuvõtjaid ei ole"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "SNMP teavituste vastuvõtja [muuda: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "SNMP teavituste vastuvõtja [uus]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php
-msgid "Kind"
-msgstr "Liik"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
-#: managers.php
-msgid "Monitored"
-msgstr "Jälgitav"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "SNMP teavitusi ei ole"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "Tõsidus"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "Tühjenda teavituste logi"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "Aeg"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "Teavitus"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Varbind'id"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "Tõsiduse tase"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "SNMP teavituste logikirjeid ei ole"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "See SNMP teavituste vastuvõtja vorm on aegunud. Ava vastuvõtja uuesti ja kasuta selle praegust vormi."
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Järgmise teavituste vastuvõtja kustutamiseks klõpsa 'Jätka'"
-msgstr[1] "Järgmiste teavituste vastuvõtjate kustutamiseks klõpsa 'Jätka'"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Järgmise teavituste vastuvõtja lubamiseks klõpsa 'Jätka'"
-msgstr[1] "Järgmiste teavituste vastuvõtjate lubamiseks klõpsa 'Jätka'"
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Järgmise teavituste vastuvõtja keelamiseks klõpsa 'Jätka'"
-msgstr[1] "Järgmiste teavituste vastuvõtjate keelamiseks klõpsa 'Jätka'"
-
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "%s teavituste vastuvõtjat"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Klõpsa 'Jätka', et edastada järgmised teavitusobjektid sellele teavituste vastuvõtjale."
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Klõpsa 'Jätka', et keelata järgmiste teavitusobjektide edastamine sellele teavituste vastuvõtjale."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Keela teavitusobjektid"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "Pead valima vähemalt ühe teavitusobjekti."
 
 #: package_import.php
 msgid "Key Generation Required to Use Plugin"
@@ -15029,348 +14931,6 @@ msgstr "Kadupuli automatiseerimise aruanne nõuab html-põhist e-posti klienti"
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "HOIATUS: Tuvastati pollija boost'i ületäitumine, võimalik boost-pollija krahh"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Tühjenda statistika"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Täielik sünkroonimine"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Uus/jõude"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Andmekoguja teave"
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Selle andmekoguja peamine nimi."
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Uus andmekoguja"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Andmekoguja hostinimi"
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Selle andmekoguja hostinimi.  See peab võib-olla olema täielikult kvalifitseeritud domeeninimi, et kaugpollijad saaksid sellega ühendust võtta toimingute jaoks nagu uuesti indekseerimine, reaalajas graafikute koostamine jne."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Ajavöönd"
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Andmekoguja ajavöönd."
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Selle andmekoguja andmebaasi märkused."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Kogumisseaded"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Protsessid"
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Käivitatavate andmekoguja protsesside arv."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Iga andmekoguja protsessi kohta kasutatavate Spine'i lõimede arv."
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Sünkroonimisintervall"
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Kasutusel olev pollimise sünkroonimisintervall.  See seade mõjutab, kui sageli seda pollijat kontrollitakse ja uuendatakse."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Kaugandmebaasi ühendus"
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Kaugandmebaasiserveri hostinimi."
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Kaugandmebaasi nimi"
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Kaugandmebaasi nimi."
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Kaugandmebaasi kasutaja"
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Kaugandmebaasiga ühendumiseks kasutatav kasutajanimi."
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Kaugandmebaasi parool"
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Kaugandmebaasiga ühendumiseks kasutatav kasutaja parool."
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Kaugandmebaasi port"
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Kaugandmebaasiga ühendumiseks kasutatav TCP-port."
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Kaugandmebaasi korduskatsed"
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Kaugandmebaasiga ühendumise korduskatsete arv."
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "Kaugandmebaasi SSL"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Kui kaugandmebaas kasutab ühendumiseks SSL-i, märgi allolev ruut."
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Kaugandmebaasi SSL-võti"
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Fail, mis sisaldab kaugandmebaasiga ühendumiseks kasutatavat SSL-võtit."
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Kaugandmebaasi SSL-sertifikaat"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Fail, mis sisaldab kaugandmebaasiga ühendumiseks kasutatavat SSL-sertifikaati."
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Kaugandmebaasi SSL-i sertifitseerimiskeskus"
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Fail, mis sisaldab kaugandmebaasiga ühendumiseks kasutatavat SSL-i sertifitseerimiskeskust.  See on valikuline parameeter, mida andmebaasi pakkuja võib nõuda, kui ta on käivitanud SSL-i valikuga --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "HOIATUS: Andmekoguja hostinime '%s' kasutamine ei ole turvaline!  Kasuta kas täielikult kvalifitseeritud domeeninime või IP-aadressi, et vältida samaväärsete hostide juurdepääsu sellele teenusele teistest domeenidest"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "Oled seda hostinime '%s' juba kasutanud.  Palun sisesta mitteduplitseeruv hostinimi."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "Oled seda andmebaasi hostinime '%s' juba kasutanud.  Palun sisesta mitteduplitseeruv andmebaasi hostinimi."
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "Andmekoguja statistika tühjendati."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Klõpsa 'Jätka', et kustutada järgmine andmekoguja.  Märkus: kõigi seadmete seos selle andmekogujaga katkestatakse ja need seotakse tagasi Kadupuli peamise andmekogujaga."
-msgstr[1] "Klõpsa 'Jätka', et kustutada kõik järgmised andmekogujad.  Märkus: kõigi seadmete seos nende andmekogujatega katkestatakse ja need seotakse tagasi Kadupuli peamise andmekogujaga."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Kustuta andmekoguja"
-msgstr[1] "Kustuta andmekogujad"
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Klõpsa 'Jätka', et keelata järgmine andmekoguja."
-msgstr[1] "Klõpsa 'Jätka', et keelata järgmised andmekogujad."
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Keela andmekoguja"
-msgstr[1] "Keela andmekogujad"
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Klõpsa 'Jätka', et lubada järgmine andmekoguja."
-msgstr[1] "Klõpsa 'Jätka', et lubada järgmised andmekogujad."
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Luba andmekoguja"
-msgstr[1] "Luba andmekogujad"
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Klõpsa 'Jätka', et sünkroonida kaugandmekoguja võrguühenduseta tööks."
-msgstr[1] "Klõpsa 'Jätka', et sünkroonida kaugandmekogujad võrguühenduseta tööks."
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Klõpsa 'Jätka', et tühjendada andmekoguja statistika."
-msgstr[1] "Klõpsa 'Jätka', et tühjendada andmekogujate statistika."
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Tühjenda andmekoguja statistika"
-msgstr[1] "Tühjenda andmekogujate statistika"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Sait [muuda: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Sait [uus]"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Kaugandmekogujad peavad suutma suhelda peamise andmekogujaga ja vastupidi.  Kasuta seda nuppu, et kontrollida, kas peamine andmekoguja saab selle kaugandmekogujaga suhelda."
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Testi andmebaasiühendust"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Kogujad"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Koguja nimi"
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Selle andmekoguja nimi."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "Selle andmekogujaga seotud unikaalne id."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Hostinimi, kus andmekoguja töötab."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Selle andmekoguja olek."
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Prots/lõimed"
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Selle andmekoguja pollijaprotsesside ja lõimede arv."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Pollimisaeg"
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Selle andmekoguja viimane andmekogumisaeg."
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Keskm/max"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Selle andmekoguja keskmine ja maksimaalne kogumisaeg."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Selle andmekogujaga seotud seadmete arv."
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "SNMP get-päringud"
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Selle kogujaga seotud SNMP get-päringute arv."
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Skriptid"
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Selle andmekogujaga seotud skriptikutsete arv."
-
-#: pollers.php
-msgid "Servers"
-msgstr "Serverid"
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Selle andmekogujaga seotud skriptiserveri kutsete arv."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Viimati lõpetatud"
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Viimane kord, kui see andmekoguja lõpetas."
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Viimane uuendus"
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Viimane kord, kui see andmekoguja peamise Kadupuli saidiga ühendust võttis."
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Viimane sünkroonimine"
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Viimane kord, kui see andmekoguja peamise Kadupuli saidiga täielikult sünkroonitud oli."
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Andmekogujaid ei leitud"
 
 #: rrdcleaner.php tree.php
 msgctxt "dropdown action"

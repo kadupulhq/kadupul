@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Yoruba Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 21:25-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Yoruba\n"
@@ -114,7 +114,7 @@ msgstr "Gbogbo Àwọn Ohun"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Èyíkéyìí"
@@ -131,8 +131,7 @@ msgstr "So pọ̀ mọ́ Àkójọpọ̀"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Fagilé"
 
@@ -141,17 +140,15 @@ msgstr "Fagilé"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nu kúrò"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
 
@@ -190,8 +187,8 @@ msgstr "Tẹ 'Tẹ̀síwájú' láti fi (Àwọn) Àwòrán ìtọ́ka Àkójọ
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Tẹ̀síwájú"
 
@@ -211,8 +208,7 @@ msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 #: automation_networks.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
+#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -222,8 +218,8 @@ msgstr "Ìpilẹ̀ṣẹ̀"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Pa rẹ́"
 
@@ -252,8 +248,7 @@ msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Lọ"
 
@@ -279,8 +274,7 @@ msgstr "Fi Àlàyé Ohun Èlò Pamọ́"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -392,7 +386,7 @@ msgstr "Orúkọ Ìjábọ̀"
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
 #: automation_graph_rules.php automation_networks.php automation_tree_rules.php
 #: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: lib/html_form.php lib/html_reports.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Padà"
@@ -402,16 +396,15 @@ msgstr "Padà"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Wá"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -782,8 +775,8 @@ msgstr "Àdírẹ́sì Ímeèlì"
 msgid "Full Name"
 msgstr "Orúkọ Kíkún"
 
-#: auth_profile.php include/global_settings.php lib/html.php managers.php
-#: user_admin.php user_group_admin.php
+#: auth_profile.php include/global_settings.php lib/html.php user_admin.php
+#: user_group_admin.php
 msgid "General"
 msgstr "Gbogbogbòò"
 
@@ -877,8 +870,7 @@ msgid "Delete Device(s)"
 msgstr "Pa (Àwọn) Ẹ̀rọ Rẹ́"
 
 #: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Àpèjúwe"
 
@@ -897,7 +889,7 @@ msgid "Device Name"
 msgstr "Orúkọ Ẹ̀rọ"
 
 #: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: tree.php user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Àwọn Ẹ̀rọ"
 
@@ -910,7 +902,6 @@ msgid "Discovery Filters"
 msgstr "Àwọn Àlẹ̀mọ́ Ìwárí"
 
 #: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
 msgid "Down"
 msgstr "Wà Nísàlẹ̀"
 
@@ -937,7 +928,7 @@ msgstr "Ibùdó"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -957,11 +948,11 @@ msgstr "Kò Rí I"
 msgid "OS"
 msgstr "OS"
 
-#: automation_devices.php pollers.php
+#: automation_devices.php
 msgid "Pollers"
 msgstr "Àwọn Poller"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php data_debug.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "Fọ̀ mọ́"
 
@@ -987,9 +978,8 @@ msgstr "Yan Àdàkọ"
 
 #: automation_devices.php automation_networks.php data_debug.php
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php package_import.php plugins.php
+#: templates_import.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Ipò"
 
@@ -1034,8 +1024,7 @@ msgstr "Ṣàtúnṣe Àwọn Ètò Òfin"
 #: automation_graph_rules.php automation_tree_rules.php data_debug.php
 #: data_sources.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Ti Mú Ṣiṣẹ́"
 
@@ -1072,19 +1061,19 @@ msgstr "A kò rí òfin."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Fọ́ọ̀mù Òfin Gíráfù yìí ti kọjá àkókò. Tún òfin ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: automation_networks.php include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "Ìṣẹ́jú %d"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Ìṣẹ́jú %d"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Ìṣẹ́jú-àáyá %d"
@@ -1137,16 +1126,14 @@ msgid "Data Collector"
 msgstr "Olùkó Dátà"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Pa lẹ́nu iṣẹ́"
 
 #: automation_networks.php data_debug.php data_sources.php data_templates.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Ti Pa Lẹ́nu Iṣẹ́"
 
@@ -1155,12 +1142,12 @@ msgid "Discover Now"
 msgstr "Ṣe Ìwárí Báyìí"
 
 #: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: include/global_settings.php plugins.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Mú ṣiṣẹ́"
 
-#: automation_networks.php pollers.php utilities.php
+#: automation_networks.php utilities.php
 msgid "Idle"
 msgstr "Àìṣiṣẹ́"
 
@@ -1218,7 +1205,7 @@ msgid "Progress"
 msgstr "Ìlọsíwájú"
 
 #: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 msgid "Refresh"
 msgstr "Sọ di tuntun"
 
@@ -1226,7 +1213,7 @@ msgstr "Sọ di tuntun"
 msgid "Run discover in debug mode"
 msgstr "Ṣiṣẹ́ ìwádìí ní ipò àtúnṣe"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: automation_networks.php data_debug.php utilities.php
 msgid "Running"
 msgstr "Ń ṣiṣẹ́"
 
@@ -1242,7 +1229,7 @@ msgstr "Ipò Lọ́wọ́lọ́wọ́ ti Ìwádìí Nẹ́tíwọ́ọ̀kì yì�
 msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
 msgstr "Fọ́ọ̀mù Ààlà Ìwádìí Nẹ́tíwọ́ọ̀kì yìí ti kọjá àkókò. Tún nẹ́tíwọ́ọ̀kì ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
 
-#: automation_networks.php pollers.php
+#: automation_networks.php
 msgid "Threads"
 msgstr "Àwọn Okùn"
 
@@ -2093,8 +2080,7 @@ msgid "Move Up"
 msgstr "Gbe Sókè"
 
 #: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: lib/installer.php lib/vdef.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Orúkọ"
 
@@ -4182,7 +4168,7 @@ msgstr "A kò rí (Àwọn) Olùkó Dátà nígbà tí a ń gbìyànjú ìṣọ
 msgid "Data Collector(s) synchronized for offline operation"
 msgstr "A ti mú (Àwọn) Olùkó Dátà ṣọ̀kan fún ìṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì"
 
-#: include/global_arrays.php pollers.php
+#: include/global_arrays.php
 msgid "Data Collectors"
 msgstr "Àwọn Olùkó Dátà"
 
@@ -6435,7 +6421,7 @@ msgstr "Àwọn Àṣàyàn Grid"
 msgid "Header Type"
 msgstr "Irú Àkọlé Òkè"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Heartbeat"
 msgstr "Heartbeat"
 
@@ -6447,8 +6433,8 @@ msgstr "Gíga (--height)"
 msgid "Hex Value"
 msgstr "Ìníyelórí Hex"
 
-#: include/global_form.php lib/api_automation.php managers.php pollers.php
-#: user_admin.php user_group_admin.php
+#: include/global_form.php lib/api_automation.php user_admin.php
+#: user_group_admin.php
 msgid "Hostname"
 msgstr "Orúkọ olùgbàlejò"
 
@@ -6637,7 +6623,7 @@ msgstr "Kò Sí Gridfit (--no-gridfit)"
 msgid "Not Selected"
 msgstr "Kò Yàn"
 
-#: include/global_form.php pollers.php
+#: include/global_form.php
 msgid "Notes"
 msgstr "Àwọn Àkọsílẹ̀"
 
@@ -10309,7 +10295,7 @@ msgstr "Àpẹẹrẹ"
 msgid "Propagate Change"
 msgstr "Tan Àyípadà Kálẹ̀"
 
-#: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
+#: lib/api_automation.php lib/html.php lib/html_utility.php
 msgid "Recovering"
 msgstr "Ń gba padà"
 
@@ -11478,11 +11464,11 @@ msgstr "Tì í"
 msgid "Compact Mode"
 msgstr "Ipò Kíkún-kékéré"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Failed"
 msgstr "Ìsopọ̀ Kùnà"
 
-#: lib/html.php pollers.php
+#: lib/html.php
 msgid "Connection Successful"
 msgstr "Ìsopọ̀ Ṣàṣeyọrí"
 
@@ -11627,7 +11613,7 @@ msgstr "Àwọn Ìpa Fún RRA Kọ̀ọ̀kan"
 msgid "Light Color Mode"
 msgstr "Ipò Àwọ̀ Ìmọ́lẹ̀"
 
-#: lib/html.php managers.php
+#: lib/html.php
 msgid "Logs"
 msgstr "Àwọn Àkọsílẹ̀"
 
@@ -13497,7 +13483,7 @@ msgstr "Àwọn Tábìlì"
 msgid "Template Setup"
 msgstr "Ìṣètò Àdàkọ"
 
-#: lib/installer.php pollers.php
+#: lib/installer.php
 msgid "Test Connection"
 msgstr "Ṣàyẹ̀wò Ìsopọ̀"
 
@@ -14978,126 +14964,45 @@ msgstr "A ti mú ọ jáde kúrò nínú Kadupul nítorí ìparí àkókò ìgb�
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "A ti mú ọ jáde kúrò nínú Kadupul nítorí ìdádúró àkọọ́lẹ̀."
 
-#: managers.php
-#, php-format
-msgid "%s Notification Receivers"
-msgstr "Àwọn Olùgbà Ìfitónilétí %s"
-
-#: managers.php
-msgid "Click 'Continue' to delete the following Notification Receiver"
-msgid_plural "Click 'Continue' to delete the following Notification Receivers"
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Olùgbà Ìfitónilétí tó tẹ̀lé e rẹ́"
-
-#: managers.php
-msgid "Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver."
-msgstr "Tẹ 'Tẹ̀síwájú' láti pa fífiránṣẹ́ Àwọn Ohun Ìfitónilétí tó tẹ̀lé e sí Olùgbà Ìfitónilétí yìí lẹ́nu iṣẹ́."
-
-#: managers.php
-msgid "Click 'Continue' to disable the following Notification Receiver"
-msgid_plural "Click 'Continue' to disable the following Notification Receivers"
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Olùgbà Ìfitónilétí tó tẹ̀lé e lẹ́nu iṣẹ́"
-
-#: managers.php
-msgid "Click 'Continue' to enable the following Notification Receiver"
-msgid_plural "Click 'Continue' to enable the following Notification Receivers"
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti mú Olùgbà Ìfitónilétí tó tẹ̀lé e ṣiṣẹ́"
-
-#: managers.php
-msgid "Click 'Continue' to forward the following Notification Objects to this Notification Receiver."
-msgstr "Tẹ 'Tẹ̀síwájú' láti fi Àwọn Ohun Ìfitónilétí tó tẹ̀lé e ránṣẹ́ sí Olùgbà Ìfitónilétí yìí."
-
-#: managers.php
-msgid "Disable Notification Objects"
-msgstr "Pa Àwọn Ohun Ìfitónilétí Lẹ́nu Iṣẹ́"
-
-#: managers.php
-msgid "Id"
-msgstr "Id"
-
-#: managers.php
-msgid "Kind"
-msgstr "Irú"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
-#: managers.php
-msgid "Monitored"
-msgstr "Tí A Ń Mójútó"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Kò Sí Àwọn Àkọsílẹ̀ Ìfitọ́nilétí SNMP"
 
-#: managers.php
-msgid "No SNMP Notification Receivers"
-msgstr "Kò Sí Àwọn Olùgbà Ìfitọ́nilétí SNMP"
-
-#: managers.php
-msgid "No SNMP Notifications"
-msgstr "Kò Sí Àwọn Ìfitọ́nilétí SNMP"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Notification"
 msgstr "Ìfitọ́nilétí"
 
-#: managers.php
-msgid "Notifications"
-msgstr "Àwọn Ìfitọ́nilétí"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Purge Notification Log"
 msgstr "Fọ Àkọsílẹ̀ Ìfitọ́nilétí Mọ́"
 
-#: managers.php
-msgid "Receivers"
-msgstr "Àwọn Olùgbà"
-
-#: managers.php
-#, php-format
-msgid "SNMP Notification Receiver [edit: %s]"
-msgstr "Olùgbà Ìfitọ́nilétí SNMP [ṣàtúnṣe: %s]"
-
-#: managers.php
-msgid "SNMP Notification Receiver [new]"
-msgstr "Olùgbà Ìfitọ́nilétí SNMP [tuntun]"
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "SNMP Notification Receivers"
 msgstr "Àwọn Olùgbà Ìfitọ́nilétí SNMP"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Severity"
 msgstr "Ìbáwí"
 
-#: managers.php
-msgid "Severity Level"
-msgstr "Ìpele Ìbáwí"
-
-#: managers.php
-msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
-msgstr "Fọ́ọ̀mù Olùgbà Ìfitọ́nilétí SNMP yìí ti kọjá àkókò. Tún olùgbà ṣí kí o sì lo fọ́ọ̀mù rẹ̀ lọ́wọ́lọ́wọ́."
-
-#: managers.php utilities.php
+#: utilities.php
 msgid "Time"
 msgstr "Àkókò"
 
-#: managers.php utilities.php
+#: utilities.php
 msgid "Varbinds"
 msgstr "Àwọn Varbind"
-
-#: managers.php
-msgid "You must select at least one notification object."
-msgstr "O gbọ́dọ̀ yan ó kéré jù ohun ìfitọ́nilétí kan."
 
 #: package_import.php
 msgid "Automatically Trust Signer"
@@ -15491,339 +15396,6 @@ msgstr "ÌKÌLỌ̀: Dátàbéèsì àkọ́kọ́ Kadupul %s wà lóde íńtán
 #: poller_boost.php
 msgid "WARNING: Detected Poller Boost Overrun, Possible Boost Poller Crash"
 msgstr "ÌKÌLỌ̀: A Rí Ìṣàn-kọjá Olùṣàkójọ Boost, Ìfọ́ Olùṣàkójọ Boost Ṣeé Ṣe"
-
-#: pollers.php
-msgid "Avg/Max"
-msgstr "Ìpín-àárín/Tó Pọ̀ Jùlọ"
-
-#: pollers.php
-msgid "Clear Statistics"
-msgstr "Nu Àwọn Ìṣirò Kúrò"
-
-#: pollers.php
-msgid "Clear Statistics for Data Collector"
-msgid_plural "Clear Statistics for Data Collectors"
-msgstr[0] "Nu Àwọn Ìṣirò Kúrò fún Olùkó Dátà"
-
-#: pollers.php
-msgid "Click 'Continue' to Clear Data Collector Statistics for the Data Collector."
-msgid_plural "Click 'Continue' to Clear Data Collector Statistics for the Data Collectors."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti Nu Àwọn Ìṣirò Olùkó Dátà Kúrò fún Olùkó Dátà náà."
-
-#: pollers.php
-msgid "Click 'Continue' to Synchronize the Remote Data Collector for Offline Operation."
-msgid_plural "Click 'Continue' to Synchronize the Remote Data Collectors for Offline Operation."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti Mú Olùkó Dátà Jíjìn Ṣọ̀kan fún Ìṣiṣẹ́ Láìsí Íńtánẹ́ẹ̀tì."
-
-#: pollers.php
-msgid "Click 'Continue' to delete the following Data Collector.  Note, all devices will be disassociated from this Data Collector and mapped back to the Main Kadupul Data Collector."
-msgid_plural "Click 'Continue' to delete all following Data Collectors.  Note, all devices will be disassociated from these Data Collectors and mapped back to the Main Kadupul Data Collector."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Olùkó Dátà tó tẹ̀lé e rẹ́. Kíyèsí pé a óò yọ gbogbo àwọn ẹ̀rọ kúrò ní ìsopọ̀ pẹ̀lú Olùkó Dátà yìí a óò sì so wọ́n padà sí Olùkó Dátà Pàtàkì Kadupul."
-
-#: pollers.php
-msgid "Click 'Continue' to disable the following Data Collector."
-msgid_plural "Click 'Continue' to disable the following Data Collectors."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Olùkó Dátà tó tẹ̀lé e lẹ́nu iṣẹ́."
-
-#: pollers.php
-msgid "Click 'Continue' to enable the following Data Collector."
-msgid_plural "Click 'Continue' to enable the following Data Collectors."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti mú Olùkó Dátà tó tẹ̀lé e ṣiṣẹ́."
-
-#: pollers.php
-msgid "Collection Settings"
-msgstr "Àwọn Ètò Ìkójọ"
-
-#: pollers.php
-msgid "Collector Name"
-msgstr "Orúkọ Olùkó"
-
-#: pollers.php
-msgid "Collectors"
-msgstr "Àwọn olùkó"
-
-#: pollers.php
-msgid "Data Collector Hostname"
-msgstr "Orúkọ Olùgbàlejò Olùkó Dátà"
-
-#: pollers.php
-msgid "Data Collector Information"
-msgstr "Ìròyìn Olùkó Dátà"
-
-#: pollers.php
-msgid "Data Collector Statistics cleared."
-msgstr "A ti nu Àwọn Ìṣirò Olùkó Dátà kúrò."
-
-#: pollers.php
-msgid "Delete Data Collector"
-msgid_plural "Delete Data Collectors"
-msgstr[0] "Pa Olùkó Dátà Rẹ́"
-
-#: pollers.php
-msgid "Disable Data Collector"
-msgid_plural "Disable Data Collectors"
-msgstr[0] "Pa Olùkó Dátà Lẹ́nu Iṣẹ́"
-
-#: pollers.php
-msgid "Enable Data Collector"
-msgid_plural "Enable Data Collectors"
-msgstr[0] "Mú Olùkó Dátà Ṣiṣẹ́"
-
-#: pollers.php
-msgid "Full Sync"
-msgstr "Ìṣàṣọ̀kan Kíkún"
-
-#: pollers.php
-msgid "If the remote database uses SSL to connect, check the checkbox below."
-msgstr "Tí ibi-ìpamọ́ dátà òkèèrè bá ń lo SSL láti sopọ̀, ṣàmì sí àpótí àyẹ̀wò ìsàlẹ̀."
-
-#: pollers.php
-msgid "Last Finished"
-msgstr "Ìparí Ìkẹyìn"
-
-#: pollers.php
-msgid "Last Sync"
-msgstr "Ìṣàṣọ̀kan Ìkẹyìn"
-
-#: pollers.php
-msgid "Last Update"
-msgstr "Àtúnṣe Ìkẹyìn"
-
-#: pollers.php
-msgid "New Data Collector"
-msgstr "Olùkó Dátà Tuntun"
-
-#: pollers.php
-msgid "New/Idle"
-msgstr "Tuntun/Àìṣiṣẹ́"
-
-#: pollers.php
-msgid "No Data Collectors Found"
-msgstr "Kò Rí Àwọn Olùkó Dátà Kankan"
-
-#: pollers.php
-msgid "Notes for this Data Collector's Database."
-msgstr "Àwọn àkọsílẹ̀ fún Ibi-Ìpamọ́ Dátà Àwọn Olùkó Dátà yìí."
-
-#: pollers.php
-msgid "Polling Time"
-msgstr "Àkókò Polling"
-
-#: pollers.php
-msgid "Proc/Threads"
-msgstr "Ìṣiṣẹ́/Okùn Ìṣiṣẹ́"
-
-#: pollers.php
-msgid "Processes"
-msgstr "Àwọn Ìṣiṣẹ́"
-
-#: pollers.php
-msgid "Remote Data Collectors must be able to communicate to the Main Data Collector, and vice versa.  Use this button to verify that the Main Data Collector can communicate to this Remote Data Collector."
-msgstr "Àwọn Olùkó Dátà Òkèèrè gbọ́dọ̀ lè bá Olùkó Dátà Àkọ́kọ́ sọ̀rọ̀, àti lọ́nà kejì. Lo bọ́tìnì yìí láti fìdí rẹ̀ múlẹ̀ pé Olùkó Dátà Àkọ́kọ́ lè bá Olùkó Dátà Òkèèrè yìí sọ̀rọ̀."
-
-#: pollers.php
-msgid "Remote Database Connection"
-msgstr "Ìsopọ̀ Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database Name"
-msgstr "Orúkọ Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database Password"
-msgstr "Ọ̀rọ̀ Aṣínà Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database Port"
-msgstr "Pọ́ọ̀tì Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database Retries"
-msgstr "Àwọn Ìtúngbìyànjú Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database SSL"
-msgstr "SSL Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database SSL Authority"
-msgstr "Àṣẹ SSL Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database SSL Certificate"
-msgstr "Ìwé Ẹ̀rí SSL Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database SSL Key"
-msgstr "Kọ́kọ́rọ́ SSL Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "Remote Database User"
-msgstr "Olùmúlò Ibi-Ìpamọ́ Dátà Òkèèrè"
-
-#: pollers.php
-msgid "SNMP Gets"
-msgstr "Àwọn SNMP Get"
-
-#: pollers.php
-msgid "Scripts"
-msgstr "Àwọn Síkíríìtì"
-
-#: pollers.php
-msgid "Servers"
-msgstr "Àwọn Olupin"
-
-#: pollers.php
-#, php-format
-msgid "Site [edit: %s]"
-msgstr "Ibùdó [ṣàtúnṣe: %s]"
-
-#: pollers.php
-msgid "Site [new]"
-msgstr "Ibùdó [tuntun]"
-
-#: pollers.php
-msgid "Sync Interval"
-msgstr "Àkókò Ìbáramu"
-
-#: pollers.php
-msgid "Test Database Connection"
-msgstr "Ṣàyẹ̀wò Ìsopọ̀ Dátàbéèsì"
-
-#: pollers.php
-msgid "The Average and Maximum Collector timings for this Data Collector."
-msgstr "Àkókò Olùkójọ Ààrin àti Pípọ̀jù fún Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The Hostname where the Data Collector is running."
-msgstr "Orúkọ agbàlejò níbi tí Olùkójọ Dátà ti ń ṣiṣẹ́."
-
-#: pollers.php
-msgid "The Name of this Data Collector."
-msgstr "Orúkọ Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The Number of Poller Processes and Threads for this Data Collector."
-msgstr "Nọ́ńbà Àwọn Ìlànà Olùṣàkójọ àti Àwọn Okùn fún Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The Status of this Data Collector."
-msgstr "Ipò Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The TCP port to use to connect to the remote database."
-msgstr "Pọ́ọ̀tì TCP láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The TimeZone for the Data Collector."
-msgstr "Agbègbè Àkókò fún Olùkójọ Dátà."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate Authority to use to connect to the remote database.  This is an optional parameter that can be required by the database provider if they have started SSL using the --ssl-mode=VERIFY_CA option."
-msgstr "Fáìlì tí ó ní Olùṣàkóso Ìwé-ẹ̀rí SSL láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn. Èyí jẹ́ àṣàyàn àfikún tí olùpèsè dátàbéèsì lè béèrè tí wọ́n bá bẹ̀rẹ̀ SSL nípa lílo àṣàyàn --ssl-mode=VERIFY_CA."
-
-#: pollers.php
-msgid "The file holding the SSL Certificate to use to connect to the remote database."
-msgstr "Fáìlì tí ó ní Ìwé-ẹ̀rí SSL láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The file holding the SSL Key to use to connect to the remote database."
-msgstr "Fáìlì tí ó ní Kọ́kọ́rọ́ SSL láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The hostname for the remote database server."
-msgstr "Orúkọ agbàlejò fún olupin dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The hostname for this Data Collector.  It may have to be a Fully Qualified Domain name for the remote Pollers to contact it for activities such as re-indexing, Real-time graphing, etc."
-msgstr "Orúkọ agbàlejò fún Olùkójọ Dátà. Ó lè nílò láti jẹ́ Orúkọ Agbègbè Tó Péye Kíkún fún àwọn Olùṣàkójọ jíjìn láti kàn sí i fún àwọn iṣẹ́ bíi àtúnṣe àtọ́ka, ìyàwòrán Àkókò-gidi, àti bẹ́ẹ̀ bẹ́ẹ̀ lọ."
-
-#: pollers.php
-msgid "The last data collection time for this Data Collector."
-msgstr "Àkókò ìkójọpọ̀ dátà tó kẹ́yìn fún Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The last time this Data Collector checked in with the main Kadupul site."
-msgstr "Ìgbà tó kẹ́yìn tí Olùkójọ Dátà yìí ṣe àyẹ̀wò wọlé pẹ̀lú ibùdó àkọ́kọ́ Kadupul."
-
-#: pollers.php
-msgid "The last time this Data Collector completed."
-msgstr "Ìgbà tó kẹ́yìn tí Olùkójọ Dátà yìí parí iṣẹ́."
-
-#: pollers.php
-msgid "The last time this Data Collector was full synced with the main Kadupul site."
-msgstr "Ìgbà tó kẹ́yìn tí Olùkójọ Dátà yìí ṣe ìbáramu kíkún pẹ̀lú ibùdó àkọ́kọ́ Kadupul."
-
-#: pollers.php
-msgid "The name of the remote database."
-msgstr "Orúkọ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The number of Data Collector processes to use to spawn."
-msgstr "Nọ́ńbà àwọn ìlànà Olùkójọ Dátà láti lò láti bẹ̀rẹ̀."
-
-#: pollers.php
-msgid "The number of Devices associated with this Data Collector."
-msgstr "Nọ́ńbà Àwọn Ẹ̀rọ tí ó sopọ̀ mọ́ Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The number of SNMP gets associated with this Collector."
-msgstr "Nọ́ńbà SNMP gets tí ó sopọ̀ mọ́ Olùkójọ yìí."
-
-#: pollers.php
-msgid "The number of Spine Threads to use per Data Collector process."
-msgstr "Nọ́ńbà Àwọn Okùn Spine láti lò fún ìlànà Olùkójọ Dátà kọ̀ọ̀kan."
-
-#: pollers.php
-msgid "The number of script calls associated with this Data Collector."
-msgstr "Nọ́ńbà àwọn ìpè síkíríìtì tí ó sopọ̀ mọ́ Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The number of script server calls associated with this Data Collector."
-msgstr "Nọ́ńbà àwọn ìpè olupin síkíríìtì tí ó sopọ̀ mọ́ Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The number of times to attempt to retry to connect to the remote database."
-msgstr "Nọ́ńbà àwọn ìgbà láti gbìyànjú láti tún sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The polling sync interval in use.  This setting will affect how often this poller is checked and updated."
-msgstr "Àkókò ìbáramu ìṣàkójọ tí ó wà ní lílò. Ètò yìí yóò nípa lórí bí a ṣe ń ṣàyẹ̀wò àti ṣàtúnṣe olùṣàkójọ yìí léraléra."
-
-#: pollers.php
-msgid "The primary name for this Data Collector."
-msgstr "Orúkọ àkọ́kọ́ fún Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The unique id associated with this Data Collector."
-msgstr "ID pàtó tí ó sopọ̀ mọ́ Olùkójọ Dátà yìí."
-
-#: pollers.php
-msgid "The user name to use to connect to the remote database."
-msgstr "Orúkọ olùlò láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "The user password to use to connect to the remote database."
-msgstr "Ọ̀rọ̀ aṣínà olùlò láti lò láti sopọ̀ mọ́ dátàbéèsì jíjìn."
-
-#: pollers.php
-msgid "TimeZone"
-msgstr "Agbègbè Àkókò"
-
-#: pollers.php
-#, php-format
-msgid "WARNING: Use of Data Collector Hostname '%s' is insecure!  Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service"
-msgstr "ÌKÌLỌ̀: Lílo Orúkọ Agbàlejò Olùkójọ Dátà '%s' kò ní ààbò! Lo yálà orúkọ agbègbè tó péye kíkún tàbí àdírẹ́sì IP láti yẹra fún àwọn agbàlejò tó jọra láti àwọn agbègbè mìíràn láti wọ iṣẹ́ yìí"
-
-#: pollers.php
-#, php-format
-msgid "You have already used this database hostname '%s'.  Please enter a non-duplicate database hostname."
-msgstr "O ti lo orúkọ agbàlejò dátàbéèsì yìí '%s' tẹ́lẹ̀. Jọ̀wọ́ tẹ orúkọ agbàlejò dátàbéèsì tí kì í ṣe ẹ̀dà."
-
-#: pollers.php
-#, php-format
-msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
-msgstr "O ti lo orúkọ agbàlejò yìí '%s' tẹ́lẹ̀. Jọ̀wọ́ tẹ orúkọ agbàlejò tí kì í ṣe ẹ̀dà."
 
 #: rrdcleaner.php
 msgctxt "dropdown action"
