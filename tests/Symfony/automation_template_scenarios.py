@@ -379,6 +379,8 @@ def verify_discovery_networks(harness, session, user_id, check):
         deadline = time.monotonic() + 90
         while scalar(f'SELECT COUNT(*) FROM automation_processes WHERE network_id={local}') != '0' and time.monotonic() < deadline:
             time.sleep(1)
+        check(scalar(f'SELECT COUNT(*) FROM automation_processes WHERE network_id={local}') == '0',
+              'the started discovery finished before its Network is removed')
         uri, fields = confirm('cancel', [core])
         fetch(uri, fields)
         check(state().endswith('|4000000001:cancel,4000000002:'), 'Cancel Discovery asks only the master process to stop')
