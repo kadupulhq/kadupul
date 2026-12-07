@@ -42,6 +42,10 @@ final readonly class SpikeRemovalController
         if ($actor === null) {
             return new Response($translator->trans('Access denied.', [], 'spike_removal'), 401, self::HEADERS);
         }
+        // As include/auth.php did, the Spike Handling realm is decided before anything else.
+        if (!$security->isGranted(self::SPIKE_HANDLING)) {
+            return new Response($translator->trans('Access denied.', [], 'spike_removal'), 403, self::HEADERS);
+        }
         // A stateless token: the request must come from this application's own origin.
         if (!$csrf->isTokenValid(new CsrfToken(self::CSRF_ID, $csrf->getToken(self::CSRF_ID)->getValue()))) {
             return new Response('', 403, self::HEADERS);
@@ -53,9 +57,6 @@ final readonly class SpikeRemovalController
         }
         if ($method !== '' && !in_array($method, SpikeRemovalRequest::METHODS, true)) {
             return new Response($translator->trans("FATAL: Spike Kill method '%method%' is Invalid", ['%method%' => htmlspecialchars($method, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8')], 'spike_removal') . PHP_EOL, 200, [...self::HEADERS, 'Content-Type' => 'text/plain; charset=UTF-8']);
-        }
-        if (!$security->isGranted(self::SPIKE_HANDLING)) {
-            return new Response($translator->trans('Access denied.', [], 'spike_removal'), 403, self::HEADERS);
         }
         $graph = $query->all()['local_graph_id'] ?? '';
         if (!is_string($graph) || ($graph !== '' && preg_match('/\A-?[0-9]{1,10}\z/D', $graph) !== 1)) {

@@ -117,6 +117,9 @@ final class SpikeRemovalRoutesTest extends TestCase
         }
         $this->realms = [];
         self::assertSame(403, $this->post('/graphing/spike-removal/legacy?local_graph_id=5')->getStatusCode());
+        // The realm is decided first, as include/auth.php did: even a request without a valid origin hears the realm refusal.
+        $refused = $this->post('/graphing/spike-removal/legacy?local_graph_id=5&method=<x>', 'https://attacker.invalid');
+        self::assertSame([403, 'Access denied.'], [$refused->getStatusCode(), $refused->getContent()]);
         self::assertSame([], $this->removed);
     }
 
