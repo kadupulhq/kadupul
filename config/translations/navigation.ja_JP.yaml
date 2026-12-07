@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "このレガシーフォームは期限切れです。外部リンク一覧を開いて新しいフォームを送信してください。"
 "Open External Links and use its current forms.": "外部リンク一覧を開き、現在のフォームを使用してください。"
 "Unexpected fields were submitted.": "予期しないフィールドが送信されました。"
+"Open the link again to view its page.": "ページを表示するにはリンクをもう一度開いてください。"
+"The page could not be loaded. Reload before retrying.": "ページを読み込めませんでした。再試行する前に再読み込みしてください。"
+"Page is not defined.  Therefore, it cannot be displayed.": "ページが定義されていません。そのため、表示できません。"
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "外部リンク ID '%id%'（タイトル '%title%'）が無効な URL を挿入しようとしたためブロックされました！"

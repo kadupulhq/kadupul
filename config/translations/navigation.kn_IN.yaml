@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "ಈ ಹಳೆಯ ಫಾರ್ಮ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ. ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆದು ಹೊಸ ಫಾರ್ಮ್ ಅನ್ನು ಸಲ್ಲಿಸಿ."
 "Open External Links and use its current forms.": "ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳನ್ನು ತೆರೆದು ಅದರ ಪ್ರಸ್ತುತ ಫಾರ್ಮ್‌ಗಳನ್ನು ಬಳಸಿ."
 "Unexpected fields were submitted.": "ಅನಿರೀಕ್ಷಿತ ಕ್ಷೇತ್ರಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗಿದೆ."
+"Open the link again to view its page.": "ಅದರ ಪುಟವನ್ನು ನೋಡಲು ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ."
+"The page could not be loaded. Reload before retrying.": "ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ."
+"Page is not defined.  Therefore, it cannot be displayed.": "ಪುಟವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿಲ್ಲ.  ಆದ್ದರಿಂದ ಅದನ್ನು ಪ್ರದರ್ಶಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ಬಾಹ್ಯ ಲಿಂಕ್ ID '%id%' ಶೀರ್ಷಿಕೆ '%title%' ಅಮಾನ್ಯ URL ಅನ್ನು ಸೇರಿಸಲು ಪ್ರಯತ್ನಿಸಿದೆ ಮತ್ತು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ!"

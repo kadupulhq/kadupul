@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "แก้ไขปัญหาข้อมูลขาดหาย"
 "Not available locally.": "ไม่พร้อมใช้งานในเครื่อง"
 "Back to console": "กลับไปยังคอนโซล"
+"Open Help to view the documentation.": "เปิดวิธีใช้เพื่อดูเอกสาร"
+"Invalid help request.": "คำขอวิธีใช้ไม่ถูกต้อง"
+"The document page '%page%' could not be reached locally.": "ไม่สามารถเข้าถึงหน้าเอกสาร '%page%' ในเครื่องได้"

@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "누락된 데이터 문제 해결"
 "Not available locally.": "로컬에서 사용할 수 없습니다."
 "Back to console": "콘솔로 돌아가기"
+"Open Help to view the documentation.": "문서를 보려면 도움말을 여십시오."
+"Invalid help request.": "잘못된 도움말 요청입니다."
+"The document page '%page%' could not be reached locally.": "문서 페이지 '%page%'에 로컬로 연결할 수 없습니다."

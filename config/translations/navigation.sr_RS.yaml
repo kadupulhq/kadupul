@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Овај стари образац је истекао. Отворите спољне везе и пошаљите нови образац."
 "Open External Links and use its current forms.": "Отворите спољне везе и користите њихове тренутне обрасце."
 "Unexpected fields were submitted.": "Послата су неочекивана поља."
+"Open the link again to view its page.": "Поново отворите везу да бисте видели њену страницу."
+"The page could not be loaded. Reload before retrying.": "Страницу није могуће учитати. Поново учитајте пре новог покушаја."
+"Page is not defined.  Therefore, it cannot be displayed.": "Страница није дефинисана.  Стога се не може приказати."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Спољна веза ИД '%id%' са насловом '%title%' је покушала да убаци неисправан URL и блокирана је!"

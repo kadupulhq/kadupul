@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Le fomu endala iphelelwe lixesha. Vula amaKhonkco aNgaphandle uze uthumele ifomu entsha."
 "Open External Links and use its current forms.": "Vula amaKhonkco aNgaphandle kwaye usebenzise iifomu zawo zangoku."
 "Unexpected fields were submitted.": "Kuthunyelwe iindawo ezingalindelekanga."
+"Open the link again to view its page.": "Phinda uvule ikhonkco ukuze ubone iphepha lalo."
+"The page could not be loaded. Reload before retrying.": "Iphepha alikwazanga ukulayishwa. Layisha kwakhona phambi kokuba uzame kwakhona."
+"Page is not defined.  Therefore, it cannot be displayed.": "Iphepha alichazwanga. Ngoko ke, alinakuboniswa."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "I-ID yeKhonkco laNgaphandle '%id%' eneSihloko '%title%' izame ukutofa i-URL engasebenziyo kwaye yavalwa!"

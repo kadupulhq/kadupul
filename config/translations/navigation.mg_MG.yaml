@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Lany daty ity takelaka tranainy ity. Sokafy ny Rohy ivelany ary mandefasa takelaka vaovao."
 "Open External Links and use its current forms.": "Sokafy ny Rohy ivelany ary ampiasao ny takelany ankehitriny."
 "Unexpected fields were submitted.": "Nisy saha tsy nampoizina nalefa."
+"Open the link again to view its page.": "Sokafy indray ny rohy hijerena ny pejiny."
+"The page could not be loaded. Reload before retrying.": "Tsy azo nalaina ny pejy. Avereno alaina alohan'ny hanandramana indray."
+"Page is not defined.  Therefore, it cannot be displayed.": "Tsy voafaritra ny pejy. Noho izany, tsy azo aseho izy io."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ny ID Rohy ivelany '%id%' miaraka amin'ny Lohateny '%title%' dia nanandrana nampiditra URL tsy manan-kery ka nosakanana!"

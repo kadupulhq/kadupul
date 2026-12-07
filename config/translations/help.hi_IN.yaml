@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "लापता डेटा का समस्या निवारण करें"
 "Not available locally.": "स्थानीय रूप से उपलब्ध नहीं।"
 "Back to console": "कंसोल पर वापस जाएं"
+"Open Help to view the documentation.": "दस्तावेज़ देखने के लिए सहायता खोलें।"
+"Invalid help request.": "अमान्य सहायता अनुरोध।"
+"The document page '%page%' could not be reached locally.": "दस्तावेज़ पृष्ठ '%page%' तक स्थानीय रूप से पहुंचा नहीं जा सका।"

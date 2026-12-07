@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "疑難排解遺漏資料"
 "Not available locally.": "本機無法使用。"
 "Back to console": "返回主控台"
+"Open Help to view the documentation.": "開啟說明以檢視文件。"
+"Invalid help request.": "無效的說明要求。"
+"The document page '%page%' could not be reached locally.": "在本機無法連繫文件頁面「%page%」。"

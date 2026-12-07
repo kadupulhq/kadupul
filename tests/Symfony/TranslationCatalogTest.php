@@ -34,6 +34,8 @@ final class TranslationCatalogTest extends TestCase
         'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php' => 2,
         'src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php' => 4,
         'src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php' => 7,
+        // help.php's administrator mail keeps its legacy gettext subject and body.
+        'src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php' => 2,
         // Installer adapters store the same translated defaults the legacy installer writes.
         'src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php' => 1,
         'src/Platform/Infrastructure/Legacy/InstallerToolPaths.php' => 1,

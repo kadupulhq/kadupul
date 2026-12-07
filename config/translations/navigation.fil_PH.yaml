@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Nag-expire na ang legacy na form na ito. Buksan ang Mga Panlabas na Link at magsumite ng bagong form."
 "Open External Links and use its current forms.": "Buksan ang Mga Panlabas na Link at gamitin ang kasalukuyang mga form nito."
 "Unexpected fields were submitted.": "May mga hindi inaasahang field na naisumite."
+"Open the link again to view its page.": "Buksan muli ang link upang makita ang pahina nito."
+"The page could not be loaded. Reload before retrying.": "Hindi ma-load ang pahina. Mag-reload bago subukang muli."
+"Page is not defined.  Therefore, it cannot be displayed.": "Hindi nakatakda ang Pahina.  Samakatuwid, hindi ito maipapakita."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Sinubukan ng External Link ID '%id%' na may Pamagat na '%title%' na magpasok ng di-wastong URL at hinarang ito!"

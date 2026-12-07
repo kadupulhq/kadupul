@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "این فرم قدیمی منقضی شده است. پیوندهای خارجی را باز کنید و یک فرم جدید ارسال نمایید."
 "Open External Links and use its current forms.": "پیوندهای خارجی را باز کنید و از فرم‌های فعلی آن استفاده نمایید."
 "Unexpected fields were submitted.": "فیلدهای غیرمنتظره‌ای ارسال شدند."
+"Open the link again to view its page.": "برای مشاهده صفحه، پیوند را دوباره باز کنید."
+"The page could not be loaded. Reload before retrying.": "صفحه بارگذاری نشد. پیش از تلاش دوباره، آن را دوباره بارگذاری کنید."
+"Page is not defined.  Therefore, it cannot be displayed.": "صفحه تعریف نشده است. بنابراین امکان نمایش آن وجود ندارد."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "پیوند خارجی با شناسه «%id%» و عنوان «%title%» تلاش کرد یک URL نامعتبر تزریق کند و مسدود شد!"

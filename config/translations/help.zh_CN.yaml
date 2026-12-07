@@ -14,3 +14,6 @@
 "Troubleshoot missing data": "排查缺失数据"
 "Not available locally.": "本地不可用。"
 "Back to console": "返回控制台"
+"Open Help to view the documentation.": "打开帮助以查看文档。"
+"Invalid help request.": "无效的帮助请求。"
+"The document page '%page%' could not be reached locally.": "无法在本地访问文档页面 '%page%'。"

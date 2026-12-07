@@ -78,3 +78,7 @@
 "This legacy form has expired. Open External Links and submit a new form.": "Foomkan hore wuu dhacay. Fur Xiriiriyeyaasha Dibadda oo soo gudbi foom cusub."
 "Open External Links and use its current forms.": "Fur Xiriiriyeyaasha Dibadda oo isticmaal foomamkeeda hadda jira."
 "Unexpected fields were submitted.": "Meelo aan la filayn ayaa la gudbiyay."
+"Open the link again to view its page.": "Mar kale fur xiriirka si aad u aragto boggiisa."
+"The page could not be loaded. Reload before retrying.": "Bogga lama soo rari karin. Dib u soo rar ka hor intaadan isku dayin mar kale."
+"Page is not defined.  Therefore, it cannot be displayed.": "Bogga lama qeexin. Sidaas darteed, lama soo bandhigi karo."
+"External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Aqoonsiga Xiriiriyaha Dibadda '%id%' ee leh Cinwaanka '%title%' wuxuu isku dayay inuu geliyo URL aan sax ahayn waana la xiray!"
