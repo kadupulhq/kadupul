@@ -108,6 +108,31 @@ final class SettingsRuntimeTest extends TestCase
         self::assertSame([['value' => '0', 'label' => 'None'], ['value' => 'x', 'label' => 'X'], ['value' => 'y', 'label' => 'Y']], $fields[2]->options);
     }
 
+    public function testPluginFieldTypesWithoutANativeControlStayEditable(): void
+    {
+        $settings = ['fixture' => [
+            'fixture_device' => ['method' => 'drop_callback', 'sql' => 'SELECT id, description AS name FROM host', 'none_value' => 'None', 'action' => 'ajax_hosts', 'id' => 0, 'value' => ''],
+            'fixture_color' => ['method' => 'drop_color'],
+            'fixture_branch' => ['method' => 'drop_tree', 'tree_id' => 2],
+            'fixture_custom' => ['method' => 'custom', 'value' => '<input name="fixture_custom">'],
+            'fixture_upload' => ['method' => 'file'],
+        ]];
+        $this->stored = ['fixture_custom' => 'kept'];
+        $fields = $this->runtime()->page($settings, ['fixture' => 'Fixture'], 'fixture', self::noTemplates())->fields;
+
+        self::assertSame(['select', 'select', 'select', 'text', 'fixed'], array_map(static fn($field): string => $field->kind(), $fields));
+        self::assertSame([['value' => '0', 'label' => 'None'], ['value' => '9', 'label' => 'router']], $fields[0]->options);
+        self::assertSame([['value' => '0', 'label' => 'None'], ['value' => '3', 'label' => 'FF0000']], $fields[1]->options);
+        self::assertSame([['value' => '0', 'label' => '[root]'], ['value' => '5', 'label' => 'Branch']], $fields[2]->options);
+        // A custom field shows its stored value, never the plugin's HTML.
+        self::assertSame('kept', $fields[3]->value);
+
+        $result = $this->runtime()->save($settings, 'fixture', ['fixture_device' => '9', 'fixture_color' => '3', 'fixture_branch' => '5', 'fixture_custom' => 'new'], $this->paths(), self::noTemplates());
+        self::assertSame('saved', $result['status']);
+        self::assertSame(['fixture_device' => '9', 'fixture_color' => '3', 'fixture_branch' => '5', 'fixture_custom' => 'new'], array_column($this->saved[0]->writes, 'value', 'name'));
+        self::assertSame('invalid', $this->runtime()->save($settings, 'fixture', ['fixture_color' => '4'], $this->paths(), self::noTemplates())['status']);
+    }
+
     public function testCollectorRulesApplyToThePathAndBoostTabs(): void
     {
         $settings = ['path' => [
@@ -116,7 +141,7 @@ final class SettingsRuntimeTest extends TestCase
             'logrotate_enabled' => ['method' => 'checkbox'],
         ], 'boost' => ['boost_redirect' => ['method' => 'checkbox'], 'boost_rrd_update_enable' => ['method' => 'checkbox'], 'boost_other' => ['method' => 'checkbox']]];
         $tabs = ['path' => 'Paths', 'boost' => 'Boost'];
-        $this->stored = ['path_rra' => '/main/rra'];
+        $this->stored = ['path_rra' => '/main/rra', 'boost_redirect' => 'on', 'boost_rrd_update_enable' => ''];
         $this->local = ['path_rra' => '/local/rra'];
         $this->collectors = 3;
 
@@ -130,8 +155,16 @@ final class SettingsRuntimeTest extends TestCase
         self::assertFalse((new SettingsRuntime($this->backend(), 1))->page($settings, $tabs, 'path', self::noTemplates())->localPaths);
 
         $boost = $this->runtime()->page($settings, $tabs, 'boost', self::noTemplates())->fields;
-        self::assertSame([true, true, false], array_map(static fn($field): bool => $field->locked, $boost));
-        self::assertSame('on', $boost[0]->value);
+        // An enabled box cannot be cleared; a disabled one stays editable so it can be turned on.
+        self::assertSame([true, false, false], array_map(static fn($field): bool => $field->locked, $boost));
+        self::assertSame(['on', ''], [$boost[0]->value, $boost[1]->value]);
+        // Viewing writes nothing, and an unchanged save keeps both stored values.
+        self::assertSame([], $this->events);
+        $this->runtime()->save($settings, 'boost', ['boost_redirect' => 'on'], $this->paths(), self::noTemplates());
+        self::assertSame([['name' => 'boost_rrd_update_enable', 'value' => '', 'local' => false], ['name' => 'boost_other', 'value' => '', 'local' => false]], $this->saved[0]->writes);
+        $this->saved = [];
+        $this->events = [];
+        $this->replicated = [];
         $this->collectors = 1;
         self::assertSame([false, false, false], array_map(static fn($field): bool => $field->locked, $this->runtime()->page($settings, $tabs, 'boost', self::noTemplates())->fields));
 
@@ -262,12 +295,22 @@ final class SettingsRuntimeTest extends TestCase
 
             public function rows(string $sql): array
             {
-                return [];
+                return str_contains($sql, 'FROM host') ? [['id' => '9', 'name' => 'router']] : [];
             }
 
             public function languages(): array
             {
                 return ['en-US' => 'English'];
+            }
+
+            public function colors(): array
+            {
+                return [3 => 'FF0000'];
+            }
+
+            public function treeBranches(int $treeId): array
+            {
+                return $treeId === 2 ? [5 => 'Branch <5>'] : [];
             }
 
             public function collectors(): int

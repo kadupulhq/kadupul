@@ -18,9 +18,10 @@ namespace Kadupul\Platform\Domain\Settings;
 final readonly class SettingsField
 {
     /** Single-choice drop-downs; the worker resolves each to a list of options. */
-    public const array CHOICES = ['drop_array', 'drop_sql', 'drop_language', 'drop_files', 'radio'];
+    public const array CHOICES = ['drop_array', 'drop_sql', 'drop_language', 'drop_files', 'drop_callback', 'drop_tree', 'drop_color', 'radio'];
     /** Free text the browser edits directly. */
-    public const array TEXTS = ['textbox', 'filepath', 'dirpath', 'font'];
+    /** custom printed plugin HTML in legacy; here it is a plain text box so the plugin setting stays editable. */
+    public const array TEXTS = ['textbox', 'filepath', 'dirpath', 'font', 'custom'];
     public const int NAME_MAX = 128;
     private const int TEXT_MAX = 65535;
     private const int OPTIONS_MAX = 10000;

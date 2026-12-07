@@ -189,9 +189,11 @@ final readonly class SettingsRuntime
             }
             $locked = false;
             if ($tab === 'boost' && in_array($name, self::BOOST_LOCKED, true)) {
-                // More than one collector needs Boost; settings.php forced both on.
+                // More than one collector needs Boost. settings.php wrote both on
+                // whenever the tab was viewed; here an enabled box cannot be
+                // cleared, and nothing is written unless the admin saves.
                 $collectors ??= $this->backend->collectors();
-                $locked = $collectors > 1;
+                $locked = $collectors > 1 && $this->backend->stored($name, false) === 'on';
             }
             $fields[] = $this->field($name, $declaration, $tab, $locked);
         }
@@ -286,7 +288,7 @@ final readonly class SettingsRuntime
     private function options(string $method, array $declaration): ?array
     {
         $options = [];
-        if (in_array($method, ['drop_array', 'drop_sql', 'drop_files', 'drop_language'], true) && isset($declaration['none_value'])) {
+        if (in_array($method, ['drop_array', 'drop_sql', 'drop_files', 'drop_language', 'drop_callback'], true) && isset($declaration['none_value'])) {
             $options[] = ['value' => '0', 'label' => self::plain($declaration['none_value'])];
         }
         switch ($method) {
@@ -308,6 +310,24 @@ final readonly class SettingsRuntime
                 break;
             case 'drop_files':
                 $options = [...$options, ...self::files($declaration)];
+                break;
+            case 'drop_callback':
+                // Legacy offered these through an autocomplete over the same query.
+                foreach (is_string($declaration['sql'] ?? null) ? $this->backend->rows($declaration['sql']) : [] as $row) {
+                    $options[] = ['value' => self::scalar($row['id'] ?? ''), 'label' => self::plain($row['name'] ?? '')];
+                }
+                break;
+            case 'drop_color':
+                $options[] = ['value' => '0', 'label' => $this->backend->translate('None')];
+                foreach ($this->backend->colors() as $id => $hex) {
+                    $options[] = ['value' => (string) $id, 'label' => $hex];
+                }
+                break;
+            case 'drop_tree':
+                $options[] = ['value' => '0', 'label' => '[root]'];
+                foreach ($this->backend->treeBranches(is_numeric($declaration['tree_id'] ?? null) ? (int) $declaration['tree_id'] : 0) as $id => $title) {
+                    $options[] = ['value' => (string) $id, 'label' => self::plain($title)];
+                }
                 break;
             case 'radio':
                 foreach (is_array($declaration['items'] ?? null) ? $declaration['items'] : [] as $radio) {

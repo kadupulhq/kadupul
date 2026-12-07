@@ -31,6 +31,12 @@ interface SettingsBackend
     /** @return array<string, string> installed locale => language name, as form_droplanguage() lists them */
     public function languages(): array;
 
+    /** @return array<int, string> color id => hex, as form_color_dropdown() lists them */
+    public function colors(): array;
+
+    /** @return array<int, string> branch id => title of one tree's branches, as grow_dropdown_tree() lists them */
+    public function treeBranches(int $treeId): array;
+
     /** Number of enabled data collectors. */
     public function collectors(): int;
 

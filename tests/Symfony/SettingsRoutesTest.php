@@ -129,8 +129,9 @@ final class SettingsRoutesTest extends TestCase
         self::assertStringContainsString('<option value="b" selected>B</option>', $page);
         self::assertStringContainsString('<option value="x" selected>X</option>', $page);
         self::assertStringContainsString('<input type="checkbox" id="setting-boost_redirect" name="boost_redirect" value="on" checked disabled>', $page);
-        self::assertStringContainsString('<output id="setting-custom_row">kept</output>', $page);
-        self::assertStringNotContainsString('name="custom_row"', $page);
+        // Only rows without any value to save, such as a file upload, are read-only.
+        self::assertStringContainsString('<output id="setting-upload_row">kept</output>', $page);
+        self::assertStringNotContainsString('name="upload_row"', $page);
         self::assertStringContainsString('name="_token"', $page);
         // The test email form appears only on the Mail tab.
         self::assertStringNotContainsString('/settings/mail/test-email', $page);
@@ -324,7 +325,7 @@ final class SettingsRoutesTest extends TestCase
             new SettingsField('fixture_choice', 'drop_array', 'Plugin choice', '', 'b', 'b', [['value' => 'a', 'label' => 'A'], ['value' => 'b', 'label' => 'B']]),
             new SettingsField('fixture_list', 'drop_multi', 'Plugin list', '', ['x'], 'x', [['value' => 'x', 'label' => 'X'], ['value' => 'y', 'label' => 'Y']]),
             new SettingsField('boost_redirect', 'checkbox', 'Boost redirect', '', 'on', '', locked: true),
-            new SettingsField('custom_row', 'custom', 'Custom', '', 'kept', 'kept'),
+            new SettingsField('upload_row', 'file', 'Upload', '', 'kept', 'kept'),
         ], ['title' => 'Kadupul Settings (General)', 'save' => 'Save', 'test_email' => 'Send a Test Email', 'test_email_results' => 'Test Email Results',
             'local_paths' => 'NOTE: local'], false);
     }

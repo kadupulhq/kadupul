@@ -65,8 +65,11 @@ final readonly class SettingsSubmission
                     // Nothing to save: spacers carry no value, and rows the page
                     // only displays keep what is stored.
                     break;
+                case $field->method === 'checkbox' && $field->locked:
+                    // A locked box is already on and stays as stored.
+                    break;
                 case $field->method === 'checkbox':
-                    $write($name, $field->locked || $submitted ? 'on' : '');
+                    $write($name, $submitted ? 'on' : '');
                     break;
                 case $field->method === 'checkbox_group':
                     foreach ($field->items as $item) {

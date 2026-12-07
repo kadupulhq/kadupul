@@ -64,9 +64,11 @@ final class SettingsSubmissionTest extends TestCase
             new SettingsField('boost_redirect', 'checkbox', 'Boost', '', 'on', '', locked: true),
         ];
 
-        // Each member is saved under its own name; a locked box stays on even when the browser omits it.
-        self::assertSame([['name' => 'first', 'value' => '', 'local' => false], ['name' => 'second', 'value' => 'on', 'local' => false],
-            ['name' => 'boost_redirect', 'value' => 'on', 'local' => false]], $this->submit($fields, ['second' => 'on'])->writes);
+        // Each member is saved under its own name; a locked box keeps its stored value even when the browser omits it.
+        self::assertSame(
+            [['name' => 'first', 'value' => '', 'local' => false], ['name' => 'second', 'value' => 'on', 'local' => false]],
+            $this->submit($fields, ['second' => 'on'])->writes
+        );
     }
 
     /** @return iterable<string, array{string, string, list<int>, bool}> */

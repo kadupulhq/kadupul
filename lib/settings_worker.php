@@ -42,6 +42,26 @@ function settings_worker_run(array $command): array
             return $languages;
         }
 
+        public function colors(): array
+        {
+            $colors = [];
+            foreach (db_fetch_assoc('SELECT id, hex FROM colors ORDER BY SUBSTRING(hex, 0, 2), SUBSTRING(hex, 2, 2), SUBSTRING(hex, 4, 2)') ?: [] as $row) {
+                $colors[(int) $row['id']] = (string) $row['hex'];
+            }
+
+            return $colors;
+        }
+
+        public function treeBranches(int $treeId): array
+        {
+            $branches = [];
+            foreach (db_fetch_assoc_prepared('SELECT id, title FROM graph_tree_items WHERE graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 ORDER BY parent, position', [$treeId]) ?: [] as $row) {
+                $branches[(int) $row['id']] = (string) $row['title'];
+            }
+
+            return $branches;
+        }
+
         public function collectors(): int
         {
             return (int) db_fetch_cell("SELECT COUNT(*) FROM poller WHERE disabled = ''");
