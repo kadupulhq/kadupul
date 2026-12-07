@@ -82,7 +82,7 @@ final readonly class LegacyAutomationPageController
             return new Response($this->translator->trans('Unable to load Discovered Devices. Reload before retrying.', [], 'automation'), 502, self::HEADERS);
         }
         $invalid = 'Invalid Discovered Device request.';
-        return $this->forward($request, 'This Discovered Device form has expired. Open the list again and use its current form.', $invalid, 'Unable to load Discovered Devices. Reload before retrying.', fn(string $action, array $query): ?string => match ($action) {
+        return $this->forward($request, 'This Discovered Device form has expired. Open the list again and use its current form.', $invalid, 'Unable to load Discovered Devices. Reload before retrying.', fn(string $action, array $query): string => match ($action) {
             // Export and Purge now open their own pages; Purge asks before deleting. The list's Purge button sent network_id.
             'export' => $this->urls->generate('automation_discovered_device_export', is_string($query['filter'] ?? null) && $query['filter'] !== '' ? ['filter' => $query['filter']] : []),
             'purge' => $this->urls->generate('automation_discovered_device_purge', ($network = self::network($query['network'] ?? $query['network_id'] ?? '', $invalid)) > 0 ? ['network' => $network] : []),

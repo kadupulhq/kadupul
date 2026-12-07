@@ -70,7 +70,7 @@ final readonly class DiscoveredDeviceActionController
             returnRoute: 'admin_discovered_devices',
             formOptions: ['csrf_token_id' => 'automation_discovered_device_action', 'choices' => $choices],
             // The form opens on the template every selected device's Device Rule matches, as legacy did.
-            formData: static fn(array $ids): array => $add && !$request->isMethod('POST') ? $adder->suggest($ids) + ['poller_id' => array_key_first($choices['poller_id']['choices'])] : [],
+            formData: static fn(array $ids): array => $add && !$request->isMethod('POST') ? self::suggestion($adder, $ids) + ['poller_id' => array_key_first($choices['poller_id']['choices'])] : [],
             template: 'automation/automation_bulk_action.html.twig',
             templateParameters: ['operation' => $operation, 'noun' => 'devices', 'cancel_route' => 'admin_discovered_devices'],
             maxSelection: DiscoveredDeviceStore::MAX_SELECTION,
@@ -102,6 +102,24 @@ final readonly class DiscoveredDeviceActionController
             unavailable: self::UNAVAILABLE,
             uncertain: $add ? 'Add outcome is uncertain. Check the Device list before retrying.' : 'Delete outcome is uncertain. Check the Discovered Device list before retrying.',
         ));
+    }
+
+    /**
+     * Legacy lost only the suggestion when automation_find_os() failed, for example on a stored rule
+     * the database cannot compile, and still offered the form.
+     *
+     * @param non-empty-list<int> $ids
+     * @return array<string, mixed>
+     */
+    private static function suggestion(DiscoveredDeviceAdder $adder, array $ids): array
+    {
+        try {
+            return $adder->suggest($ids);
+        } catch (AutomationTemplateAccessDenied $error) {
+            throw $error;
+        } catch (\Throwable) {
+            return [];
+        }
     }
 
     /** @param array<string, mixed> $data */

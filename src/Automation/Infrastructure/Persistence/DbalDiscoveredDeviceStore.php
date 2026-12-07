@@ -119,7 +119,7 @@ final readonly class DbalDiscoveredDeviceStore implements DiscoveredDeviceStore
         if ($networkId !== null && $networkId < 1) {
             throw new \InvalidArgumentException('Invalid Network selection.');
         }
-        $this->writes->run($actorId, 'purge', $networkId === null ? 'all' : (string) $networkId, function () use ($networkId): void {
+        $this->writes->run($actorId, 'purge', 'automation_device', function () use ($networkId): void {
             // A row-by-row delete keeps the purge inside the audited transaction; legacy truncated the table.
             if ($networkId === null) {
                 $this->database->executeStatement('DELETE FROM automation_devices');
@@ -131,11 +131,12 @@ final readonly class DbalDiscoveredDeviceStore implements DiscoveredDeviceStore
 
     public function export(string $filter): iterable
     {
-        $search = '%' . addcslashes($filter, '\\%_') . '%';
+        // '!' escapes the wildcards: MySQL reads '\' as an unterminated string, so a backslash cannot be the escape character portably.
+        $search = '%' . strtr($filter, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
         $columns = ['hostname', 'ip', 'sysName', 'sysDescr', 'sysLocation', 'sysContact'];
         $order = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? 'INET_ATON(ip), id' : 'ip, id';
         // As the legacy export did: an empty filter selects every row, otherwise any of the six searched columns matches.
-        $where = $filter === '' ? '' : ' WHERE ' . implode(' OR ', array_map(static fn(string $column): string => $column . " LIKE ? ESCAPE '\\'", $columns));
+        $where = $filter === '' ? '' : ' WHERE ' . implode(' OR ', array_map(static fn(string $column): string => $column . " LIKE ? ESCAPE '!'", $columns));
         $rows = $this->database->iterateAssociative(
             'SELECT hostname, ip, sysName, sysLocation, sysContact, sysDescr, os, sysUptime, snmp, up FROM automation_devices' . $where . ' ORDER BY ' . $order,
             $filter === '' ? [] : array_fill(0, count($columns), $search),

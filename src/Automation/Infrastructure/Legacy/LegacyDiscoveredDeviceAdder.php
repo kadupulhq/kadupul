@@ -11,6 +11,7 @@ namespace Kadupul\Automation\Infrastructure\Legacy;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveredDeviceAdder;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
@@ -51,10 +52,16 @@ final readonly class LegacyDiscoveredDeviceAdder implements DiscoveredDeviceAdde
 
     public function add(int $actorId, array $ids, int $pollerId, int $hostTemplate, int $availabilityMethod): array
     {
-        // The realm may have been withdrawn since the confirmation page; this is the last check before anything is added.
-        $this->access->assertCurrent($actorId);
-        $outcome = AuditEvent::FAILED;
+        // Recorded as denied until the recheck passes, as the audited writes do.
+        $decision = $outcome = AuditEvent::DENIED;
         try {
+            // The realm may have been withdrawn since the request began; this is the last check before anything is added.
+            // assertCurrent() needs the caller's write transaction, and the worker writes on its own connection.
+            if ($this->access->authorize()->id !== $actorId) {
+                throw new AutomationTemplateAccessDenied(false);
+            }
+            $decision = AuditEvent::ALLOWED;
+            $outcome = AuditEvent::FAILED;
             $outcomes = self::outcomes($this->run([
                 'command' => 'add',
                 'actor' => $actorId,
@@ -67,7 +74,7 @@ final readonly class LegacyDiscoveredDeviceAdder implements DiscoveredDeviceAdde
             return $outcomes;
         } finally {
             try {
-                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovered_device.add', 'automation_device', implode(',', $ids), AuditEvent::ALLOWED, $outcome));
+                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovered_device.add', 'automation_device', implode(',', $ids), $decision, $outcome));
             } catch (\Throwable) {
                 // Audit failure does not change the worker's confirmed outcome.
             }
@@ -101,7 +108,6 @@ final readonly class LegacyDiscoveredDeviceAdder implements DiscoveredDeviceAdde
     /**
      * The worker's single marker line, decoded, when it reports success.
      *
-     * @param array<string, mixed> $command
      * @return array<string, mixed>
      */
     public static function result(string $output): array
@@ -109,9 +115,13 @@ final readonly class LegacyDiscoveredDeviceAdder implements DiscoveredDeviceAdde
         if (preg_match_all('/^' . self::MARKER . '=(\{[^\r\n]+\})$/m', $output, $matches) !== 1) {
             throw new \RuntimeException('The worker reported no outcome.');
         }
-        $result = json_decode($matches[1][0], true, 5);
-        if (!is_array($result) || ($result['status'] ?? null) !== 'ok') {
+        $decoded = json_decode($matches[1][0], true, 5);
+        if (!is_array($decoded) || ($decoded['status'] ?? null) !== 'ok') {
             throw new \RuntimeException('The worker did not confirm its outcome.');
+        }
+        $result = [];
+        foreach ($decoded as $field => $value) {
+            $result[is_string($field) ? $field : throw new \RuntimeException('The worker did not confirm its outcome.')] = $value;
         }
         return $result;
     }

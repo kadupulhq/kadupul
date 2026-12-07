@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -120,6 +120,15 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::DiscoveredDevices) {
+                // Discovery results are not edited; Export follows the search and Purge opens its confirmation.
+                self::assertContains('/automation/discovered-devices/export?filter=Router', $links);
+                self::assertContains('/automation/discovered-devices/purge', $links);
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
+                self::assertStringNotContainsString('>Create</a>', $html);
+                self::assertStringContainsString('aria-label="Select Router &lt;img', $html);
                 continue;
             }
             if ($native) {
@@ -221,6 +230,18 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(5000, $networksPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
         self::assertSame(1, $networksPath->query('//a[@href="/monitor/app.php/automation/networks/new"]')->length);
 
+        $devices = new \DOMDocument();
+        self::assertTrue(@$devices->loadHTML((string) $this->kernel->handle(Request::create('/monitor/app.php/automation/discovered-devices?rows=5000', server: $server))->getContent()));
+        $devicesPath = new \DOMXPath($devices);
+        $form = $devicesPath->query('//form[.//table[@id="administration-list"]]')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $form);
+        self::assertSame(['get', '/monitor/app.php/automation/discovered-devices/actions/delete'], [strtolower($form->getAttribute('method')), $form->getAttribute('action')]);
+        $buttons = $devicesPath->query('.//button[@type="submit"]', $form);
+        self::assertSame(['Delete selected', 'Add selected as Devices'], array_map(static fn(\DOMNode $button): string => trim((string) $button->textContent), iterator_to_array($buttons)));
+        self::assertSame(['', '/monitor/app.php/automation/discovered-devices/actions/add'], array_map(static fn(\DOMElement $button): string => $button->getAttribute('formaction'), iterator_to_array($buttons)));
+        self::assertSame(5000, $devicesPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
+        self::assertSame(1, $devicesPath->query('//a[@href="/monitor/app.php/automation/discovered-devices/purge"]')->length);
+
         $other = (string) $this->get(ListScreen::DataQueries)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
@@ -284,7 +305,11 @@ final class AdministrationListRoutesTest extends TestCase
             $response = $this->kernel->handle($request);
             self::assertSame(200, $response->getStatusCode());
             self::assertSame('fr', $request->getLocale());
-            if ($screen === ListScreen::Networks) {
+            if ($screen === ListScreen::DiscoveredDevices) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
+                self::assertStringContainsString('Ajouter la sélection comme appareils', (string) $response->getContent());
+                self::assertStringContainsString('Purger', (string) $response->getContent());
+            } elseif ($screen === ListScreen::Networks) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());

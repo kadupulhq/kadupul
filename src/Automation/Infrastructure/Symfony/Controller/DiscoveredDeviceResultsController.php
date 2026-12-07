@@ -67,6 +67,7 @@ final readonly class DiscoveredDeviceResultsController
         try {
             $rows = $store->export($filter);
             // Read the first row before any byte is sent, so a failed query is still a clean error.
+            /** @var \Iterator<array{hostname: string, ip: string, sysName: string, sysLocation: string, sysContact: string, sysDescr: string, os: string, sysUptime: int, snmp: bool, up: bool}> $rows */
             $rows = $rows instanceof \Iterator ? $rows : new \ArrayIterator(is_array($rows) ? $rows : iterator_to_array($rows));
             $rows->rewind();
         } catch (\Throwable) {
