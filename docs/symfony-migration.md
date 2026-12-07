@@ -3358,3 +3358,11 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+## Report administration
+
+The [report administration slice](migrations/reports-administration.md) serves
+`reports_admin.php` and `reports_user.php` from Symfony behind `ReportGate`.
+Rendering, scheduling and mail stay in the legacy report library, which runs
+in isolated workers. Report item ids are now checked against the editor's
+permissions on save.
