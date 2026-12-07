@@ -371,7 +371,7 @@ function form_actions()
         user_group_refuse($error->principal);
     }
     if ($association_tab !== null) {
-        header('Location: user_group_admin.php?action=edit&header=false&tab=' . $association_tab . '&id=' . get_nfilter_request_var('id'));
+        header('Location: user_group_admin.php?action=edit&header=false&tab=' . $association_tab . '&id=' . get_filter_request_var('id'));
         exit;
     }
     if (isset_request_var('selected_items')) {
@@ -571,7 +571,7 @@ function form_save()
 
         }
 
-        header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_nfilter_request_var('id')));
+        header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . (isset($group_id) && $group_id > 0 ? $group_id : get_filter_request_var('id')));
         exit;
     } elseif (isset_request_var('save_component_realm_perms')) {
         if (!user_group_exists(get_filter_request_var('id'))) {
@@ -646,7 +646,7 @@ function form_save()
             raise_message(1);
         }
 
-        header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_nfilter_request_var('id'));
+        header('Location: user_group_admin.php?action=edit&header=false&tab=settings&id=' . get_filter_request_var('id'));
         exit;
     } else {
         api_plugin_hook('user_group_admin_save');

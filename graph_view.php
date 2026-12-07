@@ -477,7 +477,7 @@ switch (get_nfilter_request_var('action')) {
         if (!isempty_request_var('graph_template_id') && get_request_var('graph_template_id') != '-1' && get_request_var('graph_template_id') != '0') {
             $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . implode(',', array_map('intval', preg_split('/,/', (string) get_request_var('graph_template_id'), -1, PREG_SPLIT_NO_EMPTY))) . '))';
         } elseif (get_request_var('graph_template_id') == '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (0))';
         }
 
         $limit      = (get_request_var('graphs') * (get_request_var('page') - 1)) . ',' . get_request_var('graphs');
@@ -792,7 +792,7 @@ switch (get_nfilter_request_var('action')) {
         if (!isempty_request_var('graph_template_id') && get_request_var('graph_template_id') != '-1' && get_request_var('graph_template_id') != '0') {
             $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . implode(',', array_map('intval', preg_split('/,/', (string) get_request_var('graph_template_id'), -1, PREG_SPLIT_NO_EMPTY))) . '))';
         } elseif (get_request_var('graph_template_id') == '0') {
-            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (' . get_request_var('graph_template_id') . '))';
+            $sql_where .= ($sql_where != '' ? ' AND ' : '') . ' (gl.graph_template_id IN (0))';
         }
 
         $total_rows = 0;

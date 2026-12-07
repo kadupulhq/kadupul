@@ -37,7 +37,9 @@ function form_save() {
     /* ==================================================== */
 
 	if (isset_request_var('save_component_export')) {
-		if (!isset($export_types[get_nfilter_request_var('export_type')])) {
+		$export_type = get_nfilter_request_var('export_type');
+
+		if (!is_string($export_type) || !isset($export_types[$export_type])) {
 			die_html_input_error('export_type');
 		}
 
