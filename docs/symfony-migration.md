@@ -3309,6 +3309,15 @@ Differences from legacy:
 - The legacy script that hid fields for the selected SNMP version is not
   carried over; every field is shown.
 
+### Configuration > Settings
+
+`settings.php` forwards to `/legacy/settings`, which redirects to the Symfony
+pages at `/settings` and `/settings/{tab}`. A worker builds the effective
+settings after plugin hooks and applies the legacy save rules, with
+all-or-nothing saves, no secret echo and a POST test email. See
+[the settings record](migrations/settings-page.md) for routes, boundaries and
+differences.
+
 ## Graph, data-source, report and template relationship catalogs
 
 The [ten management catalogs](migrations/management-catalogs-batch-10.md) add native
