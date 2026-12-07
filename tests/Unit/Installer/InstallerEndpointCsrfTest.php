@@ -13,7 +13,9 @@ test('installer JSON requires token-protected POST before dispatch', function ($
     copy($root . '/install/step_json.php', $dir . '/install/step_json.php');
     file_put_contents($dir . '/lib/functions.php', '<?php');
     file_put_contents($dir . '/lib/html_utility.php', '<?php function set_request_var($name, $value) {}');
-    file_put_contents($dir . '/include/auth.php', '<?php if (!is_string($_POST["__csrf_magic"] ?? null)) throw new RuntimeException("Malformed token reached auth bootstrap");');
+    // The real bootstrap refuses first (the test below); this stub lets every
+    // request through so that the endpoint's own check is what decides.
+    file_put_contents($dir . '/include/auth.php', '<?php');
     file_put_contents($dir . '/install/functions.php', '<?php echo "DISPATCH"; exit;');
     $coverage = $this->getTestResultObject()->getCodeCoverage();
     $prelude = '';
@@ -24,22 +26,23 @@ test('installer JSON requires token-protected POST before dispatch', function ($
             . 'require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';';
     }
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'installer-endpoint-test-secret');
-}
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('installer-endpoint-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[3];
 $_POST = $_GET = $_REQUEST = array();
-if ($argv[4] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
-if ($argv[4] === 'array') $_POST['__csrf_magic'] = array(csrf_get_tokens());
-if ($argv[4] === 'nested') $_POST['__csrf_magic'] = array(array(csrf_get_tokens()));
-if ($argv[4] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
+if ($argv[4] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[4] === 'header') $_SERVER['HTTP_X_CSRF_TOKEN'] = kadupul_csrf_token();
+if ($argv[4] === 'forged') $_POST['_csrf_token'] = 'forged-token';
+if ($argv[4] === 'array') $_POST['_csrf_token'] = array(kadupul_csrf_token());
+if ($argv[4] === 'nested') $_POST['_csrf_token'] = array(array(kadupul_csrf_token()));
+if ($argv[4] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $argv[2] . '/install/step_json.php';
 PHP;
@@ -77,6 +80,8 @@ PHP;
     array('POST', 'nested', 'STATUS:403'),
     array('POST', 'query', 'STATUS:403'),
     array('POST', 'valid', '{"status":"409","statusText":"Installer moved","responseText":"Reload install.php to review and run the current installation plan."}STATUS:409'),
+    array('POST', 'legacy', '{"status":"409","statusText":"Installer moved","responseText":"Reload install.php to review and run the current installation plan."}STATUS:409'),
+    array('POST', 'header', '{"status":"409","statusText":"Installer moved","responseText":"Reload install.php to review and run the current installation plan."}STATUS:409'),
 ));
 
 test('application CSRF bootstrap rejects malformed token shapes', function ($token) {
@@ -92,10 +97,18 @@ test('application CSRF bootstrap rejects malformed token shapes', function ($tok
     }
     $program = <<<'PHP'
 $_SERVER['REQUEST_METHOD'] = 'POST';
-$_POST = array('__csrf_magic' => json_decode($argv[2], true));
+$_POST = array('_csrf_token' => json_decode($argv[2], true));
 $config = array('include_path' => $argv[1] . '/include', 'is_web' => true, 'url_path' => '/');
-register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
+$_SERVER['REQUEST_URI'] = '/install/step_json.php';
+define('POLLER_VERBOSITY_DEBUG', 5);
+function raise_message($name) { $GLOBALS['events'][] = $name; }
+function validate_redirect_url($url) { return $url; }
+function cacti_log(...$args) {}
+register_shutdown_function(function () { echo implode(':', $GLOBALS['events'] ?? array()) . ':STATUS:' . (http_response_code() ?: 200); });
+require $argv[1] . '/include/vendor/autoload.php';
 require $argv[1] . '/include/csrf.php';
+// Refused before dispatch: the visitor is sent back to the page with a timeout message.
+kadupul_csrf_enforce();
 echo 'UNEXPECTED_DISPATCH';
 PHP;
     try {
@@ -104,7 +117,7 @@ PHP;
         $stderr = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0)->and($stderr)->toBe('')->and($stdout)->toBe('STATUS:403');
+        expect(proc_close($process))->toBe(0)->and($stderr)->toBe('')->and($stdout)->toBe('csrf_timeout:STATUS:302');
         if ($coverage !== null) {
             $reports = glob($dir . '/*.coverage');
             expect($reports)->toHaveCount(1);

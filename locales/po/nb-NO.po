@@ -1303,12 +1303,12 @@ msgstr "Kadupul-systemmerknad"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Merk: Kadupul-daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Lagring av innstillinger til datainnsamler %d ble hoppet over på grunn av hjerteslag."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Lagring av innstillinger til datainnsamler %d mislyktes."
@@ -12880,10 +12880,6 @@ msgstr "Et eksempel på hvordan du angir mappetillatelser vises her, men du må 
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "EKSEMPEL:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Når installasjonen er fullført, bør CSRF-banen settes til skrivebeskyttet."
 
 #: lib/installer.php
 msgid "All folders are writable"

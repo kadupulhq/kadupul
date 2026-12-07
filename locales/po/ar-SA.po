@@ -1330,12 +1330,12 @@ msgstr "ملاحظة: Kadupul Daemon PID ["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "تحذير: Kadupul Daemon PID ["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "%d فشل حفظ الإعدادات في \"جامع البيانات\"."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "%d تخطي الإعدادات المحفوظة في أداة تجميع البيانات بسبب نبضات القلب."
@@ -13345,10 +13345,6 @@ msgstr "في Windows ، يجب أن تتبع الإرشادات الواردة �
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "في مناسبات نادرة ، كان لدينا تقارير من المستخدمين الذين يواجهون بعض المشكلات الطفيفة بسبب التغييرات في الشفرة. تحدث هذه المشكلات بسبب قيام المتصفح بالاحتفاظ برمز ما قبل الترقية ، وفي الوقت الذي اتخذنا فيه خطوات لتقليل فرص حدوث ذلك ، فقد يستمر حدوثه. إذا كنت بحاجة إلى تعليمات حول كيفية مسح ذاكرة التخزين المؤقت للمتصفح ، فإن <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> يعد نقطة بداية جيدة."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "بمجرد اكتمال التثبيت لمسار CSRF ، يجب ضبطه على للقراءة فقط."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

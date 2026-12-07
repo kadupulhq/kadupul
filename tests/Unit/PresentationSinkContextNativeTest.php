@@ -73,7 +73,7 @@ test('actual presentation consumers preserve encoded links and reject malformed 
             $markers = \PresentationSinkContextEvidence::markers();
             $hits = ($case['invalid'] ?? false) ? ['lib/html_utility.php','lib/html_validate.php'] : [$case['page'],'lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits);
-            if (($case['page'] === 'data_queries.php') && !($case['invalid'] ?? false)) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits, 'cli/refresh_csrf.php'))->toBe(count($sources) + count($markers) + 10);
+            if (($case['page'] === 'data_queries.php') && !($case['invalid'] ?? false)) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/presentation-sink-context-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
         }
     } finally {

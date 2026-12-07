@@ -56,15 +56,16 @@ if ($scenario['submit'] ?? false) {
 } else {
     foreach ($scenario['ids'] as $id) $_REQUEST['chk_' . $id] = $_POST['chk_' . $id] = 'on';
 }
-function csrf_startup(): void
-{
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-tree-confirmation-secret');
-}
-require $root . '/include/vendor/csrf/csrf-magic.php';
-$_POST['__csrf_magic'] = csrf_get_tokens();
+require $root . '/include/vendor/autoload.php';
+require $root . '/include/csrf.php';
+$nativeSession = $_SESSION ?? [];
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
+session_id('tree-confirmation-native');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
+$_SESSION = $nativeSession;
+$_POST['_csrf_token'] = kadupul_csrf_token();
 function db_fetch_cell_prepared($sql, $params = array())
 {
     if (str_contains($sql, 'SELECT name')) $GLOBALS['lookups'][] = (int) $params[0];

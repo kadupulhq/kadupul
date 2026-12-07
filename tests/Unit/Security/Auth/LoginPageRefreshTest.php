@@ -42,7 +42,7 @@ function sanitize_uri($uri) { return $uri; }
 function appendHeaderSuppression($uri) { return $uri; }
 function get_selected_theme() { return 'modern'; }
 function display_output_messages($refresh = false) { return "''"; }
-function csrf_get_tokens() { return 'token'; }
+function kadupul_csrf_token() { return "token"; }
 class CactiSecureHeaders {
     public static function getNonceAttribute() { return ''; }
     public static function getNonce() { return ''; }

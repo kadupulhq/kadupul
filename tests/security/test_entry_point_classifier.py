@@ -112,16 +112,14 @@ NEW_FRAGMENT_EFFECTS = {
 }
 # helper() is declared only in lib/helpers.php, which a direct request of the
 # fragment never loads, so PHP stops there and the unlink never runs.
-# include/csrf.php is the one fragment whose $config require is reviewed as
-# ending a direct request; the same require without $config loads the file.
-HALTING = "<?php\nrequire_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');\nsystem($_GET['c']);\n"
-NOT_HALTING = "<?php\nrequire_once(__DIR__ . '/vendor/csrf/csrf-conf.php');\nsystem($_GET['c']);\n"
+# A require built from $config is not assumed to end a direct request: no
+# fragment's is reviewed as halting, so code after it stays reachable.
+HALTING = "<?php\nrequire_once($config['include_path'] . '/vendor/example/conf.php');\nsystem($_GET['c']);\n"
+NOT_HALTING = "<?php\nrequire_once(__DIR__ . '/vendor/example/conf.php');\nsystem($_GET['c']);\n"
+# include/csrf.php declares functions only; a direct request runs nothing.
+CSRF_DECLARATIONS = ("<?php\nuse Kadupul\\Platform\\Infrastructure\\Legacy\\LegacyRequestForgeryGuard;\n"
+                     "function kadupul_csrf_enforce(): void\n{\n\tif (!LegacyRequestForgeryGuard::admits($_SERVER, $_POST, false, LegacyRequestForgeryGuard::protection())) {\n\t\texit;\n\t}\n}\n")
 FRAGMENT_INCLUDES_DECLARATIONS = "<?php\ninclude('./lib/declarations.php');\n"
-# include/csrf.php refuses a malformed token before the halting require.
-CSRF_TOKEN_CHECK = ("<?php\nfunction csrf_token_is_well_formed($tokens) {\n\treturn true;\n}\n"
-                    "if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !csrf_token_is_well_formed(%s)) {\n"
-                    "\thttp_response_code(403);\n\texit;\n}\n"
-                    "require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');\n")
 # include/auth.php withdraws $guest_account from one page, nested as it ships.
 GUEST_REFUSAL = ("<?php\nif ($auth_method != 0) {\n\tif (%s) {\n\t\tunset($guest_account);\n\t}\n}\n")
 GUEST_REFUSAL_CASES = {
@@ -945,7 +943,7 @@ def tree(directory):
                        ('lib/evil.php', "<?php\nunlink('/tmp/x');\n"),
                        ('lib/helpers.php', "<?php\nfunction helper() {\n\tunlink('/tmp/x');\n}\n"),
                        ('lib/declarations.php', "<?php\nfunction declared() {\n}\n"),
-                       ('include/vendor/csrf/csrf-conf.php', "<?php\n$GLOBALS['csrf']['x'] = 1;\n"),
+                       ('include/vendor/example/conf.php', "<?php\n$GLOBALS['example']['x'] = 1;\n"),
                        ('csrf_host.php', "<?php\ninclude('./include/csrf.php');\n")):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
         (root / path).write_text(text)
@@ -1326,8 +1324,6 @@ def main():
     classifier_source = (Path(__file__).resolve().parent / 'classify_entry_points.php').read_text()
     if '// Globals a file writes at its top level, traced by hand, each with why the\n// write cannot change what an includer trusts.\nconst REVIEWED_GLOBALS' not in classifier_source:
         failures.append('REVIEWED_GLOBALS explanation is not attached to its constant')
-    if '// Fragment requires that end a direct request, traced by hand: the path is\n// built from $config, which only the bootstrap defines, so without it the\n// require names a file under / and PHP stops. Nothing after it runs.\nconst HALTING_REQUIRES' not in classifier_source:
-        failures.append('HALTING_REQUIRES explanation is not attached to its constant')
 
     count += 1
     timeout = subprocess.TimeoutExpired(['php', str(inventory.CLASSIFIER)], inventory.CLASSIFIER_TIMEOUT_SECONDS)
@@ -1424,16 +1420,11 @@ def main():
         (root / 'lib/declarations.php').write_text("<?php\nfunction declared() {\n}\n")
         if got != 'unknown':
             failures.append('fragment including a file that gained top-level code: expected unknown, got %s' % got)
-        for source, expected in ((HALTING, 'anonymous-allowed'), (NOT_HALTING, 'unknown')):
+        for source, expected in ((HALTING, 'unknown'), (NOT_HALTING, 'unknown'), (CSRF_DECLARATIONS, 'anonymous-allowed')):
             count += 1
             got = gate(root, 'include/csrf.php', source)[0]
             if got != expected:
                 failures.append('include/csrf.php with %s: expected %s, got %s' % (source.splitlines()[1], expected, got))
-        for argument, expected in (("$_POST['__csrf_magic']", 'anonymous-allowed'), ("$_GET['c']", 'unknown')):
-            count += 1
-            got = gate(root, 'include/csrf.php', CSRF_TOKEN_CHECK % argument)[0]
-            if got != expected:
-                failures.append('include/csrf.php checking %s: expected %s, got %s' % (argument, expected, got))
         (root / 'include/csrf.php').unlink()
         # The one reviewed non-literal output, only where it was reviewed.
         count += 1

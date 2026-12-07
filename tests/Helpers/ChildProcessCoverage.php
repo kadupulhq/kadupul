@@ -107,16 +107,15 @@ if (!function_exists('child_coverage_command')) {
         $producer = str_replace(DIRECTORY_SEPARATOR, '/', substr($canonicalProducer, strlen(realpath($root)) + 1));
         $sources = array(
             'tests/Helpers/ChildProcessCoverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php',
-            'tests/Fixtures/rrd-process-coverage.php', 'include/csrf.php', 'include/auth.php',
+            'tests/Fixtures/rrd-process-coverage.php', 'include/csrf.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'include/auth.php',
             'include/global_session.php', 'lib/auth.php', 'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php', 'src/IdentityAccess/Application/Port/LocalCredentials.php', 'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalCredentials.php', 'src/IdentityAccess/Application/Port/LocalLoginPolicy.php', 'src/IdentityAccess/Application/Command/ApplyLocalLoginPolicy.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php', 'src/IdentityAccess/Domain/PasswordComplexity.php', 'src/IdentityAccess/Infrastructure/Legacy/NativePasswordComplexity.php', 'src/IdentityAccess/Application/Port/AccountLockoutStatus.php', 'src/IdentityAccess/Application/Query/IsAccountLocked.php', 'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php', 'lib/functions.php', 'lib/clog_webapi.php',
             'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php',
             'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php',
             'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php',
             'templates/platform/logout_message.html.twig', 'config/services.yaml',
             'logout.php', 'data_debug.php', 'managers.php', 'utilities.php', 'rrdcleaner.php',
-            'cli/refresh_csrf.php', 'lib/csrf_rotation.php', 'lib/html_utility.php',
-            'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php', 'include/vendor/csrf/csrf-magic.php',
-            'include/vendor/csrf/csrf-conf.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php',
+            'lib/html_utility.php',
+            'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php',
             'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php',
             'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php'
         );

@@ -1303,12 +1303,12 @@ msgstr "Systémové oznámení Kadupul"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Oznámení: Démon Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Uložení nastavení do sběrače dat %d bylo přeskočeno kvůli heartbeatu."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Uložení nastavení do sběrače dat %d se nezdařilo."
@@ -12897,10 +12897,6 @@ msgstr "Zde je ukázka nastavení oprávnění složek, přestože ji možná bu
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "PŘÍKLAD:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Po dokončení instalace by měla být cesta CSRF nastavena jako pouze pro čtení."
 
 #: lib/installer.php
 msgid "All folders are writable"

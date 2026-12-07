@@ -28,6 +28,15 @@ experimental are not covered. They can change in a patch release.
 - Raising the minimum PHP, MySQL or RRDtool version.
 - Changing a default in a way that alters what gets polled or stored.
 
+## Deprecations
+
+A deprecated function, field or variable keeps working for at least one minor
+release after the one that deprecates it, and `UPGRADING.md` names its
+replacement. The csrf-magic compatibility functions (`csrf_get_tokens()`,
+`csrf_check()`, `csrf_conf()`, `csrf_startup()`, `csrf_ob_handler()`), the
+`__csrf_magic` field and the `csrfMagicToken` variable are deprecated since the
+move to Symfony CSRF.
+
 ## What forces a minor release
 
 New hooks, new CLI flags, new settings, new graph or data source types, and

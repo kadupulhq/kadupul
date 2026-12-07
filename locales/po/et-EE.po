@@ -1303,12 +1303,12 @@ msgstr "Kadupul'i süsteemiteade"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Teade: Kadupul'i deemoni PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Seadete salvestamine andmekogujasse %d jäeti pulsi tõttu vahele."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Seadete salvestamine andmekogujasse %d ebaõnnestus."
@@ -12880,10 +12880,6 @@ msgstr "Siin on näide kaustaõiguste määramisest, kuigi võib olla vaja seda 
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "NÄIDE:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Kui paigaldus on lõppenud, tuleks CSRF-tee seada kirjutuskaitstuks."
 
 #: lib/installer.php
 msgid "All folders are writable"

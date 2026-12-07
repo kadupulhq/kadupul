@@ -69,18 +69,11 @@ function bottom_footer(): void
     $GLOBALS['spikeValidationFooter']++;
 }
 
-function csrf_startup(): void
-{
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'owned-spike-controller-test-secret');
-}
-
 function spike_controller_fixture_run(): never
 {
     global $db, $scenario, $root, $config;
-    require $root . '/include/vendor/csrf/csrf-magic.php';
+    require $root . '/include/vendor/autoload.php';
+    require $root . '/include/csrf.php';
     require $root . '/lib/html_utility.php';
     require $root . '/lib/html_validate.php';
     require_once $root . '/tests/Helpers/PhpSource.php';
@@ -104,7 +97,13 @@ function spike_controller_fixture_run(): never
         INSERT INTO data_template_rrd VALUES(200,300),(201,0);
         INSERT INTO graph_templates_item VALUES(400,100,200),(401,100,200),(402,102,201),(403,101,200);
         INSERT INTO spike_source_paths VALUES(300,'rra/spike-source.rrd');");
+    $nativeSession = $_SESSION ?? [];
+    ini_set('session.use_cookies', '0');
+    session_save_path(sys_get_temp_dir());
     session_id('owned-spike-controller-test');
+    session_start();
+    register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
+    $_SESSION = $nativeSession;
     $_SERVER['REQUEST_METHOD'] = 'POST';
     $_REQUEST = ['local_graph_id' => $scenario['graph_id'] ?? '100'];
     if ($scenario['omit_graph_id'] ?? false) unset($_REQUEST['local_graph_id']);
@@ -112,7 +111,7 @@ function spike_controller_fixture_run(): never
         if (array_key_exists($field, $scenario)) $_REQUEST[$field] = $scenario[$field];
     }
     $_POST = $_REQUEST;
-    $_POST['__csrf_magic'] = csrf_get_tokens();
+    $_POST['_csrf_token'] = kadupul_csrf_token();
     $GLOBALS['spikePathCalls'] = [];
     $GLOBALS['spikeLookupParameters'] = [];
     $directory = sys_get_temp_dir() . '/spike-controller-cwd-' . bin2hex(random_bytes(8));

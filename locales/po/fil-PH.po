@@ -1303,12 +1303,12 @@ msgstr "Paunawa sa Kadupul System"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Paunawa: PID ng Kadupul Daemon["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Nilaktawan ang pag-save ng mga setting sa Data Collector %d dahil sa heartbeat."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Nabigo ang pag-save ng mga setting sa Data Collector %d."
@@ -12880,10 +12880,6 @@ msgstr "Ipinapakita rito ang halimbawa kung paano magtakda ng mga pahintulot sa 
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "HALIMBAWA:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Kapag nakumpleto na ang pag-install, dapat itakda sa read-only ang CSRF path."
 
 #: lib/installer.php
 msgid "All folders are writable"

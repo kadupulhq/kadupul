@@ -15,15 +15,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_entry_point_inventory as inventory  # noqa: E402
 
 ROOT = inventory.ROOT
-SERVED = ['include/vendor/csrf/csrf-magic.js', 'include/vendor/flag-icons/css/flag-icons.css',
+SERVED = ['include/csrf.js', 'include/vendor/example/library.js', 'include/vendor/flag-icons/css/flag-icons.css',
           'include/vendor/flag-icons/flags/4x3/se.svg', 'include/layout.js',
           'include/themes/modern/main.css', 'index.php', 'include/auth.php']
 # Denied by default beyond the baseline rows: static docs, a name in another
 # case, a bootstrap-name prefix, editor backups and nested vendor paths.
 DENIED = ['docs/Table-of-Contents.html', 'docs/html/install_unix.html', 'include/Config.php',
           'include/config.php.dist', 'include/.config.php.swp', 'include/#config.php#',
-          'include/VENDOR/autoload.php', 'include/vendor/csrf/README.md', 'include/vendor/csrf/x.php.css',
-          'include/vendor/csrf/X.PHTML.JS']
+          'include/VENDOR/autoload.php', 'include/vendor/example/README.md', 'include/vendor/example/x.php.css',
+          'include/vendor/example/X.PHTML.JS']
 # Served even with .htaccess.dist enabled.
 OPT_IN_SERVED = ['.well-known/acme-challenge/token', '.well-known/', 'index.php', 'include/js/jquery.js']
 # Denied only with .htaccess.dist enabled; these have no baseline row. The

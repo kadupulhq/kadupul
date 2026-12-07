@@ -1327,12 +1327,12 @@ msgstr "通知: Kadupul デーモン PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "警告: Kadupul デーモン PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "設定をデータコレクター%dに保存できませんでした。"
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "ハートビートのため、データコレクター%dへの設定保存がスキップされました。"
@@ -13237,10 +13237,6 @@ msgstr "Windowsでは、こちらの<a target='_blank' href='https://dev.mysql.c
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "まれに、コードの変更により軽微な問題が発生したという報告がユーザーから寄せられることがあります。これはブラウザがアップグレード前のコードをキャッシュとして保持していることが原因であり、発生する可能性を最小限に抑える対策を講じていますが、依然として発生する場合があります。ブラウザキャッシュのクリア方法については、<a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> を参照してください。"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "インストールがCSRFパスを完了したら、読み取り専用に設定する必要があります。"
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

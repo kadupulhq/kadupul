@@ -8,7 +8,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/NativeChildCoverageEvidence.php';
 /** @return list<string> */
 function admin_mutation_coverage_sources(): array
 {
-    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
 }
 
 function admin_mutation_coverage_program(): string
@@ -20,7 +20,7 @@ $GLOBALS['nativeChildCoverageSnapshot'] = NativeChildCoverageEvidence::snapshot(
     $root,
     'tests/Unit/Security/Auth/AdminMutationCsrfTest.php',
     json_encode(array($adminCsrfScenario, hash_file('sha256', __FILE__)), JSON_THROW_ON_ERROR),
-    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
+    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/csrf.php', 'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php', 'src/Platform/Application/Port/RequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php', 'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
 );
 $GLOBALS['nativeChildCoverageMarkers'] = array();
 define('ADMIN_MUTATION_TEST_COVERAGE', true);
@@ -67,13 +67,8 @@ test('plugin lifecycle redirects preserve AJAX query parameters', function () {
             . admin_mutation_coverage_program();
     }
     $program .= <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-plugin-redirect-secret');
-}
-require $root . '/include/vendor/csrf/csrf-magic.php';
+require $root . '/include/vendor/autoload.php';
+require $root . '/include/csrf.php';
 require $root . '/lib/html_utility.php';
 require $root . '/include/global_constants.php';
 function __($value) { return $value; }
@@ -90,10 +85,14 @@ function api_plugin_moveup($id) { $GLOBALS['adminCsrfMutationObserved'] = true; 
 function api_plugin_movedown($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: movedown'); }
 $config = array('poller_id' => 2, 'url_path' => '/');
 $plugins_integrated = array();
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('plugin-redirect-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42, 'sess_plugins_state' => (int) $_POST['test_state']);
 // This fixture tests redirects; the separate request matrix tests token rejection.
-$_POST['__csrf_magic'] = csrf_get_tokens();
+$_POST['_csrf_token'] = kadupul_csrf_token();
 register_shutdown_function(function () {
     if (http_response_code() === 302 && preg_grep('/^Location: .+/', headers_list())) {
         $GLOBALS['nativeChildCoverageMarkers'][] = 'redirect-response-observed';
@@ -189,13 +188,8 @@ test('account and plugin administration reject unprotected mutation requests', f
     mkdir($dir . '/include', 0700, true);
     file_put_contents($dir . '/include/auth.php', '<?php');
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-admin-test-secret');
-}
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
 require $argv[1] . '/lib/html_utility.php';
 require $argv[1] . '/include/global_constants.php';
 function __($value) { return $value; }
@@ -257,7 +251,11 @@ function api_plugin_moveup($id) { $GLOBALS['adminCsrfMutationObserved'] = true; 
 function api_plugin_movedown($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
 $config = array('poller_id' => 2, 'url_path' => '/');
 $plugins_integrated = array();
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('admin-csrf-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[4];
 $_REQUEST = array('id' => '2', 'user_id' => '2', 'group_id' => '2', 'type' => 'graph', 'policy_graphs' => '1', 'selected_items' => 'fixture', 'drp_action' => '1');
@@ -272,10 +270,11 @@ if ($argv[2] === 'plugins.php') {
 }
 $_POST = $argv[4] === 'POST' ? $_REQUEST : array();
 $_GET = $argv[4] === 'GET' ? $_REQUEST : array();
-if ($argv[5] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[5] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[5] === 'array') $_POST['__csrf_magic'] = array('bad');
-if ($argv[5] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
+if ($argv[5] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[5] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[5] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[5] === 'array') $_POST['_csrf_token'] = array('bad');
+if ($argv[5] === 'forged') $_POST['_csrf_token'] = 'forged-token';
 register_shutdown_function(function () use ($db) {
     if ($GLOBALS['mutationWrites'] > 0) echo 'WRITE';
     $epochRoute = $GLOBALS['argv'][2] !== 'plugins.php'

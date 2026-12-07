@@ -13,8 +13,12 @@ controllers and the authentication code all share the native PHP session. Its
 stateless token IDs use `SameOriginCsrfTokenManager`.
 
 `Kadupul\Platform\Infrastructure\Symfony\Csrf\CsrfTokenIds` names every token ID,
-form field and header below. `config/packages/framework.yaml` and the legacy
-bootstrap both read their stateless list from it, and a test asserts they agree.
+form field and header below. `CsrfTokenManagerConfiguration` (registered by the
+kernel) gives the manager its native-session storage, because FrameworkBundle
+builds a stateless-only manager when the session is disabled. The legacy
+bootstrap reads its stateless list from `CsrfTokenIds::STATELESS`, and
+`RequestForgeryProtectionTest` asserts that `framework.yaml` lists the same IDs
+and that the container and the legacy guard accept each other's tokens.
 
 Legacy pages reach the manager through one application port,
 `Kadupul\Platform\Application\Port\RequestForgeryProtection`, implemented by

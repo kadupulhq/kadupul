@@ -1329,12 +1329,12 @@ msgstr "Fampahafantarana: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "FAMPITANDREMANA: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Tsy nahomby ny fitahirizana ny fikirana ho any amin'ny Mpanangona angona %d."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Nodinganina ny fitahirizana ny fikirana ho any amin'ny Mpanangona angona %d noho ny heartbeat."
@@ -13260,10 +13260,6 @@ msgstr "Ao amin'ny Windows, tsy maintsy manaraka ny toromarika eto ianao <a targ
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Amin'ny tranga mahalana dia nahazo tatitra avy amin'ny mpampiasa izahay fa sendra olana madinika noho ny fiovana tao amin'ny kaody. Ireo olana ireo dia vokatry ny fihazonan'ny mpitety tranonkala ny kaody talohan'ny fanavaozana, ary na dia efa nandray fepetra hampihenana ny mety hitrangan'izany aza izahay dia mbola mety hiseho izany. Raha mila toromarika momba ny fomba fanadiovana ny cache-n'ny mpitety tranonkala ianao dia toerana tsara hanombohana ny <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a>."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Rehefa vita ny fametrahana dia tokony hapetraka ho famakiana ihany ny lalana CSRF."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

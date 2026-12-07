@@ -88,7 +88,7 @@ test('automation controllers render real SQL records and preserve declared mutat
             $report = $directory . '/automation.coverage';
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits);
             if ($case['page'] === 'automation_devices.php') {
-                expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits, 'cli/refresh_csrf.php'))
+                expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))
                     ->toBe(count($sources) + count($markers) + 10);
             }
             $coverage->merge($child);

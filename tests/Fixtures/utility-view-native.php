@@ -41,10 +41,7 @@ $_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : ($debugView ? 'data_debug
 $_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'];
 $_SERVER['REQUEST_METHOD'] = $scenario['method'] ?? 'GET';
 $_SERVER['REQUEST_URI'] = '/' . $_SERVER['PHP_SELF'] . '?' . http_build_query($scenario['request']);
-if (isset($scenario['csrf_valid'])) {
-    $_POST['__csrf_magic'] = 'isolated-csrf-boundary';
-}
-function csrf_check($fatal)
+function kadupul_csrf_request_is_valid(): bool
 {
     // Explicit admission boundary; no installed CSRF authentication claim.
     return $GLOBALS['scenario']['csrf_valid'] ?? false;
@@ -364,7 +361,7 @@ function sql_save($row, $table)
     db_execute_prepared("INSERT INTO data_debug(datasource,info,started,user,done,issue) VALUES(?,?,?,?,0,'')", [$row['datasource'],$row['info'],$row['started'],$row['user']]);
     return (int) $GLOBALS['db']->lastInsertId();
 }
-function csrf_get_tokens()
+function kadupul_csrf_token(): string
 {
     return 'isolated-csrf-boundary';
 }

@@ -65,7 +65,7 @@ final class PresentationSettingsNativeCoverageTest extends TestCase
                         $sources,
                         $markers,
                         $hits,
-                        'cli/refresh_csrf.php'
+                        'cli/md5sum.php'
                     ));
                 }
                 $coverage->merge($child);

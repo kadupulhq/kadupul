@@ -182,7 +182,7 @@ PHP;
 
     expect($exit)->toBe(0, $stderr)
         ->and($stdout)->toContain('loadPageUsingPost')
-        ->and($stdout)->toContain('__csrf_magic:csrfMagicToken')
+        ->and($stdout)->toContain('_csrf_token:csrfToken')
         ->and($stdout)->toContain("action:'item_movedown'")
         ->and($stdout)->toContain("action:'item_moveup'")
         ->and($stdout)->toContain("action:'item_remove'")
@@ -326,15 +326,11 @@ PHP;
 
 test('csrf middleware rejects empty-body POST mutations without a token', function () use ($root) {
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('defer', true);
-    csrf_conf('rewrite', false);
-    csrf_conf('auto-session', false);
-}
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_POST = array();
-require __DIR__ . '/../include/vendor/csrf/csrf-magic.php';
-echo csrf_check(false) ? 'accepted' : 'rejected';
+require __DIR__ . '/../include/vendor/autoload.php';
+require __DIR__ . '/../include/csrf.php';
+echo kadupul_csrf_request_is_valid() ? 'accepted' : 'rejected';
 PHP;
 
     $process = proc_open(

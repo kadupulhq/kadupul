@@ -215,9 +215,9 @@ test('the real-time page tells a user without the realm that permission is denie
 
 /*
  * The four real-time preferences were saved on every request, and
- * include/realtime.js sent them all by GET. csrf-magic checks the token only
- * on POST, so another site could rewrite a user's saved preferences. Polling
- * a graph stays a GET; only a POST, which has passed csrf-magic, saves.
+ * include/realtime.js sent them all by GET. The CSRF check applies only to
+ * POST, so another site could rewrite a user's saved preferences. Polling
+ * a graph stays a GET; only a POST, which has passed the CSRF check, saves.
  */
 dataset('preference request', array(
     array(array('ds_step' => '30', 'graph_start' => '-300', 'size' => '50', 'graph_nolegend' => 'true')),

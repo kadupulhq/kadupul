@@ -1329,12 +1329,12 @@ msgstr "Taarifa: Daemon ya Kadupul PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ONYO: Daemon ya Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Uhifadhi wa mipangilio kwenye Kikusanyaji Data %d Umeshingikana."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Uhifadhi wa mipangilio kwenye Kikusanyaji Data %d umerukwa kutokana na mapigo ya moyo (heartbeat)."
@@ -13260,10 +13260,6 @@ msgstr "Kwenye Windows, ni lazima ufuate maelekezo hapa <a target='_blank' href=
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Katika matukio machache, tumepokea ripoti kutoka kwa watumiaji wanaokumbana na matatizo madogo kutokana na mabadiliko katika msimbo.  Matatizo haya husababishwa na kivinjari kuhifadhi msimbo wa kabla ya kuboresha na ingawa tumechukua hatua za kupunguza uwezekano huu, bado yanaweza kutokea.  Ikiwa unahitaji maelekezo ya jinsi ya kufuta kache ya kivinjari chako, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> ni mahali pazuri pa kuanzia."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Baada ya usakinishaji kukamilika, njia ya CSRF inapaswa kuwekwa kuwa ya kusoma pekee."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

@@ -10,13 +10,8 @@ function runBulkMutationRequest($test, $controller, $method, $token, $action = '
     mkdir($dir . '/include', 0700, true);
     file_put_contents($dir . '/include/auth.php', '<?php');
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-bulk-test-secret');
-}
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
 require $argv[1] . '/lib/html_utility.php';
 require $argv[1] . '/include/global_constants.php';
 function __($value) { return $value; }
@@ -24,16 +19,21 @@ function read_config_option($name) { return ''; }
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
 function sanitize_unserialize_selected_items($value) { echo 'SELECTION'; exit; }
 function top_header() { echo 'READ'; exit; }
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('bulk-csrf-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[3];
 $_REQUEST = array('action' => json_decode($argv[5], true), 'selected_items' => 'fixture', 'drp_action' => '1');
 $_POST = $argv[3] === 'POST' ? $_REQUEST : array();
 $_GET = $argv[3] === 'GET' ? $_REQUEST : array();
-if ($argv[4] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'array') $_POST['__csrf_magic'] = array('bad');
-if ($argv[4] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
+if ($argv[4] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[4] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'array') $_POST['_csrf_token'] = array('bad');
+if ($argv[4] === 'forged') $_POST['_csrf_token'] = 'forged-token';
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $argv[1] . '/' . $argv[2];
 PHP;

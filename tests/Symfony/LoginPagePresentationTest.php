@@ -34,7 +34,7 @@ final class LoginPagePresentationTest extends TestCase
             $renderer = $kernel->getContainer()->get(LoginPageRenderer::class);
             self::assertInstanceOf(LoginPageRenderer::class, $renderer);
             $page = $renderer->begin(new Markup('fr-FR', 'UTF-8'))
-                . $renderer->formStart('Connexion', 'login.php')
+                . $renderer->formStart('Connexion', 'login.php', 'csrf-token')
                 . $renderer->credentials('Connectez-vous', 'Utilisateur', 'Mot de passe', new Markup('alice &amp; bob', 'UTF-8'))
                 . $renderer->realms('Domaine', [['value' => '2', 'name' => new Markup('LDAP &amp; Local', 'UTF-8'), 'selected' => true]])
                 . $renderer->remember('Rester connecté', true)
@@ -43,6 +43,7 @@ final class LoginPagePresentationTest extends TestCase
                 . $renderer->end();
             $xpath = $this->document($page);
             self::assertSame('alice & bob', $xpath->evaluate('string(//input[@name="login_username"]/@value)'));
+            self::assertSame('csrf-token', $xpath->evaluate('string(//form//input[@type="hidden" and @name="_csrf_token"]/@value)'));
             self::assertSame('LDAP & Local', $xpath->evaluate('string(//option[@selected])'));
             self::assertSame('Refus <reason>', $xpath->evaluate('string(//div[@class="loginErrors"])'));
             self::assertSame('Version <1>', $xpath->evaluate('string(//div[@class="versionInfo"])'));
@@ -100,7 +101,7 @@ final class LoginPagePresentationTest extends TestCase
         $xpath = $this->document($result['page']);
         self::assertSame(1, $xpath->query('//form[@id="login" and @name="login" and @method="post" and @action="login.php"]')->length);
         self::assertSame('login', $xpath->evaluate('string(//input[@name="action"]/@value)'));
-        self::assertSame(1, $xpath->query('//form[@id="login"]//input[@name="__csrf_magic"]')->length);
+        self::assertSame(1, $xpath->query('//form[@id="login"]//input[@name="_csrf_token" and @value="csrf-token"]')->length);
         self::assertTrue($result['token_valid']);
         self::assertSame('retained', $result['session']['fixture_state']);
         self::assertSame('', $xpath->evaluate('string(//input[@name="login_password"]/@value)'));

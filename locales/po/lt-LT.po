@@ -1303,12 +1303,12 @@ msgstr "Kadupul sistemos pranešimas"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Pranešimas: Kadupul demono PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Nustatymų išsaugojimas duomenų rinkikliui %d praleistas dėl širdies plakimo signalo."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Nepavyko išsaugoti nustatymų duomenų rinkikliui %d."
@@ -12897,10 +12897,6 @@ msgstr "Čia parodytas aplankų teisių nustatymo pavyzdys, nors gali tekti jį 
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "PAVYZDYS:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Baigus diegimą, CSRF kelią reikia nustatyti tik skaitomu."
 
 #: lib/installer.php
 msgid "All folders are writable"

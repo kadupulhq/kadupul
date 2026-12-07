@@ -683,7 +683,7 @@ overwrite plugin globals. A custom reskin returns before Symfony boots. The rend
 access the database; no new route or credential issuer is introduced.
 
 The native entry still owns POST validation, authentication, realm selection,
-credential persistence, native header/footer and csrf-magic output rewriting.
+credential persistence, native header/footer and the login CSRF token.
 There is one active write path. Form names, selectors, relative submission URL,
 remember choice, realm storage and keyboard focus remain compatible. Passwords
 are never copied into the rendered form. Existing native escaping is retained

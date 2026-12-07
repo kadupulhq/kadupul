@@ -1303,12 +1303,12 @@ msgstr "Kadupul-ის სისტემური შეტყობინე�
 msgid "Notice: Kadupul Daemon PID["
 msgstr "შეტყობინება: Kadupul-ის დემონის PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "პარამეტრების შენახვა მონაცემთა შემგროვებელზე %d გამოტოვებულია გულისცემის გამო."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "პარამეტრების შენახვა მონაცემთა შემგროვებელზე %d ვერ მოხერხდა."
@@ -12880,10 +12880,6 @@ msgstr "ქვემოთ ნაჩვენებია საქაღალ�
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "მაგალითი:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "ინსტალაციის დასრულების შემდეგ CSRF-ის გზა მხოლოდ კითხვადი უნდა გახდეს."
 
 #: lib/installer.php
 msgid "All folders are writable"

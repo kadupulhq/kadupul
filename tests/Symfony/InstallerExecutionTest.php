@@ -39,7 +39,7 @@ final class InstallerExecutionTest extends TestCase
     #[DataProvider('modes')]
     public function testApplicationAndNativeEntryPreservePhaseOrder(InstallationMode $mode, bool $primary, array $modeCalls): void
     {
-        $expected = ['checkInstallationStorage', 'refreshInstallationCache', 'beginInstallation', 'initializeInstallationSecret', 'convertInstallationTables', ...$modeCalls, 'migrateInstallationDefaults'];
+        $expected = ['checkInstallationStorage', 'refreshInstallationCache', 'beginInstallation', 'convertInstallationTables', ...$modeCalls, 'migrateInstallationDefaults'];
         if ($primary && $mode !== InstallationMode::Collector) {
             $expected[] = 'isPrimaryInstallation';
             $expected[] = 'installPrimaryReferenceContract';
@@ -101,7 +101,7 @@ final class InstallerExecutionTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function thrownFailures(): iterable
     {
-        foreach (['checkInstallationStorage', 'refreshInstallationCache', 'beginInstallation', 'initializeInstallationSecret', 'convertInstallationTables', 'installSelectedTemplates', 'installPrimaryServer', 'disableIncompatiblePlugins', 'migrateInstallationDefaults', 'installPrimaryReferenceContract', 'confirmInstallationVersion', 'finishInstallation', 'synchronizeInstallationCollectors', 'completeInstallation'] as $phase) {
+        foreach (['checkInstallationStorage', 'refreshInstallationCache', 'beginInstallation', 'convertInstallationTables', 'installSelectedTemplates', 'installPrimaryServer', 'disableIncompatiblePlugins', 'migrateInstallationDefaults', 'installPrimaryReferenceContract', 'confirmInstallationVersion', 'finishInstallation', 'synchronizeInstallationCollectors', 'completeInstallation'] as $phase) {
             yield $phase => [$phase];
         }
     }
@@ -220,11 +220,6 @@ final class InstallerExecutionTest extends TestCase
             public function beginInstallation(string $process): void
             {
                 ($this->record)(__FUNCTION__, [$process]);
-            }
-            /** Record this external native capability without database or process I/O. */
-            public function initializeInstallationSecret(): void
-            {
-                ($this->record)(__FUNCTION__, []);
             }
             /** Record this external native capability without database or process I/O. */
             public function convertInstallationTables(): void

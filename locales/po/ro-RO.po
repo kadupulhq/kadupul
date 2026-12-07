@@ -1303,12 +1303,12 @@ msgstr "Notificare de sistem Kadupul"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Notificare: PID demon Kadupul["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Salvarea setărilor în colectorul de date %d a fost omisă din cauza heartbeat-ului."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Salvarea setărilor în colectorul de date %d a eșuat."
@@ -12897,10 +12897,6 @@ msgstr "Aici este prezentat un exemplu de setare a permisiunilor folderelor, de�
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "EXEMPLU:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "După finalizarea instalării, calea CSRF ar trebui setată doar pentru citire."
 
 #: lib/installer.php
 msgid "All folders are writable"

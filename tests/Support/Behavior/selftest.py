@@ -1218,14 +1218,39 @@ def local_login_form_contract():
         calls = []
         def request(path, fields=None):
             calls.append((path, fields))
-            session.token = 'fixture-csrf'
+            session.token_field, session.token = '_csrf_token', 'fixture-csrf'
             return {'url': '<BASE>' + target, 'login_form': fields is None, 'admin_layout': fields is not None}
         with patch.object(session, 'request', side_effect=request):
             result = session.login('fixture-password')
         assert calls == [('/index.php', None), (target, {
             'action': 'login', 'login_username': 'admin',
-            'login_password': 'fixture-password', '__csrf_magic': 'fixture-csrf'})]
+            'login_password': 'fixture-password', '_csrf_token': 'fixture-csrf'})]
         assert result == {'url': '<BASE>' + target, 'login_form': False, 'admin_layout': True}
+    # The login form's own field wins over the page token; a page without a
+    # token field uses its meta token; historical runtimes use csrf-magic's field.
+    for markup, expected in (
+        ("<meta name='csrf-token' content='page'><form><input type='hidden' name='_csrf_token' value='csrf-token'></form>", ('_csrf_token', 'csrf-token')),
+        ("<meta name='csrf-token' content='page'><form><input name='x'></form>", ('_csrf_token', 'page')),
+        ("<form><input type='hidden' name='__csrf_magic' value='sid:a,1'></form>", ('__csrf_magic', 'sid:a,1')),
+    ):
+        parser = harness.Forms()
+        parser.feed(markup)
+        assert (parser.token or parser.meta_token) == expected, markup
+    # Every POST carries the browser's Origin, the evidence the stateless login token needs.
+    session = harness.Session('http://fixture.invalid:8080')
+    sent = []
+    class Response:
+        status, url, headers = 200, 'http://fixture.invalid:8080/index.php', {'Content-Type': 'text/html'}
+        def read(self):
+            return b"<meta name='csrf-token' content='next'>"
+    def open_request(request, timeout):
+        sent.append(request)
+        return Response()
+    with patch.object(session.opener, 'open', side_effect=open_request):
+        session.request('/index.php')
+        session.request('/index.php', {'action': 'login'})
+    assert sent[0].get_header('Origin') is None and sent[1].get_header('Origin') == 'http://fixture.invalid:8080'
+    assert (session.token_field, session.token) == ('_csrf_token', 'next')
     session = harness.Session('http://fixture.invalid')
     session.token = 'fixture-csrf'
     with patch.object(session, 'request', return_value={'url': 'https://foreign.invalid/login.php'}) as request:

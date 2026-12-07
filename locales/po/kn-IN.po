@@ -1303,12 +1303,12 @@ msgstr "Kadupul ಸಿಸ್ಟಮ್ ಸೂಚನೆ"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "ಸೂಚನೆ: Kadupul ಡೀಮನ್ PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "ಹಾರ್ಟ್‌ಬೀಟ್‌ನಿಂದಾಗಿ ಡೇಟಾ ಸಂಗ್ರಾಹಕ %d ಗೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಉಳಿಕೆಯನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "ಡೇಟಾ ಸಂಗ್ರಾಹಕ %d ಗೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸುವುದು ವಿಫಲವಾಯಿತು."
@@ -12880,10 +12880,6 @@ msgstr "ಫೋಲ್ಡರ್ ಅನುಮತಿಗಳನ್ನು ಹೇಗೆ 
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "ಉದಾಹರಣೆ:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "ಇನ್‌ಸ್ಟಾಲೇಶನ್ ಪೂರ್ಣಗೊಂಡ ನಂತರ, CSRF ಮಾರ್ಗವನ್ನು ಓದಲು-ಮಾತ್ರ ಎಂದು ಹೊಂದಿಸಬೇಕು."
 
 #: lib/installer.php
 msgid "All folders are writable"

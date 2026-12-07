@@ -1303,12 +1303,12 @@ msgstr "Kadupul rendszerértesítés"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Értesítés: Kadupul démon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "A(z) %d adatgyűjtőre mentés a heartbeat miatt kimaradt."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "A(z) %d adatgyűjtőre mentés sikertelen volt."
@@ -12880,10 +12880,6 @@ msgstr "Itt látható egy példa a mappajogosultságok beállítására, bár ez
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "PÉLDA:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "A telepítés befejezése után a CSRF útvonalat csak olvashatóra kell állítani."
 
 #: lib/installer.php
 msgid "All folders are writable"

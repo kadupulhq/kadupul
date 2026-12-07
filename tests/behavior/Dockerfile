@@ -106,8 +106,9 @@ COPY --from=assets /app/include/js /var/www/html/include/js
 COPY --from=assets /app/include/fa /var/www/html/include/fa
 COPY --from=assets /app/include/themes/midwinter /var/www/html/include/themes/midwinter
 COPY --from=assets /app/include/vendor/flag-icons /var/www/html/include/vendor/flag-icons
+# entry_point_authorization.py writes its vendor canaries here as www-data.
 RUN rm -f /var/www/html/include/config.php \
- && chown -R www-data:www-data /var/www/html/include/vendor/csrf
+ && install -d -o www-data -g www-data /var/www/html/include/vendor/entry-canary
 
 # Inline entrypoint. When ROLE=poller, generate a self-signed cert and switch Apache
 # to HTTPS on 443. Otherwise serve plain HTTP on 80.

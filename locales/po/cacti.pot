@@ -1311,12 +1311,12 @@ msgstr ""
 msgid "Notice: Kadupul Daemon PID["
 msgstr ""
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr ""
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr ""
@@ -12887,10 +12887,6 @@ msgstr ""
 
 #: lib/installer.php
 msgid "EXAMPLE:"
-msgstr ""
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
 msgstr ""
 
 #: lib/installer.php

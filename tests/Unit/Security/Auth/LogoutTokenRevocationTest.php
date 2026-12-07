@@ -44,7 +44,9 @@ function cacti_session_destroy() { $GLOBALS['events'][] = 'session_destroy'; }
 function get_cacti_version() { return '1.3.0'; }
 function api_plugin_hook($name) {}
 function api_plugin_hook_function($name, $arg = null) { return $arg; }
-function csrf_check($fatal = true) { return true; }
+// The CSRF contract has its own suites (LoginMutationCsrfTest and the mutation matrices); admit the request.
+function kadupul_csrf_request_is_valid() { return true; }
+function kadupul_csrf_token() { return "fixture-token"; }
 function set_default_action($default = '') {}
 function get_request_var($name, $default = '') { return $_GET[$name] ?? $default; }
 function __($text, ...$args) { return vsprintf($text, $args); }

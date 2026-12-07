@@ -14,7 +14,7 @@ const EXPECTED_CSP_HEADER = ENFORCE
     : 'content-security-policy-report-only';
 
 async function loginAsAdmin(page: Page): Promise<void> {
-    /* Kadupul's login form has a __csrf_magic hidden field that must echo
+    /* Kadupul's login form has a _csrf_token hidden field that must echo
      * back with the POST. Playwright's locator.fill + click picks up
      * the hidden input automatically; no manual extraction needed. */
     await page.goto('/');

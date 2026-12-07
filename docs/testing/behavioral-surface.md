@@ -63,7 +63,6 @@ console-only callers to be refused where the baseline says they must be.
 - `cli/poller_replicate.php`
 - `cli/push_out_hosts.php`
 - `cli/rebuild_poller_cache.php`
-- `cli/refresh_csrf.php`
 - `cli/remove_broken_graphs.php`
 - `cli/remove_device.php`
 - `cli/remove_graphs.php`

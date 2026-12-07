@@ -1303,12 +1303,12 @@ msgstr "Avís del sistema Kadupul"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Avís: PID del dimoni de Kadupul["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "S'ha omès el desament de la configuració al recol·lector de dades %d a causa del senyal de vida."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Ha fallat el desament de la configuració al recol·lector de dades %d."
@@ -12880,10 +12880,6 @@ msgstr "Aquí es mostra un exemple de com definir els permisos de carpeta, tot i
 #: lib/installer.php
 msgid "EXAMPLE:"
 msgstr "EXEMPLE:"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Un cop completada la instal·lació, el camí CSRF s'hauria de definir com a només lectura."
 
 #: lib/installer.php
 msgid "All folders are writable"

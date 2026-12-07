@@ -3,8 +3,8 @@
     "name": "cacti_validate_sort_column",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9204,
-        "end_line": 9211,
+        "start_line": 9210,
+        "end_line": 9217,
         "line_count": 8,
         "signature": {
             "parameters": [

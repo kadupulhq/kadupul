@@ -1330,12 +1330,12 @@ msgstr "注意：Kadupul 守護進程 PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "警告：Kadupul 背景程式 PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "設定儲存至資料收集器 %d 失敗。"
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "由於活動訊號狀態，已略過將設定儲存至資料收集器 %d。"
@@ -13240,10 +13240,6 @@ msgstr "在 Windows 上，您必須依照此處的指示操作：<a target='_bla
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "在極少數情況下，我們曾收到使用者回報因程式碼變更而遇到一些輕微問題。這些問題是由於瀏覽器保留了升級前的程式碼所致，雖然我們已採取措施將發生機率降至最低，但仍有可能發生。若您需要清除瀏覽器快取的說明，<a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> 是一個很好的起點。"
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "安裝完成後，應將 CSRF 路徑設為唯讀。"
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

@@ -166,15 +166,19 @@
 
 	// jQuery and plain scripts both use XMLHttpRequest. A custom header from
 	// another origin needs a CORS preflight, which this server does not grant.
-	var nativeOpen = XMLHttpRequest.prototype.open;
-	var nativeSend = XMLHttpRequest.prototype.send;
-	XMLHttpRequest.prototype.open = function(method, url) {
+	// The native prototype and its methods are kept here, because pace.js
+	// later replaces window.XMLHttpRequest with a wrapper of its own.
+	var xhrPrototype = XMLHttpRequest.prototype;
+	var nativeOpen = xhrPrototype.open;
+	var nativeSend = xhrPrototype.send;
+	var nativeSetRequestHeader = xhrPrototype.setRequestHeader;
+	xhrPrototype.open = function(method, url) {
 		this.kadupulCsrfTarget = isUnsafeMethod(method) && isLocalUrl(url);
 		return nativeOpen.apply(this, arguments);
 	};
-	XMLHttpRequest.prototype.send = function() {
+	xhrPrototype.send = function() {
 		if (this.kadupulCsrfTarget && token !== '') {
-			XMLHttpRequest.prototype.setRequestHeader.call(this, HEADER, token);
+			nativeSetRequestHeader.call(this, HEADER, token);
 		}
 		this.kadupulCsrfTarget = false;
 		return nativeSend.apply(this, arguments);

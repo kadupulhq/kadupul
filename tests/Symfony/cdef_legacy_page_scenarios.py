@@ -40,10 +40,18 @@ REQUIRED_CHECKS = (
 
 
 class RenderedForm(HTMLParser):
-    """Retain successful controls from the actual server-rendered legacy form."""
+    """Retain successful controls from the actual server-rendered legacy form.
 
-    def __init__(self):
+    A browser's include/csrf.js adds the page's CSRF token to a same-origin POST
+    form when it is submitted; the server no longer renders it. The page token
+    comes from the page's csrf-token meta tag, or the session's last one for a
+    partial (header=false) response that has no head.
+    """
+
+    def __init__(self, token=None):
         super().__init__()
+        self.token = token
+        self.method = None
         self.fields = {}
         self.forms = []
         self.current = None
@@ -66,8 +74,11 @@ class RenderedForm(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'input' and attrs.get('type') == 'checkbox' and name:
             self.checkboxes.append((name, 'disabled' in attrs))
+        if tag == 'meta' and attrs.get('name') == 'csrf-token' and attrs.get('content'):
+            self.token = attrs['content']
         if tag == 'form':
             self.current = {}
+            self.method = (attrs.get('method') or 'get').lower()
             return
         if self.current is None:
             return
@@ -107,6 +118,8 @@ class RenderedForm(HTMLParser):
         elif tag == 'optgroup':
             self.disabled_options = False
         elif tag == 'form' and self.current is not None:
+            if self.method == 'post' and self.token and '_csrf_token' not in self.current:
+                self.current['_csrf_token'] = self.token
             self.forms.append(self.current)
             self.current = None
 
@@ -175,16 +188,15 @@ def request(session, path, fields=None):
     with response:
         body = response.read().decode('utf-8', errors='strict')
         status = response.status
-    form = RenderedForm()
+    form = RenderedForm(session.token)
     form.feed(body)
     candidates = [fields for fields in form.forms if 'selected_items' in fields
-                  or 'save_component_template' in fields or 'save_component_graph' in fields or '__csrf_magic' in fields]
+                  or 'save_component_template' in fields or 'save_component_graph' in fields or '_csrf_token' in fields]
     if candidates:
         form.fields = next((fields for fields in candidates if 'selected_items' in fields
                            or 'save_component_template' in fields or 'save_component_graph' in fields), candidates[0])
-    token = form.fields.get('__csrf_magic')
-    if token:
-        session.token = token
+    if form.token:
+        session.token = form.token
     return status, body, form.fields
 
 
@@ -201,11 +213,11 @@ def confirmation(session, page, action, identifier, check, updates=None, enabled
     verify_list_selection(session, page, identifier, enabled, check)
     status, body, form = request(session, page, {
         'action': 'actions', 'drp_action': str(action),
-        'chk_' + str(identifier): 'on', '__csrf_magic': session.token,
+        'chk_' + str(identifier): 'on', '_csrf_token': session.token,
     })
     check(status == 200 and form.get('action') == 'actions'
           and form.get('drp_action') == str(action) and 'selected_items' in form
-          and '__csrf_magic' in form, 'legacy confirmation uses rendered selection and CSRF: ' + page)
+          and '_csrf_token' in form, 'legacy confirmation uses rendered selection and CSRF: ' + page)
     if updates:
         for name, value in updates.items():
             check(name in form, 'legacy submitted control is rendered: ' + name)
@@ -272,11 +284,11 @@ def graph_confirmation(harness, session, graph, action, check):
     before = graph_snapshot(harness)
     status, _, form = request(session, '/graphs.php', {
         'action': 'actions', 'drp_action': str(action),
-        'chk_' + str(graph): 'on', '__csrf_magic': session.token,
+        'chk_' + str(graph): 'on', '_csrf_token': session.token,
     })
     check(status == 200 and form.get('drp_action') == str(action)
           and 'selected_items' in form and 'title_format' in form
-          and '__csrf_magic' in form and graph_snapshot(harness) == before,
+          and '_csrf_token' in form and graph_snapshot(harness) == before,
           'installed graphs confirmation leaves all nine participants unchanged: ' + str(action))
     return form
 
@@ -285,12 +297,12 @@ def verify_write_access(harness, session, page, form, realm, observe, check):
     """Refuse missing CSRF and a revoked real actor realm independently."""
     before = observe()
     missing = dict(form)
-    del missing['__csrf_magic']
+    del missing['_csrf_token']
     status, body, _ = request(session, page, missing)
     check(status == 200 and 'CSRF Timeout, refreshing page.' in body and observe() == before,
           'installed legacy write requires actual CSRF before mutation: ' + page)
     # The actual global CSRF callback rotates the session and redirects to GET.
-    form['__csrf_magic'] = session.token
+    form['_csrf_token'] = session.token
     check(harness.sql(f'SELECT COUNT(*) FROM user_auth_realm WHERE user_id=1 '
                       f'AND realm_id={realm}').strip() == '1'
           and harness.sql('SELECT COUNT(*) FROM user_auth_group_members WHERE user_id=1').strip() == '0',
@@ -328,7 +340,7 @@ def verify_graph_editor(harness, session, graph, host, check):
     check(status == 200 and form.get('local_graph_id') == str(graph)
           and form.get('host_id_prev') == str(host) and form.get('host_id') == description
           and form.get('graph_template_id') == '4'
-          and form.get('save_component_graph') == '1' and '__csrf_magic' in form
+          and form.get('save_component_graph') == '1' and '_csrf_token' in form
           and f'host.php?action=edit&id={host}' in rendered.links
           and all(f"data_sources.php?action=ds_edit&id={source['local']}" in rendered.links for source in sources)
           and graph_snapshot(harness) == before,
@@ -480,7 +492,7 @@ def verify_aggregate_graph_save(harness, session, graph, color, check):
     def edit():
         status, _, form = request(session, f'/aggregate_graphs.php?action=edit&tab=details&id={local}')
         check(status == 200 and form.get('save_component_graph') == '1'
-              and form.get('local_graph_id') == str(local) and '__csrf_magic' in form,
+              and form.get('local_graph_id') == str(local) and '_csrf_token' in form,
               'installed aggregate graph edit uses actual persisted graph controls')
         form['action'] = 'save'
         return form
@@ -606,7 +618,7 @@ def verify_cdef_legacy_pages(harness, session, check):
                     f"INSERT INTO aggregate_graph_templates_graph(aggregate_template_id) VALUES ({aggregate});")
         status, body, form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
         check(status == 200 and form.get('id') == str(aggregate)
-              and form.get('save_component_template') == '1' and '__csrf_magic' in form,
+              and form.get('save_component_template') == '1' and '_csrf_token' in form,
               'installed aggregate template renders genuine editable controls')
         form['action'] = 'save'
         # The user includes the rendered items instead of retaining "Skip".

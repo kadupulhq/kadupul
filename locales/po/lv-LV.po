@@ -1330,12 +1330,12 @@ msgstr "Paziņojums: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "BRĪDINĀJUMS: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Iestatījumu saglabāšana pakalpojumā Data Collector %d neizdevās."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Iestatījumi, kas tiek saglabāti pakalpojumā Data Collector, %d tika izlaisti sirdsdarbības dēļ."
@@ -13282,10 +13282,6 @@ msgstr "Operētājsistēmā Windows jums jāievēro šeit sniegtie norādījumi 
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Retos gadījumos esam saņēmuši ziņojumus no lietotājiem, kuriem ir radušās nelielas problēmas koda izmaiņu dēļ. Šīs problēmas rada tas, ka pārlūkprogramma saglabā pirmsjaunināšanas kodu, un, lai gan esam veikuši pasākumus, lai samazinātu tā iespējamību, tā joprojām var rasties. Ja jums ir nepieciešami norādījumi par pārlūkprogrammas kešatmiņas notīrīšanu, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> ir labs sākumpunkts."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Kad instalēšana ir pabeigta, CSRF ceļš ir jāiestata kā tikai lasāms."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

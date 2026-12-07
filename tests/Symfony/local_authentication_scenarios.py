@@ -66,7 +66,7 @@ def verify_local_authentication(harness, database_sessions, check):
         session.before_login_cookie = cookie(session, 'Cacti')
         fields = {'action': 'login', 'login_username': name, 'login_password': supplied, 'realm': '0'}
         if csrf:
-            fields['__csrf_magic'] = session.token
+            fields[session.token_field] = session.token
         if remember:
             fields['remember_me'] = 'on'
         return session.request(form['url'][len('<BASE>'):], fields)
@@ -104,7 +104,7 @@ def verify_local_authentication(harness, database_sessions, check):
             malformed = Session(harness.base)
             form = malformed.request('/index.php')
             fields = {'action': 'login', 'login_username': username, 'login_password': password,
-                      'realm': '0', '__csrf_magic': malformed.token}
+                      'realm': '0', malformed.token_field: malformed.token}
             value = fields.pop(field)
             fields[field + '[]'] = value
             response = malformed.request(form['url'][len('<BASE>'):], fields)

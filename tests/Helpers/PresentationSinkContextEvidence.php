@@ -49,7 +49,6 @@ final class PresentationSinkContextEvidence
     {
         return [
             'cacti.sql',
-            'cli/refresh_csrf.php',
             'color_templates.php',
             'composer.json',
             'composer.lock',
@@ -67,8 +66,6 @@ final class PresentationSinkContextEvidence
             'include/plugins.php',
             'include/runtime.php',
             'include/vendor/composer/installed.json',
-            'include/vendor/csrf/csrf-conf.php',
-            'include/vendor/csrf/csrf-magic.php',
             'lib/aggregate.php',
             'lib/api_aggregate.php',
             'lib/api_automation.php',
@@ -120,13 +117,17 @@ final class PresentationSinkContextEvidence
             'src/Graphing/Domain/Font/GraphFontResolver.php',
             'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php',
             'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php',
+            'src/Platform/Application/Port/RequestForgeryProtection.php',
             'src/Platform/Contract/IconRegistry.php',
             'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php',
             'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php',
             'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',
             'src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php',
+            'src/Platform/Infrastructure/Legacy/LegacyRequestForgeryGuard.php',
             'src/Platform/Infrastructure/Legacy/LegacyRequestContext.php',
             'src/Platform/Infrastructure/Legacy/LegacyLogText.php',
+            'src/Platform/Infrastructure/Symfony/Csrf/CsrfTokenIds.php',
+            'src/Platform/Infrastructure/Symfony/Csrf/SymfonyRequestForgeryProtection.php',
             // lib/functions.php loads the data input substitution scanner directly.
             'src/DataInput/Domain/InputStringSubstitution.php',
             // include/global_languages.php selects the locale through these.

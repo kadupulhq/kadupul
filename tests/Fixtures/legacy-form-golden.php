@@ -14,7 +14,7 @@
 // child includes is loaded with its calls to time(), date() and the other
 // clock functions pointed at the frozen time. The output is then recorded as
 // printed, except for what still differs between runs or machines:
-// - the CSP nonce becomes <NONCE> and csrf-magic tokens become <CSRF>;
+// - the CSP nonce becomes <NONCE> and CSRF tokens become <CSRF>;
 // - the emitted cactiVersion must match the current release, then becomes <VERSION>;
 // - the checkout and the scratch directory become <ROOT> and <DIR>, also
 //   where they appear HTML-escaped, and the machine name in the default
@@ -624,13 +624,6 @@ require $root . '/lib/html_validate.php';
 $database_sessions = array($database_hostname . ':' . $database_port . ':' . $database_default => new LegacyFormGoldenConnection());
 $config['cacti_db_version'] = CACTI_VERSION;
 
-// Use a real external secret beside the scenario, outside the served checkout.
-$config['path_csrf_web_root'] = $root;
-$config['path_csrf_secret'] = $directory . '/csrf-secret.php';
-$fixtureCsrfSecret = bin2hex(random_bytes(32));
-if (file_put_contents($config['path_csrf_secret'], $fixtureCsrfSecret) !== strlen($fixtureCsrfSecret)) {
-    throw new RuntimeException('Unable to create the form fixture CSRF secret');
-}
 session_save_path($directory);
 session_name($cacti_session_name);
 session_start();
@@ -679,8 +672,8 @@ require $root . '/lib/poller.php';
 require $root . '/lib/snmpagent.php';
 require $root . '/lib/aggregate.php';
 require $root . '/lib/api_automation.php';
-// Opened before csrf-magic adds its rewriting buffer, so the captured output
-// is what that buffer hands to the web server.
+// Opened before any page output, so the captured output is what the web
+// server receives.
 ob_start();
 $capture_level = ob_get_level();
 register_shutdown_function(function () use ($root, $directory, $capture_level, &$diagnostics) {
@@ -716,9 +709,7 @@ register_shutdown_function(function () use ($root, $directory, $capture_level, &
     $result = array('html' => $html, 'session' => $session, 'diagnostics' => $diagnostics, 'log' => $log);
     array_walk_recursive($result, function (&$value) use ($replace) {
         if (is_string($value)) {
-            // A csrf-magic token is an HMAC of the session id and the time,
-            // followed by that time.
-            $value = preg_replace('/\b(sid|cookie|key|user|ip):[0-9a-f]{40,128},[0-9]+/', '$1:<CSRF>', strtr($value, $replace));
+            $value = strtr($value, $replace);
         }
     });
     if (defined('PRESENTATION_PAGE_NATIVE') && isset($GLOBALS['nativePresentationObserver'])) {

@@ -57,16 +57,8 @@ final class ConsoleExtensionRuntime
             \kill_session_var('sess_field_values');
             \debug_log_clear();
         });
-        // include/csrf.js, loaded by the head, adds the token to plugin forms.
-        $fragments = [
-            'head' => $head, ...$chrome, 'before' => $before, 'after' => $after,
-            'bottom' => $bottom,
-        ];
-
-        foreach (array_keys($chrome) as $part) {
-            $chrome[$part] = $fragments[$part];
-            unset($fragments[$part]);
-        }
+        // include/csrf.js, loaded by the head, adds the CSRF token to plugin forms.
+        $fragments = ['head' => $head, 'before' => $before, 'after' => $after, 'bottom' => $bottom];
 
         return [
             'full_page' => $fullPage,

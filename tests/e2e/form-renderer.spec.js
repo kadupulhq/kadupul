@@ -22,7 +22,6 @@ async function load(page, scenario) {
   await page.evaluate(() => {
     window.urlPath = '/';
     window.cactiNonce = '';
-    window.CsrfMagic = { end() {} };
     window.cactiVersion = 'fixture';
     window.zoom_i18n_settings = {};
     window.graphs = [];

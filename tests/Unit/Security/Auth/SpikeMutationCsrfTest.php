@@ -13,13 +13,8 @@ test('spike removal requires explicit POST intent before RRD access', function (
     // This request never reaches RRDtool; the path check is the unit under test in RrdPathContainmentTest.
     file_put_contents($dir . '/lib/rrd.php', '<?php function rrd_check_path($path, $rra_base = null, $logopt = null) { return true; }');
     $program = <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-spike-test-secret');
-}
-require $argv[1] . '/include/vendor/csrf/csrf-magic.php';
+require $argv[1] . '/include/vendor/autoload.php';
+require $argv[1] . '/include/csrf.php';
 require $argv[1] . '/lib/html_utility.php';
 require $argv[1] . '/include/global_constants.php';
 function __($text, ...$args) { return $args ? vsprintf($text, $args) : $text; }
@@ -37,7 +32,11 @@ class spikekill {
     public function remove_spikes() { echo $this->dryrun ? 'DRYRUN' : 'MUTATION'; exit; }
 }
 $config = array('base_path' => getcwd());
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('spike-csrf-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[2];
 $_REQUEST = array('local_graph_id' => $argv[6]);
@@ -45,10 +44,11 @@ if ($argv[5] === 'true') $_REQUEST['dryrun'] = 'true';
 $spikeMethod = json_decode($argv[4], true);
 if ($spikeMethod !== null) $_REQUEST['method'] = $spikeMethod;
 $_POST = $argv[2] === 'POST' ? $_REQUEST : array();
-if ($argv[3] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[3] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[3] === 'array') $_POST['__csrf_magic'] = array('bad');
-if ($argv[3] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
+if ($argv[3] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[3] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[3] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[3] === 'array') $_POST['_csrf_token'] = array('bad');
+if ($argv[3] === 'forged') $_POST['_csrf_token'] = 'forged-token';
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $argv[1] . '/spikekill.php';
 PHP;
