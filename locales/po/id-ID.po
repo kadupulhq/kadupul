@@ -338,7 +338,7 @@ msgstr "Tidak Ada Grafik Ditemukan"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "Kembali"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cari"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Harap masukkan kata sandi Kadupul baru Anda."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Simpan"
 
@@ -1329,12 +1329,12 @@ msgstr "Pemberitahuan: Daemon Kadupul PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "PERINGATAN: Daemon Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Penyimpanan pengaturan ke Pengumpul Data %d Gagal."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Penyimpanan pengaturan ke Pengumpul Data %d dilewati karena heartbeat."
@@ -1464,7 +1464,7 @@ msgstr "Aktif"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Semua"
 
@@ -11551,7 +11551,7 @@ msgstr "Masukkan ekspresi reguler"
 msgid "Enter a search term"
 msgstr "Masukkan kata kunci pencarian"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Masukkan kata kunci"
 
@@ -11768,7 +11768,7 @@ msgstr "Simpangan Baku"
 msgid "Standard Mode"
 msgstr "Mode Standar"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Templat Dipilih"
 
@@ -15921,60 +15921,24 @@ msgstr "Waktu Sejak Pembaruan"
 msgid "Total Size [MB]:"
 msgstr "Total Ukuran [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Setelah Anda mengubah Model Izin Grafik, Anda harus mengaudit izin Grafik Efektif Pengguna dan Grup Pengguna untuk memastikan Anda masih memiliki kontrol yang memadai atas Grafik Anda. CATATAN: Jika Anda ingin membatasi semua Grafik pada Model Izin Grafik Perangkat atau Templat Grafik, Kebijakan Grafik default harus diatur ke 'Tolak'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Semua Templat Dipilih"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Peringatan Perubahan Model Izin"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Mengubah Model Izin akan mengubah izin Grafik efektif pengguna."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "File Dipilih"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Pengaturan Kadupul (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "CATATAN: Pengaturan Jalur pada Tab ini hanya disimpan secara lokal!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Plugin Dipilih"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Interval Poller harus lebih kecil dari Interval Cron"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Pilih File"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Pilih Plugin"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Pilih Templat"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Kirim Email Uji"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Hasil Uji Email"
 

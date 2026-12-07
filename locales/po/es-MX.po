@@ -338,7 +338,7 @@ msgstr "Ningún gráfico encontrado"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "Regresar"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Buscar"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Por favor, ingrese su nueva contraseña de Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Guardar"
 
@@ -1329,12 +1329,12 @@ msgstr "Aviso: Demonio de Kadupul PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ADVERTENCIA: Demonio de Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Los ajustes se guardan en Colector de datos %d Fallido."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Se omitió el guardado de la configuración en el recopilador de datos %d debido al heartbeat."
@@ -1466,7 +1466,7 @@ msgstr "Activo"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Todos"
 
@@ -11572,7 +11572,7 @@ msgstr "Ingrese una expresión regular"
 msgid "Enter a search term"
 msgstr "Término de búsqueda"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Ingresa palabra clave"
 
@@ -11789,7 +11789,7 @@ msgstr "Desviaciones estandar"
 msgid "Standard Mode"
 msgstr "Modo estándar"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Plantillas seleccionadas"
 
@@ -15954,60 +15954,24 @@ msgstr "Tiempo desde actualización"
 msgid "Total Size [MB]:"
 msgstr "Tamaño Total [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Después de cambiar el Modelo de Permisos de Gráficos, debe auditar su permiso de Gráficos Efectivos de Usuarios y Grupos de Usuarios para asegurarse de que todavía tiene el control adecuado de sus Gráficos.  NOTA: Si desea restringir todos los Gráficos en el Modelo de Permisos de Gráficos de Dispositivos o Plantillas de Gráficos, la Política de Gráficos predeterminada debe establecerse en 'Denegar'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Todas las Plantillas seleccionadas"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Cambio de Advertencia de Modelo de Permiso"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Cambiar el modelo de permisos alterará los permisos efectivos de Graph de un usuario."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Archivo seleccionado"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Configuración de Kadupul (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "NOTA: ¡La configuración de rutas en esta pestaña solo se guarda localmente!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Plugins seleccionados"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Intervalo de Sondeo debe ser inferior al intervalo de Cron"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Selecciona archivo(s)"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Selecciona Plugin(s)"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Selecciona Plantilla(s)"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Enviar correo de prueba"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Resultados del correo electrónico de prueba"
 

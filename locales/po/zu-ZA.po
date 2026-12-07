@@ -338,7 +338,7 @@ msgstr "Awekho Amagrafu Atholakele"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "Buyela"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Sesha"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Sicela ufake iphasiwedi yakho entsha ye-Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Londoloza"
 
@@ -1329,12 +1329,12 @@ msgstr "Isaziso: I-Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ISEXWAYISO: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d Kuhlulekile."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Ukulondolozwa kwezilungiselelo kuMqoqi Wedatha %d kweqiwe ngenxa yokushaya kwenhliziyo."
@@ -1466,7 +1466,7 @@ msgstr "Kuyasebenza"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Konke"
 
@@ -11572,7 +11572,7 @@ msgstr "Faka inkulumo evamile"
 msgid "Enter a search term"
 msgstr "Faka igama lokusesha"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Faka igama elingukhiye"
 
@@ -11789,7 +11789,7 @@ msgstr "Ukuphambuka Okujwayelekile"
 msgid "Standard Mode"
 msgstr "Imodi Ejwayelekile"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Izifanekiso Zikhethiwe"
 
@@ -15954,60 +15954,24 @@ msgstr "Isikhathi Kusukela Ekubuyekezweni"
 msgid "Total Size [MB]:"
 msgstr "Isamba Sosayizi [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Ngemva kokushintsha Imodeli Yemvume Yegrafu kufanele uhlole izimvume zokusebenza zegrafu Zabasebenzisi Namaqembu Abasebenzisi ukuze uqinisekise ukuthi usenokulawula okwanele kwamaGrafu akho. QAPHELA: Uma ufuna ukukhawulela wonke Amagrafu kuDivayisi noma kuModeli Yemvume Yegrafu Yesifanekiso Segrafu, Inqubomgomo Yegrafu ezenzakalelayo kufanele isethwe ku-'Nqaba'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Zonke Izifanekiso Zikhethiwe"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Isexwayiso Sokushintsha Imodeli Yemvume"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Ukushintsha Imodeli Yemvume kuzoguqula izimvume Zegrafu ezisebenzayo zabasebenzisi."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Amafayela Akhethiwe"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Izilungiselelo Ze-Kadupul (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "QAPHELA: Izilungiselelo Zendlela kule Thebhu zilondolozwa endaweni kuphela!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Ama-Plugin Akhethiwe"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Isikhawu Se-Poller kufanele sibe ngaphansi Kwesikhawu Se-Cron"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Khetha Amafayela"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Khetha Ama-Plugin"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Khetha Izifanekiso"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Thumela I-imeyili Yokuhlola"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Imiphumela Yokuhlola I-imeyili"
 

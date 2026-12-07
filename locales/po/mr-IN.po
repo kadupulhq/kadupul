@@ -338,7 +338,7 @@ msgstr "कोणतेही आलेख सापडले नाहीत"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "परत जा"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "शोधा"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "कृपया तुमचा नवीन Kadupul पासवर्ड प्रविष्ट करा."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "जतन करा"
 
@@ -1329,12 +1329,12 @@ msgstr "सूचना: Kadupul डीमन PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "चेतावणी: Kadupul डीमन PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "डेटा कलेक्टर %d वर सेटिंग्ज जतन करणे अयशस्वी झाले."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "हार्टबीटमुळे डेटा कलेक्टर %d वर सेटिंग्ज जतन करणे वगळले."
@@ -1466,7 +1466,7 @@ msgstr "सक्रिय"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "सर्व"
 
@@ -11572,7 +11572,7 @@ msgstr "रेग्युलर एक्स्प्रेशन प्रव�
 msgid "Enter a search term"
 msgstr "शोध शब्द प्रविष्ट करा"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "कीवर्ड प्रविष्ट करा"
 
@@ -11789,7 +11789,7 @@ msgstr "मानक विचलने (Standard Deviations)"
 msgid "Standard Mode"
 msgstr "मानक मोड"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "निवडलेले टेम्पलेट्स"
 
@@ -15954,60 +15954,24 @@ msgstr "अद्यतनापासूनचा वेळ"
 msgid "Total Size [MB]:"
 msgstr "एकूण आकार [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "आलेख परवानगी मॉडेल बदलल्यानंतर, तुमच्याकडे तुमच्या आलेखांचे पुरेसे नियंत्रण अजूनही आहे याची खात्री करण्यासाठी तुम्ही तुमच्या वापरकर्त्यांच्या आणि वापरकर्ता गटांच्या प्रभावी आलेख परवानगीचे ऑडिट करावे. टीप: जर तुम्हाला डिव्हाइस किंवा आलेख टेम्पलेट आलेख परवानगी मॉडेलवर सर्व आलेख प्रतिबंधित करायचे असतील, तर डीफॉल्ट आलेख धोरण 'Deny' वर सेट केले पाहिजे."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "सर्व टेम्पलेट्स निवडले"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "परवानगी मॉडेल बदलण्याची चेतावणी"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "परवानगी मॉडेल बदलल्याने वापरकर्त्यांच्या प्रभावी आलेख परवानग्या बदलतील."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "निवडलेल्या फाइल्स"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Kadupul सेटिंग्ज (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "टीप: या टॅबवरील मार्ग सेटिंग्ज फक्त स्थानिक पातळीवर जतन केल्या जातात!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "निवडलेली प्लगिन्स"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "पोलर अंतर Cron अंतरापेक्षा कमी असणे आवश्यक आहे"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "फाइल्स निवडा"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "प्लगइन निवडा"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "टेम्पलेट्स निवडा"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "चाचणी ईमेल पाठवा"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "चाचणी ईमेल परिणाम"
 

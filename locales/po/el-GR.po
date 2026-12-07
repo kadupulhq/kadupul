@@ -339,7 +339,7 @@ msgstr "Δεν βρέθηκαν γραφήματα"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -404,8 +404,8 @@ msgstr "Επιστροφή"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -641,7 +641,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Εισαγάγετε τον νέο σας κωδικό πρόσβασης Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Αποθήκευση"
 
@@ -1330,12 +1330,12 @@ msgstr "Σημείωση: Kadupul Daemon PID ["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Kadupul Daemon PID ["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Οι ρυθμίσεις αποθηκεύονται στον συλλέκτη δεδομένων %d απέτυχαν."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Η αποθήκευση ρυθμίσεων στον συλλέκτη δεδομένων %d παραλείφθηκε λόγω παλμού ελέγχου (heartbeat)."
@@ -1467,7 +1467,7 @@ msgstr "Ενεργό"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Όλα"
 
@@ -11573,7 +11573,7 @@ msgstr "Εισαγάγετε μια κανονική έκφραση"
 msgid "Enter a search term"
 msgstr "Εισαγάγετε έναν όρο αναζήτησης"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Εισάγετε Λέξεις-Κλειδιά"
 
@@ -11790,7 +11790,7 @@ msgstr "Τυπικές αποκλίσεις"
 msgid "Standard Mode"
 msgstr "Τυπική λειτουργία"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Τα πρότυπα έχουν επιλεγεί"
 
@@ -15955,60 +15955,24 @@ msgstr "Χρόνος από την ενημέρωση"
 msgid "Total Size [MB]:"
 msgstr "Συνολικό μέγεθος [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Αφού αλλάξετε το Μοντέλο άδειας γραφήματος, θα πρέπει να ελέγξετε την άδεια του Αποτελεσματικού γραφήματος χρηστών και ομάδων χρηστών για να διασφαλίσετε ότι εξακολουθείτε να έχετε επαρκή έλεγχο των γραφημάτων σας.  ΣΗΜΕΊΩΣΗ: Εάν θέλετε να περιορίσετε όλα τα γραφήματα στο μοντέλο άδειας γραφήματος προτύπου συσκευής ή γραφήματος, η προεπιλεγμένη πολιτική γραφήματος θα πρέπει να οριστεί σε \"Απόρριψη\"."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Όλα τα πρότυπα έχουν επιλεγεί"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Αλλαγή Προειδοποίησης Μοντέλου Άδειας"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Η αλλαγή του μοντέλου δικαιωμάτων θα μεταβάλει τα αποτελεσματικά δικαιώματα γραφήματος των χρηστών."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Αρχεία που έχουν επιλεγεί"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Ρυθμίσεις Kadupul (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "ΣΗΜΕΙΩΣΗ: Οι ρυθμίσεις διαδρομής σε αυτήν την καρτέλα αποθηκεύονται μόνο τοπικά!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Τα πρόσθετα έχουν επιλεγεί"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Το διάστημα διαστήματος πρέπει να είναι μικρότερο από το διάστημα Cron"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Επιλογή αρχείου(s)"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Επιλέξτε Plugin (s)"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Επιλέξτε πρότυπα"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Στείλτε ένα μήνυμα δοκιμής"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Ελέγξτε τα αποτελέσματα ηλεκτρονικού ταχυδρομείου"
 

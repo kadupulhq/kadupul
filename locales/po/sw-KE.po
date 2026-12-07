@@ -338,7 +338,7 @@ msgstr "Hakuna Grafu Zilizopatikana"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "Rudi"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tafuta"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Tafadhali ingiza nenosiri lako jipya la Kadupul."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Hifadhi"
 
@@ -1329,12 +1329,12 @@ msgstr "Taarifa: Daemon ya Kadupul PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "ONYO: Daemon ya Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Uhifadhi wa mipangilio kwenye Kikusanyaji Data %d Umeshingikana."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Uhifadhi wa mipangilio kwenye Kikusanyaji Data %d umerukwa kutokana na mapigo ya moyo (heartbeat)."
@@ -1466,7 +1466,7 @@ msgstr "Amilifu"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Zote"
 
@@ -11572,7 +11572,7 @@ msgstr "Ingiza usemi wa kawaida"
 msgid "Enter a search term"
 msgstr "Ingiza neno la utafutaji"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Ingiza neno kuu"
 
@@ -11789,7 +11789,7 @@ msgstr "Mikenkeuko Sanifu"
 msgid "Standard Mode"
 msgstr "Hali ya Kawaida"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Violezo Vilivyochaguliwa"
 
@@ -15954,60 +15954,24 @@ msgstr "Muda Tangu Sasisho"
 msgid "Total Size [MB]:"
 msgstr "Ukubwa wa Jumla [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Baada ya kubadilisha Muundo wa Ruhusa za Grafu unapaswa kukagua ruhusa fanisi za Grafu za Watumiaji na Vikundi vyako vya Watumiaji ili kuhakikisha kuwa bado una udhibiti wa kutosha wa Grafu zako. KUMBUKA: Ikiwa unataka kuzuia Grafu zote katika Muundo wa Ruhusa za Grafu za Kifaa au Kiolezo cha Grafu, Sera chaguomsingi ya Grafu inapaswa kuwekwa kuwa 'Kataa'."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Violezo Vyote Vimechaguliwa"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Onyo la Kubadilisha Muundo wa Ruhusa"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Kubadilisha Muundo wa Ruhusa kutabadilisha ruhusa fanisi za Grafu za mtumiaji."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Faili Zilizochaguliwa"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Mipangilio ya Kadupul (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "KUMBUKA: Mipangilio ya Njia kwenye Kichupo hiki inahifadhiwa ndani ya mfumo pekee!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Programu-jalizi Zilizochaguliwa"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Muda wa Poller ni lazima uwe mfupi kuliko Muda wa Cron"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Chagua Faili"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Chagua Programu-jalizi"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Chagua Violezo"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Tuma Barua pepe ya Majaribio"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Matokeo ya Barua pepe ya Majaribio"
 

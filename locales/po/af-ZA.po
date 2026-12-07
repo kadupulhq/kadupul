@@ -338,7 +338,7 @@ msgstr "Geen grafieke gevind nie"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "Keer terug"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Soek"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "Voer asseblief jou nuwe Kadupul-wagwoord in."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Stoor"
 
@@ -1329,12 +1329,12 @@ msgstr "Kennisgewing: Kadupul-daemoon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "WAARSKUWING: Kadupul-daemoon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Instellingstoor na Dataversamelaar %d het misluk."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Instellingstoor na Dataversamelaar %d oorgeslaan weens hartklop."
@@ -1466,7 +1466,7 @@ msgstr "Aktief"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Alles"
 
@@ -11572,7 +11572,7 @@ msgstr "Voer 'n gereelde uitdrukking in"
 msgid "Enter a search term"
 msgstr "Voer 'n soekterm in"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Voer sleutelwoord in"
 
@@ -11789,7 +11789,7 @@ msgstr "Standaardafwykings"
 msgid "Standard Mode"
 msgstr "Standaardmodus"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Sjablone gekies"
 
@@ -15954,60 +15954,24 @@ msgstr "Tyd sedert bywerking"
 msgid "Total Size [MB]:"
 msgstr "Totale grootte [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Nadat jy die grafiektoestemmingsmodel verander het, moet jy jou gebruikers en gebruikersgroepe se effektiewe grafiektoestemmings oudit om te verseker dat jy steeds voldoende beheer oor jou grafieke het. NOTA: As jy alle grafieke op die Toestel- of Grafieksjabloon-grafiektoestemmingsmodel wil beperk, moet die verstekgrafiekbeleid op 'Weier' gestel word."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Alle sjablone gekies"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Waarskuwing oor verandering van toestemmingsmodel"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Die verandering van die toestemmingsmodel sal 'n gebruiker se effektiewe grafiektoestemmings verander."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Lêers gekies"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Kadupul-instellings (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "LET WEL: Padinstellings op hierdie oortjie word slegs plaaslik gestoor!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Inproppe gekies"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Peilerinterval moet minder as Cron-interval wees"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "Kies lêer(s)"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Kies inprop(pe)"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Kies sjabloon/sjablone"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Stuur 'n toets-e-pos"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Toets e-posresultate"
 

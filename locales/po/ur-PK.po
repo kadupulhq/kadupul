@@ -338,7 +338,7 @@ msgstr "کوئی گرافس نہیں ملے"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "واپس"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "تلاش کریں"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "براہ کرم اپنا نیا Kadupul پاس ورڈ درج کریں۔"
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "محفوظ کریں"
 
@@ -1329,12 +1329,12 @@ msgstr "اطلاع: Kadupul ڈیمن PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "انتباہ: Kadupul ڈیمن PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Data Collector %d میں ترتیبات محفوظ کرنا ناکام رہا۔"
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "ہارٹ بیٹ کی وجہ سے Data Collector %d میں ترتیبات محفوظ کرنا نظرانداز کیا گیا۔"
@@ -1466,7 +1466,7 @@ msgstr "فعال"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "سب"
 
@@ -11572,7 +11572,7 @@ msgstr "ایک ریگولر ایکسپریشن درج کریں"
 msgid "Enter a search term"
 msgstr "تلاش کی اصطلاح درج کریں"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "مطلوبہ لفظ درج کریں"
 
@@ -11789,7 +11789,7 @@ msgstr "معیاری انحرافات (Standard Deviations)"
 msgid "Standard Mode"
 msgstr "معیاری موڈ"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "منتخب کردہ ٹیمپلیٹس"
 
@@ -15954,60 +15954,24 @@ msgstr "اپ ڈیٹ کے بعد کا وقت"
 msgid "Total Size [MB]:"
 msgstr "کل سائز [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "گراف اجازت ماڈل تبدیل کرنے کے بعد آپ کو اپنے صارفین اور صارف گروپس کی مؤثر گراف اجازتوں کا آڈٹ کرنا چاہیے تاکہ یہ یقینی بنایا جا سکے کہ آپ کے پاس اپنے گرافس پر اب بھی مناسب کنٹرول موجود ہے۔ نوٹ: اگر آپ ڈیوائس یا گراف ٹیمپلیٹ گراف اجازت ماڈل پر تمام گرافس کو محدود کرنا چاہتے ہیں، تو ڈیفالٹ گراف پالیسی 'Deny' پر سیٹ ہونی چاہیے۔"
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "تمام ٹیمپلیٹس منتخب ہیں"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "اجازت ماڈل تبدیل کرنے کا انتباہ"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "اجازت ماڈل تبدیل کرنے سے صارفین کی مؤثر گراف اجازتیں بدل جائیں گی۔"
-
-#: settings.php
-msgid "Files Selected"
-msgstr "منتخب کردہ فائلیں"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Kadupul ترتیبات (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "نوٹ: اس ٹیب پر پاتھ کی ترتیبات صرف مقامی طور پر محفوظ کی جاتی ہیں!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "منتخب کردہ پلگ انز"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "پولر کا وقفہ Cron کے وقفے سے کم ہونا ضروری ہے"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "فائل(یں) منتخب کریں"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "پلگ ان(ز) منتخب کریں"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "ٹیمپلیٹ(س) منتخب کریں"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "ٹیسٹ ای میل بھیجیں"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "ٹیسٹ ای میل کے نتائج"
 

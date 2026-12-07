@@ -314,8 +314,8 @@ msgstr "Odpovídající grafy"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "Hledat"
 
@@ -447,7 +447,7 @@ msgstr "Libovolná"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
@@ -623,7 +623,7 @@ msgid "Confirm new password"
 msgstr "Potvrzení nového hesla"
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "Uložit"
 
@@ -1303,12 +1303,12 @@ msgstr "Systémové oznámení Kadupul"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "Oznámení: Démon Kadupul PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "Uložení nastavení do sběrače dat %d bylo přeskočeno kvůli heartbeatu."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Uložení nastavení do sběrače dat %d se nezdařilo."
@@ -1644,7 +1644,7 @@ msgstr "Profil"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Vše"
 
@@ -11082,11 +11082,11 @@ msgstr "Online"
 msgid "Get Page Help"
 msgstr "Zobrazit nápovědu ke stránce"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "Vybrané šablony"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "Zadejte klíčové slovo"
 
@@ -15497,60 +15497,24 @@ msgstr "Archivovat vše"
 msgid "Archive All Unknown RRDfiles"
 msgstr "Archivovat všechny neznámé RRDfile"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "POZNÁMKA: Nastavení cest na této kartě se ukládají pouze lokálně!"
 
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Nastavení Kadupul (%s)%s"
 
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "Upozornění na změnu modelu oprávnění"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "Změna modelu oprávnění změní efektivní oprávnění uživatele ke grafům."
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "Po změně modelu oprávnění ke grafům byste měli zkontrolovat efektivní oprávnění ke grafům u svých uživatelů a skupin uživatelů, abyste se ujistili, že stále máte dostatečnou kontrolu nad svými grafy.  POZNÁMKA: Pokud chcete omezit všechny grafy na úrovni modelu oprávnění zařízení nebo šablony grafu, měla by být výchozí zásada grafů nastavena na 'Zakázat'."
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Interval pollera musí být menší než interval cronu"
 
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "Vyberte pluginy"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "Vybrané pluginy"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "Vyberte soubory"
-
-#: settings.php
-msgid "Files Selected"
-msgstr "Vybrané soubory"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "Vyberte šablony"
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "Všechny šablony vybrány"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "Odeslat testovací e-mail"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "Výsledky testovacího e-mailu"
 

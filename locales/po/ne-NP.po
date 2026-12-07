@@ -314,8 +314,8 @@ msgstr "मेल खाने ग्राफहरू"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "खोज्नुहोस्"
 
@@ -447,7 +447,7 @@ msgstr "कुनै पनि"
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
@@ -623,7 +623,7 @@ msgid "Confirm new password"
 msgstr "नयाँ पासवर्ड पुष्टि गर्नुहोस्"
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "सुरक्षित गर्नुहोस्"
 
@@ -1303,12 +1303,12 @@ msgstr "Kadupul प्रणाली सूचना"
 msgid "Notice: Kadupul Daemon PID["
 msgstr "सूचना: Kadupul डेमन PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "हार्टबिटका कारण डेटा सङ्कलक %d मा सेटिङहरू सुरक्षित गर्ने कार्य छोडियो।"
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "डेटा सङ्कलक %d मा सेटिङहरू सुरक्षित गर्न असफल भयो।"
@@ -1644,7 +1644,7 @@ msgstr "प्रोफाइल"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "सबै"
 
@@ -11065,11 +11065,11 @@ msgstr "अनलाइन"
 msgid "Get Page Help"
 msgstr "पृष्ठ सहायता प्राप्त गर्नुहोस्"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "चयन गरिएका टेम्प्लेटहरू"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "कीवर्ड प्रविष्ट गर्नुहोस्"
 
@@ -15468,60 +15468,24 @@ msgstr "सबै अभिलेख गर्नुहोस्"
 msgid "Archive All Unknown RRDfiles"
 msgstr "सबै अज्ञात RRDfile हरू अभिलेख गर्नुहोस्"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "सूचना: यस ट्याबमा रहेका पथ सेटिङहरू स्थानीय रूपमा मात्र सुरक्षित गरिन्छन्!"
 
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Kadupul सेटिङहरू (%s)%s"
 
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "अनुमति मोडेल परिवर्तनको चेतावनी"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "अनुमति मोडेल परिवर्तन गर्दा प्रयोगकर्ताको प्रभावकारी ग्राफ अनुमतिहरू परिवर्तन हुनेछन्।"
-
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "ग्राफ अनुमति मोडेल परिवर्तन गरेपछि, तपाईंले आफ्ना ग्राफहरूमा पर्याप्त नियन्त्रण कायम छ भन्ने सुनिश्चित गर्न आफ्ना प्रयोगकर्ता र प्रयोगकर्ता समूहहरूको प्रभावकारी ग्राफ अनुमतिहरूको लेखापरीक्षण गर्नुपर्छ।  सूचना: यदि तपाईं उपकरण वा ग्राफ टेम्प्लेट ग्राफ अनुमति मोडेलमा सबै ग्राफहरू प्रतिबन्धित गर्न चाहनुहुन्छ भने, पूर्वनिर्धारित ग्राफ नीति 'अस्वीकार' मा सेट गरिनुपर्छ।"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "पोलर अन्तराल क्रोन अन्तरालभन्दा कम हुनुपर्छ"
 
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "प्लगइन(हरू) चयन गर्नुहोस्"
-
-#: settings.php
-msgid "Plugins Selected"
-msgstr "चयन गरिएका प्लगइनहरू"
-
-#: settings.php
-msgid "Select File(s)"
-msgstr "फाइल(हरू) चयन गर्नुहोस्"
-
-#: settings.php
-msgid "Files Selected"
-msgstr "चयन गरिएका फाइलहरू"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "टेम्प्लेट(हरू) चयन गर्नुहोस्"
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "सबै टेम्प्लेटहरू चयन गरिए"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "परीक्षण इमेल पठाउनुहोस्"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "परीक्षण इमेल नतिजा"
 

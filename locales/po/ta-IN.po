@@ -338,7 +338,7 @@ msgstr "வரைபடங்கள் எதுவும் கிடைக்�
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: lib/html_form.php lib/html_reports.php package_import.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -403,8 +403,8 @@ msgstr "திரும்பு"
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "தேடு"
 
@@ -640,7 +640,7 @@ msgid "Please enter your new Kadupul password."
 msgstr "உங்கள் புதிய Kadupul கடவுச்சொல்லை உள்ளிடவும்."
 
 #: auth_changepassword.php auth_profile.php graphs_new.php lib/html_form.php
-#: lib/html_graph.php lib/html_tree.php settings.php
+#: lib/html_graph.php lib/html_tree.php lib/settings_worker.php
 msgid "Save"
 msgstr "சேமி"
 
@@ -1329,12 +1329,12 @@ msgstr "அறிவிப்பு: Kadupul Daemon PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "எச்சரிக்கை: Kadupul Daemon PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
 msgstr "தரவு சேகரிப்பாளர் %d-க்கு அமைப்புகள் சேமிப்பு தோல்வியடைந்தது."
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
+#: cli/refresh_csrf.php lib/functions.php
 #, php-format
 msgid "Settings save to Data Collector %d skipped due to heartbeat."
 msgstr "இதயத்துடிப்பு காரணமாகத் தரவு சேகரிப்பாளர் %d-க்கு அமைப்புகள் சேமிப்பு தவிர்க்கப்பட்டது."
@@ -1466,7 +1466,7 @@ msgstr "செயலில்"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: plugins.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "அனைத்தும்"
 
@@ -11572,7 +11572,7 @@ msgstr "ஒரு வழக்கமான கோவையை உள்ளிட
 msgid "Enter a search term"
 msgstr "ஒரு தேடல் சொல்லை உள்ளிடவும்"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Enter keyword"
 msgstr "முக்கியச்சொல்லை உள்ளிடவும்"
 
@@ -11789,7 +11789,7 @@ msgstr "திட்ட விலக்கங்கள்"
 msgid "Standard Mode"
 msgstr "நிலையான பயன்முறை"
 
-#: lib/html.php settings.php
+#: lib/html.php
 msgid "Templates Selected"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வார்ப்புருக்கள்"
 
@@ -15954,60 +15954,24 @@ msgstr "புதுப்பித்தலுக்குப் பின்�
 msgid "Total Size [MB]:"
 msgstr "மொத்த அளவு [MB]:"
 
-#: settings.php
-msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
-msgstr "நீங்கள் வரைபட அனுமதி மாதிரியை மாற்றிய பிறகு, உங்கள் வரைபடங்களின் மீது இன்னும் போதுமான கட்டுப்பாடு உள்ளதா என்பதை உறுதிப்படுத்த உங்கள் பயனர்கள் மற்றும் பயனர் குழுக்களின் செயல்முறை வரைபட அனுமதியைத் தணிக்கை செய்ய வேண்டும். குறிப்பு: சாதனம் அல்லது வரைபட வார்ப்புரு வரைபட அனுமதி மாதிரியில் அனைத்து வரைபடங்களையும் கட்டுப்படுத்த விரும்பினால், இயல்புநிலை வரைபடக் கொள்கை 'Deny' என அமைக்கப்பட வேண்டும்."
-
-#: settings.php
-msgid "All Templates Selected"
-msgstr "அனைத்து வார்ப்புருக்களும் தேர்ந்தெடுக்கப்பட்டன"
-
-#: settings.php
-msgid "Changing Permission Model Warning"
-msgstr "அனுமதி மாதிரி மாற்ற எச்சரிக்கை"
-
-#: settings.php
-msgid "Changing Permission Model will alter a user's effective Graph permissions."
-msgstr "அனுமதி மாதிரியை மாற்றுவது பயனர்களின் செயல்முறை வரைபட அனுமதிகளை மாற்றும்."
-
-#: settings.php
-msgid "Files Selected"
-msgstr "தேர்ந்தெடுக்கப்பட்ட கோப்புகள்"
-
-#: settings.php
+#: lib/settings_worker.php
 #, php-format
 msgid "Kadupul Settings (%s)%s"
 msgstr "Kadupul அமைப்புகள் (%s)%s"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr "குறிப்பு: இந்தத் தத்தலில் உள்ள பாதை அமைப்புகள் உள்ளூரில் மட்டுமே சேமிக்கப்படும்!"
 
-#: settings.php
-msgid "Plugins Selected"
-msgstr "தேர்ந்தெடுக்கப்பட்ட செருகுநிரல்கள்"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Poller Interval must be less than Cron Interval"
 msgstr "Poller இடைவெளி Cron இடைவெளியை விடக் குறைவாக இருக்க வேண்டும்"
 
-#: settings.php
-msgid "Select File(s)"
-msgstr "கோப்பு(களை)த் தேர்ந்தெடு"
-
-#: settings.php
-msgid "Select Plugin(s)"
-msgstr "செருகுநிரல்(களை)த் தேர்ந்தெடு"
-
-#: settings.php
-msgid "Select Template(s)"
-msgstr "வார்ப்புரு(களை)த் தேர்ந்தெடு"
-
-#: settings.php
+#: lib/settings_worker.php
 msgid "Send a Test Email"
 msgstr "சோதனை மின்னஞ்சல் அனுப்பு"
 
-#: settings.php
+#: lib/settings_worker.php
 msgid "Test Email Results"
 msgstr "சோதனை மின்னஞ்சல் முடிவுகள்"
 
