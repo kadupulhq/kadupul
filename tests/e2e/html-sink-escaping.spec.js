@@ -20,15 +20,6 @@ function permissionTooltipBody(file) {
   return match[1];
 }
 
-// Returns the script manager_logs() prints, with its PHP tags filled in.
-function managerLogsScript() {
-  const source = fs.readFileSync(path.join(root, 'managers.php'), 'utf8');
-  const logs = source.slice(source.indexOf('\nfunction manager_logs('));
-  const start = logs.indexOf('function applyFilter(');
-
-  return logs.slice(start, logs.indexOf('</script>', start)).replace(/<\?php[\s\S]*?\?>/g, '0');
-}
-
 // Returns the content callback of the SNMP notification log tooltip in
 // utilities.php.
 function notificationLogTooltipBody() {
@@ -187,39 +178,8 @@ test('rebuilding a tree list keeps escaped names as text', async ({ page }) => {
   }
 });
 
-test('SNMP notification tooltips on manager logs show names and descriptions as text', async ({ page }) => {
-  const notification = '<img src=x onerror=window.pwn=1>';
-  const description = 'Line one\n</pre><img src=x onerror=window.pwn=1>';
-
-  await loadLayout(page);
-  await page.evaluate(({ title, desc }) => {
-    window.pwn = 0;
-    const link = $('<a href="#" class="snmpagentNotification">Trap</a>').attr('data-notification', title).attr('data-description', desc);
-    $('#sandbox').empty().append(link, '<div style="display:none" id="snmpagentTooltip"></div>');
-  }, { title: notification, desc: description });
-  await page.evaluate((code) => { (0, eval)(code); }, managerLogsScript());
-
-  const tooltipState = () => page.evaluate(() => ({
-    title: $('#snmpagentTooltip b').text(),
-    description: $('#snmpagentTooltip pre').text(),
-    images: $('#snmpagentTooltip img').length,
-    pwn: window.pwn,
-  }));
-
-  await page.evaluate(({ title, desc }) => {
-    showTooltip({ clientX: 10, clientY: 10 }, document.getElementById('snmpagentTooltip'), title, desc);
-  }, { title: notification, desc: description });
-  await page.waitForTimeout(100);
-  expect(await tooltipState()).toEqual({ title: notification, description, images: 0, pwn: 0 });
-
-  await page.evaluate(() => { hideTooltip(document.getElementById('snmpagentTooltip')); $('#snmpagentTooltip').empty(); });
-  await page.locator('a.snmpagentNotification').hover();
-  await expect(page.locator('#snmpagentTooltip')).toBeVisible();
-  expect(await tooltipState()).toEqual({ title: notification, description, images: 0, pwn: 0 });
-
-  await page.mouse.move(0, 0);
-  await expect(page.locator('#snmpagentTooltip')).toBeHidden();
-});
+// managers.php is a Symfony bridge; its log shows descriptions in <details>
+// without script, escaped by Twig (tests/Symfony/NotificationReceiverActivityTest.php).
 
 test('SNMP notification log tooltips drop script from the title markup', async ({ page }) => {
   await loadLayout(page);

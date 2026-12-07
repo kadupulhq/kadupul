@@ -96,7 +96,7 @@ function set_page_refresh($value) {}
 function general_header() {}
 $item_rows = array();
 $config = array('url_path' => '/');
-switch ($argv[1] ?? 'manager') {
+switch ($argv[1] ?? '') {
     case 'utilities':
         // eval has its own import scope; retain the controller's real dependency alias.
         eval('use Kadupul\\Platform\\Infrastructure\\Legacy\\UtilityRows;' . test_php_function_source(file_get_contents($root . '/utilities.php'), 'snmpagent_utilities_run_eventlog'));
@@ -107,6 +107,6 @@ switch ($argv[1] ?? 'manager') {
         clog_view_logfile();
         break;
     default:
-        eval(test_php_function_source(file_get_contents($root . '/managers.php'), 'manager_logs'));
-        manager_logs(3, 'Notification log');
+        // managers.php is a Symfony bridge; its purge is a CSRF form on notification_receiver_log_purge.
+        throw new InvalidArgumentException('Unknown view');
 }

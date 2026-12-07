@@ -162,6 +162,8 @@ final class NotificationReceiverTabRoutesTest extends TestCase
         $bulk = $this->post('/utilities/notification-receivers/legacy', ['action' => 'actions', 'drp_action' => '3', 'chk_7' => 'on']);
         self::assertSame([303, '/utilities/notification-receivers/actions/disable?ids%5B0%5D=7'], [$bulk->getStatusCode(), $bulk->headers->get('Location')]);
         self::assertSame(409, $this->post('/utilities/notification-receivers/legacy', ['action' => 'edit', 'id' => '7', 'tab' => 'logs', 'purge' => '1'])->getStatusCode());
+        // A replayed legacy General save, including control characters in a credential.
+        self::assertSame(409, $this->post('/utilities/notification-receivers/legacy', ['action' => 'save', 'id' => '7', 'hostname' => 'trap.example', 'snmp_version' => '3', 'snmp_password' => "pass\rword1"])->getStatusCode());
         self::assertSame(400, $this->get('/utilities/notification-receivers/legacy?action=edit&id=7%27')->getStatusCode());
         self::assertSame([], $this->writes);
     }

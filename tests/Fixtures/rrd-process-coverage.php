@@ -186,9 +186,6 @@ if (defined('DATA_DEBUG_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
     $coverageFilter->includeFile($coverageRoot . '/rrdcleaner.php');
 }
-if (defined('MANAGER_VIEW_NATIVE_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/managers.php');
-}
 if (defined('CSRF_CALLBACK_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/include/csrf.php');
 }
@@ -540,9 +537,6 @@ if (defined('MAINTENANCE_PURGE_TEST_COVERAGE') || defined('HTML_RENDERER_NATIVE_
         }
         if (defined('UTILITY_CACHE_POLICY_NATIVE_TEST_COVERAGE')) {
             $nativeSources = array_merge($nativeSources, array('tests/Fixtures/debug-purge-policy.php', 'tests/Fixtures/data-debug-records.php', 'lib/auth.php', 'include/csrf.php', 'tests/Helpers/PhpSource.php', 'lib/html_validate.php', 'cacti.sql'));
-        }
-        if (defined('MANAGER_VIEW_NATIVE_TEST_COVERAGE')) {
-            $nativeSources = array_merge($nativeSources, array('tests/Unit/ManagerNativeCoverageTest.php', 'include/global_session.php'));
         }
     } elseif (defined('UTILITY_LOG_TEST_COVERAGE')) {
         $nativeSources = array_merge($nativeSources, array('tests/Symfony/UtilityLogPersistenceTest.php', 'lib/html_utility.php', 'tests/Helpers/PhpSource.php'));

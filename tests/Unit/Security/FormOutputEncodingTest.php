@@ -46,7 +46,6 @@ function loadProduction(string $root, string $file, array $functions): void
 loadProduction($root, 'lib/html.php', array('html_escape_charset', 'html_escape'));
 loadProduction($root, 'lib/functions.php', array('cacti_html_context_escape'));
 loadProduction($root, 'lib/html_form.php', array('draw_edit_form'));
-loadProduction($root, 'managers.php', array('form_actions'));
 loadProduction($root, 'data_queries.php', array('data_query_item_edit'));
 loadProduction($root, 'lib/data_query.php', array('api_data_query_errors'));
 loadProduction($root, 'lib/reports.php', array('reports_add_devices_locked'));
@@ -245,38 +244,8 @@ test('the edit form keeps an escaped ampersand in its action and falls back to t
         ->and($form->hasAttribute('name'))->toBeFalse();
 });
 
-test('the notification confirmation posts the selection back without leaving its attribute', function () {
-    $mib = "IF-MIB'><img src=x onerror=alert(1)>";
-    $name = "link'Down\" onfocus=\"alert(2)";
-    $_POST = array('chk_' . $mib . '__' . $name => 'on', 'chk_plain__coldStart' => 'on');
-    $_REQUEST = array('id' => "7' onfocus='alert(3)", 'drp_action' => '2');
-
-    $xpath = parse(render(fn() => form_actions()));
-
-    expect($xpath->query('//img'))->toHaveCount(0);
-
-    $selected = $xpath->query('//input[@name="selected_items"]');
-    expect($selected)->toHaveCount(1)
-        ->and(attributeNames($selected->item(0)))->toBe(array('name', 'type', 'value'))
-        ->and(unserialize($selected->item(0)->getAttribute('value')))->toBe(array($mib => array($name => 1), 'plain' => array('coldStart' => 1)));
-
-    $id = $xpath->query('//input[@name="id"]');
-    expect(attributeNames($id->item(0)))->toBe(array('name', 'type', 'value'))
-        ->and($id->item(0)->getAttribute('value'))->toBe("7' onfocus='alert(3)");
-});
-
-test('the receiver confirmation posts the selected ids back unchanged', function () {
-    $_POST = array('chk_12' => 'on', 'chk_30' => 'on');
-    $_REQUEST = array('drp_action' => '1', 'action_receivers' => '1');
-    $GLOBALS['stubCells'] = array('/snmpagent_managers/' => 'Receiver <b>one</b>');
-
-    $xpath = parse(render(fn() => form_actions()));
-
-    $selected = $xpath->query('//input[@name="selected_items"]');
-    expect($selected)->toHaveCount(1)
-        ->and(unserialize($selected->item(0)->getAttribute('value')))->toBe(array('12', '30'))
-        ->and($xpath->query('//b'))->toHaveCount(0);
-});
+// managers.php is a Symfony bridge: its confirmations are Twig forms with CSRF,
+// escaped in tests/Symfony/NotificationReceiverTabRoutesTest.php.
 
 test('the data query item script prints the stored graph template id as a number', function () {
     $_REQUEST = array('id' => '5', 'snmp_query_id' => '2');

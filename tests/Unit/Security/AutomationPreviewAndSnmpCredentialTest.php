@@ -99,29 +99,8 @@ PHP;
         ->and($state['cells'])->toBe(array('<img src=x onerror=alert(1)>', "<b>first</b>---\u{a0}\"><script>second</script>"));
 });
 
-test('a replayed notification receiver General save writes nothing', function () {
-    // The General tab moved to Symfony, which rejects control characters in credentials;
-    // an old legacy form posted again must neither save nor pass its values anywhere.
-    $program = 'namespace Probe;' . automation_preview_source('managers.php', 'form_save')
-        . <<<'PHP'
-$request = array('id' => 3, 'description' => 'Receiver', 'hostname' => 'trap.example', 'snmp_version' => 3, 'snmp_community' => "pub\nlic", 'snmp_password' => "pass\rword1");
-function get_filter_request_var($name) { return $GLOBALS['request'][$name]; }
-function get_nfilter_request_var($name) { return $GLOBALS['request'][$name] ?? ''; }
-function get_request_var($name) { return $GLOBALS['request'][$name] ?? ''; }
-function __($text) { return $text; }
-function html_escape($text) { return ''; }
-function http_response_code($code) { $GLOBALS['status'] = $code; }
-function header($value) { $GLOBALS['headers'][] = $value; }
-function sql_save(...$args) { $GLOBALS['saved'] = true; }
-register_shutdown_function(static function (): void {
-    echo json_encode(array('status' => $GLOBALS['status'] ?? null, 'headers' => $GLOBALS['headers'] ?? array(), 'saved' => $GLOBALS['saved'] ?? false));
-});
-form_save();
-PHP;
-    $state = automation_preview_run($program);
-
-    expect($state)->toBe(array('status' => 409, 'headers' => array('Cache-Control: private, no-store'), 'saved' => false));
-});
+// managers.php is a Symfony bridge; a replayed legacy receiver save answers 409
+// without writing in tests/Symfony/NotificationReceiverTabRoutesTest.php.
 
 test('a replayed discovery network save writes nothing', function () {
     // The edit form moved to Symfony; an old legacy form posted again must not save.

@@ -42,7 +42,8 @@ final class NotificationReceiverActivityTest extends TestCase
             'CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)',
             "INSERT INTO snmpagent_managers (id, hostname, description) VALUES (1, 'a.example.net', 'NOC'), (2, 'b.example.net', 'Backup')",
             "INSERT INTO snmpagent_cache (oid, name, mib, kind, description) VALUES ('1.3.6.1.4.1.1', 'linkDown', 'IF-MIB', 'Notification', 'Link down'),
-                ('1.3.6.1.4.1.2', 'quoteTrap', 'X'' OR ''1''=''1', 'Notification', ''), ('1.3.6.1.4.1.3', 'ifIndex', 'IF-MIB', 'Object', '')",
+                ('1.3.6.1.4.1.2', 'quoteTrap', 'X'' OR ''1''=''1', 'Notification', ''), ('1.3.6.1.4.1.3', 'ifIndex', 'IF-MIB', 'Object', ''),
+                ('1.3.6.1.4.1.4', 'linkDown', 'OTHER-MIB', 'Object', 'Other MIB'), ('1.3.6.1.4.1.5', 'linkDown', 'OTHER-MIB2', 'Object', 'Other MIB 2')",
             "INSERT INTO snmpagent_managers_notifications VALUES (1, 'linkDown', 'IF-MIB'), (2, 'linkDown', 'IF-MIB')",
             "INSERT INTO snmpagent_notifications_log (time, severity, manager_id, notification, mib, varbinds) VALUES
                 (100, 1, 1, 'linkDown', 'IF-MIB', 'low 100%'), (200, 4, 1, 'linkDown', 'IF-MIB', 'critical'), (300, 1, 2, 'linkDown', 'IF-MIB', 'other')",
@@ -95,7 +96,7 @@ final class NotificationReceiverActivityTest extends TestCase
         $quoted = $this->activity->notifications(1, ['filter' => '', 'mib' => "X' OR '1'='1", 'rows' => 10, 'page' => 1]);
         self::assertSame(['quoteTrap'], array_column($quoted['records'], 'name'));
         self::assertSame(0, $this->activity->notifications(1, ['filter' => "' OR 1=1 --", 'mib' => '', 'rows' => 10, 'page' => 1])['total']);
-        self::assertSame(['IF-MIB', "X' OR '1'='1"], $this->activity->mibs());
+        self::assertSame(['IF-MIB', 'OTHER-MIB', 'OTHER-MIB2', "X' OR '1'='1"], $this->activity->mibs());
     }
 
     public function testTheLogFiltersBySeverityAndLiteralSearchText(): void
@@ -103,6 +104,9 @@ final class NotificationReceiverActivityTest extends TestCase
         $critical = $this->activity->log(1, ['filter' => '', 'severity' => 4, 'rows' => 10, 'page' => 1]);
         self::assertSame(['critical'], array_column($critical['records'], 'varbinds'));
         self::assertSame('Link down', $critical['records'][0]['description']);
+        // The description comes from the recorded MIB, and other MIBs naming the same object add no rows.
+        self::assertSame(2, $this->activity->log(1, ['filter' => '', 'severity' => 0, 'rows' => 10, 'page' => 1])['total']);
+        self::assertCount(2, $this->activity->log(1, ['filter' => '', 'severity' => 0, 'rows' => 10, 'page' => 1])['records']);
         // % is searched for literally.
         self::assertSame(['low 100%'], array_column($this->activity->log(1, ['filter' => '0%', 'severity' => 0, 'rows' => 10, 'page' => 1])['records'], 'varbinds'));
         self::assertSame(0, $this->activity->log(1, ['filter' => '_', 'severity' => 0, 'rows' => 10, 'page' => 1])['total']);
