@@ -174,9 +174,8 @@ final class RenderedCorpus
             ['__', ['Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources.']],
             ['__', ['Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources.', 'pagkage']],
             // Second arguments that only look like domains (include/global_form.php,
-            // templates_import.php, lib/rrd.php).
+            // lib/rrd.php).
             ['__', ['Graph Template Height', 'pagkage']],
-            ['__', ['Differences', 'package']],
             ['__', ['Website does not have write access to %s, may be unable to create/update RRDs', 'folder']],
             ['__', ['Folder', 'folder']],
             ['__', ['Devices', 'cacti']],

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Dostop zavrnjen."
 "Author": "Avtor"
 "Available Templates [%type%]": "Razpoložljive predloge [%type%]"
 "Cancel": "Prekliči"
@@ -21,7 +21,7 @@
 "Device class": "Razred naprave"
 "Differences": "Razlike"
 "Email": "E-pošta"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Vnesite celo število."
 "Export": "Izvozi"
 "Export Templates": "Izvozi predloge"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Zamenjaj vzorce predlaganih vrednosti podatkovne poizvedbe"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Zamenjaj zapise predlaganih vrednosti predlog virov podatkov in grafov.  Grafi in viri podatkov bodo dobili nova imena po ponovnem indeksiranju podatkovne poizvedbe ali z uporabo vsiljenega postopka zamenjave predlaganih vrednosti."
 "Save File Locally": "Shrani datoteko lokalno"
-"Select": "Select"
+"Select": "Izberi"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

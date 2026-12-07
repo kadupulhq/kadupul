@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "הגישה נדחתה."
 "Author": "מחבר"
 "Available Templates [%type%]": "תבניות זמינות [ %type%]"
 "Cancel": "ביטול"
@@ -21,7 +21,7 @@
 "Device class": "כללי התקן"
 "Differences": "הבדלים"
 "Email": "אימייל"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "הזן מספר שלם."
 "Export": "ייצא"
 "Export Templates": "תבניות ייצוא"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "החלף תבניות ערך מוצעות לשאילתת נתונים"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "החלף מקורות נתונים ורשומות ערך מוצעות בתבנית גרף.  גרפים ומקורות נתונים יקבלו שמות חדשים לאחר אינדקס מחדש של שאילתת נתונים או על ידי שימוש בתהליך החלפה מאולצת של ערכים מוצעים."
 "Save File Locally": "שמור קובץ מקומי"
-"Select": "Select"
+"Select": "בחר"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

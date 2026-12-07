@@ -19,6 +19,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * templates_export.php's form for one template kind. The kind is fixed by the
@@ -28,11 +29,15 @@ use Symfony\Component\Validator\Constraints\NotNull;
  */
 final class TemplateExportType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator) {}
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         /** @var ExportType $type */
         $type = $options['export_type'];
-        $invalid = 'Select a listed template.';
+        // The validator translates in its own domain; these messages are this page's.
+        $invalid = $this->translator->trans('Select a listed template.', [], 'template_exchange');
+        $unlisted = $this->translator->trans('Select an output format.', [], 'template_exchange');
         $items = ImportOptionsType::names($options['items']);
         $builder
             ->add('export_type', HiddenType::class, ['data' => $type->value, 'constraints' => [new Choice(choices: [$type->value], message: $invalid)]])
@@ -61,8 +66,8 @@ final class TemplateExportType extends AbstractType
                 'choice_value' => static fn(?ExportFormat $format): string => $format === null ? '' : $format->value,
                 'expanded' => true,
                 'data' => ExportFormat::Download,
-                'invalid_message' => 'Select an output format.',
-                'constraints' => [new NotNull(message: 'Select an output format.')],
+                'invalid_message' => $unlisted,
+                'constraints' => [new NotNull(message: $unlisted)],
             ]);
     }
 

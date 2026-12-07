@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Uburenganzira bwanzwe."
 "Author": "Uwanditse"
 "Available Templates [%type%]": "Inyandikorugero Ziboneka [%type%]"
 "Cancel": "Hagarika"
@@ -21,7 +21,7 @@
 "Device class": "Icyiciro cy'igikoresho"
 "Differences": "Ibitandukaniro"
 "Email": "Imeri"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Andika umubare wuzuye."
 "Export": "Ohereza hanze"
 "Export Templates": "Kohereza inyandikorugero"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Simbuza imiterere y'agaciro gasabwa k'ibaza ry'amakuru"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Simbuza ibyanditswe by'agaciro gasabwe by'Inkomoko y'amakuru n'Inyandikorugero y'igishushanyo. Ibishushanyo n'Inkomoko z'amakuru bizafata amazina mashya nyuma yo kongera gukora Data Query Reindex cyangwa ukoresheje igikorwa cyo gusimbuza ku gahato agaciro gasabwe."
 "Save File Locally": "Bika Idosiye kuri Mudasobwa"
-"Select": "Select"
+"Select": "Hitamo"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

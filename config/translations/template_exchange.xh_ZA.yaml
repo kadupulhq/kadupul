@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Ufikelelo lwaliwe."
 "Author": "Umbhali"
 "Available Templates [%type%]": "IZakhelo eziFumanekayo [%type%]"
 "Cancel": "Rhoxisa"
@@ -21,7 +21,7 @@
 "Device class": "Iklasi yesixhobo"
 "Differences": "Umahluko"
 "Email": "I-imeyili"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Faka inani elipheleleyo."
 "Export": "Thumela ngaphandle"
 "Export Templates": "Thumela ngaphandle iZakhelo"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Buyisela iiPatheni zaMaxabiso aCetyiswayo oMbuzo weDatha"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Buyisela iiRekhodi zaMaxabiso aCetyiswayo zoMthombo weDatha kunye neThempleyithi yeGrafu. Iigrafu kunye neMithombo yeDatha ziya kuthatha amagama amatsha nokuba kusemva kokuHlaziya i-Index yoMbuzo weDatha okanye ngokusebenzisa inkqubo enyanzelisiweyo ethi Replace Suggested Values."
 "Save File Locally": "Gcina iFayile Endaweni"
-"Select": "Select"
+"Select": "Khetha"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

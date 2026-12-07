@@ -17,6 +17,7 @@ use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * The upload step of templates_import.php and package_import.php. The File
@@ -27,6 +28,8 @@ use Symfony\Component\Validator\Constraints\NotNull;
  */
 final class ImportUploadType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator) {}
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         /** @var ImportKind $kind */
@@ -38,8 +41,8 @@ final class ImportUploadType extends AbstractType
                 'help' => $package ? 'The *.xml.gz file located on your Local machine to Upload and Import.' : 'If the XML file containing template data is located on your local machine, select it here.',
                 'attr' => ['accept' => $package ? '.xml.gz' : '.xml'],
                 'constraints' => [
-                    new NotNull(message: 'Select a file to import.'),
-                    new File(maxSize: $kind->maxUploadBytes(), mimeTypes: $kind->mimeTypes(), mimeTypesMessage: $package ? 'Select a gzip-compressed package file.' : 'Select an XML template file.'),
+                    new NotNull(message: $this->translator->trans('Select a file to import.', [], 'template_exchange')),
+                    new File(maxSize: $kind->maxUploadBytes(), mimeTypes: $kind->mimeTypes(), mimeTypesMessage: $package ? $this->translator->trans('Select a gzip-compressed package file.', [], 'template_exchange') : $this->translator->trans('Select an XML template file.', [], 'template_exchange')),
                 ],
             ])
             ->add('options', ImportOptionsType::class, ['profiles' => $options['profiles'], 'create_label' => $options['create_label']]);

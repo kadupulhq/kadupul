@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "ปฏิเสธการเข้าถึง"
 "Author": "ผู้เขียน"
 "Available Templates [%type%]": "เทมเพลตที่มีอยู่ [%type%]"
 "Cancel": "ยกเลิก"
@@ -21,7 +21,7 @@
 "Device class": "คลาสของอุปกรณ์"
 "Differences": "ความแตกต่าง"
 "Email": "อีเมล"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "ป้อนจำนวนเต็ม"
 "Export": "ส่งออก"
 "Export Templates": "ส่งออกเทมเพลต"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "แทนที่รูปแบบค่าที่แนะนำของ Data Query"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "แทนที่เรคคอร์ดค่าที่แนะนำของแหล่งข้อมูลและเทมเพลตกราฟ กราฟและแหล่งข้อมูลจะใช้ชื่อใหม่หลังจากการทำดัชนี Data Query ใหม่ หรือโดยใช้กระบวนการบังคับแทนที่ค่าที่แนะนำ"
 "Save File Locally": "บันทึกไฟล์ไว้ในเครื่อง"
-"Select": "Select"
+"Select": "เลือก"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Truy cập bị từ chối."
 "Author": "Tác giả"
 "Available Templates [%type%]": "Mẫu có sẵn [ %type%]"
 "Cancel": "Hủy"
@@ -21,7 +21,7 @@
 "Device class": "Quy tắc thiết bị"
 "Differences": "Khác biệt"
 "Email": "Email"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Nhập một số nguyên."
 "Export": "Xuất ra"
 "Export Templates": "Xuất mẫu"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Thay thế mẫu giá trị đề xuất của Truy vấn dữ liệu"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Thay thế Bản ghi giá trị đề xuất của Nguồn dữ liệu và Mẫu đồ thị. Đồ thị và Nguồn dữ liệu sẽ nhận tên mới sau khi Lập lại chỉ mục Truy vấn dữ liệu hoặc bằng cách sử dụng quy trình Thay thế giá trị đề xuất bắt buộc."
 "Save File Locally": "Lưu tệp cục bộ"
-"Select": "Select"
+"Select": "Chọn"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

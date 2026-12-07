@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Odmowa dostępu."
 "Author": "Autor"
 "Available Templates [%type%]": "Dostępne szablony [%type%]"
 "Cancel": "Anuluj"
@@ -21,7 +21,7 @@
 "Device class": "Klasa urządzenia"
 "Differences": "Różnice"
 "Email": "Email"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Wprowadź liczbę całkowitą."
 "Export": "Eksport"
 "Export Templates": "export szablonu"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Zastąp wzory sugerowanych wartości zapytania o dane"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Zastąp rekordy sugerowanej wartości źródła danych i szablonu wykresu.  Wykresy i źródła danych przyjmują nowe nazwy po ponownym indeksowaniu zapytania o dane lub przy użyciu wymuszonego procesu Zastąp sugerowane wartości."
 "Save File Locally": "Zapisz plik lokalnie"
-"Select": "Select"
+"Select": "Wybierz"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

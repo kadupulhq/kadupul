@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Gelitaanka waa la diiday."
 "Author": "Qoraa"
 "Available Templates [%type%]": "Qaab-dhismeedyada La Heli Karo [%type%]"
 "Cancel": "Jooji"
@@ -21,7 +21,7 @@
 "Device class": "Qaybta qalabka"
 "Differences": "Farqiyada"
 "Email": "Iimaylka"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Geli tiro buuxda."
 "Export": "Dhoofi"
 "Export Templates": "Dhoofi Qaababka"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Beddel Qaababka Qiimaha la Soo Jeediyay ee Weydiinta Xogta"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Beddel Diiwaannada Qiimaha la Soo Jeediyay ee Isha Xogta iyo Qaab-dhismeedka Jaantuska. Jaantusyada iyo Ilaha Xogta waxay qaadan doonaan magacyo cusub ka dib dib-u-tusmaynta Weydiinta Xogta ama iyadoo la adeegsanayo habka qasabka ah ee Beddelidda Qiimaha la Soo Jeediyay."
 "Save File Locally": "Ku Kaydi Faylka Gudaha"
-"Select": "Select"
+"Select": "Dooro"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

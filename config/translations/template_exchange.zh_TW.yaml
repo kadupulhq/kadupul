@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "拒絕存取。"
 "Author": "作者"
 "Available Templates [%type%]": "可用範本 [%type%]"
 "Cancel": "取消"
@@ -21,7 +21,7 @@
 "Device class": "設備規則"
 "Differences": "差異"
 "Email": "電子郵件"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "請輸入整數。"
 "Export": "匯出"
 "Export Templates": "匯出範本"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "取代資料查詢建議值模式"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "取代資料來源與圖表範本建議值記錄。圖表與資料來源將在資料查詢重新建立索引後，或透過強制「取代建議值」程序後套用新名稱。"
 "Save File Locally": "本機儲存檔案"
-"Select": "Select"
+"Select": "選取"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

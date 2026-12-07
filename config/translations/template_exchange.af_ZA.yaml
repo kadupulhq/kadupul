@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Toegang geweier."
 "Author": "Outeur"
 "Available Templates [%type%]": "Beskikbare sjablone [%type%]"
 "Cancel": "Kanselleer"
@@ -21,7 +21,7 @@
 "Device class": "Toestelklas"
 "Differences": "Verskille"
 "Email": "E-pos"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Voer 'n heelgetal in."
 "Export": "Voer uit"
 "Export Templates": "Voer sjablone uit"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Vervang datanavraag se voorgestelde waardepatrone"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Vervang databron- en grafieksjabloon-voorgestelde waarderekords. Grafieke en databronne sal nuwe name aanneem ná óf 'n datanavraag-herindeksering óf deur die gedwonge Vervang Voorgestelde Waardes-proses te gebruik."
 "Save File Locally": "Stoor lêer plaaslik"
-"Select": "Select"
+"Select": "Kies"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

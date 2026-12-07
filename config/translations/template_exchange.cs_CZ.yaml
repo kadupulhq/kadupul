@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Přístup byl odepřen."
 "Author": "Autor"
 "Available Templates [%type%]": "Dostupné šablony [%type%]"
 "Cancel": "Zrušit"
@@ -21,7 +21,7 @@
 "Device class": "Třída zařízení"
 "Differences": "Rozdíly"
 "Email": "E-mail"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Zadejte celé číslo."
 "Export": "Exportovat"
 "Export Templates": "Exportovat šablony"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Nahradit vzory navrhovaných hodnot datového dotazu"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Nahradit záznamy navrhovaných hodnot šablon zdrojů dat a grafů.  Grafy a zdroje dat získají nové názvy buď po novém indexování datového dotazu, nebo pomocí vynuceného procesu Nahradit navrhované hodnoty."
 "Save File Locally": "Uložit soubor lokálně"
-"Select": "Select"
+"Select": "Vybrat"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

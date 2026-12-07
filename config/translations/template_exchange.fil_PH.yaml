@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Tinanggihan ang access."
 "Author": "May-akda"
 "Available Templates [%type%]": "Mga Available na Template [%type%]"
 "Cancel": "Kanselahin"
@@ -21,7 +21,7 @@
 "Device class": "Klase ng Device"
 "Differences": "Mga Pagkakaiba"
 "Email": "Email"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Maglagay ng buong numero."
 "Export": "I-export"
 "Export Templates": "Mag-export ng mga Template"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Palitan ang Data Query Suggested Value Patterns"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Palitan ang mga Suggested Value Record ng Data Source at Graph Template.  Magkakaroon ng mga bagong pangalan ang mga Graph at Data Source pagkatapos ng alinman sa Data Query Reindex o sa paggamit ng sapilitang proseso ng Replace Suggested Values."
 "Save File Locally": "I-save ang File nang Lokal"
-"Select": "Select"
+"Select": "Piliin"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

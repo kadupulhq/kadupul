@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "অ্যাক্সেস প্রত্যাখ্যাত হয়েছে।"
 "Author": "লেখক"
 "Available Templates [%type%]": "উপলব্ধ টেমপ্লেটসমূহ [%type%]"
 "Cancel": "বাতিল"
@@ -21,7 +21,7 @@
 "Device class": "ডিভাইস ক্লাস"
 "Differences": "পার্থক্যসমূহ"
 "Email": "ইমেইল"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "একটি পূর্ণ সংখ্যা লিখুন।"
 "Export": "এক্সপোর্ট"
 "Export Templates": "টেমপ্লেটসমূহ এক্সপোর্ট করুন"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "ডেটা কুয়েরির প্রস্তাবিত মানের প্যাটার্ন প্রতিস্থাপন করুন"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "ডেটা সোর্স এবং গ্রাফ টেমপ্লেটের প্রস্তাবিত মানের রেকর্ড প্রতিস্থাপন করুন। ডেটা কুয়েরি পুনঃ-সূচীকরণ অথবা জোরপূর্বক প্রস্তাবিত মান প্রতিস্থাপন প্রক্রিয়া ব্যবহারের পর গ্রাফ এবং ডেটা সোর্সগুলো নতুন নাম ধারণ করবে।"
 "Save File Locally": "ফাইল স্থানীয়ভাবে সংরক্ষণ করুন"
-"Select": "Select"
+"Select": "নির্বাচন করুন"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

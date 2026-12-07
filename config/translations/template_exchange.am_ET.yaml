@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "መዳረሻ ተከልክሏል።"
 "Author": "ደራሲ"
 "Available Templates [%type%]": "የሚገኙ አብነቶች [%type%]"
 "Cancel": "ይቅር"
@@ -21,7 +21,7 @@
 "Device class": "የመሣሪያ ክፍል"
 "Differences": "ልዩነቶች"
 "Email": "ኢሜይል"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "ሙሉ ቁጥር ያስገቡ።"
 "Export": "ወደ ውጭ ላክ"
 "Export Templates": "አብነቶችን ወደ ውጭ ላክ"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "የውሂብ መጠይቅ የተጠቆመ እሴት ንድፎችን ተካ"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "የውሂብ ምንጭ እና የግራፍ አብነት የተጠቆመ እሴት መዝገቦችን ተካ። ግራፎች እና የውሂብ ምንጮች ከውሂብ መጠይቅ ድጋሚ ማውጫ በኋላ ወይም የግዳጅ Replace Suggested Values ሂደትን በመጠቀም አዲስ ስሞችን ይይዛሉ።"
 "Save File Locally": "ፋይልን በአካባቢያዊ ሁኔታ አስቀምጥ"
-"Select": "Select"
+"Select": "ምረጥ"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

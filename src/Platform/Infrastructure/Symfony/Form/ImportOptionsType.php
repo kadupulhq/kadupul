@@ -18,6 +18,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotNull;
 use Symfony\Component\Validator\Constraints\Range;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * The Data Source and Graph/Data Template overrides both import pages share.
@@ -27,16 +28,22 @@ use Symfony\Component\Validator\Constraints\Range;
  */
 final class ImportOptionsType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator) {}
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // The validator translates in its own domain; these messages are this page's.
+        $number = $this->translator->trans('Enter a whole number.', [], 'template_exchange');
+        $profile = $this->translator->trans('Select a listed Data Source Profile.', [], 'template_exchange');
+        $format = $this->translator->trans('Select a listed image format.', [], 'template_exchange');
         $profiles = self::names($options['profiles']);
         $create = is_string($options['create_label']) ? $options['create_label'] : '';
         $size = static fn(string $label, string $help): array => [
             'label' => $label,
             'help' => $help,
-            'invalid_message' => 'Enter a whole number.',
+            'invalid_message' => $number,
             'attr' => ['min' => 1, 'max' => ImportOptions::MAX_GRAPH_SIZE, 'maxlength' => 5],
-            'constraints' => [new NotNull(message: 'Enter a whole number.'), new Range(min: 1, max: ImportOptions::MAX_GRAPH_SIZE)],
+            'constraints' => [new NotNull(message: $number), new Range(min: 1, max: ImportOptions::MAX_GRAPH_SIZE)],
         ];
         $builder
             ->add('data_source_profile', ChoiceType::class, [
@@ -49,8 +56,8 @@ final class ImportOptionsType extends AbstractType
                 'choice_value' => static fn(?int $id): string => $id === null ? '' : (string) $id,
                 'choice_translation_domain' => false,
                 'placeholder' => false,
-                'invalid_message' => 'Select a listed Data Source Profile.',
-                'constraints' => [new NotNull(message: 'Select a listed Data Source Profile.')],
+                'invalid_message' => $profile,
+                'constraints' => [new NotNull(message: $profile)],
             ])
             ->add('remove_orphans', CheckboxType::class, [
                 'label' => 'Remove Orphaned Graph Items',
@@ -68,8 +75,8 @@ final class ImportOptionsType extends AbstractType
                 'choices' => array_flip(ImportOptions::IMAGE_FORMATS),
                 'choice_translation_domain' => false,
                 'placeholder' => false,
-                'invalid_message' => 'Select a listed image format.',
-                'constraints' => [new NotNull(message: 'Select a listed image format.')],
+                'invalid_message' => $format,
+                'constraints' => [new NotNull(message: $format)],
             ])
             ->add('graph_height', IntegerType::class, $size('Graph Template Height', 'The Height to be used when importing or updating Graph Templates.'))
             ->add('graph_width', IntegerType::class, $size('Graph Template Width', 'The Width to be used when importing or updating Graph Templates.'));

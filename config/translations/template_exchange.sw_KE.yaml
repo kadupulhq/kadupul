@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Ufikiaji umekataliwa."
 "Author": "Mwandishi"
 "Available Templates [%type%]": "Violezo Vinavyopatikana [%type%]"
 "Cancel": "Ghairi"
@@ -21,7 +21,7 @@
 "Device class": "Daraja la kifaa"
 "Differences": "Tofauti"
 "Email": "Barua pepe"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Ingiza nambari kamili."
 "Export": "Hamisha"
 "Export Templates": "Hamisha Violezo"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Badilisha Miundo ya Thamani Zilizopendekezwa za Hoja ya Data"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Badilisha Rekodi za Thamani Zilizopendekezwa za Chanzo cha Data na Kiolezo cha Grafu.  Grafu na Vyanzo vya Data vitachukua majina mapya baada ya Kuweka Faharasa Upya kwa Hoja ya Data au kwa kutumia mchakato wa kulazimishwa wa Badilisha Thamani Zilizopendekezwa."
 "Save File Locally": "Hifadhi Faili Ndani ya Kifaa"
-"Select": "Select"
+"Select": "Chagua"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

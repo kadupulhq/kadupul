@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Ajụrụ ohere."
 "Author": "Onye dere ya"
 "Available Templates [%type%]": "Tẹmpletị Dị [%type%]"
 "Cancel": "Kagbuo"
@@ -21,7 +21,7 @@
 "Device class": "Klaasị ngwaọrụ"
 "Differences": "Ndịiche"
 "Email": "Email"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Tinye ọnụọgụ zuru ezu."
 "Export": "Bupụ"
 "Export Templates": "Bupụ Tẹmpletị"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Dochie Ụkpụrụ Uru A Tụrụ Aro nke Ajụjụ Data"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Dochie Ndekọ Uru A Tụrụ Aro nke Isi Iyi Data na Ndebiri Eserese. Eserese na Isi Iyi Data ga-ewere aha ọhụrụ mgbe Data Query Reindex gasịrị ma ọ bụ site n'iji usoro Dochie Uru A Tụrụ Aro amanyere."
 "Save File Locally": "Chekwaa Faịlụ na Mpaghara"
-"Select": "Select"
+"Select": "Họrọ"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

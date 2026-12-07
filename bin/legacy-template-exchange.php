@@ -36,7 +36,7 @@ function template_exchange_text(mixed $value): string
 /** @return list<string> */
 function template_exchange_texts(mixed $values): array
 {
-    return is_array($values) ? array_values(array_filter(array_map('template_exchange_text', $values), static fn(string $text): bool => $text !== '')) : [];
+    return is_array($values) ? array_values(array_filter(array_map(template_exchange_text(...), $values), static fn(string $text): bool => $text !== '')) : [];
 }
 
 /**
@@ -98,6 +98,29 @@ function template_exchange_messages(mixed $codes, mixed $catalog): array
     }
 
     return array_values(array_unique($texts));
+}
+
+/**
+ * The worker result of a template preview or import, as templates_import.php
+ * decided it: an import succeeds only when import_xml_data() did not fail and
+ * added no import message, so a file that only adds a message did not import,
+ * while one that leaves nothing to change still succeeds. A preview of a file
+ * that does not read reports a message.
+ *
+ * @param list<string> $texts
+ *
+ * @return array<string, mixed>
+ */
+function template_exchange_template_result(bool $preview, mixed $debug, array $texts, mixed $typeNames): array
+{
+    if (!$preview) {
+        return ['succeeded' => $debug !== false && $texts === [], 'messages' => $texts, 'files' => []];
+    }
+    if ($debug === false && $texts === []) {
+        $texts = ['The XML file could not be read.'];
+    }
+
+    return ['templates' => $debug === false ? [] : template_exchange_rows($debug, $typeNames), 'files' => [], 'messages' => $texts];
 }
 
 /** @return array{int, bool} the profile id and whether data templates import as new, as both pages chose them */
@@ -234,12 +257,7 @@ try {
             $debug = import_xml_data($xml, $asNew, $profile, $options['remove_orphans'], $options['replace_svalues'], $hashes);
             // $messages is lib's message catalog at this scope; keep the texts apart.
             $texts = template_exchange_messages($import_messages, $messages);
-            if ($preview) {
-                $result = ['templates' => $debug === false ? [] : template_exchange_rows($debug, $hash_type_names), 'files' => [], 'messages' => $debug === false || $texts !== [] ? ($texts !== [] ? $texts : ['The XML file could not be read.']) : []];
-            } else {
-                // A file that only adds an import message did not import, as templates_import.php decided.
-                $result = ['succeeded' => $debug !== false && $texts === [], 'messages' => $texts, 'files' => []];
-            }
+            $result = template_exchange_template_result($preview, $debug, $texts, $hash_type_names);
         } else {
             $details = import_package_get_details($command['path']);
             if ($details === []) {

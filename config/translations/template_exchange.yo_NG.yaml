@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "A kọ̀ ìráyè."
 "Author": "Olùkọ̀wé"
 "Available Templates [%type%]": "Àwọn Àdàkọ Tó Wà [%type%]"
 "Cancel": "Fagilé"
@@ -21,7 +21,7 @@
 "Device class": "Ìsọ̀rí ẹ̀rọ"
 "Differences": "Àwọn Ìyàtọ̀"
 "Email": "Ímeèlì"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Tẹ odidi nọ́ńbà kan."
 "Export": "Kó jáde"
 "Export Templates": "Kó Àwọn Àdàkọ Jáde"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Rọ́pò Àwọn Àpẹẹrẹ Ìníyelórí Àbá Ìbéèrè Dátà"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Rọ́pò Àwọn Àkọsílẹ̀ Ìníyelórí Àbá Orísun Dátà àti Àdàkọ Àtẹ àwòrán. Àwọn Àtẹ àwòrán àti Àwọn Orísun Dátà yóò gba àwọn orúkọ tuntun lẹ́yìn yálà Àtún-àtọ́ka Ìbéèrè Dátà kan tàbí nípa lílo ìṣiṣẹ́ Rọ́pò Àwọn Ìníyelórí Àbá tí a fi agbára mú."
 "Save File Locally": "Fipamọ́ Fáìlì Ní Abẹ́lé"
-"Select": "Select"
+"Select": "Yan"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

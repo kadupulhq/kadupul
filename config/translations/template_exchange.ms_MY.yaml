@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Akses dinafikan."
 "Author": "Pengarang"
 "Available Templates [%type%]": "Templat Tersedia [%type%]"
 "Cancel": "Batal"
@@ -21,7 +21,7 @@
 "Device class": "Kelas peranti"
 "Differences": "Perbezaan"
 "Email": "E-mel"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Masukkan nombor bulat."
 "Export": "Eksport"
 "Export Templates": "Eksport Templat"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Ganti Corak Nilai Dicadangkan Pertanyaan Data"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Gantikan Rekod Nilai Dicadangkan Sumber Data dan Templat Graf.  Graf dan Sumber Data akan mendapat nama baharu selepas sama ada Indeks Semula Pertanyaan Data atau dengan menggunakan proses Ganti Nilai Dicadangkan secara paksa."
 "Save File Locally": "Simpan Fail Secara Setempat"
-"Select": "Select"
+"Select": "Pilih"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

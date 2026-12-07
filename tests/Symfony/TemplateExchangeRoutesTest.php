@@ -13,6 +13,7 @@ use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyAuthenticatedSession;
 use Kadupul\Kernel;
 use Kadupul\Platform\Application\Port\ImportStaging;
@@ -23,6 +24,8 @@ use Kadupul\Platform\Application\ReadModel\ExportedTemplate;
 use Kadupul\Platform\Application\ReadModel\ImportOutcome;
 use Kadupul\Platform\Application\ReadModel\ImportPreview;
 use Kadupul\Platform\Application\ReadModel\PackageFileDiff;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Domain\TemplateExchange\ExportType;
 use Kadupul\Platform\Domain\TemplateExchange\ImportKind;
 use Kadupul\Platform\Domain\TemplateExchange\ImportOptions;
@@ -54,6 +57,8 @@ final class TemplateExchangeRoutesTest extends TestCase
     private ImportPreview $preview;
     private ImportOutcome $outcome;
     private static ?\OpenSSLAsymmetricKey $key = null;
+    /** @var array<string, string> the browser's cookies; locale selection needs a session */
+    private array $cookies = [];
 
     protected function setUp(): void
     {
@@ -398,6 +403,31 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame(['scripts/ss_<b>.php'], $this->calls[0][6]);
     }
 
+    public function testFrenchRequestsTranslateTheFormAndItsValidationErrors(): void
+    {
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1, 'forced_locale' => 'fr']);
+        $container->set(LegacyConfiguration::class, $configuration);
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings(name TEXT, value TEXT)');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $container->set(LocalePreference::class, $this->createMock(LocalePreference::class));
+        $this->cookies = ['Cacti' => 'fixture'];
+
+        $response = $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()), ['graph_width' => 'wide']);
+        self::assertSame(422, $response->getStatusCode());
+        $html = (string) $response->getContent();
+        self::assertStringContainsString('<html lang="fr">', $html);
+        // The validator translates in its own domain; the form hands it this page's French text.
+        self::assertStringContainsString('Saisissez un nombre entier.', $html);
+        self::assertStringNotContainsString('Enter a whole number.', $html);
+        self::assertStringContainsString('Sélectionner', (string) $this->get('/templates/export?export_type=host_template')->getContent());
+        self::assertSame([], $this->calls);
+    }
+
     public function testLegacyEntriesOnlyNavigate(): void
     {
         $response = $this->get('/templates/export/legacy?export_type=data_query');
@@ -423,7 +453,7 @@ final class TemplateExchangeRoutesTest extends TestCase
 
     private function get(string $uri): Response
     {
-        return $this->kernel->handle(Request::create($uri));
+        return $this->kernel->handle(Request::create($uri, cookies: $this->cookies));
     }
 
     /** @param array<string, string> $fields */
@@ -439,7 +469,7 @@ final class TemplateExchangeRoutesTest extends TestCase
     {
         $fields = ['_token' => 'csrf-token', 'options' => $options + ['data_source_profile' => '1', 'image_format' => '3', 'graph_height' => '200', 'graph_width' => '700']];
 
-        return $this->kernel->handle(Request::create($uri, 'POST', ['import_upload' => $fields], [], $file === null ? [] : ['import_upload' => ['import_file' => $file]], ['HTTP_ORIGIN' => $origin]));
+        return $this->kernel->handle(Request::create($uri, 'POST', ['import_upload' => $fields], $this->cookies, $file === null ? [] : ['import_upload' => ['import_file' => $file]], ['HTTP_ORIGIN' => $origin]));
     }
 
     /**

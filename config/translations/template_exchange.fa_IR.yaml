@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "دسترسی رد شد."
 "Author": "نویسنده"
 "Available Templates [%type%]": "الگوهای موجود [%type%]"
 "Cancel": "انصراف"
@@ -21,7 +21,7 @@
 "Device class": "کلاس دستگاه"
 "Differences": "تفاوت‌ها"
 "Email": "ایمیل"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "یک عدد صحیح وارد کنید."
 "Export": "برون‌بری"
 "Export Templates": "خروجی گرفتن از الگوها"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "جایگزینی الگوهای مقادیر پیشنهادی پرس‌وجوی داده"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "جایگزینی رکوردهای مقادیر پیشنهادی منبع داده و قالب نمودار. نمودارها و منابع داده پس از بازنمایه‌گذاری پرس‌وجوی داده یا با استفاده از فرآیند اجباری جایگزینی مقادیر پیشنهادی، نام‌های جدید می‌گیرند."
 "Save File Locally": "ذخیره محلی فایل"
-"Select": "Select"
+"Select": "انتخاب"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

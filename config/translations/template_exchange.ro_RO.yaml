@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Acces refuzat."
 "Author": "Autor"
 "Available Templates [%type%]": "Șabloane disponibile [%type%]"
 "Cancel": "Anulare"
@@ -21,7 +21,7 @@
 "Device class": "Clasa dispozitivului"
 "Differences": "Diferențe"
 "Email": "E-mail"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Introduceți un număr întreg."
 "Export": "Export"
 "Export Templates": "Export șabloane"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Înlocuire modele de valori sugerate pentru interogări de date"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Înlocuiți înregistrările cu valori sugerate ale șabloanelor de sursă de date și de grafic.  Graficele și sursele de date vor primi nume noi fie după o reindexare a interogării de date, fie prin procesul forțat de înlocuire a valorilor sugerate."
 "Save File Locally": "Salvare locală a fișierului"
-"Select": "Select"
+"Select": "Selectează"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

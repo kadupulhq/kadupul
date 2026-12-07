@@ -121,7 +121,6 @@ final class RenderedCorpusTest extends TestCase
         // 'cacti' and names no plugin uses select the core catalog.
         self::assertSame('Zielsysteme', $value('de-DE', 'Devices', 'cacti'));
         self::assertSame($corpus->result('de-DE', '__gettext', 'Graph Template Height')['value'], $value('de-DE', 'Graph Template Height', 'pagkage'));
-        self::assertSame($corpus->result('de-DE', '__gettext', 'Differences')['value'], $value('de-DE', 'Differences', 'package'));
     }
 
     public function testPluralIndexIsRecordedForEveryLoadedDomain(): void

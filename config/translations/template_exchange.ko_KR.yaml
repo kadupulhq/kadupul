@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "액세스가 거부되었습니다."
 "Author": "작성자"
 "Available Templates [%type%]": "사용 가능한 템플릿 [ %type%]"
 "Cancel": "취소"
@@ -21,7 +21,7 @@
 "Device class": "기기 규칙"
 "Differences": "차이"
 "Email": "이메일"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "정수를 입력하세요."
 "Export": "내보내기"
 "Export Templates": "템플릿 내보내기"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "데이터 쿼리 제안 값 패턴 대체"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "데이터 원본 및 그래프 템플릿 제안 값 레코드를 대체합니다. 그래프 및 데이터 원본은 데이터 쿼리 재인덱스 후 또는 제안된 값 강제 교체 프로세스를 사용하여 새 이름을 사용합니다."
 "Save File Locally": "로컬 파일 저장"
-"Select": "Select"
+"Select": "선택"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

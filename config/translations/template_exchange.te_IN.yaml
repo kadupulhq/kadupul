@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "యాక్సెస్ నిరాకరించబడింది."
 "Author": "రచయిత"
 "Available Templates [%type%]": "అందుబాటులో ఉన్న టెంప్లేట్లు [%type%]"
 "Cancel": "రద్దు చేయి"
@@ -21,7 +21,7 @@
 "Device class": "పరికర వర్గం"
 "Differences": "తేడాలు"
 "Email": "ఇమెయిల్"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "పూర్ణ సంఖ్యను నమోదు చేయండి."
 "Export": "ఎగుమతి చేయి"
 "Export Templates": "టెంప్లేట్లను ఎగుమతి చేయి"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "డేటా క్వెరీ సూచించిన విలువ నమూనాలను భర్తీ చేయి"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "డేటా సోర్స్ మరియు గ్రాఫ్ టెంప్లేట్ సూచించిన విలువ రికార్డులను భర్తీ చేయండి. డేటా క్వెరీ రీఇండెక్స్ తర్వాత లేదా బలవంతపు సూచించిన విలువల భర్తీ ప్రక్రియను ఉపయోగించడం ద్వారా గ్రాఫ్‌లు మరియు డేటా సోర్స్‌లు కొత్త పేర్లను పొందుతాయి."
 "Save File Locally": "ఫైల్‌ను స్థానికంగా సేవ్ చేయి"
-"Select": "Select"
+"Select": "ఎంచుకోండి"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

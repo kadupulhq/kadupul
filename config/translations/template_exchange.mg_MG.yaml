@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Tsy nahazo alalana."
 "Author": "Mpanoratra"
 "Available Templates [%type%]": "Lasitra misy [%type%]"
 "Cancel": "Aoka ihany"
@@ -21,7 +21,7 @@
 "Device class": "Sokajin'ny fitaovana"
 "Differences": "Fahasamihafana"
 "Email": "Mailaka"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Ampidiro isa feno."
 "Export": "Avoahy"
 "Export Templates": "Famoahana modely"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Soloy ny endrika sanda naroso ho an'ny fangatahan-drakitra"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Soloy ny firaketana sanda naroso ho an'ny loharanon-drakitra sy ny endriky ny kisary. Haka anarana vaovao ny kisary sy ny loharanon-drakitra aorian'ny fanavaozana ny fanondroan'ny fangatahana angona (Data Query Reindex) na amin'ny fampiasana ny dingana fanoloana sanda naroso an-tery."
 "Save File Locally": "Tehirizo eto an-toerana ny rakitra"
-"Select": "Select"
+"Select": "Fidio"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

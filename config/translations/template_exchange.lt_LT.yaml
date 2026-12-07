@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Prieiga uždrausta."
 "Author": "Autorius"
 "Available Templates [%type%]": "Galimi šablonai [%type%]"
 "Cancel": "Atšaukti"
@@ -21,7 +21,7 @@
 "Device class": "Įrenginio klasė"
 "Differences": "Skirtumai"
 "Email": "El. paštas"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Įveskite sveikąjį skaičių."
 "Export": "Eksportuoti"
 "Export Templates": "Eksportuoti šablonus"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Pakeisti siūlomų reikšmių duomenų užklausoms šablonus"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Pakeisti duomenų šaltinio ir grafiko šablono siūlomų reikšmių įrašus.  Grafikai ir duomenų šaltiniai gaus naujus pavadinimus po duomenų užklausos perindeksavimo arba naudojant priverstinį siūlomų reikšmių pakeitimo procesą."
 "Save File Locally": "Įrašyti failą vietoje"
-"Select": "Select"
+"Select": "Pasirinkti"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

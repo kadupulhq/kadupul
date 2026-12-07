@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "அணுகல் மறுக்கப்பட்டது."
 "Author": "ஆசிரியர்"
 "Available Templates [%type%]": "கிடைக்கக்கூடிய வார்ப்புருக்கள் [%type%]"
 "Cancel": "ரத்துசெய்"
@@ -21,7 +21,7 @@
 "Device class": "சாதன வகுப்பு"
 "Differences": "வேறுபாடுகள்"
 "Email": "மின்னஞ்சல்"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "ஒரு முழு எண்ணை உள்ளிடவும்."
 "Export": "ஏற்றுமதி"
 "Export Templates": "வார்ப்புருக்களை ஏற்றுமதி செய்"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "தரவு வினவல் பரிந்துரைக்கப்பட்ட மதிப்பு வடிவங்களை மாற்று"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "தரவு மூலம் மற்றும் வரைபட வார்ப்புரு பரிந்துரைக்கப்பட்ட மதிப்புப் பதிவுகளை மாற்று. தரவு வினவல் மறு-அட்டவணையிடலுக்குப் பிறகு அல்லது கட்டாயப் பரிந்துரைக்கப்பட்ட மதிப்புகளை மாற்றும் செயல்முறையைப் பயன்படுத்திய பிறகு வரைபடங்களும் தரவு மூலங்களும் புதிய பெயர்களைப் பெறும்."
 "Save File Locally": "கோப்பை உள்ளூரில் சேமி"
-"Select": "Select"
+"Select": "தேர்ந்தெடு"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "Доступ заборонено."
 "Author": "Автор"
 "Available Templates [%type%]": "Доступні шаблони [%type%]"
 "Cancel": "Відміна"
@@ -21,7 +21,7 @@
 "Device class": "Правила Пристроїв"
 "Differences": "Відмінності"
 "Email": "Електронна пошта"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "Уведіть ціле число."
 "Export": "Експорт"
 "Export Templates": "Шаблони Експорту"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Замінити шаблони рекомендованих значень запитів даних"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Замінити записи рекомендованих значень джерел даних і шаблонів графіків. Графіки та джерела даних отримають нові назви після переіндексації запиту даних або примусового запуску процесу заміни рекомендованих значень."
 "Save File Locally": "Зберегти файл локально"
-"Select": "Select"
+"Select": "Вибрати"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

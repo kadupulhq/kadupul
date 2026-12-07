@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "رسائی مسترد کر دی گئی۔"
 "Author": "مصنف"
 "Available Templates [%type%]": "دستیاب ٹیمپلیٹس [%type%]"
 "Cancel": "منسوخ کریں"
@@ -21,7 +21,7 @@
 "Device class": "ڈیوائس کلاس"
 "Differences": "اختلافات"
 "Email": "ای میل"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "ایک مکمل عدد درج کریں۔"
 "Export": "برآمد کریں"
 "Export Templates": "ٹیمپلیٹس برآمد کریں"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "Data Query مجوزہ قدر کے پیٹرنز تبدیل کریں"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "Data Source اور Graph Template مجوزہ قدر کے ریکارڈز تبدیل کریں۔ گرافس اور Data Sources یا تو Data Query Reindex کے بعد یا جبری Replace Suggested Values کے عمل کے ذریعے نئے نام اختیار کریں گے۔"
 "Save File Locally": "فائل مقامی طور پر محفوظ کریں"
-"Select": "Select"
+"Select": "منتخب کریں"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."

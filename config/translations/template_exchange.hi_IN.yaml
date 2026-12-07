@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "%type% to Export": "%type% to Export"
-"Access denied.": "Access denied."
+"Access denied.": "पहुंच अस्वीकृत।"
 "Author": "लेखक"
 "Available Templates [%type%]": "उपलब्ध टेम्पलेट [ %type%]"
 "Cancel": "कैंसिल करें"
@@ -21,7 +21,7 @@
 "Device class": "डिवाइस क्लास"
 "Differences": "अंतर"
 "Email": "ईमेल"
-"Enter a whole number.": "Enter a whole number."
+"Enter a whole number.": "एक पूर्ण संख्या दर्ज करें।"
 "Export": "एक्सपोर्ट"
 "Export Templates": "निर्यात टेम्पलेट्स"
 "Exported XML": "Exported XML"
@@ -68,7 +68,7 @@
 "Replace Data Query Suggested Value Patterns": "डेटा क्वेरी के सुझाए गए वैल्यू पैटर्न बदलें"
 "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process.": "डेटा स्रोत और ग्राफ़ टेम्पलेट सुझाए गए मूल्य रिकॉर्ड को बदलें।  ग्राफ़ और डेटा स्रोत या तो डेटा क्वेरी रीइंडेक्स के बाद या जबरन सुझाए गए मानों को बदलें प्रक्रिया का उपयोग करके नए नामों पर विचार करेंगे।"
 "Save File Locally": "स्थानीय रूप से फ़ाइल सहेजें"
-"Select": "Select"
+"Select": "चुनें"
 "Select a file to import.": "Select a file to import."
 "Select a gzip-compressed package file.": "Select a gzip-compressed package file."
 "Select a listed Data Source Profile.": "Select a listed Data Source Profile."
