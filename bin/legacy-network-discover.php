@@ -52,8 +52,9 @@ try {
                 }
                 exec_background(read_config_option('path_php_binary'), $argv);
             } else {
-                // An empty answer means the collector could not be reached; legacy ignored it.
-                if (call_remote_data_collector($network['poller_id'], $config['url_path'] . 'remote_agent.php?action=discover&network=' . $id . ($command['debug'] ? '&debug=true' : ''), 'AUTOM8') === '') {
+                // remote_agent.php answers a started discovery with an empty body, so only a failed
+                // request (false) shows the collector did not answer; legacy ignored it.
+                if (call_remote_data_collector($network['poller_id'], $config['url_path'] . 'remote_agent.php?action=discover&network=' . $id . ($command['debug'] ? '&debug=true' : ''), 'AUTOM8') === false) {
                     $outcomes[$id] = 'unreachable';
                     continue;
                 }

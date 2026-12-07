@@ -16,6 +16,7 @@ use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\DiscoveryNetwork;
 use Kadupul\Automation\Infrastructure\Legacy\LegacyDiscoveryLauncher;
 use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
@@ -318,7 +319,9 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
         $access = $this->createMock(AutomationTemplateAccess::class);
         $access->expects(self::once())->method('assertCurrent')->with(42)->willThrowException(new AutomationTemplateAccessDenied(false));
         $audit = $this->createMock(AuditTrail::class);
-        $audit->expects(self::never())->method('record');
+        // The refusal is audited as a denial, and nothing is started.
+        $audit->expects(self::once())->method('record')->with(self::callback(static fn(AuditEvent $event): bool => $event->decision === AuditEvent::DENIED
+            && $event->outcome === AuditEvent::DENIED && $event->action === 'automation.discovery_network.discover'));
         $launcher = new LegacyDiscoveryLauncher($this->createMock(DatabaseConnection::class), $audit, $access, '/nonexistent');
         $this->expectException(AutomationTemplateAccessDenied::class);
         $launcher->discover(42, [3], false);

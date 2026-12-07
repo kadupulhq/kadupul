@@ -11,6 +11,7 @@ namespace Kadupul\Automation\Infrastructure\Legacy;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveryLauncher;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
@@ -42,10 +43,16 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
 
     public function discover(int $actorId, array $ids, bool $debug): array
     {
-        // The realm may have been withdrawn since the confirmation page; this is the last check before anything starts.
-        $this->access->assertCurrent($actorId);
+        $decision = AuditEvent::ALLOWED;
         $outcome = AuditEvent::FAILED;
         try {
+            // The realm may have been withdrawn since the confirmation page; this is the last check before anything starts.
+            try {
+                $this->access->assertCurrent($actorId);
+            } catch (AutomationTemplateAccessDenied $denied) {
+                $decision = $outcome = AuditEvent::DENIED;
+                throw $denied;
+            }
             $process = new Process([$this->binary(), $this->projectDir . '/bin/legacy-network-discover.php'], $this->projectDir);
             $process->setTimeout(self::BASE_SECONDS + self::REMOTE_SECONDS * count($ids));
             $process->setInput(json_encode(['actor' => $actorId, 'networks' => $ids, 'debug' => $debug], JSON_THROW_ON_ERROR));
@@ -58,7 +65,7 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
             return $outcomes;
         } finally {
             try {
-                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovery_network.discover', 'automation_network', implode(',', $ids), AuditEvent::ALLOWED, $outcome));
+                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovery_network.discover', 'automation_network', implode(',', $ids), $decision, $outcome));
             } catch (\Throwable) {
                 // Audit failure does not change the worker's confirmed outcome.
             }

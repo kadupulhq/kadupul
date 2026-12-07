@@ -47,15 +47,18 @@ keeps the legacy checks and calls (`exec_background()` of
 otherwise). The account's access is rechecked just before the worker starts.
 The worker reports one outcome per network, reads the database with errors
 raised rather than treated as empty results, and is allowed 60 seconds plus 30
-per network, enough for the longest Remote Agent Timeout. The request is
+per network, enough for the longest Remote Agent Timeout. A large remote
+selection can outlast a web server's request limit; the worker then finishes
+on its own and the page reports nothing, so check the Network list. The request is
 audited as `automation.discovery_network.discover`.
 
 ### Differences from legacy
 
 - Discover Now shows each network's outcome (started, already running,
-  disabled, missing, or a remote Data Collector that did not answer) on a
+  disabled, missing, or a remote Data Collector whose request failed) on a
   result page instead of session messages on the list. Legacy ignored an
-  unanswered remote request. It waits two seconds only when it started a
+  unanswered remote request. A collector address the request helper refuses
+  before connecting still reads as started, as before. It waits two seconds only when it started a
   discovery; legacy always waited.
 - A network changed since the confirmation was shown is refused with 409;
   legacy applied the action to whatever the row held.
