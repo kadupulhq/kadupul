@@ -14,6 +14,12 @@ on:
       - src/Graphing/Infrastructure/Rrd/**
       - include/global_settings.php
       - settings.php
+      - lib/settings_worker.php
+      - bin/legacy-settings.php
+      - src/Platform/Domain/Settings/**
+      - src/Platform/Infrastructure/Legacy/*Settings*.php
+      - src/Platform/Infrastructure/Symfony/Controller/*SettingsController.php
+      - templates/platform/settings.html.twig
       - templates_import.php
       - templates_export.php
       - tests/e2e/**
@@ -55,6 +61,12 @@ jobs:
             src/Graphing/Infrastructure/Rrd/*
             include/global_settings.php
             settings.php
+            lib/settings_worker.php
+            bin/legacy-settings.php
+            src/Platform/Domain/Settings/*
+            src/Platform/Infrastructure/Legacy/*Settings*.php
+            src/Platform/Infrastructure/Symfony/Controller/*SettingsController.php
+            templates/platform/settings.html.twig
             templates_import.php
             templates_export.php
             tests/e2e/*
