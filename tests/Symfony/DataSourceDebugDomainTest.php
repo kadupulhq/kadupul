@@ -31,6 +31,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
+use Symfony\Component\Security\Core\User\InMemoryUser;
 
 /** The Troubleshooter's filters, states and report rows, the managed object voter and the repair handoff. */
 final class DataSourceDebugDomainTest extends TestCase
@@ -59,6 +60,7 @@ final class DataSourceDebugDomainTest extends TestCase
         yield 'bad direction' => [['sort_direction' => 'sideways']];
         yield 'unknown status' => [['status' => '3']];
         yield 'unknown refresh' => [['refresh' => '5']];
+        yield 'unlisted refresh' => [['refresh' => '45']];
         yield 'invalid pattern' => [['rfilter' => '(']];
         yield 'long pattern' => [['rfilter' => str_repeat('a', 101)]];
         yield 'page zero' => [['page' => '0']];
@@ -180,6 +182,9 @@ final class DataSourceDebugDomainTest extends TestCase
         self::assertSame(VoterInterface::ACCESS_ABSTAIN, $voter->vote($token, [1], [$attribute]));
         self::assertTrue($voter->supportsAttribute($attribute));
         self::assertFalse($voter->supportsAttribute('KADUPUL_REALM_15'));
+        // An account that is not a console actor never reaches the scope.
+        $foreign = new UsernamePasswordToken(new InMemoryUser('operator', null), 'native_session');
+        self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote($foreign, ManagedObjects::of(ManagedObjectKind::DataSource, [1]), [$attribute]));
         $failure = true;
         self::assertSame(VoterInterface::ACCESS_DENIED, $voter->vote($token, ManagedObjects::of(ManagedObjectKind::DataSource, [1]), [$attribute]));
     }

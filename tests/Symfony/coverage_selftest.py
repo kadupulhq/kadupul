@@ -287,6 +287,7 @@ def main():
         'vdef.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
         'automation_graph_rules.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
+        'data_debug.php', 'bin/legacy-data-source-repair.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefActionController.php',

@@ -85,6 +85,16 @@ def verify_data_source_debug(harness, session, user_id, check):
         status, body, _ = fetch(f'{base}/{sources[0]}')
         check(status == 200 and '&lt;b&gt;in&lt;/b&gt;' in body, 'Troubleshooter check page renders the stored check')
 
+        # The repair worker runs inside the audited write; this data source has no RRDfile, so it reports a failed repair.
+        status, _, url = post('repair', [sources[0]])
+        check(status == 200 and urlsplit(url).path == f'{base}/{sources[0]}' and 'done=repair' in url and checks() == 2,
+              'Troubleshooter repair runs the worker and restarts the check')
+        check(fetch('/bin/legacy-data-source-repair.php')[0] in (403, 404), 'the repair worker is not reachable over HTTP')
+        # The worker takes exactly one positive integer; anything else fails without touching an RRDfile.
+        for command in ('{"data_source": 0}', '{"data_source": "1"}', '{"data_source": 1, "extra": 1}'):
+            result = harness.compose('exec', '-T', '-u', 'www-data', 'web', 'php', 'bin/legacy-data-source-repair.php', data=command, check=False)
+            check(result['exit'] != 0 and '"status":"failed"' in result['stdout'] and '"repaired":false' in result['stdout'], 'the repair worker refuses a malformed command: ' + command)
+
         status, _, url = post('delete', [sources[1]])
         check(status == 200 and 'done=deleted' in url and checks() == 1, 'Troubleshooter delete removes only the selected check')
 

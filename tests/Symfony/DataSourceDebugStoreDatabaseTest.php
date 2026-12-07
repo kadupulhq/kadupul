@@ -43,6 +43,11 @@ final class DataSourceDebugStoreDatabaseTest extends TestCase
     private DbalDataSourceDebugStore $store;
     private ?Actor $actor;
     private int $collector = 1;
+    private ConsoleAccess $console;
+    private LegacyConfiguration $configuration;
+    private AuditTrail $audit;
+    /** @var array<string, mixed> */
+    private array $connection = [];
 
     /** @var list<array{string, string, string}> */
     private array $events = [];
@@ -68,7 +73,8 @@ final class DataSourceDebugStoreDatabaseTest extends TestCase
         }
         preg_match_all('/(\w+)=([^;]*)/', substr($dsn, 6), $pairs, PREG_SET_ORDER);
         $options = array_column($pairs, 2, 1);
-        $this->database = DriverManager::getConnection(['driver' => 'pdo_mysql', 'host' => $options['host'] ?? '127.0.0.1', 'port' => (int) ($options['port'] ?? 3306), 'dbname' => $this->schema, 'user' => $user, 'password' => $password, 'charset' => 'utf8mb4']);
+        $this->connection = ['driver' => 'pdo_mysql', 'host' => $options['host'] ?? '127.0.0.1', 'port' => (int) ($options['port'] ?? 3306), 'dbname' => $this->schema, 'user' => $user, 'password' => $password, 'charset' => 'utf8mb4'];
+        $this->database = DriverManager::getConnection($this->connection);
         $this->database->executeStatement("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");
         $this->database->executeStatement("INSERT INTO settings (name, value) VALUES ('auth_method', '1'), ('graph_auth_method', '3'), ('num_rows_table', '25'), ('path_rrdtool', '/usr/bin/rrdtool')");
         $this->database->executeStatement("INSERT INTO sites (id, name) VALUES (1, 'Main <b>')");
@@ -90,6 +96,7 @@ final class DataSourceDebugStoreDatabaseTest extends TestCase
         $audit->method('record')->willReturnCallback(function (AuditEvent $event): void {
             $this->events[] = [$event->action, $event->targetId, $event->outcome];
         });
+        [$this->console, $this->configuration, $this->audit] = [$console, $configuration, $audit];
         $this->store = new DbalDataSourceDebugStore($this->database, $scope, $console, $configuration, $audit, static fn(): string => 'www-data');
     }
 
@@ -256,6 +263,101 @@ final class DataSourceDebugStoreDatabaseTest extends TestCase
         self::assertSame([1001, 1003, 1004], $scope->permitted(42, ManagedObjects::of(ManagedObjectKind::DataSource, [1001, 1002, 1003, 1004])));
         self::assertSame([1, 3], $scope->permitted(42, ManagedObjects::of(ManagedObjectKind::Device, [1, 2, 3])));
         self::assertSame([1001, 1002, 1003], $scope->permitted(43, ManagedObjects::of(ManagedObjectKind::DebugDataSource, [1001, 1002, 1003, 1004])));
+    }
+
+    public function testTheListFiltersByTemplateProfileAndIssueStatus(): void
+    {
+        $this->database->executeStatement("INSERT INTO data_source_profiles (id, name) VALUES (7, 'Fast')");
+        $this->database->executeStatement('UPDATE data_template_data SET data_source_profile_id = 7 WHERE local_data_id = 1001');
+        $this->database->executeStatement("INSERT INTO data_template (id, name) VALUES (51, 'Other')");
+        $this->database->executeStatement('UPDATE data_template_data SET data_template_id = 51 WHERE local_data_id = 1003');
+        $this->database->executeStatement("INSERT INTO data_debug (started, done, `user`, datasource, info, issue) VALUES (1, 1, 43, 1003, '', 'RRDfile missing')");
+        self::assertSame([1001], $this->ids(['template_id' => '50']));
+        self::assertSame([1003], $this->ids(['template_id' => '51']));
+        self::assertSame([1001], $this->ids(['profile' => '7']));
+        self::assertSame([1003], $this->ids(['status' => '0']));
+        self::assertSame([1001], $this->ids(['status' => '1']));
+        self::assertSame([1003], $this->ids(['status' => '2']));
+    }
+
+    public function testTheReportShowsMismatchesAndTheTuneCommandsTheRepairWouldRun(): void
+    {
+        $info = ['rrd_match' => 0, 'rrd_match_array' => [
+            'ds' => ['traffic_in' => ['type' => 'GAUGE', 'min' => 5, 'nested' => ['x']], 'ignored' => 'text'],
+            'tune' => ['--maximum traffic_in:100', 7],
+        ]];
+        $this->database->executeStatement("INSERT INTO data_debug (started, done, `user`, datasource, info, issue) VALUES (1, 1, 43, 1001, ?, '')", [serialize($info)]);
+        $report = $this->store->report(42, 1001);
+        self::assertNotNull($report);
+        self::assertSame(['traffic_in' => ['type' => 'GAUGE', 'min' => '5', 'nested' => '']], $report->mismatches);
+        self::assertSame(['/usr/bin/rrdtool tune --maximum traffic_in:100'], $report->tuneCommands);
+        self::assertTrue($report->repairable);
+        // Without a stored rrdtool path the command is looked up on the PATH.
+        $this->database->executeStatement("UPDATE settings SET value = '' WHERE name = 'path_rrdtool'");
+        self::assertSame(['rrdtool tune --maximum traffic_in:100'], $this->store->report(42, 1001)?->tuneCommands);
+    }
+
+    public function testAStoredResultThatIsNotAnArrayReadsAsEmpty(): void
+    {
+        foreach (['', 'not serialized', serialize('text')] as $stored) {
+            $this->database->executeStatement('DELETE FROM data_debug');
+            $this->database->executeStatement("INSERT INTO data_debug (started, done, `user`, datasource, info, issue) VALUES (1, 1, 43, 1001, ?, '')", [$stored]);
+            self::assertSame([], $this->store->report(42, 1001)?->info, $stored);
+        }
+    }
+
+    public function testSelectionsAreBoundedBeforeAnythingIsWritten(): void
+    {
+        foreach ([[], [0], [16777216], ['1001'], [1001 => 1001], range(1, 5001)] as $selection) {
+            try {
+                $this->store->start(42, $selection);
+                self::fail('A malformed selection was started.');
+            } catch (\InvalidArgumentException $error) {
+                self::assertSame('Invalid Data Source selection.', $error->getMessage());
+            }
+        }
+        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM data_debug'));
+    }
+
+    public function testDriversThatReturnStringsAreAccepted(): void
+    {
+        $connection = DriverManager::getConnection($this->connection + ['driverOptions' => [\PDO::ATTR_STRINGIFY_FETCHES => true]]);
+        try {
+            $store = new DbalDataSourceDebugStore($connection, new ManagementGraphScope(new DbalManagementVisibility($connection)), $this->console, $this->configuration, $this->audit, static fn(): string => 'www-data');
+            $store->start(42, [1001]);
+            self::assertSame(DebugStatus::Analysis, $store->report(42, 1001)?->status);
+            self::assertSame([1001, 1003], array_map(static fn($check): int => $check->dataSourceId, $store->list(42, DebugFilters::fromQuery(['sort_column' => 'local_data_id'], 25))->checks));
+        } finally {
+            $connection->close();
+        }
+    }
+
+    public function testColumnsTheSchemaForbidsToBeEmptyAreRefusedRatherThanGuessed(): void
+    {
+        $this->database->executeStatement("INSERT INTO data_debug (started, done, `user`, datasource, info, issue) VALUES (1, 1, 43, 1001, '', '')");
+        $this->database->executeStatement('ALTER TABLE data_debug MODIFY done int unsigned NULL');
+        $this->database->executeStatement('UPDATE data_debug SET done = NULL');
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('Unexpected integer column value.');
+        $this->store->report(42, 1001);
+    }
+
+    public function testATextColumnThatIsNullIsRefusedRatherThanGuessed(): void
+    {
+        $this->database->executeStatement('ALTER TABLE data_template_data MODIFY name_cache varchar(255) NULL');
+        $this->database->executeStatement('UPDATE data_template_data SET name_cache = NULL WHERE local_data_id = 1001');
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('Unexpected text column value.');
+        $this->store->report(42, 1001);
+    }
+
+    public function testTheVoterScopeRefusesAnIdTheDatabaseShouldNeverReturn(): void
+    {
+        $connection = $this->createMock(Connection::class);
+        $connection->method('fetchFirstColumn')->willReturn(['0x1']);
+        $scope = new DbalManagedObjectScope($connection, new ManagementGraphScope(new DbalManagementVisibility($this->database)));
+        $this->expectException(\UnexpectedValueException::class);
+        $scope->permitted(42, ManagedObjects::of(ManagedObjectKind::DataSource, [1001]));
     }
 
     /** @param array<string, string> $query */

@@ -394,14 +394,10 @@ final readonly class DbalDataSourceDebugStore implements DataSourceDebugStore
         if ($this->runningUser !== null) {
             return self::text(($this->runningUser)());
         }
-        if (function_exists('posix_geteuid') && function_exists('posix_getpwuid')) {
-            $user = posix_getpwuid(posix_geteuid());
-            if (is_array($user)) {
-                return $user['name'];
-            }
-        }
+        $user = function_exists('posix_geteuid') && function_exists('posix_getpwuid') ? posix_getpwuid(posix_geteuid()) : false;
 
-        return get_current_user();
+        // posix_getpwuid() fails for a numeric user without a passwd entry, as in a container.
+        return is_array($user) ? $user['name'] : get_current_user();
     }
 
     private function lock(): string

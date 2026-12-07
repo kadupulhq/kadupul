@@ -250,6 +250,19 @@ final class DataSourceDebugRoutesTest extends TestCase
         self::assertSame([], $this->writes);
     }
 
+    public function testOnlyRunAllTakesFiltersAndLegacyUrlsRefuseUnknownOrNestedQueries(): void
+    {
+        self::assertSame(400, $this->post('delete', ['ids' => ['7']], 'csrf-token', 'http://localhost', '?host_id=5')->getStatusCode());
+        self::assertSame(400, $this->get('/graphing/data-source-debug/legacy?host_id[]=5')->getStatusCode());
+        self::assertSame(400, $this->get('/graphing/data-source-debug/legacy?surprise=1')->getStatusCode());
+        // A search that is not base64, or only looks like it, is the search itself.
+        foreach (['eth-0' => 'eth-0', 'abc' => 'abc', base64_encode("\xff\xfe") => '//4%3D'] as $search => $encoded) {
+            $location = (string) $this->get('/graphing/data-source-debug/legacy?rfilter=' . rawurlencode((string) $search))->headers->get('Location');
+            self::assertStringContainsString('rfilter=' . $encoded, $location);
+        }
+        self::assertSame([], $this->writes);
+    }
+
     public function testSubdirectoryInstallationsKeepTheirPrefix(): void
     {
         $request = Request::create('http://localhost/cacti/app.php/graphing/data-source-debug/legacy?action=view&id=7', server: ['SCRIPT_NAME' => '/cacti/app.php', 'SCRIPT_FILENAME' => '/srv/cacti/app.php']);
