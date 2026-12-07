@@ -35,12 +35,14 @@ class RouteSamples(unittest.TestCase):
                       'app.php/graphing/color-template-items/legacy',
                       'app.php/utilities/rrd-check/purge', 'app.php/management/graphs', 'app.php/management/graph-template-items/{id}', 'app.php/utilities/system', 'app.php/utilities/system/poller-cache',
                       'app.php/graphing/data-source-profiles/{id}/rras/{rraId}/edit',
-                      'data_source_profiles.php', 'data_input.php', 'links.php', 'host_templates.php', 'rrdcheck.php'):
+                      'data_source_profiles.php', 'data_input.php', 'links.php', 'host_templates.php', 'rrdcheck.php',
+                      'rrdcleaner.php', 'spikekill.php', 'app.php/utilities/rrd-cleaner', 'app.php/utilities/rrd-cleaner/actions/{operation}',
+                      'app.php/utilities/rrd-cleaner/rescan', 'app.php/utilities/rrd-cleaner/legacy', 'app.php/graphing/spike-removal', 'app.php/graphing/spike-removal/legacy'):
             with self.subTest(entry=entry):
                 self.assertTrue(has_feature_realm(entry))
         for entry in ('app.php/about', 'about.php', 'app.php/graphing/colors-other',
                       'app.php/inventory/devices/{id}', 'app.php/links-extra',
-                      'app.php/utilities/rrd-checker', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
+                      'app.php/utilities/rrd-checker', 'app.php/utilities/rrd-cleaners', 'app.php/graphing/spike-removals', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
                       'automation_snmp_items.php', 'app.php/automation/snmp-options-other', 'app.php/graphing/data-source-profiles-other', 'app.php/administration/users-other'):
             with self.subTest(entry=entry):
                 self.assertFalse(has_feature_realm(entry))

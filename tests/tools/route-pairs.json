@@ -60,6 +60,10 @@
     "symfony": "app.php/utilities/rrd-check/legacy"
   },
   {
+    "legacy": "rrdcleaner.php",
+    "symfony": "app.php/utilities/rrd-cleaner/legacy"
+  },
+  {
     "legacy": "sites.php",
     "symfony": "app.php/inventory/sites/legacy"
   },
