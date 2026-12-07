@@ -18,4 +18,7 @@ namespace Kadupul\IdentityAccess\Contract;
 interface ViewerAccess
 {
     public function viewer(): ?Actor;
+
+    /** Whether the actor is the configured guest account, so chrome built for signed-in accounts can leave it out. */
+    public function isGuest(Actor $actor): bool;
 }

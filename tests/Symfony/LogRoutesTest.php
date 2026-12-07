@@ -82,6 +82,12 @@ final class LogRoutesTest extends TestCase
             ? ['collector_id' => $this->collector, 'url_path' => '/cacti/']
             : throw new \RuntimeException('Online primary configuration is required for collector administration.'));
         $container->set(LegacyConfiguration::class, $configuration);
+        // The layout reads the viewer's theme; no theme is stored.
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT); CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $database = $this->createMock(\Kadupul\Platform\Contract\DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(\Kadupul\Platform\Contract\DatabaseConnection::class, $database);
     }
 
     protected function tearDown(): void
