@@ -78,16 +78,16 @@ msgstr "Klikk på «Fortsett» for å slette følgende aggregatgraf(er)."
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Avbryt"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Fortsett"
 
@@ -331,9 +331,9 @@ msgstr "Grafer"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Standard"
 
@@ -346,17 +346,16 @@ msgstr "Del av aggregat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gå"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Angi/oppdater filtre"
 
@@ -365,17 +364,17 @@ msgstr "Angi/oppdater filtre"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Tøm"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Tøm filtre"
 
@@ -386,8 +385,7 @@ msgstr "Graftittel"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Størrelse"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nei"
@@ -412,7 +410,7 @@ msgstr "Nei"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ja"
 
@@ -1734,7 +1732,7 @@ msgstr "Foreslåtte verdier – grafer"
 msgid "Name"
 msgstr "Navn"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Rekkefølge"
 
@@ -1743,12 +1741,10 @@ msgid "Equation"
 msgstr "Ligning"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Flytt ned"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Flytt opp"
 
@@ -4246,7 +4242,7 @@ msgstr "Administrasjon"
 msgid "Sites"
 msgstr "Områder"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Trær"
 
@@ -6670,7 +6666,7 @@ msgstr "Skriv inn passordet for denne brukeren to ganger. Husk at passord skille
 msgid "Determines if user is able to log in."
 msgstr "Avgjør om brukeren kan logge inn."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Låst"
 
@@ -12109,7 +12105,7 @@ msgstr "Brukernivå"
 msgid "Reports"
 msgstr "Rapporter"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Eier"
 
@@ -15372,7 +15368,7 @@ msgstr "Forrige gang denne datainnsamleren ble fullsynkronisert med hovednettste
 msgid "No Data Collectors Found"
 msgstr "Fant ingen datainnsamlere"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Slett"
@@ -15652,21 +15648,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Kunne ikke få tilgang til den midlertidige mappen, importfunksjonen er deaktivert"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publiser"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Opphev publisering"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Lås opp"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "arv"
@@ -15690,58 +15671,6 @@ msgstr "naturlig"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "numerisk"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Du har ikke tillatelse til å endre dette treet."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Klikk 'Fortsett' for å slette følgende tre."
-msgstr[1] "Klikk 'Fortsett' for å slette følgende trær."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Slett tre"
-msgstr[1] "Slett trær"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Klikk 'Fortsett' for å publisere følgende tre."
-msgstr[1] "Klikk 'Fortsett' for å publisere følgende trær."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publiser tre"
-msgstr[1] "Publiser trær"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Klikk 'Fortsett' for å oppheve publiseringen av følgende tre."
-msgstr[1] "Klikk 'Fortsett' for å oppheve publiseringen av følgende trær."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Opphev publisering av tre"
-msgstr[1] "Opphev publisering av trær"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Klikk 'Fortsett' for å låse opp følgende tre."
-msgstr[1] "Klikk 'Fortsett' for å låse opp følgende trær."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Lås opp tre"
-msgstr[1] "Lås opp trær"
 
 #: tree.php
 #, php-format
@@ -15829,89 +15758,9 @@ msgstr "Klipp ut"
 msgid "Paste"
 msgstr "Lim inn"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Legg til tre"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Sorter trær stigende"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Sorter trær synkende"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Trenavn"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Navnet dette treet refereres til med."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Den interne database-ID-en for dette treet.  Nyttig ved automatisering eller feilsøking."
-
-#: tree.php
-msgid "Published"
-msgstr "Publisert"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Upubliserte trær kan ikke vises fra fanen Graf"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Et tre må være låst for å kunne redigeres."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Den opprinnelige forfatteren av dette treet."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "For å endre rekkefølgen på trærne sorterer du først etter denne kolonnen og trykker på pilene opp eller ned når de vises."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Sist redigert"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Datoen dette treet sist ble redigert."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Redigert av"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Den siste brukeren som endret dette treet."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Totalt antall stedsgrener i dette treet."
-
-#: tree.php
-msgid "Branches"
-msgstr "Grener"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Totalt antall grener i dette treet."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Totalt antall enkeltenheter i dette treet."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Totalt antall enkeltgrafer i dette treet."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Fant ingen trær"
 
 #: user_admin.php
 msgid "Batch Copy"

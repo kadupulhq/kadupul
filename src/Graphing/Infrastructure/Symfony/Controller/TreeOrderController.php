@@ -73,7 +73,7 @@ final readonly class TreeOrderController
     private function change(Request $request, \Closure $change): Response
     {
         try {
-            $form = $this->forms->createNamed('graph_tree_order', TreeOrderType::class);
+            $form = $this->forms->create(TreeOrderType::class);
             $form->handleRequest($request);
             if (!$form->isSubmitted() || !$form->isValid()) {
                 return $this->responses->text('The form could not be verified. Reload it and try again.', 422);

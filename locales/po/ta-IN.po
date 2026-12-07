@@ -131,8 +131,8 @@ msgstr "ஒருங்கிணைப்புடன் தொடர்பு�
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
@@ -141,8 +141,8 @@ msgstr "ரத்துசெய்"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "அழி"
 
@@ -150,8 +150,8 @@ msgstr "அழி"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "வடிகட்டிகளை அழி"
 
@@ -190,8 +190,8 @@ msgstr "மரக் கிளையின் கீழ் பின்வரு
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "தொடர்"
 
@@ -213,8 +213,8 @@ msgstr "ஒருங்கிணைப்புகளிலிருந்து
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
@@ -252,8 +252,7 @@ msgstr "ஒருங்கிணைப்பிலிருந்து தொ�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "செல்"
 
@@ -279,8 +278,7 @@ msgstr "உருப்படி விவரங்களை மறை"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -320,7 +318,7 @@ msgstr "புதிய ஒருங்கிணைப்பு"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "இல்லை"
@@ -412,8 +410,8 @@ msgstr "தேடு"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "வடிப்பான்களை அமை/புதுப்பி"
 
@@ -482,7 +480,7 @@ msgstr "வரைபடப் பிழைத்திருத்தப் ப�
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ஆம்"
 
@@ -2091,12 +2089,10 @@ msgid "Mapping ID"
 msgstr "மேப்பிங் ஐடி"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "கீழே நகர்த்து"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "மேலே நகர்த்து"
 
@@ -2122,7 +2118,7 @@ msgstr "வரைபட வார்ப்புருக்கள் எது�
 msgid "No Suggested Values Found"
 msgstr "பரிந்துரைக்கப்பட்ட மதிப்புகள் எவையும் காணப்படவில்லை"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "வரிசை"
 
@@ -5501,7 +5497,7 @@ msgstr "மரம் விதி உருப்படிகள்"
 msgid "Tree Rules"
 msgstr "மர விதிகள்"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "மரங்கள்"
 
@@ -6594,7 +6590,7 @@ msgstr "விளக்கவுரை நிலை (--legend-position=&lt;posit
 msgid "Line Width (decimal)"
 msgstr "கோட்டின் அகலம் (தசமம்)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "பூட்டப்பட்டது"
 
@@ -12282,7 +12278,7 @@ msgstr "அறிக்கைகள் எவையும் காணப்ப�
 msgid "Output Formatting"
 msgstr "வெளியீட்டு வடிவூட்டல்"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "உரிமையாளர்"
 
@@ -15888,7 +15884,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS பெயர்"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "நீக்கு"
@@ -16428,16 +16424,8 @@ msgid "Unmet: %d"
 msgstr "நிறைவேற்றப்படாதது: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ஒரு மரத்தைத் திருத்த அது பூட்டப்பட்டிருக்க வேண்டும்."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "வேர்க் கிளையைச் சேர்"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "மரத்தைச் சேர்"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16460,42 +16448,8 @@ msgid "Branch Sorting"
 msgstr "கிளை வரிசைப்படுத்தல்"
 
 #: tree.php
-msgid "Branches"
-msgstr "கிளைகள்"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "பின்வரும் மரத்தை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் மரங்களை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "பின்வரும் மரத்தை வெளியிட 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் மரங்களை வெளியிட 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "பின்வரும் மரத்தின் பூட்டைத் திறக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் மரங்களின் பூட்டைத் திறக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "பின்வரும் மரத்தின் வெளியீட்டை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-msgstr[1] "பின்வரும் மரங்களின் வெளியீட்டை நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
-
-#: tree.php
 msgid "Cut"
 msgstr "வெட்டு"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "மரத்தை நீக்கு"
-msgstr[1] "மரங்களை நீக்கு"
 
 #: tree.php
 msgid "Edit"
@@ -16506,16 +16460,8 @@ msgid "Edit Tree"
 msgstr "மரத்தைத் திருத்து"
 
 #: tree.php
-msgid "Edited By"
-msgstr "திருத்தியவர்"
-
-#: tree.php
 msgid "Inherit"
 msgstr "மரபுரிமை (Inherit)"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "கடைசியாகத் திருத்தியது"
 
 #: tree.php
 msgid "Natural"
@@ -16526,27 +16472,8 @@ msgid "New Node"
 msgstr "புதிய முனை"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "மரங்கள் எவையும் காணப்படவில்லை"
-
-#: tree.php
 msgid "Paste"
 msgstr "ஒட்டு"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "வெளியிடு"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "மரத்தை வெளியிடு"
-msgstr[1] "மரங்களை வெளியிடு"
-
-#: tree.php
-msgid "Published"
-msgstr "வெளியிடப்பட்டது"
 
 #: tree.php
 msgid "Rename"
@@ -16555,50 +16482,6 @@ msgstr "மறுபெயரிடு"
 #: tree.php
 msgid "Site Name"
 msgstr "தளப் பெயர்"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "மரங்களை ஏறுவரிசையில் வரிசைப்படுத்து"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "மரங்களை இறங்குவரிசையில் வரிசைப்படுத்து"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "இந்த மரம் கடைசியாகத் திருத்தப்பட்ட தேதி."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "இந்த மரத்திற்கான உள் தரவுத்தள ID. தானியக்கமாக்கல் அல்லது பிழைத்திருத்தம் செய்யும்போது பயனுள்ளதாக இருக்கும்."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "இந்த மரத்தைக் கடைசியாக மாற்றிய பயனர்."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "இந்த மரம் குறிப்பிடப்படும் பெயர்."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "இந்த மரத்தின் அசல் ஆசிரியர்."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "இந்த மரத்தில் உள்ள கிளைகளின் மொத்த எண்ணிக்கை."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "இந்த மரத்தில் உள்ள தளக் கிளைகளின் மொத்த எண்ணிக்கை."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "இந்த மரத்தில் உள்ள தனிப்பட்ட சாதனங்களின் மொத்த எண்ணிக்கை."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "இந்த மரத்தில் உள்ள தனிப்பட்ட வரைபடங்களின் மொத்த எண்ணிக்கை."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16614,10 +16497,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "இந்த மரத்தைத் திருத்த, முதலில் மரத்தைத் திருத்து பொத்தானை அழுத்தி அதைப் பூட்ட வேண்டும்."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "மரங்களின் வரிசையை மாற்ற, முதலில் இந்த நெடுவரிசையின்படி வரிசைப்படுத்தி, மேல் அல்லது கீழ் அம்புக்குறிகள் தோன்றியதும் அவற்றை அழுத்தவும்."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "மரத்தைத் திருத்த, முதலில் அதைத் திறந்து பின்னர் நீங்களாகவே பூட்ட வேண்டும்"
 
@@ -16625,7 +16504,7 @@ msgstr "மரத்தைத் திருத்த, முதலில் �
 msgid "Tree Items"
 msgstr "மர உருப்படிகள்"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "மரம் பெயர்"
 
@@ -16633,36 +16512,6 @@ msgstr "மரம் பெயர்"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "மரங்கள் [திருத்து: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "பூட்டு திற"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "வெளியீட்டை நிறுத்து"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "மரத்தின் பூட்டைத் திற"
-msgstr[1] "மரங்களின் பூட்டைத் திற"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "மரத்தின் வெளியீட்டை நீக்கு"
-msgstr[1] "மரங்களின் வெளியீட்டை நீக்கு"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "வெளியிடப்படாத மரங்களை வரைபடத் தாவலிலிருந்து பார்க்க முடியாது"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "இந்த மரத்தை மாற்ற உங்களுக்கு அனுமதி இல்லை."
 
 #: tree.php
 msgctxt "ordering of tree items"

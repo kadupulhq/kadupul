@@ -78,16 +78,16 @@ msgstr "Kliknite 'Nadaljuj', če želite izbrisati naslednje agregatne grafe."
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Prekliči"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Nadaljuj"
 
@@ -331,9 +331,9 @@ msgstr "Grafi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Privzeto"
 
@@ -346,17 +346,16 @@ msgstr "Del agregata"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pojdi"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavi/osveži filtre"
 
@@ -365,17 +364,17 @@ msgstr "Nastavi/osveži filtre"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Počisti"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Počisti filtre"
 
@@ -386,8 +385,7 @@ msgstr "Naslov grafa"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Velikost"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
@@ -412,7 +410,7 @@ msgstr "Ne"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -1742,7 +1740,7 @@ msgstr "Predlagane vrednosti - grafi"
 msgid "Name"
 msgstr "Ime"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Vrstni red"
 
@@ -1751,12 +1749,10 @@ msgid "Equation"
 msgstr "Enačba"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Premakni dol"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Premakni gor"
 
@@ -4280,7 +4276,7 @@ msgstr "Upravljanje"
 msgid "Sites"
 msgstr "Mesta"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Drevesa"
 
@@ -6704,7 +6700,7 @@ msgstr "Dvakrat vnesite geslo za tega uporabnika. Ne pozabite, da se pri geslih 
 msgid "Determines if user is able to log in."
 msgstr "Določa, ali se uporabnik lahko prijavi."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Zaklenjen"
 
@@ -12143,7 +12139,7 @@ msgstr "Uporabniška raven"
 msgid "Reports"
 msgstr "Poročila"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Lastnik"
 
@@ -15430,7 +15426,7 @@ msgstr "Zadnji čas, ko je bil ta zbiralnik podatkov popolnoma sinhroniziran z g
 msgid "No Data Collectors Found"
 msgstr "Zbiralnikov podatkov ni bilo mogoče najti"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Izbriši"
@@ -15710,21 +15706,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Dostop do začasne mape ni uspel, funkcija uvoza je onemogočena"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Objavi"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Prekliči objavo"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Odkleni"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "podeduj"
@@ -15748,74 +15729,6 @@ msgstr "naravno"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "številčno"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Nimate dovoljenja za spreminjanje tega drevesa."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Kliknite 'Nadaljuj', da izbrišete naslednje drevo."
-msgstr[1] "Kliknite 'Nadaljuj', da izbrišete naslednji drevesi."
-msgstr[2] "Kliknite 'Nadaljuj', da izbrišete naslednja drevesa."
-msgstr[3] "Kliknite 'Nadaljuj', da izbrišete naslednja drevesa."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Izbriši drevo"
-msgstr[1] "Izbriši drevesi"
-msgstr[2] "Izbriši drevesa"
-msgstr[3] "Izbriši drevesa"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Kliknite 'Nadaljuj', da objavite naslednje drevo."
-msgstr[1] "Kliknite 'Nadaljuj', da objavite naslednji drevesi."
-msgstr[2] "Kliknite 'Nadaljuj', da objavite naslednja drevesa."
-msgstr[3] "Kliknite 'Nadaljuj', da objavite naslednja drevesa."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Objavi drevo"
-msgstr[1] "Objavi drevesi"
-msgstr[2] "Objavi drevesa"
-msgstr[3] "Objavi drevesa"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Kliknite 'Nadaljuj', da prekličete objavo naslednjega drevesa."
-msgstr[1] "Kliknite 'Nadaljuj', da prekličete objavo naslednjih dreves."
-msgstr[2] "Kliknite 'Nadaljuj', da prekličete objavo naslednjih dreves."
-msgstr[3] "Kliknite 'Nadaljuj', da prekličete objavo naslednjih dreves."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Prekliči objavo drevesa"
-msgstr[1] "Prekliči objavo dreves"
-msgstr[2] "Prekliči objavo dreves"
-msgstr[3] "Prekliči objavo dreves"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Kliknite 'Nadaljuj', da odklenete naslednje drevo."
-msgstr[1] "Kliknite 'Nadaljuj', da odklenete naslednji drevesi."
-msgstr[2] "Kliknite 'Nadaljuj', da odklenete naslednja drevesa."
-msgstr[3] "Kliknite 'Nadaljuj', da odklenete naslednja drevesa."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Odkleni drevo"
-msgstr[1] "Odkleni drevesi"
-msgstr[2] "Odkleni drevesa"
-msgstr[3] "Odkleni drevesa"
 
 #: tree.php
 #, php-format
@@ -15903,89 +15816,9 @@ msgstr "Izreži"
 msgid "Paste"
 msgstr "Prilepi"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Dodaj drevo"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Razvrsti drevesa naraščajoče"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Razvrsti drevesa padajoče"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Ime drevesa"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Ime, s katerim bo to drevo poimenovano."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Notranji ID zbirke podatkov za to drevo.  Uporaben pri avtomatizaciji ali odpravljanju napak."
-
-#: tree.php
-msgid "Published"
-msgstr "Objavljeno"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Neobjavljenih dreves ni mogoče videti na zavihku Grafi"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Drevo mora biti zaklenjeno, da ga je mogoče urejati."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Izvirni avtor tega drevesa."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Če želite spremeniti vrstni red dreves, najprej razvrstite po tem stolpcu, nato pritisnite puščici navzgor ali navzdol, ko se pojavita."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Zadnje urejeno"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Datum zadnjega urejanja tega drevesa."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Uredil"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Zadnji uporabnik, ki je spremenil to drevo."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Skupno število vej mest v tem drevesu."
-
-#: tree.php
-msgid "Branches"
-msgstr "Veje"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Skupno število vej v tem drevesu."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Skupno število posameznih naprav v tem drevesu."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Skupno število posameznih grafov v tem drevesu."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Dreves ni bilo mogoče najti"
 
 #: user_admin.php
 msgid "Batch Copy"

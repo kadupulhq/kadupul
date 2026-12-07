@@ -78,16 +78,16 @@ msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਏਗਰੀਗੇਟ ਗ੍ਰਾਫ਼
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "ਰੱਦ ਕਰੋ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ਜਾਰੀ ਰੱਖੋ"
 
@@ -331,9 +331,9 @@ msgstr "ਗ੍ਰਾਫ਼"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ਮੂਲ"
 
@@ -346,17 +346,16 @@ msgstr "ਏਗਰੀਗੇਟ ਦਾ ਹਿੱਸਾ"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ਜਾਓ"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ਫਿਲਟਰ ਸੈੱਟ/ਤਾਜ਼ਾ ਕਰੋ"
 
@@ -365,17 +364,17 @@ msgstr "ਫਿਲਟਰ ਸੈੱਟ/ਤਾਜ਼ਾ ਕਰੋ"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "ਸਾਫ਼ ਕਰੋ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ"
 
@@ -386,8 +385,7 @@ msgstr "ਗ੍ਰਾਫ਼ ਦਾ ਸਿਰਲੇਖ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "ਆਕਾਰ"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "ਨਹੀਂ"
@@ -412,7 +410,7 @@ msgstr "ਨਹੀਂ"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ਹਾਂ"
 
@@ -1734,7 +1732,7 @@ msgstr "ਸੁਝਾਏ ਮੁੱਲ - ਗ੍ਰਾਫ਼"
 msgid "Name"
 msgstr "ਨਾਮ"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ਕ੍ਰਮ"
 
@@ -1743,12 +1741,10 @@ msgid "Equation"
 msgstr "ਸਮੀਕਰਨ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "ਹੇਠਾਂ ਲਿਜਾਓ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "ਉੱਪਰ ਲਿਜਾਓ"
 
@@ -4246,7 +4242,7 @@ msgstr "ਪ੍ਰਬੰਧਨ"
 msgid "Sites"
 msgstr "ਸਾਈਟਾਂ"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ਟ੍ਰੀ"
 
@@ -6670,7 +6666,7 @@ msgstr "ਇਸ ਉਪਭੋਗਤਾ ਲਈ ਪਾਸਵਰਡ ਦੋ ਵਾਰ 
 msgid "Determines if user is able to log in."
 msgstr "ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਉਪਭੋਗਤਾ ਲੌਗਇਨ ਕਰ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "ਲਾਕ ਕੀਤਾ"
 
@@ -12109,7 +12105,7 @@ msgstr "ਉਪਭੋਗਤਾ ਪੱਧਰ"
 msgid "Reports"
 msgstr "ਰਿਪੋਰਟਾਂ"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "ਮਾਲਕ"
 
@@ -15372,7 +15368,7 @@ msgstr "ਆਖਰੀ ਵਾਰ ਜਦੋਂ ਇਸ ਡਾਟਾ ਕੁਲੈਕ�
 msgid "No Data Collectors Found"
 msgstr "ਕੋਈ ਡਾਟਾ ਕੁਲੈਕਟਰ ਨਹੀਂ ਮਿਲਿਆ"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "ਮਿਟਾਓ"
@@ -15652,21 +15648,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "ਅਸਥਾਈ ਫੋਲਡਰ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ, ਇੰਪੋਰਟ ਕਾਰਜਸ਼ੀਲਤਾ ਅਸਮਰੱਥ ਹੈ"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "ਪ੍ਰਕਾਸ਼ਨ ਹਟਾਓ"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ਅਣਲਾਕ ਕਰੋ"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "ਵਿਰਾਸਤੀ"
@@ -15690,58 +15671,6 @@ msgstr "ਕੁਦਰਤੀ"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "ਸੰਖਿਆਤਮਕ"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਟ੍ਰੀ ਨੂੰ ਸੋਧਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀ ਨੂੰ ਮਿਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-msgstr[1] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀਆਂ ਨੂੰ ਮਿਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ਟ੍ਰੀ ਮਿਟਾਓ"
-msgstr[1] "ਟ੍ਰੀ ਮਿਟਾਓ"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀ ਨੂੰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-msgstr[1] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀਆਂ ਨੂੰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ਟ੍ਰੀ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
-msgstr[1] "ਟ੍ਰੀ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀ ਦਾ ਪ੍ਰਕਾਸ਼ਨ ਹਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-msgstr[1] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀਆਂ ਦਾ ਪ੍ਰਕਾਸ਼ਨ ਹਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ਟ੍ਰੀ ਦਾ ਪ੍ਰਕਾਸ਼ਨ ਹਟਾਓ"
-msgstr[1] "ਟ੍ਰੀਆਂ ਦਾ ਪ੍ਰਕਾਸ਼ਨ ਹਟਾਓ"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀ ਨੂੰ ਅਣਲਾਕ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-msgstr[1] "ਹੇਠ ਲਿਖੇ ਟ੍ਰੀਆਂ ਨੂੰ ਅਣਲਾਕ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ਟ੍ਰੀ ਅਣਲਾਕ ਕਰੋ"
-msgstr[1] "ਟ੍ਰੀ ਅਣਲਾਕ ਕਰੋ"
 
 #: tree.php
 #, php-format
@@ -15829,89 +15758,9 @@ msgstr "ਕੱਟੋ"
 msgid "Paste"
 msgstr "ਚਿਪਕਾਓ"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "ਟ੍ਰੀ ਜੋੜੋ"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ਟ੍ਰੀਆਂ ਨੂੰ ਵੱਧਦੇ ਕ੍ਰਮ ਵਿੱਚ ਕ੍ਰਮਬੱਧ ਕਰੋ"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ਟ੍ਰੀਆਂ ਨੂੰ ਘਟਦੇ ਕ੍ਰਮ ਵਿੱਚ ਕ੍ਰਮਬੱਧ ਕਰੋ"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "ਟ੍ਰੀ ਨਾਂ"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "ਉਹ ਨਾਂ ਜਿਸ ਨਾਲ ਇਸ ਟ੍ਰੀ ਦਾ ਹਵਾਲਾ ਦਿੱਤਾ ਜਾਵੇਗਾ।"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ਇਸ ਟ੍ਰੀ ਲਈ ਅੰਦਰੂਨੀ ਡਾਟਾਬੇਸ ID।  ਆਟੋਮੇਸ਼ਨ ਕਰਨ ਜਾਂ ਡੀਬੱਗ ਕਰਨ ਵੇਲੇ ਲਾਭਦਾਇਕ।"
-
-#: tree.php
-msgid "Published"
-msgstr "ਪ੍ਰਕਾਸ਼ਿਤ"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "ਅਪ੍ਰਕਾਸ਼ਿਤ ਟ੍ਰੀ ਗ੍ਰਾਫ਼ ਟੈਬ ਤੋਂ ਨਹੀਂ ਵੇਖੇ ਜਾ ਸਕਦੇ"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ਸੋਧਣ ਲਈ ਟ੍ਰੀ ਲਾਕ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਦਾ ਅਸਲ ਲੇਖਕ।"
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ਟ੍ਰੀਆਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ, ਪਹਿਲਾਂ ਇਸ ਕਾਲਮ ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ, ਤੀਰ ਦਿਖਾਈ ਦੇਣ ਉੱਤੇ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਵਾਲੇ ਤੀਰ ਦਬਾਓ।"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "ਆਖਰੀ ਵਾਰ ਸੋਧਿਆ"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "ਉਹ ਮਿਤੀ ਜਦੋਂ ਇਹ ਟ੍ਰੀ ਆਖਰੀ ਵਾਰ ਸੋਧਿਆ ਗਿਆ।"
-
-#: tree.php
-msgid "Edited By"
-msgstr "ਸੋਧਣ ਵਾਲਾ"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਨੂੰ ਸੋਧਣ ਵਾਲਾ ਆਖਰੀ ਉਪਭੋਗਤਾ।"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਵਿੱਚ ਸਾਈਟ ਬ੍ਰਾਂਚਾਂ ਦੀ ਕੁੱਲ ਗਿਣਤੀ।"
-
-#: tree.php
-msgid "Branches"
-msgstr "ਬ੍ਰਾਂਚਾਂ"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਵਿੱਚ ਬ੍ਰਾਂਚਾਂ ਦੀ ਕੁੱਲ ਗਿਣਤੀ।"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਵਿੱਚ ਵਿਅਕਤੀਗਤ ਡਿਵਾਈਸਾਂ ਦੀ ਕੁੱਲ ਗਿਣਤੀ।"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "ਇਸ ਟ੍ਰੀ ਵਿੱਚ ਵਿਅਕਤੀਗਤ ਗ੍ਰਾਫ਼ਾਂ ਦੀ ਕੁੱਲ ਗਿਣਤੀ।"
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "ਕੋਈ ਟ੍ਰੀ ਨਹੀਂ ਮਿਲਿਆ"
 
 #: user_admin.php
 msgid "Batch Copy"

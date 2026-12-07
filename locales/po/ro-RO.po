@@ -78,16 +78,16 @@ msgstr "Faceți clic pe „Continuare” pentru a șterge graficele agregat urm�
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continuare"
 
@@ -331,9 +331,9 @@ msgstr "Grafice"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Implicit"
 
@@ -346,17 +346,16 @@ msgstr "Parte a agregatului"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -365,17 +364,17 @@ msgstr "Setare/reîmprospătare filtre"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Golire filtre"
 
@@ -386,8 +385,7 @@ msgstr "Titlu grafic"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Dimensiune"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nu"
@@ -412,7 +410,7 @@ msgstr "Nu"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -1738,7 +1736,7 @@ msgstr "Valori sugerate - Grafice"
 msgid "Name"
 msgstr "Nume"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Ordine"
 
@@ -1747,12 +1745,10 @@ msgid "Equation"
 msgstr "Ecuație"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Mutare în jos"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Mutare în sus"
 
@@ -4263,7 +4259,7 @@ msgstr "Gestionare"
 msgid "Sites"
 msgstr "Site-uri"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Arbori"
 
@@ -6687,7 +6683,7 @@ msgstr "Introduceți parola pentru acest utilizator de două ori. Rețineți că
 msgid "Determines if user is able to log in."
 msgstr "Determină dacă utilizatorul se poate autentifica."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Blocat"
 
@@ -12126,7 +12122,7 @@ msgstr "Nivel utilizator"
 msgid "Reports"
 msgstr "Rapoarte"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Proprietar"
 
@@ -15401,7 +15397,7 @@ msgstr "Ultima dată când acest colector de date a fost sincronizat complet cu 
 msgid "No Data Collectors Found"
 msgstr "Nu s-a găsit niciun colector de date"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Ștergere"
@@ -15681,21 +15677,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Nu s-a putut accesa folderul temporar, funcția de import este dezactivată"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publicare"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Anulare publicare"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Deblocare"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "moștenit"
@@ -15719,66 +15700,6 @@ msgstr "natural"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "numeric"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Nu aveți permisiunea de a modifica acest arbore."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Faceți clic pe „Continuare” pentru a șterge următorul arbore."
-msgstr[1] "Faceți clic pe „Continuare” pentru a șterge următorii arbori."
-msgstr[2] "Faceți clic pe „Continuare” pentru a șterge următorii arbori."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Ștergere arbore"
-msgstr[1] "Ștergere arbori"
-msgstr[2] "Ștergere arbori"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Faceți clic pe „Continuare” pentru a publica următorul arbore."
-msgstr[1] "Faceți clic pe „Continuare” pentru a publica următorii arbori."
-msgstr[2] "Faceți clic pe „Continuare” pentru a publica următorii arbori."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publicare arbore"
-msgstr[1] "Publicare arbori"
-msgstr[2] "Publicare arbori"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Faceți clic pe „Continuare” pentru a anula publicarea următorului arbore."
-msgstr[1] "Faceți clic pe „Continuare” pentru a anula publicarea următorilor arbori."
-msgstr[2] "Faceți clic pe „Continuare” pentru a anula publicarea următorilor arbori."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Anulare publicare arbore"
-msgstr[1] "Anulare publicare arbori"
-msgstr[2] "Anulare publicare arbori"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Faceți clic pe „Continuare” pentru a debloca următorul arbore."
-msgstr[1] "Faceți clic pe „Continuare” pentru a debloca următorii arbori."
-msgstr[2] "Faceți clic pe „Continuare” pentru a debloca următorii arbori."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Deblocare arbore"
-msgstr[1] "Deblocare arbori"
-msgstr[2] "Deblocare arbori"
 
 #: tree.php
 #, php-format
@@ -15866,89 +15787,9 @@ msgstr "Decupare"
 msgid "Paste"
 msgstr "Lipire"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Adăugare arbore"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Sortare arbori crescător"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Sortare arbori descrescător"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Numele arborelui"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Numele prin care va fi denumit acest arbore."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID-ul intern din baza de date al acestui arbore.  Util la automatizare sau depanare."
-
-#: tree.php
-msgid "Published"
-msgstr "Publicat"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Arborii nepublicați nu pot fi vizualizați din fila Grafice"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Un arbore trebuie blocat pentru a putea fi editat."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Autorul original al acestui arbore."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Pentru a schimba ordinea arborilor, sortați mai întâi după această coloană, apoi apăsați săgețile sus sau jos când apar."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Ultima editare"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Data la care acest arbore a fost editat ultima oară."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Editat de"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Ultimul utilizator care a modificat acest arbore."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Numărul total de ramuri de site din acest arbore."
-
-#: tree.php
-msgid "Branches"
-msgstr "Ramuri"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Numărul total de ramuri din acest arbore."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Numărul total de dispozitive individuale din acest arbore."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Numărul total de grafice individuale din acest arbore."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Nu s-a găsit niciun arbore"
 
 #: user_admin.php
 msgid "Batch Copy"

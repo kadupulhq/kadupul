@@ -78,16 +78,16 @@ msgstr "დააჭირეთ „გაგრძელებას“ შე�
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "გაუქმება"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "გაგრძელება"
 
@@ -331,9 +331,9 @@ msgstr "გრაფიკები"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
@@ -346,17 +346,16 @@ msgstr "აგრეგატის ნაწილი"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "გადასვლა"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
@@ -365,17 +364,17 @@ msgstr "ფილტრების დაყენება/განახლ�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "გასუფთავება"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "ფილტრების გასუფთავება"
 
@@ -386,8 +385,7 @@ msgstr "გრაფიკის სათაური"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "ზომა"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "არა"
@@ -412,7 +410,7 @@ msgstr "არა"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "დიახ"
 
@@ -1734,7 +1732,7 @@ msgstr "შემოთავაზებული მნიშვნელო�
 msgid "Name"
 msgstr "სახელი"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "რიგითობა"
 
@@ -1743,12 +1741,10 @@ msgid "Equation"
 msgstr "განტოლება"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "ქვემოთ გადატანა"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "ზემოთ გადატანა"
 
@@ -4246,7 +4242,7 @@ msgstr "მართვა"
 msgid "Sites"
 msgstr "საიტები"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ხეები"
 
@@ -6670,7 +6666,7 @@ msgstr "შეიყვანეთ ამ მომხმარებლის 
 msgid "Determines if user is able to log in."
 msgstr "განსაზღვრავს, შეუძლია თუ არა მომხმარებელს სისტემაში შესვლა."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "დაბლოკილი"
 
@@ -12109,7 +12105,7 @@ msgstr "მომხმარებლის დონე"
 msgid "Reports"
 msgstr "ანგარიშები"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "მფლობელი"
 
@@ -15372,7 +15368,7 @@ msgstr "ბოლო დრო, როცა ამ მონაცემთა 
 msgid "No Data Collectors Found"
 msgstr "მონაცემთა შემგროვებლები ვერ მოიძებნა"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "წაშლა"
@@ -15652,21 +15648,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "დროებით საქაღალდეზე წვდომა ვერ მოხერხდა, იმპორტის ფუნქცია გამორთულია"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "გამოქვეყნება"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "გამოქვეყნების გაუქმება"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "განბლოკვა"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "მემკვიდრეობით"
@@ -15690,58 +15671,6 @@ msgstr "ბუნებრივი"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "რიცხვითი"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ამ ხის შეცვლის უფლება არ გაქვთ."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "დააჭირეთ 'გაგრძელებას' შემდეგი ხის წასაშლელად."
-msgstr[1] "დააჭირეთ 'გაგრძელებას' შემდეგი ხეების წასაშლელად."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ხის წაშლა"
-msgstr[1] "ხეების წაშლა"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "დააჭირეთ 'გაგრძელებას' შემდეგი ხის გამოსაქვეყნებლად."
-msgstr[1] "დააჭირეთ 'გაგრძელებას' შემდეგი ხეების გამოსაქვეყნებლად."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ხის გამოქვეყნება"
-msgstr[1] "ხეების გამოქვეყნება"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "დააჭირეთ 'გაგრძელებას' შემდეგი ხის გამოქვეყნების გასაუქმებლად."
-msgstr[1] "დააჭირეთ 'გაგრძელებას' შემდეგი ხეების გამოქვეყნების გასაუქმებლად."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ხის გამოქვეყნების გაუქმება"
-msgstr[1] "ხეების გამოქვეყნების გაუქმება"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "დააჭირეთ 'გაგრძელებას' შემდეგი ხის განსაბლოკად."
-msgstr[1] "დააჭირეთ 'გაგრძელებას' შემდეგი ხეების განსაბლოკად."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ხის განბლოკვა"
-msgstr[1] "ხეების განბლოკვა"
 
 #: tree.php
 #, php-format
@@ -15829,89 +15758,9 @@ msgstr "ამოჭრა"
 msgid "Paste"
 msgstr "ჩასმა"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "ხის დამატება"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ხეების ზრდადობით დახარისხება"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ხეების კლებადობით დახარისხება"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "ხის სახელი"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "სახელი, რომლითაც ამ ხეს მოიხსენიებენ."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ამ ხის შიდა მონაცემთა ბაზის ID.  სასარგებლოა ავტომატიზაციის ან გამართვის დროს."
-
-#: tree.php
-msgid "Published"
-msgstr "გამოქვეყნებულია"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "გამოუქვეყნებელი ხეების ნახვა გრაფიკების ჩანართიდან შეუძლებელია"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ხის სარედაქტირებლად ის დაბლოკილი უნდა იყოს."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "ამ ხის თავდაპირველი ავტორი."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ხეების რიგის შესაცვლელად ჯერ დაახარისხეთ ამ სვეტის მიხედვით, შემდეგ დააჭირეთ ზევით ან ქვევით ისრებს, როცა ისინი გამოჩნდება."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "ბოლო რედაქტირება"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "თარიღი, როცა ეს ხე ბოლოს დარედაქტირდა."
-
-#: tree.php
-msgid "Edited By"
-msgstr "რედაქტორი"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ბოლო მომხმარებელი, რომელმაც ეს ხე შეცვალა."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "ამ ხეში საიტის ტოტების საერთო რაოდენობა."
-
-#: tree.php
-msgid "Branches"
-msgstr "ტოტები"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "ამ ხეში ტოტების საერთო რაოდენობა."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "ამ ხეში ცალკეული მოწყობილობების საერთო რაოდენობა."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "ამ ხეში ცალკეული გრაფიკების საერთო რაოდენობა."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "ხეები ვერ მოიძებნა"
 
 #: user_admin.php
 msgid "Batch Copy"

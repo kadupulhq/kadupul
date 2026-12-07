@@ -295,14 +295,9 @@ test('pages send the device, tree, rule, data source and utility actions by POST
     foreach (array('set_host_sort', 'set_branch_sort') as $action) {
         expect($source('tree.php'))->toMatch("/\\$\\.post\\('tree\\.php', \\{ 'action' : '$action'" . $token . '/');
     }
-    foreach (array('sortasc', 'sortdesc') as $action) {
-        expect($source('tree.php'))->toMatch("/loadPage\\('tree\\.php\\?action=$action', false, true\\)/")
-            ->toMatch("/'href'\\s+=> 'tree\\.php\\?action=$action',\\s+'post'\\s+=> true,/");
-    }
     expect($source('tree.php'))->toMatch("/strURL = 'tree\\.php\\?action=lock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
         ->toMatch("/strURL = 'tree\\.php\\?action=unlock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
-        ->toMatch("/function loadTreeEdit\\(url\\) \\{[^}]*\\$\\.post\\(url, \\{ __csrf_magic: csrfMagicToken \\}\\)/")
-        ->toMatch("/loadPageUsingPost\\('tree\\.php\\?action=ajax_dnd', [^;]*__csrf_magic=' \\+ encodeURIComponent\\(csrfMagicToken\\)/");
+        ->toMatch("/function loadTreeEdit\\(url\\) \\{[^}]*\\$\\.post\\(url, \\{ __csrf_magic: csrfMagicToken \\}\\)/");
     expect($source('tree.php'))->not->toMatch('/\\$\\.get\\([^)]*action=(?:\\w+_node|set_\\w+_sort|sort(?:asc|desc)|lock|unlock|ajax_dnd)/')
         ->not->toMatch('/loadPageNoHeader\\([^)]*action=(?:sort|ajax_dnd)/');
 
@@ -336,10 +331,6 @@ test('no page triggers ajax_dnd or query_reload by GET', function () {
 
     expect($offenders)->toBe(array());
 
-    foreach (array('tree.php') as $file) {
-        expect(file_get_contents($root . '/' . $file))
-            ->toMatch("/loadPageUsingPost(?:Checked)?\\('[a-z_]+\\.php\\?action=ajax_dnd.*?', \\$\\.tableDnD\\.serialize\\(\\) \\+ '&__csrf_magic=' \\+ encodeURIComponent\\(csrfMagicToken\\)\\);/");
-    }
     expect(file_get_contents($root . '/graphs_new.php'))
         ->toMatch("/loadPageUsingPost\\('graphs_new\\.php\\?action=query_reload', \\{[^;]*__csrf_magic: csrfMagicToken/");
 });

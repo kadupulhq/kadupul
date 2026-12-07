@@ -78,16 +78,16 @@ msgstr "Klik 'Teruskan' untuk memadam Graf Agregat berikut."
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Batal"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Teruskan"
 
@@ -331,9 +331,9 @@ msgstr "Graf"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Lalai"
 
@@ -346,17 +346,16 @@ msgstr "Sebahagian daripada Agregat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pergi"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Tetapkan/Segar Semula Penapis"
 
@@ -365,17 +364,17 @@ msgstr "Tetapkan/Segar Semula Penapis"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Kosongkan"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Kosongkan Penapis"
 
@@ -386,8 +385,7 @@ msgstr "Tajuk Graf"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Saiz"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Tidak"
@@ -412,7 +410,7 @@ msgstr "Tidak"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ya"
 
@@ -1730,7 +1728,7 @@ msgstr "Nilai Dicadangkan - Graf"
 msgid "Name"
 msgstr "Nama"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Susunan"
 
@@ -1739,12 +1737,10 @@ msgid "Equation"
 msgstr "Persamaan"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Alih Ke Bawah"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Alih Ke Atas"
 
@@ -4229,7 +4225,7 @@ msgstr "Pengurusan"
 msgid "Sites"
 msgstr "Tapak"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Pokok"
 
@@ -6653,7 +6649,7 @@ msgstr "Masukkan kata laluan untuk pengguna ini dua kali. Ingat bahawa kata lalu
 msgid "Determines if user is able to log in."
 msgstr "Menentukan sama ada pengguna boleh log masuk."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Dikunci"
 
@@ -12092,7 +12088,7 @@ msgstr "Peringkat Pengguna"
 msgid "Reports"
 msgstr "Laporan"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Pemilik"
 
@@ -15343,7 +15339,7 @@ msgstr "Kali terakhir Pengumpul Data ini disegerakkan sepenuhnya dengan tapak Ka
 msgid "No Data Collectors Found"
 msgstr "Tiada Pengumpul Data Ditemui"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Padam"
@@ -15623,21 +15619,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Gagal mengakses folder sementara, fungsi import dilumpuhkan"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Terbitkan"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Nyahterbit"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Nyahkunci"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "warisi"
@@ -15661,50 +15642,6 @@ msgstr "semula jadi"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "angka"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Anda tidak mempunyai kebenaran untuk mengubah suai pokok ini."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Klik 'Teruskan' untuk memadam Pokok berikut."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Padam Pokok"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Klik 'Teruskan' untuk menerbitkan Pokok berikut."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Terbitkan Pokok"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Klik 'Teruskan' untuk menyahterbit Pokok berikut."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Nyahterbit Pokok"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Klik 'Teruskan' untuk menyahkunci Pokok berikut."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Nyahkunci Pokok"
 
 #: tree.php
 #, php-format
@@ -15792,89 +15729,9 @@ msgstr "Potong"
 msgid "Paste"
 msgstr "Tampal"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Tambah Pokok"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Isih Pokok Menaik"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Isih Pokok Menurun"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Nama Pokok"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Nama yang digunakan untuk merujuk Pokok ini."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID pangkalan data dalaman untuk Pokok ini.  Berguna semasa melakukan automasi atau penyahpepijatan."
-
-#: tree.php
-msgid "Published"
-msgstr "Diterbitkan"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Pokok yang tidak diterbitkan tidak boleh dilihat daripada tab Graf"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Pokok mesti dikunci untuk disunting."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Pengarang asal Pokok ini."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Untuk menukar susunan pokok, isih mengikut lajur ini dahulu, tekan anak panah atas atau bawah apabila ia muncul."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Terakhir Disunting"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Tarikh Pokok ini terakhir disunting."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Disunting Oleh"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Pengguna terakhir yang mengubah suai Pokok ini."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Jumlah bilangan Cabang Tapak dalam Pokok ini."
-
-#: tree.php
-msgid "Branches"
-msgstr "Cabang"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Jumlah bilangan Cabang dalam Pokok ini."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Jumlah bilangan Peranti individu dalam Pokok ini."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Jumlah bilangan Graf individu dalam Pokok ini."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Tiada Pokok Ditemui"
 
 #: user_admin.php
 msgid "Batch Copy"

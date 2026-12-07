@@ -131,8 +131,8 @@ msgstr "Hlanganisa nokuhlanganisiwe"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Khansela"
 
@@ -141,8 +141,8 @@ msgstr "Khansela"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Sula"
 
@@ -150,8 +150,8 @@ msgstr "Sula"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Sula Izihlungi"
 
@@ -190,8 +190,8 @@ msgstr "Chofoza okuthi 'Qhubeka' ukuze ubeke la Magrafu Ahlanganisiwe alandelayo
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -213,8 +213,8 @@ msgstr "Dala Okuhlanganisiwe Okusha kusuka koKuhlanganisiwe"
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Okuzenzakalelayo"
 
@@ -252,8 +252,7 @@ msgstr "Nqamula nokuhlanganisiwe"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -279,8 +278,7 @@ msgstr "Fihla Imininingwane Yento"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -320,7 +318,7 @@ msgstr "I-Aggregate Entsha"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Cha"
@@ -412,8 +410,8 @@ msgstr "Sesha"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setha/Vuselela Izihlungi"
 
@@ -482,7 +480,7 @@ msgstr "Vula Imodi Yokuhlola Amaphutha Yegrafu"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Yebo"
 
@@ -2091,12 +2089,10 @@ msgid "Mapping ID"
 msgstr "I-ID Yemephu"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Hambisa Phansi"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Hambisa Phezulu"
 
@@ -2122,7 +2118,7 @@ msgstr "Azikho Izifanekiso Zegrafu Ezichaziwe."
 msgid "No Suggested Values Found"
 msgstr "Awekho Amanani Aphakanyisiwe Atholakele"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Ukuhleleka"
 
@@ -5501,7 +5497,7 @@ msgstr "Izinto Zomthetho Wesihlahla"
 msgid "Tree Rules"
 msgstr "Imithetho Yesihlahla"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Izihlahla"
 
@@ -6594,7 +6590,7 @@ msgstr "Indawo Yencazelo (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Ububanzi Bomugqa (idesimali)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Kukhiyiwe"
 
@@ -12282,7 +12278,7 @@ msgstr "Ayikho Imibiko Etholakele"
 msgid "Output Formatting"
 msgstr "Ukufometha Okukhiphayo"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Umnikazi"
 
@@ -15888,7 +15884,7 @@ msgstr "I-ID ye-DS"
 msgid "DS Name"
 msgstr "Igama le-DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Susa"
@@ -16428,16 +16424,8 @@ msgid "Unmet: %d"
 msgstr "Okungahlangatshezwanga: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Isihlahla kufanele sikhiywe ukuze sihleleke."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Engeza Igatsha Eliyimpande"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Engeza Isihlahla"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16460,42 +16448,8 @@ msgid "Branch Sorting"
 msgstr "Ukuhlunga Amagatsha"
 
 #: tree.php
-msgid "Branches"
-msgstr "Amagatsha"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Chofoza okuthi 'Qhubeka' ukuze ususe leli Sihlahla elilandelayo."
-msgstr[1] "Chofoza okuthi 'Qhubeka' ukuze ususe lezi Zihlahla ezilandelayo."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Chofoza okuthi 'Qhubeka' ukuze ushicilele leli Sihlahla elilandelayo."
-msgstr[1] "Chofoza okuthi 'Qhubeka' ukuze ushicilele lezi Zihlahla ezilandelayo."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Chofoza okuthi 'Qhubeka' ukuze uvule leli Sihlahla elilandelayo."
-msgstr[1] "Chofoza okuthi 'Qhubeka' ukuze uvule lezi Zihlahla ezilandelayo."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Chofoza okuthi 'Qhubeka' ukuze uyekise ukushicilela leli Sihlahla elilandelayo."
-msgstr[1] "Chofoza okuthi 'Qhubeka' ukuze uyekise ukushicilela lezi Zihlahla ezilandelayo."
-
-#: tree.php
 msgid "Cut"
 msgstr "Sika"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Susa Isihlahla"
-msgstr[1] "Susa Izihlahla"
 
 #: tree.php
 msgid "Edit"
@@ -16506,16 +16460,8 @@ msgid "Edit Tree"
 msgstr "Hlela Isihlahla"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Kuhlelwe Ngu"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Zuza njengefa"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Kuhlelwe Kokugcina"
 
 #: tree.php
 msgid "Natural"
@@ -16526,27 +16472,8 @@ msgid "New Node"
 msgstr "I-Node Entsha"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Azikho Izihlahla Ezitholakele"
-
-#: tree.php
 msgid "Paste"
 msgstr "Namathisela"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Shicilela"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Shicilela Isihlahla"
-msgstr[1] "Shicilela Izihlahla"
-
-#: tree.php
-msgid "Published"
-msgstr "Kushicilelwe"
 
 #: tree.php
 msgid "Rename"
@@ -16555,50 +16482,6 @@ msgstr "Qamba kabusha"
 #: tree.php
 msgid "Site Name"
 msgstr "Igama Lesayithi"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Hlunga Izihlahla Zikhuphuka"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Hlunga Izihlahla Zehla"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Usuku lesi Sihlahla esigcinwe ukuhlelwa ngalo."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "I-ID yangaphakathi yesizindalwazi yalesi Sihlahla.  Iwusizo lapho wenza ukuzenzakalela noma uhlola amaphutha."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Umsebenzisi wokugcina ukuguqula lesi Sihlahla."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Igama lesi Sihlahla esizobizwa ngalo."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Umlobi wokuqala walesi Sihlahla."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Inani eliphelele Lamagatsha kulesi Sihlahla."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Inani eliphelele Lamagatsha Esayithi kulesi Sihlahla."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Inani eliphelele Lamadivayisi ngamanye kulesi Sihlahla."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Inani eliphelele Lamagrafu ngamanye kulesi Sihlahla."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16614,10 +16497,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Ukuze uhlele lesi sihlahla, kufanele uqale usikhiye ngokucindezela inkinobho ethi Hlela Isihlahla."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Ukuze ushintshe ukulandelana kwezihlahla, qala uhlunge ngale kholomu, cindezela imicibisholo ephezulu noma ephansi uma isivela."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Ukuze uhlele isihlahla, kufanele uqale usivule bese usikhiya njengawe"
 
@@ -16625,7 +16504,7 @@ msgstr "Ukuze uhlele isihlahla, kufanele uqale usivule bese usikhiya njengawe"
 msgid "Tree Items"
 msgstr "Izinto Zesihlahla"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Igama Lesihlahla"
 
@@ -16633,36 +16512,6 @@ msgstr "Igama Lesihlahla"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Izihlahla [hlela: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Vula Ukhiye"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Yeka Ukushicilela"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Vula Isihlahla"
-msgstr[1] "Vula Izihlahla"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Yekisa Ukushicilela Isihlahla"
-msgstr[1] "Yekisa Ukushicilela Izihlahla"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Izihlahla ezingashicilelwe azikwazi ukubukwa kuthebhu Yegrafu"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Awunayo imvume yokuguqula lesi sihlahla."
 
 #: tree.php
 msgctxt "ordering of tree items"

@@ -78,16 +78,16 @@ msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos agregato grafikus.
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -331,9 +331,9 @@ msgstr "Grafikai"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Numatytasis"
 
@@ -346,17 +346,16 @@ msgstr "Agregato dalis"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -365,17 +364,17 @@ msgstr "Nustatyti / atnaujinti filtrus"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
@@ -386,8 +385,7 @@ msgstr "Grafiko pavadinimas"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Dydis"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
@@ -412,7 +410,7 @@ msgstr "Ne"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Taip"
 
@@ -1738,7 +1736,7 @@ msgstr "Siūlomos reikšmės – grafikai"
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Eilės tvarka"
 
@@ -1747,12 +1745,10 @@ msgid "Equation"
 msgstr "Lygtis"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Perkelti žemyn"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Perkelti aukštyn"
 
@@ -4263,7 +4259,7 @@ msgstr "Valdymas"
 msgid "Sites"
 msgstr "Vietovės"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Medžiai"
 
@@ -6687,7 +6683,7 @@ msgstr "Du kartus įveskite šio naudotojo slaptažodį. Atminkite, kad slaptaž
 msgid "Determines if user is able to log in."
 msgstr "Nustato, ar naudotojas gali prisijungti."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Užrakinta"
 
@@ -12126,7 +12122,7 @@ msgstr "Naudotojo lygis"
 msgid "Reports"
 msgstr "Ataskaitos"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Savininkas"
 
@@ -15401,7 +15397,7 @@ msgstr "Paskutinį kartą, kai šis duomenų rinkiklis buvo visiškai sinchroniz
 msgid "No Data Collectors Found"
 msgstr "Duomenų rinkiklių nerasta"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Ištrinti"
@@ -15681,21 +15677,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Nepavyko pasiekti laikinojo aplanko, importo funkcija išjungta"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publikuoti"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Nebepublikuoti"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Atrakinti"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "paveldėti"
@@ -15719,66 +15700,6 @@ msgstr "natūralus"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "skaitinis"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Neturite teisės keisti šio medžio."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos medžius."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Ištrinti medį"
-msgstr[1] "Ištrinti medžius"
-msgstr[2] "Ištrinti medžius"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad publikuotumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad publikuotumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad publikuotumėte šiuos medžius."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publikuoti medį"
-msgstr[1] "Publikuoti medžius"
-msgstr[2] "Publikuoti medžius"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šio medžio."
-msgstr[1] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šių medžių."
-msgstr[2] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šių medžių."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Nebepublikuoti medžio"
-msgstr[1] "Nebepublikuoti medžių"
-msgstr[2] "Nebepublikuoti medžių"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad atrakintumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad atrakintumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad atrakintumėte šiuos medžius."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Atrakinti medį"
-msgstr[1] "Atrakinti medžius"
-msgstr[2] "Atrakinti medžius"
 
 #: tree.php
 #, php-format
@@ -15866,89 +15787,9 @@ msgstr "Iškirpti"
 msgid "Paste"
 msgstr "Įklijuoti"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Pridėti medį"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Rūšiuoti medžius didėjimo tvarka"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Rūšiuoti medžius mažėjimo tvarka"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Medžio pavadinimas"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Pavadinimas, kuriuo bus vadinamas šis medis."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Vidinis šio medžio duomenų bazės ID.  Naudingas atliekant automatizavimą ar derinimą."
-
-#: tree.php
-msgid "Published"
-msgstr "Publikuota"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Nepublikuotų medžių negalima peržiūrėti grafikų skirtuke"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Medis turi būti užrakintas, kad jį būtų galima redaguoti."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Pirminis šio medžio autorius."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Norėdami keisti medžių tvarką, pirmiausia rūšiuokite pagal šį stulpelį, tada paspauskite pasirodžiusias rodykles aukštyn arba žemyn."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Paskutinį kartą redaguota"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Šio medžio paskutinio redagavimo data."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Redagavo"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Paskutinis naudotojas, pakeitęs šį medį."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Bendras vietovių šakų skaičius šiame medyje."
-
-#: tree.php
-msgid "Branches"
-msgstr "Šakos"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Bendras šakų skaičius šiame medyje."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Bendras atskirų įrenginių skaičius šiame medyje."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Bendras atskirų grafikų skaičius šiame medyje."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Medžių nerasta"
 
 #: user_admin.php
 msgid "Batch Copy"

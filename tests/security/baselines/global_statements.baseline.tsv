@@ -149,7 +149,6 @@ src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseConnection.php	1	4
 src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php	2	2
 templates_export.php	2	3
 templates_import.php	4	7
-tree.php	2	3
 user_admin.php	6	13
 user_domains.php	3	8
 user_group_admin.php	8	14

@@ -313,8 +313,6 @@ final class TreeRoutesTest extends TestCase
         }
         self::assertSame([['apply', 42, TreeBulkOperation::Delete, [2, 3], [2 => self::REVISION, 3 => self::REVISION]]], array_slice($this->writes, 0, 1));
         self::assertSame([TreeBulkOperation::Delete, TreeBulkOperation::Publish, TreeBulkOperation::Unpublish, TreeBulkOperation::Unlock], array_column($this->writes, 2));
-        self::assertSame(TreeBulkOperation::Unlock, TreeBulkOperation::fromLegacy('4'));
-        self::assertNull(TreeBulkOperation::fromLegacy('5'));
     }
 
     public function testOnlyTheOwnerOrAUserAdministratorMayLockUnlockOrActOnATree(): void

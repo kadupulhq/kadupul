@@ -129,8 +129,8 @@ msgstr "集計と関連付ける"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "取り消し"
 
@@ -139,8 +139,8 @@ msgstr "取り消し"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "クリア"
 
@@ -148,8 +148,8 @@ msgstr "クリア"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
@@ -188,8 +188,8 @@ msgstr "[続行]をクリックして、次の集計グラフをツリーブラ�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "続ける"
 
@@ -211,8 +211,8 @@ msgstr "集合体から新しい集合体を作成する"
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "デフォルト"
 
@@ -250,8 +250,7 @@ msgstr "集約との関連付け解除"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -277,8 +276,7 @@ msgstr "アイテム詳細を隠す"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -318,7 +316,7 @@ msgstr "新しい集計"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "いいえ"
@@ -410,8 +408,8 @@ msgstr "検索"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "フィルタの設定/更新"
 
@@ -480,7 +478,7 @@ msgstr "グラフデバッグモードをオンにする"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "はい"
 
@@ -2081,12 +2079,10 @@ msgid "Mapping ID"
 msgstr "マッピングID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "下へ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "上へムーブ"
 
@@ -2112,7 +2108,7 @@ msgstr "グラフテンプレートが定義されていません。"
 msgid "No Suggested Values Found"
 msgstr "推奨値が見つかりません"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "注文"
 
@@ -5478,7 +5474,7 @@ msgstr "ツリールール項目"
 msgid "Tree Rules"
 msgstr "ツリールール"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "木"
 
@@ -6571,7 +6567,7 @@ msgstr "凡例の位置（--legend-position=&lt;position&gt;）"
 msgid "Line Width (decimal)"
 msgstr "行幅（10進数）"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "ロック中"
 
@@ -12259,7 +12255,7 @@ msgstr "レポートが見つかりません"
 msgid "Output Formatting"
 msgstr "出力フォーマット"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "所有者"
 
@@ -15853,7 +15849,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS名"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "削除"
@@ -16389,16 +16385,8 @@ msgid "Unmet: %d"
 msgstr "未達成：%d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ツリーを編集するにはロックする必要があります。"
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "ルートブランチを追加"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ツリーを追加"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16421,37 +16409,8 @@ msgid "Branch Sorting"
 msgstr "分岐ソート"
 
 #: tree.php
-msgid "Branches"
-msgstr "ブランチ"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "次のツリーを削除するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "次のツリーを公開するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "次のツリーの公開を解除するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "次のツリーの公開を解除するには、[続行]をクリックしてください。"
-
-#: tree.php
 msgid "Cut"
 msgstr "切り取り"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ツリーを削除"
 
 #: tree.php
 msgid "Edit"
@@ -16462,16 +16421,8 @@ msgid "Edit Tree"
 msgstr "ツリーを編集"
 
 #: tree.php
-msgid "Edited By"
-msgstr "編集"
-
-#: tree.php
 msgid "Inherit"
 msgstr "継承"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "最後の編集"
 
 #: tree.php
 msgid "Natural"
@@ -16482,26 +16433,8 @@ msgid "New Node"
 msgstr "新しいノード"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "木が見つかりません"
-
-#: tree.php
 msgid "Paste"
 msgstr "貼り付け"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "公開"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ツリーを公開"
-
-#: tree.php
-msgid "Published"
-msgstr "公開済み"
 
 #: tree.php
 msgid "Rename"
@@ -16510,50 +16443,6 @@ msgstr "名前の変更"
 #: tree.php
 msgid "Site Name"
 msgstr "サイト名"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ツリーを昇順に並べ替え"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "降順でツリーを並べ替える"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "このツリーが最後に編集された日付。"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "このツリーの内部データベースID。自動化またはデバッグを実行するときに役立ちます。"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "このツリーを最後に変更したユーザー。"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "このTreeが呼ばれる名前。"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "この木の原作者。"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "このツリーの枝の総数。"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "このツリー内のサイトブランチの総数。"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "このツリー内の個々のデバイスの総数。"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "このツリー内の個々のグラフの総数。"
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16569,10 +16458,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "このツリーを編集するには、まず[ツリーの編集]ボタンを押してロックする必要があります。"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ツリーの順序を変更するには、まずこの列で並べ替え、上下の矢印が表示されたら押します。"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ツリーを編集するには、まずそれをアンロックしてから自分自身としてそれをロックする必要があります"
 
@@ -16580,7 +16465,7 @@ msgstr "ツリーを編集するには、まずそれをアンロックしてか
 msgid "Tree Items"
 msgstr "ツリー項目"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "ツリー名"
 
@@ -16588,34 +16473,6 @@ msgstr "ツリー名"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ツリー [編集: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ロック解除"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "非公開"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ツリーのロックを解除"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ツリーの公開を解除"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "未公開のツリーは[グラフ]タブから表示できません"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "このツリーを変更する権限がありません。"
 
 #: tree.php
 msgctxt "ordering of tree items"

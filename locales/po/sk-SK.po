@@ -78,16 +78,16 @@ msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce agregované gr
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušiť"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Pokračovať"
 
@@ -331,9 +331,9 @@ msgstr "Grafy"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Predvolené"
 
@@ -346,17 +346,16 @@ msgstr "Súčasť agregátu"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Spustiť"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nastaviť/obnoviť filtre"
 
@@ -365,17 +364,17 @@ msgstr "Nastaviť/obnoviť filtre"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Vymazať"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Vymazať filtre"
 
@@ -386,8 +385,7 @@ msgstr "Názov grafu"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -403,7 +401,7 @@ msgstr "Veľkosť"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nie"
@@ -412,7 +410,7 @@ msgstr "Nie"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Áno"
 
@@ -1738,7 +1736,7 @@ msgstr "Navrhované hodnoty - grafy"
 msgid "Name"
 msgstr "Názov"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Poradie"
 
@@ -1747,12 +1745,10 @@ msgid "Equation"
 msgstr "Rovnica"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Posunúť nižšie"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Posunúť vyššie"
 
@@ -4263,7 +4259,7 @@ msgstr "Správa"
 msgid "Sites"
 msgstr "Lokality"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Stromy"
 
@@ -6687,7 +6683,7 @@ msgstr "Zadajte heslo tohto používateľa dvakrát. Nezabúdajte, že hesla roz
 msgid "Determines if user is able to log in."
 msgstr "Určuje, či sa používateľ môže prihlásiť."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Uzamknutý"
 
@@ -12126,7 +12122,7 @@ msgstr "Úroveň používateľa"
 msgid "Reports"
 msgstr "Reporty"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Vlastník"
 
@@ -15401,7 +15397,7 @@ msgstr "Posledný čas, kedy bol tento zberač dát plne synchronizovaný s hlav
 msgid "No Data Collectors Found"
 msgstr "Nenašli sa žiadni zberači dát"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Odstrániť"
@@ -15681,21 +15677,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Nepodarilo sa získať prístup k dočasnému priečinku, funkcia importu je zakázaná"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publikovať"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Zrušiť publikovanie"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Odomknúť"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "zdedené"
@@ -15719,66 +15700,6 @@ msgstr "prirodzene"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "numericky"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Nemáte oprávnenie upravovať tento strom."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Kliknutím na 'Pokračovať' odstránite nasledujúci strom."
-msgstr[1] "Kliknutím na 'Pokračovať' odstránite nasledujúce stromy."
-msgstr[2] "Kliknutím na 'Pokračovať' odstránite nasledujúce stromy."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Odstrániť strom"
-msgstr[1] "Odstrániť stromy"
-msgstr[2] "Odstrániť stromy"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Kliknutím na 'Pokračovať' publikujete nasledujúci strom."
-msgstr[1] "Kliknutím na 'Pokračovať' publikujete nasledujúce stromy."
-msgstr[2] "Kliknutím na 'Pokračovať' publikujete nasledujúce stromy."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publikovať strom"
-msgstr[1] "Publikovať stromy"
-msgstr[2] "Publikovať stromy"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Kliknutím na 'Pokračovať' zrušíte publikovanie nasledujúceho stromu."
-msgstr[1] "Kliknutím na 'Pokračovať' zrušíte publikovanie nasledujúcich stromov."
-msgstr[2] "Kliknutím na 'Pokračovať' zrušíte publikovanie nasledujúcich stromov."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Zrušiť publikovanie stromu"
-msgstr[1] "Zrušiť publikovanie stromov"
-msgstr[2] "Zrušiť publikovanie stromov"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Kliknutím na 'Pokračovať' odomknete nasledujúci strom."
-msgstr[1] "Kliknutím na 'Pokračovať' odomknete nasledujúce stromy."
-msgstr[2] "Kliknutím na 'Pokračovať' odomknete nasledujúce stromy."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Odomknúť strom"
-msgstr[1] "Odomknúť stromy"
-msgstr[2] "Odomknúť stromy"
 
 #: tree.php
 #, php-format
@@ -15866,89 +15787,9 @@ msgstr "Vystrihnúť"
 msgid "Paste"
 msgstr "Prilepiť"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Pridať strom"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Zoradiť stromy vzostupne"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Zoradiť stromy zostupne"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Názov stromu"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Názov, pod ktorým sa na tento strom odkazuje."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Interné ID databázy pre tento strom.  Užitočné pri automatizácii alebo ladení."
-
-#: tree.php
-msgid "Published"
-msgstr "Publikované"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Nepublikované stromy nie je možné zobraziť z karty Grafy"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Strom musí byť zamknutý, aby sa dal upravovať."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Pôvodný autor tohto stromu."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Ak chcete zmeniť poradie stromov, najprv zoraďte podľa tohto stĺpca a po zobrazení stlačte šípky nahor alebo nadol."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Naposledy upravené"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Dátum, kedy bol tento strom naposledy upravený."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Upravil"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Posledný používateľ, ktorý tento strom upravil."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Celkový počet vetiev lokalít v tomto strome."
-
-#: tree.php
-msgid "Branches"
-msgstr "Vetvy"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Celkový počet vetiev v tomto strome."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Celkový počet jednotlivých zariadení v tomto strome."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Celkový počet jednotlivých grafov v tomto strome."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Nenašli sa žiadne stromy"
 
 #: user_admin.php
 msgid "Batch Copy"

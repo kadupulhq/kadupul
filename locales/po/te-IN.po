@@ -131,8 +131,8 @@ msgstr "అగ్రిగేట్‌తో అనుబంధించు"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "రద్దు చేయి"
 
@@ -141,8 +141,8 @@ msgstr "రద్దు చేయి"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "తుడిచివేయి"
 
@@ -150,8 +150,8 @@ msgstr "తుడిచివేయి"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ఫిల్టర్లను క్లియర్ చేయి"
 
@@ -190,8 +190,8 @@ msgstr "ట్రీ బ్రాంచ్ కింద కింది అగ�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "కొనసాగించు"
 
@@ -213,8 +213,8 @@ msgstr "అగ్రిగేట్‌ల నుండి కొత్త అగ
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "డిఫాల్ట్"
 
@@ -252,8 +252,7 @@ msgstr "అగ్రిగేట్ నుండి వేరు చేయి"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "వెళ్ళు"
 
@@ -279,8 +278,7 @@ msgstr "అంశం వివరాలను దాచు"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -320,7 +318,7 @@ msgstr "కొత్త అగ్రిగేట్"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "కాదు"
@@ -412,8 +410,8 @@ msgstr "శోధించు"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ఫిల్టర్‌లను సెట్/రిఫ్రెష్ చేయి"
 
@@ -482,7 +480,7 @@ msgstr "గ్రాఫ్ డీబగ్ మోడ్‌ను ఆన్ చ�
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "అవును"
 
@@ -2091,12 +2089,10 @@ msgid "Mapping ID"
 msgstr "మ్యాపింగ్ ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "కిందికి జరుపు"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "పైకి జరుపు"
 
@@ -2122,7 +2118,7 @@ msgstr "గ్రాఫ్ టెంప్లేట్లు ఏవీ నిర
 msgid "No Suggested Values Found"
 msgstr "సూచించిన విలువలు కనుగొనబడలేదు"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "క్రమం"
 
@@ -5501,7 +5497,7 @@ msgstr "ట్రీ నియమం అంశాలు"
 msgid "Tree Rules"
 msgstr "ట్రీ నియమాలు"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ట్రీలు"
 
@@ -6594,7 +6590,7 @@ msgstr "లెజెండ్ స్థానం (--legend-position=&lt;position
 msgid "Line Width (decimal)"
 msgstr "లైన్ వెడల్పు (దశాంశం)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "లాక్ చేయబడింది"
 
@@ -12282,7 +12278,7 @@ msgstr "నివేదికలు కనుగొనబడలేదు"
 msgid "Output Formatting"
 msgstr "అవుట్‌పుట్ ఫార్మాటింగ్"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "యజమాని"
 
@@ -15888,7 +15884,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS పేరు"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "తొలగించు"
@@ -16428,16 +16424,8 @@ msgid "Unmet: %d"
 msgstr "తీర్చనివి: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "సవరించడానికి ట్రీ లాక్ చేయబడి ఉండాలి."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "రూట్ బ్రాంచ్‌ను జోడించు"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ట్రీని జోడించు"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16460,42 +16448,8 @@ msgid "Branch Sorting"
 msgstr "బ్రాంచ్ అమరిక"
 
 #: tree.php
-msgid "Branches"
-msgstr "శాఖలు"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "కింది ట్రీని తొలగించడానికి 'Continue' పై క్లిక్ చేయండి."
-msgstr[1] "కింది ట్రీలను తొలగించడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "కింది ట్రీని ప్రచురించడానికి 'Continue' పై క్లిక్ చేయండి."
-msgstr[1] "కింది ట్రీలను ప్రచురించడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "కింది ట్రీని అన్‌లాక్ చేయడానికి 'Continue' పై క్లిక్ చేయండి."
-msgstr[1] "కింది ట్రీలను అన్‌లాక్ చేయడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "కింది ట్రీ ప్రచురణను రద్దు చేయడానికి 'Continue' పై క్లిక్ చేయండి."
-msgstr[1] "కింది ట్రీల ప్రచురణను రద్దు చేయడానికి 'Continue' పై క్లిక్ చేయండి."
-
-#: tree.php
 msgid "Cut"
 msgstr "కట్ చేయి"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ట్రీని తొలగించు"
-msgstr[1] "ట్రీలను తొలగించు"
 
 #: tree.php
 msgid "Edit"
@@ -16506,16 +16460,8 @@ msgid "Edit Tree"
 msgstr "ట్రీని సవరించు"
 
 #: tree.php
-msgid "Edited By"
-msgstr "సవరించిన వారు"
-
-#: tree.php
 msgid "Inherit"
 msgstr "వారసత్వంగా పొందు"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "చివరిగా సవరించినది"
 
 #: tree.php
 msgid "Natural"
@@ -16526,27 +16472,8 @@ msgid "New Node"
 msgstr "కొత్త నోడ్"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "ట్రీలు కనుగొనబడలేదు"
-
-#: tree.php
 msgid "Paste"
 msgstr "అతికించు"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "ప్రచురించు"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ట్రీని ప్రచురించు"
-msgstr[1] "ట్రీలను ప్రచురించు"
-
-#: tree.php
-msgid "Published"
-msgstr "ప్రచురించబడింది"
 
 #: tree.php
 msgid "Rename"
@@ -16555,50 +16482,6 @@ msgstr "పేరు మార్చు"
 #: tree.php
 msgid "Site Name"
 msgstr "సైట్ పేరు"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ట్రీలను ఆరోహణ క్రమంలో క్రమబద్ధీకరించు"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ట్రీలను అవరోహణ క్రమంలో క్రమబద్ధీకరించు"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "ఈ ట్రీ చివరిగా సవరించబడిన తేదీ."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ఈ ట్రీ కోసం అంతర్గత డేటాబేస్ ID. ఆటోమేషన్ లేదా డీబగ్గింగ్ చేసేటప్పుడు ఉపయోగపడుతుంది."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ఈ ట్రీని చివరిగా సవరించిన వినియోగదారు."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "ఈ ట్రీని సూచించే పేరు."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "ఈ ట్రీ యొక్క అసలు రచయిత."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "ఈ ట్రీలోని మొత్తం శాఖల సంఖ్య."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "ఈ ట్రీలోని మొత్తం సైట్ శాఖల సంఖ్య."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "ఈ ట్రీలోని మొత్తం వ్యక్తిగత పరికరాల సంఖ్య."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "ఈ ట్రీలోని మొత్తం వ్యక్తిగత గ్రాఫ్‌ల సంఖ్య."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16614,10 +16497,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "ఈ ట్రీని సవరించడానికి, మీరు ముందుగా Edit Tree బటన్‌ను నొక్కడం ద్వారా దాన్ని లాక్ చేయాలి."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ట్రీల క్రమాన్ని మార్చడానికి, ముందుగా ఈ నిలువు వరుస ద్వారా క్రమబద్ధీకరించి, పైకి లేదా క్రిందికి బాణాలు కనిపించిన తర్వాత వాటిని నొక్కండి."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ట్రీని సవరించడానికి, మీరు ముందుగా దాన్ని అన్‌లాక్ చేసి, ఆపై మీ పేరుతో లాక్ చేయాలి"
 
@@ -16625,7 +16504,7 @@ msgstr "ట్రీని సవరించడానికి, మీరు �
 msgid "Tree Items"
 msgstr "ట్రీ అంశాలు"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "ట్రీ పేరు"
 
@@ -16633,36 +16512,6 @@ msgstr "ట్రీ పేరు"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ట్రీలు [సవరణ: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "అన్‌-లాక్"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "ప్రచురణను ఆపు"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ట్రీని అన్‌లాక్ చేయి"
-msgstr[1] "ట్రీలను అన్‌లాక్ చేయి"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ట్రీ ప్రచురణను రద్దు చేయి"
-msgstr[1] "ట్రీల ప్రచురణను రద్దు చేయి"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "ప్రచురించని ట్రీలను గ్రాఫ్ ట్యాబ్ నుండి చూడలేరు"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ఈ ట్రీని సవరించడానికి మీకు అనుమతి లేదు."
 
 #: tree.php
 msgctxt "ordering of tree items"

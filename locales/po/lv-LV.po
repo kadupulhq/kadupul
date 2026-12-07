@@ -132,8 +132,8 @@ msgstr "Saistīt ar apkopojumu"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Atcelt"
 
@@ -142,8 +142,8 @@ msgstr "Atcelt"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Notīrīt"
 
@@ -151,8 +151,8 @@ msgstr "Notīrīt"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Notīrīt filtrus"
 
@@ -191,8 +191,8 @@ msgstr "Noklikšķiniet 'Turpināt', lai zem koka zara novietotu šādu(s) apkop
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Turpināt"
 
@@ -214,8 +214,8 @@ msgstr "Izveidojiet jaunu apkopojumu no apkopojumiem"
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Noklusējuma"
 
@@ -253,8 +253,7 @@ msgstr "Atdalīt ar apkopojumu"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Doties"
 
@@ -280,8 +279,7 @@ msgstr "Slēpt elementa informāciju"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -321,7 +319,7 @@ msgstr "Jauns agregāts"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nē"
@@ -413,8 +411,8 @@ msgstr "Meklēt"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atlasīt/Atjaunināt filtrus"
 
@@ -483,7 +481,7 @@ msgstr "Iespējot grafiku atkļūdošanas režīmu"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Jā"
 
@@ -2100,12 +2098,10 @@ msgid "Mapping ID"
 msgstr "Kartēšanas ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Pārvietot lejup"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Pārvietot augšup"
 
@@ -2131,7 +2127,7 @@ msgstr "Nav definētu diagrammu veidņu."
 msgid "No Suggested Values Found"
 msgstr "Nav atrasta neviena ieteiktā vērtība"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Pasūtījums"
 
@@ -5523,7 +5519,7 @@ msgstr "Koka kārtulas vienumi"
 msgid "Tree Rules"
 msgstr "Koku noteikumi"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Koki"
 
@@ -6616,7 +6612,7 @@ msgstr "Leģendas pozīcija (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Līnijas platums (decimāldaļa)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Bloķēts"
 
@@ -12304,7 +12300,7 @@ msgstr "Pārskati netika atrasti"
 msgid "Output Formatting"
 msgstr "Izvades formatēšana"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Īpašnieks"
 
@@ -15922,7 +15918,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS nosaukums"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Dzēst"
@@ -16466,16 +16462,8 @@ msgid "Unmet: %d"
 msgstr "Neapmierināts: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Kokam jābūt bloķētam, lai to varētu rediģēt."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Pievienojiet saknes filiāli"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Pievienot koku"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16498,47 +16486,8 @@ msgid "Branch Sorting"
 msgstr "Nozaru šķirošana"
 
 #: tree.php
-msgid "Branches"
-msgstr "Nozares"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošos kokus."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošo koku."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai dzēstu sekojošos kokus."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai publicētu sekojošos kokus."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai publicētu sekojošo koku."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai publicētu sekojošos kokus."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai atbloķētu sekojošos kokus."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai atbloķētu sekojošo koku."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai atbloķētu sekojošos kokus."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Noklikšķiniet uz 'Turpināt', lai atceltu sekojošo koku publicēšanu."
-msgstr[1] "Noklikšķiniet uz 'Turpināt', lai atceltu sekojošā koka publicēšanu."
-msgstr[2] "Noklikšķiniet uz 'Turpināt', lai atceltu sekojošo koku publicēšanu."
-
-#: tree.php
 msgid "Cut"
 msgstr "Griezt"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Dzēst kokus"
-msgstr[1] "Dzēst koku"
-msgstr[2] "Dzēst kokus"
 
 #: tree.php
 msgid "Edit"
@@ -16549,16 +16498,8 @@ msgid "Edit Tree"
 msgstr "Rediģēt koku"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Rediģēja"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Mantot"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Pēdējo reizi rediģēts"
 
 #: tree.php
 msgid "Natural"
@@ -16569,28 +16510,8 @@ msgid "New Node"
 msgstr "Jauns mezgls"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Nav atrasts neviens koks"
-
-#: tree.php
 msgid "Paste"
 msgstr "Ielīmēt"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publicēt"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publicēt kokus"
-msgstr[1] "Publicēt koku"
-msgstr[2] "Publicēt kokus"
-
-#: tree.php
-msgid "Published"
-msgstr "Publicēts"
 
 #: tree.php
 msgid "Rename"
@@ -16599,50 +16520,6 @@ msgstr "Pārdēvēt"
 #: tree.php
 msgid "Site Name"
 msgstr "Vietnes nosaukums"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Kārtot kokus augošā secībā"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Kārtot kokus dilstošā secībā"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Datums, kad šis koks pēdējo reizi rediģēts."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Šī koka iekšējā datu bāzes ID. Noderīgs, veicot automatizāciju vai atkļūdošanu."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Pēdējais lietotājs, kurš ir mainījis šo koku."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Nosaukums, ar kādu šis koks tiks saukts."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Šī koka sākotnējais autors."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Kopējais zaru skaits šajā kokā."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Kopējais vietņu filiāļu skaits šajā kokā."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Kopējais atsevišķu ierīču skaits šajā kokā."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Kopējais atsevišķu grafiku skaits šajā kokā."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16658,10 +16535,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Lai rediģētu šo koku, vispirms tas ir jābloķē, nospiežot pogu Rediģēt koku."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Lai mainītu koku secību, vispirms kārtojiet pēc šīs kolonnas, nospiediet augšup vai lejup vērstās bultiņas, kad tās parādās."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Lai rediģētu koku, vispirms tas ir jāatbloķē un pēc tam jābloķē kā pats"
 
@@ -16669,7 +16542,7 @@ msgstr "Lai rediģētu koku, vispirms tas ir jāatbloķē un pēc tam jābloķē
 msgid "Tree Items"
 msgstr "Koku priekšmeti"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Koka nosaukums"
 
@@ -16677,38 +16550,6 @@ msgstr "Koka nosaukums"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Koki [labot: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Atbloķēt"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Atcelt publicēšanu"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Atbloķēt kokus"
-msgstr[1] "Atbloķēt koku"
-msgstr[2] "Atbloķēt kokus"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Atcelt koku publicēšanu"
-msgstr[1] "Atcelt koka publicēšanu"
-msgstr[2] "Atcelt koku publicēšanu"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Nepublicētos kokus nevar skatīt cilnē Grafiks"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Jums nav atļaujas modificēt šo koku."
 
 #: tree.php
 msgctxt "ordering of tree items"

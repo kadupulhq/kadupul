@@ -78,16 +78,16 @@ msgstr "Кликните на „Настави“ да обришете сле�
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Откажи"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Настави"
 
@@ -331,9 +331,9 @@ msgstr "Графикони"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Подразумевано"
 
@@ -346,17 +346,16 @@ msgstr "Део агрегата"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Иди"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Постави/освежи филтере"
 
@@ -365,17 +364,17 @@ msgstr "Постави/освежи филтере"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Очисти"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Очисти филтере"
 
@@ -386,8 +385,7 @@ msgstr "Наслов графикона"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ИД"
 
@@ -403,7 +401,7 @@ msgstr "Величина"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Не"
@@ -412,7 +410,7 @@ msgstr "Не"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Да"
 
@@ -1738,7 +1736,7 @@ msgstr "Предложене вредности - графикони"
 msgid "Name"
 msgstr "Назив"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Редослед"
 
@@ -1747,12 +1745,10 @@ msgid "Equation"
 msgstr "Једначина"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Помери надоле"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Помери нагоре"
 
@@ -4263,7 +4259,7 @@ msgstr "Управљање"
 msgid "Sites"
 msgstr "Локације"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Стабла"
 
@@ -6687,7 +6683,7 @@ msgstr "Унесите лозинку за овог корисника два п
 msgid "Determines if user is able to log in."
 msgstr "Одређује да ли корисник може да се пријави."
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Закључан"
 
@@ -12126,7 +12122,7 @@ msgstr "Кориснички ниво"
 msgid "Reports"
 msgstr "Извештаји"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Власник"
 
@@ -15401,7 +15397,7 @@ msgstr "Последњи пут када је овај прикупљач под
 msgid "No Data Collectors Found"
 msgstr "Нису пронађени прикупљачи података"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Обриши"
@@ -15681,21 +15677,6 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Приступ привременој фасцикли није успео, функционалност увоза је онемогућена"
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Објави"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Повуци објаву"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Откључај"
-
-#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr "наслеђено"
@@ -15719,66 +15700,6 @@ msgstr "природно"
 msgctxt "ordering of tree items"
 msgid "numeric"
 msgstr "нумерички"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Немате дозволу за измену овог стабла."
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Кликните 'Настави' да бисте обрисали следеће стабло."
-msgstr[1] "Кликните 'Настави' да бисте обрисали следећа стабла."
-msgstr[2] "Кликните 'Настави' да бисте обрисали следећа стабла."
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Обриши стабло"
-msgstr[1] "Обриши стабла"
-msgstr[2] "Обриши стабла"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Кликните 'Настави' да бисте објавили следеће стабло."
-msgstr[1] "Кликните 'Настави' да бисте објавили следећа стабла."
-msgstr[2] "Кликните 'Настави' да бисте објавили следећа стабла."
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Објави стабло"
-msgstr[1] "Објави стабла"
-msgstr[2] "Објави стабла"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Кликните 'Настави' да бисте повукли објаву следећег стабла."
-msgstr[1] "Кликните 'Настави' да бисте повукли објаву следећих стабала."
-msgstr[2] "Кликните 'Настави' да бисте повукли објаву следећих стабала."
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Повуци објаву стабла"
-msgstr[1] "Повуци објаву стабала"
-msgstr[2] "Повуци објаву стабала"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Кликните 'Настави' да бисте откључали следеће стабло."
-msgstr[1] "Кликните 'Настави' да бисте откључали следећа стабла."
-msgstr[2] "Кликните 'Настави' да бисте откључали следећа стабла."
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Откључај стабло"
-msgstr[1] "Откључај стабла"
-msgstr[2] "Откључај стабла"
 
 #: tree.php
 #, php-format
@@ -15866,89 +15787,9 @@ msgstr "Исеци"
 msgid "Paste"
 msgstr "Налепи"
 
-#: tree.php
-msgid "Add Tree"
-msgstr "Додај стабло"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Сортирај стабла растуће"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Сортирај стабла опадајуће"
-
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Назив стабла"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Назив којим ће се ово стабло називати."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Интерни ИД базе података за ово стабло.  Користан при аутоматизацији или отклањању грешака."
-
-#: tree.php
-msgid "Published"
-msgstr "Објављено"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Необјављена стабла се не могу видети са картице Графикон"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Стабло мора бити закључано да би могло бити измењено."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Оригинални аутор овог стабла."
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Да бисте променили редослед стабала, прво сортирајте по овој колони, а затим притисните стрелице горе или доле када се појаве."
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Последња измена"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Датум када је ово стабло последњи пут измењено."
-
-#: tree.php
-msgid "Edited By"
-msgstr "Изменио"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Последњи корисник који је изменио ово стабло."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Укупан број грана локација у овом стаблу."
-
-#: tree.php
-msgid "Branches"
-msgstr "Гране"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Укупан број грана у овом стаблу."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Укупан број појединачних уређаја у овом стаблу."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Укупан број појединачних графикона у овом стаблу."
-
-#: tree.php
-msgid "No Trees Found"
-msgstr "Нису пронађена стабла"
 
 #: user_admin.php
 msgid "Batch Copy"

@@ -131,8 +131,8 @@ msgstr "Husisha na Mjumuisho"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Ghairi"
 
@@ -141,8 +141,8 @@ msgstr "Ghairi"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Safisha"
 
@@ -150,8 +150,8 @@ msgstr "Safisha"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Safisha Vichujio"
 
@@ -190,8 +190,8 @@ msgstr "Bofya 'Endelea' ili kuweka Grafu za Mjumuisho zifuatazo chini ya Tawi la
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Endelea"
 
@@ -213,8 +213,8 @@ msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Chaguomsingi"
 
@@ -252,8 +252,7 @@ msgstr "Tenganisha na Mjumuisho"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Nenda"
 
@@ -279,8 +278,7 @@ msgstr "Ficha Maelezo ya Kipengee"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Kitambulisho"
 
@@ -320,7 +318,7 @@ msgstr "Mjumuisho Mpya"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Hapana"
@@ -412,8 +410,8 @@ msgstr "Tafuta"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Weka/Onyesha Upya Vichujio"
 
@@ -482,7 +480,7 @@ msgstr "Washa Hali ya Utatuzi wa Grafu"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ndiyo"
 
@@ -2091,12 +2089,10 @@ msgid "Mapping ID"
 msgstr "ID ya Uambatanishaji"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Sogeza Chini"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Sogeza Juu"
 
@@ -2122,7 +2118,7 @@ msgstr "Hakuna Violezo vya Grafu Vilivyofafanuliwa."
 msgid "No Suggested Values Found"
 msgstr "Hakuna Thamani Zilizopendekezwa Zilizopatikana"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Mpangilio"
 
@@ -5501,7 +5497,7 @@ msgstr "Vipengee vya Kanuni ya Mti"
 msgid "Tree Rules"
 msgstr "Kanuni za Mti"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Miti"
 
@@ -6594,7 +6590,7 @@ msgstr "Nafasi ya Maelezo ya Grafu (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Upana wa Mstari (desimali)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Imefungwa"
 
@@ -12282,7 +12278,7 @@ msgstr "Hakuna Ripoti Zilizopatikana"
 msgid "Output Formatting"
 msgstr "Uumbizaji wa Towe"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Mmiliki"
 
@@ -15888,7 +15884,7 @@ msgstr "Kitambulisho cha DS"
 msgid "DS Name"
 msgstr "Jina la DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Futa"
@@ -16428,16 +16424,8 @@ msgid "Unmet: %d"
 msgstr "Haikukidhiwa: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Mti lazima ufungwe ili uweze kuhaririwa."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Ongeza Tawi Kuu"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Ongeza Mti"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16460,42 +16448,8 @@ msgid "Branch Sorting"
 msgstr "Upangaji wa Matawi"
 
 #: tree.php
-msgid "Branches"
-msgstr "Matawi"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Bofya 'Endelea' ili kufuta Mti ufuatao."
-msgstr[1] "Bofya 'Endelea' ili kufuta Miti ifuatayo."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Bofya 'Endelea' ili kuchapisha Mti ufuatao."
-msgstr[1] "Bofya 'Endelea' ili kuchapisha Miti ifuatayo."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Bofya 'Endelea' ili kufungua Mti ufuatao."
-msgstr[1] "Bofya 'Endelea' ili kufungua Miti ifuatayo."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Bofya 'Endelea' ili kuondoa uchapishaji wa Mti ufuatao."
-msgstr[1] "Bofya 'Endelea' ili kuondoa uchapishaji wa Miti ifuatayo."
-
-#: tree.php
 msgid "Cut"
 msgstr "Kata"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Futa Mti"
-msgstr[1] "Futa Miti"
 
 #: tree.php
 msgid "Edit"
@@ -16506,16 +16460,8 @@ msgid "Edit Tree"
 msgstr "Hariri Mti"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Imehaririwa Na"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Rithi"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Ilihaririwa Mwisho"
 
 #: tree.php
 msgid "Natural"
@@ -16526,27 +16472,8 @@ msgid "New Node"
 msgstr "Nodi Mpya"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Hakuna Miti Iliyopatikana"
-
-#: tree.php
 msgid "Paste"
 msgstr "Bandika"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Chapisha"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Chapisha Mti"
-msgstr[1] "Chapisha Miti"
-
-#: tree.php
-msgid "Published"
-msgstr "Imechapishwa"
 
 #: tree.php
 msgid "Rename"
@@ -16555,50 +16482,6 @@ msgstr "Badilisha Jina"
 #: tree.php
 msgid "Site Name"
 msgstr "Jina la Eneo"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Panga Miti kwa Kupanda"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Panga Miti kwa Kushuka"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Tarehe ambayo Mti huu ulihaririwa mara ya mwisho."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID ya ndani ya hifadhidata kwa Mti huu.  Inafaa unapofanya otomatiki au utatuzi wa hitilafu."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Mtumiaji wa mwisho kurekebisha Mti huu."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Jina ambalo Mti huu utatambuliwa kwalo."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Mwandishi asilia wa Mti huu."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Jumla ya idadi ya Matawi katika Mti huu."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Jumla ya idadi ya Matawi ya Maeneo katika Mti huu."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Jumla ya idadi ya Vifaa binafsi katika Mti huu."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Jumla ya idadi ya Grafu binafsi katika Mti huu."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16614,10 +16497,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Ili Kuhariri mti huu, ni lazima kwanza uufunge kwa kubonyeza kitufe cha Hariri Mti."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Ili kubadilisha mpangilio wa miti, panga kwanza kwa safuwima hii, bonyeza mishale ya juu au chini mara tu itakapoonekana."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Ili kuhariri mti, ni lazima kwanza uufungue kisha uufunge kama wewe mwenyewe"
 
@@ -16625,7 +16504,7 @@ msgstr "Ili kuhariri mti, ni lazima kwanza uufungue kisha uufunge kama wewe mwen
 msgid "Tree Items"
 msgstr "Vipengee vya Mti"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "Jina la Mti"
 
@@ -16633,36 +16512,6 @@ msgstr "Jina la Mti"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Miti [hariri: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Fungua"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Acha Kuchapisha"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Fungua Mti"
-msgstr[1] "Fungua Miti"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Ondoa Uchapishaji wa Mti"
-msgstr[1] "Ondoa Uchapishaji wa Miti"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Miti Isiyochapishwa haiwezi kutazamwa kutoka kichupo cha Grafu"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Huna ruhusa ya kurekebisha mti huu."
 
 #: tree.php
 msgctxt "ordering of tree items"

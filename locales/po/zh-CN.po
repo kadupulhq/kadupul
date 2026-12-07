@@ -132,8 +132,8 @@ msgstr "与聚合关联"
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php host_templates.php
 #: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "取消"
 
@@ -142,8 +142,8 @@ msgstr "取消"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "清除"
 
@@ -151,8 +151,8 @@ msgstr "清除"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "清除过滤器"
 
@@ -191,8 +191,8 @@ msgstr "点击 '继续',在树形分支下放置下面的聚合图形."
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: automation_networks.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "继续"
 
@@ -214,8 +214,8 @@ msgstr "从聚合创建新聚合"
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "默认"
 
@@ -253,8 +253,7 @@ msgstr "解除与聚合的关联"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -280,8 +279,7 @@ msgstr "隐藏项目详情"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -321,7 +319,7 @@ msgstr "新建聚合"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "否"
@@ -413,8 +411,8 @@ msgstr "搜索"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "设置/刷新过滤器"
 
@@ -483,7 +481,7 @@ msgstr "打开图形调试模式"
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "是"
 
@@ -2084,12 +2082,10 @@ msgid "Mapping ID"
 msgstr "映射ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "下移"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "上移"
 
@@ -2115,7 +2111,7 @@ msgstr "无图形模板定义."
 msgid "No Suggested Values Found"
 msgstr "未找到建议的值"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "命令"
 
@@ -5481,7 +5477,7 @@ msgstr "树规则项目"
 msgid "Tree Rules"
 msgstr "树规则"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "树"
 
@@ -6574,7 +6570,7 @@ msgstr "图例位置 (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "线宽(十进制)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "锁定"
 
@@ -12262,7 +12258,7 @@ msgstr "未找到报告"
 msgid "Output Formatting"
 msgstr "输出格式"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "所有者"
 
@@ -15856,7 +15852,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS 名称"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "删除"
@@ -16392,16 +16388,8 @@ msgid "Unmet: %d"
 msgstr "未满足：%d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "树必须被锁定才能被编辑."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "添加根分支"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "添加树"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16424,37 +16412,8 @@ msgid "Branch Sorting"
 msgstr "分支排序"
 
 #: tree.php
-msgid "Branches"
-msgstr "分支"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "点击 '继续' 删除下面的树."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "点击 '继续' 发布以下树."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "点击“继续”以解锁以下树。"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "点击 '继续' 以取消发布以下树."
-
-#: tree.php
 msgid "Cut"
 msgstr "剪切"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "删除树"
 
 #: tree.php
 msgid "Edit"
@@ -16465,16 +16424,8 @@ msgid "Edit Tree"
 msgstr "编辑树"
 
 #: tree.php
-msgid "Edited By"
-msgstr "编辑者"
-
-#: tree.php
 msgid "Inherit"
 msgstr "继承"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "最后编辑"
 
 #: tree.php
 msgid "Natural"
@@ -16485,26 +16436,8 @@ msgid "New Node"
 msgstr "新节点"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "未找到树"
-
-#: tree.php
 msgid "Paste"
 msgstr "粘贴"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "发布"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "发布树"
-
-#: tree.php
-msgid "Published"
-msgstr "发布"
 
 #: tree.php
 msgid "Rename"
@@ -16513,50 +16446,6 @@ msgstr "重命名"
 #: tree.php
 msgid "Site Name"
 msgstr "站点名称"
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr "升序排序树"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "降序排序树"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "这棵树上次编辑的日期."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "此树的内部数据库ID. 执行自动化或调试时很有用."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "最后一个修改了这棵树的用户."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "这棵树将被称为的名字."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "这个树的原始作者."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "这棵树的分支总数."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "此树中的 '站点分支' 总数."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "此树中单个设备的总数."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "此树中单个图的总数."
 
 #: tree.php
 msgid "This Tree form has expired. Open the tree again and use its current form."
@@ -16572,10 +16461,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "要编辑这个树,您必须先按下编辑树按钮来锁定它."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "要改变树的顺序,首先按这个列排序,一旦出现就按向上或向下的箭头."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "要编辑树,您必须先解锁,然后为自己将其锁定"
 
@@ -16583,7 +16468,7 @@ msgstr "要编辑树,您必须先解锁,然后为自己将其锁定"
 msgid "Tree Items"
 msgstr "树项目"
 
-#: tree.php user_admin.php user_group_admin.php
+#: user_admin.php user_group_admin.php
 msgid "Tree Name"
 msgstr "树名"
 
@@ -16591,34 +16476,6 @@ msgstr "树名"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "树 [编辑: %s]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "解锁"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "未发布"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "解锁树"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "取消发布树"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "未发布的树无法从图形选项卡查看"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "您无权修改此树。"
 
 #: tree.php
 msgctxt "ordering of tree items"
