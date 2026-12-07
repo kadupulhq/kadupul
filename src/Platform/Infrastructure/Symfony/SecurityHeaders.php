@@ -13,6 +13,12 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 final class SecurityHeaders implements EventSubscriberInterface
 {
+    /**
+     * Same-origin frame documents. Each sets a sandboxed policy that allows
+     * no script, and only a same-origin page may frame it.
+     */
+    private const SANDBOXED_FRAMES = ['reporting_report_preview' => true];
+
     public static function getSubscribedEvents(): array
     {
         return [KernelEvents::RESPONSE => 'onResponse'];
@@ -21,10 +27,14 @@ final class SecurityHeaders implements EventSubscriberInterface
     public function onResponse(ResponseEvent $event): void
     {
         $headers = $event->getResponse()->headers;
+        $route = $event->getRequest()->attributes->get('_route');
+        $frame = is_string($route) && isset(self::SANDBOXED_FRAMES[$route]) && $event->getResponse()->isSuccessful()
+            && str_contains((string) $headers->get('Content-Security-Policy'), 'sandbox');
         $headers->set('X-Content-Type-Options', 'nosniff');
-        $headers->set('X-Frame-Options', 'DENY');
+        $headers->set('X-Frame-Options', $frame ? 'SAMEORIGIN' : 'DENY');
         $headers->set('Referrer-Policy', 'same-origin');
-        if ($event->getRequest()->attributes->get('_route') !== 'platform_installer' || !$headers->has('Content-Security-Policy')) {
+        // A sandboxed frame keeps its route's own policy.
+        if (!$frame && ($route !== 'platform_installer' || !$headers->has('Content-Security-Policy'))) {
             $headers->set('Content-Security-Policy', "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
         }
         if ($event->getResponse() instanceof ConsoleHomeResponse && $event->getResponse()->compatibilityPolicies !== []) {

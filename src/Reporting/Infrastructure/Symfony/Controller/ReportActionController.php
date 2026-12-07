@@ -50,7 +50,11 @@ final readonly class ReportActionController
             }
             /** @var array{selection: string, name_format?: string} $data */
             $data = $form->getData();
-            $ids = $gate->manageable(array_values(array_unique(array_map(static fn(string $id): int => (int) $id, explode(',', $data['selection'])))));
+            $selected = explode(',', $data['selection']);
+            if (count($selected) > self::MAX_SELECTION) {
+                return $gate->refuse(400, 'Invalid report selection.');
+            }
+            $ids = $gate->manageable(array_values(array_unique(array_map(static fn(string $id): int => (int) $id, $selected))));
             if ($ids === []) {
                 return $gate->refuse(403, 'Access denied.');
             }

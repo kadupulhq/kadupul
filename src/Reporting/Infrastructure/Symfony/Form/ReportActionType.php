@@ -25,7 +25,7 @@ final class ReportActionType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('selection', HiddenType::class, ['constraints' => [new Assert\NotBlank(), new Assert\Regex('/\A[1-9][0-9]{0,9}(,[1-9][0-9]{0,9}){0,999}\z/')]]);
+        $builder->add('selection', HiddenType::class, ['constraints' => [new Assert\NotBlank(), new Assert\Length(max: 10999), new Assert\Regex('/\A[1-9][0-9]{0,9}(?:,[1-9][0-9]{0,9})*+\z/')]]);
         if ($options['duplicate'] === true) {
             $builder->add('name_format', TextType::class, ['label' => 'Name Format:', 'required' => false, 'empty_data' => '', 'trim' => false, 'attr' => ['maxlength' => 255, 'size' => 30], 'constraints' => [new Assert\Length(max: 255)]]);
         }
