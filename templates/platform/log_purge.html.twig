@@ -1,0 +1,21 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'logs' %}
+{% block title %}{{ 'Purge'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main class="logPurge">
+    <h1>{{ 'Purge'|trans }}</h1>
+    <p>{{ "Click 'Continue' to purge the Log File."|trans }}</p>
+    <p><strong>{{ 'File'|trans }}:</strong> {{ filename }}</p>
+    <p>{{ 'Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog.'|trans }}</p>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed purge route. #}
+    <form method="post" action="{{ path('platform_log_purge') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('platform_log_purge') }}">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route. #}
+        <a href="{{ path('platform_logs') }}">{{ 'Cancel'|trans }}</a>
+        <button type="submit" title="{{ 'Purge Log'|trans }}">{{ 'Continue'|trans }}</button>
+    </form>
+</main>
+{% endblock %}

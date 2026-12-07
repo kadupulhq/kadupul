@@ -1,0 +1,24 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'navigation' %}
+{% block title %}{{ page.link.title }} · Kadupul{% endblock %}
+{% block head %}
+    {{ parent() }}
+    {% if page.link.refresh > 0 %}<meta http-equiv="refresh" content="{{ page.link.refresh }}">{% endif %}
+{% endblock %}
+{% block body %}
+<main class="externalLink externalLink{{ page.link.style|lower|capitalize }}">
+    <h1>{{ page.link.title }}</h1>
+    {% if page.kind == 'frame' %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- ViewExternalLink admits only http, https, ftp and ftps URLs that pass FILTER_VALIDATE_URL; Twig escapes the attribute and the frame is sandboxed. #}
+        <iframe id="content" src="{{ page.link.contentfile }}" title="{{ page.link.title }}" sandbox="allow-scripts allow-popups allow-forms"></iframe>
+    {% elseif page.kind == 'blocked' %}
+        <p role="alert">{{ "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!"|trans({'%id%': page.link.id, '%title%': page.link.title}) }}</p>
+    {% elseif page.kind == 'content' %}
+        <div id="content">{{ content }}</div>
+    {% else %}
+        <div id="content"><h2>{{ "The file '%file%' does not exist!!"|trans({'%file%': page.link.contentfile}) }}</h2></div>
+    {% endif %}
+</main>
+{% endblock %}
