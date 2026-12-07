@@ -14,8 +14,8 @@
 
 /*
  * Every anonymous visitor shares the guest account, so the guest may not open
- * Edit Profile. Signed-in users keep the guest page exemption auth_profile.php
- * has always had, with or without the profile realm.
+ * Edit Profile. A guest page still needs its realm, for the guest and for a
+ * signed-in user alike.
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/AuthEntryProbe.php';
@@ -61,18 +61,16 @@ test('a signed-in user with the profile realm still opens the profile', function
 		->and($result['page_continued'])->toBeTrue();
 });
 
-test('a signed-in user without the profile realm opens the profile as in 1.2.31', function () {
-	/* auth_profile.php is a guest page, so a signed-in user skips the realm check */
+test('a signed-in user without the profile realm is refused the profile', function () {
 	$result = cacti_test_run_auth_entry_probe(guest_profile_request('auth_profile.php', array('sess_user_id' => '42')));
 
 	expect($result['session']['sess_user_id'] ?? null)->toBe('42')
-		->and($result['events'])->not->toContain('error_page')
-		->and($result['events'])->not->toContain('login_page')
-		->and($result['page_continued'])->toBeTrue();
+		->and($result['events'])->toContain('error_page')
+		->and($result['page_continued'])->toBeFalse();
 });
 
 test('an anonymous visitor still views other guest pages as the guest', function () {
-	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php'));
+	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php', array(), array(array(3, 7))));
 
 	expect($result['session']['sess_user_id'] ?? null)->toBe('3')
 		->and($result['events'])->not->toContain('error_page')
@@ -80,8 +78,30 @@ test('an anonymous visitor still views other guest pages as the guest', function
 });
 
 test('a guest session still views other guest pages', function () {
-	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php', array('sess_user_id' => '3')));
+	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php', array('sess_user_id' => '3'), array(array(3, 7))));
 
 	expect($result['session']['sess_user_id'] ?? null)->toBe('3')
+		->and($result['page_continued'])->toBeTrue();
+});
+
+test('an anonymous visitor is refused a guest page the guest account lacks the realm for', function () {
+	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php'));
+
+	expect($result['events'])->toContain('error_page')
+		->and($result['page_continued'])->toBeFalse();
+});
+
+test('a signed-in user is refused a guest page without its realm', function () {
+	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php', array('sess_user_id' => '42'), array(array(3, 7))));
+
+	expect($result['session']['sess_user_id'] ?? null)->toBe('42')
+		->and($result['events'])->toContain('error_page')
+		->and($result['page_continued'])->toBeFalse();
+});
+
+test('a signed-in user with the realm still opens the guest page', function () {
+	$result = cacti_test_run_auth_entry_probe(guest_profile_request('graph_view.php', array('sess_user_id' => '42'), array(array(42, 7))));
+
+	expect($result['events'])->not->toContain('error_page')
 		->and($result['page_continued'])->toBeTrue();
 });

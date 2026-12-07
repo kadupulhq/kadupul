@@ -81,16 +81,20 @@ test('the first Web Basic request is denied where the second request is denied',
 	expect($first)->toBe($second);
 });
 
-test('a guest page stays open to a Web Basic user without its realm on every request', function () {
-	list($first, $second) = web_basic_first_and_second('alice', 'graph_view.php');
+test('a guest page needs its realm for a Web Basic user on every request', function () {
+	list($denied_first, $denied_second)   = web_basic_first_and_second('alice', 'graph_view.php');
+	list($allowed_first, $allowed_second) = web_basic_first_and_second('alice', 'graph_view.php', array(array(42, 7)));
 
-	expect($first)->toBe($second)
-		->and($first['continued'])->toBeTrue()
-		->and($first['user'])->toBe('42');
+	expect($denied_first)->toBe($denied_second)
+		->and($denied_first['denied'])->toBeTrue()
+		->and($denied_first['continued'])->toBeFalse()
+		->and($allowed_first)->toBe($allowed_second)
+		->and($allowed_first['continued'])->toBeTrue()
+		->and($allowed_first['user'])->toBe('42');
 });
 
 test('a Web Basic sign-in as the guest account ends as its second request does', function () {
-	list($guest_first, $guest_second) = web_basic_first_and_second('guest', 'graph_view.php');
+	list($guest_first, $guest_second) = web_basic_first_and_second('guest', 'graph_view.php', array(array(3, 7)));
 	list($other_first, $other_second) = web_basic_first_and_second('guest', 'user_admin.php', array(array(3, 1)));
 
 	expect($guest_first)->toBe($guest_second)
