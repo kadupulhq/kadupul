@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Catalan Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Catalan\n"
@@ -313,9 +313,9 @@ msgstr "Gràfics coincidents"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cerca"
 
@@ -331,9 +331,8 @@ msgstr "Gràfics"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Per defecte"
 
@@ -354,9 +353,9 @@ msgstr "Vés"
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Defineix/actualitza els filtres"
 
@@ -373,9 +372,9 @@ msgstr "Neteja"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Neteja els filtres"
 
@@ -430,15 +429,15 @@ msgstr "Gràfics agregats"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Plantilla"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Qualsevol"
 
@@ -448,8 +447,8 @@ msgstr "Qualsevol"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Cap"
 
@@ -2956,7 +2955,7 @@ msgstr "Camps del gràfic"
 msgid "Graph Item Fields"
 msgstr "Camps de l'element del gràfic"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Accés al gràfic denegat"
 
@@ -3980,7 +3979,7 @@ msgstr "%d hores"
 msgid "%d Day"
 msgstr "%d dia"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d setmana"
@@ -4028,22 +4027,22 @@ msgstr "%d hora"
 msgid "%d Days"
 msgstr "%d dies"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d setmanes"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mes"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mesos"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d any"
@@ -5471,7 +5470,7 @@ msgstr "Camps d'entrada de dades"
 msgid "(Remove Item)"
 msgstr "(Elimina l'element)"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Netejador d'RRD"
 
@@ -15372,101 +15371,20 @@ msgstr "L'última vegada que aquest recol·lector de dades es va sincronitzar co
 msgid "No Data Collectors Found"
 msgstr "No s'ha trobat cap recol·lector de dades"
 
-#: rrdcleaner.php tree.php
+#: tree.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Suprimeix"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arxiva"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "La neteja automàtica local d'RRD no està disponible a Windows. Atureu tots els escriptors RRD abans de la neteja manual."
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Fitxers RRD"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Nom del fitxer RRD"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Nom del DS"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID del DS"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID de plantilla"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Última modificació"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Mida [KB]"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Suprimit"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Cap fitxer RRD no utilitzat"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Mida total [MB]:"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Última exploració:"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Temps des de l'actualització"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
+#: user_domains.php user_group_admin.php
 msgctxt "filter: use"
 msgid "Go"
 msgstr "Vés-hi"
 
-#: rrdcleaner.php user_group_admin.php
+#: user_group_admin.php
 msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Esborra"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Torna a explorar"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Suprimeix-ho tot"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Suprimeix tots els RRDfile desconeguts"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arxiva-ho tot"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arxiva tots els RRDfile desconeguts"
 
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
@@ -15524,15 +15442,6 @@ msgstr "Envia un correu de prova"
 #: settings.php
 msgid "Test Email Results"
 msgstr "Resultats del correu de prova"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: el mètode de Spike Kill «%s» no és vàlid"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill no està permès"
 
 #: templates_export.php
 msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"

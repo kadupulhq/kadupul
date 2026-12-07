@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Yoruba Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Yoruba\n"
@@ -212,9 +212,8 @@ msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ìpilẹ̀ṣẹ̀"
 
@@ -402,9 +401,9 @@ msgstr "Padà"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Wá"
 
@@ -432,7 +431,7 @@ msgstr "Ìwọ̀n"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Àdàkọ"
@@ -3200,7 +3199,7 @@ msgstr "Àtẹ àwòrán [ṣàtúnṣe: %s]"
 msgid "Graph [new]"
 msgstr "Àtẹ àwòrán [tuntun]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "A kọ àǹfààní àtẹ àwòrán"
 
@@ -3695,12 +3694,12 @@ msgstr "Mẹ́gábáìtì %d"
 msgid "%d Min"
 msgstr "Ìṣẹ́jú %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "Oṣù %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "Oṣù %d"
@@ -3710,17 +3709,17 @@ msgstr "Oṣù %d"
 msgid "%d Threads"
 msgstr "Àwọn okùn ìṣiṣẹ́ %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "Ọ̀sẹ̀ %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "Ọ̀sẹ̀ %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "Ọdún %d"
@@ -5096,7 +5095,7 @@ msgstr "Tí Ó Jẹmọ́ Atẹ̀wé"
 msgid "RRD Check"
 msgstr "Àyẹ̀wò RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Olùfọ RRD"
 
@@ -15825,102 +15824,6 @@ msgstr "O ti lo orúkọ agbàlejò dátàbéèsì yìí '%s' tẹ́lẹ̀. Jọ
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "O ti lo orúkọ agbàlejò yìí '%s' tẹ́lẹ̀. Jọ̀wọ́ tẹ orúkọ agbàlejò tí kì í ṣe ẹ̀dà."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Fi sí Àkójọ ìpamọ́ pípẹ́"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Fi Gbogbo Rẹ̀ sí Àkójọ ìpamọ́ pípẹ́"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Fi Gbogbo Àwọn RRDfiles Àìmọ̀ sí Àkójọ ìpamọ́ pípẹ́"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Ìmúkúrò RRD ìbílẹ̀ aládàáṣe kò sí lórí Windows. Dá gbogbo àwọn òǹkọ̀wé RRD dúró kí o tó ṣe ìmúkúrò ọwọ́."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Nu kúrò"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Orúkọ DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Pa rẹ́"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Pa Gbogbo Rẹ̀ Rẹ́"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Pa Gbogbo Àwọn RRDfiles Àìmọ̀ Rẹ́"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Ti Pa Rẹ́"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Lọ"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Àtúnṣe Ìkẹyìn"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Àyẹ̀wò Ìkẹyìn:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Kò sí àwọn Fáìlì RRD tí a kò lò"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Orúkọ Fáìlì RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Àwọn Fáìlì RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Àwọn RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Tún ṣe àyẹ̀wò"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Ìwọ̀n [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID Àdàkọ"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Àkókò Láti Ìgbà Ìmúdọ̀tun"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Àpapọ̀ Ìwọ̀n [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Lẹ́yìn tí o bá yí Àwòṣe Àṣẹ Àwòrán ìtọ́ka padà, o gbọ́dọ̀ ṣàyẹ̀wò àṣẹ Àwòrán ìtọ́ka Tó Munádóko ti Àwọn Olùlò àti Àwọn Ẹgbẹ́ Olùlò rẹ láti rí i dájú pé o ṣì ní ìdarí tó péye lórí Àwọn Àwòrán ìtọ́ka rẹ. ÀKÍYÈSÍ: Tí o bá fẹ́ dín gbogbo Àwòrán ìtọ́ka kù ní Àwòṣe Àṣẹ Àwòrán ìtọ́ka ti Ẹ̀rọ tàbí Àdàkọ Àwòrán ìtọ́ka, Ìlànà Àwòrán ìtọ́ka ìpilẹ̀ṣẹ̀ gbọ́dọ̀ wà ní 'Deny'."
@@ -16194,15 +16097,6 @@ msgstr "àpẹẹrẹ -77.0374678"
 msgid "example 38.889488"
 msgstr "àpẹẹrẹ 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "PÀTÀKÌ: A Kò Gba Pípa Spike Láàyè"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "PÀTÀKÌ: Ọ̀nà Pípa Spike '%s' Kò Tọ́"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Olùṣàkóso Kadupul rẹ ti fi dandan gbé àwọn ọ̀rọ̀ aṣínà dídíjú fún ìwọlé, ọ̀rọ̀ aṣínà Kadupul rẹ lọ́wọ́lọ́wọ́ kò sì bá àwọn ohun pàtàkì tuntun mu. Nítorí náà, o gbọ́dọ̀ yí ọ̀rọ̀ aṣínà rẹ padà báyìí."
@@ -16449,6 +16343,11 @@ msgstr[0] "Tẹ 'Tẹ̀síwájú' láti dá títẹ Igi tó tẹ̀lé e jáde d�
 #: tree.php
 msgid "Cut"
 msgstr "Gé"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Pa rẹ́"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17112,6 +17011,11 @@ msgstr "Tẹ orúkọ tó nítumọ̀ fún agbègbè yìí. Èyí yóò jẹ́ o
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Ààyè tí yóò rọ́pò ímeèlì tí a mú láti inú LDAP. (lórí Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Lọ"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Tí a bá ṣàmì sí àpótí àyẹ̀wò yìí, àwọn olùmúlò yóò lè wọlé nípa lílo agbègbè yìí."
@@ -17179,6 +17083,11 @@ msgstr "Gbà Àwọn Olùlò Ẹgbẹ́ yìí Láàyè láti pa àwọn Ètò Ol
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Nu kúrò"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Nu kúrò"
 
@@ -18252,5 +18161,3 @@ msgstr "Àwọn VDEF [tuntun]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "A kò lè Pa àwọn VDEF tó wà ní lílò Rẹ́. Wà ní lílò túmọ̀ sí pé Gíráfù tàbí Àdàkọ Gíráfù kan ń tọ́ka sí i."
-
-

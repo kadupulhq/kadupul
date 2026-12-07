@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Georgian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Georgian\n"
@@ -313,9 +313,9 @@ msgstr "შესაბამისი გრაფიკები"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ძებნა"
 
@@ -331,9 +331,8 @@ msgstr "გრაფიკები"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
@@ -354,9 +353,9 @@ msgstr "გადასვლა"
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
@@ -373,9 +372,9 @@ msgstr "გასუფთავება"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ფილტრების გასუფთავება"
 
@@ -430,15 +429,15 @@ msgstr "აგრეგატული გრაფიკები"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "შაბლონი"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "ნებისმიერი"
 
@@ -448,8 +447,8 @@ msgstr "ნებისმიერი"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "არცერთი"
 
@@ -2956,7 +2955,7 @@ msgstr "გრაფიკის ველები"
 msgid "Graph Item Fields"
 msgstr "გრაფიკის ელემენტის ველები"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "გრაფიკზე წვდომა უარყოფილია"
 
@@ -3980,7 +3979,7 @@ msgstr "%d საათი"
 msgid "%d Day"
 msgstr "%d დღე"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d კვირა"
@@ -4028,22 +4027,22 @@ msgstr "%d საათი"
 msgid "%d Days"
 msgstr "%d დღე"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d კვირა"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d თვე"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d თვე"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d წელი"
@@ -5471,7 +5470,7 @@ msgstr "მონაცემთა შეყვანის ველები"
 msgid "(Remove Item)"
 msgstr "(ელემენტის ამოღება)"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD გამწმენდი"
 
@@ -15372,101 +15371,20 @@ msgstr "ბოლო დრო, როცა ამ მონაცემთა 
 msgid "No Data Collectors Found"
 msgstr "მონაცემთა შემგროვებლები ვერ მოიძებნა"
 
-#: rrdcleaner.php tree.php
+#: tree.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "წაშლა"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "დაარქივება"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "RRD-ის ავტომატური ლოკალური გასუფთავება Windows-ზე მიუწვდომელია. ხელით გასუფთავებამდე გააჩერეთ RRD-ის ყველა ჩამწერი."
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD ფაილები"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD ფაილის სახელი"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS-ის სახელი"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS-ის ID"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "შაბლონის ID"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "ბოლო ცვლილება"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "ზომა [KB]"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "წაშლილია"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "გამოუყენებელი RRD ფაილები არ არის"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "მთლიანი ზომა [MB]:"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "ბოლო სკანირება:"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "განახლებიდან გასული დრო"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile-ები"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
+#: user_domains.php user_group_admin.php
 msgctxt "filter: use"
 msgid "Go"
 msgstr "გადასვლა"
 
-#: rrdcleaner.php user_group_admin.php
+#: user_group_admin.php
 msgctxt "filter: reset"
 msgid "Clear"
 msgstr "გასუფთავება"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "ხელახალი სკანირება"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "ყველას წაშლა"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "ყველა უცნობი RRDfile-ის წაშლა"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "ყველას დაარქივება"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "ყველა უცნობი RRDfile-ის დაარქივება"
 
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
@@ -15524,15 +15442,6 @@ msgstr "სატესტო ელფოსტის გაგზავნა"
 #: settings.php
 msgid "Test Email Results"
 msgstr "სატესტო ელფოსტის შედეგები"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "კრიტიკული: ნახტომების ამოღების მეთოდი '%s' არასწორია"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "კრიტიკული: ნახტომების ამოღება დაუშვებელია"
 
 #: templates_export.php
 msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"

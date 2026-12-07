@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -212,9 +212,8 @@ msgstr "అగ్రిగేట్‌ల నుండి కొత్త అగ
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "డిఫాల్ట్"
 
@@ -402,9 +401,9 @@ msgstr "తిరిగి వెళ్లు"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "శోధించు"
 
@@ -432,7 +431,7 @@ msgstr "పరిమాణం"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "టెంప్లేట్"
@@ -3221,7 +3220,7 @@ msgstr "గ్రాఫ్ [సవరించు: %s]"
 msgid "Graph [new]"
 msgstr "గ్రాఫ్ [కొత్తది]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "గ్రాఫ్ యాక్సెస్ నిరాకరించబడింది"
 
@@ -3716,12 +3715,12 @@ msgstr "%d మెగాబైట్లు"
 msgid "%d Min"
 msgstr "%d నిమి"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d నెల"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d నెలలు"
@@ -3731,17 +3730,17 @@ msgstr "%d నెలలు"
 msgid "%d Threads"
 msgstr "%d థ్రెడ్‌లు"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d వారం"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d వారాలు"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d సంవత్సరం"
@@ -5117,7 +5116,7 @@ msgstr "ప్రింటర్ సంబంధితమైనవి"
 msgid "RRD Check"
 msgstr "RRD తనిఖీ"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD క్లీనర్"
 
@@ -15858,102 +15857,6 @@ msgstr "మీరు ఇప్పటికే ఈ డేటాబేస్ హ�
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "మీరు ఇప్పటికే ఈ హోస్ట్ పేరు '%s' ను ఉపయోగించారు. దయచేసి నకిలీ కాని హోస్ట్ పేరును నమోదు చేయండి."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "ఆర్కైవ్"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "అన్నింటినీ ఆర్కైవ్ చేయి"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "అన్ని తెలియని RRDfileలను ఆర్కైవ్ చేయి"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows లో స్వయంచాలక స్థానిక RRD శుభ్రపరచడం అందుబాటులో లేదు. మాన్యువల్ శుభ్రపరచడానికి ముందు అన్ని RRD రైటర్లను ఆపండి."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "తుడిచివేయి"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS పేరు"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "తొలగించు"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "అన్నింటినీ తొలగించు"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "అన్ని తెలియని RRDfileలను తొలగించు"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "తొలగించబడింది"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "వెళ్ళు"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "చివరిగా మార్చినది"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "చివరి స్కాన్:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "ఉపయోగించని RRD ఫైల్‌లు లేవు"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD ఫైల్ పేరు"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD ఫైల్‌లు"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "మళ్లీ స్కాన్ చేయి"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "పరిమాణం [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "టెంప్లేట్ ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "నవీకరణ తర్వాత సమయం"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "మొత్తం పరిమాణం [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "మీరు గ్రాఫ్ అనుమతి మోడల్‌ను మార్చిన తర్వాత, మీకు ఇప్పటికీ మీ గ్రాఫ్‌లపై తగినంత నియంత్రణ ఉందని నిర్ధారించుకోవడానికి మీ యూజర్లు మరియు యూజర్ సమూహాల ప్రభావవంతమైన గ్రాఫ్ అనుమతులను ఆడిట్ చేయాలి. గమనిక: మీరు పరికరం లేదా గ్రాఫ్ టెంప్లేట్ గ్రాఫ్ అనుమతి మోడల్ వద్ద అన్ని గ్రాఫ్‌లను పరిమితం చేయాలనుకుంటే, డిఫాల్ట్ గ్రాఫ్ విధానం 'Deny' కు సెట్ చేయబడాలి."
@@ -16231,15 +16134,6 @@ msgstr "ఉదాహరణ -77.0374678"
 msgid "example 38.889488"
 msgstr "ఉదాహరణ 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "తీవ్రమైన లోపం: స్పైక్ కిల్ అనుమతించబడదు"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "తీవ్రమైన లోపం: స్పైక్ కిల్ పద్ధతి '%s' చెల్లదు"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "మీ Kadupul అడ్మినిస్ట్రేటర్ లాగిన్ల కోసం సంక్లిష్ట పాస్‌వర్డ్‌లను బలవంతం చేసారు మరియు మీ ప్రస్తుత Kadupul పాస్‌వర్డ్ కొత్త అవసరాలకు సరిపోలడం లేదు. కాబట్టి, మీరు ఇప్పుడు మీ పాస్‌వర్డ్‌ను తప్పనిసరిగా మార్చాలి."
@@ -16490,6 +16384,11 @@ msgstr[1] "కింది ట్రీల ప్రచురణను రద్
 #: tree.php
 msgid "Cut"
 msgstr "కట్ చేయి"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "తొలగించు"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "ఈ డొమైన్ కోసం అర్థవంతమైన ప�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAP నుండి తీసుకున్న ఇమెయిల్‌ను భర్తీ చేసే ఫీల్డ్. (windows లో: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "వెళ్ళు"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "ఈ చెక్‌బాక్స్ తనిఖీ చేయబడితే, యూజర్లు ఈ డొమైన్‌ను ఉపయోగించి లాగిన్ చేయగలుగుతారు."
@@ -17229,6 +17133,11 @@ msgstr "కస్టమ్ యూజర్ సెట్టింగ్‌లన�
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "తుడిచివేయి"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "తుడిచివేయి"
 
@@ -18314,5 +18223,3 @@ msgstr "VDEFలు [కొత్తది]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ఉపయోగంలో ఉన్న VDEFలను తొలగించలేరు. ఉపయోగంలో ఉండటం అంటే గ్రాఫ్ లేదా గ్రాఫ్ టెంప్లేట్ ద్వారా సూచించబడటం."
-
-

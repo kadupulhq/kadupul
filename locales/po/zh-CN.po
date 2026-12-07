@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Chinese Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2024-06-23 04:09+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -213,9 +213,8 @@ msgstr "从聚合创建新聚合"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "默认"
 
@@ -403,9 +402,9 @@ msgstr "返回"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "搜索"
 
@@ -433,7 +432,7 @@ msgstr "大小"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "模板"
@@ -3201,7 +3200,7 @@ msgstr "图形 [编辑: %s]"
 msgid "Graph [new]"
 msgstr "图形[新建]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "图形访问被拒绝"
 
@@ -3696,12 +3695,12 @@ msgstr "%d Megabyte"
 msgid "%d Min"
 msgstr "%d 分钟"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d 月"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d 月"
@@ -3711,17 +3710,17 @@ msgstr "%d 月"
 msgid "%d Threads"
 msgstr "%d 线程"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d 周"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d 周"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d 年"
@@ -5097,7 +5096,7 @@ msgstr "打印机相关"
 msgid "RRD Check"
 msgstr "运行检查"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD 清除器"
 
@@ -15826,102 +15825,6 @@ msgstr "您已经使用了此数据库主机名“%s”。请输入一个不重�
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "您已经使用了此主机名“%s”。请输入一个不重复的主机名。"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "归档"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "归档所有"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "存档所有未知的RRD 文件"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows 上不支持自动本地 RRD 清理。手动清理前请停止所有 RRD 写入进程。"
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "清除"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS 名称"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "删除"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "删除所有"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "删除所有未知的RRD 文件"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "已删除"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Go"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "上一次更改"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "上次扫描:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "没有未使用的RRD 文件"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD 文件名"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD 文件"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRD 文件"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "重新扫描"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "大小[KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "模板ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "自更新以来的时间"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "总大小[MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "更改 Graph 权限模型后，应审核用户和用户组有效 Graph 权限，以确保您仍能充分控制 Graph。 注意：如果要限制设备或图形模板图形权限模型中的所有图形，则应将默认图形策略设置为“拒绝”。"
@@ -16195,15 +16098,6 @@ msgstr "例如-77.0374678"
 msgid "example 38.889488"
 msgstr "例如38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: 不允许尖峰消除"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: 尖峰消除方法 '%s' 无效"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "您的Kadupul管理员已强制使用复杂的密码登录，而您当前的Kadupul密码不符合新要求。因此，您必须立即更改密码。"
@@ -16450,6 +16344,11 @@ msgstr[0] "点击 '继续' 以取消发布以下树."
 #: tree.php
 msgid "Cut"
 msgstr "剪切"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "删除"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17113,6 +17012,11 @@ msgstr "为此域输入一个有意义的名称. 这将是在登录时出现在�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "将替换从LDAP获取的电子邮件的字段。（在windows上：邮件） "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Go"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "如果选中此复选框,用户将能够使用此域进行登录."
@@ -17180,6 +17084,11 @@ msgstr "允许此用户组用户使用自定义的用户设置"
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "清除"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "清除"
 
@@ -18253,5 +18162,3 @@ msgstr "VDEFs[新建]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "正在由图形或图形模板引用的VDEF 不能被删除."
-
-

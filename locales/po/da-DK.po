@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Danish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Danish\n"
@@ -313,9 +313,9 @@ msgstr "Matchende grafer"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Søg"
 
@@ -331,9 +331,8 @@ msgstr "Grafer"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Standard"
 
@@ -354,9 +353,9 @@ msgstr "Gå"
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Indstil/opdater filtre"
 
@@ -373,9 +372,9 @@ msgstr "Ryd"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Ryd filtre"
 
@@ -430,15 +429,15 @@ msgstr "Aggregatgrafer"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Skabelon"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Alle"
 
@@ -448,8 +447,8 @@ msgstr "Alle"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Ingen"
 
@@ -2956,7 +2955,7 @@ msgstr "Graffelter"
 msgid "Graph Item Fields"
 msgstr "Grafelementfelter"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Adgang til graf nægtet"
 
@@ -3980,7 +3979,7 @@ msgstr "%d timer"
 msgid "%d Day"
 msgstr "%d dag"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d uge"
@@ -4028,22 +4027,22 @@ msgstr "%d time"
 msgid "%d Days"
 msgstr "%d dage"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d uger"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d måned"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d måneder"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d år"
@@ -5471,7 +5470,7 @@ msgstr "Datainputfelter"
 msgid "(Remove Item)"
 msgstr "(Fjern element)"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD-oprydning"
 
@@ -15372,101 +15371,20 @@ msgstr "Seneste gang denne dataindsamler blev fuldt synkroniseret med det primæ
 msgid "No Data Collectors Found"
 msgstr "Der blev ikke fundet nogen dataindsamlere"
 
-#: rrdcleaner.php tree.php
+#: tree.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Slet"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arkivér"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automatisk lokal RRD-oprydning er ikke tilgængelig på Windows. Stop alle RRD-skrivere før manuel oprydning."
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD-filer"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD-filnavn"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS-navn"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS-id"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Skabelon-id"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Senest ændret"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Størrelse [KB]"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Slettet"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Ingen ubrugte RRD-filer"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Samlet størrelse [MB]:"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Seneste scanning:"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Tid siden opdatering"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
+#: user_domains.php user_group_admin.php
 msgctxt "filter: use"
 msgid "Go"
 msgstr "Gå"
 
-#: rrdcleaner.php user_group_admin.php
+#: user_group_admin.php
 msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Ryd"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Scan igen"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Slet alle"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Slet alle ukendte RRDfiles"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arkivér alle"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arkivér alle ukendte RRDfiles"
 
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
@@ -15524,15 +15442,6 @@ msgstr "Send en test-e-mail"
 #: settings.php
 msgid "Test Email Results"
 msgstr "Resultater af test-e-mail"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Spike Kill-metoden '%s' er ugyldig"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill er ikke tilladt"
 
 #: templates_export.php
 msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"

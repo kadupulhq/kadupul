@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul 1\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2025-12-23 22:54+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -210,9 +210,8 @@ msgstr "Crear nuevo Agregado desde Agregados"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Predeterminado"
 
@@ -400,9 +399,9 @@ msgstr "Regresar"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Buscar"
 
@@ -430,7 +429,7 @@ msgstr "Tamaño"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Plantilla"
@@ -3221,7 +3220,7 @@ msgstr "Gráfico [editar: %s]"
 msgid "Graph [new]"
 msgstr "Gráfico [nuevo]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Acceso al gráfico denegado"
 
@@ -3716,12 +3715,12 @@ msgstr "%d Megabytes"
 msgid "%d Min"
 msgstr "Min %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Mes"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Meses"
@@ -3731,17 +3730,17 @@ msgstr "%d Meses"
 msgid "%d Threads"
 msgstr "%d procesos simultáneos"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d semana"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d semanas"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Año"
@@ -5117,7 +5116,7 @@ msgstr "Relacionado con impresoras"
 msgid "RRD Check"
 msgstr "Ejecutar comprobación"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Limpiador RRD"
 
@@ -15860,102 +15859,6 @@ msgstr "Ya ha utilizado este nombre de host de base de datos '%s'. Introduzca un
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Ya usó este nombre de host '%s'. Ingrese un nombre de host no duplicado."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Archivar"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Archivar todo"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Archivar todos los archivos RRD desconocidos"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "La limpieza automática local de RRD no está disponible en Windows. Detenga todos los procesos que escriben RRD antes de realizar la limpieza manual."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Restablecer"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID de DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Nombre de DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Eliminar"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Eliminar todo"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Eliminar todos los archivos RRD desconocidos"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Eliminado"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Ir"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Ultima modificación"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Ultimo escaneo:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "No hay archivos RRD sin usar"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Nombre de archivo RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Archivos RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Archivos RRD"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Re-escanear"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Tamaño [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID de Plantilla"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Tiempo desde actualización"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Tamaño Total [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Después de cambiar el Modelo de Permisos de Gráficos, debe auditar su permiso de Gráficos Efectivos de Usuarios y Grupos de Usuarios para asegurarse de que todavía tiene el control adecuado de sus Gráficos.  NOTA: Si desea restringir todos los Gráficos en el Modelo de Permisos de Gráficos de Dispositivos o Plantillas de Gráficos, la Política de Gráficos predeterminada debe establecerse en 'Denegar'."
@@ -16233,15 +16136,6 @@ msgstr "ejemplo -77.0374678"
 msgid "example 38.889488"
 msgstr "ejemplo 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: eliminación de pico no permitida"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: método de eliminación de picos '%s' es inválido"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Su administrador de Kadupul ha forzado contraseñas complejas para los inicios de sesión y su contraseña actual de Kadupul no coincide con los nuevos requisitos. Por lo tanto, debe cambiar su contraseña ahora."
@@ -16492,6 +16386,11 @@ msgstr[1] "Haga click en 'Continuar' para quitar publicación de los siguientes 
 #: tree.php
 msgid "Cut"
 msgstr "Cortar"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Eliminar"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17164,6 +17063,11 @@ msgstr "Ingrese un nombre significativo para este Dominio. Este será el nombre 
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Campo que reemplazará el correo obtenido de LDAP. (en Windows: correo) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Ir"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Si esta casilla esta activada, los usuarios podrán iniciar sesión usando este dominio."
@@ -17231,6 +17135,11 @@ msgstr "Permite usuarios de este grupo mantener configuraciones personalizadas"
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Restablecer"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Restablecer"
 
@@ -18316,5 +18225,3 @@ msgstr "VDEFs [nuevo]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs que estan en uso no pueden ser borrados. En uso es definido como siendo referenciado por un gráfico or una Plantilla de gráficos."
-
-

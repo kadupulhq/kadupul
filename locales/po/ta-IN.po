@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Tamil Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Tamil\n"
@@ -212,9 +212,8 @@ msgstr "ஒருங்கிணைப்புகளிலிருந்து
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
@@ -402,9 +401,9 @@ msgstr "திரும்பு"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "தேடு"
 
@@ -432,7 +431,7 @@ msgstr "அளவு"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "வார்ப்புரு"
@@ -3221,7 +3220,7 @@ msgstr "வரைபடம் [திருத்து: %s]"
 msgid "Graph [new]"
 msgstr "வரைபடம் [புதியது]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "வரைபட அணுகல் மறுக்கப்பட்டது"
 
@@ -3716,12 +3715,12 @@ msgstr "%d மெகாபைட்டுகள்"
 msgid "%d Min"
 msgstr "%d நிமி"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d மாதம்"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d மாதங்கள்"
@@ -3731,17 +3730,17 @@ msgstr "%d மாதங்கள்"
 msgid "%d Threads"
 msgstr "%d இழைகள்"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d வாரம்"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d வாரங்கள்"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d ஆண்டு"
@@ -5117,7 +5116,7 @@ msgstr "அச்சுப்பொறி தொடர்பானவை"
 msgid "RRD Check"
 msgstr "RRD சரிபார்ப்பு"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD தூய்மையாக்கி"
 
@@ -15858,102 +15857,6 @@ msgstr "நீங்கள் ஏற்கனவே இந்தத் தரவ
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "நீங்கள் ஏற்கனவே இந்தப் புரவலன் பெயர் '%s'-ஐப் பயன்படுத்தியுள்ளீர்கள். நகல் இல்லாத புரவலன் பெயரை உள்ளிடவும்."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "காப்பகப்படுத்து"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "அனைத்தையும் காப்பகப்படுத்து"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "அறியப்படாத அனைத்து RRDfiles ஐயும் காப்பகப்படுத்து"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows இல் தானியங்கி உள்ளூர் RRD சுத்தம் கிடைக்காது. கைமுறையாகச் சுத்தம் செய்வதற்கு முன் அனைத்து RRD எழுதுநர்களையும் நிறுத்தவும்."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "அழி"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS பெயர்"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "நீக்கு"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "அனைத்தையும் நீக்கு"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "அறியப்படாத அனைத்து RRDfiles ஐயும் நீக்கு"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "நீக்கப்பட்டது"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "செல்"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "கடைசியாக மாற்றியது"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "கடைசி ஸ்கேன்:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "பயன்படுத்தப்படாத RRD கோப்புகள் இல்லை"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD கோப்புப் பெயர்"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD கோப்புகள்"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "மீண்டும் ஸ்கேன் செய்"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "அளவு [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "வார்ப்புரு ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "புதுப்பித்தலுக்குப் பின்னான நேரம்"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "மொத்த அளவு [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "நீங்கள் வரைபட அனுமதி மாதிரியை மாற்றிய பிறகு, உங்கள் வரைபடங்களின் மீது இன்னும் போதுமான கட்டுப்பாடு உள்ளதா என்பதை உறுதிப்படுத்த உங்கள் பயனர்கள் மற்றும் பயனர் குழுக்களின் செயல்முறை வரைபட அனுமதியைத் தணிக்கை செய்ய வேண்டும். குறிப்பு: சாதனம் அல்லது வரைபட வார்ப்புரு வரைபட அனுமதி மாதிரியில் அனைத்து வரைபடங்களையும் கட்டுப்படுத்த விரும்பினால், இயல்புநிலை வரைபடக் கொள்கை 'Deny' என அமைக்கப்பட வேண்டும்."
@@ -16231,15 +16134,6 @@ msgstr "எடுத்துக்காட்டு -77.0374678"
 msgid "example 38.889488"
 msgstr "எடுத்துக்காட்டு 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill அனுமதிக்கப்படவில்லை"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Spike Kill முறை '%s' தவறானது"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "உங்கள் Kadupul நிர்வாகி உள்நுழைவுகளுக்குச் சிக்கலான கடவுச்சொற்களைக் கட்டாயப்படுத்தியுள்ளார் மற்றும் உங்கள் தற்போதைய Kadupul கடவுச்சொல் புதிய தேவைகளுடன் பொருந்தவில்லை. எனவே, நீங்கள் இப்போது உங்கள் கடவுச்சொல்லை மாற்ற வேண்டும்."
@@ -16490,6 +16384,11 @@ msgstr[1] "பின்வரும் மரங்களின் வெளி�
 #: tree.php
 msgid "Cut"
 msgstr "வெட்டு"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "நீக்கு"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "இந்த டொமைனுக்கு அர்த்தமுள�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAP இலிருந்து எடுக்கப்பட்ட மின்னஞ்சலை மாற்றும் புலம். (windows இல்: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "செல்"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "இந்தத் தேர்வுப்பெட்டி தேர்வுசெய்யப்பட்டிருந்தால், பயனர்கள் இந்த டொமைனைப் பயன்படுத்தி உள்நுழைய முடியும்."
@@ -17229,6 +17133,11 @@ msgstr "தனிப்பயன் பயனர் அமைப்புகள�
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "அழி"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "அழி"
 
@@ -18314,5 +18223,3 @@ msgstr "VDEF-கள் [புதியது]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "பயன்பாட்டில் உள்ள VDEF-களை நீக்க முடியாது. பயன்பாட்டில் என்பது ஒரு வரைபடம் அல்லது வரைபட வார்ப்புருவால் குறிப்பிடப்படுவது என வரையறுக்கப்படுகிறது."
-
-

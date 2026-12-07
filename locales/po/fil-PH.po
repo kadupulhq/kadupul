@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Filipino Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Filipino\n"
@@ -313,9 +313,9 @@ msgstr "Mga Katugmang Graph"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Maghanap"
 
@@ -331,9 +331,8 @@ msgstr "Mga Graph"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Karaniwan"
 
@@ -354,9 +353,9 @@ msgstr "Pumunta"
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
@@ -373,9 +372,9 @@ msgstr "I-clear"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "I-clear ang mga Filter"
 
@@ -430,15 +429,15 @@ msgstr "Mga Aggregate Graph"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Template"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Alinman"
 
@@ -448,8 +447,8 @@ msgstr "Alinman"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Wala"
 
@@ -2956,7 +2955,7 @@ msgstr "Mga Field ng Graph"
 msgid "Graph Item Fields"
 msgstr "Mga Field ng Graph Item"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Tinanggihan ang access sa Graph"
 
@@ -3980,7 +3979,7 @@ msgstr "%d Oras"
 msgid "%d Day"
 msgstr "%d Araw"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Linggo"
@@ -4028,22 +4027,22 @@ msgstr "%d Oras"
 msgid "%d Days"
 msgstr "%d Araw"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d Linggo"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Buwan"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Buwan"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Taon"
@@ -5471,7 +5470,7 @@ msgstr "Mga Data Input Field"
 msgid "(Remove Item)"
 msgstr "(Alisin ang Item)"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD Cleaner"
 
@@ -15372,101 +15371,20 @@ msgstr "Ang huling pagkakataong ganap na na-sync ang Data Collector na ito sa pa
 msgid "No Data Collectors Found"
 msgstr "Walang Nahanap na Data Collector"
 
-#: rrdcleaner.php tree.php
+#: tree.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Burahin"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "I-archive"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Hindi available sa Windows ang awtomatikong local na paglilinis ng RRD. Ihinto ang lahat ng RRD writer bago ang manwal na paglilinis."
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Mga RRD File"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Pangalan ng RRD File"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Pangalan ng DS"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID ng Template"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Huling Binago"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Laki [KB]"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Nabura"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Walang hindi nagagamit na RRD File"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Kabuuang Laki [MB]:"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Huling Scan:"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Oras Mula sa Huling Update"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Mga RRDfile"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
+#: user_domains.php user_group_admin.php
 msgctxt "filter: use"
 msgid "Go"
 msgstr "Pumunta"
 
-#: rrdcleaner.php user_group_admin.php
+#: user_group_admin.php
 msgctxt "filter: reset"
 msgid "Clear"
 msgstr "I-clear"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "I-rescan"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Burahin Lahat"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Burahin ang Lahat ng Hindi Kilalang RRDfile"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "I-archive Lahat"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "I-archive ang Lahat ng Hindi Kilalang RRDfile"
 
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
@@ -15524,15 +15442,6 @@ msgstr "Magpadala ng Test Email"
 #: settings.php
 msgid "Test Email Results"
 msgstr "Mga Resulta ng Test Email"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Di-wasto ang Spike Kill method na '%s'"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Hindi Pinapayagan ang Spike Kill"
 
 #: templates_export.php
 msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"

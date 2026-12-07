@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -212,9 +212,8 @@ msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ค่าเริ่มต้น"
 
@@ -402,9 +401,9 @@ msgstr "ย้อนกลับ"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ค้นหา"
 
@@ -432,7 +431,7 @@ msgstr "ขนาด"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "เทมเพลต"
@@ -3200,7 +3199,7 @@ msgstr "กราฟ [แก้ไข: %s]"
 msgid "Graph [new]"
 msgstr "กราฟ [ใหม่]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "ปฏิเสธการเข้าถึงกราฟ"
 
@@ -3695,12 +3694,12 @@ msgstr "%d เมกะไบต์"
 msgid "%d Min"
 msgstr "%d นาที"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d เดือน"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d เดือน"
@@ -3710,17 +3709,17 @@ msgstr "%d เดือน"
 msgid "%d Threads"
 msgstr "%d เธรด"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d สัปดาห์"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d สัปดาห์"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d ปี"
@@ -5096,7 +5095,7 @@ msgstr "เกี่ยวกับเครื่องพิมพ์"
 msgid "RRD Check"
 msgstr "ตรวจสอบ RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "ตัวล้างไฟล์ RRD"
 
@@ -15825,102 +15824,6 @@ msgstr "คุณได้ใช้ชื่อโฮสต์ฐานข้อ
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "คุณได้ใช้ชื่อโฮสต์ '%s' นี้แล้ว โปรดป้อนชื่อโฮสต์ที่ไม่ซ้ำกัน"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "จัดเก็บถาวร (Archive)"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "จัดเก็บถาวรทั้งหมด"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "จัดเก็บถาวร RRDfiles ที่ไม่รู้จักทั้งหมด"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "การล้างข้อมูล RRD ในเครื่องอัตโนมัติไม่สามารถใช้งานได้บน Windows โปรดหยุดตัวเขียน RRD ทั้งหมดก่อนทำการล้างข้อมูลด้วยตนเอง"
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "ล้าง"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "รหัส DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "ชื่อ DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "ลบ"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "ลบทั้งหมด"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "ลบ RRDfiles ที่ไม่รู้จักทั้งหมด"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "ลบแล้ว"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "ไป"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "แก้ไขล่าสุดเมื่อ"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "สแกนครั้งล่าสุด:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "ไม่มีไฟล์ RRD ที่ไม่ได้ใช้งาน"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "ชื่อไฟล์ RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "ไฟล์ RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "ไฟล์ RRD"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "สแกนใหม่"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "ขนาด [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "รหัสเทมเพลต"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "เวลาตั้งแต่การอัปเดต"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "ขนาดรวม [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "หลังจากที่คุณเปลี่ยนรูปแบบสิทธิ์ของกราฟ (Graph Permission Model) คุณควรตรวจสอบสิทธิ์กราฟที่มีผลของผู้ใช้และกลุ่มผู้ใช้เพื่อให้แน่ใจว่าคุณยังคงควบคุมกราฟได้อย่างเหมาะสม หมายเหตุ: หากคุณต้องการจำกัดกราฟทั้งหมดที่ระดับรูปแบบสิทธิ์ของอุปกรณ์หรือ Graph Template ควรตั้งค่านโยบายกราฟเริ่มต้นเป็น 'Deny'"
@@ -16194,15 +16097,6 @@ msgstr "ตัวอย่าง -77.0374678"
 msgid "example 38.889488"
 msgstr "ตัวอย่าง 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "ร้ายแรง (FATAL): ไม่อนุญาตให้ใช้ Spike Kill"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "ร้ายแรง (FATAL): วิธี Spike Kill '%s' ไม่ถูกต้อง"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "ผู้ดูแลระบบ Kadupul ของคุณได้บังคับใช้รหัสผ่านที่ซับซ้อนสำหรับการเข้าสู่ระบบ และรหัสผ่าน Kadupul ปัจจุบันของคุณไม่ตรงตามข้อกำหนดใหม่ ดังนั้น คุณต้องเปลี่ยนรหัสผ่านของคุณตอนนี้"
@@ -16449,6 +16343,11 @@ msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อ�
 #: tree.php
 msgid "Cut"
 msgstr "ตัด"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "ลบ"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17112,6 +17011,11 @@ msgstr "ป้อนชื่อที่มีความหมายสำห
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "ฟิลด์ที่จะใช้แทนที่อีเมลซึ่งดึงมาจาก LDAP (บน Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "ไป"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "หากเลือกช่องทำเครื่องหมายนี้ ผู้ใช้จะสามารถเข้าสู่ระบบโดยใช้โดเมนนี้ได้"
@@ -17179,6 +17083,11 @@ msgstr "อนุญาตให้ผู้ใช้ในกลุ่มนี
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "ล้าง"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "ล้าง"
 
@@ -18252,4 +18161,3 @@ msgstr "VDEF [ใหม่]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ไม่สามารถลบ VDEF ที่กำลังใช้งานอยู่ได้ 'กำลังใช้งานอยู่' หมายถึงถูกอ้างอิงโดยกราฟหรือเทมเพลตกราฟ"
-

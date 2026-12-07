@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hausa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hausa\n"
@@ -212,9 +212,8 @@ msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Na Asali"
 
@@ -402,9 +401,9 @@ msgstr "Koma"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Bincika"
 
@@ -432,7 +431,7 @@ msgstr "Girma"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Samfuri"
@@ -3221,7 +3220,7 @@ msgstr "Jadawali [gyara: %s]"
 msgid "Graph [new]"
 msgstr "Jadawali [sabo]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "An hana shiga jadawali"
 
@@ -3716,12 +3715,12 @@ msgstr "Megabytes %d"
 msgid "%d Min"
 msgstr "Minti %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "Wata %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "Watanni %d"
@@ -3731,17 +3730,17 @@ msgstr "Watanni %d"
 msgid "%d Threads"
 msgstr "Zarukan aiki %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "Mako %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "Makonni %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "Shekara %d"
@@ -5117,7 +5116,7 @@ msgstr "Mai Alaƙa da Na'urar Bugawa"
 msgid "RRD Check"
 msgstr "Binciken RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Mai Share RRD"
 
@@ -15858,102 +15857,6 @@ msgstr "Ka riga ka yi amfani da wannan sunan uwar garke na rumbun bayanai '%s'. 
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Ka riga ka yi amfani da wannan sunan uwar garke '%s'.  Da fatan za a shigar da sunan uwar garke wanda ba na kwafi ba."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Ajiyar Tarihi"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Ajiye Duka a Tarihi"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Ajiye Duk RRDfiles Da Ba A Sani Ba a Tarihi"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Tsaftacewar RRD ta gida ta atomatik ba ta samuwa a Windows. Dakatar da duk masu rubuta RRD kafin tsaftacewa da hannu."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Share"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID na DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Sunan DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Goge"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Goge Duka"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Goge Duk RRDfiles Da Ba A Sani Ba"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "An Goge"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Je"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Sauyawa ta Ƙarshe"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Bincike na Ƙarshe:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Babu Fayilolin RRD da Ba a Yi Amfani da Su Ba"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Sunan Fayil ɗin RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Fayilolin RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Sake Bincika"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Girma [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Lambar Samfuri"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Lokaci Tun Sabuntawa"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Jimillar Girma [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Bayan ka canza Samfurin Iznin Jadawali ya kamata ka binciki Iznin Jadawali Mai Tasiri na Masu Amfani da Ƙungiyoyin Masu Amfani don tabbatar da cewa har yanzu kana da isasshen iko a kan Jadawalanka. LURA: Idan kana son hana duk Jadawalai a Samfurin Iznin Na'ura ko Samfurin Jadawali, ya kamata a saita Tsarin Jadawali na asali zuwa 'Hana'."
@@ -16231,15 +16134,6 @@ msgstr "misali -77.0374678"
 msgid "example 38.889488"
 msgstr "misali 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "MAI TSANANI: Ba A Bada Damar Spike Kill Ba"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "MAI TSANANI: Hanyar Spike Kill '%s' Ba Daidai Ba Ce"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Mai gudanar da Kadupul naka ya tilasta kalmomin sirri masu sarƙaƙiya don shiga kuma kalmar sirrinka ta Kadupul ta yanzu ba ta dace da sabbin buƙatun ba.  Saboda haka, dole ne ka sauya kalmar sirrinka yanzu."
@@ -16490,6 +16384,11 @@ msgstr[1] "Danna 'Ci gaba' don soke wallafa Bishiyoyi masu zuwa."
 #: tree.php
 msgid "Cut"
 msgstr "Yanke"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Goge"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "Shigar da suna mai ma'ana don wannan yankin. Wannan zai zama sunan da za
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Fagen da zai maye gurbin imel ɗin da aka ɗauko daga LDAP. (a kan windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Je"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Idan an duba wannan akwatin zaɓi, masu amfani za su iya shiga ta amfani da wannan yankin."
@@ -17229,6 +17133,11 @@ msgstr "Bada Damar Masu Amfani na wannan Ƙungiya su riƙe Saitunan Mai Amfani n
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Share"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Share"
 
@@ -18314,5 +18223,3 @@ msgstr "VDEFs [sabo]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Ba za a iya Share VDEFs da ake amfani da su ba. Ana nufin amfani da su lokacin da Jadawali ko Samfurin Jadawali ya yi nuni zuwa gare su."
-
-

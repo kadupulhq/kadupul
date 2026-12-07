@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malagasy Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malagasy\n"
@@ -212,9 +212,8 @@ msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Voafaritra mialoha"
 
@@ -402,9 +401,9 @@ msgstr "Miverena"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Fikarohana"
 
@@ -432,7 +431,7 @@ msgstr "Habe"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Lasitra"
@@ -3221,7 +3220,7 @@ msgstr "Kisary [fanovana: %s]"
 msgid "Graph [new]"
 msgstr "Kisary [vaovao]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Voarara ny fidirana amin'ny kisary"
 
@@ -3716,12 +3715,12 @@ msgstr "%d Megabytes"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Volana"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Volana"
@@ -3731,17 +3730,17 @@ msgstr "%d Volana"
 msgid "%d Threads"
 msgstr "%d Thread"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Herinandro"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d Herinandro"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d taona"
@@ -5117,7 +5116,7 @@ msgstr "Mifandraika amin'ny mpanonta printy"
 msgid "RRD Check"
 msgstr "Fanamarinana RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Mpanadio RRD"
 
@@ -15858,102 +15857,6 @@ msgstr "Efa nampiasainao ity anarana mpampiantrano angon-drakitra '%s' ity. Ampi
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Efa nampiasainao ity anarana mpampiantrano '%s' ity. Ampidiro azafady ny anarana mpampiantrano tsy miverimberina."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Ataovy anaty tahiry"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Ataovy anaty tahiry daholo"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Ataovy anaty tahiry daholo ny rakitra RRD tsy fantatra"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Tsy misy ny fanadiovana RRD an-toerana ho azy amin'ny Windows. Atsaharo daholo ireo mpanoratra RRD alohan'ny fanadiovana ataon-tanana."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Diovy"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Anaran'ny DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Fafao"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Fafao daholo"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Fafao daholo ny rakitra RRD tsy fantatra"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Voafafa"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Alefaso"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Novaina farany"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Fitiliana farany:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Tsy misy rakitra RRD tsy ampiasaina"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Anaran'ny rakitra RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Rakitra RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Rakitra RRD"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Tilio indray"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Habe [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID môdely"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Fotoana hatramin'ny fanavaozana"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Habe manontolo [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Rehefa manova ny môdely alalana amin'ny kisary ianao dia tokony hanamarina ny alalana tena izy ananan'ny Mpampiasa sy ny Vondrona mpampiasa amin'ny kisary mba hahazoana antoka fa mbola voafehinao tsara ny kisarinao. FANAMARIHANA: Raha te hameritra ny kisary rehetra ianao amin'ny môdely alalana kisary araka ny Fitaovana na araka ny Môdely kisary, ny fitsipika kisary fototra dia tokony hapetraka ho 'Mandà'."
@@ -16231,15 +16134,6 @@ msgstr "ohatra -77.0374678"
 msgid "example 38.889488"
 msgstr "ohatra 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "LOZA: Tsy azo atao ny Spike Kill"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "LOZA: Tsy manan-kery ny fomba Spike Kill '%s'"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Nanery ny fampiasana tenimiafina sarotra ho an'ny fidirana ny mpitantana Kadupul anao ary tsy mahafeno ireo fepetra vaovao ny tenimiafina Kadupul ampiasainao ankehitriny. Noho izany, tsy maintsy manova ny tenimiafinao ianao izao."
@@ -16490,6 +16384,11 @@ msgstr[1] "Tsindrio ny 'Tohizo' mba hanesorana ny famoahana ireto Hazo manaraka 
 #: tree.php
 msgid "Cut"
 msgstr "Hetezo"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Fafao"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "Ampidiro anarana mazava ho an'ity sehatra ity. Io no anarana hiseho ao a
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Saha hanolo ny mailaka nalaina avy amin'ny LDAP. (ao amin'ny Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Alefaso"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Raha voamarika ity boaty ity dia afaka miditra amin'ny alalan'ity sehatra ity ny mpampiasa."
@@ -17229,6 +17133,11 @@ msgstr "Avelao ny mpampiasa ao amin'ity vondrona ity hitazona fikirana manokana 
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Diovy"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Diovy"
 
@@ -18314,5 +18223,3 @@ msgstr "Ireo VDEF [vaovao]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Tsy azo fafana ny VDEF izay mbola ampiasaina. Ny hoe ampiasaina dia midika fa tondroin'ny Kisary na ny Lasitra Kisary iray."
-
-

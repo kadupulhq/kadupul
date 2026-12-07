@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -313,9 +313,9 @@ msgstr "Atitinkantys grafikai"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ieškoti"
 
@@ -331,9 +331,8 @@ msgstr "Grafikai"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Numatytasis"
 
@@ -354,9 +353,9 @@ msgstr "Eiti"
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -373,9 +372,9 @@ msgstr "Išvalyti"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
@@ -430,15 +429,15 @@ msgstr "Agregato grafikai"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Šablonas"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Bet koks"
 
@@ -448,8 +447,8 @@ msgstr "Bet koks"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Nėra"
 
@@ -2973,7 +2972,7 @@ msgstr "Grafiko laukai"
 msgid "Graph Item Fields"
 msgstr "Grafiko elemento laukai"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Prieiga prie grafiko uždrausta"
 
@@ -3997,7 +3996,7 @@ msgstr "%d val"
 msgid "%d Day"
 msgstr "%d diena"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d savaitė"
@@ -4045,22 +4044,22 @@ msgstr "%d valanda"
 msgid "%d Days"
 msgstr "%d d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d sav"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mėnuo"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mėn"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d metai"
@@ -5488,7 +5487,7 @@ msgstr "Duomenų įvesties laukai"
 msgid "(Remove Item)"
 msgstr "(Pašalinti elementą)"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD valiklis"
 
@@ -15401,101 +15400,20 @@ msgstr "Paskutinį kartą, kai šis duomenų rinkiklis buvo visiškai sinchroniz
 msgid "No Data Collectors Found"
 msgstr "Duomenų rinkiklių nerasta"
 
-#: rrdcleaner.php tree.php
+#: tree.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Ištrinti"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Archyvuoti"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automatinis vietinis RRD valymas Windows sistemoje nepasiekiamas. Prieš valydami rankiniu būdu sustabdykite visus RRD rašytojus."
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD failai"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD failo pavadinimas"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS pavadinimas"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Šablono ID"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Paskutinį kartą pakeista"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Dydis [KB]"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Ištrinta"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Nėra nenaudojamų RRD failų"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Bendras dydis [MB]:"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Paskutinis nuskaitymas:"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Laikas nuo atnaujinimo"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile failai"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
+#: user_domains.php user_group_admin.php
 msgctxt "filter: use"
 msgid "Go"
 msgstr "Eiti"
 
-#: rrdcleaner.php user_group_admin.php
+#: user_group_admin.php
 msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Išvalyti"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Nuskaityti iš naujo"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Ištrinti visus"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Ištrinti visus nežinomus RRDfile"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Archyvuoti visus"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Archyvuoti visus nežinomus RRDfile"
 
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
@@ -15553,15 +15471,6 @@ msgstr "Siųsti bandomąjį el. laišką"
 #: settings.php
 msgid "Test Email Results"
 msgstr "Bandomojo el. laiško rezultatai"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: šuolių naikinimo metodas „%s“ neteisingas"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: šuolių naikinimas neleidžiamas"
 
 #: templates_export.php
 msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"

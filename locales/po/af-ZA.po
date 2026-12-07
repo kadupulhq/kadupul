@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Afrikaans Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Afrikaans\n"
@@ -212,9 +212,8 @@ msgstr "Skep nuwe aggregaat vanaf aggregate"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Verstek"
 
@@ -402,9 +401,9 @@ msgstr "Keer terug"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Soek"
 
@@ -432,7 +431,7 @@ msgstr "Grootte"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Sjabloon"
@@ -3221,7 +3220,7 @@ msgstr "Grafiek [wysig: %s]"
 msgid "Graph [new]"
 msgstr "Grafiek [nuut]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Grafiektoegang geweier"
 
@@ -3716,12 +3715,12 @@ msgstr "%d megagrepe"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d maand"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d maande"
@@ -3731,17 +3730,17 @@ msgstr "%d maande"
 msgid "%d Threads"
 msgstr "%d drade"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d week"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d weke"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d jaar"
@@ -5117,7 +5116,7 @@ msgstr "Drukkerverwant"
 msgid "RRD Check"
 msgstr "RRD-kontrole"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD-skoonmaker"
 
@@ -15858,102 +15857,6 @@ msgstr "Jy het reeds hierdie databasisgasheernaam '%s' gebruik.  Voer asseblief 
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Jy het reeds hierdie gasheernaam '%s' gebruik.  Voer asseblief 'n nie-duplikaat gasheernaam in."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Argiveer"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Argiveer alles"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Argiveer alle onbekende RRD-lêers"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Outomatiese plaaslike RRD-opruiming is nie op Windows beskikbaar nie. Stop alle RRD-skrywers voor handmatige opruiming."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Maak skoon"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS-ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS-naam"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Skrap"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Skrap alles"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Skrap alle onbekende RRD-lêers"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Geskrap"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Gaan"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Laas verander"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Laaste skandering:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Geen ongebruikte RRD-lêers"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD-lêernaam"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD-lêers"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Herskandeer"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Grootte [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Sjabloon-ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Tyd sedert bywerking"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Totale grootte [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Nadat jy die grafiektoestemmingsmodel verander het, moet jy jou gebruikers en gebruikersgroepe se effektiewe grafiektoestemmings oudit om te verseker dat jy steeds voldoende beheer oor jou grafieke het. NOTA: As jy alle grafieke op die Toestel- of Grafieksjabloon-grafiektoestemmingsmodel wil beperk, moet die verstekgrafiekbeleid op 'Weier' gestel word."
@@ -16231,15 +16134,6 @@ msgstr "voorbeeld -77.0374678"
 msgid "example 38.889488"
 msgstr "voorbeeld 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAAL: Piekverwydering nie toegelaat nie"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAAL: Piekverwyderingsmetode '%s' is ongeldig"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Jou Kadupul-administrateur het komplekse wagwoorde vir aanmeldings afgedwing en jou huidige Kadupul-wagwoord voldoen nie aan die nuwe vereistes nie.  Daarom moet jy nou jou wagwoord verander."
@@ -16490,6 +16384,11 @@ msgstr[1] "Klik op 'Gaan voort' om die publikasie van die volgende bome op te he
 #: tree.php
 msgid "Cut"
 msgstr "Knip"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Skrap"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "Voer 'n betekenisvolle naam vir hierdie domein in. Dit sal die naam wees
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Veld wat die e-posadres uit LDAP sal vervang. (op Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Gaan"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "As hierdie merkblokkie gemerk is, sal gebruikers met hierdie domein kan aanmeld."
@@ -17229,6 +17133,11 @@ msgstr "Laat gebruikers van hierdie groep toe om pasgemaakte gebruikersinstellin
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Maak skoon"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Maak skoon"
 
@@ -18314,5 +18223,3 @@ msgstr "VDEFs [nuut]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs wat gebruik word, kan nie geskrap word nie. In gebruik word gedefinieer as verwys deur 'n Grafiek of 'n Grafieksjabloon."
-
-

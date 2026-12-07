@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Kinyarwanda Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Kinyarwanda\n"
@@ -212,9 +212,8 @@ msgstr "Kora Icyegeranyo Gishya uvanye mu Byegeranyo"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Mburabuzi"
 
@@ -402,9 +401,9 @@ msgstr "Subira inyuma"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Shakisha"
 
@@ -432,7 +431,7 @@ msgstr "Ingano"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Inyandikorugero"
@@ -3221,7 +3220,7 @@ msgstr "Igishushanyo [hindura: %s]"
 msgid "Graph [new]"
 msgstr "Igishushanyo [gishya]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Uburenganzira ku gishushanyo bwanzwe"
 
@@ -3716,12 +3715,12 @@ msgstr "Megabayiti %d"
 msgid "%d Min"
 msgstr "Iminota %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "Ukwezi %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "Amezi %d"
@@ -3731,17 +3730,17 @@ msgstr "Amezi %d"
 msgid "%d Threads"
 msgstr "Inzira z'imikorere %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "Icyumweru %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "Ibyumweru %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "Umwaka %d"
@@ -5117,7 +5116,7 @@ msgstr "Ibyerekeye imashini zicapa"
 msgid "RRD Check"
 msgstr "Igenzura rya RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Isuku rya RRD"
 
@@ -15858,102 +15857,6 @@ msgstr "Usanzwe wakoresheje iyi hostname y'ububiko bw'amakuru '%s'. Nyamuneka an
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Usanzwe wakoresheje iyi hostname '%s'. Nyamuneka andika hostname itisubiramo."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Shyingura"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Shyingura byose"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Shyingura dosiye za RRD zose zitazwi"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Gusukura RRD byikora ku makuru y'imbere ntibishoboka kuri Windows. Hagarika porogaramu zose zandika muri RRD mbere yo gusukura wenyine."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Hanagura"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID ya DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Izina rya DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Siba"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Siba byose"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Siba dosiye za RRD zose zitazwi"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Byasibwe"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Genda"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Igihe yahinduriwe bwa nyuma"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Isuzuma rya nyuma:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Nta dosiye za RRD zidakoreshwa zihari"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Izina rya dosiye ya RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Dosiye za RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Dosiye za RRD"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Ongera usuzume"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Ingano [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID y'inyandikorugero"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Igihe gishize habaye ivugurura"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Ingano yose [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Nyuma yo guhindura uburyo bw'uburenganzira ku bishushanyo, ugomba kugenzura uburenganzira nyakuri ku bishushanyo bw'abakoresha n'amatsinda y'abakoresha kugira ngo wizeze ko ugikomeje kugenzura neza ibishushanyo byawe.  ICYITONDERWA: Niba ushaka gufunga ibishushanyo byose mu buryo bw'uburenganzira bwa Igikoresho cyangwa Inyandikorugero y'igishushanyo, politiki mbanziriza y'igishushanyo igomba gushyirwa kuri 'Anga'."
@@ -16231,15 +16134,6 @@ msgstr "urugero -77.0374678"
 msgid "example 38.889488"
 msgstr "urugero 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "IKOSA RIKOMEYE: Spike Kill Ntiyemewe"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "IKOSA RIKOMEYE: Uburyo bwa Spike Kill '%s' ntibwemewe"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Umuyobozi wa Kadupul yategetse ikoreshwa ry'amagambobanga akomeye mu kwinjira kandi ijambobanga ryawe rya Kadupul rikoreshwa ubu ntirihuye n'ibisabwa bishya. Kubw'ibyo, ugomba guhindura ijambobanga ryawe ubu."
@@ -16490,6 +16384,11 @@ msgstr[1] "Kanda kuri 'Komeza' kugira ngo uhagarike itangazwa ry'ibi biti bikuri
 #: tree.php
 msgid "Cut"
 msgstr "Kata"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Siba"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "Andika izina risobanutse ry'iyi domene. Iri ni ryo zina rizagaragara mu 
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Umwanya uzasimbura imeyili yakuwe muri LDAP. (kuri Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Genda"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Niba aka gasanduku gashyizwemo akamenyetso, abakoresha bazashobora kwinjira bakoresheje iyi domene."
@@ -17229,6 +17133,11 @@ msgstr "Emerera Abakoresha b'iri Tsinda kugumana Igenamiterere ry'Umukoresha bih
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Hanagura"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Hanagura"
 
@@ -18314,5 +18223,3 @@ msgstr "Za VDEF [nshya]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Za VDEF zirimo gukoreshwa ntizishobora gusibwa. Gukoreshwa bisobanura ko zishingiweho n'Igishushanyo cyangwa Inyandikorugero y'igishushanyo."
-
-

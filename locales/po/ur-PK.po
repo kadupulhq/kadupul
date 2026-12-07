@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Urdu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:48-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Urdu\n"
@@ -212,9 +212,8 @@ msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "طے شدہ"
 
@@ -402,9 +401,9 @@ msgstr "واپس"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "تلاش کریں"
 
@@ -432,7 +431,7 @@ msgstr "سائز"
 
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "ٹیمپلیٹ"
@@ -3221,7 +3220,7 @@ msgstr "گراف [ترمیم: %s]"
 msgid "Graph [new]"
 msgstr "گراف [نیا]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "گراف تک رسائی مسترد کر دی گئی"
 
@@ -3716,12 +3715,12 @@ msgstr "%d میگا بائٹس"
 msgid "%d Min"
 msgstr "%d منٹ"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d مہینہ"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d مہینے"
@@ -3731,17 +3730,17 @@ msgstr "%d مہینے"
 msgid "%d Threads"
 msgstr "%d تھریڈز"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d ہفتہ"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d ہفتے"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d سال"
@@ -5117,7 +5116,7 @@ msgstr "پرنٹر سے متعلق"
 msgid "RRD Check"
 msgstr "RRD چیک"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD کلینر"
 
@@ -15858,102 +15857,6 @@ msgstr "آپ یہ ڈیٹابیس ہوسٹ نیم '%s' پہلے ہی استعما
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "آپ یہ ہوسٹ نیم '%s' پہلے ہی استعمال کر چکے ہیں۔ براہ کرم ایک غیر ڈپلیکیٹ ہوسٹ نیم درج کریں۔"
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "آرکائیو"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "سب آرکائیو کریں"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "تمام نامعلوم RRDfiles آرکائیو کریں"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows پر خودکار مقامی RRD صفائی دستیاب نہیں ہے۔ دستی صفائی سے پہلے تمام RRD رائیٹرز کو روک دیں۔"
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "صاف کریں"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS نام"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "حذف کریں"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "سب حذف کریں"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "تمام نامعلوم RRDfiles حذف کریں"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "حذف شدہ"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "جائیں"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "آخری تبدیلی"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "آخری اسکین:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "کوئی غیر استعمال شدہ RRD فائلیں نہیں"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD فائل کا نام"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD فائلیں"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "دوبارہ اسکین کریں"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "سائز [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ٹیمپلیٹ ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "اپ ڈیٹ کے بعد کا وقت"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "کل سائز [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "گراف اجازت ماڈل تبدیل کرنے کے بعد آپ کو اپنے صارفین اور صارف گروپس کی مؤثر گراف اجازتوں کا آڈٹ کرنا چاہیے تاکہ یہ یقینی بنایا جا سکے کہ آپ کے پاس اپنے گرافس پر اب بھی مناسب کنٹرول موجود ہے۔ نوٹ: اگر آپ ڈیوائس یا گراف ٹیمپلیٹ گراف اجازت ماڈل پر تمام گرافس کو محدود کرنا چاہتے ہیں، تو ڈیفالٹ گراف پالیسی 'Deny' پر سیٹ ہونی چاہیے۔"
@@ -16231,15 +16134,6 @@ msgstr "مثال -77.0374678"
 msgid "example 38.889488"
 msgstr "مثال 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "مہلک خرابی: اسپائک کِل کی اجازت نہیں ہے"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "مہلک خرابی: اسپائک کِل طریقہ '%s' غلط ہے"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "آپ کے Kadupul ایڈمنسٹریٹر نے لاگ ان کے لیے پیچیدہ پاس ورڈز لازمی قرار دیے ہیں اور آپ کا موجودہ Kadupul پاس ورڈ نئے تقاضوں سے مطابقت نہیں رکھتا۔ لہٰذا، آپ کو ابھی اپنا پاس ورڈ تبدیل کرنا ہوگا۔"
@@ -16490,6 +16384,11 @@ msgstr[1] "درج ذیل ٹریز کی اشاعت منسوخ کرنے کے لی�
 #: tree.php
 msgid "Cut"
 msgstr "کاٹیں"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "حذف کریں"
 
 #: tree.php
 msgid "Delete Tree"
@@ -17162,6 +17061,11 @@ msgstr "اس ڈومین کے لیے ایک بامعنی نام درج کریں۔
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "وہ فیلڈ جو LDAP سے لیے گئے ای میل کی جگہ لے گا۔ (Windows پر: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "جائیں"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "اگر یہ چیک باکس چیک ہو، تو صارفین اس ڈومین کا استعمال کرتے ہوئے لاگ ان کر سکیں گے۔"
@@ -17229,6 +17133,11 @@ msgstr "اس گروپ کے صارفین کو اپنی حسب ضرورت صارف
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "صاف کریں"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "صاف کریں"
 
@@ -18314,5 +18223,3 @@ msgstr "VDEFs [نیا]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "وہ VDEFs جو استعمال میں ہیں حذف نہیں کیے جا سکتے۔ استعمال میں ہونے کی تعریف کسی گراف یا Graph Template کے ذریعے حوالہ دیے جانے کے طور پر کی گئی ہے۔"
-
-
