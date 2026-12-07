@@ -1,0 +1,961 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Existing kadupul.dynamicSql findings (tools/phpstan/Rules/LiteralSqlRule.php).
+# This file may only shrink: tests/security/check_sql_baseline.py fails a
+# change that adds an entry or raises a count. Fix the call instead of adding it.
+parameters:
+	ignoreErrors:
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/AlertingRealmCheck.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/Alerting/Infrastructure/Dbal/AlertingRealmCheck.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentHistory.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentRepository.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Alerting/Infrastructure/Dbal/DbalIncidentStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleRepository.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleStateStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DbalRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Alerting/Infrastructure/Dbal/DsstatsBaselineSource.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationAdministrationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationRelationships.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalAutomationTemplateStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalDiscoveryNetworkStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalDiscoveryNetworkStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalDiscoveryNetworkStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalGraphRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalGraphRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalGraphRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalNetworkDeviceCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalSnmpOptionStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalSnmpOptionStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalSnmpOptionStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalSnmpOptionStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalSnmpOptionStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchFirstColumn\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Automation/Infrastructure/Persistence/DbalTreeRuleStore.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/DataInput/Infrastructure/Legacy/LegacyDataInputAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/DataInput/Infrastructure/Persistence/DbalDataInputAdministrationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/DataInput/Infrastructure/Persistence/DbalQueryGraphCatalog.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyCdefDeletion.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyCdefDeletion.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchFirstColumn\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 5
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 6
+			path: src/GraphDefinition/Infrastructure/Persistence/DbalCdefStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/GraphDefinition/Infrastructure/Persistence/DbalCdefStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchFirstColumn\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/GraphDefinition/Infrastructure/Persistence/DbalCdefStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/GraphDefinition/Infrastructure/Persistence/DoctrineVdefCatalog.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyAuditedTransaction.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyDeviceTreePlacement.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceCreationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchFirstColumn\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphRemovalCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchFirstColumn\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputEditor.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphingAdministrationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalGraphingManagementCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Graphing/Infrastructure/Persistence/DbalInstanceCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalInstanceCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalMappingCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Graphing/Infrastructure/Persistence/DbalTemplateRelationships.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Legacy/InstallationRowCache.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Persistence/DbalIdentityAccessAdministrationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Persistence/DbalIdentityRelationships.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeQuery\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Persistence/DbalSessionRevocation.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Persistence/DbalSessionRevocation.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/DeviceAssociationRecords.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/DeviceCollectorCleanup.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 6
+			path: src/Inventory/Infrastructure/Legacy/DeviceCollectorReplication.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/DeviceCreationVerifier.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/DeviceMutationSelection.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Inventory/Infrastructure/Legacy/DeviceOptionsWriter.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Inventory/Infrastructure/Legacy/DeviceRemovalDependencies.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Inventory/Infrastructure/Legacy/DeviceRemovalDependencyReceipt.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Inventory/Infrastructure/Legacy/DeviceSnmpWriter.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceAssociations.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceCatalog.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceCollectorAssignments.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceEditor.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceLocations.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceMaintenance.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceStates.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateAssignments.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacyDeviceVisibility.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/LegacySiteEditor.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Inventory/Infrastructure/Legacy/LegacySiteLifecycle.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/PollerCacheBufferWrite.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Legacy/QueuedCollectorPurge.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Persistence/DoctrineCacheDiagnostics.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Persistence/DoctrineDeviceDetailsReader.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Persistence/DoctrineDeviceSites.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Inventory/Infrastructure/Persistence/DoctrineSiteCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Monitoring/Infrastructure/Persistence/DbalBindingRepository.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 3
+			path: src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Navigation/Infrastructure/Legacy/LegacyLinkAccess.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Platform/Infrastructure/Legacy/CdefReferenceContract.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/CdefReferenceContract.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/CdefReferenceReadiness.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/CdefReferenceReadinessProcedure.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/CdefReferenceReadinessProcedure.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/ConsoleInstallation.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/Dbal/SharedPdoConnection.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/Dbal/SharedPdoConnection.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/Dbal/SharedPdoConnection.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LegacyBrowserWorkerRunner.php
+
+		-
+			message: '#^SQL passed to PDO\:\:exec\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Platform/Infrastructure/Legacy/LegacyReferenceWriteTransaction.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/NativeInstallerBackend.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/AuditedPrimaryWrite.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalCollectorDeviceCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeQuery\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalDatabaseMaintenance.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalMibCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:insert\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalNotificationReceiverStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:update\(\) is built from a runtime value \(a column name is not literal\)\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalNotificationReceiverStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalPlatformAdministrationCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalPluginManagementCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalReceiverRelationships.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchOne\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 4
+			path: src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Persistence/DbalRrdCheckStore.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Platform/Infrastructure/Persistence/DbalSchemaAudit.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:executeStatement\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 2
+			path: src/Platform/Infrastructure/Persistence/MaintenanceConnections.php
+
+		-
+			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Symfony/LocaleSubscriber.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Platform/Infrastructure/Symfony/ThemeStylesheet.php
+
+		-
+			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/LegacyDeviceReportPlacement.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Reporting/Infrastructure/Persistence/DbalReportItemCatalog.php
+
+		-
+			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchAllAssociative\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
+			identifier: kadupul.dynamicSql
+			count: 1
+			path: src/Reporting/Infrastructure/Persistence/DbalReportManagementCatalog.php

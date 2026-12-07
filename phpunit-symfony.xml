@@ -17,6 +17,7 @@
     <source>
         <include>
             <directory suffix=".php">src</directory>
+            <directory suffix=".php">tools/phpstan</directory>
             <file>bin/legacy-console-home.php</file>
             <file>bin/legacy-console-menu.php</file>
             <file>bin/legacy-console-handoff.php</file>
