@@ -17,14 +17,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
     'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
     'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
-    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
+    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')},
+    'discovered-devices': {action: 'automation_discovered_device_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveredDeviceStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 <h1>{{ screen.title|trans }}</h1>
 {% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}
-    {% if native %}
+    {% if screen.value == 'discovered-devices' %}
+    {# The export follows the list's search; Purge asks for confirmation and an optional Network. #}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed routes; the filter is URL encoded by path(). #}
+    <a href="{{ path('automation_discovered_device_export', filters.filter is same as('') ? {} : {filter: filters.filter}) }}">{{ 'Export'|trans({}, 'automation') }}</a>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path('automation_discovered_device_purge') }}">{{ 'Purge'|trans({}, 'automation') }}</a>
+    {% elseif native %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <a href="{{ path(native.create) }}">{{ 'Create'|trans }}</a>
     {% else %}
@@ -84,7 +91,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <tbody>
     {% for record in records %}
         <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
-        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
+        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif screen.value == 'discovered-devices' %}{{ lists.selection_cell(record.id, (record.name is same as('') or record.name is null ? 'unknown' : record.name) ~ ' (' ~ record.ip ~ ')', 'automation') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
         {% for column, label in screen.columns %}
             {% set value = record[column] %}
             <td>{% if column == 'name' and screen.editable %}
@@ -180,6 +187,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <button type="submit" formaction="{{ path(native.action, {operation: 'discover'}) }}">{{ 'Discover selected now'|trans({}, 'automation') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'cancel'}) }}">{{ 'Cancel discovery of selected'|trans({}, 'automation') }}</button>
+</form>
+{% elseif screen.value == 'discovered-devices' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'add'}) }}">{{ 'Add selected as Devices'|trans({}, 'automation') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>

@@ -540,6 +540,7 @@ fs_write	./scripts/ss_net_snmp_disk_io.php:208			file_put_contents("$tmpdir/$tmp
 fs_write	./snmpagent_mibcachechild.php:75	    $lock = fopen($path_mibcache_lock, 'w');
 fs_write	./snmpagent_mibcachechild.php:79	        file_put_contents($path_mibcache, '<?php $cache = ' . var_export($cache, true) . ';', LOCK_EX);
 fs_write	./src/AssetManagement/Infrastructure/Console/AssetCommand.php:60	                $stream = fopen('php://stdin', 'rb');
+fs_write	./src/Automation/Infrastructure/Symfony/Controller/DiscoveredDeviceResultsController.php:81	            $out = fopen('php://output', 'wb');
 fs_write	./src/Graphing/Domain/PaletteCsv.php:101	        $stream = fopen('php://temp', 'w+');
 fs_write	./src/Graphing/Domain/PaletteCsv.php:25	        $stream = fopen('php://temp', 'w+');
 fs_write	./src/IdentityAccess/Infrastructure/Legacy/LegacyAuditTrail.php:60	            $handle = fopen($path, 'r+b');
@@ -595,9 +596,6 @@ header_redirect	./auth_changepassword.php:117	    header('Location: graph_view.p
 header_redirect	./auth_changepassword.php:269	            header('Location: index.php', true, 303);
 header_redirect	./auth_changepassword.php:362	        header('Location:index.php');
 header_redirect	./auth_login.php:252	                header('Location: auth_login.php');
-header_redirect	./automation_devices.php:130	        header('Location: automation_devices.php?header=false');
-header_redirect	./automation_devices.php:224	        header('Location: automation_devices.php?header=false');
-header_redirect	./automation_devices.php:695	    header('Location: automation_devices.php?header=false');
 header_redirect	./automation_graph_rules.php:125	                    header('Location: automation_graph_rules.php?header=false&action=edit&id=' . get_request_var('id'));
 header_redirect	./automation_graph_rules.php:143	            header('Location: automation_graph_rules.php?header=false&action=item_edit&id=' . get_request_var('id') . '&item_id=' . (empty($item_id) ? get_request_var('item_id') : $item_id) . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_ACTION);
 header_redirect	./automation_graph_rules.php:145	            header('Location: automation_graph_rules.php?header=false&action=edit&id=' . get_request_var('id') . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_ACTION);

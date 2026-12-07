@@ -8,6 +8,10 @@
     "symfony": "app.php/automation/networks/legacy"
   },
   {
+    "legacy": "automation_devices.php",
+    "symfony": "app.php/automation/discovered-devices/legacy"
+  },
+  {
     "legacy": "automation_snmp.php",
     "symfony": "app.php/automation/snmp-options/legacy"
   },
