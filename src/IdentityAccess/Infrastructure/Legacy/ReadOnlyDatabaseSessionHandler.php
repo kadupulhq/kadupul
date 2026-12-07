@@ -50,6 +50,15 @@ final readonly class ReadOnlyDatabaseSessionHandler implements \SessionHandlerIn
         return 0;
     }
 
+    // PHP 8.6 warns without it. Inside a save-handler call this is PHP's own
+    // generator, so the ID format and entropy are unchanged.
+    public function create_sid(): string
+    {
+        $id = session_create_id();
+        if (!is_string($id)) throw new \RuntimeException('Session ID generation failed.');
+        return $id;
+    }
+
     public function validateId(string $id): bool
     {
         return $this->read($id) !== '';
