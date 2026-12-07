@@ -12,13 +12,16 @@ namespace Kadupul\Extensions\Infrastructure\Symfony\Controller;
 use Kadupul\Extensions\Domain\Management\PluginAction;
 use Kadupul\Extensions\Domain\Management\PluginDirectory;
 use Kadupul\Extensions\Domain\Management\PluginListFilters;
+use Kadupul\Extensions\Application\Port\PluginManagementAccess;
+use Kadupul\Extensions\Application\Query\PluginManagementAccessDenied;
 use Kadupul\Extensions\Infrastructure\Symfony\PluginManagementGate;
-use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * plugins.php lands here. Old list links navigate to the Symfony list and an
@@ -27,11 +30,16 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 final readonly class LegacyPluginController
 {
     #[Route('/plugins/legacy', name: 'extensions_plugins_legacy', methods: ['GET', 'HEAD', 'POST'])]
-    public function __invoke(Request $request, PluginManagementGate $gate, UrlGeneratorInterface $urls): Response
+    public function __invoke(Request $request, ConsoleAccess $console, PluginManagementAccess $access, PluginManagementGate $gate, TranslatorInterface $translator, UrlGeneratorInterface $urls): Response
     {
-        $actor = $gate->admit();
-        if (!$actor instanceof Actor) {
-            return $actor;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'plugins'), 401, PluginManagementGate::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (PluginManagementAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], 'plugins'), $error->unauthenticated ? 401 : 403, PluginManagementGate::HEADERS);
         }
         if ($request->isMethod('POST')) {
             // Only the legacy page posted here, with its own CSRF token.

@@ -13,8 +13,10 @@ use Kadupul\Extensions\Application\Command\ManagePlugin;
 use Kadupul\Extensions\Application\ReadModel\PluginActionResult;
 use Kadupul\Extensions\Domain\Management\PluginAction;
 use Kadupul\Extensions\Domain\Management\PluginDirectory;
+use Kadupul\Extensions\Application\Port\PluginManagementAccess;
+use Kadupul\Extensions\Application\Query\PluginManagementAccessDenied;
 use Kadupul\Extensions\Infrastructure\Symfony\PluginManagementGate;
-use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +24,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 /**
@@ -34,11 +37,16 @@ final readonly class PluginActionController
 
     #[Route('/plugins/uninstall', name: 'extensions_plugin_uninstall', defaults: ['action' => 'uninstall'], methods: ['GET', 'HEAD'])]
     #[Route('/plugins/{action}', name: 'extensions_plugin_action', requirements: ['action' => 'install|uninstall|enable|disable|moveup|movedown|remote_enable|remote_disable'], methods: ['POST'])]
-    public function __invoke(string $action, Request $request, PluginManagementGate $gate, ManagePlugin $manage, CsrfTokenManagerInterface $csrf, UrlGeneratorInterface $urls, Environment $twig): Response
+    public function __invoke(string $action, Request $request, ConsoleAccess $console, PluginManagementAccess $access, PluginManagementGate $gate, TranslatorInterface $translator, ManagePlugin $manage, CsrfTokenManagerInterface $csrf, UrlGeneratorInterface $urls, Environment $twig): Response
     {
-        $actor = $gate->admit();
-        if (!$actor instanceof Actor) {
-            return $actor;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'plugins'), 401, PluginManagementGate::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (PluginManagementAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], 'plugins'), $error->unauthenticated ? 401 : 403, PluginManagementGate::HEADERS);
         }
         $operation = PluginAction::from($action);
         $source = $request->isMethod('POST') ? $request->request->all() : $request->query->all();

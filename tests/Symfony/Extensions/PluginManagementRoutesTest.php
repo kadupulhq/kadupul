@@ -10,13 +10,14 @@ declare(strict_types=1);
 namespace Kadupul\Tests\Extensions;
 
 use Kadupul\Extensions\Application\Port\PluginManagement;
+use Kadupul\Extensions\Application\Port\PluginManagementAccess;
+use Kadupul\Extensions\Application\Query\PluginManagementAccessDenied;
 use Kadupul\Extensions\Application\ReadModel\PluginActionResult;
 use Kadupul\Extensions\Application\ReadModel\PluginCatalog;
 use Kadupul\Extensions\Domain\Management\PluginAction;
 use Kadupul\Extensions\Domain\Management\PluginDirectory;
 use Kadupul\Extensions\Domain\Management\PluginListFilters;
 use Kadupul\Extensions\Domain\Management\PluginRecord;
-use Kadupul\Extensions\Infrastructure\Symfony\PluginManagementGate;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
@@ -26,13 +27,11 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Plugin Management routes through the real kernel, controllers, gate, CSRF
- * manager and Twig templates. Only the console actor, the realm decision and
- * the worker-backed PluginManagement port are replaced.
+ * manager and Twig templates. Only the console actor, the realm 101 decision
+ * and the worker-backed PluginManagement port are replaced.
  */
 final class PluginManagementRoutesTest extends TestCase
 {
@@ -55,11 +54,14 @@ final class PluginManagementRoutesTest extends TestCase
         $this->result = new PluginActionResult(PluginActionResult::DONE, 4, false, []);
         $console = $this->createStub(ConsoleAccess::class);
         $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->actor);
-        $authorization = $this->createStub(AuthorizationCheckerInterface::class);
-        $authorization->method('isGranted')->willReturnCallback(fn(mixed $attribute): bool => $attribute === 'KADUPUL_REALM_101' && $this->granted);
-        $translator = $container->get(TranslatorInterface::class);
-        self::assertInstanceOf(TranslatorInterface::class, $translator);
-        $container->set(PluginManagementGate::class, new PluginManagementGate($console, $authorization, $translator));
+        $container->set(ConsoleAccess::class, $console);
+        $access = $this->createStub(PluginManagementAccess::class);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->actor === null => throw new PluginManagementAccessDenied(true),
+            !$this->granted => throw new PluginManagementAccessDenied(),
+            default => $this->actor,
+        });
+        $container->set(PluginManagementAccess::class, $access);
         $plugins = $this->createStub(PluginManagement::class);
         $plugins->method('catalog')->willReturnCallback(function (Actor $actor, PluginListFilters $filters): PluginCatalog {
             if ($this->failure !== null) {

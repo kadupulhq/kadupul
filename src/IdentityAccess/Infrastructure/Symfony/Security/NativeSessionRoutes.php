@@ -24,11 +24,7 @@ final class NativeSessionRoutes implements RequestMatcherInterface
 
     public function matches(Request $request): bool
     {
-        return in_array($request->attributes->get('_route'), [
-            'session', 'platform_about', 'platform_about_legacy',
-            // Plugin Management needs the native session token to check realm 101.
-            'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
-        ], true)
+        return in_array($request->attributes->get('_route'), ['session', 'platform_about', 'platform_about_legacy'], true)
             || $this->console($request);
     }
 
