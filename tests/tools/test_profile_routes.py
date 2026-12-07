@@ -134,7 +134,9 @@ class PairsTest(unittest.TestCase):
         # Shims without a pair yet, each with its reason. graph_templates_inputs.php
         # needs a graph template, and the tests/e2e fixture seeds none, so both sides
         # of a pair would measure a 404; it is profiled once the fixture has one.
-        unprofiled = {"graph_templates_inputs.php"}
+        # spikekill.php acts on one graph's data sources and needs a graph for the
+        # same reason.
+        unprofiled = {"graph_templates_inputs.php", "spikekill.php"}
         self.assertEqual(set(shims) - unprofiled, {pair["legacy"].split("?")[0] for pair in pairs})
         self.assertTrue(unprofiled <= set(shims), "an unprofiled shim that no longer exists")
 
