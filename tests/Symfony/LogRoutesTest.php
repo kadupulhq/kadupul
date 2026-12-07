@@ -78,7 +78,9 @@ final class LogRoutesTest extends TestCase
         });
         $container->set(LogFiles::class, $files);
         $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->method('values')->willReturnCallback(fn(): array => ['collector_id' => $this->collector, 'url_path' => '/cacti/']);
+        $configuration->method('values')->willReturnCallback(fn(): array => $this->collector > 0
+            ? ['collector_id' => $this->collector, 'url_path' => '/cacti/']
+            : throw new \RuntimeException('Online primary configuration is required for collector administration.'));
         $container->set(LegacyConfiguration::class, $configuration);
     }
 
@@ -154,6 +156,16 @@ final class LogRoutesTest extends TestCase
         $response = $this->get('/logs');
         self::assertSame(502, $response->getStatusCode());
         self::assertStringNotContainsString('/var/secret', (string) $response->getContent());
+    }
+
+    public function testAnUnavailableInstallationIsAControlledRefusal(): void
+    {
+        // An offline collector's configuration refuses before any page is built.
+        $this->realms = [];
+        $this->collector = 0;
+        $response = $this->get('/logs/legacy');
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('This page is temporarily unavailable.', $response->getContent());
     }
 
     public function testPurgeNeedsAPostWithAValidToken(): void

@@ -94,4 +94,46 @@ final class InstallationConfigurationTest extends TestCase
             rmdir($directory);
         }
     }
+    /** @return iterable<string, array{string}> */
+    public static function logLinkHelpRoutes(): iterable
+    {
+        foreach (\Kadupul\Platform\Infrastructure\Symfony\LogLinkHelpExceptionSubscriber::ROUTES as $route) {
+            yield $route => [$route];
+        }
+    }
+
+    /** clog.php, clog_user.php, link.php and help.php ran on collectors; their routes pass the collector allowlist. */
+    #[DataProvider('logLinkHelpRoutes')]
+    public function testLogLinkAndHelpRoutesAreServedOnCollectors(string $route): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-log-configuration-' . bin2hex(random_bytes(8));
+        mkdir($directory . '/include', 0700, true);
+        file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
+        try {
+            $requests = new RequestStack();
+            $request = Request::create('/logs');
+            $request->attributes->set('_route', $route);
+            $requests->push($request);
+            try {
+                (new InstallationConfiguration($directory, $requests))->values();
+                self::fail('An offline collector must not silently use local storage.');
+            } catch (\RuntimeException $error) {
+                // Past the route allowlist; the offline refusal is the next gate.
+                self::assertSame('Online primary configuration is required for collector administration.', $error->getMessage());
+            }
+            $event = new \Symfony\Component\HttpKernel\Event\ExceptionEvent(
+                $this->createMock(\Symfony\Component\HttpKernel\HttpKernelInterface::class),
+                $request,
+                \Symfony\Component\HttpKernel\HttpKernelInterface::MAIN_REQUEST,
+                $error,
+            );
+            (new \Kadupul\Platform\Infrastructure\Symfony\LogLinkHelpExceptionSubscriber(new \Psr\Log\NullLogger()))->onException($event);
+            self::assertSame(503, $event->getResponse()?->getStatusCode());
+            self::assertStringNotContainsString('collector', (string) $event->getResponse()->getContent());
+        } finally {
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
+    }
 }
