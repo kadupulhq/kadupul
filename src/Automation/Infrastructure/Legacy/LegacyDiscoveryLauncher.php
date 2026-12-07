@@ -64,8 +64,9 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
             $outcome = AuditEvent::SUCCEEDED;
             return $outcomes;
         } finally {
+            // As the audited bulk writes do, the target is the type: a list of IDs is not a valid audit target.
             try {
-                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovery_network.discover', 'automation_network', implode(',', $ids), $decision, $outcome));
+                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovery_network.discover', 'automation_network', 'automation_network', $decision, $outcome));
             } catch (\Throwable) {
                 // Audit failure does not change the worker's confirmed outcome.
             }

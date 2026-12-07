@@ -15,6 +15,7 @@ use Kadupul\Automation\Application\Port\DiscoveryNetworkStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\DiscoveryNetwork;
 use Kadupul\Automation\Infrastructure\Legacy\LegacyDiscoveryLauncher;
+use Kadupul\Automation\Infrastructure\Symfony\Controller\LegacyAutomationPageController;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
@@ -26,6 +27,8 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** The Network list's bulk actions and the automation_networks.php forwarder. */
 final class DiscoveryNetworkActionRoutesTest extends TestCase
@@ -334,6 +337,65 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
             } catch (AutomationTemplateAccessDenied) {
             }
         }
+    }
+
+    public function testTheLauncherConfirmsOnlyAWorkerThatSucceeded(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-discover-' . bin2hex(random_bytes(6));
+        self::assertTrue(mkdir($directory . '/bin', 0700, true));
+        $settings = new \PDO('sqlite::memory:');
+        $settings->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+        $settings->exec("INSERT INTO settings VALUES ('path_php_binary', " . $settings->quote(' ' . PHP_BINARY . ' ') . ')');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($settings);
+        $access = $this->createMock(AutomationTemplateAccess::class);
+        $access->method('authorize')->willReturn(new Actor(42, 'admin'));
+        $events = [];
+        $audit = $this->createMock(AuditTrail::class);
+        $audit->method('record')->willReturnCallback(static function (AuditEvent $event) use (&$events): void {
+            $events[] = [$event->decision, $event->outcome, $event->targetId];
+        });
+        $launcher = new LegacyDiscoveryLauncher($database, $audit, $access, $directory);
+        $worker = $directory . '/bin/legacy-network-discover.php';
+        $marker = LegacyDiscoveryLauncher::MARKER;
+        try {
+            foreach ([0, 1] as $exit) {
+                // The worker receives the command on STDIN and reports on STDOUT.
+                file_put_contents($worker, '<?php file_put_contents(__DIR__ . "/command", stream_get_contents(STDIN)); '
+                    . 'echo "' . $marker . '={\\"status\\":\\"ok\\",\\"networks\\":{\\"3\\":\\"started\\",\\"7\\":\\"running\\"}}\\n"; exit(' . $exit . ');');
+                try {
+                    $outcomes = $launcher->discover(42, [3, 7], true);
+                    self::assertSame(0, $exit, 'A failed worker was confirmed.');
+                    self::assertSame([3 => 'started', 7 => 'running'], $outcomes);
+                } catch (\RuntimeException $error) {
+                    self::assertSame(1, $exit, $error->getMessage());
+                    self::assertSame('Discovery start was not confirmed.', $error->getMessage());
+                }
+                self::assertSame(['actor' => 42, 'networks' => [3, 7], 'debug' => true], json_decode((string) file_get_contents($directory . '/bin/command'), true));
+            }
+        } finally {
+            foreach ([$worker, $directory . '/bin/command'] as $file) {
+                @unlink($file);
+            }
+            @rmdir($directory . '/bin');
+            @rmdir($directory);
+        }
+        self::assertSame([[AuditEvent::ALLOWED, AuditEvent::SUCCEEDED, 'automation_network'], [AuditEvent::ALLOWED, AuditEvent::FAILED, 'automation_network']], $events);
+    }
+
+    public function testAnOldLinkThatCannotBeBuiltIsABadGateway(): void
+    {
+        $console = $this->createMock(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturn(new Actor(42, 'admin'));
+        $access = $this->createMock(AutomationTemplateAccess::class);
+        $access->method('authorize')->willReturn(new Actor(42, 'admin'));
+        $urls = $this->createMock(UrlGeneratorInterface::class);
+        $urls->method('generate')->willThrowException(new \RuntimeException('router unavailable'));
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+        $response = (new LegacyAutomationPageController($console, $access, $urls, $translator))->networks(Request::create('/automation/networks/legacy?action=edit&id=7'));
+        self::assertSame(502, $response->getStatusCode());
+        self::assertSame('Unable to load Networks. Reload before retrying.', $response->getContent());
     }
 
     public function testTheLauncherAcceptsOnlyAnOutcomeForEveryRequestedNetwork(): void
