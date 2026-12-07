@@ -3270,6 +3270,18 @@ current-account, realm and device permissions. Maintenance actions, detailed
 legacy diagnostics and plugin entries keep their existing paths. The slice does
 not retire `utilities.php` or claim a reduction in its global statements.
 
+### Data Collector administration
+
+`pollers.php` is a `LegacyPageForwarder` shim. The collector editor, Test
+Connection, the time zone lookup and the bulk Delete, Disable, Enable, Full Sync
+and Clear Statistics actions are Symfony routes below `/data-collection/collectors`.
+They require console access and the Data Collector realm (3), checked before any
+read. Saves and bulk changes run through `AuditedPrimaryWrite` with a keyed
+revision per collector. Full Sync keeps `replicate_out()` behind
+`bin/legacy-collector-sync.php` and reports each collector's outcome separately.
+Routes, behavior differences and verification are in
+[Data Collectors and SNMP notification receivers](migrations/administration-collectors-receivers.md).
+
 ### SNMP notification receiver editor
 
 The General tab of an SNMP notification receiver (`managers.php?action=edit`)
@@ -3284,10 +3296,11 @@ another administrator's change is refused with 409. The table is not replicated
 to remote collectors; `lib/snmpagent.php` reads it on the primary when it sends
 a notification.
 
-`managers.php` forwards General-tab edit links to the new routes and answers 409
-to a post of the old General form. The receiver list, its bulk actions and the
-Notifications and Logs tabs remain in `managers.php`; the Symfony page links to
-those tabs, and their General tab links back.
+`managers.php` is a `LegacyPageForwarder` shim. Its list bulk actions (Delete,
+Enable, Disable), the Notifications tab with its forward and stop actions, and
+the Logs tab with its purge are Symfony routes too; see
+[Data Collectors and SNMP notification receivers](migrations/administration-collectors-receivers.md).
+Posts of the old forms answer 409.
 
 Differences from legacy:
 

@@ -52,8 +52,16 @@
     "symfony": "app.php/links/legacy"
   },
   {
+    "legacy": "managers.php",
+    "symfony": "app.php/utilities/notification-receivers/legacy"
+  },
+  {
     "legacy": "permission_denied.php",
     "symfony": "app.php/permission-denied"
+  },
+  {
+    "legacy": "pollers.php",
+    "symfony": "app.php/data-collection/collectors/legacy"
   },
   {
     "legacy": "rrdcheck.php",
