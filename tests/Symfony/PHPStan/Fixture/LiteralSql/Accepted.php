@@ -66,5 +66,13 @@ final class Accepted
             ->andWhere($qb->expr()->and($qb->expr()->gt('id', '0'), $qb->expr()->isNotNull('name')))
             ->orderBy('name', 'ASC')
             ->setParameter('name', $value);
+        $db->fetchOne(match ($lock) {
+            true => $qb->getSQL(),
+            false => 'SELECT 1',
+        });
+        $qb->setValue('ratio', 1.5);
+        $counter = new \ArrayObject();
+        $count = static fn(): int => $counter->count();
+        $count();
     }
 }
