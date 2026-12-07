@@ -36,6 +36,12 @@ final readonly class LegacyViewerAccess implements ViewerAccess
         return $this->fromSnapshot($this->session->read());
     }
 
+    #[\Override]
+    public function isGuest(Actor $actor): bool
+    {
+        return $this->guest($actor->id) !== false;
+    }
+
     /**
      * Decides from the native session's values; viewer() passes the request's.
      *
@@ -87,7 +93,9 @@ final readonly class LegacyViewerAccess implements ViewerAccess
         $method = $pdo->query("SELECT value FROM settings WHERE name = 'auth_method'");
         $method = $method === false ? false : $method->fetchColumn();
         if ($method !== false && (!is_scalar($method) || !in_array((int) $method, [1, 2, 3, 4], true))
-            || $row['enabled'] !== 'on' || $row['locked'] === 'on' || !is_string($row['password']) || !is_string($row['username'])) {
+            // As cacti_auth_transition() admits it, a guest serves while
+            // disabled for sign-in; a locked guest is refused.
+            || $row['locked'] === 'on' || !is_string($row['password']) || !is_string($row['username'])) {
             return null;
         }
 

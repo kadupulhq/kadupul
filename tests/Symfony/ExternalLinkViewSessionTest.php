@@ -65,13 +65,13 @@ final class ExternalLinkViewSessionTest extends TestCase
             'missing' => $this->pdo->exec('DELETE FROM user_auth'),
             'query-failure' => $this->pdo->exec('DROP TABLE user_auth'),
             'auth-disabled' => $this->pdo->exec("UPDATE settings SET value = '0' WHERE name = 'auth_method'"),
-            // link.php admitted a disabled account named as the guest; a disabled guest is refused now.
+            // The guest account serves guest pages while disabled for sign-in, as link.php admitted it.
             'disabled-guest' => $this->pdo->exec("UPDATE user_auth SET enabled = ''; UPDATE settings SET value = '9' WHERE name = 'guest_user'"),
             'no-realm' => $this->pdo->exec('DELETE FROM user_auth_realm WHERE realm_id = 10001'),
             default => null,
         };
         $response = $this->get('/links/1/view', $state !== 'anonymous');
-        if ($state === 'current') {
+        if (in_array($state, ['current', 'disabled-guest'], true)) {
             self::assertSame(200, $response->getStatusCode());
             self::assertStringContainsString('<iframe', (string) $response->getContent());
             // A URL link opens in a frame; only content-file links start the worker.

@@ -49,11 +49,18 @@ final class LegacyViewerAccessTest extends TestCase
         foreach ([['sess_user_credential' => str_repeat('c', 64)], ['sess_user_credential' => 'not-hex'], ['sess_user_credential' => null], ['sess_change_password' => true]] as $change) {
             self::assertNull($access->fromSnapshot(array_replace($base, $change)), (string) json_encode($change));
         }
-        foreach (["UPDATE user_auth SET enabled = '' WHERE id = 3", "UPDATE user_auth SET locked = 'on' WHERE id = 3", "UPDATE settings SET value = '0' WHERE name = 'auth_method'"] as $sql) {
+        foreach (["UPDATE user_auth SET locked = 'on' WHERE id = 3", "UPDATE settings SET value = '0' WHERE name = 'auth_method'"] as $sql) {
             $this->setUp();
             $this->pdo->exec($sql);
             self::assertNull($this->access()->fromSnapshot(['sess_user_id' => '3', 'sess_user_credential' => self::GENERATION]), $sql);
         }
+        self::assertSame(0, $this->delegated);
+    }
+
+    public function testAGuestDisabledForSignInStillServesGuestPages(): void
+    {
+        $this->pdo->exec("UPDATE user_auth SET enabled = '' WHERE id = 3");
+        self::assertEquals(new Actor(3, 'guest'), $this->access()->fromSnapshot(['sess_user_id' => '3', 'sess_user_credential' => self::GENERATION]));
         self::assertSame(0, $this->delegated);
     }
 
