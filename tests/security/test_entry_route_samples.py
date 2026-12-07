@@ -4,7 +4,7 @@
 """Concrete route samples must preserve parent-child bindings and fail closed."""
 import unittest
 from unittest.mock import patch
-from entry_point_authorization import authentication_only, BASELINE, Client, entries, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
+from entry_point_authorization import authentication_only, BASELINE, Client, entries, forward_target, sample, route_fixtures, has_feature_realm, probe_guarded_fragment
 
 
 class RouteSamples(unittest.TestCase):
@@ -15,6 +15,21 @@ class RouteSamples(unittest.TestCase):
         self.assertEqual(len(lines) - 1, len(rows))
         self.assertEqual(lines[1].split('\t')[0], rows[0][0])
         self.assertNotIn(('entry', 'gate', 'detail'), rows)
+
+    def test_every_forwarder_carries_exactly_one_target_routes_gate(self):
+        rows = entries()
+        routes = {entry: (gate, detail) for entry, gate, detail in rows}
+        forwards = [(entry, detail) for entry, gate, detail in rows if gate == 'symfony:forward']
+        self.assertTrue(forwards)
+        for entry, detail in forwards:
+            gate, _ = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
+            self.assertTrue(gate.startswith('symfony:') and gate != 'symfony:forward', entry)
+        # One shim per value of a route placeholder, matched under its requirements.
+        self.assertEqual('symfony:reporting_reports_legacy', forward_target(routes, 'app.php/reports/admin/legacy')[0])
+        self.assertEqual('symfony:reporting_reports_legacy', forward_target(routes, 'app.php/reports/user/legacy')[0])
+        for missing in ('app.php/reports/other/legacy', 'app.php/reports/admin/0', 'app.php/nowhere'):
+            with self.assertRaises(KeyError):
+                forward_target(routes, missing)
 
     def test_feature_pages_are_probed_without_console_only_shortcut(self):
         for entry in ('app.php/data-inputs/actions/delete', 'app.php/links',

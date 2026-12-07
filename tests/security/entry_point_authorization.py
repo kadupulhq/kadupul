@@ -451,6 +451,25 @@ def probe_guarded_fragment(url, clients, failures, observed):
     return count
 
 
+def forward_target(routes, target):
+    """The gate of the route a forwarder reaches. A shim may forward to one
+    value of a route placeholder, matched under the route's requirements."""
+    if target in routes:
+        return routes[target]
+    matches = []
+    for entry, (gate, detail) in routes.items():
+        if '{' not in entry:
+            continue
+        text = detail.split('requirements=', 1)[1].split(';', 1)[0] if 'requirements=' in detail else ''
+        requirements = dict(part.split('=', 1) for part in re.split(r',(?=\w+=)', text) if '=' in part)
+        pattern = re.sub(r'\\\{(\w+)\\\}', lambda m: '(?:' + requirements.get(m[1], '[^/]+') + ')', re.escape(entry))
+        if re.fullmatch(pattern, target):
+            matches.append((gate, detail))
+    if len(matches) != 1:
+        raise KeyError(target)
+    return matches[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', default='kadupul-entry-auth')
@@ -570,7 +589,7 @@ def main():
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
                 # A compatibility forwarder carries its target route's gate.
-                gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
+                gate, detail = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
             # Without a guest user a guest-or-* page is gated like the rest.
             gate = gate.removeprefix('guest-or-')
             protected = gate.startswith('realm:') or gate == 'authenticated' or (gate.startswith('symfony:') and any(contract in detail for contract in ('ConsoleAccess', 'AuthenticatedAccess')))
@@ -680,7 +699,7 @@ def main():
         rig.sql("DELETE FROM user_auth_realm WHERE realm_id = 25 AND user_id = (SELECT id FROM user_auth WHERE username = 'guest');")
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
-                gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
+                gate, detail = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
             if gate == 'guarded-fragment':
                 counted += probe_guarded_fragment(entry, (('guest', Client(base)),), failures, observed)
                 continue
