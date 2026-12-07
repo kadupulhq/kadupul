@@ -11,7 +11,6 @@ namespace Kadupul\Automation\Infrastructure\Legacy;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveryLauncher;
-use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
@@ -43,16 +42,13 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
 
     public function discover(int $actorId, array $ids, bool $debug): array
     {
-        $decision = AuditEvent::ALLOWED;
-        $outcome = AuditEvent::FAILED;
+        // Recorded as denied until the recheck passes, as the audited writes do.
+        $decision = $outcome = AuditEvent::DENIED;
         try {
             // The realm may have been withdrawn since the confirmation page; this is the last check before anything starts.
-            try {
-                $this->access->assertCurrent($actorId);
-            } catch (AutomationTemplateAccessDenied $denied) {
-                $decision = $outcome = AuditEvent::DENIED;
-                throw $denied;
-            }
+            $this->access->assertCurrent($actorId);
+            $decision = AuditEvent::ALLOWED;
+            $outcome = AuditEvent::FAILED;
             $process = new Process([$this->binary(), $this->projectDir . '/bin/legacy-network-discover.php'], $this->projectDir);
             $process->setTimeout(self::BASE_SECONDS + self::REMOTE_SECONDS * count($ids));
             $process->setInput(json_encode(['actor' => $actorId, 'networks' => $ids, 'debug' => $debug], JSON_THROW_ON_ERROR));
