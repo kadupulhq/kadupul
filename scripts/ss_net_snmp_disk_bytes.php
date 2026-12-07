@@ -94,25 +94,31 @@ function ss_net_snmp_disk_bytes($host_id_or_hostname = '') {
 		$host_id = $host_id_or_hostname;
 	}
 
-	$tmpdir = sys_get_temp_dir();
-
 	if ($environ != 'realtime') {
-		$tmpdir = $tmpdir . '/cacti/net-snmp-devio';
+		$tmpdir = 'cacti/net-snmp-devio';
 		$tmpfile = $host_id . '_bytes';
 	} else {
-		$tmpdir = $tmpdir . '/cacti-rt/net-snmp-devio';
+		$tmpdir = 'cacti-rt/net-snmp-devio';
 		$tmpfile = $host_id . '_' . $poller_id . '_bytes_rt';
 	}
 
-	if (!is_dir($tmpdir)) {
-		mkdir($tmpdir, 0777, true);
+	/* the previous counters are kept in the shared temporary directory, so
+	 * read and write them only where no other local user can */
+	$tmppath = cacti_private_temp_dir($tmpdir);
+
+	if ($tmppath !== false) {
+		$tmppath = cacti_private_temp_file($tmppath, $tmpfile);
+	}
+
+	if ($tmppath === false) {
+		cacti_private_temp_warning('WARNING: Unable to keep disk counters in ' . $tmpdir . '; it must be a directory owned by the poller user, and on Windows the USERNAME variable must be set');
 	}
 
 	$found    = false;
 	$previous = array();
 
-	if (is_file("$tmpdir/$tmpfile")) {
-		$previous = json_decode(file_get_contents("$tmpdir/$tmpfile"), true);
+	if ($tmppath !== false && is_file($tmppath)) {
+		$previous = json_decode(file_get_contents($tmppath), true);
 		$found = true;
 	}
 
@@ -248,7 +254,9 @@ function ss_net_snmp_disk_bytes($host_id_or_hostname = '') {
 		}
 
 		$data = json_encode($current);
-		file_put_contents("$tmpdir/$tmpfile", $data);
+		if ($tmppath !== false) {
+			file_put_contents($tmppath, $data);
+		}
 	}
 
 	if ($found) {

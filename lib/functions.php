@@ -521,7 +521,7 @@ function set_config_option($config_name, $value, $remote = false) {
 	}
 
 	if (!empty($config['DEBUG_SET_CONFIG_OPTION'])) {
-		file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
+		cacti_debug_log_append('cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n");
 	}
 }
 
@@ -736,7 +736,7 @@ function read_config_option($config_name, $force = false) {
 	}
 
 	if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
-		file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n", FILE_APPEND);
+		cacti_debug_log_append('cacti-option.log', get_debug_prefix() . cacti_debug_backtrace($config_name, false, false, 0, 1) . "\n");
 	}
 
 	// Do we have a value already stored in the array, or
@@ -748,17 +748,17 @@ function read_config_option($config_name, $force = false) {
 		$value = read_default_config_option($config_name);
 
 		if (!empty($config['DEBUG_READ_CONFIG_OPTION'])) {
-			file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
+			cacti_debug_log_append('cacti-option.log', get_debug_prefix() .
 				" $config_name: " .
 				' dh: ' . isset($database_hostname) .
 				' dp: ' . isset($database_port) .
 				' dd: ' . isset($database_default) .
 				' ds: ' . isset($database_sessions["$database_hostname:$database_port:$database_default"]) .
-				"\n", FILE_APPEND);
+				"\n");
 
 			if (isset($database_hostname) && isset($database_port) && isset($database_default)) {
-				file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() .
-					" $config_name: [$database_hostname:$database_port:$database_default]\n", FILE_APPEND);
+				cacti_debug_log_append('cacti-option.log', get_debug_prefix() .
+					" $config_name: [$database_hostname:$database_port:$database_default]\n");
 			}
 		}
 
@@ -9404,6 +9404,168 @@ function cacti_redact_snmp_command($command) {
 		'$1$2$3[REDACTED]',
 		(string) $command
 	);
+}
+
+/**
+ * cacti_private_temp_base - where cacti_private_temp_dir() keeps its
+ *   directories, and the first directory to create there
+ *
+ * Elsewhere this is the system temporary directory. Windows reports no file
+ * owners to PHP, so the owner check there proves nothing; state goes instead
+ * under the poller account's own LOCALAPPDATA, which only that account can
+ * write, in a directory named for the account. There is no other Windows
+ * location: the install and the system temporary directory may be writable
+ * by other accounts.
+ *
+ * @return (array|bool) array(base, first component), or false when Windows
+ *   does not name the account or its LOCALAPPDATA
+ */
+function cacti_private_temp_base() {
+	global $config;
+
+	if (!isset($config['cacti_server_os']) || $config['cacti_server_os'] != 'win32') {
+		return array(rtrim(sys_get_temp_dir(), '/\\'), '');
+	}
+
+	$account = preg_replace('/[^A-Za-z0-9._-]/', '_', (string) getenv('USERNAME'));
+	$base    = getenv('LOCALAPPDATA');
+
+	if ($account === '' || trim($account, '.') === '') {
+		return false;
+	}
+
+	if (!is_string($base) || $base === '' || !is_dir($base)) {
+		return false;
+	}
+
+	return array(rtrim($base, '/\\'), 'cacti-' . $account);
+}
+
+/**
+ * cacti_private_temp_dir - a directory that only this user can change, for
+ *   state kept between poller runs
+ *
+ * Other local users can write the temporary directory, so each component is
+ * created 0700 and must be a real directory owned by this user. One that an
+ * older release left writable by group or other is made 0700 before use, so
+ * nothing more can be added to it; anything already inside is checked as it
+ * is used: the next component here, and each file by cacti_private_temp_file().
+ * When the owner of this process can not be determined, nothing is used.
+ *
+ * @param  (string) $relative - the directory below cacti_private_temp_base()
+ *
+ * @return (string|bool) the directory, or false when it is not safe to use
+ */
+function cacti_private_temp_dir($relative) {
+	$uid  = cacti_process_uid();
+	$base = cacti_private_temp_base();
+
+	if ($uid === false || $base === false) {
+		return false;
+	}
+
+	$path = $base[0];
+
+	foreach (explode('/', trim($base[1] . '/' . $relative, '/')) as $part) {
+		$path .= '/' . $part;
+
+		if (!is_link($path) && !is_dir($path) && !@mkdir($path, 0700) && !is_dir($path)) {
+			return false;
+		}
+
+		clearstatcache(true, $path);
+
+		$stat = @lstat($path);
+
+		if ($stat === false || ($stat['mode'] & 0170000) !== 0040000 || $stat['uid'] !== $uid) {
+			return false;
+		}
+
+		if (($stat['mode'] & 0077) && !@chmod($path, 0700)) {
+			return false;
+		}
+	}
+
+	/* a Windows junction or other reparse point is not reported as a link,
+	 * so the directory must also resolve to exactly the path built here */
+	$root     = realpath($base[0]);
+	$resolved = realpath($path);
+	$expected = $root === false ? false : rtrim($root, '/\\') . '/' . trim($base[1] . '/' . $relative, '/');
+
+	if ($resolved === false || $expected === false) {
+		return false;
+	}
+
+	$resolved = str_replace('\\', '/', $resolved);
+	$expected = str_replace('\\', '/', $expected);
+
+	if (DIRECTORY_SEPARATOR === '\\' ? strcasecmp($resolved, $expected) !== 0 : $resolved !== $expected) {
+		return false;
+	}
+
+	return $path;
+}
+
+/**
+ * cacti_private_temp_file - a file in a cacti_private_temp_dir() directory
+ *
+ * Anything at the name other than a regular file this user owns with no other
+ * name, as could be left while the directory was writable by others, is
+ * removed. The directory admits no one else, so the name then stays safe to
+ * read and write.
+ *
+ * @param  (string) $dir  - a directory from cacti_private_temp_dir()
+ * @param  (string) $name - the file name
+ *
+ * @return (string|bool) the file path, or false when it can not be made safe
+ */
+function cacti_private_temp_file($dir, $name) {
+	$path = $dir . '/' . basename($name);
+
+	if (!is_link($path) && !file_exists($path)) {
+		return $path;
+	}
+
+	if (cacti_owned_regular_file($path)) {
+		return $path;
+	}
+
+	if (!@unlink($path)) {
+		return false;
+	}
+
+	clearstatcache(true, $path);
+
+	return is_link($path) || file_exists($path) ? false : $path;
+}
+
+/**
+ * cacti_private_temp_warning - log that state could not be kept, at most once
+ *   an hour, rather than for every device on every poll
+ *
+ * @param  (string) $message - the warning, the same for every device
+ *
+ * @return (void)
+ */
+function cacti_private_temp_warning($message) {
+	static $logged = array();
+
+	if (isset($logged[$message])) {
+		return;
+	}
+
+	$logged[$message] = true;
+
+	$name = 'private_temp_warned_' . hash('sha256', $message);
+	$last = read_config_option($name, true);
+
+	if (is_numeric($last) && $last > time() - 3600 && $last <= time()) {
+		return;
+	}
+
+	set_config_option($name, time());
+
+	cacti_log($message, false, 'POLLER');
 }
 
 /**
