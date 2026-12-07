@@ -122,8 +122,15 @@ try {
     $phase = 'identity';
     if ((int) ($_SESSION['sess_user_id'] ?? 0) !== $command['actor']
         || !is_string($_SESSION['sess_user_credential'] ?? null)
-        || !hash_equals($command['credential'], $_SESSION['sess_user_credential'])
-        || $consoleHandoff['realm'] !== null && !is_realm_allowed($consoleHandoff['realm'])) {
+        || !hash_equals($command['credential'], $_SESSION['sess_user_credential'])) {
+        throw new RuntimeException('Console actor was revoked.');
+    }
+    if ($consoleHandoff['realm'] !== null && !is_realm_allowed($consoleHandoff['realm'])) {
+        // An opted-in worker reports a realm revoked since its parent admitted
+        // the actor as the same typed denial as the bootstrap realm check.
+        if (defined('KADUPUL_BROWSER_WORKER_REALM_DENIAL') && KADUPUL_BROWSER_WORKER_REALM_DENIAL === true) {
+            throw new \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied();
+        }
         throw new RuntimeException('Console actor was revoked.');
     }
     $phase = 'extensions';
@@ -141,7 +148,7 @@ try {
     }
     echo json_encode(['status' => 'ok', 'actor' => $command['actor']] + $result, JSON_THROW_ON_ERROR | $consoleHandoff['json']);
 } catch (Throwable $error) {
-    if ($error instanceof \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied && $phase === 'bootstrap'
+    if ($error instanceof \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied && in_array($phase, ['bootstrap', 'identity'], true)
         && ($consoleHandoff['realm_denial'] ?? false) === true
         && defined('KADUPUL_BROWSER_WORKER_REALM_DENIAL') && KADUPUL_BROWSER_WORKER_REALM_DENIAL === true) {
         try {
