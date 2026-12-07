@@ -33,6 +33,7 @@ final class TemplateDetailsRoutesTest extends TestCase
     private Kernel $kernel;
     private ?ListScreen $denied = null;
     private bool $anonymous = false;
+    private bool $consoleAnonymous = false;
     private string $outcome = 'rows';
     private array $reads = [];
     private array $grants = [];
@@ -44,7 +45,7 @@ final class TemplateDetailsRoutesTest extends TestCase
         $this->kernel->boot();
         $container = $this->kernel->getContainer()->get('test.service_container');
         $console = $this->createStub(ConsoleAccess::class);
-        $console->method('consoleActor')->willReturn(new Actor(42, 'operator'));
+        $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->consoleAnonymous ? null : new Actor(42, 'operator'));
         $container->set(ConsoleAccess::class, $console);
         $this->preferences = new \PDO('sqlite::memory:');
         $this->preferences->exec('CREATE TABLE settings (name TEXT, value TEXT)');
@@ -145,6 +146,14 @@ final class TemplateDetailsRoutesTest extends TestCase
             self::assertSame($status, $response->getStatusCode());
             self::assertStringNotContainsString('private credentials', (string) $response->getContent());
         }
+    }
+
+    public function testAnUnidentifiedConsoleSessionIsRefusedBeforeAnyGrantOrRead(): void
+    {
+        $this->consoleAnonymous = true;
+        self::assertSame(401, $this->kernel->handle(Request::create('/template-details/data-settings/4'))->getStatusCode());
+        self::assertSame([], $this->grants);
+        self::assertSame([], $this->reads);
     }
 
     public function testMalformedFiltersAndTemplateRangesAreRejectedBeforeReading(): void

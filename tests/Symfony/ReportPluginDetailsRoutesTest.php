@@ -199,6 +199,15 @@ final class ReportPluginDetailsRoutesTest extends TestCase
         self::assertCount($before, $this->reads);
     }
 
+    public function testMalformedFiltersOnPersonalRoutesAreRejectedBeforeReading(): void
+    {
+        $before = count($this->reads);
+        foreach (['filter[]=x', 'rows=0', 'sort_column=password', 'delete=1'] as $query) {
+            self::assertSame(400, $this->kernel->handle(Request::create('/report-plugin/my-report-items/4?' . $query))->getStatusCode(), $query);
+        }
+        self::assertCount($before, $this->reads);
+    }
+
     public function testTheAuthorizedViewerIsPassedExplicitlyToTheReader(): void
     {
         $this->viewerId = 77;

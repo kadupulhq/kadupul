@@ -22,6 +22,15 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsAlias(FunctionReferences::class)]
 final readonly class DbalFunctionReferences implements FunctionReferences
 {
+    /** The table that holds each owner screen's record. */
+    private const array OWNERS = [
+        ListScreen::DeviceTemplates->value => 'host_template',
+        ListScreen::DataTemplates->value => 'data_template',
+        ListScreen::GraphTemplates->value => 'graph_templates',
+        ListScreen::DataQueries->value => 'snmp_query',
+        ListScreen::AggregateTemplates->value => 'aggregate_graph_templates',
+    ];
+
     public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
 
     public function read(FunctionReferenceView $view, ListFilters $filters, int $parentId): CatalogPage
@@ -29,14 +38,7 @@ final readonly class DbalFunctionReferences implements FunctionReferences
         if (!array_key_exists($filters->sortColumn, $view->columns())) {
             throw new \InvalidArgumentException('Invalid function reference sort.');
         }
-        $table = match ($view->parentScreen()) {
-            ListScreen::DeviceTemplates => 'host_template',
-            ListScreen::DataTemplates => 'data_template',
-            ListScreen::GraphTemplates => 'graph_templates',
-            ListScreen::DataQueries => 'snmp_query',
-            ListScreen::AggregateTemplates => 'aggregate_graph_templates',
-            default => throw new \LogicException('Unsupported template owner.'),
-        };
+        $table = self::OWNERS[$view->parentScreen()->value] ?? throw new \LogicException('Unsupported template owner.');
         $name = $this->database->fetchOne("SELECT name FROM `$table` WHERE id = ?", [$parentId]);
         if ($name === false) {
             throw new CatalogParentNotFound();

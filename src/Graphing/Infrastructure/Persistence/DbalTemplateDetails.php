@@ -22,6 +22,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsAlias(TemplateDetails::class)]
 final readonly class DbalTemplateDetails implements TemplateDetails
 {
+    /** The table that holds each owner screen's record. */
+    private const array OWNERS = [
+        ListScreen::DataTemplates->value => 'data_template',
+        ListScreen::GraphTemplates->value => 'graph_templates',
+        ListScreen::AggregateTemplates->value => 'aggregate_graph_templates',
+    ];
+
     public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
 
     public function read(TemplateView $view, ListFilters $filters, int $parentId): CatalogPage
@@ -29,12 +36,7 @@ final readonly class DbalTemplateDetails implements TemplateDetails
         if (!array_key_exists($filters->sortColumn, $view->columns())) {
             throw new \InvalidArgumentException('Invalid template sort.');
         }
-        $table = match ($view->parentScreen()) {
-            ListScreen::DataTemplates => 'data_template',
-            ListScreen::GraphTemplates => 'graph_templates',
-            ListScreen::AggregateTemplates => 'aggregate_graph_templates',
-            default => throw new \LogicException('Invalid template owner.'),
-        };
+        $table = self::OWNERS[$view->parentScreen()->value] ?? throw new \LogicException('Invalid template owner.');
         $name = $this->database->fetchOne("SELECT name FROM $table WHERE id = ?", [$parentId]);
         if ($name === false) {
             throw new CatalogParentNotFound();

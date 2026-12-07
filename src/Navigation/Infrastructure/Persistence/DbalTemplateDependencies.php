@@ -22,6 +22,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsAlias(TemplateDependencies::class)]
 final readonly class DbalTemplateDependencies implements TemplateDependencies
 {
+    /** The table that holds each owner screen's record. */
+    private const array OWNERS = [
+        ListScreen::DeviceTemplates->value => 'host_template',
+        ListScreen::DataTemplates->value => 'data_template',
+        ListScreen::GraphTemplates->value => 'graph_templates',
+    ];
+
     public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
 
     public function read(TemplateDependencyView $view, ListFilters $filters, int $parentId): CatalogPage
@@ -29,12 +36,7 @@ final readonly class DbalTemplateDependencies implements TemplateDependencies
         if (!array_key_exists($filters->sortColumn, $view->columns())) {
             throw new \InvalidArgumentException('Invalid template dependency sort.');
         }
-        $table = match ($view->parentScreen()) {
-            ListScreen::DeviceTemplates => 'host_template',
-            ListScreen::DataTemplates => 'data_template',
-            ListScreen::GraphTemplates => 'graph_templates',
-            default => throw new \LogicException('Unsupported template owner.'),
-        };
+        $table = self::OWNERS[$view->parentScreen()->value] ?? throw new \LogicException('Unsupported template owner.');
         $name = $this->database->fetchOne("SELECT name FROM `$table` WHERE id = ?", [$parentId]);
         if ($name === false) {
             throw new CatalogParentNotFound();

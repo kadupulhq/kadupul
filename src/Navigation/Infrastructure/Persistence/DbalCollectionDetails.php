@@ -22,6 +22,14 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsAlias(CollectionDetails::class)]
 final readonly class DbalCollectionDetails implements CollectionDetails
 {
+    /** The table that holds each owner screen's record. */
+    private const array OWNERS = [
+        ListScreen::Collectors->value => 'poller',
+        ListScreen::DataQueries->value => 'snmp_query',
+        ListScreen::Trees->value => 'graph_tree',
+        ListScreen::GraphTemplates->value => 'graph_templates',
+    ];
+
     public function __construct(#[Autowire(service: 'doctrine.dbal.web_connection')] private Connection $database) {}
 
     public function read(CollectionView $view, ListFilters $filters, int $parentId): CatalogPage
@@ -29,13 +37,7 @@ final readonly class DbalCollectionDetails implements CollectionDetails
         if (!array_key_exists($filters->sortColumn, $view->columns())) {
             throw new \InvalidArgumentException('Invalid collection sort.');
         }
-        $table = match ($view->parentScreen()) {
-            ListScreen::Collectors => 'poller',
-            ListScreen::DataQueries => 'snmp_query',
-            ListScreen::Trees => 'graph_tree',
-            ListScreen::GraphTemplates => 'graph_templates',
-            default => throw new \LogicException('Unsupported collection owner.'),
-        };
+        $table = self::OWNERS[$view->parentScreen()->value] ?? throw new \LogicException('Unsupported collection owner.');
         $name = $this->database->fetchOne("SELECT name FROM `$table` WHERE id = ?", [$parentId]);
         if ($name === false) {
             throw new CatalogParentNotFound();
