@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Juurdepääs keelatud."
+"Clear the stored value": "Tühjenda salvestatud väärtus"
 "Confirm %label%": "Kinnita %label%"
 "Invalid settings request.": "Vigane seadete päring."
 "Leave blank to keep the stored value.": "Salvestatud väärtuse säilitamiseks jätke tühjaks."

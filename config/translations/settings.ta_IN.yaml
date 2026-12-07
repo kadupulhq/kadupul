@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "அணுகல் மறுக்கப்பட்டது."
+"Clear the stored value": "சேமித்த மதிப்பை அழி"
 "Confirm %label%": "%label% உறுதிப்படுத்தவும்"
 "Invalid settings request.": "தவறான அமைப்புகள் கோரிக்கை."
 "Leave blank to keep the stored value.": "சேமித்த மதிப்பை வைத்திருக்க காலியாக விடவும்."

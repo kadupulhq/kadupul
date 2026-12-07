@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Prístup zamietnutý."
+"Clear the stored value": "Vymazať uloženú hodnotu"
 "Confirm %label%": "Potvrďte %label%"
 "Invalid settings request.": "Neplatná požiadavka na nastavenia."
 "Leave blank to keep the stored value.": "Ponechajte prázdne, ak chcete zachovať uloženú hodnotu."

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "መዳረሻ ተከልክሏል።"
+"Clear the stored value": "የተቀመጠውን እሴት አጽዳ"
 "Confirm %label%": "%label% ያረጋግጡ"
 "Invalid settings request.": "ልክ ያልሆነ የቅንብሮች ጥያቄ።"
 "Leave blank to keep the stored value.": "የተቀመጠውን እሴት ለማቆየት ባዶ ይተዉት።"

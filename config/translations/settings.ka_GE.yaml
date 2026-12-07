@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "წვდომა აკრძალულია."
+"Clear the stored value": "შენახული მნიშვნელობის გასუფთავება"
 "Confirm %label%": "დაადასტურეთ %label%"
 "Invalid settings request.": "პარამეტრების არასწორი მოთხოვნა."
 "Leave blank to keep the stored value.": "შენახული მნიშვნელობის შესანარჩუნებლად დატოვეთ ცარიელი."

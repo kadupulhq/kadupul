@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "A hozzáférés megtagadva."
+"Clear the stored value": "A tárolt érték törlése"
 "Confirm %label%": "%label% megerősítése"
 "Invalid settings request.": "Érvénytelen beállítási kérés."
 "Leave blank to keep the stored value.": "Hagyja üresen a tárolt érték megtartásához."

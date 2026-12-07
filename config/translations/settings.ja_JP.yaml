@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "アクセスが拒否されました。"
+"Clear the stored value": "保存された値を消去"
 "Confirm %label%": "%label% の確認"
 "Invalid settings request.": "無効な設定リクエストです。"
 "Leave blank to keep the stored value.": "保存されている値を維持するには空欄のままにしてください。"

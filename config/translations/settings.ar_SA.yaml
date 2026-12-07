@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "تم رفض الوصول."
+"Clear the stored value": "مسح القيمة المخزنة"
 "Confirm %label%": "تأكيد %label%"
 "Invalid settings request.": "طلب إعدادات غير صالح."
 "Leave blank to keep the stored value.": "اتركه فارغًا للاحتفاظ بالقيمة المخزنة."

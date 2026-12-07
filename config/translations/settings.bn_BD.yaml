@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "অ্যাক্সেস প্রত্যাখ্যাত হয়েছে।"
+"Clear the stored value": "সংরক্ষিত মান মুছুন"
 "Confirm %label%": "%label% নিশ্চিত করুন"
 "Invalid settings request.": "অবৈধ সেটিংস অনুরোধ।"
 "Leave blank to keep the stored value.": "সংরক্ষিত মান রাখতে ফাঁকা রাখুন।"

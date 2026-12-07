@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "拒絕存取。"
+"Clear the stored value": "清除已儲存的值"
 "Confirm %label%": "確認%label%"
 "Invalid settings request.": "無效的設定請求。"
 "Leave blank to keep the stored value.": "留空以保留已儲存的值。"

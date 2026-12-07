@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Dostop zavrnjen."
+"Clear the stored value": "Počisti shranjeno vrednost"
 "Confirm %label%": "Potrdite %label%"
 "Invalid settings request.": "Neveljavna zahteva za nastavitve."
 "Leave blank to keep the stored value.": "Pustite prazno, da ohranite shranjeno vrednost."

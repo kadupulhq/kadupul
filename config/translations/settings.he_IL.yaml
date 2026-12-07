@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "הגישה נדחתה."
+"Clear the stored value": "ניקוי הערך השמור"
 "Confirm %label%": "אישור %label%"
 "Invalid settings request.": "בקשת הגדרות לא תקינה."
 "Leave blank to keep the stored value.": "השאירו ריק כדי לשמור על הערך המאוחסן."

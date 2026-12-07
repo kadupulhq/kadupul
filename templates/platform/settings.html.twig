@@ -68,6 +68,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
                         {# A stored secret is never sent to the browser; leaving the box blank keeps it. #}
                         <input type="password" id="{{ id }}" name="{{ field.name }}" value="" autocomplete="new-password"{% if field.maxLength %} maxlength="{{ field.maxLength }}"{% endif %}{% if wrong %} aria-invalid="true"{% endif %} aria-describedby="{{ id }}-keep{% if field.description %} {{ id }}-help{% endif %}">
                         <p id="{{ id }}-keep">{{ 'Leave blank to keep the stored value.'|trans({}, 'settings') }}</p>
+                        {% if field.method != 'textbox_password' %}
+                            <input type="checkbox" id="{{ id }}-clear" name="{{ field.name }}_clear" value="on">
+                            <label for="{{ id }}-clear">{{ 'Clear the stored value'|trans({}, 'settings') }}</label>
+                        {% endif %}
                         {% if field.method == 'textbox_password' %}
                             <label for="{{ id }}-confirm">{{ 'Confirm %label%'|trans({'%label%': field.label}, 'settings') }}</label>
                             <input type="password" id="{{ id }}-confirm" name="{{ field.name }}_confirm" value="" autocomplete="new-password"{% if field.maxLength %} maxlength="{{ field.maxLength }}"{% endif %}{% if wrong %} aria-invalid="true"{% endif %}>

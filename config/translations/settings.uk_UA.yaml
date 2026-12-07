@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Доступ заборонено."
+"Clear the stored value": "Очистити збережене значення"
 "Confirm %label%": "Підтвердьте %label%"
 "Invalid settings request.": "Недійсний запит налаштувань."
 "Leave blank to keep the stored value.": "Залиште порожнім, щоб зберегти збережене значення."

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "ปฏิเสธการเข้าถึง"
+"Clear the stored value": "ล้างค่าที่จัดเก็บไว้"
 "Confirm %label%": "ยืนยัน %label%"
 "Invalid settings request.": "คำขอการตั้งค่าไม่ถูกต้อง"
 "Leave blank to keep the stored value.": "เว้นว่างไว้เพื่อคงค่าที่จัดเก็บไว้"

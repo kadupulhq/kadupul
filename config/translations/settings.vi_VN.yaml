@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Truy cập bị từ chối."
+"Clear the stored value": "Xóa giá trị đã lưu"
 "Confirm %label%": "Xác nhận %label%"
 "Invalid settings request.": "Yêu cầu cài đặt không hợp lệ."
 "Leave blank to keep the stored value.": "Để trống để giữ giá trị đã lưu."

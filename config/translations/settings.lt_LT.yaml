@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Prieiga uždrausta."
+"Clear the stored value": "Išvalyti išsaugotą reikšmę"
 "Confirm %label%": "Patvirtinkite %label%"
 "Invalid settings request.": "Netinkama nustatymų užklausa."
 "Leave blank to keep the stored value.": "Palikite tuščią, kad būtų išsaugota saugoma reikšmė."

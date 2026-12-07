@@ -104,6 +104,10 @@ final readonly class SettingsSubmission
                         $refuse(SettingsChange::PASSWORDS, $name);
                     } elseif ($value !== '') {
                         $write($name, $value);
+                    } elseif ($field->method !== 'textbox_password' && self::text($posted[$name . '_clear'] ?? '') === 'on') {
+                        // settings.php saved a blanked text secret as empty; a typed value wins over the clear box.
+                        // It skipped a blank textbox_password, so password fields have no clear box.
+                        $write($name, '');
                     }
                     break;
                 case $field->method === 'drop_multi':

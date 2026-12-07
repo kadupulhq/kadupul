@@ -123,6 +123,9 @@ final class SettingsRoutesTest extends TestCase
         }
         self::assertStringContainsString('name="settings_smtp_password_confirm" value=""', $page);
         self::assertStringNotContainsString('oauth_client_secret_confirm', $page);
+        // Only a text secret offers a clear box; a blank password already keeps its stored value.
+        self::assertStringContainsString('<input type="checkbox" id="setting-oauth_client_secret-clear" name="oauth_client_secret_clear" value="on">', $page);
+        self::assertStringNotContainsString('settings_smtp_password_clear', $page);
         self::assertStringContainsString('Leave blank to keep the stored value.', $page);
         // A plugin tab is listed and its field renders like core ones.
         self::assertStringContainsString('href="/settings/fixture"', $page);
@@ -165,6 +168,16 @@ final class SettingsRoutesTest extends TestCase
         self::assertSame(405, $this->post('/settings', ['_token' => 'csrf-token'])->getStatusCode());
         self::assertSame([], $this->saves);
         self::assertSame([], $this->reads);
+    }
+
+    public function testTheClearBoxReachesTheWorkerWithTheBlankSecret(): void
+    {
+        $this->result = new SettingsSaveResult('saved', [['level' => 'info', 'text' => 'Save Successful.']], [], false);
+        $response = $this->post('/settings/mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on', '_token' => 'csrf-token']);
+
+        self::assertSame(200, $response->getStatusCode());
+        // The worker applies the clear rule (SettingsWorkerTest); the route passes the box through unchanged.
+        self::assertSame([[42, 'mail', ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on']]], $this->saves);
     }
 
     public function testASavedTabShowsTheWorkerMessages(): void

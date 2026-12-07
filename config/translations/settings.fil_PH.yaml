@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Tinanggihan ang access."
+"Clear the stored value": "I-clear ang naka-save na halaga"
 "Confirm %label%": "Kumpirmahin ang %label%"
 "Invalid settings request.": "Di-wastong kahilingan sa mga setting."
 "Leave blank to keep the stored value.": "Iwanang blangko para panatilihin ang naka-imbak na halaga."

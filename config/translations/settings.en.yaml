@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Access denied."
+"Clear the stored value": "Clear the stored value"
 "Confirm %label%": "Confirm %label%"
 "Invalid settings request.": "Invalid settings request."
 "Leave blank to keep the stored value.": "Leave blank to keep the stored value."

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Zugriff verweigert."
+"Clear the stored value": "Gespeicherten Wert löschen"
 "Confirm %label%": "%label% bestätigen"
 "Invalid settings request.": "Ungültige Einstellungsanfrage."
 "Leave blank to keep the stored value.": "Leer lassen, um den gespeicherten Wert beizubehalten."

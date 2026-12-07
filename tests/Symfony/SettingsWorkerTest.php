@@ -79,6 +79,18 @@ final class SettingsWorkerTest extends TestCase
         self::assertSame([true, true], array_column($run['answer']['page']['fields'], 'secret'));
     }
 
+    public function testTheClearBoxEmptiesAStoredTextSecret(): void
+    {
+        $run = $this->worker(['operation' => 'save', 'tab' => 'mail', 'fields' => ['settings_smtp_password' => '', 'settings_smtp_password_confirm' => '',
+            'oauth2_client_secret' => '', 'oauth2_client_secret_clear' => 'on']], stored: ['settings_smtp_password' => 'stored-smtp-secret', 'oauth2_client_secret' => 'stored-oauth-secret']);
+
+        self::assertSame(0, $run['exit'], $run['stderr']);
+        self::assertSame('saved', $run['answer']['result']['status']);
+        // The password is untouched; only the cleared text secret is written, as empty.
+        $writes = array_values(array_filter($run['calls'], static fn(array $call): bool => $call[0] === 'execute' && str_starts_with($call[1], 'REPLACE')));
+        self::assertSame([['execute', 'REPLACE INTO settings (name, value) VALUES (?, ?)', ['oauth2_client_secret', ''], 'main']], $writes);
+    }
+
     public function testAnAdmittedSaveWritesBoundRowsRunsTheHooksAndReplicates(): void
     {
         $run = $this->worker(['operation' => 'save', 'tab' => 'fixture', 'fields' => ['fixture_mode' => 'fast', 'fixture_enabled' => 'on', "x');DROP" => 'ignored']]);

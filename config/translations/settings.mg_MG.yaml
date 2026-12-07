@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Tsy nahazo alalana."
+"Clear the stored value": "Fafao ny sanda voatahiry"
 "Confirm %label%": "Hamafiso ny %label%"
 "Invalid settings request.": "Fangatahana fikirana tsy manan-kery."
 "Leave blank to keep the stored value.": "Avelao ho foana raha hitazona ny sanda voatahiry."

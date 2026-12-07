@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Pääsy estetty."
+"Clear the stored value": "Tyhjennä tallennettu arvo"
 "Confirm %label%": "Vahvista %label%"
 "Invalid settings request.": "Virheellinen asetuspyyntö."
 "Leave blank to keep the stored value.": "Jätä tyhjäksi, jos haluat säilyttää tallennetun arvon."

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Akses ditolak."
+"Clear the stored value": "Hapus nilai yang tersimpan"
 "Confirm %label%": "Konfirmasi %label%"
 "Invalid settings request.": "Permintaan pengaturan tidak valid."
 "Leave blank to keep the stored value.": "Biarkan kosong untuk mempertahankan nilai yang tersimpan."

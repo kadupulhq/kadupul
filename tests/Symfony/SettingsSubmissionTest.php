@@ -50,6 +50,19 @@ final class SettingsSubmissionTest extends TestCase
             [['name' => 'smtp_password', 'value' => 'n3w', 'local' => false], ['name' => 'oauth_client_secret', 'value' => 'abc', 'local' => false]],
             $this->submit($fields, ['smtp_password' => 'n3w', 'smtp_password_confirm' => 'n3w', 'oauth_client_secret' => 'abc'])->writes
         );
+        // A text secret's clear box empties it; a typed value wins over the box; a blank one without it keeps the stored value.
+        self::assertSame(
+            [['name' => 'oauth_client_secret', 'value' => '', 'local' => false]],
+            $this->submit($fields, ['oauth_client_secret' => '', 'oauth_client_secret_clear' => 'on'])->writes
+        );
+        self::assertSame(
+            [['name' => 'oauth_client_secret', 'value' => 'abc', 'local' => false]],
+            $this->submit($fields, ['oauth_client_secret' => 'abc', 'oauth_client_secret_clear' => 'on'])->writes
+        );
+        self::assertSame([], $this->submit($fields, ['oauth_client_secret' => ''])->writes);
+        // A blank password is skipped as legacy did; a clear box sent anyway is ignored.
+        self::assertSame([], $this->submit($fields, ['smtp_password' => '', 'smtp_password_confirm' => '', 'smtp_password_clear' => 'on'])->writes);
+
         $mismatch = $this->submit($fields, ['smtp_password' => 'n3w', 'smtp_password_confirm' => 'other', 'oauth_client_secret' => 'abc']);
         self::assertSame([SettingsChange::PASSWORDS], $mismatch->errors);
         self::assertSame(['smtp_password'], $mismatch->invalid);

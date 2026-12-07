@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "دسترسی رد شد."
+"Clear the stored value": "پاک کردن مقدار ذخیره‌شده"
 "Confirm %label%": "تأیید %label%"
 "Invalid settings request.": "درخواست تنظیمات نامعتبر است."
 "Leave blank to keep the stored value.": "برای حفظ مقدار ذخیره‌شده خالی بگذارید."

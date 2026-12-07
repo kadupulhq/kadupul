@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "पहुँच अस्वीकृत।"
+"Clear the stored value": "भण्डारण गरिएको मान खाली गर्नुहोस्"
 "Confirm %label%": "%label% पुष्टि गर्नुहोस्"
 "Invalid settings request.": "अमान्य सेटिङ अनुरोध।"
 "Leave blank to keep the stored value.": "भण्डारण गरिएको मान राख्न खाली छोड्नुहोस्।"

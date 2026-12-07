@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Tilgang nektet."
+"Clear the stored value": "Tøm den lagrede verdien"
 "Confirm %label%": "Bekreft %label%"
 "Invalid settings request.": "Ugyldig forespørsel om innstillinger."
 "Leave blank to keep the stored value.": "La feltet stå tomt for å beholde den lagrede verdien."

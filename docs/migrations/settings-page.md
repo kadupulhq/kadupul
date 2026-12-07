@@ -36,14 +36,20 @@ autoescaped Twig page. LTS is unchanged.
   redisplays the submitted values (never secrets).
 - Stored passwords and secrets, including the OAuth2 client secret, are never
   sent to the browser. A blank box keeps the stored value. A password must match
-  its confirmation.
+  its confirmation. A blank password was already skipped by legacy. A text
+  secret (such as the OAuth2 client secret) has a "Clear the stored value" box
+  instead, because legacy cleared it when the box was blanked; a typed value wins
+  over the box.
 - A choice must be one of the listed options or the stored value. Multi-selects
   accept only listed options. Values are limited to 4,096 characters.
 - Path fields refuse stream wrappers and NUL bytes and are only checked for
   existence; nothing is executed.
 - Viewing the Boost tab with more than one enabled collector no longer writes
   `boost_rrd_update_enable` and `boost_redirect`. An enabled box is shown
-  locked and keeps its stored value; a disabled one stays editable.
+  locked and keeps its stored value; a disabled one stays editable. The poller
+  (`poller.php` and `multiple_poller_boost_check()`) turns Boost back on every
+  cycle while more than one collector is enabled, so nothing depends on the page
+  writing it.
 - Plugin fields using `drop_callback`, `drop_tree` or `drop_color` are plain
   selects, and `custom` fields a text box with the stored value, so they still
   save. `file`, `button` and `submit` fields are shown read-only, as they never

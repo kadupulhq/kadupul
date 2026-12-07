@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Access denied.": "Adgang nægtet."
+"Clear the stored value": "Ryd den gemte værdi"
 "Confirm %label%": "Bekræft %label%"
 "Invalid settings request.": "Ugyldig anmodning om indstillinger."
 "Leave blank to keep the stored value.": "Lad feltet stå tomt for at beholde den gemte værdi."
