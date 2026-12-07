@@ -30,8 +30,11 @@ def verify_reports(harness, session, user_id, check):
         for script, scope in (('reports_admin.php', 'admin'), ('reports_user.php', 'user')):
             forwarded = session.request(f'/{script}?' + urllib.parse.urlencode({'action': 'edit', 'id': report_id, 'tab': 'items'}))
             target = urllib.parse.urlparse(forwarded['url'].removeprefix('<BASE>'))
-            check(forwarded['status'] == 200 and target.path == f'/app.php/reports/{scope}/{report_id}'
-                  and urllib.parse.parse_qs(target.query) == {'tab': ['items']}, f'Report native bookmark reaches the {scope} page')
+            reached = (forwarded['status'] == 200 and target.path == f'/app.php/reports/{scope}/{report_id}'
+                       and urllib.parse.parse_qs(target.query) == {'tab': ['items']})
+            message = f'Report native bookmark reaches the {scope} page'
+            # A failure names where the bookmark ended, which is all a CI log can show.
+            check(reached, message if reached else f'{message} (HTTP {forwarded["status"]} at {target.path})')
         # The picker shows whatever label the options route gives the device.
         options = session.request('/app.php/reports/admin/options/hosts?' + urllib.parse.urlencode({'term': tag}))
         labels = [option['label'] for option in options.get('json') or [] if option.get('id') == device_id]
