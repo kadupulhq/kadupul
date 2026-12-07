@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Automation\Infrastructure\Legacy;
+
+use Kadupul\Automation\Application\Port\DiscoveryLauncher;
+use Kadupul\IdentityAccess\Contract\AuditEvent;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\Process\Process;
+
+/**
+ * exec_background() and call_remote_data_collector() need the legacy
+ * bootstrap, so bin/legacy-network-discover.php starts the discoveries and
+ * reports one outcome per network.
+ */
+#[AsAlias(DiscoveryLauncher::class)]
+final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
+{
+    public const string MARKER = 'KADUPUL_NETWORK_DISCOVER_RESULT';
+    private const array OUTCOMES = [self::STARTED, self::RUNNING, self::DISABLED, self::MISSING];
+
+    public function __construct(
+        private DatabaseConnection $database,
+        private AuditTrail $audit,
+        private string $projectDir,
+        private float $timeout = 60,
+    ) {}
+
+    public function discover(int $actorId, array $ids, bool $debug): array
+    {
+        $outcome = AuditEvent::FAILED;
+        try {
+            $process = new Process([$this->binary(), $this->projectDir . '/bin/legacy-network-discover.php'], $this->projectDir);
+            $process->setTimeout($this->timeout);
+            $process->setInput(json_encode(['actor' => $actorId, 'networks' => $ids, 'debug' => $debug], JSON_THROW_ON_ERROR));
+            $process->run();
+            $outcomes = self::outcomes($process->getOutput(), $ids);
+            if (!$process->isSuccessful()) {
+                throw new \RuntimeException('Discovery start was not confirmed.');
+            }
+            $outcome = AuditEvent::SUCCEEDED;
+            return $outcomes;
+        } finally {
+            try {
+                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovery_network.discover', 'automation_network', implode(',', $ids), AuditEvent::ALLOWED, $outcome));
+            } catch (\Throwable) {
+                // Audit failure does not change the worker's confirmed outcome.
+            }
+        }
+    }
+
+    /**
+     * The worker's marker line must name exactly the requested networks.
+     *
+     * @param non-empty-list<int> $ids
+     * @return array<int, self::STARTED|self::RUNNING|self::DISABLED|self::MISSING>
+     */
+    public static function outcomes(string $output, array $ids): array
+    {
+        if (preg_match_all('/^' . self::MARKER . '=(\{[^\r\n]+\})$/m', $output, $matches) !== 1) {
+            throw new \RuntimeException('Discovery start outcome is unknown.');
+        }
+        $result = json_decode($matches[1][0], true, 4);
+        $reported = is_array($result) && ($result['status'] ?? null) === 'ok' && is_array($result['networks'] ?? null) ? $result['networks'] : null;
+        $outcomes = [];
+        foreach ($ids as $id) {
+            $value = $reported[(string) $id] ?? $reported[$id] ?? null;
+            if (!in_array($value, self::OUTCOMES, true)) {
+                throw new \RuntimeException('Discovery start was not confirmed.');
+            }
+            $outcomes[$id] = $value;
+        }
+        if ($reported === null || count($reported) !== count($ids)) {
+            throw new \RuntimeException('Discovery start was not confirmed.');
+        }
+        return $outcomes;
+    }
+
+    private function binary(): string
+    {
+        // A web SAPI's PHP_BINARY names the server, so use the configured CLI
+        // interpreter as the other legacy workers do.
+        $statement = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
+        $configured = $statement === false ? false : $statement->fetchColumn();
+        return is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
+    }
+}
