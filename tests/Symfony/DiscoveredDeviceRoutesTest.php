@@ -341,6 +341,55 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         $adder->add(42, [7], 1, 5, 3);
     }
 
+    public function testTheAdderAuditsEveryConfirmedOrFailedAdd(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-device-add-' . bin2hex(random_bytes(6));
+        self::assertTrue(mkdir($directory . '/bin', 0700, true));
+        $settings = new \PDO('sqlite::memory:');
+        $settings->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+        $settings->exec("INSERT INTO settings VALUES ('path_php_binary', " . $settings->quote(PHP_BINARY) . ')');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($settings);
+        $access = $this->createMock(AutomationTemplateAccess::class);
+        $access->method('authorize')->willReturn(new Actor(42, 'admin'));
+        $events = [];
+        $audit = $this->createMock(AuditTrail::class);
+        $audit->method('record')->willReturnCallback(static function (AuditEvent $event) use (&$events): void {
+            $events[] = [$event->decision, $event->outcome, $event->targetId];
+        });
+        $adder = new LegacyDiscoveredDeviceAdder($database, $audit, $access, $directory);
+        $worker = $directory . '/bin/legacy-discovered-device-add.php';
+        $report = static fn(string $result, int $exit): string => '<?php file_put_contents(__DIR__ . "/command", stream_get_contents(STDIN)); echo '
+            . var_export(LegacyDiscoveredDeviceAdder::MARKER . '=' . $result . "\n", true) . '; exit(' . $exit . ');';
+        try {
+            file_put_contents($worker, $report('{"status":"ok","host_template":5,"availability_method":3}', 0));
+            self::assertSame(['host_template' => 5, 'availability_method' => 3], $adder->suggest([7, 8]));
+            self::assertSame(['command' => 'suggest', 'devices' => [7, 8]], json_decode((string) file_get_contents($directory . '/bin/command'), true));
+            $added = '{"status":"ok","devices":{"7":{"outcome":"added","description":"edge"},"8":{"outcome":"failed","description":"10.0.0.8"}}}';
+            foreach ([0, 1] as $exit) {
+                file_put_contents($worker, $report($added, $exit));
+                try {
+                    self::assertSame([7 => ['outcome' => 'added', 'description' => 'edge'], 8 => ['outcome' => 'failed', 'description' => '10.0.0.8']], $adder->add(42, [7, 8], 1, 5, 3));
+                    self::assertSame(0, $exit, 'A failed worker was confirmed.');
+                } catch (\RuntimeException $error) {
+                    self::assertSame(1, $exit, $error->getMessage());
+                }
+                self::assertSame(
+                    ['command' => 'add', 'actor' => 42, 'devices' => [7, 8], 'poller_id' => 1, 'host_template' => 5, 'availability_method' => 3],
+                    json_decode((string) file_get_contents($directory . '/bin/command'), true)
+                );
+            }
+        } finally {
+            foreach ([$worker, $directory . '/bin/command'] as $file) {
+                @unlink($file);
+            }
+            @rmdir($directory . '/bin');
+            @rmdir($directory);
+        }
+        // A selection of several results is audited too: a list of IDs is not a valid audit target.
+        self::assertSame([[AuditEvent::ALLOWED, AuditEvent::SUCCEEDED, 'automation_device'], [AuditEvent::ALLOWED, AuditEvent::FAILED, 'automation_device']], $events);
+    }
+
     /**
      * @param list<int> $ids
      * @return array<string, string>

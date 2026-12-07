@@ -73,8 +73,9 @@ final readonly class LegacyDiscoveredDeviceAdder implements DiscoveredDeviceAdde
             $outcome = AuditEvent::SUCCEEDED;
             return $outcomes;
         } finally {
+            // As the audited bulk writes do, the target is the type: a list of IDs is not a valid audit target.
             try {
-                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovered_device.add', 'automation_device', implode(',', $ids), $decision, $outcome));
+                $this->audit->record(new AuditEvent(bin2hex(random_bytes(16)), $actorId, 'automation.discovered_device.add', 'automation_device', 'automation_device', $decision, $outcome));
             } catch (\Throwable) {
                 // Audit failure does not change the worker's confirmed outcome.
             }
