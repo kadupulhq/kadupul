@@ -18,7 +18,7 @@ namespace Kadupul\Reporting\Infrastructure\Legacy;
  */
 final class ReportWorkerRuntime
 {
-    public const array OPERATIONS = ['preview', 'events', 'send', 'choices', 'options', 'check'];
+    public const array OPERATIONS = ['preview', 'events', 'send', 'choices', 'options', 'check', 'hidden'];
     public const array OPTION_KINDS = ['hosts', 'graph-templates', 'graphs', 'branches'];
     public const array FILTERS = ['site_id', 'host_id', 'host_template_id', 'graph_template_id', 'tree_id', 'branch_id', 'local_graph_id'];
 
@@ -42,7 +42,7 @@ final class ReportWorkerRuntime
             return false;
         }
         return match ($operation) {
-            'preview', 'events' => count($reports) === 1,
+            'preview', 'events', 'hidden' => count($reports) === 1 && $filters === [],
             'send' => $reports !== [],
             'choices' => $reports === [] && array_diff(array_keys($filters), ['tree_id', 'host_id', 'graph_template_id', 'local_graph_id']) === [],
             'options' => $reports === [] && $command['kind'] !== '' && !isset($filters['branch_id']),
@@ -62,6 +62,7 @@ final class ReportWorkerRuntime
             'send' => ['results' => array_map(fn(int $id): array => $this->send($id, $actorId), $command['reports'])],
             'choices' => $this->choices($command['filters'], $actorId),
             'check' => ['rejected' => $this->check($command['filters'], $actorId)],
+            'hidden' => $this->hidden($command['reports'][0], $actorId),
             default => ['options' => $this->options($command['kind'], $command['term'], $command['filters'])],
         };
     }
@@ -205,6 +206,49 @@ final class ReportWorkerRuntime
             }
         }
         return $rejected;
+    }
+
+    /**
+     * For every item of the report, the stored ids the actor may no longer
+     * see, judged as check() judges a new choice. Sites and device templates
+     * are not permission-controlled, so they are never hidden.
+     *
+     * @return array<string, mixed>
+     */
+    private function hidden(int $reportId, int $actorId): array
+    {
+        if (!$this->allowed($reportId, $actorId)) {
+            return ['outcome' => 'denied'];
+        }
+        $trees = self::pairs(get_allowed_trees(), 'id', 'name');
+        $branches = [];
+        $hidden = [];
+        $rows = db_fetch_assoc_prepared('SELECT id, tree_id, branch_id, host_id, graph_template_id, local_graph_id FROM reports_items WHERE report_id = ?', [$reportId]);
+        foreach (is_array($rows) ? $rows : [] as $row) {
+            $id = static fn(string $key): int => is_array($row) && is_numeric($row[$key] ?? null) ? (int) $row[$key] : 0;
+            $tree = $id('tree_id');
+            $fields = [];
+            if ($tree > 0 && !isset($trees[$tree])) {
+                $fields[] = 'tree_id';
+            }
+            if ($id('branch_id') > 0) {
+                $branches[$tree] ??= isset($trees[$tree]) ? self::pairs(get_allowed_branches('gt.id=' . $tree), 'id', 'name') : [];
+                if (!isset($branches[$tree][$id('branch_id')])) {
+                    $fields[] = 'branch_id';
+                }
+            }
+            if ($id('host_id') > 0 && !is_device_allowed($id('host_id'), $actorId)) {
+                $fields[] = 'host_id';
+            }
+            if ($id('graph_template_id') > 0 && !is_graph_template_allowed($id('graph_template_id'), $actorId)) {
+                $fields[] = 'graph_template_id';
+            }
+            if ($id('local_graph_id') > 0 && !is_graph_allowed($id('local_graph_id'), $actorId)) {
+                $fields[] = 'local_graph_id';
+            }
+            $hidden[$id('id')] = $fields;
+        }
+        return ['items' => $hidden];
     }
 
     /** @return array<int, string> every site, as the legacy item form listed them */

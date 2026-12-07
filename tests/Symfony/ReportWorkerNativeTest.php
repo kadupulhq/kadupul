@@ -180,6 +180,22 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertSame(['tree_id', 'host_id'], $check(['tree_id' => 6, 'host_id' => 11]));
         self::assertSame(['branch_id'], $check(['tree_id' => 5, 'branch_id' => 8]));
         self::assertSame(['host_id', 'local_graph_id'], $check(['host_id' => 999, 'local_graph_id' => 999]));
+
+        // The Items tab hides the same stored ids: a closed tree and its branch, and a denied device.
+        $item = $this->database->prepare("INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, site_id, host_template_id, host_id, graph_template_id, local_graph_id, timespan, align, item_text, font_size, sequence)
+            VALUES (1, ?, ?, ?, '', '', -1, -1, ?, -1, 0, 7, 1, '', 10, 2)");
+        $ids = [];
+        foreach ([[3, 6, 8, -1], [3, 5, 7, -1], [5, 0, 0, 11], [5, 0, 0, 10]] as $row) {
+            self::assertTrue($item->execute($row));
+            $ids[] = (int) $this->database->lastInsertId();
+        }
+        $hidden = $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [1]])['items'];
+        self::assertSame(['tree_id', 'branch_id'], $hidden[$ids[0]]);
+        self::assertSame([], $hidden[$ids[1]]);
+        self::assertSame(['host_id'], $hidden[$ids[2]]);
+        self::assertSame([], $hidden[$ids[3]]);
+        self::assertCount(5, $hidden);
+        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]));
     }
 
     public function testTheHandoffRefusesAnActorWithoutTheRealmOrSession(): void

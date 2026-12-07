@@ -113,7 +113,7 @@ final readonly class ReportController
             return match ($tab) {
                 'details' => $this->details($scope, $report, $id, self::number($report['user_id'] ?? null), self::initial($report), $request, $gate, $settings, $save, $forms, $twig, $urls, $translator),
                 'items' => $this->render($twig, $request, 'reporting/edit.html.twig', $view + [
-                    'items' => $store->items($id), 'timespans' => ReportChoices::TIMESPANS,
+                    'items' => self::masked($store->items($id), $engine->hiddenItemFields($scope, $actor->id, $id)), 'timespans' => ReportChoices::TIMESPANS,
                     'send' => $forms->create(ReportActionType::class, ['selection' => (string) $id], ['action' => $urls->generate('reporting_report_send', ['scope' => $scope->value, 'id' => $id])])->createView(),
                 ]),
                 'events' => $this->render($twig, $request, 'reporting/edit.html.twig', $view + ['events' => $engine->events($scope, $actor->id, $id)]),
@@ -252,6 +252,28 @@ final readonly class ReportController
             'subject' => $text('subject'), 'from_name' => $text('from_name'), 'from_email' => $text('from_email'),
             'email' => $text('email'), 'bcc' => $text('bcc'), 'attachment_type' => $int('attachment_type'), 'revision' => $text('revision'),
         ];
+    }
+
+    /**
+     * Replaces each name the actor may not see with its id, as the item form
+     * does. An item the permission check did not cover hides every name.
+     *
+     * @param list<array<string, mixed>> $items
+     * @param array<int, list<string>> $hidden
+     * @return list<array<string, mixed>>
+     */
+    private static function masked(array $items, array $hidden): array
+    {
+        $names = ['tree_id' => 'tree_name', 'branch_id' => 'branch_name', 'host_id' => 'host_name', 'graph_template_id' => 'graph_template_name', 'local_graph_id' => 'graph_name'];
+        foreach ($items as $index => $item) {
+            foreach ($hidden[self::number($item['id'] ?? null)] ?? array_keys($names) as $field) {
+                $stored = self::number($item[$field] ?? null);
+                if ($stored > 0) {
+                    $items[$index][$names[$field]] = '#' . $stored;
+                }
+            }
+        }
+        return $items;
     }
 
     private static function number(mixed $value): int

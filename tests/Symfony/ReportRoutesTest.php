@@ -49,6 +49,8 @@ final class ReportRoutesTest extends TestCase
     private array $engineCalls = [];
     /** @var list<string> */
     private array $rejected = [];
+    /** @var array<int, list<string>>|null item fields the actor may not see; null leaves every item visible */
+    private ?array $hidden = null;
     private int $own;
     private int $foreign;
 
@@ -105,6 +107,10 @@ final class ReportRoutesTest extends TestCase
         $engine->method('rejectedItemFields')->willReturnCallback(function (ReportScope $scope, int $actor, array $ids): array {
             $this->engineCalls[] = ['rejectedItemFields', $ids];
             return array_values(array_intersect($this->rejected, array_keys($ids)));
+        });
+        $engine->method('hiddenItemFields')->willReturnCallback(function (ReportScope $scope, int $actor, int $report): array {
+            $this->engineCalls[] = ['hiddenItemFields', $report];
+            return $this->hidden ?? array_fill_keys(array_map(intval(...), $this->database->fetchFirstColumn('SELECT id FROM reports_items WHERE report_id = ?', [$report])), []);
         });
         $engine->method('options')->willReturnCallback(function (ReportScope $scope, int $actor, string $kind, string $term, array $filters): array {
             $this->engineCalls[] = ['options', [$kind, $term, $filters]];
@@ -279,6 +285,33 @@ final class ReportRoutesTest extends TestCase
         $stale = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'revision' => str_repeat('a', 64)])]);
         self::assertSame(409, $stale->getStatusCode());
         self::assertSame(404, $this->get($base . '999')->getStatusCode());
+    }
+
+    public function testTheItemsTabShowsOnlyNamesTheActorMaySee(): void
+    {
+        $this->database->insert('host', ['id' => 40, 'description' => 'Hidden device']);
+        $this->database->insert('host', ['id' => 41, 'description' => 'Open device']);
+        $this->database->insert('graph_tree', ['id' => 9, 'name' => 'Hidden tree']);
+        $this->database->insert('graph_tree_items', ['id' => 19, 'title' => 'Hidden branch']);
+        $this->database->insert('graph_templates_graph', ['id' => 1, 'local_graph_id' => 30, 'title_cache' => 'Hidden graph']);
+        $hiddenDevice = ReportSchema::item($this->database, $this->own, 1, ['item_type' => 5, 'host_id' => 40, 'graph_template_id' => -1]);
+        $openDevice = ReportSchema::item($this->database, $this->own, 2, ['item_type' => 5, 'host_id' => 41, 'graph_template_id' => -1]);
+        ReportSchema::item($this->database, $this->own, 3, ['item_type' => 3, 'tree_id' => 9, 'branch_id' => 19]);
+        $graph = ReportSchema::item($this->database, $this->own, 4, ['item_type' => 1, 'local_graph_id' => 30]);
+        $tree = (int) $this->database->fetchOne('SELECT id FROM reports_items WHERE tree_id = 9');
+
+        $this->hidden = [$hiddenDevice => ['host_id'], $openDevice => [], $tree => ['tree_id', 'branch_id']];
+        $page = (string) $this->get('/reports/user/' . $this->own . '?tab=items')->getContent();
+        self::assertSame(['hiddenItemFields', $this->own], end($this->engineCalls));
+        self::assertStringContainsString('Device: #40', $page);
+        self::assertStringContainsString('Device: Open device', $page);
+        self::assertStringContainsString('Tree: #9, Branch: #19', $page);
+        // The graph item was not covered by the check, so its name stays hidden too.
+        self::assertStringContainsString('Graph: #30', $page);
+        foreach (['Hidden device', 'Hidden tree', 'Hidden branch', 'Hidden graph'] as $name) {
+            self::assertStringNotContainsString($name, $page);
+        }
+        self::assertGreaterThan(0, $graph);
     }
 
     public function testItemOperationsNeedPostAndTheToken(): void

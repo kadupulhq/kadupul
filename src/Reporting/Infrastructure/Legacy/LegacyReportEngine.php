@@ -59,6 +59,25 @@ final readonly class LegacyReportEngine implements ReportEngine
     }
 
     #[\Override]
+    public function hiddenItemFields(ReportScope $scope, int $actorId, int $reportId): array
+    {
+        $items = $this->run($scope, $actorId, 'hidden', [$reportId])['items'] ?? null;
+        if (!is_array($items)) {
+            throw new \RuntimeException('The item permissions are unavailable.');
+        }
+        $checked = [];
+        foreach ($items as $item => $fields) {
+            if (!is_int($item) || $item < 1 || !is_array($fields) || !array_is_list($fields)
+                || array_any($fields, static fn(mixed $field): bool => !in_array($field, ['tree_id', 'branch_id', 'host_id', 'graph_template_id', 'local_graph_id'], true))) {
+                throw new \RuntimeException('The item permissions are unavailable.');
+            }
+            /** @var list<'tree_id'|'branch_id'|'host_id'|'graph_template_id'|'local_graph_id'> $fields */
+            $checked[$item] = $fields;
+        }
+        return $checked;
+    }
+
+    #[\Override]
     public function itemChoices(ReportScope $scope, int $actorId, int $treeId, array $selected): array
     {
         $result = $this->run($scope, $actorId, 'choices', [], filters: ['tree_id' => $treeId] + $selected);
