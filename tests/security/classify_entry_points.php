@@ -2320,7 +2320,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '786c381da9852a43089036367ef9e67dd249bb41dd56927830b2a27597d46134',
+    'config/packages/framework.yaml' => '713768499e9f8e52d7cec7a42ed0b83735822fd2df02f0804a977b5586da998e',
     'config/packages/security.yaml' => 'de6bcda8a99c6c8e5541db70b46dc328170b3e7dfe9105804f009ec85fc57a20',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -3143,7 +3143,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
     ],
-    // The network editor shares the reviewed automation realm check; these keys
+    // The network editor, bulk actions and legacy forwarder share the reviewed automation realm check; these keys
     // precede the list page's prefix, which uses AdministrationListAccess.
     '/automation/networks/new' => [
         'label' => 'discovery network',
@@ -3155,6 +3155,24 @@ const REVIEWED_FEATURE_ACCESS = [
         ],
     ],
     '/automation/networks/{id}' => [
+        'label' => 'discovery network',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/networks/actions' => [
+        'label' => 'discovery network',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/networks/legacy' => [
         'label' => 'discovery network',
         'realm' => 23,
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',

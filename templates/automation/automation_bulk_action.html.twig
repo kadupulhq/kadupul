@@ -1,0 +1,29 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Confirmation of a Network or Discovered Device bulk action. The texts are
+those of automation_networks.php and automation_devices.php.
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'automation' %}
+{% set heading = {
+    networks: {
+        delete: t('Delete', {}, 'automation'),
+        disable: t('Disable', {}, 'automation'),
+        enable: t('Enable', {}, 'automation'),
+        discover: t('Discover Now', {}, 'automation'),
+        cancel: t('Cancel Discovery', {}, 'automation')
+    }
+}[noun][operation] %}
+{% set intro = {
+    networks: {
+        delete: t('Click Continue to delete the following Networks.', {}, 'automation'),
+        disable: t('Click Continue to disable the following Networks.', {}, 'automation'),
+        enable: t('Click Continue to enable the following Networks.', {}, 'automation'),
+        discover: t('Click Continue to discover the following Networks.', {}, 'automation'),
+        cancel: t('Click Continue to cancel ongoing Network Discoveries.', {}, 'automation')
+    }
+}[noun][operation] %}
+{% set cancel_url = path(cancel_route) %}
+{% block extra_fields %}{% for child in form %}{% if child.vars.name not in ['selection', 'revisions', '_token'] %}{{ form_row(child) }}{% endif %}{% endfor %}{% endblock %}
