@@ -415,6 +415,10 @@ if (defined('REPORT_SECURITY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_reports.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/reports.php');
 }
+if (defined('NETWORK_ADDRESS_ENTRY_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/ping.php');
+}
 if (defined('PROFILE_SECURITY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/auth_profile.php');
     $coverageFilter->includeFile($coverageRoot . '/auth_changepassword.php');
