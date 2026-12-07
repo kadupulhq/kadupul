@@ -9,7 +9,7 @@
 require_once __DIR__ . '/../Helpers/PhpSource.php';
 
 $functionsSource = file_get_contents(__DIR__ . '/../../lib/functions.php');
-$helpSource      = file_get_contents(__DIR__ . '/../../help.php');
+$helpSource      = file_get_contents(__DIR__ . '/../../src/Platform/Infrastructure/Legacy/LegacyHelpTopics.php');
 $pluginsSource   = file_get_contents(__DIR__ . '/../../lib/plugins.php');
 
 test('cacti_exec is defined and rejects empty binary', function () use ($functionsSource) {
@@ -96,10 +96,10 @@ test('cacti_plugin_path routes the relative path through validate_relative_path_
     expect($body)->toContain('validate_relative_path_within((string) $relative, $plugin_base)');
 });
 
-test('help.php uses a fixed documentation destination without an outbound fetch', function () use ($helpSource) {
-    expect($helpSource)->toContain("'location' => cacti_documentation_url(\$page)");
+test('the help lookup uses a fixed documentation destination without an outbound fetch', function () use ($helpSource) {
+    expect($helpSource)->toContain('\\cacti_documentation_url($page)');
     expect($helpSource)->not->toContain('cacti_http(');
-    expect($helpSource)->toContain("basename(get_request_var('page'))");
+    expect($helpSource)->toContain('$page === basename($page)');
 });
 
 test('lib/plugins.php routes plugin setup.php includes through cacti_plugin_path', function () use ($pluginsSource) {
