@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'Support/Behavior'))
 from harness import Harness, Session
-from automation_template_scenarios import verify_automation_templates
+from automation_template_scenarios import verify_automation_templates, verify_discovery_networks
 
 
 def main():
@@ -27,6 +27,7 @@ def main():
             raise AssertionError('login failed')
         user_id = int(harness.sql("SELECT id FROM user_auth WHERE username='admin'").strip())
         verify_automation_templates(harness, session, user_id, check)
+        verify_discovery_networks(harness, session, user_id, check)
         print(f'Automation template HTTP integration passed: {len(checks)} checks.', flush=True)
     finally:
         if harness.setup_started:
