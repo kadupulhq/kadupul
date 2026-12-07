@@ -1,0 +1,85 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as list %}
+{% block title %}{{ 'RRD Cleaner'|trans({}, 'rrd_cleaner') }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'RRD Cleaner'|trans({}, 'rrd_cleaner') }}</h1>
+    {% if not supported %}<p role="alert">{{ 'Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup.'|trans({}, 'rrd_cleaner') }}</p>{% endif %}
+    {% if queued is not null %}<output>{{ '%count% RRD files queued for the next maintenance run.'|trans({'%count%': queued}, 'rrd_cleaner') }}</output>{% endif %}
+    {% if scanned is not null %}<output>{{ 'Rescan complete: %count% RRD files found.'|trans({'%count%': scanned}, 'rrd_cleaner') }}</output>{% endif %}
+    {% embed '_list_filter.html.twig' with {action: path('platform_rrd_cleaner')} %}
+    {% block filters %}
+        {% import '_list.html.twig' as list %}
+        <label for="rrd-cleaner-filter">{{ 'Search'|trans({}, 'rrd_cleaner') }}</label>
+        <input id="rrd-cleaner-filter" name="filter" type="search" maxlength="200" value="{{ filters.filter }}">
+        <label for="rrd-cleaner-age">{{ 'Time Since Update'|trans({}, 'rrd_cleaner') }}</label>
+        <select id="rrd-cleaner-age" name="age">
+            {% for value, label in {'0': '< 1 Week', '604800': '> 1 Week', '1209600': '> 2 Weeks', '1814400': '> 3 Weeks', '2628000': '> 1 Month', '5256000': '> 2 Months', '10512000': '> 4 Months', '15768000': '> 6 Months', '31536000': '> 1 Year'} %}
+                <option value="{{ value }}"{% if filters.age == value %} selected{% endif %}>{{ label|trans({}, 'rrd_cleaner') }}</option>
+            {% endfor %}
+        </select>
+        {{ list.rows_per_page('rrd-cleaner-rows', 'RRDfiles', {'-1': 'Default', '10': '10', '15': '15', '20': '20', '25': '25', '30': '30', '40': '40', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '2000': '2000', '5000': '5000'}, filters.rows, 'rrd_cleaner', defaultRows) }}
+        <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+        <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+        <button type="submit">{{ 'Go'|trans({}, 'rrd_cleaner') }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
+        <a href="{{ path('platform_rrd_cleaner', {clear: 1}) }}">{{ 'Clear'|trans({}, 'rrd_cleaner') }}</a>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route; the link opens a confirmation form and never rescans. #}
+        <a href="{{ path('platform_rrd_cleaner_rescan') }}">{{ 'Rescan'|trans({}, 'rrd_cleaner') }}</a>
+        {% if supported %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route; the link opens a confirmation form and never queues. #}
+            <a href="{{ path('platform_rrd_cleaner_action', {operation: 'delete', all: 1}) }}" title="{{ 'Delete All Unknown RRDfiles'|trans({}, 'rrd_cleaner') }}">{{ 'Delete All'|trans({}, 'rrd_cleaner') }}</a>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route; the link opens a confirmation form and never queues. #}
+            <a href="{{ path('platform_rrd_cleaner_action', {operation: 'archive', all: 1}) }}" title="{{ 'Archive All Unknown RRDfiles'|trans({}, 'rrd_cleaner') }}">{{ 'Archive All'|trans({}, 'rrd_cleaner') }}</a>
+        {% endif %}
+    {% endblock %}
+    {% endembed %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route; the GET form only opens a confirmation. #}
+    <form method="get" action="{{ path('platform_rrd_cleaner_action', {operation: 'delete'}) }}" aria-describedby="rrd-cleaner-selection-help">
+        <p id="rrd-cleaner-selection-help">{{ 'Select up to %max% files, then choose an action. Files are deleted or archived at the next maintenance run.'|trans({'%max%': maxSelection}, 'rrd_cleaner') }}</p>
+        <table class="cactiTable">
+            <caption>{{ 'RRD Files'|trans({}, 'rrd_cleaner') }}</caption>
+            <thead><tr class="tableHeader">
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'name', 'RRD File Name', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'name_cache', 'DS Name', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'local_data_id', 'DS ID', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'data_template_id', 'Template ID', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'data_template_name', 'Template', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'last_mod', 'Last Modified', 'rrd_cleaner') }}
+                {{ list.sort_header('platform_rrd_cleaner', filters, 'size', 'Size [KB]', 'rrd_cleaner') }}
+                <th scope="col">{{ 'Select'|trans({}, 'rrd_cleaner') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for file in page.files %}
+                <tr>
+                    <td>{{ file.name }}</td>
+                    <td>{{ file.dataSourceName }}</td>
+                    <td>{% if file.localDataId > 0 %}{{ file.localDataId }}{% else %}<i>{{ 'Deleted'|trans({}, 'rrd_cleaner') }}</i>{% endif %}</td>
+                    <td>{% if file.dataTemplateId > 0 %}{{ file.dataTemplateId }}{% else %}<i>{{ 'Deleted'|trans({}, 'rrd_cleaner') }}</i>{% endif %}</td>
+                    <td>{% if file.dataTemplateName is not null %}{{ file.dataTemplateName }}{% else %}<em>{{ 'None'|trans({}, 'rrd_cleaner') }}</em>{% endif %}</td>
+                    <td>{{ file.lastModified }}</td>
+                    <td class="right">{{ file.kibibytes }}</td>
+                    {{ list.selection_cell(file.id, file.name, 'rrd_cleaner') }}
+                </tr>
+            {% else %}
+                <tr><td colspan="8"><em>{{ 'No unused RRD Files'|trans({}, 'rrd_cleaner') }}</em></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if page.files is not empty and supported %}
+            <button type="submit">{{ 'Delete selected'|trans({}, 'rrd_cleaner') }}</button>
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+            <button type="submit" formaction="{{ path('platform_rrd_cleaner_action', {operation: 'archive'}) }}">{{ 'Archive selected'|trans({}, 'rrd_cleaner') }}</button>
+        {% endif %}
+    </form>
+    {{ list.pagination('platform_rrd_cleaner', filters, filters.page, page.hasPrevious, page.hasNext, 'RRD Cleaner pages', 'Page %page% of %total% RRD files', {'%page%': filters.page, '%total%': page.total}, 'rrd_cleaner') }}
+    <dl>
+        <dt>{{ 'Total Size [MB]:'|trans({}, 'rrd_cleaner') }}</dt><dd>{{ page.totalMebibytes }}</dd>
+        <dt>{{ 'Last Scan:'|trans({}, 'rrd_cleaner') }}</dt><dd>{{ page.lastScan ?? '' }}</dd>
+    </dl>
+</main>
+{% endblock %}

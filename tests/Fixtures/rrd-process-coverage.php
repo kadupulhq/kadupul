@@ -105,7 +105,6 @@ if (defined('GRAPH_TEMPLATE_RENDER_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_form.php');
 }
 if (defined('PER_CS_REVIEW_TEST_COVERAGE')) {
-    $coverageFilter->includeFile($coverageRoot . '/rrdcleaner.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/clog_webapi.php');
 }
 if (defined('DATA_INPUT_LIST_TEST_COVERAGE')) {
@@ -184,7 +183,6 @@ if (defined('DATA_DEBUG_NATIVE_TEST_COVERAGE')) {
     if (defined('DEBUG_POLICY_TEST_COVERAGE')) $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
     $coverageFilter->includeFile($coverageRoot . '/data_debug.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/auth.php');
-    $coverageFilter->includeFile($coverageRoot . '/rrdcleaner.php');
 }
 if (defined('MANAGER_VIEW_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/managers.php');
@@ -308,11 +306,6 @@ if (defined('WHITELIST_EXEC_TEST_COVERAGE')) {
 }
 if (defined('AGGREGATE_QUERY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/api_aggregate.php');
-}
-if (defined('SPIKE_CSRF_TEST_COVERAGE')) {
-    if (defined('SPIKE_CONTROLLER_VALIDATION_TEST_COVERAGE')) $coverageFilter->includeFile($coverageRoot . '/lib/html_validate.php');
-    $coverageFilter->includeFile($coverageRoot . '/spikekill.php');
-    $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
 if (defined('IMPORT_PREVIEW_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/package_import.php');

@@ -31,13 +31,12 @@ $scenario = json_decode($encodedScenario, true, 512, JSON_THROW_ON_ERROR);
 if (isset($scenario['utility_policy'])) $scenario['debug_purge_policy'] = $scenario['utility_policy'];
 $managerView = $scenario['view'] === 'manager';
 $debugView = in_array($scenario['view'], array('debug', 'debug-icons'), true);
-$cleanerView = $scenario['view'] === 'cleaner';
 $directory = $argv[2];
 mkdir($directory . '/include', 0700, true);
 file_put_contents($directory . '/include/auth.php', '<?php');
 symlink($root . '/lib', $directory . '/lib');
 chdir($directory);
-$_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : ($debugView ? 'data_debug.php' : ($cleanerView ? 'rrdcleaner.php' : 'utilities.php'));
+$_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : ($debugView ? 'data_debug.php' : 'utilities.php');
 $_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'];
 $_SERVER['REQUEST_METHOD'] = $scenario['method'] ?? 'GET';
 $_SERVER['REQUEST_URI'] = '/' . $_SERVER['PHP_SELF'] . '?' . http_build_query($scenario['request']);
@@ -59,7 +58,7 @@ $item_rows = $scenario['choices'] ?? array(1 => 'One', 2 => 'Two & more', 10 => 
 $auth_realms = array(0 => 'Local & trusted');
 $poller_actions = array(0 => 'SNMP', 1 => 'Script', 2 => 'Script Server');
 $_REQUEST = array_merge(array('action' => 'native_fixture', 'header' => 'false'), $scenario['request']);
-if ($managerView || $debugView || $cleanerView) {
+if ($managerView || $debugView) {
     $_REQUEST['action'] = $scenario['request']['action'] ?? '';
     $config['config_options_array']['auth_cache_enabled'] = '';
     $config['config_options_array']['user_auto_logout_time'] = 0;
@@ -147,7 +146,7 @@ INSERT INTO snmpagent_managers_notifications VALUES(1,'Name & <script>','','MIB-
     }
 }
 $tables = array('user_auth', 'user_log', 'host', 'snmp_query', 'host_snmp_cache', 'data_template', 'data_local', 'data_template_data', 'poller_item', 'settings_user', 'snmpagent_cache', 'snmpagent_managers', 'snmpagent_notifications_log');
-if ($debugView || $cleanerView || isset($scenario['utility_policy'])) {
+if ($debugView || isset($scenario['utility_policy'])) {
     require __DIR__ . '/data-debug-records.php';
 }
 if ($managerView) {
@@ -193,11 +192,6 @@ $queries = array();
 function db_fetch_assoc_prepared($sql, $params = array())
 {
     $GLOBALS['queries'][] = array($sql, $params);
-    if ($GLOBALS['cleanerView']) {
-        // MySQL resolves this ordering to the selected rc.name; SQLite treats
-        // its quoted identifier as ambiguous with the joined template name.
-        $sql = str_replace('ORDER BY `name`', 'ORDER BY rc.name', $sql);
-    }
     if (str_starts_with($sql, 'SELECT id FROM data_local WHERE id IN (')) {
         if ($GLOBALS['scenario']['debug_policy_failure'] ?? false) throw new RuntimeException('Owned policy read failure');
         if (($GLOBALS['scenario']['debug_policy_revocation'] ?? false) && empty($GLOBALS['debug_revoked'])) {
@@ -224,17 +218,11 @@ function db_fetch_row_prepared($sql, $params = array())
 }
 function db_fetch_row($sql)
 {
-    if ($GLOBALS['cleanerView'] && $sql === "SHOW TABLE STATUS LIKE 'data_source_purge_temp'") {
-        // SQLite exposes no MySQL Update_time. Confirm the real owned table,
-        // then represent the supported MySQL NULL metadata outcome explicitly.
-        $exists = db_fetch_cell_prepared("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?", array('data_source_purge_temp'));
-        return $exists ? array('Update_time' => null) : array();
-    }
     return db_fetch_row_prepared($sql);
 }
 function db_table_exists($table)
 {
-    if ($GLOBALS['managerView'] || $GLOBALS['debugView'] || $GLOBALS['cleanerView'] || isset($GLOBALS['scenario']['utility_policy'])) {
+    if ($GLOBALS['managerView'] || $GLOBALS['debugView'] || isset($GLOBALS['scenario']['utility_policy'])) {
         return (bool) db_fetch_cell_prepared("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?", array($table));
     }
     return (bool) db_fetch_cell_prepared('SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA=SCHEMA() AND TABLE_NAME=?', array($table));
@@ -457,25 +445,14 @@ if (isset($argv[3])) {
     if ($managerView) {
         define('MANAGER_VIEW_NATIVE_TEST_COVERAGE', true);
     }
-    if ($debugView || $cleanerView) {
+    if ($debugView) {
         define('DATA_DEBUG_NATIVE_TEST_COVERAGE', true);
         if (isset($scenario['debug_purge_policy'])) define('DEBUG_POLICY_TEST_COVERAGE', true);
     }
     require __DIR__ . '/rrd-process-coverage.php';
 }
 require $root . '/src/Platform/Infrastructure/Legacy/UtilityRows.php';
-if ($cleanerView) {
-    $config['library_path'] = $root . '/lib';
-    ob_start();
-    $fixtureErrorReporting = error_reporting();
-    try {
-        require $root . '/rrdcleaner.php';
-    } finally {
-        // The original read renderer sets error_reporting(0); restore the
-        // caller setting even on exceptions so fixture failures stay visible.
-        error_reporting($fixtureErrorReporting);
-    }
-} elseif ($debugView) {
+if ($debugView) {
     ob_start();
     require $root . '/data_debug.php';
     if ($scenario['view'] === 'debug-icons') {

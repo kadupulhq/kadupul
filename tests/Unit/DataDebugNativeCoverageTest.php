@@ -125,34 +125,6 @@ final class DataDebugNativeCoverageTest extends TestCase
         return array('existing rerun' => array('rerun'), 'delete' => array('delete'), 'filtered run all' => array('runall'));
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('cleanerCases')]
-    public function testCleanerFullListKeepsRowsAndUnusedFileScope(array $request, array $names): void
-    {
-        $state = $this->render($request, array('view' => 'cleaner'));
-        $document = new DOMDocument();
-        self::assertTrue($document->loadHTML($state['html'], LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING));
-        $xpath = new DOMXPath($document);
-        $actual = array();
-        foreach ($xpath->query('//tr[starts-with(@id,"line")]') as $row) {
-            $actual[] = trim($xpath->query('./td[1]', $row)->item(0)->textContent);
-        }
-        self::assertSame($names, $actual);
-        self::assertSame('Two & more', $xpath->query('//select[@id="rows"]/option[@value="2"]')->item(0)->textContent);
-        self::assertSame((string) ($request['rows'] ?? -1), $xpath->query('//select[@id="rows"]/option[@selected]')->item(0)->getAttribute('value'));
-        self::assertSame($state['before'], $state['after']);
-        self::assertSame($state['log_before'], $state['log_after']);
-        $reads = array_values(array_filter($state['queries'], static fn(array $q): bool => str_contains($q[0], 'FROM data_source_purge_temp AS rc')));
-        self::assertCount(3, $reads);
-        foreach ($reads as $read) {
-            self::assertStringContainsString('WHERE in_cacti=0', $read[0]);
-        }
-    }
-
-    public static function cleanerCases(): array
-    {
-        return array('default rows' => array(array(), array('one.rrd', 'two.rrd')), 'selected rows' => array(array('rows' => 2), array('one.rrd', 'two.rrd')), 'filtered file' => array(array('filter' => 'one'), array('one.rrd')), 'empty result' => array(array('filter' => 'missing'), array()));
-    }
-
     #[\PHPUnit\Framework\Attributes\DataProvider('iconCases')]
     public function testLoadedProductionStatusHelpersNameEachResult(mixed $result, string $status, string $valid): void
     {
@@ -553,7 +525,7 @@ final class DataDebugNativeCoverageTest extends TestCase
                 self::assertCount(1, $reports);
                 // Independent complete inventory: original nine RRD defaults,
                 // real utility filter files and every executable fixture dependency.
-                $sources = array('config/icons.json', 'src/Platform/Contract/IconRegistry.php', 'composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php', 'tests/Unit/UtilityViewNativeCoverageTest.php', 'tests/Unit/DataDebugNativeCoverageTest.php', 'tests/Fixtures/data-debug-records.php', 'utilities.php', 'data_debug.php', 'rrdcleaner.php', 'lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/clog_webapi.php', 'src/Platform/Infrastructure/Legacy/UtilityRows.php', 'include/global_constants.php', 'include/global_session.php', 'lib/html_form.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'lib/utility.php', 'tests/Fixtures/debug-purge-policy.php', 'lib/auth.php', 'include/csrf.php', 'tests/Helpers/PhpSource.php', 'lib/html_validate.php', 'cacti.sql', 'tests/Fixtures/debug-denial-native-router.php');
+                $sources = array('config/icons.json', 'src/Platform/Contract/IconRegistry.php', 'composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php', 'tests/Unit/UtilityViewNativeCoverageTest.php', 'tests/Unit/DataDebugNativeCoverageTest.php', 'tests/Fixtures/data-debug-records.php', 'utilities.php', 'data_debug.php', 'lib/html.php', 'lib/html_utility.php', 'lib/functions.php', 'lib/clog_webapi.php', 'src/Platform/Infrastructure/Legacy/UtilityRows.php', 'include/global_constants.php', 'include/global_session.php', 'lib/html_form.php', 'lib/variables.php', 'src/Platform/Infrastructure/Legacy/HostDataSubstitution.php', 'lib/utility.php', 'tests/Fixtures/debug-purge-policy.php', 'lib/auth.php', 'include/csrf.php', 'tests/Helpers/PhpSource.php', 'lib/html_validate.php', 'cacti.sql', 'tests/Fixtures/debug-denial-native-router.php');
                 $markers = array('utility-view-observed:' . ($options['view'] ?? 'debug'));
                 if (($options['view'] ?? 'debug') === 'debug-icons') {
                     $markers[] = 'debug-icons-rendered';
@@ -565,7 +537,7 @@ final class DataDebugNativeCoverageTest extends TestCase
                     // the controller calls into lib/functions.php or lib/auth.php.
                     $hits = array('data_debug.php', 'lib/html_utility.php');
                 } else {
-                    $hits = array(($options['view'] ?? 'debug') === 'cleaner' ? 'rrdcleaner.php' : 'data_debug.php', 'lib/functions.php');
+                    $hits = array('data_debug.php', 'lib/functions.php');
                 }
                 if (!$nonRendering) $hits[] = 'lib/html.php';
                 else $markers[] = 'debug-controller-outcome-observed';
