@@ -1,0 +1,424 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Tests;
+
+use Doctrine\DBAL\Connection;
+use Kadupul\IdentityAccess\Application\Port\RealmAccessChecker;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
+use Kadupul\IdentityAccess\Contract\LocalePreference;
+use Kadupul\IdentityAccess\Contract\ResourceAccess;
+use Kadupul\Kernel;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder;
+use Kadupul\Reporting\Application\Port\ReportEngine;
+use Kadupul\Reporting\Application\Port\ReportSettings;
+use Kadupul\Reporting\Application\Port\ReportStore;
+use Kadupul\Reporting\Domain\ReportScope;
+use Kadupul\Reporting\Infrastructure\Persistence\DbalReportManagementCatalog;
+use Kadupul\Reporting\Infrastructure\Persistence\DbalReportStore;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * The report routes through the kernel, the firewall and the real realm and
+ * resource voters, with the real DbalReportStore on SQLite. The voters' ports
+ * apply the legacy rules: realm 21 manages every report and realm 22 its own.
+ * The legacy worker is replaced by a recording engine.
+ */
+final class ReportRoutesTest extends TestCase
+{
+    private const int USER = 7;
+    private const int OTHER = 8;
+
+    private Kernel $kernel;
+    private Connection $database;
+    private ?Actor $actor;
+    /** @var list<int> */
+    private array $realms = [22];
+    /** @var list<array{string, mixed}> */
+    private array $engineCalls = [];
+    /** @var list<string> */
+    private array $rejected = [];
+    private int $own;
+    private int $foreign;
+
+    protected function setUp(): void
+    {
+        $this->kernel = new Kernel('test', true);
+        $this->kernel->boot();
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $this->database = ReportSchema::connection();
+        $this->database->insert('user_auth', ['id' => self::USER, 'username' => 'user']);
+        $this->database->insert('user_auth', ['id' => self::OTHER, 'username' => 'other']);
+        $this->own = ReportSchema::report($this->database, self::USER, 'Mine <b>', ['enabled' => 'on', 'intrvl' => 1, 'count' => 1, 'attachment_type' => 1, 'font_size' => 16, 'alignment' => 1, 'graph_columns' => 1, 'graph_width' => 300, 'graph_height' => 125]);
+        $this->foreign = ReportSchema::report($this->database, self::OTHER, 'Theirs', ['enabled' => 'on']);
+        $this->actor = new Actor(self::USER, 'user');
+
+        $identity = $this->createStub(AuthenticatedAccess::class);
+        $identity->method('authenticatedActor')->willReturnCallback(fn(): ?Actor => $this->actor);
+        $container->set(AuthenticatedAccess::class, $identity);
+        $realms = $this->createStub(RealmAccessChecker::class);
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => $this->actor?->id === $actor && in_array($realm, $this->realms, true));
+        $container->set(RealmAccessChecker::class, $realms);
+        $resources = $this->createStub(ResourceAccess::class);
+        $resources->method('canManageReport')->willReturnCallback(fn(int $actor, int $owner): bool => in_array(21, $this->realms, true) || (in_array(22, $this->realms, true) && $actor === $owner));
+        $container->set(ResourceAccess::class, $resources);
+        $container->set(ReportStore::class, new DbalReportStore($this->database));
+        $container->set(DbalReportManagementCatalog::class, new DbalReportManagementCatalog($this->database));
+
+        $settings = $this->createStub(ReportSettings::class);
+        $settings->method('pollerInterval')->willReturn(300);
+        $settings->method('defaults')->willReturn(['from_name' => 'Ops', 'from_email' => 'ops@example.test', 'attachment_type' => 1]);
+        $settings->method('formatFiles')->willReturn(['default.format' => 'Default']);
+        $settings->method('attachmentTypes')->willReturn([1 => 'Inline PNG Image', 3 => 'Attached PNG Image']);
+        $container->set(ReportSettings::class, $settings);
+
+        $engine = $this->createStub(ReportEngine::class);
+        $engine->method('preview')->willReturnCallback(function (ReportScope $scope, int $actor, int $id): string {
+            $this->engineCalls[] = ['preview', [$scope, $actor, $id]];
+            return '<html><body><script>alert(1)</script>Preview</body></html>';
+        });
+        $engine->method('events')->willReturnCallback(function (ReportScope $scope, int $actor, int $id): array {
+            $this->engineCalls[] = ['events', [$scope, $actor, $id]];
+            return ['2026-12-07 08:00:00 - Monday'];
+        });
+        $engine->method('send')->willReturnCallback(function (ReportScope $scope, int $actor, array $ids): array {
+            $this->engineCalls[] = ['send', [$scope, $actor, $ids]];
+            return array_map(static fn(int $id): array => ['report' => $id, 'sent' => $id === 1, 'message' => $id === 1 ? "Report 'Mine <b>' Sent Successfully" : 'not-owner'], $ids);
+        });
+        $engine->method('itemChoices')->willReturnCallback(function (ReportScope $scope, int $actor, int $tree, array $selected): array {
+            $this->engineCalls[] = ['itemChoices', [$tree, $selected]];
+            return ['tree_id' => $tree > 0 ? $tree : 5, 'trees' => [5 => 'Allowed tree'], 'branches' => $tree === 5 || $tree === 0 ? [6 => 'Allowed branch'] : [],
+                'sites' => [2 => 'Site'], 'device_templates' => [3 => 'Template'],
+                'labels' => ['host_id' => $selected['host_id'] === 40 ? '#40' : 'Any', 'graph_template_id' => 'Any', 'local_graph_id' => 'None']];
+        });
+        $engine->method('rejectedItemFields')->willReturnCallback(function (ReportScope $scope, int $actor, array $ids): array {
+            $this->engineCalls[] = ['rejectedItemFields', $ids];
+            return array_values(array_intersect($this->rejected, array_keys($ids)));
+        });
+        $engine->method('options')->willReturnCallback(function (ReportScope $scope, int $actor, string $kind, string $term, array $filters): array {
+            $this->engineCalls[] = ['options', [$kind, $term, $filters]];
+            return [['id' => 4, 'label' => 'core <1>']];
+        });
+        $container->set(ReportEngine::class, $engine);
+        // Theme and locale settings come from an empty settings table.
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $installation = $this->createStub(DatabaseConnection::class);
+        $installation->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $installation);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->kernel->shutdown();
+    }
+
+    public function testAnonymousAndUnauthorizedRequestsStopBeforeAnyReadOrWrite(): void
+    {
+        $before = $this->snapshot();
+        $paths = ['/reports/user', '/reports/user/new', '/reports/user/1', '/reports/user/1/preview', '/reports/user/1/items/new',
+            '/reports/user/options/hosts', '/reports/user/action/delete?ids[]=1', '/reports/user/legacy?action=edit&id=1'];
+        foreach ([[null, [22], 401], [new Actor(self::USER, 'user'), [], 403], [new Actor(self::USER, 'user'), [21], 403]] as [$actor, $realms, $status]) {
+            $this->actor = $actor;
+            $this->realms = $realms;
+            foreach ($paths as $path) {
+                $response = $this->get($path);
+                self::assertSame($status, $response->getStatusCode(), $path);
+                self::assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'), $path);
+            }
+            foreach (['/reports/user/1/send' => ['report_action' => ['selection' => '1', '_token' => 'csrf-token']],
+                '/reports/user/action/delete' => ['report_action' => ['selection' => '1', '_token' => 'csrf-token']],
+                '/reports/user/1/items/1/remove' => ['_token' => 'csrf-token']] as $path => $fields) {
+                self::assertSame($status, $this->post($path, $fields)->getStatusCode(), $path);
+            }
+        }
+        // The admin page needs realm 21 even for the owner.
+        $this->actor = new Actor(self::USER, 'user');
+        $this->realms = [22];
+        self::assertSame(403, $this->get('/reports/admin/' . $this->own)->getStatusCode());
+        self::assertSame([], $this->engineCalls);
+        self::assertSame($before, $this->snapshot());
+    }
+
+    public function testTheUserPageActsOnlyOnTheActorsOwnReports(): void
+    {
+        $list = (string) $this->get('/reports/user')->getContent();
+        self::assertStringContainsString('Mine &lt;b&gt;', $list);
+        self::assertStringNotContainsString('Theirs', $list);
+        self::assertSame(200, $this->get('/reports/user/' . $this->own)->getStatusCode());
+        self::assertSame(404, $this->get('/reports/user/999')->getStatusCode());
+        $before = $this->snapshot();
+        foreach (['', '?tab=items', '?tab=events', '/preview', '/items/new'] as $suffix) {
+            self::assertSame(403, $this->get('/reports/user/' . $this->foreign . $suffix)->getStatusCode(), $suffix);
+        }
+        $revision = $this->revision($this->foreign);
+        self::assertSame(403, $this->post('/reports/user/' . $this->foreign, ['report' => $this->details('Stolen', $revision)])->getStatusCode());
+        self::assertSame(403, $this->post('/reports/user/' . $this->foreign . '/send', ['report_action' => ['selection' => (string) $this->foreign, '_token' => 'csrf-token']])->getStatusCode());
+        // A bulk action keeps only the reports the actor may manage, and refuses when none remain.
+        self::assertSame(403, $this->post('/reports/user/action/delete', ['report_action' => ['selection' => (string) $this->foreign, '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame(403, $this->get('/reports/user/action/delete?ids[]=' . $this->foreign)->getStatusCode());
+        // Take Ownership needs realm 21.
+        self::assertSame(403, $this->get('/reports/user/action/own?ids[]=' . $this->own)->getStatusCode());
+        self::assertSame(403, $this->post('/reports/user/action/own', ['report_action' => ['selection' => (string) $this->foreign, '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame($before, $this->snapshot());
+        self::assertSame([], $this->engineCalls);
+
+        $confirm = (string) $this->get('/reports/user/action/disable?ids[]=' . $this->own . '&ids[]=' . $this->foreign)->getContent();
+        self::assertStringContainsString('Mine &lt;b&gt;', $confirm);
+        self::assertStringNotContainsString('Theirs', $confirm);
+        $done = $this->post('/reports/user/action/disable', ['report_action' => ['selection' => $this->own . ',' . $this->foreign, '_token' => 'csrf-token']]);
+        self::assertSame(303, $done->getStatusCode());
+        self::assertSame('/reports/user?done=disable', $done->headers->get('Location'));
+        self::assertSame(['', 'on'], [$this->column($this->own, 'enabled'), $this->column($this->foreign, 'enabled')]);
+    }
+
+    public function testTheAdminPageManagesEveryReportAndMayTakeOwnership(): void
+    {
+        $this->realms = [21];
+        $list = (string) $this->get('/reports/admin')->getContent();
+        self::assertStringContainsString('Theirs', $list);
+        self::assertStringContainsString('value="own"', $list);
+        self::assertSame(200, $this->get('/reports/admin/' . $this->foreign . '?tab=items')->getStatusCode());
+        $saved = $this->post('/reports/admin/' . $this->foreign, ['report' => $this->details('Renamed', $this->revision($this->foreign))]);
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        // An administrator's save keeps the owner.
+        self::assertSame(['Renamed', (string) self::OTHER], [$this->column($this->foreign, 'name'), $this->column($this->foreign, 'user_id')]);
+        self::assertSame(303, $this->post('/reports/admin/action/own', ['report_action' => ['selection' => (string) $this->foreign, '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame((string) self::USER, $this->column($this->foreign, 'user_id'));
+    }
+
+    public function testDetailsValidateCsrfInputAndTheOpenedRevision(): void
+    {
+        $path = '/reports/user/' . $this->own;
+        $page = (string) $this->get($path)->getContent();
+        self::assertStringContainsString('name="report[revision]"', $page);
+        $revision = $this->revision($this->own);
+        $before = $this->snapshot();
+        self::assertSame(422, $this->post($path, ['report' => array_diff_key($this->details('X', $revision), ['_token' => true])])->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => $this->details('X', $revision)], 'https://attacker.invalid')->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => ['name' => ''] + $this->details('X', $revision)])->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => ['subject' => str_repeat('s', 65)] + $this->details('X', $revision)])->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => ['attachment_type' => '99'] + $this->details('X', $revision)])->getStatusCode());
+        self::assertSame(422, $this->post($path, ['report' => $this->details('X', $revision) + ['user_id' => '8']])->getStatusCode());
+        self::assertSame(400, $this->post($path, ['other' => []])->getStatusCode());
+        self::assertSame(400, $this->get($path . '?tab=secrets')->getStatusCode());
+        self::assertSame($before, $this->snapshot());
+
+        $saved = $this->post($path, ['report' => $this->details('Renamed', $revision)]);
+        self::assertSame(303, $saved->getStatusCode());
+        self::assertStringStartsWith($path . '?', (string) $saved->headers->get('Location'));
+        self::assertSame(['Renamed', 'Renamed'], [$this->column($this->own, 'name'), $this->column($this->own, 'subject')]);
+        // The same form again carries a stale revision.
+        $stale = $this->post($path, ['report' => $this->details('Lost', $revision)]);
+        self::assertSame(409, $stale->getStatusCode());
+        self::assertSame('Renamed', $this->column($this->own, 'name'));
+
+        $created = $this->post('/reports/user/new', ['report' => $this->details('Created', '')]);
+        self::assertSame(303, $created->getStatusCode());
+        self::assertSame((string) self::USER, (string) $this->database->fetchOne("SELECT user_id FROM reports WHERE name = 'Created'"));
+    }
+
+    public function testItemSavesAcceptOnlyIdsTheActorMayPick(): void
+    {
+        $base = '/reports/user/' . $this->own . '/items/';
+        // A query tree the actor may not see is refused before anything renders.
+        self::assertSame(400, $this->get($base . 'new?tree_id=77')->getStatusCode());
+        self::assertSame(400, $this->get($base . 'new?tree_id=x')->getStatusCode());
+        self::assertSame(200, $this->get($base . 'new?tree_id=5')->getStatusCode());
+
+        $before = $this->snapshot();
+        $this->rejected = ['host_id'];
+        $refused = $this->post($base . 'new', ['report_item' => $this->item(['host_id' => '40'])]);
+        self::assertSame(422, $refused->getStatusCode());
+        self::assertSame($before, $this->snapshot());
+        self::assertSame(['rejectedItemFields', ['tree_id' => 5, 'host_id' => 40]], end($this->engineCalls));
+
+        $this->rejected = [];
+        $created = $this->post($base . 'new', ['report_item' => $this->item(['host_id' => '41', 'item_type' => '1', 'item_text' => 'dropped'])]);
+        self::assertSame(303, $created->getStatusCode());
+        $id = (int) $this->database->fetchOne('SELECT MAX(id) FROM reports_items');
+        self::assertSame(['41', ''], [(string) $this->database->fetchOne('SELECT host_id FROM reports_items WHERE id = ?', [$id]), $this->database->fetchOne('SELECT item_text FROM reports_items WHERE id = ?', [$id])]);
+
+        // A stored id the actor can no longer see is kept unchanged without a check, and its name is not shown.
+        $this->database->update('reports_items', ['host_id' => 40], ['id' => $id]);
+        $this->rejected = ['host_id'];
+        $page = (string) $this->get($base . $id)->getContent();
+        self::assertStringContainsString('value="#40"', $page);
+        $this->engineCalls = [];
+        $kept = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'revision' => $this->itemRevision($id)])]);
+        self::assertSame(303, $kept->getStatusCode(), (string) $kept->getContent());
+        self::assertSame([], array_filter($this->engineCalls, static fn(array $call): bool => $call[0] === 'rejectedItemFields'));
+        $stale = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'revision' => str_repeat('a', 64)])]);
+        self::assertSame(409, $stale->getStatusCode());
+        self::assertSame(404, $this->get($base . '999')->getStatusCode());
+    }
+
+    public function testItemOperationsNeedPostAndTheToken(): void
+    {
+        $first = ReportSchema::item($this->database, $this->own, 1);
+        $second = ReportSchema::item($this->database, $this->own, 2);
+        $path = '/reports/user/' . $this->own . '/items/' . $second . '/up';
+        self::assertSame(405, $this->get($path)->getStatusCode());
+        self::assertSame(400, $this->post($path, [])->getStatusCode());
+        self::assertSame(400, $this->post($path, ['_token' => 'csrf-token'], 'https://attacker.invalid')->getStatusCode());
+        self::assertSame([$first, $second], $this->items());
+        self::assertSame(303, $this->post($path, ['_token' => 'csrf-token'])->getStatusCode());
+        self::assertSame([$second, $first], $this->items());
+        self::assertSame(404, $this->post('/reports/user/' . $this->own . '/items/999/remove', ['_token' => 'csrf-token'])->getStatusCode());
+        self::assertSame(303, $this->post('/reports/user/' . $this->own . '/items/' . $first . '/remove', ['_token' => 'csrf-token'])->getStatusCode());
+        self::assertSame([$second], $this->items());
+    }
+
+    public function testSendReportsEachOutcomeAsTheMailerReturnedIt(): void
+    {
+        self::assertSame(1, $this->own);
+        self::assertSame(400, $this->post('/reports/user/1/send', ['report_action' => ['selection' => '1']])->getStatusCode());
+        self::assertSame(400, $this->post('/reports/user/1/send', ['report_action' => ['selection' => '2', '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame(400, $this->post('/reports/user/action/send', ['report_action' => ['selection' => implode(',', array_fill(0, 1001, '1')), '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame(400, $this->post('/reports/user/action/send', ['report_action' => ['selection' => '1,,2', '_token' => 'csrf-token']])->getStatusCode());
+        self::assertSame([], $this->engineCalls);
+        $sent = (string) $this->post('/reports/user/1/send', ['report_action' => ['selection' => '1', '_token' => 'csrf-token']])->getContent();
+        self::assertStringContainsString('class="textInfo">Report &#039;Mine &lt;b&gt;&#039; Sent Successfully', $sent);
+        $this->realms = [21];
+        $bulk = (string) $this->post('/reports/admin/action/send', ['report_action' => ['selection' => '1,2', '_token' => 'csrf-token']])->getContent();
+        self::assertStringContainsString('only its owner can send it now', $bulk);
+        self::assertSame(['send', [ReportScope::Admin, self::USER, [1, 2]]], end($this->engineCalls));
+    }
+
+    public function testOptionsPreviewAndEventsComeFromTheEngineForTheActor(): void
+    {
+        self::assertSame(400, $this->get('/reports/user/options/hosts?site_id=1;DROP')->getStatusCode());
+        self::assertSame(400, $this->get('/reports/user/options/hosts?other=1')->getStatusCode());
+        $options = $this->get('/reports/user/options/graphs?term=co&host_id=4&site_id=-1');
+        self::assertSame([['id' => 4, 'label' => 'core <1>']], json_decode((string) $options->getContent(), true));
+        self::assertSame(['options', ['graphs', 'co', ['site_id' => -1, 'host_id' => 4, 'host_template_id' => 0, 'graph_template_id' => 0, 'tree_id' => 0]]], end($this->engineCalls));
+
+        $preview = $this->get('/reports/user/1/preview');
+        self::assertStringContainsString("default-src 'none'", (string) $preview->headers->get('Content-Security-Policy'));
+        self::assertStringContainsString('sandbox', (string) $preview->headers->get('Content-Security-Policy'));
+        self::assertSame('SAMEORIGIN', $preview->headers->get('X-Frame-Options'));
+        // Every other page, and a refused preview, keeps the global policy.
+        self::assertSame('DENY', $this->get('/reports/user/1')->headers->get('X-Frame-Options'));
+        $refused = $this->get('/reports/user/' . $this->foreign . '/preview');
+        self::assertSame([403, 'DENY'], [$refused->getStatusCode(), $refused->headers->get('X-Frame-Options')]);
+        self::assertStringContainsString("frame-ancestors 'none'", (string) $refused->headers->get('Content-Security-Policy'));
+        $tab = (string) $this->get('/reports/user/1?tab=preview')->getContent();
+        self::assertStringContainsString('sandbox="allow-same-origin"', $tab);
+        self::assertStringNotContainsString('alert(1)', $tab);
+        self::assertStringContainsString('2026-12-07 08:00:00 - Monday', (string) $this->get('/reports/user/1?tab=events')->getContent());
+    }
+
+    public function testLegacyEntryPointsRedirectWithoutChangingAnything(): void
+    {
+        $before = $this->snapshot();
+        $legacy = '/reports/user/legacy';
+        self::assertSame('/reports/user', $this->get($legacy)->headers->get('Location'));
+        self::assertSame('/reports/user/1?tab=items', $this->get($legacy . '?action=edit&id=1&tab=items')->headers->get('Location'));
+        self::assertSame('/reports/user/new', $this->get($legacy . '?action=edit&id=')->headers->get('Location'));
+        self::assertSame('/reports/user/1/items/new', $this->get($legacy . '?action=item_edit&id=1&item_id=')->headers->get('Location'));
+        foreach (['action=actions&drp_action=99&selected_items=1', 'action=item_remove&id=1&item_id=1', 'action=send&id=1', 'action=edit&id=x', 'action[]=edit'] as $query) {
+            self::assertSame(400, $this->get($legacy . '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame(409, $this->post($legacy, ['action' => 'actions', 'drp_action' => '99', 'selected_items' => '1'])->getStatusCode());
+        self::assertSame($before, $this->snapshot());
+        self::assertSame([], $this->engineCalls);
+    }
+
+    public function testSubdirectoryInstallsKeepLinksAndRedirectsBelowTheirPath(): void
+    {
+        $server = ['SCRIPT_NAME' => '/cacti/app.php', 'SCRIPT_FILENAME' => '/srv/cacti/app.php', 'HTTP_ORIGIN' => 'http://localhost'];
+        $page = (string) $this->kernel->handle(Request::create('/cacti/app.php/reports/user/1?tab=items', server: $server))->getContent();
+        self::assertStringContainsString('href="/cacti/app.php/reports/user/1/items/new"', $page);
+        self::assertStringContainsString('action="/cacti/app.php/reports/user/1/send"', $page);
+        $saved = $this->kernel->handle(Request::create('/cacti/app.php/reports/user/1', 'POST', ['report' => $this->details('Moved', $this->revision(1))], server: $server));
+        self::assertStringStartsWith('/cacti/app.php/reports/user/1?', (string) $saved->headers->get('Location'));
+        $forwarded = LegacyPageForwarder::request(Request::create('/cacti/reports_user.php?action=edit&id=1', server: ['SCRIPT_NAME' => '/cacti/reports_user.php', 'SCRIPT_FILENAME' => '/srv/cacti/reports_user.php']), '/srv/cacti', '/reports/user/legacy');
+        self::assertSame('/cacti/app.php/reports/user/1', $this->kernel->handle($forwarded)->headers->get('Location'));
+    }
+
+    public function testPagesFollowTheUsersFrenchPreferenceButNotStoredText(): void
+    {
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $preference = $this->createStub(LocalePreference::class);
+        $preference->method('preferredLocale')->willReturn('fr-FR');
+        $container->set(LocalePreference::class, $preference);
+        $configuration = $this->createStub(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn([]);
+        $container->set(LegacyConfiguration::class, $configuration);
+        $html = (string) $this->kernel->handle(Request::create('/reports/user/1', cookies: ['Cacti' => 'fixture']))->getContent();
+        self::assertStringContainsString('<html lang="fr">', $html);
+        self::assertStringContainsString('Nom du rapport', $html);
+        self::assertStringContainsString('Mine &lt;b&gt;', $html);
+        $denied = $this->kernel->handle(Request::create('/reports/user/' . $this->foreign, cookies: ['Cacti' => 'fixture']));
+        self::assertSame('Accès refusé.', $denied->getContent());
+    }
+
+    /** @return array<string, string> */
+    private function details(string $name, string $revision): array
+    {
+        return ['name' => $name, 'enabled' => '1', 'format_file' => 'default.format', 'font_size' => '16', 'alignment' => '1', 'graph_columns' => '1',
+            'graph_width' => '300', 'graph_height' => '125', 'mailtime' => '2030-01-01 08:00', 'intrvl' => '1', 'count' => '1', 'subject' => '',
+            'from_name' => 'Ops', 'from_email' => 'ops@example.test', 'email' => 'team@example.test', 'bcc' => '', 'attachment_type' => '1',
+            'revision' => $revision, '_token' => 'csrf-token'];
+    }
+
+    /**
+     * @param array<string, string> $fields
+     * @return array<string, string>
+     */
+    private function item(array $fields): array
+    {
+        return $fields + ['item_type' => '5', 'tree_id' => '5', 'branch_id' => '0', 'graph_name_regexp' => '', 'site_id' => '-1', 'host_template_id' => '-1',
+            'host_id' => '-1', 'graph_template_id' => '-1', 'local_graph_id' => '0', 'timespan' => '7', 'align' => '1', 'item_text' => '', 'font_size' => '10',
+            'revision' => '', '_token' => 'csrf-token'];
+    }
+
+    private function revision(int $id): string
+    {
+        return (string) ($this->kernel->getContainer()->get('test.service_container')->get(ReportStore::class)->find($id)['revision'] ?? '');
+    }
+
+    private function itemRevision(int $id): string
+    {
+        return (string) ($this->kernel->getContainer()->get('test.service_container')->get(ReportStore::class)->item($this->own, $id)['revision'] ?? '');
+    }
+
+    private function column(int $id, string $column): string
+    {
+        return (string) $this->database->fetchOne('SELECT ' . $column . ' FROM reports WHERE id = ?', [$id]);
+    }
+
+    /** @return list<int> */
+    private function items(): array
+    {
+        return array_map('intval', $this->database->fetchFirstColumn('SELECT id FROM reports_items WHERE report_id = ? ORDER BY sequence', [$this->own]));
+    }
+
+    /** @return array{list<array<string, mixed>>, list<array<string, mixed>>} */
+    private function snapshot(): array
+    {
+        return [$this->database->fetchAllAssociative('SELECT * FROM reports ORDER BY id'), $this->database->fetchAllAssociative('SELECT * FROM reports_items ORDER BY id')];
+    }
+
+    private function get(string $uri): Response
+    {
+        return $this->kernel->handle(Request::create($uri));
+    }
+
+    /** @param array<string, mixed> $fields */
+    private function post(string $uri, array $fields, string $origin = 'http://localhost'): Response
+    {
+        return $this->kernel->handle(Request::create($uri, 'POST', $fields, server: ['HTTP_ORIGIN' => $origin]));
+    }
+}
