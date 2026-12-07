@@ -140,3 +140,105 @@ test('without a private state directory the scripts report no previous sample an
         ->and(ss_net_snmp_disk_io(7))->toBe('reads:0 writes:0')
         ->and(array_values(array_diff(scandir($GLOBALS['nds_root']), array('.', '..'))))->toBe(array());
 });
+
+/*
+ * The shipped script, run as the script server loads it, with the store it
+ * builds from the environment. A byte-identical copy runs beside a lib/snmp.php
+ * that answers the device from memory, so no device is contacted, and its
+ * coverage is attributed to the script.
+ */
+function nds_native(string $function, ?\SebastianBergmann\CodeCoverage\CodeCoverage $coverage): array
+{
+    $root = dirname(__DIR__, 4);
+    $directory = realpath(\sys_get_temp_dir()) . '/net-snmp-native-' . bin2hex(random_bytes(8));
+    $remove = function (string $path) use (&$remove): void {
+        if (is_link($path) || is_file($path)) {
+            unlink($path);
+        } elseif (is_dir($path)) {
+            foreach (array_diff(scandir($path), array('.', '..')) as $entry) {
+                $remove($path . '/' . $entry);
+            }
+            rmdir($path);
+        }
+    };
+    try {
+        foreach (array('scripts', 'lib', 'tmp') as $path) {
+            mkdir($directory . '/' . $path, 0700, true);
+        }
+        $copy = $directory . '/scripts/' . $function . '.php';
+        copy($root . '/scripts/' . $function . '.php', $copy);
+        file_put_contents($directory . '/lib/snmp.php', <<<'PHP'
+<?php
+define('SNMP_POLLER', 1);
+function cacti_snmp_get($hostname, $community, $oid, ...$rest) { return $GLOBALS['uptime']; }
+/* one disk, sda, at index 1; every counter column answers the same value */
+function cacti_snmp_walk($hostname, $community, $oid, ...$rest)
+{
+    if (str_ends_with($oid, '.1.1.2')) {
+        return array(array('oid' => $oid . '.1', 'value' => 'sda'));
+    }
+
+    return array(array('oid' => $oid . '.1', 'value' => $GLOBALS['counter']));
+}
+PHP);
+        file_put_contents($directory . '/driver.php', '<?php
+require ' . var_export($root . '/src/Platform/Infrastructure/Legacy/PrivateStateStore.php', true) . ';
+function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
+function db_fetch_row_prepared($sql, $params = array()) {
+    return array_fill_keys(array("hostname", "snmp_community", "snmp_version", "snmp_username", "snmp_password", "snmp_auth_protocol", "snmp_priv_passphrase", "snmp_priv_protocol", "snmp_context", "snmp_port", "snmp_timeout", "ping_retries", "snmp_engine_id", "max_oids"), "");
+}
+$called_by_script_server = true;
+$poller_id = 1;
+require ' . var_export($copy, true) . ';
+$results = array();
+foreach (array("cmd", "realtime") as $environ) {
+    $uptime = 1000;
+    $counter = 100;
+    $results[$environ][] = ' . $function . '(7);
+    $uptime = 2000;
+    $counter = 110;
+    $results[$environ][] = ' . $function . '(7);
+}
+print json_encode($results);
+');
+        $command = array(PHP_BINARY, '-d', 'error_reporting=24575', '-d', 'display_errors=stderr', '-d', 'pcov.directory=/', '-d', 'sys_temp_dir=' . $directory . '/tmp');
+        if ($coverage !== null) {
+            file_put_contents($directory . '/coverage.php', '<?php define("RRD_TEST_COVERAGE_DIRECTORY", __DIR__); define("RRD_TEST_CLI_COVERAGE_COPY", ' . var_export($copy, true) . '); define("RRD_TEST_CLI_COVERAGE_SOURCE", ' . var_export($root . '/scripts/' . $function . '.php', true) . '); require ' . var_export($root . '/tests/Fixtures/rrd-process-coverage.php', true) . ';');
+            array_push($command, '-d', 'auto_prepend_file=' . $directory . '/coverage.php');
+        }
+        $process = proc_open(array_merge($command, array($directory . '/driver.php')), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes, $directory);
+        expect($process)->toBeResource();
+        $output = stream_get_contents($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
+        $state = array();
+        foreach (glob($directory . '/tmp/*/*') as $file) {
+            $state[basename(dirname($file))][basename($file)] = fileperms($file) & 0777;
+        }
+        if ($coverage !== null) {
+            $reports = glob($directory . '/*.coverage');
+            expect($reports)->toHaveCount(1);
+            $coverage->merge(unserialize(file_get_contents($reports[0])));
+        }
+
+        return array('results' => json_decode($output, true, 16, JSON_THROW_ON_ERROR), 'state' => $state);
+    } finally {
+        $remove($directory);
+    }
+}
+
+test('the shipped disk scripts keep counters between polls for the poller and for realtime', function (string $function, string $kind, string $first, string $second) {
+    $run = nds_native($function, $this->getTestResultObject()->getCodeCoverage());
+    $suffix = '-' . \posix_geteuid();
+
+    expect($run['results'])->toBe(array('cmd' => array($first, $second), 'realtime' => array($first, $second)))
+        ->and($run['state'])->toBe(array(
+            'kadupul-net-snmp-devio' . $suffix => array('7_' . $kind => 0600),
+            'kadupul-net-snmp-devio-rt' . $suffix => array('7_1_' . $kind . '_rt' => 0600),
+        ));
+})->with(array(
+    'io' => array('ss_net_snmp_disk_io', 'io', 'reads:0 writes:0', 'reads:10 writes:10'),
+    'bytes' => array('ss_net_snmp_disk_bytes', 'bytes', 'bytesread:0 byteswritten:0', 'bytesread:10 byteswritten:10'),
+));
