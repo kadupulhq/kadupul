@@ -3271,8 +3271,8 @@ Differences from legacy:
 
 Plugin Management (`plugins.php`) is a set of Symfony routes and Twig templates
 under `/plugins`; `plugins.php` forwards there. The list and every action
-require console access and realm 101 through the reviewed
-`PluginManagementAccess` check before the request is read. Actions are POST
+require console access (realm 8) and realm 101 through `RealmVoter` before
+the request is read. Actions are POST
 forms with a CSRF token. They run in `bin/legacy-plugin-action.php`, which calls
 the same `lib/plugins.php` functions as the old page, so plugin hooks keep their
 names, arguments and order. Plugins still run in the same PHP process and are
