@@ -120,10 +120,23 @@ final readonly class ReportItemController
                     $ids[$field] = $data[$field];
                 }
             }
+            // A branch belongs to a tree: a new tree re-checks the kept branch, and a
+            // branch is always checked against the tree it will be saved with.
+            $treeChanged = isset($ids['tree_id']);
+            if ($treeChanged && $data['branch_id'] > 0) {
+                $ids['branch_id'] = $data['branch_id'];
+            }
+            if (isset($ids['branch_id'])) {
+                $ids['tree_id'] = $data['tree_id'];
+            }
             try {
                 $rejected = $ids === [] ? [] : $engine->rejectedItemFields($scope, $actor->id, $ids);
             } catch (\Throwable) {
                 return $gate->refuse(502, 'Unable to load the report. Reload before retrying.');
+            }
+            if (!$treeChanged) {
+                // The tree was sent only to scope the branch; an unchanged stored tree stays as legacy kept it.
+                $rejected = array_values(array_diff($rejected, ['tree_id']));
             }
             foreach ($rejected as $field) {
                 $form->get($field)->addError(new FormError($translator->trans('Access denied.', [], 'reporting')));

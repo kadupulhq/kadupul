@@ -259,6 +259,23 @@ final class ReportRoutesTest extends TestCase
         $kept = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'revision' => $this->itemRevision($id)])]);
         self::assertSame(303, $kept->getStatusCode(), (string) $kept->getContent());
         self::assertSame([], array_filter($this->engineCalls, static fn(array $call): bool => $call[0] === 'rejectedItemFields'));
+
+        // A branch-only change is checked against the tree it is saved under; that unchanged tree is not itself re-judged.
+        $this->rejected = ['tree_id'];
+        $branch = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'branch_id' => '6', 'revision' => $this->itemRevision($id)])]);
+        self::assertSame(303, $branch->getStatusCode(), (string) $branch->getContent());
+        self::assertSame(['rejectedItemFields', ['branch_id' => 6, 'tree_id' => 5]], end($this->engineCalls));
+        self::assertSame('6', (string) $this->database->fetchOne('SELECT branch_id FROM reports_items WHERE id = ?', [$id]));
+
+        // A new tree re-checks the branch kept from the old one.
+        $this->database->update('reports_items', ['tree_id' => 9], ['id' => $id]);
+        $this->rejected = ['branch_id'];
+        $before = $this->snapshot();
+        $moved = $this->post($base . $id . '?tree_id=5', ['report_item' => $this->item(['host_id' => '40', 'branch_id' => '6', 'revision' => $this->itemRevision($id)])]);
+        self::assertSame(422, $moved->getStatusCode());
+        self::assertSame(['rejectedItemFields', ['tree_id' => 5, 'branch_id' => 6]], end($this->engineCalls));
+        self::assertSame($before, $this->snapshot());
+
         $stale = $this->post($base . $id, ['report_item' => $this->item(['host_id' => '40', 'revision' => str_repeat('a', 64)])]);
         self::assertSame(409, $stale->getStatusCode());
         self::assertSame(404, $this->get($base . '999')->getStatusCode());
