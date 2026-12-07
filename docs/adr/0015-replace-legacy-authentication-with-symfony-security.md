@@ -5,9 +5,9 @@
 Accepted by maintainer decision on 2026-12-07. Supersedes
 [0010](0010-symfony-security-authentication.md). Main only; `lts/1.2` keeps its
 legacy authentication. The staged delivery is in the
-[replacement plan](../migrations/symfony-security-replacement-plan.md). Items
-under "Decisions still open" need maintainer confirmation before the stage that
-depends on them.
+[replacement plan](../migrations/symfony-security-replacement-plan.md). The four
+design points first recorded as open were decided by the maintainer on
+2026-12-07; they are part of decisions 8, 9, 13 and 15 below.
 
 ## Context
 
@@ -52,7 +52,7 @@ at upgrade and a breaking plugin API change.
    differences are intentional and stricter: a change of username or account
    realm, and a change of which account the `guest_user` setting names, also end
    the session. RememberMe includes the credential generation in its signature,
-   so the same events invalidate remembered logins; open decision 2 covers the
+   so the same events invalidate remembered logins; decision 15 covers the
    per-device properties of the current token that a signature alone does not
    keep. The user checker rejects locked and disabled accounts after credentials
    are verified and before any authenticator (including RememberMe and Basic)
@@ -102,16 +102,29 @@ at upgrade and a breaking plugin API change.
 8. **Second factor.** A time-based one-time password (RFC 6238) step is built in
    the repository on Symfony's authenticator system, without a 2FA bundle. After
    the first factor succeeds for an enrolled account, the firewall holds a
-   restricted token that grants nothing except the verification route; the
-   verification authenticator issues the full token and migrates the session ID.
-   Open design points are listed below.
+   restricted token that is not fully authenticated and grants nothing except the
+   verification route; the verification authenticator issues the full token and
+   migrates the session ID. Code attempts are rate limited.
+   - Per-user TOTP secrets, encrypted at rest with a key from the existing secret
+     store and key material; key rotation is documented with the feature.
+   - One-time recovery codes, stored hashed.
+   - A site setting and a per-group policy can require enrolment, with a grace
+     period before the requirement is enforced.
+   - Enrolment shows the `otpauth://` URI and the key as text. No QR code library
+     is added.
+   - The secrets, recovery codes and policy need a schema addition, registered in
+     the fresh-install SQL, the audit baseline and a reachable upgrade.
 
 9. **Every page behind the firewall.** Every remaining legacy page is served
-   through the Symfony front controller. A catch-all route hands the request to a
-   legacy page controller after the firewall and `access_control` have run, and
-   realm checks for the page go through the existing `RealmVoter`.
-   `include/auth.php` shrinks to reading the authenticated user from that
-   handoff. `include/global.php` refuses a web request that did not arrive through
+   through the Symfony front controller. A catch-all route runs after the firewall
+   and `access_control`, and realm checks for the page go through the existing
+   `RealmVoter`. The page itself runs in a separate worker process, as plugin menu
+   entries already do. The controller passes the authenticated identity to the
+   worker explicitly and never accepts an identity from the worker. Headers,
+   status, redirects, cookies, downloads and streamed output, and the CSRF token
+   are carried across, and the worker has a timeout. The latency cost is measured
+   on representative pages before the cut-over. `include/auth.php` shrinks to
+   reading the identity from that handoff. `include/global.php` refuses a web request that did not arrive through
    the front controller, so a direct request to a legacy `.php` file fails closed
    even on a misconfigured web server. CLI, poller, remote collector and other
    non-web paths do not depend on the firewall.
@@ -124,9 +137,11 @@ at upgrade and a breaking plugin API change.
     guest account serves guest pages but cannot sign in with its password; the
     user checker admits it only for a token marked as guest entry.
 
-11. **CSRF.** Login, logout, password change and the second-factor form use
-    Symfony CSRF tokens. Logout is POST only. csrf-magic is removed from each form
-    as it moves to Symfony.
+11. **CSRF.** All CSRF protection on main moves to Symfony's CSRF token manager in
+    a separate change, which replaces csrf-magic and renders one token into the
+    page layout for forms and AJAX. Login, logout, password change and the
+    second-factor form use that manager configuration and its token ID scheme;
+    this replacement adds no second CSRF mechanism. Logout is POST only.
 
 12. **REST routes.** Any route under `/v1` sits behind a stateless firewall and an
     `access_control` rule that requires full authentication, so a new API route is
@@ -136,13 +151,24 @@ at upgrade and a breaking plugin API change.
     0010 plus `get_template_account`, `nav_login_before` and `nav_login_after`) are
     removed. Their replacements are Symfony's `CheckPassportEvent`,
     `LoginSuccessEvent`, `LoginFailureEvent` and `LogoutEvent`, plus custom events
-    where Symfony has none. The mapping is in the plan; the stage that removes the
+    where Symfony has none. Plugins subscribe by shipping classes that implement
+    `EventSubscriberInterface` in a known directory. Subscribers are discovered
+    only in enabled plugins and registered when the container is built, and
+    enabling or disabling a plugin invalidates the container cache. Plugins remain
+    trusted in-process code; this is not a sandbox. The mapping is in the plan; the stage that removes the
     hooks adds it to `docs/upgrading-authentication.md`, `VERSIONING.md` and the
     changelog. This is a breaking plugin API change.
 
 14. **Packages.** `symfony/security-bundle`, `symfony/ldap` and
     `symfony/rate-limiter` (all `7.4.*`) are already required. No other
     authentication dependency is added without a further decision.
+
+15. **Remembered login.** RememberMe uses Symfony's persistent token provider
+    over a DBAL table: each restore rotates the token (single use), logout deletes
+    that device's token, and the credential generation in the signature revokes
+    every token when it changes. The binding of a remembered login to the client
+    address is dropped; this is an intentional behavior change. The table is added
+    through the fresh-install SQL, the audit baseline and a reachable upgrade.
 
 ## Consequences
 
@@ -155,45 +181,15 @@ at upgrade and a breaking plugin API change.
   lock anyone out.
 - Plugins that use any of the 25 hooks stop working until they subscribe to the
   replacement events. This forces a major version under `VERSIONING.md`.
-- Every legacy page request goes through the kernel. Web server configurations
-  change (shipped examples, the Docker image and the documentation), and the
-  per-request cost of booting the kernel applies to legacy pages.
+- Every legacy page request goes through the kernel and a worker process. Web
+  server configurations change (shipped examples, the Docker image and the
+  documentation), and each legacy page pays the kernel boot and worker start
+  cost, which stage d measures.
+- A remembered login is no longer tied to the client address.
+- The second factor and remembered logins add tables, so stages b and c carry
+  schema changes with upgrades.
 - The guest account becomes an explicit role, so guest access is decided by
   route configuration plus the realm check, never by a page-level flag alone.
-
-## Decisions still open
-
-These change security behavior beyond the maintainer's decisions and are not
-assumed. Each blocks only the stage named.
-
-1. **Second factor design (stage b).** Proposed: TOTP with SHA-1, six digits,
-   30-second steps and one step of drift; replay refused by storing the last
-   accepted step; the secret encrypted at rest (there is no shared application
-   encryption key today, so the key source needs a decision); ten single-use
-   recovery codes stored as password hashes;
-   enrollment by the user from the profile; reset by an administrator with the
-   user management realm; optional per account, with a setting to require it for
-   local accounts. Needs a schema addition (a `user_auth_tfa` table) through the
-   installer. Enrollment shows the `otpauth://` URI and key as text, because a QR
-   code needs a new dependency.
-2. **Remembered-login token properties (stage c).** The current token has four
-   properties that Symfony's signature cookie does not: it is bound to the client
-   address; logging out on one device deletes that device's row; each restore
-   deletes the token and issues a new one, so a copied cookie works at most once;
-   and forging one needs a database row, not only `APP_SECRET`. Proposed: use
-   Symfony's persistent token provider (series and token, rotated on each use,
-   deleted at logout) on a new table, with the credential generation still in the
-   signature and an address check on the RememberMe passport. The alternative is
-   the signature cookie alone, which drops all four properties.
-3. **Plugin subscription mechanism (stage b).** Legacy plugins register hooks in
-   `plugin_hooks`; they have no way to register Symfony listeners. Proposed:
-   an enabled plugin may ship an event subscriber class named in its `INFO`
-   file, registered when the container is rebuilt after enable or disable.
-4. **Legacy page execution (stage d).** Proposed: the legacy page controller
-   requires the page script in-process after the firewall, with a shutdown
-   handler that saves the session when a page calls `exit`. The alternative is
-   the isolated worker pattern used for plugin menus, which is slower and loses
-   streamed output.
 
 ## Alternatives
 
@@ -201,6 +197,7 @@ assumed. Each blocks only the stage named.
   maintainer's decision; it keeps two credential issuers until the last page moves.
 - **Symfony's `auto` password hasher.** Rejected; see decision 5.
 - **The signature RememberMe cookie alone.** It revokes on a generation change
-  but loses per-device logout, single use and address binding; see open
-  decision 2.
+  but loses per-device logout and single use.
+- **Running legacy pages in-process.** Faster, but a page's globals, `exit` and
+  output share the kernel's process; the maintainer chose the worker.
 - **scheb/2fa-bundle.** Excluded by the maintainer.

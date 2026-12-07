@@ -15,9 +15,9 @@ is stacked on it and says so in its description. Shared prerequisites merge firs
 | --- | --- | --- | --- |
 | 0 | ADR 0015, this plan, ADR 0010 marked superseded | None | None |
 | a | `AccountUser`, the DBAL user provider and password upgrader, the `kadupul_password`/`legacy_md5` hashers, the user checker, and a deny-by-default `/v1` firewall. The native-session authenticator is unchanged. | Only `/v1` paths, none of which exist on `main` today | None |
-| b | Symfony login (local), logout (POST), password change and forced change, the second factor, Symfony CSRF on those forms, `login_throttling`, and the security events that replace the hooks. Built on a `main` firewall that is not yet enabled for production routes. | None until stage e | a; open decisions 1 and 3 |
-| c | LDAP (methods 3 and 4) through `symfony/ldap`, the Basic (`REMOTE_USER`) authenticator, RememberMe with the generation signature, and guest entry | None until stage e | a, b; open decision 2 |
-| d | The catch-all legacy page route and controller, the `include/global.php` front-controller guard, and updated web server examples, Docker image and documentation. Legacy authentication still decides inside the page. | Deployment: web server configuration must route `.php` requests to the front controller | a; open decision 4 |
+| b | Symfony login (local), logout (POST), password change and forced change, the TOTP second factor with recovery codes, enrolment policy and its schema, `login_throttling`, the security events that replace the hooks and plugin subscriber discovery. Forms use the shared Symfony CSRF manager. Built on a `main` firewall that is not yet enabled for production routes. | Schema addition only; no sign-in change until stage e | a; the Symfony CSRF change for the token ID scheme |
+| c | LDAP (methods 3 and 4) through `symfony/ldap`, the Basic (`REMOTE_USER`) authenticator, RememberMe with persistent tokens and its table, and guest entry | Schema addition only; no sign-in change until stage e | a, b |
+| d | The catch-all legacy page route, the worker that runs each page with an explicit identity handoff, the `include/global.php` front-controller guard, and updated web server examples, Docker image and documentation, with a latency measurement. Legacy authentication still decides inside the page. | Deployment: web server configuration must route `.php` requests to the front controller | a |
 | e1 | Cut-over: Symfony session enabled, the `main` firewall covers every route including legacy pages, `include/auth.php` reads the authenticated user, realm checks go through `RealmVoter`, `ConsoleAccess` and related contracts read the security token | Forced re-login, old remembered logins ignored, plugin hooks removed | b, c, d |
 | e2 | Delete the legacy authentication code and its compatibility tests | None beyond e1 | e1 |
 
@@ -44,8 +44,8 @@ replacement is named in the pull request.
 | Requirement | Mechanism | Stage | Regression test |
 | --- | --- | --- | --- |
 | Logout Everywhere, password change and lockout end other sessions | `AccountUser::isEqualTo()` compares the credential generation, locked and enabled state on every refresh | a (mechanism), e1 (live) | Equality matrix (a); live session revocation in the functional suite (e1) |
-| The same events end remembered logins | Credential generation in the RememberMe signature; the user checker rejects locked and disabled accounts | c | Remember-me revocation after each event; logout on one device, reuse of a rotated token and a changed address per open decision 2 |
-| Session ID changes on login and on the second factor | `session_fixation_strategy: migrate`; the verification authenticator is a separate authentication | b | Session cookie value differs after each step |
+| The same events end remembered logins | Persistent tokens with the credential generation in the signature; the user checker rejects locked and disabled accounts | c | Remember-me revocation after each event; logout on one device revokes only that token; a rotated token cannot be reused |
+| Session ID changes on login and on the second factor | `session_fixation_strategy: migrate`; the verification authenticator is a separate authentication | b | Session cookie value differs after each step; the restricted token reaches nothing but verification; code attempts are rate limited |
 | Lockout and disabled accounts rejected on every request | Equality check plus the user checker | a (mechanism), e1 (live) | Checker and equality tests (a); the stage a firewalls are stateless, so nothing refreshes a session until e1 |
 | Guest never bypasses the page realm | `ROLE_GUEST` plus `RealmVoter` on every page; no guest access to the profile | c, e1 | Guest denied on a realm it lacks, on a guest-capable page, and on the profile; a disabled guest cannot sign in with its password (a) |
 | Basic trusts only the web server | Authenticator reads `REMOTE_USER`, then `REDIRECT_REMOTE_USER` | c | Spoofed `Authorization` and `PHP_AUTH_USER` without `REMOTE_USER` stay anonymous |
@@ -53,7 +53,7 @@ replacement is named in the pull request.
 | 1000 ms timing floor and dummy verification | Kept in the local authenticator, wrapping the whole passport check | b | Floor present for success, wrong password, unknown user, locked, disabled and empty-hash accounts |
 | Rate limit ordering | `SymfonyLoginRateLimiter` through `login_throttling`, address first | b | No username bucket created once the address bucket is exhausted; IPv4-mapped equivalence; lockout counters unchanged by a 429 |
 | `/v1` behind the firewall, deny by default | `api` firewall and `access_control` | a | Access map requires full authentication for `/v1` and below |
-| Direct legacy `.php` requests pass the firewall | Catch-all route plus the `include/global.php` guard | d | A web request that bypasses the front controller is refused |
+| Direct legacy `.php` requests pass the firewall | Catch-all route plus the `include/global.php` guard; the worker accepts identity only from the controller | d | A web request that bypasses the front controller is refused; a worker-supplied identity is ignored |
 | Collector, poller and CLI do not depend on the firewall | The guard applies only to web SAPIs; collector endpoints keep their own checks | d | CLI bootstrap and the remote agent still work |
 
 ## Plugin hooks and their replacement events
@@ -104,8 +104,14 @@ Failed logins also dispatch `LoginFailureEvent`, which no hook covered before.
 - Stage e2: roll back to e1. Rolling back further than e1 has the consequences
   listed for e1.
 
-## Decisions still open
+## Decisions taken
 
-See ADR 0015. In short: the second factor's storage, key source and policy
-(blocks b); the remembered-login token properties (blocks c); how plugins register
-event subscribers (blocks b); the in-process legacy page execution model (blocks d).
+The maintainer decided the four open points on 2026-12-07; ADR 0015 decisions 8,
+9, 13 and 15 record them. In short:
+- TOTP with recovery codes, enforceable by site setting and group policy with a
+  grace period.
+- Persistent RememberMe tokens; the address binding is dropped.
+- Plugin event subscriber classes from enabled plugins.
+- Legacy pages in a worker.
+
+CSRF for these forms comes from the separate Symfony CSRF replacement.
