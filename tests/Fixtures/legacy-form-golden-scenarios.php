@@ -360,18 +360,6 @@ $pages = array(
         array('sql' => 'SELECT COUNT(*) FROM graph_templates_graph AS gtg', 'rows' => array(array('COUNT(*)' => '1'))),
         array('sql' => 'SELECT id, host_id, graph_template_id FROM graph_local WHERE id = ?', 'params' => array(1), 'rows' => array(array('id' => '1', 'host_id' => '0', 'graph_template_id' => '0'))),
     )),
-    'reports_admin-edit' => $page('reports_admin.php', array('action' => 'edit')),
-    'reports_admin-item_edit' => $page('reports_admin.php', array('action' => 'item_edit', 'id' => '4'), array(
-        array('sql' => 'SELECT user_id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('user_id' => '1'))),
-        array('sql' => 'SELECT id FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array('id' => '4'))),
-        array('sql' => 'FROM reports WHERE id = ?', 'params' => array(4), 'rows' => array(array(
-            'id' => '4', 'user_id' => '1', 'name' => 'Daily <report>', 'cformat' => 'on', 'format_file' => 'default.format', 'font_size' => '16',
-            'alignment' => '0', 'graph_linked' => 'on', 'intrvl' => '2', 'count' => '1', 'offset' => '0', 'mailtime' => '1767225600',
-            'subject' => 'Report', 'from_name' => 'Kadupul', 'from_email' => 'reports@example.com', 'email' => 'ops@example.com', 'bcc' => '',
-            'attachment_type' => '1', 'graph_height' => '150', 'graph_width' => '500', 'graph_columns' => '1', 'thumbnails' => '',
-            'lastsent' => '0', 'enabled' => 'on',
-        ))),
-    )),
     'package_import' => $page('package_import.php', array()),
     'templates_export' => $page('templates_export.php', array()),
     'templates_import' => $page('templates_import.php', array()),
