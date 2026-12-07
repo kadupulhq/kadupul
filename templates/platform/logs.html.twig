@@ -1,0 +1,97 @@
+{# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
+{# SPDX-License-Identifier: GPL-3.0-or-later #}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'logs' %}
+{% set filters = log.filters %}
+{% block title %}{{ 'Log Filters'|trans }} · Kadupul{% endblock %}
+{% block head %}
+    {{ parent() }}
+    {% if filters.refresh < 9999999 %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route; the file name is a validated base name the worker resolved. #}
+        <meta http-equiv="refresh" content="{{ filters.refresh }}; url={{ path(route, {filename: filters.filename, page: filters.page}) }}">
+    {% endif %}
+{% endblock %}
+{% block body %}
+<main class="logViewer">
+    <h1>{{ 'Log Filters'|trans }}</h1>
+    {% if purged %}
+        <p role="status" class="{{ purged in ['clog_permissions', 'clog_missing'] ? 'logPurgeError' : 'logPurgeNotice' }}">{{ {
+            clog_invalid: 'Log file specified is not a Kadupul log or archive file.',
+            clog_remove: 'Log file specified was Kadupul archive file and was removed.',
+            clog_purged: 'Kadupul log purged successfully',
+            clog_permissions: 'Unable to clear log, no write permissions',
+            clog_missing: 'Unable to clear log, file does not exist',
+        }[purged]|trans }}</p>
+    {% endif %}
+    {% if log.regexError is not null %}
+        <p role="alert">{{ 'The regular expression "%pattern%" is not valid. Error is %error%'|trans({'%pattern%': pattern, '%error%': log.regexError}) }}</p>
+    {% endif %}
+    {% if log.limited %}
+        <p role="status">{{ 'Some lines were withheld because the exclusion filter could not test them.'|trans }}</p>
+    {% endif %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route. #}
+    <form method="get" action="{{ path(route) }}" id="logFilters">
+        <label>{{ 'File'|trans }} <select name="filename">
+            {% for file in log.files %}<option value="{{ file }}"{% if file == filters.filename %} selected{% endif %}>{{ file }}</option>{% endfor %}
+        </select></label>
+        <label>{{ 'Tail Lines'|trans }} <select name="tail_lines">
+            {% for lines in constant('Kadupul\\Platform\\Domain\\Log\\LogFilters::TAIL_LINES') %}<option value="{{ lines }}"{% if lines == filters.tail_lines %} selected{% endif %}>{{ lines == -1 ? 'All'|trans : lines }}</option>{% endfor %}
+        </select></label>
+        <label>{{ 'Type'|trans }} <select name="message_type">
+            {% set types = {'-1': 'All', '1': 'Stats', '2': 'Warnings', '3': 'Warnings++', '4': 'Errors', '5': 'Errors++', '6': 'Debug', '7': 'SQL Calls', '8': 'AutoM8', '9': 'Non Stats', '10': 'Boost', '11': 'Device Up/Down', '12': 'Recaches'} %}
+            {% if log.threshold %}{% set types = types|merge({'99': 'Threshold'}) %}{% endif %}
+            {% for value, label in types %}<option value="{{ value }}"{% if value == filters.message_type %} selected{% endif %}>{{ label|trans }}</option>{% endfor %}
+        </select></label>
+        <label>{{ 'Display'|trans }} <select name="reverse">
+            <option value="1"{% if filters.reverse == 1 %} selected{% endif %}>{{ 'Newest First'|trans }}</option>
+            <option value="2"{% if filters.reverse == 2 %} selected{% endif %}>{{ 'Oldest First'|trans }}</option>
+        </select></label>
+        <label>{{ 'Refresh'|trans }} <select name="refresh">
+            {% for seconds in constant('Kadupul\\Platform\\Domain\\Log\\LogFilters::REFRESH') %}<option value="{{ seconds }}"{% if seconds == filters.refresh %} selected{% endif %}>{{ seconds == 9999999 ? 'Never'|trans : '%seconds% Seconds'|trans({'%seconds%': seconds}) }}</option>{% endfor %}
+        </select></label>
+        <label>{{ 'Search'|trans }} <input type="text" name="rfilter" value="{{ filters.rfilter }}" maxlength="1024"></label>
+        <label>{{ 'Matches'|trans }} <select name="matches">
+            <option value="1"{% if filters.matches == 1 %} selected{% endif %}>{{ 'Matches'|trans }}</option>
+            <option value="0"{% if filters.matches == 0 %} selected{% endif %}>{{ 'Does Not Match'|trans }}</option>
+        </select></label>
+        <button type="submit">{{ 'Go'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route. #}
+        <a href="{{ path(route, {clear: '1'}) }}">{{ 'Clear'|trans }}</a>
+        {% if administrator %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed purge route; the file name is a validated base name. #}
+            <a href="{{ path('platform_log_purge', {filename: filters.filename}) }}">{{ 'Purge'|trans }}</a>
+        {% endif %}
+    </form>
+    {% set scope = {admin: ' - Admin view', filtered: ' - Admin Filter active', unfiltered: ' - Admin Unfiltered'}[log.scope]|trans %}
+    <h2>{{ (log.filtered ? 'Log [Total Lines: %total% %scope% - Filter active]' : 'Log [Total Lines: %total% %scope% - Unfiltered]')|trans({'%total%': log.total, '%scope%': scope}) }}</h2>
+    {% set pager %}
+        <nav class="logPager" aria-label="{{ 'Entries'|trans }}">
+            {% if filters.page > 1 %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route with an integer page. #}
+                <a href="{{ path(route, {page: filters.page - 1}) }}">{{ 'Previous'|trans }}</a>
+            {% endif %}
+            {% if log.hasNext %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route with an integer page. #}
+                <a href="{{ path(route, {page: filters.page + 1}) }}">{{ 'Next'|trans }}</a>
+            {% endif %}
+        </nav>
+    {% endset %}
+    {{ pager }}
+    <table class="cactiTable logLines">
+        <tbody>
+        {% for line in log.lines %}
+            <tr class="{{ line.class }}"><td>
+                {%- for segment in line.segments -%}
+                    {%- if segment.href is not null -%}
+                        <a class="linkEditMain" href="{{ segment.href }}">{{ segment.text }}</a>{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- LogLineMarkup admits only relative and http(s) targets from the log viewer's link patterns; Twig escapes the attribute. #}
+                    {%- else -%}
+                        {{ segment.text }}
+                    {%- endif -%}
+                {%- endfor -%}
+            </td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if log.total > 0 %}{{ pager }}{% endif %}
+</main>
+{% endblock %}
