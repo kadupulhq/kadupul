@@ -235,7 +235,7 @@ $currentVersion = trim($currentVersionSource);
 if (strlen($currentVersion) > 32 || preg_match('/\A[0-9]+(?:\.[0-9]+){2}(?:[-a-zA-Z0-9]+)?\z/', $currentVersion) !== 1) {
     throw new RuntimeException('The current installer version has an unsupported format.');
 }
-$lastConfirmedVersion = '1.2.41';
+$lastConfirmedVersion = '1.2.42';
 if ($failureUpgrade) {
     installerAssert(version_compare($currentVersion, $lastConfirmedVersion, '>'), 'the final web version follows the admitted intermediate migration');
 }
@@ -344,8 +344,8 @@ try {
                 === 'The primary CDEF reference contract could not be installed. Review the schema and installer privileges before retrying.',
                 'actual web background upgrade reports native contract failure'
             );
-            // The actual 1.2.41 migration is confirmed before the final CDEF
-            // contract refuses 1.2.42; preserve that last successful marker.
+            // The installer records intermediate migrations before the final
+            // CDEF contract runs. Its refusal must preserve the last marker.
             $failedVersion = $database->query('SELECT cacti FROM version')->fetchColumn();
             $observedVersion = is_string($failedVersion) && strlen($failedVersion) <= 32
                 && preg_match('/\A[0-9]+(?:\.[0-9]+){2}\z/', $failedVersion) === 1 ? $failedVersion : 'unexpected';
