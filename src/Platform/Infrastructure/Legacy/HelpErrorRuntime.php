@@ -40,8 +40,9 @@ final class HelpErrorRuntime
         }
         if (\debounce_claim_notification('page_error_user_' . $userId, 300) && \debounce_claim_notification('page_error_' . $script)) {
             // The notice is HTML mail and the page is the request's own value.
-            $html = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
-            \admin_email(\__('Kadupul System Warning'), \__('WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!', $html($page), $html((string) $username), $status));
+            // Only angle brackets are escaped, so a page query string reads as before.
+            $tags = ['<' => '&lt;', '>' => '&gt;'];
+            \admin_email(\__('Kadupul System Warning'), \__('WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!', strtr($page, $tags), strtr((string) $username, $tags), $status));
         }
 
         return ['reported' => true];
