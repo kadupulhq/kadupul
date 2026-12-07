@@ -151,6 +151,27 @@ final class TwoFactorKeyFileTest extends TestCase
         self::assertSame(TwoFactorKeyFile::DEFAULT_PATH, TwoFactorKeyFile::configuredPath('  '));
     }
 
+    public function testInstallationProvisioningReadsConfigPhpAndSkipsCollectors(): void
+    {
+        $key = $this->directory . '/from-config.key';
+        $installation = $this->directory . '/installation';
+        mkdir($installation, 0o700);
+        self::assertStringContainsString('include/config.php could not be read', TwoFactorKeyProvisioning::forInstallation($installation));
+
+        mkdir($installation . '/include', 0o700, true);
+        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 2;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
+        self::assertFileDoesNotExist($key, 'a remote collector receives the primary key; it never creates one');
+
+        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 'remote';\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
+        self::assertFileDoesNotExist($key, 'global.php treats a non-numeric collector ID as a collector too');
+
+        file_put_contents($installation . '/include/config.php', "<?php\n\$poller_id = 1;\n\$path_two_factor_key = " . var_export($key, true) . ";\n");
+        self::assertSame('', TwoFactorKeyProvisioning::forInstallation($installation));
+        self::assertSame(0o600, fileperms($key) & 0o777);
+    }
+
     /** @param \Closure(): mixed $operation */
     private function assertUnavailable(\Closure $operation, string $message): void
     {

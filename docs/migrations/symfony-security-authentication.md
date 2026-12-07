@@ -1066,8 +1066,11 @@ Enrolment policy:
   lost or compromised device, also reset the password, which ends the
   account's other sessions.
 - Removing an account removes its second-factor rows, and deleting a group
-  removes its policy. Both need the 1.2.43 tables, so they fail (and roll
-  back) on a database that has not been upgraded yet.
+  removes its policy in the same transaction, after the group row is locked.
+  Both need the 1.2.43 tables: until the upgrade runs, account removal and
+  group deletion fail and roll back. Under READ COMMITTED a policy set while
+  its group is being deleted can still leave an orphan policy row; it names
+  no members and has no effect.
 
 ### Key file
 

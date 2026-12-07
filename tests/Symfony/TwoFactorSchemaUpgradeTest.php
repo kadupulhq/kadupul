@@ -30,6 +30,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
 
     private PDO $db;
     private string $keys;
+    private string $installation;
 
     protected function setUp(): void
     {
@@ -56,9 +57,15 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
         $GLOBALS['forward_schema_pdo'] = $this->db;
         $GLOBALS['forward_schema_status'] = [];
         $this->keys = sys_get_temp_dir() . '/two-factor-upgrade-' . bin2hex(random_bytes(6));
-        $GLOBALS['path_two_factor_key'] = $this->keys . '/two-factor.key';
-        $GLOBALS['config'] = ['poller_id' => 1];
+        $this->installation = sys_get_temp_dir() . '/two-factor-installation-' . bin2hex(random_bytes(6));
+        $this->configure(1);
         $this->drop();
+    }
+
+    /** The upgrade reads $poller_id and $path_two_factor_key from the installation's config.php. */
+    private function configure(int $collector): void
+    {
+        (new Filesystem())->dumpFile($this->installation . '/include/config.php', sprintf("<?php\n\$poller_id = %d;\n\$path_two_factor_key = %s;\n", $collector, var_export($this->keys . '/two-factor.key', true)));
     }
 
     protected function tearDown(): void
@@ -66,7 +73,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
         if (isset($this->db)) {
             $this->db->failCreate = false;
             $this->drop();
-            (new Filesystem())->remove($this->keys);
+            (new Filesystem())->remove([$this->keys, $this->installation]);
         }
     }
 
@@ -80,7 +87,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
         $fresh = $this->definitions();
         $this->drop();
 
-        upgrade_to_1_2_43();
+        upgrade_to_1_2_43($this->installation);
 
         self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
         self::assertSame($fresh, $this->definitions());
@@ -95,11 +102,11 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
 
     public function testARerunKeepsTheRowsAndTheKey(): void
     {
-        upgrade_to_1_2_43();
+        upgrade_to_1_2_43($this->installation);
         $key = (string) file_get_contents($this->keys . '/two-factor.key');
         self::assertNotFalse($this->db->exec('INSERT INTO user_auth_two_factor_policy VALUES (4, 1800000000)'));
 
-        upgrade_to_1_2_43();
+        upgrade_to_1_2_43($this->installation);
 
         self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
         self::assertSame('1', (string) $this->db->query('SELECT COUNT(*) FROM user_auth_two_factor_policy')->fetchColumn());
@@ -108,9 +115,9 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
 
     public function testARemoteCollectorDoesNotCreateAKey(): void
     {
-        $GLOBALS['config'] = ['poller_id' => 2];
+        $this->configure(2);
 
-        upgrade_to_1_2_43();
+        upgrade_to_1_2_43($this->installation);
 
         self::assertDirectoryDoesNotExist($this->keys);
     }
@@ -121,7 +128,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
         self::assertNotFalse($this->db->exec("INSERT INTO user_auth_two_factor VALUES (9, 'plain')"));
 
         try {
-            upgrade_to_1_2_43();
+            upgrade_to_1_2_43($this->installation);
             self::fail('The step accepted a table it did not define.');
         } catch (RuntimeException $e) {
             self::assertStringContainsString('user_auth_two_factor is missing or differs', $e->getMessage());
@@ -134,7 +141,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
     {
         $this->db->failCreate = true;
         try {
-            upgrade_to_1_2_43();
+            upgrade_to_1_2_43($this->installation);
             self::fail('The step continued after its CREATE TABLE failed.');
         } catch (RuntimeException $e) {
             self::assertStringContainsString('user_auth_two_factor is missing', $e->getMessage());
@@ -143,7 +150,7 @@ final class TwoFactorSchemaUpgradeTest extends TestCase
 
         $this->db->failCreate = false;
         $GLOBALS['forward_schema_status'] = [];
-        upgrade_to_1_2_43();
+        upgrade_to_1_2_43($this->installation);
         self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
         self::assertCount(3, $this->definitions());
     }

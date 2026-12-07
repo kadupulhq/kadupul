@@ -22,6 +22,29 @@ final class TwoFactorKeyProvisioning
 {
     private function __construct() {}
 
+    /**
+     * Provision from the installation's own include/config.php, read in an
+     * isolated scope as the Symfony configuration does, so the installer and
+     * the upgrade need no global state. A remote collector ($poller_id > 1)
+     * does nothing: the operator copies the primary's key there.
+     *
+     * @return string '' when nothing is needed or the key exists or was created, otherwise a message for the installer log
+     */
+    public static function forInstallation(string $installationRoot): string
+    {
+        $settings = self::settings($installationRoot . '/include/config.php');
+        if ($settings === null) {
+            return 'WARNING: include/config.php could not be read, so the second-factor key was not created. Create it as the web server account with: php bin/console kadupul:security:two-factor-key generate';
+        }
+        // The same uncast comparison global.php makes, so whatever it treats as
+        // a collector (including a non-numeric value) never creates a key.
+        if (isset($settings['poller_id']) && $settings['poller_id'] > 1) {
+            return '';
+        }
+
+        return self::provision($settings['path_two_factor_key'] ?? null, $installationRoot);
+    }
+
     /** @return string '' when the key exists or was created, otherwise a message for the installer log */
     public static function provision(mixed $configuredPath, string $installationRoot): string
     {
@@ -40,5 +63,22 @@ final class TwoFactorKeyProvisioning
         } catch (TwoFactorUnavailable $error) {
             return 'WARNING: ' . $error->getMessage() . ' Second-factor sign-in is unavailable until the key exists; create it as the web server account with: php bin/console kadupul:security:two-factor-key generate';
         }
+    }
+
+    /** @return ?array<string, mixed> the variables config.php defines, or null when it is missing */
+    private static function settings(string $path): ?array
+    {
+        if (!is_file($path)) {
+            return null;
+        }
+
+        return (static function (string $__path): array {
+            // config.php may write into $config, as it does under global.php.
+            $config = [];
+            require $__path;
+            unset($__path);
+
+            return get_defined_vars();
+        })($path);
     }
 }

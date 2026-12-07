@@ -25,6 +25,7 @@
         "ext-pdo_mysql": "*",
         "ext-posix": "*",
         "ext-sockets": "*",
+        "ext-sodium": "*",
         "ext-sqlite3": "*",
         "ext-xml": "*",
         "doctrine/dbal": "^4.4",

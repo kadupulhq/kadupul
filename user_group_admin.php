@@ -207,7 +207,7 @@ function user_group_remove($id)
     $known = array();
     $retry_error = null;
     for ($attempt = 0; $attempt < 8; $attempt++) {
-        $unit = auth_membership_begin(array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms'));
+        $unit = auth_membership_begin(array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_two_factor_policy'));
         $finished = false;
         try {
             $discovered = auth_membership_rows($unit['db'], 'SELECT user_id FROM user_auth_group_members WHERE group_id = ?', array($id));

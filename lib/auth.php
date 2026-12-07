@@ -819,7 +819,7 @@ function auth_membership_begin($tables = array(), ?PDO $connection = null)
                 throw new RuntimeException('Unsupported membership database driver');
             }
             foreach (array_unique($tables) as $table) {
-                if (!in_array($table, array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_perms', 'user_auth_realm', 'settings_user', 'settings_tree'), true)) {
+                if (!in_array($table, array('user_auth', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'user_auth_group_perms', 'user_auth_two_factor_policy', 'user_auth_perms', 'user_auth_realm', 'settings_user', 'settings_tree'), true)) {
                     throw new RuntimeException('Unsupported membership table');
                 }
                 // Verify this session's actual tables while retaining metadata locks.

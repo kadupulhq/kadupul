@@ -14,6 +14,7 @@
         <ol id="recovery_codes">
             {% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}
         </ol>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- continue is path() output or LoginRedirect's local target: a same-origin path with a single leading slash and no backslash or control characters. #}
         <p><a class="ui-button ui-corner-all ui-widget" id="recovery_codes_continue" href="{{ continue }}">{{ 'Continue'|trans }}</a></p>
     </div>
 </div>

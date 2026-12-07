@@ -17,7 +17,8 @@ declare(strict_types=1);
  * factor stays unavailable (it fails closed) and the log names the command
  * that creates the key.
  */
-function upgrade_to_1_2_43(): void
+/** @param ?string $installation_root the installation whose include/config.php names the key; tests pass their own */
+function upgrade_to_1_2_43(?string $installation_root = null): void
 {
     foreach (upgrade_two_factor_tables() as $table => $definition) {
         db_install_execute($definition['create']);
@@ -36,18 +37,13 @@ function upgrade_to_1_2_43(): void
         }
     }
 
-    upgrade_two_factor_key();
+    upgrade_two_factor_key($installation_root ?? dirname(__DIR__, 2));
 }
 
 /** Create the key file on the primary when it is missing; never replace one. */
-function upgrade_two_factor_key(): void
+function upgrade_two_factor_key(string $installation_root): void
 {
-    global $config, $path_two_factor_key;
-
-    if ((int) ($config['poller_id'] ?? 1) > 1) {
-        return;
-    }
-    $message = \Kadupul\IdentityAccess\Infrastructure\Legacy\TwoFactorKeyProvisioning::provision($path_two_factor_key ?? null, dirname(__DIR__, 2));
+    $message = \Kadupul\IdentityAccess\Infrastructure\Legacy\TwoFactorKeyProvisioning::forInstallation($installation_root);
     if ($message !== '' && function_exists('cacti_log')) {
         cacti_log($message, false, 'INSTALL');
     }
