@@ -182,6 +182,7 @@
 "System ObjectId Match": "Khớp ObjectId hệ thống"
 "Template Name": "Tên mẫu"
 "Templates": "Giao diện"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Thu thập dữ liệu của Mạng '%name%' không phản hồi. Chưa bắt đầu dò tìm."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Bộ tùy chọn SNMP đã thay đổi kể từ khi bạn mở biểu mẫu này. Hãy tải lại trước khi lưu."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Mục SNMP đã thay đổi kể từ khi bạn mở biểu mẫu này. Hãy tải lại trước khi lưu."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Thứ tự mục SNMP đã thay đổi kể từ khi bạn mở trang này. Hãy tải lại trước khi di chuyển."

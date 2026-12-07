@@ -182,6 +182,7 @@
 "System ObjectId Match": "Stelsel-ObjectId-passing"
 "Template Name": "Sjabloonnaam"
 "Templates": "Sjablone"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Die Dataversamelaar van netwerk '%name%' het nie geantwoord nie. Ontdekking het nie begin nie."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Die SNMP-opsiestel het verander sedert jy hierdie vorm oopgemaak het. Herlaai voordat jy stoor."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Die SNMP-inskrywing het verander sedert jy hierdie vorm oopgemaak het. Herlaai voordat jy stoor."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Die SNMP-inskrywingsvolgorde het verander sedert jy hierdie bladsy oopgemaak het. Herlaai voordat jy skuif."

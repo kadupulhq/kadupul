@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Legacy;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveryLauncher;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
@@ -25,21 +26,28 @@ use Symfony\Component\Process\Process;
 final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
 {
     public const string MARKER = 'KADUPUL_NETWORK_DISCOVER_RESULT';
-    private const array OUTCOMES = [self::STARTED, self::RUNNING, self::DISABLED, self::MISSING];
+    private const array OUTCOMES = [self::STARTED, self::RUNNING, self::DISABLED, self::MISSING, self::UNREACHABLE];
+
+    // Local work and the two-second wait, then one remote request per network at the
+    // longest Remote Agent Timeout (20 s) with time for name resolution.
+    private const int BASE_SECONDS = 60;
+    private const int REMOTE_SECONDS = 30;
 
     public function __construct(
         private DatabaseConnection $database,
         private AuditTrail $audit,
+        private AutomationTemplateAccess $access,
         private string $projectDir,
-        private float $timeout = 60,
     ) {}
 
     public function discover(int $actorId, array $ids, bool $debug): array
     {
+        // The realm may have been withdrawn since the confirmation page; this is the last check before anything starts.
+        $this->access->assertCurrent($actorId);
         $outcome = AuditEvent::FAILED;
         try {
             $process = new Process([$this->binary(), $this->projectDir . '/bin/legacy-network-discover.php'], $this->projectDir);
-            $process->setTimeout($this->timeout);
+            $process->setTimeout(self::BASE_SECONDS + self::REMOTE_SECONDS * count($ids));
             $process->setInput(json_encode(['actor' => $actorId, 'networks' => $ids, 'debug' => $debug], JSON_THROW_ON_ERROR));
             $process->run();
             $outcomes = self::outcomes($process->getOutput(), $ids);
@@ -61,7 +69,7 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
      * The worker's marker line must name exactly the requested networks.
      *
      * @param non-empty-list<int> $ids
-     * @return array<int, self::STARTED|self::RUNNING|self::DISABLED|self::MISSING>
+     * @return array<int, self::STARTED|self::RUNNING|self::DISABLED|self::MISSING|self::UNREACHABLE>
      */
     public static function outcomes(string $output, array $ids): array
     {

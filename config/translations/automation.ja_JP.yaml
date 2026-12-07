@@ -182,6 +182,7 @@
 "System ObjectId Match": "システム ObjectId 一致"
 "Template Name": "テンプレート名"
 "Templates": "テンプレート"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "ネットワーク '%name%' のデータコレクターが応答しませんでした。ディスカバリは開始されませんでした。"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "このフォームを開いた後に SNMP オプションセットが変更されました。保存する前に再読み込みしてください。"
 "The SNMP entry changed since you opened this form. Reload before saving.": "このフォームを開いた後に SNMP エントリが変更されました。保存する前に再読み込みしてください。"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "このページを開いた後に SNMP エントリの順序が変更されました。移動する前に再読み込みしてください。"

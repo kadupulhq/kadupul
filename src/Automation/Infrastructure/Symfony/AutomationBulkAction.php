@@ -69,7 +69,7 @@ final readonly class AutomationBulkAction
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted()) {
             if ($form->getExtraData() !== []) {
-                $form->addError(new FormError($this->translator->trans('Unexpected fields were submitted.', [], $spec->domain)));
+                $form->addError(new FormError($this->translator->trans('Unexpected fields were submitted.', [], 'automation')));
             }
             if ($form->isValid()) {
                 try {
@@ -81,10 +81,10 @@ final readonly class AutomationBulkAction
                     return $this->message($spec, 'Access denied.', $error->unauthenticated ? 401 : 403);
                 } catch (\InvalidArgumentException $error) {
                     $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'no longer exist') ? 404 : 422);
-                    $form->addError(new FormError($this->translator->trans($error->getMessage(), [], $spec->domain)));
+                    $form->addError(new FormError($this->translator->trans($error->getMessage(), [], 'automation')));
                 } catch (\Throwable) {
                     $status = 502;
-                    $form->addError(new FormError($this->translator->trans($spec->uncertain, [], $spec->domain)));
+                    $form->addError(new FormError($this->translator->trans($spec->uncertain, [], 'automation')));
                 }
             }
         }
@@ -97,7 +97,7 @@ final readonly class AutomationBulkAction
     /** A plain response for a request refused before any form is shown. */
     public function message(AutomationBulkActionSpec $spec, string $message, int $status): Response
     {
-        return new Response($this->translator->trans($message, [], $spec->domain), $status, self::HEADERS);
+        return new Response($this->translator->trans($message, [], 'automation'), $status, self::HEADERS);
     }
 
     /**

@@ -182,6 +182,7 @@
 "System ObjectId Match": "Sistem ObjectId Eşleşmesi"
 "Template Name": "Şablon Adı"
 "Templates": "Şablonlar"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "'%name%' Ağının Veri Toplayıcısı yanıt vermedi. Keşif başlatılmadı."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Bu formu açtığınızdan beri SNMP Seçenek Kümesi değişti. Kaydetmeden önce yeniden yükleyin."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Bu formu açtığınızdan beri SNMP girdisi değişti. Kaydetmeden önce yeniden yükleyin."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Bu sayfayı açtığınızdan beri SNMP girdi sırası değişti. Taşımadan önce yeniden yükleyin."

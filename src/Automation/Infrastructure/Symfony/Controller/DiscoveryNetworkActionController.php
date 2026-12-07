@@ -44,7 +44,6 @@ final readonly class DiscoveryNetworkActionController
             return new Response($translator->trans(self::UNAVAILABLE, [], 'automation'), 502, self::HEADERS);
         }
         return $action->handle($request, $actor->id, new AutomationBulkActionSpec(
-            domain: 'automation',
             route: 'automation_network_action',
             routeParameters: ['operation' => $operation],
             returnRoute: 'admin_networks',

@@ -182,6 +182,7 @@
 "System ObjectId Match": "Sistēmas ObjectId atbilstība"
 "Template Name": "Veidnes nosaukums"
 "Templates": "Veidnes"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Tīkla '%name%' datu apkopotājs neatbildēja. Atklāšana netika sākta."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "SNMP opciju kopa mainījās kopš šīs formas atvēršanas. Pirms saglabāšanas pārlādējiet."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP ieraksts mainījās kopš šīs formas atvēršanas. Pirms saglabāšanas pārlādējiet."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "SNMP ierakstu secība mainījās kopš šīs lapas atvēršanas. Pirms pārvietošanas pārlādējiet."

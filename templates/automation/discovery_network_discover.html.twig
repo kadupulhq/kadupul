@@ -16,6 +16,7 @@ automation_networks.php raised for the ones it did not start.
         <li>{% if row.outcome == 'started' %}{{ "Discovery started for Network '%name%'."|trans({'%name%': row.name}) }}
         {% elseif row.outcome == 'running' %}{{ "Can Not Restart Discovery for Discovery in Progress for Network '%name%'"|trans({'%name%': row.name}) }}
         {% elseif row.outcome == 'disabled' %}{{ "Can Not Perform Discovery for Disabled Network '%name%'"|trans({'%name%': row.name}) }}
+        {% elseif row.outcome == 'unreachable' %}{{ "The Data Collector of Network '%name%' did not answer. Discovery was not started."|trans({'%name%': row.name}) }}
         {% else %}{{ "Network '%name%' no longer exists."|trans({'%name%': row.name}) }}{% endif %}</li>
     {% endfor %}
     </ul>

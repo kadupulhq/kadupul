@@ -182,6 +182,7 @@
 "System ObjectId Match": "Nkwekọ ObjectId Sistemụ"
 "Template Name": "Aha Atụmatụ"
 "Templates": "Atụmatụ"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Ngwa Nchịkọta Data nke Netwọkụ '%name%' azaghị. Amalitebeghị Nchọpụta."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Nhazi Nhọrọ SNMP agbanweela kemgbe ị meghere fọm a. Bugharịa tupu ịchekwaa."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Ntinye SNMP agbanweela kemgbe ị meghere fọm a. Bugharịa tupu ịchekwaa."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Usoro ntinye SNMP agbanweela kemgbe ị meghere ibe a. Bugharịa tupu ịkwaga."

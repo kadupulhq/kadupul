@@ -182,6 +182,7 @@
 "System ObjectId Match": "系統 ObjectId 比對"
 "Template Name": "範本名稱"
 "Templates": "範本"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "網路「%name%」的資料收集器沒有回應。未開始探索。"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "自您開啟此表單後，SNMP 選項集已被變更。儲存前請先重新載入。"
 "The SNMP entry changed since you opened this form. Reload before saving.": "自您開啟此表單後，SNMP 項目已被變更。儲存前請先重新載入。"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "自您開啟此頁面後，SNMP 項目順序已被變更。移動前請先重新載入。"

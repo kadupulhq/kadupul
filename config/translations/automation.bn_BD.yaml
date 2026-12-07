@@ -182,6 +182,7 @@
 "System ObjectId Match": "সিস্টেম ObjectId ম্যাচ"
 "Template Name": "টেমপ্লেটের নাম"
 "Templates": "টেমপ্লেটসমূহ"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "নেটওয়ার্ক '%name%' এর ডেটা কালেক্টর সাড়া দেয়নি। ডিসকভারি শুরু হয়নি।"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "আপনি এই ফর্মটি খোলার পর SNMP অপশন সেটটি পরিবর্তিত হয়েছে। সংরক্ষণ করার আগে রিলোড করুন।"
 "The SNMP entry changed since you opened this form. Reload before saving.": "আপনি এই ফর্মটি খোলার পর SNMP এন্ট্রিটি পরিবর্তিত হয়েছে। সংরক্ষণ করার আগে রিলোড করুন।"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "আপনি এই পৃষ্ঠাটি খোলার পর SNMP এন্ট্রির ক্রম পরিবর্তিত হয়েছে। সরানোর আগে রিলোড করুন।"

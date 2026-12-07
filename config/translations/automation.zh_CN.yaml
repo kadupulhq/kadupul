@@ -182,6 +182,7 @@
 "System ObjectId Match": "系统 ObjectId 匹配"
 "Template Name": "模板名称"
 "Templates": "模板"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "网络“%name%”的数据采集器没有响应。未开始发现。"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "自您打开此表单以来，SNMP 选项集已发生更改。保存前请先重新加载。"
 "The SNMP entry changed since you opened this form. Reload before saving.": "自您打开此表单以来，SNMP 条目已发生更改。保存前请先重新加载。"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "自您打开此页面以来，SNMP 条目顺序已更改。移动前请先重新加载。"

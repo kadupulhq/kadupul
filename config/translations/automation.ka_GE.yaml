@@ -182,6 +182,7 @@
 "System ObjectId Match": "სისტემის ObjectId შესაბამისობა"
 "Template Name": "შაბლონის სახელი"
 "Templates": "შაბლონები"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "ქსელის '%name%' მონაცემთა შემგროვებელმა არ უპასუხა. აღმოჩენა არ დაწყებულა."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "SNMP პარამეტრების ნაკრები შეიცვალა ამ ფორმის გახსნის შემდეგ. შენახვამდე თავიდან ჩატვირთეთ გვერდი."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP ჩანაწერი შეიცვალა ამ ფორმის გახსნის შემდეგ. შენახვამდე თავიდან ჩატვირთეთ გვერდი."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "SNMP ჩანაწერების რიგი შეიცვალა ამ გვერდის გახსნის შემდეგ. გადაადგილებამდე თავიდან ჩატვირთეთ გვერდი."

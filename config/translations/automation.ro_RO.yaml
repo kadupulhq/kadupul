@@ -182,6 +182,7 @@
 "System ObjectId Match": "Potrivire cu ObjectId al sistemului"
 "Template Name": "Nume șablon"
 "Templates": "Șabloane"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Colectorul de date al rețelei '%name%' nu a răspuns. Descoperirea nu a început."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Setul de opțiuni SNMP s-a modificat de la deschiderea acestui formular. Reîncărcați înainte de a salva."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Intrarea SNMP s-a modificat de la deschiderea acestui formular. Reîncărcați înainte de a salva."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Ordinea intrărilor SNMP s-a modificat de la deschiderea acestei pagini. Reîncărcați înainte de a muta."

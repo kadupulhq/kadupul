@@ -182,6 +182,7 @@
 "System ObjectId Match": "Rendszer-ObjectId-egyezés"
 "Template Name": "Sablon neve"
 "Templates": "Sablonok"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "A(z) '%name%' hálózat adatgyűjtője nem válaszolt. A felderítés nem indult el."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Az SNMP-beállításkészlet megváltozott az űrlap megnyitása óta. Mentés előtt töltse újra az oldalt."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Az SNMP-bejegyzés megváltozott az űrlap megnyitása óta. Mentés előtt töltse újra az oldalt."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Az SNMP-bejegyzések sorrendje megváltozott az oldal megnyitása óta. Mozgatás előtt töltse újra az oldalt."

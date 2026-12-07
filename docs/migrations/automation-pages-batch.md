@@ -44,15 +44,19 @@ transaction, as before).
 Discover Now runs `bin/legacy-network-discover.php`, a CLI-only worker that
 keeps the legacy checks and calls (`exec_background()` of
 `poller_automation.php` on the local collector, `call_remote_data_collector()`
-otherwise). The worker reports one outcome per network; the request is
+otherwise). The account's access is rechecked just before the worker starts.
+The worker reports one outcome per network, reads the database with errors
+raised rather than treated as empty results, and is allowed 60 seconds plus 30
+per network, enough for the longest Remote Agent Timeout. The request is
 audited as `automation.discovery_network.discover`.
 
 ### Differences from legacy
 
 - Discover Now shows each network's outcome (started, already running,
-  disabled or missing) on a result page instead of session messages on the
-  list. It waits two seconds only when it started a discovery; legacy always
-  waited.
+  disabled, missing, or a remote Data Collector that did not answer) on a
+  result page instead of session messages on the list. Legacy ignored an
+  unanswered remote request. It waits two seconds only when it started a
+  discovery; legacy always waited.
 - A network changed since the confirmation was shown is refused with 409;
   legacy applied the action to whatever the row held.
 - A selection is limited to 100 networks.

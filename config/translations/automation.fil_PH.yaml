@@ -182,6 +182,7 @@
 "System ObjectId Match": "Tugma sa ObjectId ng System"
 "Template Name": "Pangalan ng Template"
 "Templates": "Mga Template"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Hindi sumagot ang Data Collector ng Network na '%name%'. Hindi nagsimula ang pagtuklas."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Nagbago ang SNMP Option Set mula nang buksan mo ang form na ito. I-reload bago mag-save."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Nagbago ang SNMP entry mula nang buksan mo ang form na ito. I-reload bago mag-save."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Nagbago ang pagkakasunod-sunod ng SNMP entry mula nang buksan mo ang pahinang ito. I-reload bago maglipat."

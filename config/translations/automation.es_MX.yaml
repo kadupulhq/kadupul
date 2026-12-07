@@ -182,6 +182,7 @@
 "System ObjectId Match": "Coincidencia de ObjectId del sistema"
 "Template Name": "Nombre de Plantilla"
 "Templates": "Plantillas"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "El recolector de datos de la red '%name%' no respondió. No se inició el descubrimiento."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "El conjunto de opciones SNMP cambió desde que abrió este formulario. Recargue antes de guardar."
 "The SNMP entry changed since you opened this form. Reload before saving.": "La entrada SNMP cambió desde que abrió este formulario. Recargue antes de guardar."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "El orden de las entradas SNMP cambió desde que abrió esta página. Recargue antes de mover."

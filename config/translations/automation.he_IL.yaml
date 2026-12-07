@@ -182,6 +182,7 @@
 "System ObjectId Match": "התאמת ObjectId מערכת"
 "Template Name": "שם התבנית"
 "Templates": "תבניות"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "אספן הנתונים של הרשת '%name%' לא הגיב. הגילוי לא התחיל."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "ערכת אפשרויות ה-SNMP השתנתה מאז פתחת טופס זה. טען מחדש לפני השמירה."
 "The SNMP entry changed since you opened this form. Reload before saving.": "רשומת ה-SNMP השתנתה מאז פתחת טופס זה. טען מחדש לפני השמירה."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "סדר רשומות ה-SNMP השתנה מאז פתחת דף זה. טען מחדש לפני ההזזה."

@@ -16,6 +16,7 @@ use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\DiscoveryNetwork;
 use Kadupul\Automation\Infrastructure\Legacy\LegacyDiscoveryLauncher;
 use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Kernel;
@@ -89,6 +90,9 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
         $launcher->method('discover')->willReturnCallback(function (int $actor, array $ids, bool $debug): array {
             if ($this->outcomes === []) {
                 throw new \RuntimeException('Discovery start was not confirmed.');
+            }
+            if ($this->outcomes === ['revoked']) {
+                throw new AutomationTemplateAccessDenied(false);
             }
             $this->calls[] = ['discover', [$actor, $ids, $debug]];
             return array_intersect_key($this->outcomes, array_flip($ids));
@@ -223,10 +227,19 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
         self::assertStringContainsString('Can Not Perform Discovery for Disabled Network &#039;Edge&#039;', $disabled);
         self::assertSame(['discover', [42, [7], false]], $this->calls[1]);
 
+        $this->outcomes = [3 => DiscoveryLauncher::UNREACHABLE, 7 => DiscoveryLauncher::MISSING];
+        $unreachable = (string) $this->submit($discover, $fields)->getContent();
+        self::assertStringContainsString('The Data Collector of Network &#039;Core &lt;b&gt;&#039; did not answer. Discovery was not started.', $unreachable);
+        self::assertStringContainsString('Network &#039;Edge&#039; no longer exists.', $unreachable);
+
+        // Access withdrawn after the confirmation was shown is a denial, not an uncertain outcome.
+        $this->outcomes = ['revoked'];
+        self::assertSame(403, $this->submit($discover, $fields)->getStatusCode());
+
         // A network edited after the confirmation was shown is not started.
         $this->networks[7] = new DiscoveryNetwork(7, 'Edge', 16, [], 'changed');
         self::assertSame(409, $this->submit(self::ACTION . 'discover?ids[]=7', self::action([7]))->getStatusCode());
-        self::assertCount(2, $this->calls);
+        self::assertCount(3, $this->calls);
     }
 
     public function testBackendFailuresBecomeBadGatewayWithoutWriting(): void
@@ -300,9 +313,21 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
         }
     }
 
+    public function testTheLauncherRechecksAccessBeforeStartingAnything(): void
+    {
+        $access = $this->createMock(AutomationTemplateAccess::class);
+        $access->expects(self::once())->method('assertCurrent')->with(42)->willThrowException(new AutomationTemplateAccessDenied(false));
+        $audit = $this->createMock(AuditTrail::class);
+        $audit->expects(self::never())->method('record');
+        $launcher = new LegacyDiscoveryLauncher($this->createMock(DatabaseConnection::class), $audit, $access, '/nonexistent');
+        $this->expectException(AutomationTemplateAccessDenied::class);
+        $launcher->discover(42, [3], false);
+    }
+
     public function testTheLauncherAcceptsOnlyAnOutcomeForEveryRequestedNetwork(): void
     {
         $marker = LegacyDiscoveryLauncher::MARKER . '=';
+        self::assertSame([3 => 'unreachable'], LegacyDiscoveryLauncher::outcomes($marker . '{"status":"ok","networks":{"3":"unreachable"}}', [3]));
         self::assertSame([3 => 'started', 7 => 'disabled'], LegacyDiscoveryLauncher::outcomes("legacy noise\n" . $marker . '{"status":"ok","networks":{"3":"started","7":"disabled"}}' . "\n", [3, 7]));
         foreach ([
             'no marker' => 'nothing',

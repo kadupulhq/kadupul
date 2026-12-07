@@ -182,6 +182,7 @@
 "System ObjectId Match": "Dopasowanie ObjectId systemu"
 "Template Name": "Nazwa Szablonu"
 "Templates": "Szablony"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Data Collector sieci '%name%' nie odpowiedział. Wykrywanie nie zostało rozpoczęte."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Zestaw opcji SNMP zmienił się od otwarcia tego formularza. Odśwież stronę przed zapisaniem."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Wpis SNMP zmienił się od otwarcia tego formularza. Odśwież stronę przed zapisaniem."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Kolejność wpisów SNMP zmieniła się od otwarcia tej strony. Odśwież przed przeniesieniem."

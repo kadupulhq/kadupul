@@ -210,3 +210,4 @@ Version: Verzija
 "The discovery network changed since you opened this form. Reload before saving.": "Mreža za otkrivanje promijenjena je otkako ste otvorili ovaj obrazac. Ponovo učitajte prije spremanja."
 "This Network Discovery Range form has expired. Open the network again and use its current form.": "Ovaj obrazac za raspon otkrivanja mreže je istekao. Ponovo otvorite mrežu i koristite njen trenutni obrazac."
 "Invalid Network request.": "Nevažeći zahtjev za mrežu."
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Prikupljač podataka mreže '%name%' nije odgovorio. Otkrivanje nije započelo."

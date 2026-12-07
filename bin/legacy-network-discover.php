@@ -32,6 +32,8 @@ try {
         throw new InvalidArgumentException('Invalid command');
     }
     $_SESSION = ['sess_user_id' => $command['actor']];
+    // A failed read must not read as a missing or idle network.
+    define('KADUPUL_THROW_DATABASE_ERRORS', true);
     $outcomes = [];
     $started = false;
     foreach ($ids as $id) {
@@ -50,7 +52,11 @@ try {
                 }
                 exec_background(read_config_option('path_php_binary'), $argv);
             } else {
-                call_remote_data_collector($network['poller_id'], $config['url_path'] . 'remote_agent.php?action=discover&network=' . $id . ($command['debug'] ? '&debug=true' : ''), 'AUTOM8');
+                // An empty answer means the collector could not be reached; legacy ignored it.
+                if (call_remote_data_collector($network['poller_id'], $config['url_path'] . 'remote_agent.php?action=discover&network=' . $id . ($command['debug'] ? '&debug=true' : ''), 'AUTOM8') === '') {
+                    $outcomes[$id] = 'unreachable';
+                    continue;
+                }
             }
             $outcomes[$id] = 'started';
             $started = true;

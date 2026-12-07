@@ -182,6 +182,7 @@
 "System ObjectId Match": "Sistemos ObjectId atitikmuo"
 "Template Name": "Šablono pavadinimas"
 "Templates": "Šablonai"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Tinklo '%name%' duomenų rinkiklis neatsakė. Aptikimas nebuvo pradėtas."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "SNMP parinkčių rinkinys pasikeitė nuo šios formos atidarymo. Prieš įrašydami įkelkite iš naujo."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP įrašas pasikeitė nuo šios formos atidarymo. Prieš įrašydami įkelkite iš naujo."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "SNMP įrašų eilės tvarka pasikeitė nuo šio puslapio atidarymo. Prieš perkeldami įkelkite iš naujo."

@@ -182,6 +182,7 @@
 "System ObjectId Match": "Järjestelmän ObjectId-vastine"
 "Template Name": "Mallin nimi"
 "Templates": "Mallit"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Verkon '%name%' tiedonkerääjä ei vastannut. Etsintää ei aloitettu."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "SNMP-asetusjoukko muuttui sen jälkeen, kun avasit tämän lomakkeen. Lataa sivu uudelleen ennen tallennusta."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP-merkintä muuttui sen jälkeen, kun avasit tämän lomakkeen. Lataa sivu uudelleen ennen tallennusta."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "SNMP-merkintöjen järjestys muuttui sen jälkeen, kun avasit tämän sivun. Lataa sivu uudelleen ennen siirtoa."

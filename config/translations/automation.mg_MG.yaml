@@ -182,6 +182,7 @@
 "System ObjectId Match": "Fifanandrifian'ny ObjectId an'ny Rafitra"
 "Template Name": "Anaran'ny modely"
 "Templates": "Lasitra"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Tsy namaly ny Mpanangona rakitra an'ny tambajotra '%name%'. Tsy natomboka ny fikarohana."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Niova ny Vondrona Safidy SNMP hatramin'ny nanokafanao ity taratasy fenoina ity. Havaozy ny pejy alohan'ny hitehirizana."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Niova ny fidirana SNMP hatramin'ny nanokafanao ity taratasy fenoina ity. Havaozy ny pejy alohan'ny hitehirizana."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Niova ny filaharan'ny fidirana SNMP hatramin'ny nanokafanao ity pejy ity. Havaozy ny pejy alohan'ny hamindrana."

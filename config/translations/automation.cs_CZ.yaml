@@ -182,6 +182,7 @@
 "System ObjectId Match": "Shoda ObjectId systému"
 "Template Name": "Název šablony"
 "Templates": "Šablony"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Sběrač dat sítě '%name%' neodpověděl. Zjišťování nebylo zahájeno."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Sada voleb SNMP se od otevření tohoto formuláře změnila. Před uložením stránku znovu načtěte."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Položka SNMP se od otevření tohoto formuláře změnila. Před uložením stránku znovu načtěte."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Pořadí položek SNMP se od otevření této stránky změnilo. Před přesunem stránku znovu načtěte."

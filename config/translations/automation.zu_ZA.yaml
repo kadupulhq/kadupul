@@ -182,6 +182,7 @@
 "System ObjectId Match": "Ukufana Kwe-ObjectId Yesistimu"
 "Template Name": "Igama Lesifanekiso"
 "Templates": "Izifanekiso"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Umqoqi Wedatha weNethiwekhi '%name%' akaphenduli. Ukuthola akuqalanga."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Iqoqo Lezinketho Ze-SNMP lishintshile selokhu uvule leli fomu. Layisha kabusha ngaphambi kokulondoloza."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Okufakiwe kwe-SNMP kushintshile selokhu uvule leli fomu. Layisha kabusha ngaphambi kokulondoloza."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Ukulandelana kokufakiwe kwe-SNMP kushintshile selokhu uvule leli khasi. Layisha kabusha ngaphambi kokuhambisa."

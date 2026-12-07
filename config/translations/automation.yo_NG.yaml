@@ -182,6 +182,7 @@
 "System ObjectId Match": "Ìbámu ObjectId Ètò"
 "Template Name": "Orúkọ Àdàkọ"
 "Templates": "Àwọn Àdàkọ"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Olùkó Dátà ti Nẹ́ẹ̀tìwọ́ọ̀kì '%name%' kò dáhùn. A kò bẹ̀rẹ̀ ìwárí."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Àtòjọ Àṣàyàn SNMP náà yí padà láti ìgbà tí o ti ṣí fọ́ọ̀mù yìí. Tún gbé jáde kí o tó fi pamọ́."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Ìtẹ̀wọlé SNMP náà yí padà láti ìgbà tí o ti ṣí fọ́ọ̀mù yìí. Tún gbé jáde kí o tó fi pamọ́."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Ìtòlẹ́sẹẹsẹ ìtẹ̀wọlé SNMP náà yí padà láti ìgbà tí o ti ṣí ojú-òpó yìí. Tún gbé jáde kí o tó sún un."

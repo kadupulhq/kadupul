@@ -182,6 +182,7 @@
 "System ObjectId Match": "ಸಿಸ್ಟಂ ObjectId ಹೊಂದಾಣಿಕೆ"
 "Template Name": "ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು"
 "Templates": "ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "ನೆಟ್‌ವರ್ಕ್ '%name%' ನ ಡೇಟಾ ಸಂಗ್ರಾಹಕ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ. ಡಿಸ್ಕವರಿ ಪ್ರಾರಂಭವಾಗಿಲ್ಲ."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "ನೀವು ಈ ಫಾರ್ಮ್ ಅನ್ನು ತೆರೆದ ನಂತರ SNMP ಆಯ್ಕೆ ಸೆಟ್ ಬದಲಾಗಿದೆ. ಉಳಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ."
 "The SNMP entry changed since you opened this form. Reload before saving.": "ನೀವು ಈ ಫಾರ್ಮ್ ಅನ್ನು ತೆರೆದ ನಂತರ SNMP ನಮೂದು ಬದಲಾಗಿದೆ. ಉಳಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "ನೀವು ಈ ಪುಟವನ್ನು ತೆರೆದ ನಂತರ SNMP ನಮೂದುಗಳ ಕ್ರಮ ಬದಲಾಗಿದೆ. ಸರಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ."

@@ -182,6 +182,7 @@
 "System ObjectId Match": "Icyo Gusuzuma ObjectId ya Sisitemu"
 "Template Name": "Izina ry'Inyandikorugero"
 "Templates": "Inyandikorugero"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Igikusanya amakuru cy'umuyoboro '%name%' nticyashubije. Ishakisha ntiryatangiye."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Itsinda ry'Amahitamo ya SNMP ryahindutse uhereye igihe wafunguriye iyi nyandiko. Ongera utangize mbere yo kubika."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Icyinjizwa cya SNMP cyahindutse uhereye igihe wafunguriye iyi nyandiko. Ongera utangize mbere yo kubika."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Itondekanya ry'ibyinjizwa bya SNMP ryahindutse uhereye igihe wafunguriye iyi paji. Ongera utangize mbere yo kwimura."

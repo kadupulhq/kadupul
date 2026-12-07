@@ -182,6 +182,7 @@
 "System ObjectId Match": "Соответствие System ObjectId"
 "Template Name": "Имя Шаблона"
 "Templates": "Шаблоны"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Коллектор данных сети '%name%' не ответил. Обнаружение не запущено."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Набор параметров SNMP изменился после открытия этой формы. Перезагрузите страницу перед сохранением."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Запись SNMP изменилась после открытия этой формы. Перезагрузите страницу перед сохранением."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Порядок записей SNMP изменился после открытия этой страницы. Перезагрузите страницу перед перемещением."

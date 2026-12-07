@@ -182,6 +182,7 @@
 "System ObjectId Match": "System ObjectId Match"
 "Template Name": "Template Name"
 "Templates": "Templates"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "The Data Collector of Network '%name%' did not answer. Discovery was not started."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "The SNMP Option Set changed since you opened this form. Reload before saving."
 "The SNMP entry changed since you opened this form. Reload before saving.": "The SNMP entry changed since you opened this form. Reload before saving."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "The SNMP entry order changed since you opened this page. Reload before moving."

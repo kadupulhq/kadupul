@@ -182,6 +182,7 @@
 "System ObjectId Match": "సిస్టమ్ ఆబ్జెక్ట్‌ఐడి సరిపోలిక"
 "Template Name": "టెంప్లేట్ పేరు"
 "Templates": "టెంప్లేట్లు"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "'%name%' నెట్‌వర్క్ డేటా కలెక్టర్ స్పందించలేదు. డిస్కవరీ ప్రారంభం కాలేదు."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "మీరు ఈ ఫారమ్‌ను తెరిచిన తర్వాత SNMP ఎంపిక సెట్ మారింది. సేవ్ చేసే ముందు మళ్లీ లోడ్ చేయండి."
 "The SNMP entry changed since you opened this form. Reload before saving.": "మీరు ఈ ఫారమ్‌ను తెరిచిన తర్వాత SNMP ఎంట్రీ మారింది. సేవ్ చేసే ముందు మళ్లీ లోడ్ చేయండి."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "మీరు ఈ పేజీని తెరిచిన తర్వాత SNMP ఎంట్రీ క్రమం మారింది. తరలించే ముందు మళ్లీ లోడ్ చేయండి."

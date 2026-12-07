@@ -182,6 +182,7 @@
 "System ObjectId Match": "Kecocokan ObjectId Sistem"
 "Template Name": "Nama Templat"
 "Templates": "Templat"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Kolektor Data dari Jaringan '%name%' tidak merespons. Penemuan tidak dimulai."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Set Opsi SNMP berubah sejak Anda membuka formulir ini. Muat ulang sebelum menyimpan."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Entri SNMP berubah sejak Anda membuka formulir ini. Muat ulang sebelum menyimpan."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Urutan entri SNMP berubah sejak Anda membuka halaman ini. Muat ulang sebelum memindahkan."

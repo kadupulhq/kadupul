@@ -182,6 +182,7 @@
 "System ObjectId Match": "Correspondance d’ObjectId système"
 "Template Name": "Nom du modèle"
 "Templates": "Modèles"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Le collecteur de données du réseau « %name% » n’a pas répondu. La découverte n’a pas été lancée."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "L’ensemble d’options SNMP a changé depuis l’ouverture de ce formulaire. Rechargez avant d’enregistrer."
 "The SNMP entry changed since you opened this form. Reload before saving.": "L’entrée SNMP a changé depuis l’ouverture de ce formulaire. Rechargez avant d’enregistrer."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "L’ordre des entrées SNMP a changé depuis l’ouverture de cette page. Rechargez avant de déplacer."

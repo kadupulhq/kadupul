@@ -182,6 +182,7 @@
 "System ObjectId Match": "Αντιστοίχιση ObjectId συστήματος"
 "Template Name": "Όνομα πρότυπου"
 "Templates": "Πρότυπα"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Ο συλλέκτης δεδομένων του δικτύου '%name%' δεν απάντησε. Ο εντοπισμός δεν ξεκίνησε."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Το σύνολο επιλογών SNMP άλλαξε από τότε που ανοίξατε αυτήν τη φόρμα. Επαναφορτώστε πριν αποθηκεύσετε."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Η καταχώριση SNMP άλλαξε από τότε που ανοίξατε αυτήν τη φόρμα. Επαναφορτώστε πριν αποθηκεύσετε."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Η σειρά καταχωρίσεων SNMP άλλαξε από τότε που ανοίξατε αυτήν τη σελίδα. Επαναφορτώστε πριν από τη μετακίνηση."

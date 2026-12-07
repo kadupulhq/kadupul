@@ -182,6 +182,7 @@
 "System ObjectId Match": "Overeenkomst systeem-ObjectId"
 "Template Name": "Sjabloonnaam"
 "Templates": "Sjablonen"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "De Collector van netwerk '%name%' heeft niet gereageerd. Detectie is niet gestart."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "De SNMP-optieset is gewijzigd sinds u dit formulier hebt geopend. Herlaad voordat u opslaat."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Het SNMP-item is gewijzigd sinds u dit formulier hebt geopend. Herlaad voordat u opslaat."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "De volgorde van het SNMP-item is gewijzigd sinds u deze pagina hebt geopend. Herlaad voordat u verplaatst."

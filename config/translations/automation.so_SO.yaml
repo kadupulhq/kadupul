@@ -182,6 +182,7 @@
 "System ObjectId Match": "Isku-beegidda ObjectId-ga Nidaamka"
 "Template Name": "Magaca Qaab-dhismeedka"
 "Templates": "Qaab-dhismeedyada"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Xog-uruuriyaha shabakadda '%name%' ma jawaabin. Sahaminta lama bilaabin."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Xirmada Xulashooyinka SNMP way isbeddeshay tan iyo markii aad furtay foomkan. Dib u soo rar ka hor intaadan keydin."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Gelinta SNMP way isbeddeshay tan iyo markii aad furtay foomkan. Dib u soo rar ka hor intaadan keydin."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Isku-xiga gelinta SNMP wuu isbeddelay tan iyo markii aad furtay boggan. Dib u soo rar ka hor intaadan guurin."

@@ -182,6 +182,7 @@
 "System ObjectId Match": "സിസ്റ്റം ObjectId മാച്ച്"
 "Template Name": "ടെംപ്ലേറ്റ് പേര്"
 "Templates": "ടെംപ്ലേറ്റുകൾ"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "നെറ്റ്‌വർക്ക് '%name%' എന്നതിന്റെ ഡാറ്റ കളക്ടർ പ്രതികരിച്ചില്ല. ഡിസ്കവറി ആരംഭിച്ചില്ല."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "നിങ്ങൾ ഈ ഫോം തുറന്നതിന് ശേഷം SNMP ഓപ്ഷൻ സെറ്റ് മാറി. സംരക്ഷിക്കുന്നതിന് മുമ്പ് റീലോഡ് ചെയ്യുക."
 "The SNMP entry changed since you opened this form. Reload before saving.": "നിങ്ങൾ ഈ ഫോം തുറന്നതിന് ശേഷം SNMP എൻട്രി മാറി. സംരക്ഷിക്കുന്നതിന് മുമ്പ് റീലോഡ് ചെയ്യുക."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "നിങ്ങൾ ഈ പേജ് തുറന്നതിന് ശേഷം SNMP എൻട്രി ക്രമം മാറി. നീക്കുന്നതിന് മുമ്പ് റീലോഡ് ചെയ്യുക."

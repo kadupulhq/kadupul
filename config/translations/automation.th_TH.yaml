@@ -182,6 +182,7 @@
 "System ObjectId Match": "การจับคู่ ObjectId ระบบ"
 "Template Name": "ชื่อเทมเพลต"
 "Templates": "เทมเพลต"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "ตัวรวบรวมข้อมูลของเครือข่าย '%name%' ไม่ตอบสนอง ไม่ได้เริ่มการค้นหา"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "ชุดตัวเลือก SNMP มีการเปลี่ยนแปลงตั้งแต่คุณเปิดแบบฟอร์มนี้ โปรดโหลดหน้าใหม่ก่อนบันทึก"
 "The SNMP entry changed since you opened this form. Reload before saving.": "รายการ SNMP มีการเปลี่ยนแปลงตั้งแต่คุณเปิดแบบฟอร์มนี้ โปรดโหลดหน้าใหม่ก่อนบันทึก"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "ลำดับรายการ SNMP มีการเปลี่ยนแปลงตั้งแต่คุณเปิดหน้านี้ โปรดโหลดหน้าใหม่ก่อนย้าย"

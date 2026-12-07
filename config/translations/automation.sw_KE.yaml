@@ -182,6 +182,7 @@
 "System ObjectId Match": "Mechi ya System ObjectId"
 "Template Name": "Jina la Kiolezo"
 "Templates": "Violezo"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Kikusanya Data cha Mtandao '%name%' hakujibu. Ugunduzi haukuanza."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Seti ya Chaguo za SNMP ilibadilika tangu ulipofungua fomu hii. Pakia upya kabla ya kuhifadhi."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Ingizo la SNMP lilibadilika tangu ulipofungua fomu hii. Pakia upya kabla ya kuhifadhi."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Mpangilio wa ingizo la SNMP ulibadilika tangu ulipofungua ukurasa huu. Pakia upya kabla ya kusogeza."

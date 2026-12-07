@@ -182,6 +182,7 @@
 "System ObjectId Match": "सिस्टम ObjectId मिलान"
 "Template Name": "टेम्पलेट का नाम"
 "Templates": "टेम्पलेट्स"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "नेटवर्क '%name%' के जानकारी संग्रहकर्ता ने उत्तर नहीं दिया। डिस्कवरी शुरू नहीं हुई।"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "आपके यह फ़ॉर्म खोलने के बाद से SNMP विकल्प सेट बदल गया है। सहेजने से पहले पुनः लोड करें।"
 "The SNMP entry changed since you opened this form. Reload before saving.": "आपके यह फ़ॉर्म खोलने के बाद से SNMP प्रविष्टि बदल गई है। सहेजने से पहले पुनः लोड करें।"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "आपके यह पृष्ठ खोलने के बाद से SNMP प्रविष्टि क्रम बदल गया है। स्थानांतरित करने से पहले पुनः लोड करें।"

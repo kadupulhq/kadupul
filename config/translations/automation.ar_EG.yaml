@@ -182,6 +182,7 @@
 "System ObjectId Match": "مطابقة System ObjectId"
 "Template Name": "اسم القالب"
 "Templates": "القوالب"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "لم يستجب جامع البيانات الخاص بالشبكة '%name%'. لم يبدأ الاكتشاف."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "تغيّرت مجموعة خيارات SNMP منذ أن فتحت هذا النموذج. أعد التحميل قبل الحفظ."
 "The SNMP entry changed since you opened this form. Reload before saving.": "تغيّر إدخال SNMP منذ أن فتحت هذا النموذج. أعد التحميل قبل الحفظ."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "تغيّر ترتيب إدخالات SNMP منذ أن فتحت هذه الصفحة. أعد التحميل قبل النقل."

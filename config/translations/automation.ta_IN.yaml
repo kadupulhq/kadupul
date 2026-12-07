@@ -182,6 +182,7 @@
 "System ObjectId Match": "கணினி ObjectId பொருத்தம்"
 "Template Name": "வார்ப்புருப் பெயர்"
 "Templates": "வார்ப்புருக்கள்"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "'%name%' பிணையத்தின் தரவு சேகரிப்பான் பதிலளிக்கவில்லை. கண்டறிதல் தொடங்கப்படவில்லை."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "இந்தப் படிவத்தைத் திறந்த பிறகு SNMP விருப்பத் தொகுப்பு மாறிவிட்டது. சேமிப்பதற்கு முன் மீண்டும் ஏற்றவும்."
 "The SNMP entry changed since you opened this form. Reload before saving.": "இந்தப் படிவத்தைத் திறந்த பிறகு SNMP உள்ளீடு மாறிவிட்டது. சேமிப்பதற்கு முன் மீண்டும் ஏற்றவும்."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "இந்தப் பக்கத்தைத் திறந்த பிறகு SNMP உள்ளீட்டு வரிசை மாறிவிட்டது. நகர்த்துவதற்கு முன் மீண்டும் ஏற்றவும்."

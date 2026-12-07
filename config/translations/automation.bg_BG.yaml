@@ -182,6 +182,7 @@
 "System ObjectId Match": "Съвпадение по ObjectId на системата"
 "Template Name": "Име на шаблона"
 "Templates": "Шаблони"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Събирачът на данни на мрежа '%name%' не отговори. Откриването не започна."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Наборът от SNMP опции е променен, откакто отворихте този формуляр. Презаредете, преди да запазите."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP записът е променен, откакто отворихте този формуляр. Презаредете, преди да запазите."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Редът на SNMP записите е променен, откакто отворихте тази страница. Презаредете, преди да премествате."

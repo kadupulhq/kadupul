@@ -182,6 +182,7 @@
 "System ObjectId Match": "የሥርዓት ObjectId ተዛማጅ"
 "Template Name": "የአብነት ስም"
 "Templates": "አብነቶች"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "የአውታረ መረብ '%name%' የውሂብ ሰብሳቢ አልመለሰም። ግኝት አልተጀመረም።"
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "ይህን ቅጽ ከከፈቱ በኋላ የSNMP አማራጭ ስብስቡ ተለውጧል። ከማስቀመጥዎ በፊት እንደገና ይጫኑ።"
 "The SNMP entry changed since you opened this form. Reload before saving.": "ይህን ቅጽ ከከፈቱ በኋላ የSNMP ግቤቱ ተለውጧል። ከማስቀመጥዎ በፊት እንደገና ይጫኑ።"
 "The SNMP entry order changed since you opened this page. Reload before moving.": "ይህን ገጽ ከከፈቱ በኋላ የSNMP ግቤት ቅደም ተከተሉ ተለውጧል። ከማንቀሳቀስዎ በፊት እንደገና ይጫኑ።"

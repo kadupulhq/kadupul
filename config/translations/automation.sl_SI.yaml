@@ -182,6 +182,7 @@
 "System ObjectId Match": "Ujemanje ObjectId sistema"
 "Template Name": "Ime predloge"
 "Templates": "Predloge"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Zbiralnik podatkov omrežja '%name%' se ni odzval. Odkrivanje se ni začelo."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "Nabor možnosti SNMP se je spremenil, odkar ste odprli ta obrazec. Pred shranjevanjem znova naložite stran."
 "The SNMP entry changed since you opened this form. Reload before saving.": "Vnos SNMP se je spremenil, odkar ste odprli ta obrazec. Pred shranjevanjem znova naložite stran."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Vrstni red vnosov SNMP se je spremenil, odkar ste odprli to stran. Pred premikanjem znova naložite stran."

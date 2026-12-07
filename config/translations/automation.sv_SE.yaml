@@ -182,6 +182,7 @@
 "System ObjectId Match": "Matchning för system-ObjectId"
 "Template Name": "Mallnamn"
 "Templates": "Mallar"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "Datainsamlaren för nätverket '%name%' svarade inte. Identifieringen startades inte."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "SNMP-alternativuppsättningen ändrades efter att du öppnade det här formuläret. Ladda om innan du sparar."
 "The SNMP entry changed since you opened this form. Reload before saving.": "SNMP-posten ändrades efter att du öppnade det här formuläret. Ladda om innan du sparar."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "Ordningen på SNMP-poster ändrades efter att du öppnade den här sidan. Ladda om innan du flyttar."

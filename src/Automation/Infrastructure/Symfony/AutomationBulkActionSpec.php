@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * What one bulk action on an automation list needs from AutomationBulkAction.
- * The messages are untranslated keys in $domain.
+ * The messages are untranslated keys in the automation domain.
  */
 final readonly class AutomationBulkActionSpec
 {
@@ -27,7 +27,6 @@ final readonly class AutomationBulkActionSpec
      *     the actor, selection, revisions and submitted data; null returns to $returnRoute
      */
     public function __construct(
-        public string $domain,
         public string $route,
         public array $routeParameters,
         public string $returnRoute,

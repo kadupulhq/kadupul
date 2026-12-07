@@ -182,6 +182,7 @@
 "System ObjectId Match": "مطابقت ObjectId سیستم"
 "Template Name": "نام الگو"
 "Templates": "الگوها"
+"The Data Collector of Network '%name%' did not answer. Discovery was not started.": "گردآورنده داده شبکه '%name%' پاسخ نداد. کشف آغاز نشد."
 "The SNMP Option Set changed since you opened this form. Reload before saving.": "مجموعه گزینه‌های SNMP از زمانی که این فرم را باز کرده‌اید تغییر کرده است. پیش از ذخیره دوباره بارگذاری کنید."
 "The SNMP entry changed since you opened this form. Reload before saving.": "ورودی SNMP از زمانی که این فرم را باز کرده‌اید تغییر کرده است. پیش از ذخیره دوباره بارگذاری کنید."
 "The SNMP entry order changed since you opened this page. Reload before moving.": "ترتیب ورودی SNMP از زمانی که این صفحه را باز کرده‌اید تغییر کرده است. پیش از جابه‌جایی دوباره بارگذاری کنید."
