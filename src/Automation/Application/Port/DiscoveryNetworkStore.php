@@ -14,6 +14,9 @@ use Kadupul\Automation\Domain\DiscoveryNetworkChange;
 
 interface DiscoveryNetworkStore
 {
+    /** A bulk selection travels in the confirmation URL, so it stays well under common URL limits. */
+    public const int MAX_SELECTION = 100;
+
     /**
      * The legacy defaults for a new network, from the global settings.
      *
@@ -38,4 +41,34 @@ interface DiscoveryNetworkStore
      * @throws \InvalidArgumentException when the network is missing or changed since $revision
      */
     public function save(int $actorId, ?int $id, DiscoveryNetworkChange $change, ?string $revision): int;
+
+    /**
+     * @param list<int> $ids
+     * @return array<int, DiscoveryNetwork> keyed by ID in ID order, only for IDs that exist
+     */
+    public function findNetworks(array $ids): array;
+
+    /**
+     * Delete the networks and their discovered devices, as automation_networks.php
+     * did. Address and process rows a running discovery owns are left to it.
+     *
+     * @param list<int> $ids ascending and distinct
+     * @param array<int, string> $revisions the revision shown for each selected network
+     */
+    public function deleteNetworks(int $actorId, array $ids, array $revisions): void;
+
+    /**
+     * @param list<int> $ids ascending and distinct
+     * @param array<int, string> $revisions the revision shown for each selected network
+     */
+    public function setEnabled(int $actorId, array $ids, array $revisions, bool $enabled): void;
+
+    /**
+     * Ask each running discovery's master process to stop. A network with no
+     * running discovery is left as it is.
+     *
+     * @param list<int> $ids ascending and distinct
+     * @param array<int, string> $revisions the revision shown for each selected network
+     */
+    public function cancelDiscovery(int $actorId, array $ids, array $revisions): void;
 }
