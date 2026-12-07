@@ -74,19 +74,19 @@ msgstr "Regenerering av aggregatgrafen mislyktes. Regenereringen av grafen kunne
 msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "Klikk på «Fortsett» for å slette følgende aggregatgraf(er)."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Fortsett"
 
@@ -307,14 +307,14 @@ msgstr "Skjul elementdetaljer"
 msgid "Matching Graphs"
 msgstr "Samsvarende grafer"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "Søk"
 
@@ -325,12 +325,12 @@ msgstr "Søk"
 msgid "Graphs"
 msgstr "Grafer"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "Standard"
@@ -339,32 +339,30 @@ msgstr "Standard"
 msgid "Part of Aggregate"
 msgstr "Del av aggregat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Gå"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Angi/oppdater filtre"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tøm"
 
@@ -433,7 +431,7 @@ msgstr "Aggregatgrafer"
 msgid "Template"
 msgstr "Mal"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -812,163 +810,61 @@ msgstr "Brukerøkter tømt"
 msgid "Reset"
 msgstr "Tilbakestill"
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Legg til enhet"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Slett enhet"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
+#: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"
 msgstr "Nede"
 
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Up"
 msgstr "Oppe"
 
-#: automation_devices.php
+#: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Lagt til manuelt via grensesnittet for enhetsautomatisering."
 
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Enheten %s ble lagt til i Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Enheten %s ble ikke lagt til i Kadupul"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Enheter fjernet fra Kadupul-automatiseringsdatabasen"
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Klikk på «Fortsett» for å legge til følgende oppdagede enhet(er)."
-
-#: automation_devices.php pollers.php
+#: pollers.php
 msgid "Pollers"
 msgstr "Pollere"
 
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Velg mal"
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Tilgjengelighetsmetode"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Legg til enhet(er)"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Klikk på «Fortsett» for å slette følgende oppdagede enhet(er)."
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Slett enhet(er)"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Enheter"
 
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Enhetsnavn"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP-navn"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
+#: include/global_form.php include/global_settings.php lib/html.php
 msgid "Location"
 msgstr "Plassering"
 
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontakt"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Uptime"
 msgstr "Oppetid"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: include/global_arrays.php utilities.php
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_debug.php data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Siste kontroll"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Ikke oppdaget"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Fant ingen enheter"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Oppdagelsesfiltre"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Nettverk"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Tilbakestill felt til standardverdier"
-
-#: automation_devices.php lib/html_form.php
+#: lib/html_form.php
 msgid "Export"
 msgstr "Eksporter"
 
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Eksporter til en fil"
-
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: data_debug.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Rydd"
 
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Rydd oppdagede enheter"
-
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: data_debug.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "I/T"
 

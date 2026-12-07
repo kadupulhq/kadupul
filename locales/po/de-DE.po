@@ -120,7 +120,7 @@ msgstr "Ausrichten"
 msgid "All Items"
 msgstr "Alle Einträge"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -135,22 +135,21 @@ msgstr "Zugehörige Grafik(en)"
 msgid "Associate with Aggregate"
 msgstr "Mit Aggregat assoziieren"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Abbrechen"
 
 # Button?
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Löschen"
 
@@ -195,11 +194,11 @@ msgstr "Klicken Sie auf \"Weiter\", um die folgenden Grafiken vom Aggregat zu tr
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Klicken Sie auf \"Weiter\", um die folgenden Aggregatdiagramme unter dem Baumzweig zu platzieren."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Fortsetzen"
 
@@ -215,12 +214,12 @@ msgstr "In normale Grafik(en) umwandeln"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Neues Aggregat aus Aggregaten erstellen"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "Voreinstellung"
@@ -255,13 +254,12 @@ msgid "Disassociate with Aggregate"
 msgstr "Von Gruppe trennen"
 
 # Button?
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Los"
 
@@ -405,20 +403,20 @@ msgstr "Name des Berichts"
 msgid "Return"
 msgstr "Zurück"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "Suche"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -848,163 +846,61 @@ msgstr "Benutzereinstellungen"
 msgid "Your Private Data has been cleared."
 msgstr "Ihre privaten Daten wurden gelöscht."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Gerät hinzufügen"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Gerät(e) hinzufügen"
-
-#: automation_devices.php
+#: bin/legacy-discovered-device-add.php
 msgid "Added manually through device automation interface."
 msgstr "Manuell über die Schnittstelle zur Geräteautomatisierung hinzugefügt."
 
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Verfügbarkeitsmethode"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Klicken Sie auf 'Weiter', um die folgenden erkannten Geräte zu löschen."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Klicken Sie auf \"Weiter\", um die folgenden erkannten Geräte hinzuzufügen."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontakt"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Gerät löschen"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Gerät(e) löschen"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Beschreibung"
 
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Gerät %s zu Kadupul hinzugefügt"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Gerät %s nicht zu Kadupul hinzugefügt"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Gerätename"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Devices"
 msgstr "Zielsysteme"
 
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Geräte aus der Kadupul Automation-Datenbank entfernt"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Entdeckungsfilter"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
+#: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"
 msgstr "Runter"
 
-#: automation_devices.php lib/html_form.php
+#: lib/html_form.php
 msgid "Export"
 msgstr "Exportieren"
 
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "In Datei exportieren"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Letzte Prüfung"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
+#: include/global_form.php include/global_settings.php lib/html.php
 msgid "Location"
 msgstr "Standort"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: data_debug.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Nicht verfügbar"
 
-#: automation_devices.php
-msgid "Network"
-msgstr "Netzwerk"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Keine Geräte gefunden"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Nicht erkannt"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "Betriebsystem"
-
-#: automation_devices.php pollers.php
+#: pollers.php
 msgid "Pollers"
 msgstr "Poller"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: data_debug.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Löschen"
 
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Entdeckte Geräte bereinigen"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Felder auf Standardwerte zurücksetzen"
-
-#: automation_devices.php include/global_arrays.php utilities.php
+#: include/global_arrays.php utilities.php
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP-Name"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Vorlage wählen"
-
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_debug.php data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
+#: lib/api_automation.php lib/html_utility.php
 msgid "Up"
 msgstr "Hoch"
 
-#: automation_devices.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Uptime"
 msgstr "Laufzeit"
 
