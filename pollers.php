@@ -401,7 +401,7 @@ function poller_check_duplicate_poller_id($poller_id, $hostname, $column) {
 
 	$sql_where1 = '';
 	if (cacti_sizeof($ip_addresses)) {
-		$sql_where1 = "$column IN ('" . implode("','", $ip_addresses) . "')";
+		$sql_where1 = "$column IN (" . implode(',', array_fill(0, cacti_sizeof($ip_addresses), '?')) . ')';
 	}
 
 	$sql_where2 = '';
@@ -425,7 +425,7 @@ function poller_check_duplicate_poller_id($poller_id, $hostname, $column) {
 		FROM poller
 		WHERE id != ?
 		$sql_where",
-		array($poller_id));
+		array_merge(array($poller_id), array_values($ip_addresses)));
 
 	if (empty($duplicate)) {
 		return false;
