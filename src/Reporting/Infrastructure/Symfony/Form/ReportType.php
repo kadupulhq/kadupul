@@ -33,7 +33,10 @@ final class ReportType extends AbstractType
             'constraints' => [new Assert\Length(max: max(1, $max)), ...($required ? [new Assert\NotBlank()] : [])],
         ];
         // Mail header fields are single lines; a line break would only corrupt the sent message.
-        $line = static fn(string $label, int $max): array => array_merge_recursive($text($label, $max), ['constraints' => [new Assert\Regex(pattern: '/[\r\n]/', match: false)]]);
+        $line = static fn(string $label, int $max): array => [
+            'label' => $label, 'required' => false, 'empty_data' => '', 'trim' => false, 'attr' => ['maxlength' => $max],
+            'constraints' => [new Assert\Length(max: max(1, $max)), new Assert\Regex(pattern: '/[\r\n]/', match: false)],
+        ];
         // Recipient lists are TEXT columns (65,535 bytes); the legacy 255-character maxlength was only a browser hint.
         $list = static fn(string $label, bool $required = false): array => [
             'label' => $label, 'required' => $required, 'empty_data' => '', 'trim' => false, 'attr' => ['rows' => 5, 'cols' => 60],

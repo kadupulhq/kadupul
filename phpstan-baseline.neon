@@ -11006,6 +11006,12 @@ parameters:
 			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
 
 		-
+			message: '#^Function db_fetch_assoc_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Reporting/Infrastructure/Legacy/ReportWorkerRuntime.php
+
+		-
 			message: '#^Function db_fetch_cell_prepared not found\.$#'
 			identifier: function.notFound
 			count: 3
