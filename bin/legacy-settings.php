@@ -23,7 +23,8 @@ $consoleHandoff = [
     'keys' => ['operation', 'tab', 'fields'],
     'valid' => static fn(array $command): bool => in_array($command['operation'] ?? null, ['page', 'save', 'test_mail'], true)
         && array_key_exists('tab', $command)
-        && ($command['tab'] === null && $command['operation'] !== 'save' || \Kadupul\Platform\Domain\Settings\SettingsPage::isTab($command['tab']))
+        // The autoloader is not loaded yet; this is SettingsPage::isTab().
+        && ($command['tab'] === null && $command['operation'] !== 'save' || is_string($command['tab']) && preg_match('/\A[A-Za-z0-9_-]{1,64}\z/D', $command['tab']) === 1)
         && is_array($command['fields'] ?? null) && ($command['operation'] === 'save' || $command['fields'] === []),
     'realm' => 15,
     'run' => static function (array $command): array {
