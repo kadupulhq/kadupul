@@ -84,11 +84,11 @@ if ($boost) {
     $database_default = $ownedDatabase;
     $database_sessions = array('native-fixture:3306:' . $ownedDatabase => $db);
 } else {
-    $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+    $db = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
     if ($managerView) {
         // SQLite dialect boundary for the unchanged production hostname sort.
         // Like MySQL, invalid IPv4 names yield NULL; the SQL still orders names.
-        $db->sqliteCreateFunction('INET_ATON', static function ($value) {
+        $db->createFunction('INET_ATON', static function ($value) {
             return filter_var($value, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false ? (int) sprintf('%u', ip2long($value)) : null;
         }, 1);
     }

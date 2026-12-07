@@ -6,7 +6,7 @@ declare(strict_types=1);
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** SQLite boundary adapter; file-backed advisory locks coordinate actual CLI processes. */
-final class CsrfRotationSqlite extends PDO
+final class CsrfRotationSqlite extends \Pdo\Sqlite
 {
     private mixed $lockHandle = null;
 
@@ -15,10 +15,10 @@ final class CsrfRotationSqlite extends PDO
         parent::__construct('sqlite:' . $file, options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT));
         $this->exec('CREATE TABLE IF NOT EXISTS settings(name TEXT PRIMARY KEY,value TEXT NOT NULL)');
         $this->exec('CREATE TABLE IF NOT EXISTS poller(id INTEGER,last_status TEXT,disabled TEXT)');
-        $this->sqliteCreateFunction('DATABASE', static fn() => $identity);
-        $this->sqliteCreateFunction('CONNECTION_ID', static fn() => getmypid());
-        $this->sqliteCreateFunction('UNIX_TIMESTAMP', static fn(...$args) => $args ? strtotime($args[0]) : time());
-        $this->sqliteCreateFunction('GET_LOCK', function ($name, $seconds) use ($lockFile) {
+        $this->createFunction('DATABASE', static fn() => $identity);
+        $this->createFunction('CONNECTION_ID', static fn() => getmypid());
+        $this->createFunction('UNIX_TIMESTAMP', static fn(...$args) => $args ? strtotime($args[0]) : time());
+        $this->createFunction('GET_LOCK', function ($name, $seconds) use ($lockFile) {
             $handle = fopen($lockFile, 'c+');
             if ($handle === false) {
                 return null;
@@ -37,8 +37,8 @@ final class CsrfRotationSqlite extends PDO
             fclose($handle);
             return 0;
         });
-        $this->sqliteCreateFunction('IS_USED_LOCK', static fn($name) => is_file($lockFile) ? (int) file_get_contents($lockFile) : null);
-        $this->sqliteCreateFunction('RELEASE_LOCK', function ($name) {
+        $this->createFunction('IS_USED_LOCK', static fn($name) => is_file($lockFile) ? (int) file_get_contents($lockFile) : null);
+        $this->createFunction('RELEASE_LOCK', function ($name) {
             if (!is_resource($this->lockHandle)) {
                 return null;
             }

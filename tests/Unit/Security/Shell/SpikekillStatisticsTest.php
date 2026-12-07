@@ -29,7 +29,6 @@ test('statistics preserve unavailable values and align all sixteen columns', fun
     $object->html = $html;
     foreach (array('step' => 60, 'rra_pdp' => array(1), 'ds_name' => array('value'), 'rra_cf' => array('AVERAGE')) as $name => $setting) {
         $property = $class->getProperty($name);
-        $property->setAccessible(true);
         $property->setValue($object, $setting);
     }
     $row = array('totalsamples' => 10, 'numsamples' => 3, 'stddev_killed' => 1, 'variance_killed' => 2, 'outwind_samples' => 3, 'outwind_killed' => 4);
@@ -52,7 +51,6 @@ test('statistics preserve unavailable values and align all sixteen columns', fun
         $row['stddev'] = false;
     }
     $method = $class->getMethod('outputStatistics');
-    $method->setAccessible(true);
     $method->invoke($object, array(array($row)));
     $out = $object->get_output();
     if ($html) {

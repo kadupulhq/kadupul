@@ -17,8 +17,8 @@ function runPreferences(string $mode): array
         require $argv[1] . '/include/global_constants.php';
         require $argv[1] . '/lib/functions.php';
         require $argv[1] . '/lib/html_utility.php';
-        $db = new PDO('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-        $db->sqliteCreateFunction('REGEXP', static fn($pattern, $value) => preg_match('/' . $pattern . '/', (string) $value));
+        $db = new \Pdo\Sqlite('sqlite::memory:', options: array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+        $db->createFunction('REGEXP', static fn($pattern, $value) => preg_match('/' . $pattern . '/', (string) $value));
         $db->exec("CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT, PRIMARY KEY (user_id, name));
             CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT);
             CREATE TABLE graph_tree (id INTEGER PRIMARY KEY, name TEXT);

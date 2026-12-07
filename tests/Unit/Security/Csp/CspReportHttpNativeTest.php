@@ -39,10 +39,11 @@ test('the actual CSP endpoint enforces HTTP methods and report validation', func
         $this->assertTrue($ready, file_get_contents($directory . '/server.log'));
         $context = stream_context_create(['http' => ['method' => $method, 'header' => 'Content-Type: application/csp-report', 'content' => $body, 'ignore_errors' => true, 'timeout' => 5]]);
         $output = file_get_contents('http://' . $address . '/endpoint.php', false, $context);
+        $responseHeaders = http_get_last_response_headers();
         $this->assertSame($response, $output);
-        $this->assertStringContainsString(' ' . $expected . ' ', $http_response_header[0]);
+        $this->assertStringContainsString(' ' . $expected . ' ', $responseHeaders[0]);
         if ($expected === 405) {
-            $this->assertContains('Allow: POST', $http_response_header);
+            $this->assertContains('Allow: POST', $responseHeaders);
         }
         if ($expected === 204) {
             $this->assertStringContainsString('CSP violation: script-src blocked inline on https://example.test/', file_get_contents($directory . '/endpoint.log'));
