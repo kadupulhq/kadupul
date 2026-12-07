@@ -104,11 +104,11 @@ final class LegacyConnectionRegistry
     {
         self::setSession($key, $connection);
         $registered = &self::details();
-        $registered[spl_object_hash($connection)] = $details;
+        $registered[spl_object_id($connection)] = $details;
     }
 
     /**
-     * Every session's settings keyed by spl_object_hash() of its handle, or
+     * Every session's settings keyed by spl_object_id() of its handle, or
      * null before the first connection.
      */
     public static function settings(): mixed

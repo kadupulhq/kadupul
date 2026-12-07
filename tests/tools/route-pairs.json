@@ -4,6 +4,10 @@
     "symfony": "app.php/about/legacy"
   },
   {
+    "legacy": "automation_networks.php",
+    "symfony": "app.php/automation/networks/legacy"
+  },
+  {
     "legacy": "automation_snmp.php",
     "symfony": "app.php/automation/snmp-options/legacy"
   },
