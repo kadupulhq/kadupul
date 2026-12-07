@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2024-11-22 08:46+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -125,7 +125,7 @@ msgstr "集計と関連付ける"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取り消し"
@@ -135,11 +135,11 @@ msgstr "取り消し"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "クリア"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
@@ -199,7 +199,7 @@ msgstr "集合体から新しい集合体を作成する"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -239,7 +239,7 @@ msgstr "集約との関連付け解除"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -378,13 +378,13 @@ msgstr "帰還"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "検索"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "フィルタの設定/更新"
 
@@ -900,7 +900,7 @@ msgid "Location"
 msgstr "場所"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "該当なし"
 
@@ -950,7 +950,7 @@ msgstr "テンプレートを選択"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "状態"
@@ -1051,7 +1051,7 @@ msgstr "%d 秒"
 msgid "Daily"
 msgstr "毎日"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "無効"
@@ -1064,7 +1064,7 @@ msgid "Disabled"
 msgstr "無効"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "有効"
@@ -1303,11 +1303,11 @@ msgstr "この色を使用しているグラフの数。"
 msgid "Unnamed Color"
 msgstr "無名の色"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "アクティブ"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "すべて"
 
@@ -3184,7 +3184,7 @@ msgstr "現時点では、インストール/アップグレード権限を持�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "進行中のインストールまたはアップグレードがあります。"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "バージョン"
@@ -3425,7 +3425,6 @@ msgid "Access Points, Controllers"
 msgstr "アクセスポイント、コントローラー"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "操作"
 
@@ -12311,7 +12310,7 @@ msgstr "フォルダのアクセス権を設定する方法の例はここに示
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "照合順序が一致しない場合、プラグインによって作成されたテーブルがKadupul Coreテーブルとリンクする際に問題が発生する可能性があります。次のコマンドを実行して、データベースが 'utf8mb4_unicode_ci' に変更されていることを確認してください: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "投稿者"
 
@@ -12636,7 +12635,7 @@ msgstr "問題が発生した場合は、Kadupulに問題を報告する前に�
 msgid "Input Validation Whitelist Protection"
 msgstr "入力検証ホワイトリスト保護"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "インストール"
 
@@ -12657,7 +12656,7 @@ msgstr "インストールオプション："
 msgid "Installation was started at %s, completed at %s"
 msgstr "インストールは%sに開始され、%sに完了しました"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -13548,7 +13547,7 @@ msgstr "プラグイン INFO は有効な compat バージョンを宣言する�
 msgid "Plugin cannot be installed."
 msgstr "プラグインをインストールできません。"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "プラグイン"
 
@@ -14808,187 +14807,14 @@ msgstr "一時パッケージファイルを作成できません。"
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "このパッケージ作成者を信頼していません。インポートする場合は、作成者を自動的に信頼するチェックボックスをオンにします"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Plugins作者がPluginに与えた説明。"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "利用可能なアクションには、「インストール」、「アクティブ化」、「無効化」、「有効化」、「アンインストール」があります。"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "アクティブ/インストール済み"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "アンインストールしてよろしいですか？"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "設定待ち"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "アップグレード待ち"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "設定の問題"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "プラグインを無効にする"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "プラグインを有効にする"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "プラグインを有効にする"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "プラグインをインストール"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ロード順"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "メイン/リモートステータス"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "プラグインが見つかりません"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "互換性なし"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "互換性がありません %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "インストールされていません"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "次のプラグイン後の注文"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "前のプラグインの前に注文する"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "プラグインの説明"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "プラグインエラー"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "プラグイン管理"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "プラグイン名"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "プラグインディレクトリにスペースを含めることはできません"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "プラグインディレクトリ'%s'にsetup.phpがありません"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "プラグインディレクトリがありません！"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "プラグインディレクトリが正しくありません。'%s'である必要がありますが、'%s'です"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "プラグインはKadupulコアに統合されています"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "プラグインにINFOファイルがありません"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "プラグインは互換性がありません"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "プラグインは互換性がありません（1.x以前）"
-
-#: plugins.php
-msgid "Requires"
-msgstr "必要条件"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "このプラグインの作者。"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "プラグインのロード順最初にソートしてからプラグインを上下に動かすことでロード順を変更できます。"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "このプラグインの名前名前はそれが存在するディレクトリによって制御されます。"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "このプラグインのステータス。"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "このプラグインのバージョン。"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "このプラグインは以下のプラグインが最初にインストールされている必要があります。"
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "プラグインをインストールできません。最初に次のプラグインをインストールする必要があります: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "プラグインをインストールできません: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "アンインストールできません。このプラグインは%sに必要です"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "アンインストール"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "プラグインをアンインストールする"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "このプラグインをアンインストールすると、すべてのプラグインのデータと設定が削除されます。本当にプラグインをアンインストールする場合は、下の[アンインストール]をクリックしてください。それ以外の場合は[キャンセル]をクリックしてください"
 
 #: poller.php
 #, php-format

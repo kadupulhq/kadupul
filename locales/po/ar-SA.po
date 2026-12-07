@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2024-05-25 11:07-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,7 +128,7 @@ msgstr "مشارك مع التجميع"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
@@ -138,11 +138,11 @@ msgstr "إلغاء"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح الفلتر"
 
@@ -202,7 +202,7 @@ msgstr "إنشاء تجميع جديد من التجميعات"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +242,7 @@ msgstr "فك الارتباط بالتجميع"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "أذهب"
 
@@ -381,13 +381,13 @@ msgstr "عودة"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "مجموعة / تحديث الفلاتر"
 
@@ -903,7 +903,7 @@ msgid "Location"
 msgstr "الموقع"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -953,7 +953,7 @@ msgstr "تحديد قالب"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "الحالة"
@@ -1054,7 +1054,7 @@ msgstr "%d ثواني"
 msgid "Daily"
 msgstr "يومي"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "تعطيل"
@@ -1067,7 +1067,7 @@ msgid "Disabled"
 msgstr "معطل"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "تفعيل"
@@ -1316,11 +1316,11 @@ msgstr "عدد الرسم البياني باستخدام هذا اللون."
 msgid "Unnamed Color"
 msgstr "لم يذكر اسمه"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "نشط"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "الكل"
 
@@ -3292,7 +3292,7 @@ msgstr "يمكن لمسؤولي Kadupul فقط مع امتياز تثبيت / ت
 msgid "There is an Installation or Upgrade in progress."
 msgstr "يوجد تثبيت أو ترقية قيد التقدم."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "الإصدار"
@@ -3533,7 +3533,6 @@ msgid "Access Points, Controllers"
 msgstr "نقاط الوصول، وحدات التحكم"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "أفعال"
 
@@ -12419,7 +12418,7 @@ msgstr "يظهر هنا مثال على كيفية تعيين أذونات ال�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "قد تحتوي أي جداول تم إنشاؤها بواسطة المكونات الإضافية على مشكلات مرتبطة بجداول Kadupul Core في حالة عدم مطابقة الترتيب. الرجاء التأكد من تغيير قاعدة البيانات الخاصة بك إلى \"utf8mb4_unicode_ci\" عن طريق تشغيل ما يلي: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "المؤلف"
 
@@ -12744,7 +12743,7 @@ msgstr "في حالة حدوث مشكلات ، يوصى بشدة بمسح ذاك
 msgid "Input Validation Whitelist Protection"
 msgstr "حماية القائمة البيضاء للتحقق من صحة المدخلات"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "تثبيت"
 
@@ -12765,7 +12764,7 @@ msgstr "خيارات التثبيت:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "بدأ التثبيت في %s ، واكتمل في %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "المثبتة"
 
@@ -13656,7 +13655,7 @@ msgstr "يجب أن يعلن INFO الخاص بالإضافة عن إصدار co
 msgid "Plugin cannot be installed."
 msgstr "لا يمكن تثبيت المكون الإضافي."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -14931,187 +14930,14 @@ msgstr "تعذر إنشاء ملف الحزمة المؤقت."
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "لم تثق في مؤلف الحزمة هذا.  إذا كنت ترغب في الاستيراد، فحدد خانة الاختيار الوثوق تلقائيا بالمؤلف"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "وصف قام مؤلف المكونات الإضافية بإعطاءه إلى المكون الإضافي."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "تتضمن الإجراءات المتاحة \"تثبيت\" ، \"تنشيط\" ، \"تعطيل\" ، \"تمكين\" ، \"إلغاء تثبيت\"."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "نشط / مثبت"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "هل أنت متأكد من أنك تريد إلغاء التثبيت؟"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "في انتظار التكوين"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "في انتظار الترقية"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "قضايا التكوين"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "تعطيل البرنامج المساعد"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "تمكين البرنامج المساعد"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "تمكين البرنامج المساعد محليا"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "تثبيت الاضافات"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "تحميل النظام"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "الحالة الرئيسية / عن بعد"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "لم يتم العثور على أي إضافات"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "لا تتوافق"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "غير متوافق ، %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "غير مثبت"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "ترتيب بعد البرنامج المساعد التالي"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "ترتيب قبل البرنامج المساعد السابق"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "وصف البرنامج المساعد"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "خطأ في المكوِّن الإضافي"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "إدارة البرنامج المساعد"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "اسم الاضافة"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "لا يمكن أن تتضمن أدلة المكونات الإضافية مسافات"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "دليل البرنامج المساعد \"%s\" مفقود setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "دليل المكون الإضافي مفقود!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "دليل البرنامج المساعد غير صحيح.  يجب أن تكون \"%s\" ولكنها \"%s\""
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "الإضافة مدمجة في نواة Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "البرنامج المساعد يفتقر إلى ملف INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "البرنامج المساعد غير متوافق"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "المكون الإضافي غير متوافق (قبل الإصدار 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "يتطلب"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "مؤلف هذا البرنامج المساعد."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "ترتيب تحميل البرنامج المساعد. يمكنك تغيير ترتيب التحميل من خلال الفرز الأول به ، ثم نقل مكون إضافي إلى الأعلى أو الأسفل."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "اسم هذا البرنامج المساعد. يتم التحكم في الاسم بواسطة الدليل الموجود فيه."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "حالة هذا البرنامج المساعد."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "إصدار هذا البرنامج المساعد."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "يتطلب هذا المكون الإضافي تثبيت المكونات الإضافية التالية أولاً."
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "غير قادر على تثبيت البرنامج المساعد.  يجب تثبيت المكونات الإضافية التالية أولا: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "تعذر تثبيت الإضافة: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "غير قادر على إلغاء التثبيت.  هذا البرنامج المساعد مطلوب من قبل: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "الغاء التثبيت"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "إلغاء تثبيت المكون الإضافي"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "سيؤدي إلغاء تثبيت هذا المكون الإضافي إلى إزالة جميع بيانات المكون الإضافي والإعدادات. إذا كنت تريد حقًا إلغاء تثبيت المكون الإضافي ، فانقر فوق \"إلغاء التثبيت\" أدناه. وإلا فانقر فوق \"إلغاء\""
 
 #: poller.php
 #, php-format

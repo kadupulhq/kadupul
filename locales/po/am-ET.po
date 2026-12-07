@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Amharic Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Amharic\n"
@@ -127,7 +127,7 @@ msgstr "ከጥምር ጋር አቁራኝ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ይቅር"
@@ -137,11 +137,11 @@ msgstr "ይቅር"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "አጽዳ"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ማጣሪያዎችን አጽዳ"
 
@@ -201,7 +201,7 @@ msgstr "ከጥምሮች አዲስ ጥምር ፍጠር"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -241,7 +241,7 @@ msgstr "ከጥምር አላቅቅ"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "ሂድ"
 
@@ -380,13 +380,13 @@ msgstr "ተመለስ"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ፈልግ"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
 
@@ -902,7 +902,7 @@ msgid "Location"
 msgstr "ቦታ"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "የማይገኝ"
 
@@ -952,7 +952,7 @@ msgstr "አብነት ምረጥ"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "ሁኔታ"
@@ -1053,7 +1053,7 @@ msgstr "%d ሰከንዶች"
 msgid "Daily"
 msgstr "ዕለታዊ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "አቦዝን"
@@ -1066,7 +1066,7 @@ msgid "Disabled"
 msgstr "የቦዘነ"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "አንቃ"
@@ -1307,11 +1307,11 @@ msgstr "ይህን ቀለም የሚጠቀሙ ግራፎች ብዛት።"
 msgid "Unnamed Color"
 msgstr "ስም የሌለው ቀለም"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "ንቁ"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "ሁሉም"
 
@@ -3207,7 +3207,7 @@ msgstr "በዚህ ጊዜ የመጫኛ/ማሻሻያ መብት ያላቸው የKad
 msgid "There is an Installation or Upgrade in progress."
 msgstr "በሂደት ላይ ያለ መጫን ወይም ማሻሻያ አለ።"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ስሪት"
@@ -3448,7 +3448,6 @@ msgid "Access Points, Controllers"
 msgstr "የመዳረሻ ነጥቦች፣ ተቆጣጣሪዎች"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "ድርጊቶች"
 
@@ -12334,7 +12333,7 @@ msgstr "የአቃፊ ፈቃዶችን እንዴት ማዘጋጀት እንደሚ�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "መደርደሪያው ካልተዛመደ በተሰኪዎች የተፈጠሩ ማናቸውም ሰንጠረዦች ከ Kadupul Core ሰንጠረዦች ጋር ሲገናኙ ችግር ሊኖራቸው ይችላል። እባክዎ የሚከተለውን በማስኬድ ዳታቤዝዎ ወደ 'utf8mb4_unicode_ci' መቀየሩን ያረጋግጡ: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "ደራሲ"
 
@@ -12659,7 +12658,7 @@ msgstr "ችግሮች በሚያጋጥሙበት ጊዜ ለKadupul ችግሩን ከ
 msgid "Input Validation Whitelist Protection"
 msgstr "የግቤት ማረጋገጫ Whitelist ጥበቃ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ጫን"
 
@@ -12680,7 +12679,7 @@ msgstr "የመጫኛ አማራጮች:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "መጫኑ በ%s ተጀምሯል፣ በ%s ተጠናቋል"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ተጭኗል"
 
@@ -13571,7 +13570,7 @@ msgstr "የተሰኪ INFO ትክክለኛ የcompat ስሪት ማወጅ አለ�
 msgid "Plugin cannot be installed."
 msgstr "ተሰኪው ሊጫን አይችልም።"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "ተሰኪዎች"
 
@@ -14834,187 +14833,14 @@ msgstr "ጊዜያዊ የጥቅል ፋይል መፍጠር አልተቻለም።"
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "ይህን የጥቅል ደራሲ አላመኑትም። ማስመጣት ከፈለጉ፣ በራስ-ሰር ደራሲን እመን የሚለውን አመልካች ሳጥን ምልክት ያድርጉ"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "የተሰኪው ደራሲ ለተሰኪው የሰጠው መግለጫ።"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "የሚገኙ ድርጊቶች 'Install'፣ 'Activate'፣ 'Disable'፣ 'Enable'፣ 'Uninstall' ያካትታሉ።"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "ንቁ/የተጫነ"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "እርግጠኛ ነዎት ማራገፍ ይፈልጋሉ?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "ውቅር በመጠበቅ ላይ"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "ማሻሻያ በመጠበቅ ላይ"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "የውቅር ችግሮች"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "ተሰኪ አቦዝን"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "ተሰኪ አንቃ"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "ተሰኪን በአካባቢው አንቃ"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "ተሰኪን ጫን"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "የመጫኛ ቅደም ተከተል"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "ዋና / የርቀት ሁኔታ"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "ምንም ተሰኪዎች አልተገኙም"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "ተኳሃኝ አይደለም"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "ተኳሃኝ አይደለም፣ %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "አልተጫነም"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "ከሚቀጥለው ተሰኪ በኋላ ደርድር"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "ከቀደመው ተሰኪ በፊት ደርድር"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "የተሰኪ መግለጫ"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "የተሰኪ ስህተት"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "የተሰኪ አስተዳደር"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "የተሰኪ ስም"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "የተሰኪ ማውጫዎች ክፍተቶችን ማካተት አይችሉም"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "የተሰኪ ማውጫ '%s' setup.php ይጎድለዋል"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "የተሰኪ ማውጫ ጎድሏል!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "የተሰኪ ማውጫ ትክክል አይደለም። '%s' መሆን ነበረበት ግን '%s' ነው"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "ተሰኪው ወደ Kadupul core ተዋህዷል"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "ተሰኪው INFO ፋይል ይጎድለዋል"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "ተሰኪው ተኳሃኝ አይደለም"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "ተሰኪው ተኳሃኝ አይደለም (ቅድመ-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "ያስፈልገዋል"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "የዚህ ተሰኪ ደራሲ።"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "የተሰኪው የመጫኛ ቅደም ተከተል። መጀመሪያ በእሱ በመደርደር፣ ከዚያም ተሰኪን ወደ ላይ ወይም ወደ ታች በማንቀሳቀስ የመጫኛ ቅደም ተከተሉን መቀየር ይችላሉ።"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ለዚህ ተሰኪ ስም። ስሙ በሚኖርበት ማውጫ ይቆጣጠራል።"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "የዚህ ተሰኪ ሁኔታ።"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "የዚህ ተሰኪ ስሪት።"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ይህ ተሰኪ መጀመሪያ የሚከተሉት ተሰኪዎች እንዲጫኑ ይፈልጋል።"
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "ተሰኪውን መጫን አልተቻለም። መጀመሪያ የሚከተሉት ተሰኪዎች መጫን አለባቸው: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "ተሰኪውን መጫን አልተቻለም: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "ማራገፍ አልተቻለም። ይህ ተሰኪ በሚከተለው ያስፈልጋል: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "አራግፍ"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "ተሰኪ አራግፍ"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "ይህን ተሰኪ ማራገፍ ሁሉንም የተሰኪ ውሂብ እና ቅንብሮች ያስወግዳል። በእርግጥ ተሰኪውን ማራገፍ ከፈለጉ፣ ከታች 'አራግፍ' የሚለውን ጠቅ ያድርጉ። አለበለዚያ 'ሰርዝ' የሚለውን ጠቅ ያድርጉ"
 
 #: poller.php
 #, php-format

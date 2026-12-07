@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Urdu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Urdu\n"
@@ -127,7 +127,7 @@ msgstr "ایگریگیٹ کے ساتھ منسلک کریں"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "منسوخ کریں"
@@ -137,11 +137,11 @@ msgstr "منسوخ کریں"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "صاف کریں"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "فلٹرز صاف کریں"
 
@@ -201,7 +201,7 @@ msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -241,7 +241,7 @@ msgstr "ایگریگیٹ سے الگ کریں"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "جائیں"
 
@@ -380,13 +380,13 @@ msgstr "واپس"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "تلاش کریں"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "فلٹرز مقرر/ریفریش کریں"
 
@@ -902,7 +902,7 @@ msgid "Location"
 msgstr "مقام"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "دستیاب نہیں"
 
@@ -952,7 +952,7 @@ msgstr "ٹیمپلیٹ منتخب کریں"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "حیثیت"
@@ -1053,7 +1053,7 @@ msgstr "%d سیکنڈ"
 msgid "Daily"
 msgstr "روزانہ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "غیر فعال کریں"
@@ -1066,7 +1066,7 @@ msgid "Disabled"
 msgstr "غیر فعال"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "فعال کریں"
@@ -1307,11 +1307,11 @@ msgstr "اس رنگ کو استعمال کرنے والے گرافس کی تعد
 msgid "Unnamed Color"
 msgstr "بے نام رنگ"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "فعال"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "سب"
 
@@ -3207,7 +3207,7 @@ msgstr "اس وقت صرف Install/Upgrade اختیار رکھنے والے Kadu
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ایک انسٹالیشن یا اپ گریڈ جاری ہے۔"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ورژن"
@@ -3448,7 +3448,6 @@ msgid "Access Points, Controllers"
 msgstr "ایکسیس پوائنٹس، کنٹرولرز"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "اعمال"
 
@@ -12334,7 +12333,7 @@ msgstr "فولڈر کی اجازتیں سیٹ کرنے کی ایک مثال یہ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "اگر کولیشن مماثل نہ ہو تو پلگ انز کے بنائے گئے کسی بھی ٹیبل کو Kadupul کے بنیادی ٹیبلز سے منسلک ہونے میں مسائل ہو سکتے ہیں۔ براہ کرم درج ذیل چلا کر یقینی بنائیں کہ آپ کا ڈیٹا بیس 'utf8mb4_unicode_ci' میں تبدیل ہو گیا ہے: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "مصنف"
 
@@ -12659,7 +12658,7 @@ msgstr "مسائل کی صورت میں، Kadupul کے ساتھ مسئلہ اٹ�
 msgid "Input Validation Whitelist Protection"
 msgstr "ان پٹ توثیق وائٹ لسٹ تحفظ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "انسٹال کریں"
 
@@ -12680,7 +12679,7 @@ msgstr "انسٹالیشن کے اختیارات:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "انسٹالیشن %s پر شروع ہوئی، %s پر مکمل ہوئی"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "نصب شدہ"
 
@@ -13571,7 +13570,7 @@ msgstr "پلگ ان INFO میں ایک درست compat ورژن کا اعلان 
 msgid "Plugin cannot be installed."
 msgstr "پلگ ان انسٹال نہیں کیا جا سکتا۔"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "پلگ انز"
 
@@ -14834,187 +14833,14 @@ msgstr "عارضی پیکیج فائل بنانے سے قاصر۔"
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "آپ نے اس Package Author پر اعتماد نہیں کیا ہے۔ اگر آپ درآمد کرنا چاہتے ہیں، تو Automatically Trust Author چیک باکس کو چیک کریں"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "ایک تفصیل جو پلگ ان کے مصنف نے پلگ ان کو دی ہے۔"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "دستیاب کارروائیوں میں 'Install'، 'Activate'، 'Disable'، 'Enable'، 'Uninstall' شامل ہیں۔"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "فعال/انسٹال شدہ"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "کیا آپ واقعی ان انسٹال کرنا چاہتے ہیں؟"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "کنفیگریشن کا منتظر"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "اپ گریڈ کا منتظر"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "کنفیگریشن کے مسائل"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "پلگ ان غیر فعال کریں"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "پلگ ان فعال کریں"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "پلگ ان مقامی طور پر فعال کریں"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "پلگ ان انسٹال کریں"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "لوڈ کی ترتیب"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "مین / ریموٹ حالت"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "کوئی پلگ انز نہیں ملے"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "مطابقت نہیں رکھتا"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "مطابقت نہیں رکھتا، %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "نصب نہیں ہے"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "اگلے پلگ ان کے بعد ترتیب دیں"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "پچھلے پلگ ان سے پہلے ترتیب دیں"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "پلگ ان کی تفصیل"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "پلگ ان کی خرابی"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "پلگ ان مینجمنٹ"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "پلگ ان کا نام"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "پلگ ان ڈائریکٹریز میں خالی جگہیں (spaces) شامل نہیں ہو سکتیں"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "پلگ ان ڈائریکٹری '%s' میں setup.php موجود نہیں ہے"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "پلگ ان ڈائریکٹری غائب ہے!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "پلگ ان ڈائریکٹری درست نہیں ہے۔ '%s' ہونی چاہیے لیکن '%s' ہے"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "پلگ ان Kadupul کور میں ضم ہے"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "پلگ ان میں INFO فائل موجود نہیں ہے"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "پلگ ان مطابقت نہیں رکھتا"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "پلگ ان مطابقت نہیں رکھتا (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "درکار ہے"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "اس پلگ ان کا مصنف۔"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "پلگ ان کی لوڈ ترتیب۔ آپ پہلے اس کے مطابق ترتیب دے کر، پھر کسی پلگ ان کو اوپر یا نیچے منتقل کر کے لوڈ ترتیب تبدیل کر سکتے ہیں۔"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "اس پلگ ان کا نام۔ نام اس ڈائریکٹری سے کنٹرول ہوتا ہے جس میں یہ موجود ہے۔"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "اس پلگ ان کی حیثیت۔"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "اس پلگ ان کا ورژن۔"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "اس پلگ ان کے لیے ضروری ہے کہ درج ذیل پلگ انز پہلے انسٹال ہوں۔"
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "پلگ ان انسٹال کرنے سے قاصر۔ درج ذیل پلگ انز پہلے انسٹال ہونے چاہئیں: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "پلگ ان انسٹال کرنے سے قاصر: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "ان انسٹال کرنے سے قاصر۔ یہ پلگ ان اس کے لیے درکار ہے: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "ان انسٹال کریں"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "پلگ ان ان انسٹال کریں"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "اس پلگ ان کو ان انسٹال کرنے سے پلگ ان کا تمام ڈیٹا اور ترتیبات حذف ہو جائیں گی۔ اگر آپ واقعی پلگ ان کو ان انسٹال کرنا چاہتے ہیں، تو نیچے 'Uninstall' پر کلک کریں۔ بصورت دیگر 'Cancel' پر کلک کریں"
 
 #: poller.php
 #, php-format

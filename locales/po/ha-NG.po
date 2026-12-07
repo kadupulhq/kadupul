@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hausa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hausa\n"
@@ -127,7 +127,7 @@ msgstr "Haɗa da Haɗaka"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Soke"
@@ -137,11 +137,11 @@ msgstr "Soke"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Share"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Share Tacewa"
 
@@ -201,7 +201,7 @@ msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -241,7 +241,7 @@ msgstr "Cire haɗi da Haɗaka"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Je"
 
@@ -380,13 +380,13 @@ msgstr "Koma"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Bincika"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Saita/Sabunta Matatun"
 
@@ -902,7 +902,7 @@ msgid "Location"
 msgstr "Wuri"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Babu / Ba Ya Aiki"
 
@@ -952,7 +952,7 @@ msgstr "Zaɓi Samfuri"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Matsayi"
@@ -1053,7 +1053,7 @@ msgstr "Daƙiƙa %d"
 msgid "Daily"
 msgstr "Kullum"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Kashe"
@@ -1066,7 +1066,7 @@ msgid "Disabled"
 msgstr "An Kashe"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Kunna"
@@ -1307,11 +1307,11 @@ msgstr "Adadin Jadawalai da ke amfani da wannan Launi."
 msgid "Unnamed Color"
 msgstr "Launi Marar Suna"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Mai aiki"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Duka"
 
@@ -3207,7 +3207,7 @@ msgstr "Masu Gudanar da Kadupul masu gatan Shigarwa/Haɓakawa ne kawai za su iya
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Akwai Shigarwa ko Haɓakawa da ke gudana."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Siga"
@@ -3448,7 +3448,6 @@ msgid "Access Points, Controllers"
 msgstr "Wuraren Shiga, Masu Sarrafawa"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Ayyuka"
 
@@ -12334,7 +12333,7 @@ msgstr "An nuna misalin yadda ake saita izinin babban fayil a nan, ko da yake ka
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Duk teburan da plugins suka ƙirƙira na iya samun matsaloli da ke da alaƙa da teburan Kadupul Core idan ba a daidaita haɗin haruffa ba. Da fatan za a tabbatar an canza rumbun bayananka zuwa 'utf8mb4_unicode_ci' ta hanyar gudanar da mai zuwa: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Marubuci"
 
@@ -12659,7 +12658,7 @@ msgstr "Idan an sami matsaloli, Ana ba da shawara sosai da ka share cache na bur
 msgid "Input Validation Whitelist Protection"
 msgstr "Kariyar Tabbatar da Shigarwa ta Whitelist"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Shigar"
 
@@ -12680,7 +12679,7 @@ msgstr "Zaɓuɓɓukan shigarwa:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "An fara shigarwa a %s, an kammala a %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "An Shigar"
 
@@ -13571,7 +13570,7 @@ msgstr "Plugin INFO dole ne ya bayyana nau'in compat mai inganci"
 msgid "Plugin cannot be installed."
 msgstr "Ba za a iya shigar da Plugin ba."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14834,187 +14833,14 @@ msgstr "An kasa ƙirƙirar fayil ɗin kunshi na wucin gadi."
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "Ba ka Amince da wannan Mawallafin Kunshin ba.  Idan kana son shigo da shi, zaɓi akwatin Amince da Mawallafi Ta Atomatik"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Bayani da marubucin Plugins ya ba wa Plugin ɗin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Ayyukan da ake da su sun haɗa da 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Mai aiki/An Shigar"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ka tabbata kana son Cire Shigarwa?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Ana Jiran Saitawa"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Ana Jiran Haɓakawa"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Matsalolin Saitawa"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Kashe Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Kunna Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Kunna Plugin A Gida"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Shigar da Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Jerin Lodawa"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Matsayin Babba / Na Nesa"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Ba a Sami Plugins Ba"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ba Ya Dacewa"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ba Ya Dacewa, %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "Ba a Shigar Ba"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Jera Bayan Plugin Na Gaba"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Jera Kafin Plugin Na Baya"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Bayanin Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Kuskuren Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Gudanar da Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Sunan Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Kundin plugin ba za su iya ƙunsar sarari ba"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Kundin plugin '%s' ba shi da setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Kundin plugin ya ɓace!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Kundin plugin ba daidai ba ne. Ya kamata ya zama '%s' amma '%s' ne"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "An haɗa Plugin cikin tushen Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin ba shi da fayil ɗin INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin ba ya dacewa"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin ba ya dacewa (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Yana Buƙata"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Mawallafin wannan Plugin ɗin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Jerin loda Plugin ɗin.  Za ka iya canja jerin lodawar ta hanyar fara tsara shi, sannan motsa Plugin ko dai sama ko ƙasa."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Sunan wannan Plugin ɗin.  Kundin da yake ciki ne ke sarrafa sunan."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Matsayin wannan Plugin ɗin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Sigar wannan Plugin ɗin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Wannan Plugin ɗin yana buƙatar a fara shigar da Plugins masu zuwa."
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "An Kasa Shigar da Plugin.  Dole ne a fara shigar da Plugins masu zuwa: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "An Kasa Shigar da Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "An Kasa Cire Shigarwa.  Ana buƙatar wannan Plugin ta: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Cire Shigarwa"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Cire Shigarwar Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Cire shigarwar wannan Plugin zai share dukkan Bayanai da Saitunan Plugin.  Idan kana son Cire Shigarwar Plugin ɗin da gaske, danna 'Cire Shigarwa' a ƙasa.  In ba haka ba danna 'Soke'"
 
 #: poller.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hungarian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hungarian\n"
@@ -77,7 +77,7 @@ msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Mégse"
@@ -312,7 +312,7 @@ msgstr "Egyező grafikonok"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -329,7 +329,7 @@ msgstr "Grafikonok"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -344,11 +344,11 @@ msgstr "Az aggregátum része"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Indítás"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Szűrők beállítása/frissítése"
 
@@ -357,11 +357,11 @@ msgstr "Szűrők beállítása/frissítése"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Törlés"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Szűrők törlése"
 
@@ -889,7 +889,7 @@ msgstr "SNMP"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Állapot"
@@ -935,7 +935,7 @@ msgid "Purge Discovered Devices"
 msgstr "Felderített eszközök kiürítése"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1006,13 +1006,13 @@ msgstr "Eszközkiválasztási feltételek"
 msgid "Graph Creation Criteria"
 msgstr "Grafikonlétrehozási feltételek"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Letiltás"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Engedélyezés"
@@ -1180,7 +1180,7 @@ msgstr "Írható"
 msgid "Exists"
 msgstr "Létezik"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktív"
 
@@ -1216,7 +1216,7 @@ msgstr "Figyelmeztetés"
 msgid "Profile"
 msgstr "Profil"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Összes"
 
@@ -2900,7 +2900,7 @@ msgstr "Ebben az időpontban csak a telepítési/frissítési jogosultsággal re
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Telepítés vagy frissítés van folyamatban."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verzió"
@@ -4987,7 +4987,6 @@ msgid "(Edit)"
 msgstr "(Szerkesztés)"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Műveletek"
 
@@ -12193,7 +12192,7 @@ msgstr "A következő PHP-bővítmények kötelezők, és a Kadupul telepítés�
 msgid "Required PHP Modules"
 msgstr "Szükséges PHP-modulok"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Telepítve"
 
@@ -12615,7 +12614,7 @@ msgstr "Azoknak a sablonoknak a frissítése, amelyeken már módosításokat v�
 msgid "Please select the Device Templates that you wish to use after the Install.  If your Operating System is Windows, you need to ensure that you select the 'Windows Device' Template.  If your Operating System is Linux/UNIX, make sure you select the 'Local Linux Machine' Device Template."
 msgstr "Válassza ki azokat az eszközsablonokat, amelyeket a telepítés után használni kíván.  Ha az operációs rendszere Windows, ügyeljen arra, hogy kiválassza a 'Windows Device' sablont.  Ha az operációs rendszere Linux/UNIX, ügyeljen arra, hogy kiválassza a 'Local Linux Machine' eszközsablont."
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Szerző"
 
@@ -12716,7 +12715,7 @@ msgstr "Visszalépés megerősítése"
 msgid "Confirm Installation"
 msgstr "Telepítés megerősítése"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Telepítés"
 
@@ -13242,7 +13241,7 @@ msgstr "A(z) '%s' könyvtárban lévő bővítmény nem tartalmaz '%s()' verzió
 msgid "The Plugin in the directory '%s' does not include an install function '%s()'.  This function must exist for the plugin to be installed."
 msgstr "A(z) '%s' könyvtárban lévő bővítmény nem tartalmaz '%s()' telepítési függvényt.  Ennek a függvénynek léteznie kell a bővítmény telepítéséhez."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Bővítmények"
 
@@ -14353,182 +14352,9 @@ msgstr "Az adatforrás- és grafikonsablon javasolt érték rekordjainak cseréj
 msgid "Package Import"
 msgstr "Csomagimportálás"
 
-#: plugins.php
-msgid "Uninstall"
-msgstr "Eltávolítás"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nem kompatibilis"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "Nincs telepítve"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Konfigurálásra vár"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Frissítésre vár"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Bővítménykezelés"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Bővítményhiba"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktív/telepített"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigurációs problémák"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Az elérhető műveletek: 'Telepítés', 'Aktiválás', 'Letiltás', 'Engedélyezés', 'Eltávolítás'."
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Bővítmény neve"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "A bővítmény neve.  A nevet a könyvtár határozza meg, amelyben található."
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Bővítmény leírása"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "A bővítmény szerzője által megadott leírás."
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Fő / távoli állapot"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "A bővítmény állapota."
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "A bővítmény szerzője."
-
-#: plugins.php
-msgid "Requires"
-msgstr "Követelmények"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Ehhez a bővítményhez a következő bővítményeket kell előbb telepíteni."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "A bővítmény verziója."
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Betöltési sorrend"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "A bővítmény betöltési sorrendje.  A betöltési sorrendet úgy módosíthatja, hogy először e szerint rendez, majd a bővítményt feljebb vagy lejjebb mozgatja."
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nem található bővítmény"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "A bővítmény eltávolítása minden bővítményadatot és -beállítást töröl.  Ha valóban el kívánja távolítani a bővítményt, kattintson lent az 'Eltávolítás' gombra.  Ellenkező esetben kattintson a 'Mégse' gombra"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Biztosan el szeretné távolítani?"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nem kompatibilis, %s"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Sorrend az előző bővítmény elé"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Sorrend a következő bővítmény mögé"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "A bővítmény nem telepíthető: %s"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Bővítmény telepítése"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Az eltávolítás nem lehetséges.  Ehhez a bővítményhez szükség van a következőre: %s"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Bővítmény eltávolítása"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Bővítmény letiltása"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Bővítmény engedélyezése"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "A bővítménykönyvtár hiányzik!"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "A bővítmény nem kompatibilis (1.x előtti)"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "A bővítménykönyvtárak nem tartalmazhatnak szóközöket"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "A bővítménykönyvtár nem helyes.  '%s' kellene legyen, de '%s'"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "A(z) '%s' bővítménykönyvtárból hiányzik a setup.php"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "A bővítményből hiányzik az INFO fájl"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "A bővítmény a Kadupul magjába van integrálva"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "A bővítmény nem kompatibilis"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Bővítmény engedélyezése helyben"
 
 #: poller.php
 #, php-format

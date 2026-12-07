@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2024-06-25 21:23+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,7 +128,7 @@ msgstr "Associar ao Agregado"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Cancelar"
@@ -138,11 +138,11 @@ msgstr "Cancelar"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Limpar"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Limpar Filtros"
 
@@ -202,7 +202,7 @@ msgstr "Criar Novo Agregado a partir de Agregados"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -242,7 +242,7 @@ msgstr "Desassociar do Agregado"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Ir"
 
@@ -381,13 +381,13 @@ msgstr "Retorno"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Pesquisar"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setar/Atualizar Filtros"
 
@@ -903,7 +903,7 @@ msgid "Location"
 msgstr "Localização"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -953,7 +953,7 @@ msgstr "Selecione um Template"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
@@ -1054,7 +1054,7 @@ msgstr "%d segundos"
 msgid "Daily"
 msgstr "Diariamente"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Desativar"
@@ -1067,7 +1067,7 @@ msgid "Disabled"
 msgstr "Desativado"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Habilitar"
@@ -1308,11 +1308,11 @@ msgstr "O número de Graph usando esta cor."
 msgid "Unnamed Color"
 msgstr "Cor sem nome"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Ativo"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Todos"
 
@@ -3208,7 +3208,7 @@ msgstr "Apenas Administradores Kadupul com privilégio de Instalar/Atualizar pod
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Há uma Instalação ou Atualização em andamento."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versão"
@@ -3449,7 +3449,6 @@ msgid "Access Points, Controllers"
 msgstr "Pontos de Acesso, Controladores"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Ações"
 
@@ -12335,7 +12334,7 @@ msgstr "Um exemplo de como definir permissões de pastas é mostrado aqui, embor
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Quaisquer tabelas criadas por plugins podem ter problemas vinculados às tabelas do Kadupul Core se o agrupamento não for compatível.   Por favor, certifique-se de que a sua base de dados é alterada para 'utf8mb4_unicode_ci' executando o seguinte: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12660,7 +12659,7 @@ msgstr "Em caso de problemas, é altamente recomendável que você limpe o cache
 msgid "Input Validation Whitelist Protection"
 msgstr "Proteção de lista de permissões de validação de entrada"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instalar"
 
@@ -12681,7 +12680,7 @@ msgstr "Opções de instalação:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "A instalação foi iniciada em %s, concluída em %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Instalado"
 
@@ -13572,7 +13571,7 @@ msgstr "O INFO do plugin deve declarar uma versão compat válida"
 msgid "Plugin cannot be installed."
 msgstr "O plugin não pode ser instalado."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14835,187 +14834,14 @@ msgstr "Não foi possível criar o arquivo de pacote temporário."
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "Você não confiou neste autor do pacote.  Se você deseja importar, marque a caixa de seleção Confiar Automaticamente no Autor"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Uma descrição que o autor do Plugins deu ao Plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "As ações disponíveis incluem 'Instalar', 'Ativar', 'Desativar', 'Ativar', 'Desinstalar'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Ativo/Instalado"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Tens a certeza que queres desinstalar?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Aguardando Configuração"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Aguardando atualização"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Problemas de configuração"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Desativar Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Ativar Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Ativar Plugin"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Instalar Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Carregar Pedido"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Status Principal / Remoto"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nenhum plugin encontrado"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Não compatível"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Não compatível, %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "Não instalado"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Encomendar depois do próximo plugin"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Ordem antes do Plugin Anterior"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Descrição do plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Erro de Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Gestão de Plugins"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nome do plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Diretórios de plugins não podem incluir espaços"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Falta o diretório de plugins '%s' no setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Falta o diretório de plugins!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "O diretório do plugin não está correto.  Deve ser \"%s\" mas é \"%s\""
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Plugin está integrado no núcleo do Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Falta um ficheiro INFO no Plugin"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin não é compatível"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin não é compatível (Pré-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Requerido"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "O autor deste Plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "A ordem de carga do Plugin.  Você pode alterar a ordem de carregamento primeiro ordenando por ele, depois movendo um Plugin para cima ou para baixo."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "O nome deste Plugin.  O nome é controlado pelo diretório em que reside."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "O estado deste Plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "A versão deste Plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Este Plugin requer que os seguintes Plugins sejam instalados primeiro."
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Não é possível instalar o Plugin.  Os seguintes Plugins devem ser instalados primeiro: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Não foi possível instalar o plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Não é possível desinstalar.  Este Plugin é requerido por: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Desinstalar"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Desinstalar Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Desinstalar este Plugin removerá todos os dados e configurações do Plugin.  Se você realmente deseja Desinstalar o Plugin, clique em 'Desinstalar' abaixo.  Caso contrário, clique em 'Cancelar'"
 
 #: poller.php
 #, php-format

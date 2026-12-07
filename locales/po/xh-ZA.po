@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Xhosa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Xhosa\n"
@@ -127,7 +127,7 @@ msgstr "Nxulumanisa neDibaniso"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Rhoxisa"
@@ -137,11 +137,11 @@ msgstr "Rhoxisa"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Coca"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Coca iZihluzo"
 
@@ -201,7 +201,7 @@ msgstr "Yila iDibaniso eNtsha kwiiDibaniso"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -241,7 +241,7 @@ msgstr "Khulula kwiDibaniso"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -380,13 +380,13 @@ msgstr "Buyela"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Khangela"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Seta/Hlaziya izihluzi"
 
@@ -902,7 +902,7 @@ msgid "Location"
 msgstr "Indawo"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -952,7 +952,7 @@ msgstr "Khetha itempleyithi"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Imeko"
@@ -1053,7 +1053,7 @@ msgstr "%d Imizuzwana"
 msgid "Daily"
 msgstr "Yonke imihla"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Khubaza"
@@ -1066,7 +1066,7 @@ msgid "Disabled"
 msgstr "Ikhubaziwe"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Vula"
@@ -1307,11 +1307,11 @@ msgstr "Inani leeGrafu ezisebenzisa lo Mbala."
 msgid "Unnamed Color"
 msgstr "Umbala ongenagama"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Iyasebenza"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Zonke"
 
@@ -3207,7 +3207,7 @@ msgstr "NgabaLawuli be-Kadupul kuphela abanelungelo lokuFaka/lokuPhucula abanoku
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Kukho uFakelo okanye uPhuculo oluqhubekayo."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Uguqulelo"
@@ -3448,7 +3448,6 @@ msgid "Access Points, Controllers"
 msgstr "Iindawo zokuFikelela, Abalawuli"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Amanyathelo"
 
@@ -12334,7 +12333,7 @@ msgstr "Umzekelo wendlela yokuseta iimvume zefolda ubonisiwe apha, nangona kunok
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Naziphi na iitheyibhile eziyilwe ziiplagini zingaba neengxaki xa zidibaniswa neetheyibhile eziPhambili ze-Kadupul ukuba i-collation ayihambelani. Nceda uqinisekise ukuba isiseko sakho sedatha sitshintshelwe ku-'utf8mb4_unicode_ci' ngokuqhuba oku kulandelayo: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Umbhali"
 
@@ -12659,7 +12658,7 @@ msgstr "Kwimeko yeengxaki, kuyacetyiswa kakhulu ukuba ucime i-cache yebhrawuza y
 msgid "Input Validation Whitelist Protection"
 msgstr "UKhuseleko lwe-Whitelist yoQinisekiso lweGalelo"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Faka"
 
@@ -12680,7 +12679,7 @@ msgstr "Ukhetho lokufaka:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Ukufaka kwaqaliswa ngo-%s, kwagqitywa ngo-%s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "IFakiwe"
 
@@ -13571,7 +13570,7 @@ msgstr "I-Plugin INFO kufuneka ibhengeze uguqulelo oluhambelanayo olusebenzayo"
 msgid "Plugin cannot be installed."
 msgstr "I-Plugin ayinakufakwa."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Ii-Plugin"
 
@@ -14834,187 +14833,14 @@ msgstr "Ayikwazi ukudala ifayile yepakethe yexeshana."
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "Awumthembanga lo Mbhali wePakethe.  Ukuba ufuna ukungenisa, khetha ibhokisi yokuhlola ye-Automatically Trust Author"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Inkcazelo eyinikwe iPlagini ngumbhali wayo."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Amanyathelo afumanekayo aquka u-'Faka', 'Vula', 'Khubaza', 'Sebenzisa', 'Susa ufakelo'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Iyasebenza/Ifakiwe"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Uqinisekile ukuba ufuna ukuSusa ufakelo?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Kulindelwe uQwalaselo"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Kulindelwe uPhuculo"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Imiba yoQwalaselo"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Khubaza iPlagini"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Vula iPlagini"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Vula iPlagini eKhaya"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Faka i-Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Ulandelelwano lokuLayisha"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Imeko ePhambili / eKude"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Akukho zii-Plugin ziFunyenweyo"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ayihambelani"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ayihambelani, %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "AyiFakwanga"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Beka Emva kwe-Plugin eLandelayo"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Beka Phambi kwe-Plugin yaNgaphambili"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Inkcazelo ye-Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Impazamo ye-Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "ULawulo lwe-Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Igama le-Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Ulawulo lwee-plugin alunakubandakanya izithuba"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Ulawulo lwe-plugin '%s' alunayo i-setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Ulawulo lwe-plugin lulahlekile!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Ulawulo lwe-plugin aluchanekanga. Kufanele ibe yi-'%s' kodwa yi-'%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "I-Plugin idityaniswe kwisiseko se-Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "I-Plugin ayinayo ifayile ye-INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "I-Plugin ayihambelani"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "I-Plugin ayihambelani (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Ifuna"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Umbhali wale Plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ulandelelwano lokulayisha lwe-Plugin.  Ungatshintsha ulandelelwano lokulayisha ngokuqala ngokuhlela ngalo, uze uhambise i-Plugin phezulu okanye ezantsi."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Igama lale Plugin.  Igama lilawulwa nguvimba elihlala kuwo."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Imeko yale Plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Uguqulelo lwale Plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Le Plugin ifuna ukuba ezi Plugin zilandelayo zifakwe kuqala."
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Ayikwazi ukufaka i-Plugin.  Ezi Plugin zilandelayo kufuneka zifakwe kuqala: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Ayikwazi ukufaka i-Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Ayikwazi ukususa ufakelo.  Le Plugin ifunwa ngu: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Susa ufakelo"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Susa ufakelo lwe-Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Ukususa ufakelo lwale Plugin kuya kususa yonke iDatha kunye neeSetingi ze-Plugin.  Ukuba ufuna nyhani ukususa ufakelo lwe-Plugin, cofa u-'Susa ufakelo' ngezantsi.  Kungenjalo cofa u-'Rhoxisa'"
 
 #: poller.php
 #, php-format

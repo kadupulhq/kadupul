@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -127,7 +127,7 @@ msgstr "అగ్రిగేట్‌తో అనుబంధించు"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "రద్దు చేయి"
@@ -137,11 +137,11 @@ msgstr "రద్దు చేయి"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "తుడిచివేయి"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ఫిల్టర్లను క్లియర్ చేయి"
 
@@ -201,7 +201,7 @@ msgstr "అగ్రిగేట్‌ల నుండి కొత్త అగ
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -241,7 +241,7 @@ msgstr "అగ్రిగేట్ నుండి వేరు చేయి"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "వెళ్ళు"
 
@@ -380,13 +380,13 @@ msgstr "తిరిగి వెళ్లు"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "శోధించు"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ఫిల్టర్‌లను సెట్/రిఫ్రెష్ చేయి"
 
@@ -902,7 +902,7 @@ msgid "Location"
 msgstr "స్థానం"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "వర్తించదు (N/A)"
 
@@ -952,7 +952,7 @@ msgstr "టెంప్లేట్‌ను ఎంచుకో"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "స్థితి"
@@ -1053,7 +1053,7 @@ msgstr "%d సెకన్లు"
 msgid "Daily"
 msgstr "రోజువారీ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "నిలిపివేయి"
@@ -1066,7 +1066,7 @@ msgid "Disabled"
 msgstr "నిలిపివేయబడింది"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "ప్రారంభించు"
@@ -1307,11 +1307,11 @@ msgstr "ఈ రంగును ఉపయోగించే గ్రాఫ్‌
 msgid "Unnamed Color"
 msgstr "పేరులేని రంగు"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "సక్రియం"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "అన్నీ"
 
@@ -3207,7 +3207,7 @@ msgstr "ఇన్‌స్టాల్/అప్‌గ్రేడ్ అధి�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ఇన్‌స్టాలేషన్ లేదా అప్‌గ్రేడ్ జరుగుతోంది."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "వెర్షన్"
@@ -3448,7 +3448,6 @@ msgid "Access Points, Controllers"
 msgstr "యాక్సెస్ పాయింట్లు, కంట్రోలర్లు"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "చర్యలు"
 
@@ -12334,7 +12333,7 @@ msgstr "ఫోల్డర్ అనుమతులను ఎలా సెట్
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "కొలేషన్ సరిపోలకపోతే ప్లగ్ఇన్‌ల ద్వారా సృష్టించబడిన ఏవైనా పట్టికలు Kadupul కోర్ పట్టికలతో లింక్ చేయబడిన సమస్యలను కలిగి ఉండవచ్చు. దయచేసి కింది వాటిని అమలు చేయడం ద్వారా మీ డేటాబేస్ 'utf8mb4_unicode_ci' కి మార్చబడిందని నిర్ధారించుకోండి: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "రచయిత"
 
@@ -12659,7 +12658,7 @@ msgstr "సమస్యలు ఎదురైనప్పుడు, Kadupul త�
 msgid "Input Validation Whitelist Protection"
 msgstr "ఇన్‌పుట్ ధృవీకరణ వైట్‌లిస్ట్ రక్షణ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ఇన్‌స్టాల్ చేయి"
 
@@ -12680,7 +12679,7 @@ msgstr "ఇన్‌స్టాలేషన్ ఎంపికలు:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ఇన్‌స్టాలేషన్ %s వద్ద ప్రారంభమైంది, %s వద్ద పూర్తయింది"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ఇన్‌స్టాల్ చేయబడింది"
 
@@ -13571,7 +13570,7 @@ msgstr "ప్లగిన్ INFO తప్పనిసరిగా చెల�
 msgid "Plugin cannot be installed."
 msgstr "ప్లగిన్ ఇన్‌స్టాల్ చేయబడదు."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "ప్లగిన్లు"
 
@@ -14834,187 +14833,14 @@ msgstr "తాత్కాలిక ప్యాకేజీ ఫైల్‌న�
 msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
 msgstr "మీరు ఈ ప్యాకేజీ రచయితను విశ్వసించలేదు. మీరు దిగుమతి చేయాలనుకుంటే, Automatically Trust Author చెక్‌బాక్స్‌ను ఎంచుకోండి"
 
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "ప్లగ్ఇన్ రచయిత ప్లగ్ఇన్‌కు ఇచ్చిన వివరణ."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "అందుబాటులో ఉన్న చర్యలలో 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall' ఉంటాయి."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "సక్రియం/ఇన్‌స్టాల్ చేయబడింది"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "మీరు ఖచ్చితంగా అన్‌ఇన్‌స్టాల్ చేయాలనుకుంటున్నారా?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "కాన్ఫిగరేషన్ కోసం వేచి ఉంది"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "అప్‌గ్రేడ్ కోసం వేచి ఉంది"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "కాన్ఫిగరేషన్ సమస్యలు"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "ప్లగ్ఇన్‌ను నిలిపివేయి"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "ప్లగ్ఇన్‌ను ప్రారంభించు"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "ప్లగ్ఇన్‌ను స్థానికంగా ప్రారంభించు"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "ప్లగ్ఇన్‌ను ఇన్‌స్టాల్ చేయి"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "లోడ్ క్రమం"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "ప్రధాన / రిమోట్ స్థితి"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "ప్లగిన్‌లు కనుగొనబడలేదు"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "అనుకూలంగా లేదు"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "అనుకూలంగా లేదు, %s"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "ఇన్‌స్టాల్ చేయబడలేదు"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "తదుపరి ప్లగిన్ తర్వాత క్రమబద్ధీకరించు"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "మునుపటి ప్లగిన్‌కు ముందు క్రమబద్ధీకరించు"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "ప్లగిన్ వివరణ"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "ప్లగిన్ లోపం"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "ప్లగిన్ నిర్వహణ"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "ప్లగిన్ పేరు"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "ప్లగిన్ డైరెక్టరీలలో ఖాళీలు ఉండకూడదు"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "ప్లగిన్ డైరెక్టరీ '%s' లో setup.php లేదు"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "ప్లగిన్ డైరెక్టరీ లేదు!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "ప్లగిన్ డైరెక్టరీ సరైనది కాదు. '%s' గా ఉండాలి కానీ '%s' గా ఉంది"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "ప్లగిన్ Kadupul కోర్‌లో విలీనం చేయబడింది"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "ప్లగిన్‌లో INFO ఫైల్ లేదు"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "ప్లగిన్ అనుకూలంగా లేదు"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "ప్లగిన్ అనుకూలంగా లేదు (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "అవసరం"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "ఈ ప్లగిన్ రచయిత."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "ప్లగిన్ యొక్క లోడ్ క్రమం. మీరు ముందుగా దాని ద్వారా క్రమబద్ధీకరించి, ఆపై ప్లగిన్‌ను పైకి లేదా క్రిందికి తరలించడం ద్వారా లోడ్ క్రమాన్ని మార్చవచ్చు."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ఈ ప్లగిన్ పేరు. పేరు అది ఉన్న డైరెక్టరీ ద్వారా నియంత్రించబడుతుంది."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "ఈ ప్లగిన్ స్థితి."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "ఈ ప్లగిన్ వెర్షన్."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ఈ ప్లగిన్‌కు ముందుగా కింది ప్లగిన్‌లు ఇన్‌స్టాల్ చేయబడి ఉండాలి."
 
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "ప్లగిన్‌ను ఇన్‌స్టాల్ చేయలేకపోయాము. ముందుగా కింది ప్లగిన్‌లు తప్పనిసరిగా ఇన్‌స్టాల్ చేయబడాలి: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "ప్లగిన్: %s ను ఇన్‌స్టాల్ చేయలేకపోయాము"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "అన్‌ఇన్‌స్టాల్ చేయలేకపోయాము. ఈ ప్లగిన్ వీటి ద్వారా అవసరం: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "అన్‌ఇన్‌స్టాల్"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "ప్లగిన్‌ను అన్‌ఇన్‌స్టాల్ చేయి"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "ఈ ప్లగిన్‌ను అన్‌ఇన్‌స్టాల్ చేయడం వల్ల అన్ని ప్లగిన్ డేటా మరియు సెట్టింగ్‌లు తీసివేయబడతాయి. మీరు నిజంగా ప్లగిన్‌ను అన్‌ఇన్‌స్టాల్ చేయాలనుకుంటే, క్రింద 'Uninstall' పై క్లిక్ చేయండి. లేకపోతే 'Cancel' పై క్లిక్ చేయండి"
 
 #: poller.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malay Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:45-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malay\n"
@@ -77,7 +77,7 @@ msgstr "Klik 'Teruskan' untuk memadam Graf Agregat berikut."
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Batal"
@@ -312,7 +312,7 @@ msgstr "Graf yang Sepadan"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: pollers.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -329,7 +329,7 @@ msgstr "Graf"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: managers.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -344,11 +344,11 @@ msgstr "Sebahagian daripada Agregat"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Pergi"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Tetapkan/Segar Semula Penapis"
 
@@ -357,11 +357,11 @@ msgstr "Tetapkan/Segar Semula Penapis"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kosongkan"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Kosongkan Penapis"
 
@@ -889,7 +889,7 @@ msgstr "SNMP"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
+#: package_import.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
@@ -935,7 +935,7 @@ msgid "Purge Discovered Devices"
 msgstr "Singkirkan Peranti yang Ditemui"
 
 #: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: lib/spikekill.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "T/A"
 
@@ -1006,13 +1006,13 @@ msgstr "Kriteria Pemilihan Peranti"
 msgid "Graph Creation Criteria"
 msgstr "Kriteria Penciptaan Graf"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: data_sources.php include/global_arrays.php managers.php
 #: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Lumpuhkan"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Dayakan"
@@ -1180,7 +1180,7 @@ msgstr "Boleh Ditulis"
 msgid "Exists"
 msgstr "Wujud"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktif"
 
@@ -1216,7 +1216,7 @@ msgstr "Amaran"
 msgid "Profile"
 msgstr "Profil"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Semua"
 
@@ -2883,7 +2883,7 @@ msgstr "Hanya Pentadbir Kadupul dengan keistimewaan Pasang/Naik Taraf boleh log 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Terdapat Pemasangan atau Naik Taraf yang sedang berjalan."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php package_import.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versi"
@@ -4970,7 +4970,6 @@ msgid "(Edit)"
 msgstr "(Sunting)"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -12176,7 +12175,7 @@ msgstr "Sambungan PHP berikut adalah wajib, dan MESTI dipasang sebelum meneruska
 msgid "Required PHP Modules"
 msgstr "Modul PHP Diperlukan"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Dipasang"
 
@@ -12598,7 +12597,7 @@ msgstr "Mengemas kini Templat yang telah anda ubah suai tidak digalakkan.  Naik 
 msgid "Please select the Device Templates that you wish to use after the Install.  If your Operating System is Windows, you need to ensure that you select the 'Windows Device' Template.  If your Operating System is Linux/UNIX, make sure you select the 'Local Linux Machine' Device Template."
 msgstr "Sila pilih Templat Peranti yang ingin anda gunakan selepas Pemasangan.  Jika Sistem Pengendalian anda ialah Windows, anda perlu memastikan anda memilih Templat 'Windows Device'.  Jika Sistem Pengendalian anda ialah Linux/UNIX, pastikan anda memilih Templat Peranti 'Local Linux Machine'."
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php package_import.php
 msgid "Author"
 msgstr "Pengarang"
 
@@ -12699,7 +12698,7 @@ msgstr "Sahkan Turun Taraf"
 msgid "Confirm Installation"
 msgstr "Sahkan Pemasangan"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Pasang"
 
@@ -13225,7 +13224,7 @@ msgstr "Pemalam dalam direktori '%s' tidak mengandungi fungsi versi '%s()'.  Fun
 msgid "The Plugin in the directory '%s' does not include an install function '%s()'.  This function must exist for the plugin to be installed."
 msgstr "Pemalam dalam direktori '%s' tidak mengandungi fungsi pemasangan '%s()'.  Fungsi ini mesti wujud untuk pemalam dipasang."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Pemalam"
 
@@ -14333,182 +14332,9 @@ msgstr "Gantikan Rekod Nilai Dicadangkan Sumber Data dan Templat Graf.  Graf dan
 msgid "Package Import"
 msgstr "Import Pakej"
 
-#: plugins.php
-msgid "Uninstall"
-msgstr "Nyahpasang"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Tidak Serasi"
-
-#: plugins.php utilities.php
+#: utilities.php
 msgid "Not Installed"
 msgstr "Tidak Dipasang"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Menunggu Konfigurasi"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Menunggu Naik Taraf"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Pengurusan Pemalam"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Ralat Pemalam"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktif/Dipasang"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Isu Konfigurasi"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Tindakan yang tersedia termasuk 'Pasang', 'Aktifkan', 'Lumpuhkan', 'Dayakan', 'Nyahpasang'."
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nama Pemalam"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Nama untuk Pemalam ini.  Nama ini dikawal oleh direktori tempat ia berada."
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Penerangan Pemalam"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Penerangan yang diberikan oleh pengarang Pemalam kepada Pemalam tersebut."
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Status Utama / Jauh"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Status Pemalam ini."
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Pengarang Pemalam ini."
-
-#: plugins.php
-msgid "Requires"
-msgstr "Memerlukan"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Pemalam ini memerlukan Pemalam berikut dipasang terlebih dahulu."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versi Pemalam ini."
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Susunan Pemuatan"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Susunan pemuatan Pemalam.  Anda boleh menukar susunan pemuatan dengan mengisih mengikutnya terlebih dahulu, kemudian menggerakkan Pemalam ke atas atau ke bawah."
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Tiada Pemalam Ditemui"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Menyahpasang Pemalam ini akan mengalih keluar semua Data dan Tetapan Pemalam.  Jika anda benar-benar ingin Menyahpasang Pemalam, klik 'Nyahpasang' di bawah.  Jika tidak, klik 'Batal'"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Adakah anda pasti mahu Menyahpasang?"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Tidak Serasi, %s"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Susun Sebelum Pemalam Sebelumnya"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Susun Selepas Pemalam Seterusnya"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Tidak dapat Memasang Pemalam: %s"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Pasang Pemalam"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Tidak dapat Menyahpasang.  Pemalam ini diperlukan oleh: %s"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Nyahpasang Pemalam"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Lumpuhkan Pemalam"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Dayakan Pemalam"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Direktori pemalam tiada!"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Pemalam tidak serasi (Pra-1.x)"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Direktori pemalam tidak boleh mengandungi ruang"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Direktori pemalam tidak betul.  Sepatutnya '%s' tetapi ialah '%s'"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Direktori pemalam '%s' tiada setup.php"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Pemalam tiada fail INFO"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Pemalam disepadukan ke dalam teras Kadupul"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Pemalam tidak serasi"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Dayakan Pemalam Secara Setempat"
 
 #: poller.php
 #, php-format
