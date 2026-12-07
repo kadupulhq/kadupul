@@ -44,3 +44,91 @@ test('a line the exclusion pattern fails on stays hidden', function () {
     expect(clog_line_is_excluded('/(a+)+c$/', str_repeat('a', 30) . 'bc'))->toBeTrue()
         ->and(preg_last_error())->toBe(PREG_BACKTRACK_LIMIT_ERROR);
 });
+
+/*
+ * The shipped clog_view_logfile() for a user who is not a log administrator,
+ * so the exclusion branch runs where it ships. Page chrome, request storage
+ * and the log reader are replaced at their boundary.
+ */
+function clog_exclude_native_view(string $exclude, array $lines): string
+{
+    require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
+    $root = dirname(__DIR__, 4);
+    $program = <<<'PHP'
+$scenario = json_decode($argv[2], true, 512, JSON_THROW_ON_ERROR);
+$config = array('url_path' => '/app/');
+$_REQUEST = array('page' => 1, 'tail_lines' => 50, 'message_type' => -1, 'filename' => 'cacti.log', 'refresh' => 0, 'reverse' => 0, 'matches' => 1, 'rfilter' => '');
+function __($text, ...$arguments) { return $arguments ? vsprintf($text, $arguments) : $text; }
+function __esc($text, ...$arguments) { return htmlspecialchars(__($text, ...$arguments), ENT_QUOTES); }
+function clog_admin() { return false; }
+function read_config_option($name, $force = false) {
+    global $scenario;
+    return array('path_cactilog' => sys_get_temp_dir() . '/cacti.log', 'clog_exclude' => $scenario['exclude'])[$name] ?? '';
+}
+function validate_store_request_vars($filters, $session = '') {}
+function kill_session_var($name) {}
+function set_request_var($name, $value) { $_REQUEST[$name] = $value; }
+function load_current_session_value($name, $session, $default) {}
+function get_request_var($name) { return $_REQUEST[$name] ?? ''; }
+function get_nfilter_request_var($name, $default = '') { return $_REQUEST[$name] ?? $default; }
+function isset_request_var($name) { return isset($_REQUEST[$name]); }
+function html_escape_request_var($name) { return htmlspecialchars((string) get_request_var($name), ENT_QUOTES); }
+function set_page_refresh($refresh) {}
+function general_header() {}
+function bottom_footer() {}
+function html_start_box(...$arguments) {}
+function html_end_box(...$arguments) {}
+function html_nav_bar(...$arguments) { return ''; }
+function api_plugin_is_enabled($plugin) { return false; }
+function api_plugin_hook_function($name, $data = null) { return $data; }
+function cacti_sizeof($value) { return is_countable($value) ? count($value) : 0; }
+function cacti_count($value) { return cacti_sizeof($value); }
+function db_fetch_assoc($sql) { return array(); }
+function html_escape($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
+function validate_is_regex($regex) { return @preg_match($regex, '') !== false; }
+function cacti_log($message, ...$arguments) { $GLOBALS['logged'][] = $message; }
+class CactiSecureHeaders { public static function getNonceAttribute() { return ''; } }
+$log_tail_lines = array(50 => '50 Lines');
+$page_refresh_interval = array(0 => 'Never');
+function tail_file($file, $lines, $type, $filter, &$page, &$total) {
+    global $scenario;
+    $total = count($scenario['lines']);
+    return $scenario['lines'];
+}
+require $argv[1] . '/include/global_constants.php';
+require $argv[1] . '/lib/clog_webapi.php';
+ini_set('pcre.jit', '0');
+/* low enough for the nested quantifier to fail, high enough for the log line parser */
+ini_set('pcre.backtrack_limit', '1000');
+ob_start();
+clog_view_logfile();
+$html = ob_get_clean();
+if (str_contains($html, 'Poller finished')) {
+    $GLOBALS['nativeChildCoverageMarkers'][] = 'clog-exclusion-rendered';
+}
+print $html;
+PHP;
+    $scenario = array('exclude' => $exclude, 'lines' => $lines);
+    $process = proc_open(
+        child_coverage_command(array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-r', $program, $root, json_encode($scenario, JSON_THROW_ON_ERROR)), $coverage_dir, child_coverage_registration(__FILE__, 'clog-exclusion-view', $scenario, array('clog-exclusion-rendered'), array('lib/clog_webapi.php'))),
+        array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
+        $pipes
+    );
+    expect(is_resource($process))->toBeTrue();
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
+    child_coverage_collect($coverage_dir);
+
+    return $output;
+}
+
+test('the log view hides excluded lines and lines the exclusion pattern fails on', function () {
+    $html = clog_exclude_native_view('/(a+)+c$|SNMP community/', array('SNMP community changed', str_repeat('a', 30) . 'bc', 'Poller finished'));
+
+    expect($html)->toContain('Poller finished')
+        ->and($html)->not->toContain('SNMP community')
+        ->and($html)->not->toContain(str_repeat('a', 30));
+});
