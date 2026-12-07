@@ -140,17 +140,23 @@ final readonly class DbalReportStore implements ReportStore
         return $this->database->transactional(function () use ($reportId, $itemId, $up): bool {
             $items = $this->database->fetchAllNumeric('SELECT id, sequence FROM reports_items WHERE report_id = ? ORDER BY sequence, id' . $this->lock(), [$reportId]);
             $ids = array_map(static fn(array $row): int => self::int($row[0]), $items);
+            $sequences = array_combine($ids, array_map(static fn(array $row): int => self::int($row[1]), $items));
             $position = array_search($itemId, $ids, true);
             if ($position === false) {
                 return false;
             }
             $neighbour = $up ? $position - 1 : $position + 1;
             // The first item cannot move up nor the last down; legacy left them in place.
-            if (!isset($items[$neighbour])) {
+            if (!isset($ids[$neighbour])) {
                 return true;
             }
-            $this->database->update('reports_items', ['sequence' => $items[$neighbour][1]], ['id' => $itemId]);
-            $this->database->update('reports_items', ['sequence' => $items[$position][1]], ['id' => $ids[$neighbour]]);
+            [$ids[$position], $ids[$neighbour]] = [$ids[$neighbour], $ids[$position]];
+            // Renumbering from 1 also separates items that legacy left with equal sequences.
+            foreach ($ids as $index => $id) {
+                if ($sequences[$id] !== $index + 1) {
+                    $this->database->update('reports_items', ['sequence' => $index + 1], ['id' => $id]);
+                }
+            }
             return true;
         });
     }
