@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Kokonaiskoko [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaneria ei voitu ladata. Lataa uudelleen ennen uutta yritystä."
 "Unexpected fields were submitted.": "Lähetettiin odottamattomia kenttiä."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner on käytettävissä vain ensisijaisessa keräimessä."

@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Totale omvang [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "De RRD Cleaner kan niet worden geladen. Laad opnieuw voordat u het opnieuw probeert."
 "Unexpected fields were submitted.": "Er zijn onverwachte velden verzonden."
+"The RRD Cleaner is available on the primary collector only.": "De RRD Cleaner is alleen beschikbaar op de primaire collector."

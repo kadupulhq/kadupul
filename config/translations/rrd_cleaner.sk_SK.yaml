@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Celková veľkosť [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaner sa nepodarilo načítať. Pred ďalším pokusom stránku znova načítajte."
 "Unexpected fields were submitted.": "Boli odoslané neočakávané polia."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner je dostupný iba na primárnom kolektore."

@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Jimillar Girma [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Ba a iya loda RRD Cleaner ba. Sake loda kafin ka sake gwadawa."
 "Unexpected fields were submitted.": "An gabatar da filayen da ba a zata ba."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner yana samuwa ne kawai a kan babban mai tattarawa."

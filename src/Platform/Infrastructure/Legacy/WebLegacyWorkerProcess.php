@@ -11,6 +11,7 @@ namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Doctrine\DBAL\Connection;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
@@ -18,6 +19,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * PHP_BINARY names the server, so the worker runs under the configured CLI
  * interpreter (path_php_binary), as the other web-started workers do.
  */
+#[AsAlias('kadupul.web_legacy_worker')]
 final readonly class WebLegacyWorkerProcess implements LegacyWorkerRunner
 {
     public function __construct(

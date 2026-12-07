@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Dimensiune totală [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaner nu a putut fi încărcat. Reîncărcați înainte de a reîncerca."
 "Unexpected fields were submitted.": "Au fost trimise câmpuri neașteptate."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner este disponibil doar pe colectorul principal."

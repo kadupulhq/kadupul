@@ -68,3 +68,4 @@
 "Total Size [MB]:": "总大小[MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "无法加载 RRD 清理器。重试前请重新加载。"
 "Unexpected fields were submitted.": "提交了意外的字段。"
+"The RRD Cleaner is available on the primary collector only.": "RRD 清理器仅在主收集器上可用。"

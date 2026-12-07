@@ -68,3 +68,4 @@
 "Total Size [MB]:": "حجم کل [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "بارگیری پاک‌کننده RRD ممکن نشد. پیش از تلاش دوباره، صفحه را دوباره بارگیری کنید."
 "Unexpected fields were submitted.": "فیلدهای غیرمنتظره‌ای ارسال شدند."
+"The RRD Cleaner is available on the primary collector only.": "پاک‌کننده RRD فقط روی گردآورنده اصلی در دسترس است."

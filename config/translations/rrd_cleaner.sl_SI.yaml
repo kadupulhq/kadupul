@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Skupna velikost [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleanerja ni bilo mogoče naložiti. Pred ponovnim poskusom znova naložite."
 "Unexpected fields were submitted.": "Poslana so bila nepričakovana polja."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner je na voljo samo na primarnem zbiralniku."

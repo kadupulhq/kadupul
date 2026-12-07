@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Teljes méret [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Az RRD Cleaner nem tölthető be. Töltse újra, mielőtt újra próbálkozna."
 "Unexpected fields were submitted.": "Váratlan mezőket küldtek be."
+"The RRD Cleaner is available on the primary collector only.": "Az RRD Cleaner csak az elsődleges gyűjtőn érhető el."

@@ -68,3 +68,4 @@
 "Total Size [MB]:": "총 크기 [MB] :"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD 클리너를 불러올 수 없습니다. 다시 시도하기 전에 새로 고치십시오."
 "Unexpected fields were submitted.": "예기치 않은 필드가 제출되었습니다."
+"The RRD Cleaner is available on the primary collector only.": "RRD 클리너는 기본 수집기에서만 사용할 수 있습니다."

@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Isamba Sosayizi [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Ayikwazanga ukulayisha i-RRD Cleaner. Layisha kabusha ngaphambi kokuzama futhi."
 "Unexpected fields were submitted.": "Kuthunyelwe izinkambu ezingalindelekile."
+"The RRD Cleaner is available on the primary collector only.": "I-RRD Cleaner itholakala kuphela kumqoqi oyinhloko."

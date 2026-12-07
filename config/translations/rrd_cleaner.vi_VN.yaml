@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Tổng kích thước [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Không thể tải RRD Cleaner. Hãy tải lại trước khi thử lại."
 "Unexpected fields were submitted.": "Đã gửi các trường không mong muốn."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner chỉ khả dụng trên bộ thu thập chính."

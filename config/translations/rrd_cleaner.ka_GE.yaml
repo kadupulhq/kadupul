@@ -68,3 +68,4 @@
 "Total Size [MB]:": "მთლიანი ზომა [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaner-ის ჩატვირთვა ვერ მოხერხდა. ხელახლა ცდამდე გადატვირთეთ."
 "Unexpected fields were submitted.": "გაიგზავნა მოულოდნელი ველები."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner ხელმისაწვდომია მხოლოდ მთავარ კოლექტორზე."

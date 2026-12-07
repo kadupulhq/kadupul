@@ -68,3 +68,4 @@
 "Total Size [MB]:": "மொத்த அளவு [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD கிளீனரை ஏற்ற முடியவில்லை. மீண்டும் முயலும் முன் மீண்டும் ஏற்றவும்."
 "Unexpected fields were submitted.": "எதிர்பாராத புலங்கள் சமர்ப்பிக்கப்பட்டன."
+"The RRD Cleaner is available on the primary collector only.": "RRD கிளீனர் முதன்மை சேகரிப்பாளரில் மட்டுமே கிடைக்கும்."

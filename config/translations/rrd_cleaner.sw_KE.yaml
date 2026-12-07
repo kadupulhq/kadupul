@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Ukubwa wa Jumla [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Imeshindwa kupakia RRD Cleaner. Pakia upya kabla ya kujaribu tena."
 "Unexpected fields were submitted.": "Sehemu zisizotarajiwa ziliwasilishwa."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner inapatikana kwenye mkusanyaji mkuu pekee."

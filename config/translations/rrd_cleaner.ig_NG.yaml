@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Ngụkọta Nha [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Enweghị ike ibunye RRD Cleaner. Bugharịa tupu ịnwaa ọzọ."
 "Unexpected fields were submitted.": "E nyefere ogige ndị a na-atụghị anya ha."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner dị naanị na onye nchịkọta bụ isi."

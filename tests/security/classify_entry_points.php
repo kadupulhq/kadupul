@@ -2417,7 +2417,7 @@ const VOTER_ROUTES = [
 ];
 
 const VOTER_ROUTE_SOURCES = [
-    'src/Platform/Infrastructure/Symfony/RrdCleanerGate.php' => 'd773a1b2db1250d673375e883b17a299eb25e59109c9e768c726fad1f6764f55',
+    'src/Platform/Infrastructure/Symfony/RrdCleanerGate.php' => '637628b586ba29d0abf1ff8f0b1f1f9962b07766dc780306804bb614423f480f',
     'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php' => '07e97d08893407cac34143420c775d2dfe2b81bcc204413e6aa8ccd8d0b1e162',
     'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php' => 'edd9db011b309675505cd531ddeee2fc93d2a92c2cb08414a10b5cdc87651069',
     'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php' => 'd542324e923b01fc0604c41b584906e2cffdb8e1cab652a73973aa96fba66d0a',

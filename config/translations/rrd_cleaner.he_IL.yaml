@@ -68,3 +68,4 @@
 "Total Size [MB]:": "סה\"כ גודל [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "לא ניתן לטעון את מנקה ה-RRD. טענו מחדש לפני ניסיון חוזר."
 "Unexpected fields were submitted.": "נשלחו שדות בלתי צפויים."
+"The RRD Cleaner is available on the primary collector only.": "מנקה ה-RRD זמין רק באוסף הראשי."

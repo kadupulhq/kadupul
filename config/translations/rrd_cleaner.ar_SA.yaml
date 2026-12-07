@@ -68,3 +68,4 @@
 "Total Size [MB]:": "الحجم الإجمالي [ميغابايت]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "تعذر تحميل منظف RRD. أعد التحميل قبل إعادة المحاولة."
 "Unexpected fields were submitted.": "تم إرسال حقول غير متوقعة."
+"The RRD Cleaner is available on the primary collector only.": "منظف RRD متاح على المجمّع الرئيسي فقط."

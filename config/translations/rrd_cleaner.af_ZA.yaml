@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Totale grootte [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Kan nie die RRD-skoonmaker laai nie. Herlaai voordat u weer probeer."
 "Unexpected fields were submitted.": "Onverwagte velde is ingedien."
+"The RRD Cleaner is available on the primary collector only.": "Die RRD-skoonmaker is slegs op die primêre versamelaar beskikbaar."

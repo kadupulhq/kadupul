@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Total Ukuran [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaner tidak dapat dimuat. Muat ulang sebelum mencoba lagi."
 "Unexpected fields were submitted.": "Kolom yang tidak terduga dikirimkan."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner hanya tersedia di kolektor utama."

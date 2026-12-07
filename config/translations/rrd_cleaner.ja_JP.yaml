@@ -68,3 +68,4 @@
 "Total Size [MB]:": "合計サイズ[MB]："
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD クリーナーを読み込めませんでした。再試行する前に再読み込みしてください。"
 "Unexpected fields were submitted.": "予期しないフィールドが送信されました。"
+"The RRD Cleaner is available on the primary collector only.": "RRD クリーナーはプライマリ コレクターでのみ使用できます。"

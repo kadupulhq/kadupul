@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Toplam Boyut [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD Cleaner yüklenemedi. Yeniden denemeden önce yeniden yükleyin."
 "Unexpected fields were submitted.": "Beklenmeyen alanlar gönderildi."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner yalnızca birincil toplayıcıda kullanılabilir."

@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Habe manontolo [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Tsy afaka nampiditra ny RRD Cleaner. Avereno ampidirina alohan'ny hanandramana indray."
 "Unexpected fields were submitted.": "Nisy saha tsy nampoizina nalefa."
+"The RRD Cleaner is available on the primary collector only.": "Tsy misy afa-tsy amin'ny mpanangona voalohany ny RRD Cleaner."

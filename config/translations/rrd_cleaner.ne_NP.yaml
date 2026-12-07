@@ -68,3 +68,4 @@
 "Total Size [MB]:": "कुल आकार [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD क्लिनर लोड गर्न सकिएन। फेरि प्रयास गर्नुअघि पुनः लोड गर्नुहोस्।"
 "Unexpected fields were submitted.": "अप्रत्याशित फिल्डहरू पेस गरिए।"
+"The RRD Cleaner is available on the primary collector only.": "RRD क्लिनर प्राथमिक कलेक्टरमा मात्र उपलब्ध छ।"

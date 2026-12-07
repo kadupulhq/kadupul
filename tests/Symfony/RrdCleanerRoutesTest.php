@@ -115,9 +115,11 @@ final class RrdCleanerRoutesTest extends TestCase
         });
         $container->set(RrdCleanerPreferences::class, $this->preferences);
         $configuration = $this->createMock(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['collector_id' => 1]);
+        $configuration->method('values')->willReturnCallback(fn(): array => ['collector_id' => $this->collector]);
         $container->set(LegacyConfiguration::class, $configuration);
     }
+
+    private int $collector = 1;
 
     protected function tearDown(): void
     {
@@ -144,6 +146,22 @@ final class RrdCleanerRoutesTest extends TestCase
         self::assertSame(200, $this->get('/utilities/rrd-cleaner')->getStatusCode());
         self::assertCount(1, $this->listed);
         self::assertSame([], $this->writes);
+    }
+
+    public function testARemoteCollectorRefusesEveryRouteAfterAdmission(): void
+    {
+        $this->collector = 2;
+        $this->actor = new Actor(42, 'operator');
+        $this->realms = [8, 15];
+        foreach (['/utilities/rrd-cleaner', '/utilities/rrd-cleaner/actions/delete?ids[]=7', '/utilities/rrd-cleaner/rescan', '/utilities/rrd-cleaner/legacy?action=remall&raction=1'] as $path) {
+            $response = $this->get($path);
+            self::assertSame([409, 'The RRD Cleaner is available on the primary collector only.'], [$response->getStatusCode(), $response->getContent()], $path);
+        }
+        self::assertSame(409, $this->post('/utilities/rrd-cleaner/rescan', ['selection' => 'rescan', '_token' => 'csrf-token'])->getStatusCode());
+        self::assertSame([[], []], [$this->listed, $this->writes]);
+        // Admission still comes first: an anonymous request is refused as anywhere else.
+        $this->actor = null;
+        self::assertSame(401, $this->get('/utilities/rrd-cleaner')->getStatusCode());
     }
 
     public function testListEscapesStoredNamesAndKeepsTheFilters(): void

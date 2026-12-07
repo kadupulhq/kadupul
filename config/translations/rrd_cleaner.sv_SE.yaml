@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Total storlek [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Det gick inte att läsa in RRD Cleaner. Läs in igen innan du försöker igen."
 "Unexpected fields were submitted.": "Oväntade fält skickades in."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner är endast tillgänglig på den primära insamlaren."

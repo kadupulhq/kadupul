@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Συνολικό μέγεθος [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Δεν ήταν δυνατή η φόρτωση του RRD Cleaner. Φορτώστε ξανά πριν δοκιμάσετε πάλι."
 "Unexpected fields were submitted.": "Υποβλήθηκαν απροσδόκητα πεδία."
+"The RRD Cleaner is available on the primary collector only.": "Το RRD Cleaner είναι διαθέσιμο μόνο στον κύριο συλλέκτη."

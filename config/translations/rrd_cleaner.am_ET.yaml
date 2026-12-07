@@ -68,3 +68,4 @@
 "Total Size [MB]:": "ጠቅላላ መጠን [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "የRRD ማጽጃውን መጫን አልተቻለም። እንደገና ከመሞከርዎ በፊት ዳግም ይጫኑ።"
 "Unexpected fields were submitted.": "ያልተጠበቁ መስኮች ገብተዋል።"
+"The RRD Cleaner is available on the primary collector only.": "የRRD ማጽጃው በዋናው ሰብሳቢ ላይ ብቻ ይገኛል።"

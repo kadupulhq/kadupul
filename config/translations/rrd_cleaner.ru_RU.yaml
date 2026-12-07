@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Общий размер [МБ]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Не удалось загрузить RRD Cleaner. Перезагрузите страницу перед повторной попыткой."
 "Unexpected fields were submitted.": "Отправлены неожиданные поля."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner доступен только на основном сборщике."

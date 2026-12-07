@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Mida total [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "No s'ha pogut carregar el netejador RRD. Recarregueu abans de tornar-ho a provar."
 "Unexpected fields were submitted.": "S'han enviat camps inesperats."
+"The RRD Cleaner is available on the primary collector only.": "El netejador RRD només està disponible al col·lector principal."

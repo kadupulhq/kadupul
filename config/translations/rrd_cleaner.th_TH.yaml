@@ -68,3 +68,4 @@
 "Total Size [MB]:": "ขนาดรวม [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "ไม่สามารถโหลด RRD Cleaner ได้ โหลดซ้ำก่อนลองอีกครั้ง"
 "Unexpected fields were submitted.": "มีการส่งฟิลด์ที่ไม่คาดคิดเข้ามา"
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner ใช้ได้บนตัวรวบรวมหลักเท่านั้น"

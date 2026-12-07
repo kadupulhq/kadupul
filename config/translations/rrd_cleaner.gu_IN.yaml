@@ -68,3 +68,4 @@
 "Total Size [MB]:": "કુલ કદ [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD ક્લીનર લોડ કરી શકાયું નથી. ફરી પ્રયાસ કરતા પહેલાં ફરીથી લોડ કરો."
 "Unexpected fields were submitted.": "અનપેક્ષિત ફીલ્ડ્સ સબમિટ કરવામાં આવ્યા."
+"The RRD Cleaner is available on the primary collector only.": "RRD ક્લીનર ફક્ત મુખ્ય કલેક્ટર પર ઉપલબ્ધ છે."

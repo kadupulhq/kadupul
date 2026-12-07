@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Tamaño Total [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "No se pudo cargar el limpiador RRD. Recargue antes de volver a intentarlo."
 "Unexpected fields were submitted.": "Se enviaron campos inesperados."
+"The RRD Cleaner is available on the primary collector only.": "El limpiador RRD solo está disponible en el recolector principal."

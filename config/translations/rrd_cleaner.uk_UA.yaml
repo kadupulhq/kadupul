@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Загальний розмір [МБ]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Не вдалося завантажити RRD Cleaner. Перезавантажте перед повторною спробою."
 "Unexpected fields were submitted.": "Надіслано неочікувані поля."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner доступний лише на основному збирачі."

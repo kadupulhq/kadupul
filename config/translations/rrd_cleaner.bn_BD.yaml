@@ -68,3 +68,4 @@
 "Total Size [MB]:": "মোট আকার [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "RRD ক্লিনার লোড করা যায়নি। আবার চেষ্টা করার আগে পুনরায় লোড করুন।"
 "Unexpected fields were submitted.": "অপ্রত্যাশিত ফিল্ড জমা দেওয়া হয়েছে।"
+"The RRD Cleaner is available on the primary collector only.": "RRD ক্লিনার শুধু প্রধান কালেক্টরে উপলব্ধ।"

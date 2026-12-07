@@ -68,3 +68,4 @@
 "Total Size [MB]:": "Bendras dydis [MB]:"
 "Unable to load the RRD Cleaner. Reload before retrying.": "Nepavyko įkelti RRD Cleaner. Prieš bandydami dar kartą, įkelkite iš naujo."
 "Unexpected fields were submitted.": "Pateikti netikėti laukai."
+"The RRD Cleaner is available on the primary collector only.": "RRD Cleaner pasiekiamas tik pagrindiniame rinktuve."

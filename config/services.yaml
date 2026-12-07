@@ -109,9 +109,6 @@ services:
     Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess: ~
     Kadupul\Platform\Contract\LegacyWorkerRunner:
         alias: Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess
-    # Workers started from a web request run under the configured CLI interpreter.
-    kadupul.web_legacy_worker:
-        alias: Kadupul\Platform\Infrastructure\Legacy\WebLegacyWorkerProcess
     Kadupul\Platform\Application\Port\Clock:
         alias: Kadupul\Platform\Infrastructure\Symfony\SystemClock
     Kadupul\Platform\Application\Command\AnalyzeDatabase: ~
