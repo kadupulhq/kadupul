@@ -85,6 +85,20 @@ final class UtilityViewNativeCoverageTest extends TestCase
         }
     }
 
+    public function testPageLinksCarryTheSearchTextAsOneQueryValue(): void
+    {
+        $state = $this->render(array('view' => 'user', 'request' => array('filter' => 'Alpha & ', 'rows' => 1)));
+        $document = new DOMDocument();
+        self::assertTrue($document->loadHTML($state['html'], LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET));
+        $links = (new DOMXPath($document))->query('//a[@data-url]');
+        self::assertGreaterThan(0, $links->length);
+        foreach ($links as $link) {
+            parse_str((string) parse_url($link->getAttribute('data-url'), PHP_URL_QUERY), $query);
+            self::assertSame('Alpha & ', $query['filter']);
+            self::assertSame('view_user_log', $query['action']);
+        }
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('sameNameRealmCases')]
     public function testNativeUserLogJoinsTheRecordedAccountAcrossSameNameRealms(array $request, array $names, array $dates, int $total): void
     {

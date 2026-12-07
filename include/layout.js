@@ -763,7 +763,7 @@ function handleTableNav() {
 						applySkin();
 					});
 				} else {
-					document.location = data_url + url_add;
+					document.location = safeLocation(data_url + url_add);
 				}
 			}
 		});
