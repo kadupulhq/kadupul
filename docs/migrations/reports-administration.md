@@ -25,7 +25,7 @@ Each action begins with `ReportGate::admit()`. It requires an authenticated acto
 
 ## Verification
 
-- `ReportRoutesTest` (14 cases) runs the kernel, firewall and voters with the real `DbalReportStore` on SQLite. It covers 401/403/404, ownership on both scopes, take-ownership without realm 21, CSRF, invalid input, stale revisions, item id and branch checks, Items-tab masking, field and duplicate-name limits, the bulk ownership budget, send outcomes, preview headers, legacy redirects, `/cacti/` and French.
+- `ReportRoutesTest` (15 cases) runs the kernel, firewall and voters with the real `DbalReportStore` on SQLite. It covers 401/403/404, ownership on both scopes, take-ownership without realm 21, CSRF, invalid input, stale revisions, item id and branch checks, Items-tab masking, field and duplicate-name limits, the bulk ownership budget, send outcomes, preview headers, legacy redirects, `/cacti/`, French, and an item save through the real engine under the worker method contract.
 - `ReportStoreTest` and `ReportStoreNativeTest` (MariaDB 11.8, strict mode) cover revisions, item scoping, renumbering and the bulk operations.
 - `ReportWorkerNativeTest` runs the unchanged workers with the real `include/global.php` and `include/auth.php` against `cacti.sql` and a real session. It uses a sendmail stand-in that keeps or refuses mail. It also covers send, preview, events, choices, checks and Items-tab masking under a deny-by-default device policy, and the realm refusal.
 - `ReportCollectorTest` uses the real `InstallationConfiguration`.
