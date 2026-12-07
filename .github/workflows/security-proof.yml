@@ -245,14 +245,16 @@ jobs:
             fi
           }
           python() { mise exec python@3.12.12 -- python "$@"; }
+          php() { "$PHP" "$@"; }
           ratchet tests/security/check_sql_baseline.py python \
             --parameters "$RUNNER_TEMP/phpstan-parameters.json" --php "$PHP"
           ratchet tests/security/raw_output_inventory.py python --check
+          ratchet tests/security/route_authorization_inventory.php php --check
 
       - name: Check the guardrail checkers
         run: |
           set -euo pipefail
-          for test in test_check_sql_baseline test_raw_output_inventory; do
+          for test in test_check_sql_baseline test_raw_output_inventory test_route_authorization_inventory; do
             mise exec python@3.12.12 -- python "tests/security/$test.py"
           done
 
