@@ -36,9 +36,9 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        // /session retains console admission; only About may restore a Basic
-        // or remembered login. Both adapters recheck the native credential.
-        $actor = $request->attributes->get('_route') === 'session'
+        // Console routes keep console admission; only account routes may restore
+        // a Basic or remembered login. Both adapters recheck the native credential.
+        $actor = in_array($request->attributes->get('_route'), NativeSessionRoutes::CONSOLE, true)
             ? ($this->currentActor)()
             : $this->access->authenticatedActor();
         if ($actor === null) {
