@@ -64,7 +64,8 @@ if (item) {
     const tree = document.getElementById('report_item_tree_id');
     if (tree) {
         tree.addEventListener('change', () => {
-            const target = new URL(item.dataset.reload, window.location.origin);
+            // The current address keeps the front controller and any installation prefix.
+            const target = new URL(window.location.href);
             target.searchParams.set('tree_id', tree.value);
             window.location.assign(target);
         });

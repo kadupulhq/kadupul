@@ -12,11 +12,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% set tab = 'items' %}
 {% include 'reporting/_tabs.html.twig' %}
 {% if saved %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
-{# The pickers search with the options route; the reload URL keeps the item and swaps the tree. #}
+{# The pickers search with the options route. #}
 {{ form_start(form, {attr: {
     id: 'report-item',
     'data-options': path('reporting_report_options', {scope: scope.value, kind: 'hosts'}),
-    'data-reload': app.request.pathInfo,
     'data-css': css ? '1' : '0'
 }}) }}
 {{ form_errors(form) }}
