@@ -56,6 +56,14 @@
     "symfony": "app.php/permission-denied"
   },
   {
+    "legacy": "reports_admin.php",
+    "symfony": "app.php/reports/admin/legacy"
+  },
+  {
+    "legacy": "reports_user.php",
+    "symfony": "app.php/reports/user/legacy"
+  },
+  {
     "legacy": "rrdcheck.php",
     "symfony": "app.php/utilities/rrd-check/legacy"
   },

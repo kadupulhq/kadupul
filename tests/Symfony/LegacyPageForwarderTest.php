@@ -56,6 +56,8 @@ final class LegacyPageForwarderTest extends TestCase
             ['graph_templates_inputs.php', '/graphing/graph-templates/inputs/legacy'],
             ['host.php', '/inventory/devices/legacy'],
             ['links.php', '/links/legacy'],
+            ['reports_admin.php', '/reports/admin/legacy'],
+            ['reports_user.php', '/reports/user/legacy'],
             ['sites.php', '/inventory/sites/legacy'],
             ['vdef.php', '/graph-definitions/vdefs/legacy'],
         ];
