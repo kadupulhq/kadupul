@@ -622,9 +622,9 @@ function import_display_package_data($templates, $files, $package_name, $xmlfile
 							$url = 'package_import.php' .
 								'?action=diff' .
 								'&package_location=0' .
-								'&package_file=' . $file_package_file .
-								'&package_name=' . $file_package_name .
-								'&filename=' . $pfile;
+								'&package_file=' . rawurlencode($file_package_file) .
+								'&package_name=' . rawurlencode($file_package_name) .
+								'&filename=' . rawurlencode($pfile);
 
 							$nstatus .= ($nstatus != '' ? ', ':'') .
 								"<a class='diffme linkEditMain' href='" . html_escape($url) . "'>" . __('Differences') . '</a>';
@@ -781,7 +781,7 @@ function import_display_package_data($templates, $files, $package_name, $xmlfile
 			$.get(url, function(data) {
 				$('#dialog').html(data);
 				var package_name = getURLVariable(url, 'package_name');
-				var filename     = getURLVariable(url, 'filename');
+				var filename     = decodeURIComponent(getURLVariable(url, 'filename'));
 
 				$('#dialog').dialog({
 					title: '<?php print __('File Differences for: ');?>' + filename,
