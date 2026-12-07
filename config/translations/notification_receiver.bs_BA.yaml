@@ -1,60 +1,110 @@
 # SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-'A notification receiver field exceeds its maximum length.': 'Polje primaoca obavještenja premašuje svoju maksimalnu dužinu.'
-'Access denied.': 'Pristup odbijen.'
-'Add SNMP Notification Receiver': 'Dodaj primaoca SNMP obavještenja'
-'Back to SNMP Notification Receivers': 'Nazad na primaoce SNMP obavještenja'
-'Choose Replace credentials before entering new credentials.': 'Odaberite Zamijeni vjerodajnice prije unosa novih vjerodajnica.'
-'Confirm SNMP Auth Password (v3)': 'Potvrdi SNMP lozinku za autentifikaciju (v3)'
-'Confirm SNMP Privacy Passphrase (v3)': 'Potvrdi SNMP lozinku za privatnost (v3)'
-Credentials: Vjerodajnice
-Description: Opis
-'Disable SNMP Notification Receiver': 'Onemogući primaoca SNMP obavještenja'
-'Edit SNMP Notification Receiver': 'Uredi primaoca SNMP obavještenja'
-'Enter a description and a hostname.': 'Unesite opis i naziv hosta.'
-'Enter a whole number.': 'Unesite cijeli broj.'
-'Enter the credentials for a new notification receiver.': 'Unesite akreditive za novog primaoca obavještenja.'
-General: Općenito
-Hostname: 'Naziv hosta'
-Logs: Zapisnici
-'Maximum Log Size': 'Maksimalna veličina zapisnika'
-Notes: Bilješke
-'Notes must be valid text of at most 65535 bytes.': 'Bilješke moraju biti važeći tekst od najviše 65535 bajtova.'
-'Notification receiver fields must contain valid single-line text.': 'Polja primaoca obavještenja moraju sadržavati ispravan tekst u jednom redu.'
-'Notification receiver not found.': 'Primalac obavještenja nije pronađen.'
-'Notification receiver saved.': 'Primalac obavještenja je sačuvan.'
-Notifications: Obavijesti
-'Receiver sections': 'Odjeljci primaoca'
-'Replace credentials': 'Zamijeni vjerodajnice'
-'Replace stored credentials that contain control characters.': 'Zamijenite pohranjene akreditive koji sadrže kontrolne znakove.'
-'SNMP Auth Password (v3)': 'SNMP lozinka za autentifikaciju (v3)'
-'SNMP Auth Protocol (v3)': 'SNMP protokol autentifikacije (v3)'
-'SNMP Community': 'SNMP community'
-'SNMP Engine ID (v3)': 'SNMP ID engine-a (v3)'
-'SNMP Message Type': 'SNMP vrsta poruke'
-'SNMP Notification Receiver [edit: %name%]': 'Primalac SNMP obavještenja [uređivanje: %name%]'
-'SNMP Notification Receiver [new]': 'Primalac SNMP obavještenja [novo]'
-'SNMP Port': 'SNMP port'
-'SNMP Privacy Passphrase (v3)': 'SNMP lozinka za privatnost (v3)'
-'SNMP Privacy Protocol (v3)': 'SNMP protokol privatnosti (v3)'
-'SNMP Username (v3)': 'SNMP korisničko ime (v3)'
-'SNMP Version': 'SNMP verzija'
-'SNMPv3 authentication and privacy passphrases require at least 8 bytes.': 'SNMPv3 lozinke za autentifikaciju i privatnost zahtijevaju najmanje 8 bajtova.'
-'SNMPv3 privacy also requires authentication.': 'SNMPv3 privatnost zahtijeva i autentifikaciju.'
-'SNMPv3 requires a username and an engine ID.': 'SNMPv3 zahtijeva korisničko ime i ID engine-a.'
-Save: Sačuvaj
-'Save outcome is uncertain. Reload before retrying.': 'Ishod čuvanja je neizvjestan. Ponovo učitajte prije ponovnog pokušaja.'
-'Select a supported notification receiver setting.': 'Odaberite podržanu postavku primaoca obavještenja.'
-'Select supported notification receiver settings.': 'Odaberite podržane postavke primaoca obavještenja.'
-'Set an SNMPv3 authentication or privacy protocol together with its passphrase.': 'Postavite SNMPv3 protokol autentifikacije ili privatnosti zajedno s njegovom lozinkom.'
-'Stored credentials are never displayed. Replacing them sets all four credential fields; leaving SNMP version 3 clears its username and passphrases.': 'Pohranjeni akreditivi se nikada ne prikazuju. Njihova zamjena postavlja sva četiri polja akreditiva; napuštanje SNMP verzije 3 briše njeno korisničko ime i pristupne fraze.'
-'Submit every notification receiver field.': 'Pošaljite svako polje primaoca obavještenja.'
-'The notification receiver changed since you opened this form. Reload before saving.': 'Primalac obavještenja se promijenio otkako ste otvorili ovaj obrazac. Ponovo učitajte prije čuvanja.'
-'The passphrases do not match.': 'Lozinke se ne podudaraju.'
-'Unable to load the notification receiver. Reload before retrying.': 'Nije moguće učitati primaoca obavještenja. Ponovo učitajte prije ponovnog pokušaja.'
-'Unexpected fields were submitted.': 'Poslana su neočekivana polja.'
-'Use stored credentials': 'Koristi pohranjene akreditive'
-'Version 1': 'Verzija 1'
-'Version 2': 'Verzija 2'
-'Version 3': 'Verzija 3'
+"A notification receiver field exceeds its maximum length.": "Polje primaoca obavještenja premašuje svoju maksimalnu dužinu."
+"Access denied.": "Pristup odbijen."
+"Add SNMP Notification Receiver": "Dodaj primaoca SNMP obavještenja"
+"Any": "Bilo koji"
+"Back to SNMP Notification Receivers": "Nazad na primaoce SNMP obavještenja"
+"Cancel": "Otkaži"
+"Choose Replace credentials before entering new credentials.": "Odaberite Zamijeni vjerodajnice prije unosa novih vjerodajnica."
+"Clear": "Očisti"
+"Click 'Continue' to delete the following Notification Receivers": "Kliknite 'Nastavi' da biste obrisali sljedeće primaoce obavještenja"
+"Click 'Continue' to disable forwarding the following Notification Objects to this Notification Receiver.": "Kliknite 'Nastavi' da biste onemogućili prosljeđivanje sljedećih objekata obavještenja ovom primaocu obavještenja."
+"Click 'Continue' to disable the following Notification Receivers": "Kliknite 'Nastavi' da biste onemogućili sljedeće primaoce obavještenja"
+"Click 'Continue' to enable the following Notification Receivers": "Kliknite 'Nastavi' da biste omogućili sljedeće primaoce obavještenja"
+"Click 'Continue' to forward the following Notification Objects to this Notification Receiver.": "Kliknite 'Nastavi' da biste proslijedili sljedeće objekte obavještenja ovom primaocu obavještenja."
+"Confirm SNMP Auth Password (v3)": "Potvrdi SNMP lozinku za autentifikaciju (v3)"
+"Confirm SNMP Privacy Passphrase (v3)": "Potvrdi SNMP lozinku za privatnost (v3)"
+"Continue": "Nastavi"
+"Credentials": "Vjerodajnice"
+"Default (%count%)": "Podrazumijevano (%count%)"
+"Delete": "Izbriši"
+"Description": "Opis"
+"Disable": "Onemogući"
+"Disable SNMP Notification Receiver": "Onemogući primaoca SNMP obavještenja"
+"Disabled": "Onemogućeno"
+"Edit SNMP Notification Receiver": "Uredi primaoca SNMP obavještenja"
+"Enable": "Omogući"
+"Enabled": "Omogućeno"
+"Enter a description and a hostname.": "Unesite opis i naziv hosta."
+"Enter a whole number.": "Unesite cijeli broj."
+"Enter the credentials for a new notification receiver.": "Unesite akreditive za novog primaoca obavještenja."
+"Filters": "Filtri"
+"General": "Općenito"
+"Go": "Idi"
+"Hostname": "Naziv hosta"
+"Invalid list filters.": "Neispravni filteri spiska."
+"Invalid notification receiver selection.": "Nevažeći odabir primalaca obavještenja."
+"Invalid notification selection.": "Nevažeći odabir obavještenja."
+"Kind": "Vrsta"
+"List pages": "Stranice spiska"
+"Logs": "Zapisnici"
+"MIB": "MIB"
+"Max-Access": "Maks. pristup"
+"Maximum Log Size": "Maksimalna veličina zapisnika"
+"Monitored": "Nadzirano"
+"Name": "Naziv"
+"Next": "Sljedeće"
+"No SNMP Notification Log Entries": "Nema unosa u zapisniku SNMP obavijesti"
+"No SNMP Notifications": "Nema SNMP obavijesti"
+"Notes": "Bilješke"
+"Notes must be valid text of at most 65535 bytes.": "Bilješke moraju biti važeći tekst od najviše 65535 bajtova."
+"Notification": "Obavijest"
+"Notification receiver fields must contain valid single-line text.": "Polja primaoca obavještenja moraju sadržavati ispravan tekst u jednom redu."
+"Notification receiver not found.": "Primalac obavještenja nije pronađen."
+"Notification receiver saved.": "Primalac obavještenja je sačuvan."
+"Notifications": "Obavijesti"
+"OID": "OID"
+"One or more selected notification receivers changed since you opened this page. Reload before retrying.": "Jedan ili više odabranih primalaca obavještenja promijenilo se otkako ste otvorili ovu stranicu. Ponovo učitajte prije novog pokušaja."
+"One or more selected notification receivers no longer exist.": "Jedan ili više odabranih primalaca obavještenja više ne postoji."
+"One or more selected notifications no longer exist.": "Jedno ili više odabranih obavještenja više ne postoji."
+"Page %page%": "Stranica %page%"
+"Previous": "Prethodno"
+"Purge": "Očisti zapise"
+"Purge Notification Log": "Očisti zapisnik obavijesti"
+"Receiver sections": "Odjeljci primaoca"
+"Replace credentials": "Zamijeni vjerodajnice"
+"Replace stored credentials that contain control characters.": "Zamijenite pohranjene akreditive koji sadrže kontrolne znakove."
+"Rows": "Redovi"
+"SNMP Auth Password (v3)": "SNMP lozinka za autentifikaciju (v3)"
+"SNMP Auth Protocol (v3)": "SNMP protokol autentifikacije (v3)"
+"SNMP Community": "SNMP community"
+"SNMP Engine ID (v3)": "SNMP ID engine-a (v3)"
+"SNMP Message Type": "SNMP vrsta poruke"
+"SNMP Notification Receiver [edit: %name%]": "Primalac SNMP obavještenja [uređivanje: %name%]"
+"SNMP Notification Receiver [new]": "Primalac SNMP obavještenja [novo]"
+"SNMP Notification Receivers": "Primaoci SNMP obavještenja"
+"SNMP Port": "SNMP port"
+"SNMP Privacy Passphrase (v3)": "SNMP lozinka za privatnost (v3)"
+"SNMP Privacy Protocol (v3)": "SNMP protokol privatnosti (v3)"
+"SNMP Username (v3)": "SNMP korisničko ime (v3)"
+"SNMP Version": "SNMP verzija"
+"SNMPv3 authentication and privacy passphrases require at least 8 bytes.": "SNMPv3 lozinke za autentifikaciju i privatnost zahtijevaju najmanje 8 bajtova."
+"SNMPv3 privacy also requires authentication.": "SNMPv3 privatnost zahtijeva i autentifikaciju."
+"SNMPv3 requires a username and an engine ID.": "SNMPv3 zahtijeva korisničko ime i ID engine-a."
+"Save": "Sačuvaj"
+"Save outcome is uncertain. Reload before retrying.": "Ishod čuvanja je neizvjestan. Ponovo učitajte prije ponovnog pokušaja."
+"Search": "Traži"
+"Select": "Odaberi"
+"Select %name%": "Odaberi %name%"
+"Select a supported notification receiver setting.": "Odaberite podržanu postavku primaoca obavještenja."
+"Select supported notification receiver settings.": "Odaberite podržane postavke primaoca obavještenja."
+"Select up to %count% rows at a time.": "Odaberite najviše %count% redova odjednom."
+"Set an SNMPv3 authentication or privacy protocol together with its passphrase.": "Postavite SNMPv3 protokol autentifikacije ili privatnosti zajedno s njegovom lozinkom."
+"Severity": "Ozbiljnost"
+"Stored credentials are never displayed. Replacing them sets all four credential fields; leaving SNMP version 3 clears its username and passphrases.": "Pohranjeni akreditivi se nikada ne prikazuju. Njihova zamjena postavlja sva četiri polja akreditiva; napuštanje SNMP verzije 3 briše njeno korisničko ime i pristupne fraze."
+"Submit every notification receiver field.": "Pošaljite svako polje primaoca obavještenja."
+"The notification receiver changed since you opened this form. Reload before saving.": "Primalac obavještenja se promijenio otkako ste otvorili ovaj obrazac. Ponovo učitajte prije čuvanja."
+"The outcome is uncertain. Check the notification receiver before retrying.": "Ishod je neizvjestan. Provjerite primaoca obavještenja prije novog pokušaja."
+"The passphrases do not match.": "Lozinke se ne podudaraju."
+"This SNMP Notification Receiver form has expired. Open the receiver again and use its current form.": "Ovaj obrazac primaoca SNMP obavještenja je istekao. Ponovo otvorite primaoca i koristite njegov trenutni obrazac."
+"Time": "Vrijeme"
+"Unable to load the notification receiver. Reload before retrying.": "Nije moguće učitati primaoca obavještenja. Ponovo učitajte prije ponovnog pokušaja."
+"Unexpected fields were submitted.": "Poslana su neočekivana polja."
+"Use stored credentials": "Koristi pohranjene akreditive"
+"Varbinds": "Varbindovi"
+"Version 1": "Verzija 1"
+"Version 2": "Verzija 2"
+"Version 3": "Verzija 3"
+"You must select at least one notification object.": "Morate odabrati barem jedan objekt obavijesti."
