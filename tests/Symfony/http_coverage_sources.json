@@ -102,6 +102,7 @@
     "tests/Symfony/inventory_scenarios.py",
     "tests/Symfony/link_collector_scenarios.py",
     "tests/Symfony/link_scenarios.py",
+    "tests/Symfony/log_link_help_scenarios.py",
     "tests/Symfony/palette_color_review_http.py",
     "tests/Symfony/palette_color_scenarios.py",
     "tests/Symfony/palette_sql_failure_probe.php",
