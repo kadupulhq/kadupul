@@ -129,6 +129,14 @@ final class FilesystemImportStagingTest extends TestCase
         self::assertFileExists($foreign);
     }
 
+    public function testTheSweepDoesNotNeedGlobBrace(): void
+    {
+        // Alpine's musl libc has no GLOB_BRACE, so PHP does not define the constant there and staging would fail on every upload.
+        $source = file_get_contents(dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Package/FilesystemImportStaging.php');
+        self::assertIsString($source);
+        self::assertStringNotContainsString('GLOB_BRACE', str_replace('GLOB_BRACE is not defined', '', $source));
+    }
+
     public function testLinksAreNeverFollowed(): void
     {
         $staging = new FilesystemImportStaging($this->directory);

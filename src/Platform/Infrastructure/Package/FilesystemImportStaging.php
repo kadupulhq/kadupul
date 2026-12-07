@@ -154,7 +154,8 @@ final readonly class FilesystemImportStaging implements ImportStaging
     /** Removes this class's expired uploads and abandoned claims; nothing else in the directory is touched. */
     private function expire(string $directory): void
     {
-        $paths = glob($directory . '/*.{upload,claimed}', GLOB_BRACE);
+        // The name pattern below selects the files; GLOB_BRACE is not defined by every libc (musl has none).
+        $paths = glob($directory . '/*');
         foreach ($paths === false ? [] : $paths as $path) {
             if (preg_match('/\A(template|package)-[1-9][0-9]*-[0-9a-f]{32}\.(upload|claimed)\z/D', basename($path), $match) !== 1 || is_link($path) || !is_file($path)) {
                 continue;
