@@ -178,8 +178,34 @@ test('rebuilding a tree list keeps escaped names as text', async ({ page }) => {
   }
 });
 
-// managers.php is a Symfony bridge; its log shows descriptions in <details>
-// without script, escaped by Twig (tests/Symfony/NotificationReceiverActivityTest.php).
+// The receiver Logs tab replaced the managers.php hover tooltip with a
+// <details> element. Render it through the real route and Twig, insert it the
+// way an AJAX page load does, and open it.
+test('SNMP notification names and descriptions on receiver logs show as text', async ({ page }) => {
+  const { execFileSync } = require('node:child_process');
+  const notification = '<img src=x onerror=window.pwn=1>';
+  const description = 'Line one\n</pre><img src=x onerror=window.pwn=1>';
+  const rendered = execFileSync(process.env.PHP_BINARY || 'php',
+    [path.join(root, 'tests/Fixtures/notification-receiver-logs-render.php'), notification, description], { encoding: 'utf8' });
+  const table = rendered.match(/<table class="cactiTable" id="notification-receiver-logs">[\s\S]*?<\/table>/);
+  if (!table) throw new Error('The rendered Logs tab has no log table');
+
+  await loadLayout(page);
+  await page.evaluate((markup) => { window.pwn = 0; $('#sandbox').empty().html(markup); }, table[0]);
+  const state = () => page.evaluate(() => ({
+    title: $('#notification-receiver-logs summary').text(),
+    description: $('#notification-receiver-logs pre').text(),
+    images: $('#notification-receiver-logs img').length,
+    pwn: window.pwn,
+  }));
+
+  await expect(page.locator('#notification-receiver-logs pre')).toBeHidden();
+  expect(await state()).toEqual({ title: notification, description, images: 0, pwn: 0 });
+  await page.locator('#notification-receiver-logs summary').click();
+  await expect(page.locator('#notification-receiver-logs pre')).toBeVisible();
+  await page.waitForTimeout(100);
+  expect(await state()).toEqual({ title: notification, description, images: 0, pwn: 0 });
+});
 
 test('SNMP notification log tooltips drop script from the title markup', async ({ page }) => {
   await loadLayout(page);
