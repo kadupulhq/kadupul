@@ -537,7 +537,17 @@ function cacti_snmp_exec_argv(array $arguments, &$exit_code = null)
  */
 function cacti_snmp_command_log_string(array $arguments)
 {
-    return implode(' ', array_map('cacti_escapeshellarg', $arguments));
+    /* The community and the v3 passphrases follow these options and never reach a log. */
+    $secret_options = array('-c' => true, '-A' => true, '-X' => true);
+    $logged = array();
+    $redact = false;
+
+    foreach (array_values($arguments) as $argument) {
+        $logged[] = $redact ? '********' : cacti_escapeshellarg($argument);
+        $redact = is_string($argument) && isset($secret_options[$argument]);
+    }
+
+    return implode(' ', $logged);
 }
 
 /**
