@@ -22,7 +22,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 18, "core_outside_functions_php": 15, "tests": 11, "plugins": 0},
+        "fan_out": {"core": 18, "core_outside_functions_php": 15, "tests": 12, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],
