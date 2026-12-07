@@ -50,7 +50,7 @@ if ($user_id < 1 || !is_realm_allowed(25)) {
 }
 
 /*
- * csrf-magic checks the token only on POST. Polling stays available by GET, but
+ * The CSRF check applies only to POST. Polling stays available by GET, but
  * only a POST may change the saved real-time preferences.
  */
 function graph_realtime_is_post()

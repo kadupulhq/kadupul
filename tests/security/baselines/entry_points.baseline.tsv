@@ -336,7 +336,7 @@ install/functions.php	anonymous-allowed	inert: declarations and literal assignme
 install/index.php	anonymous-allowed	redirect-only
 install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 3f348c96f6c2e1662a8c91fa9d352f575f2d439c36e9ee293078d497832fc461
 install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 3f348c96f6c2e1662a8c91fa9d352f575f2d439c36e9ee293078d497832fc461
-install/step_json.php	unknown	statements with effects run before the auth include
+install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2a.php	anonymous-allowed	inert: declarations and literal assignments only
