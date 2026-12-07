@@ -114,8 +114,8 @@ msgstr "Duk Abubuwa"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Kowane"
 
@@ -128,18 +128,17 @@ msgid "Associate with Aggregate"
 msgstr "Haɗa da Haɗaka"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Soke"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -149,9 +148,9 @@ msgstr "Share"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Share Tacewa"
 
@@ -188,10 +187,10 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Danna 'Ci gaba' don sanya Jadawalin(Jadawalan) Haɗaka masu zuwa ƙarƙashin Reshen Bishiya."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Ci gaba"
 
@@ -208,22 +207,21 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "Na Asali"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Goge"
 
@@ -248,10 +246,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Cire haɗi da Haɗaka"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
 msgid "Go"
@@ -339,8 +337,8 @@ msgstr "Ba a Sami Jadawalai Ba"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Babu"
 
@@ -390,30 +388,30 @@ msgid "Report Name"
 msgstr "Sunan Rahoto"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Koma"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "Bincika"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Saita/Sabunta Matatun"
 
@@ -433,7 +431,7 @@ msgstr "Girma"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Samfuri"
 
@@ -935,9 +933,9 @@ msgstr "Dubawa ta Ƙarshe"
 msgid "Location"
 msgstr "Wuri"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "Babu / Ba Ya Aiki"
 
@@ -985,11 +983,10 @@ msgstr "Sunan SNMP"
 msgid "Select Template"
 msgstr "Zaɓi Samfuri"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Matsayi"
 
@@ -1072,189 +1069,80 @@ msgstr "Ba a sami ƙa'ida ba."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Wannan fom ɗin Ƙa'idar Jadawali ya ƙare. Sake buɗe ƙa'idar kuma yi amfani da fom ɗinta na yanzu."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "Minti %d"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "Mintuna %d"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "Daƙiƙa %d"
 
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Ba Za A Iya Yin Ganowa don Hanyar Sadarwa da Aka Kashe '%s' Ba"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Ba Za A Iya Sake Fara Ganowa don Ganowa Mai Gudana don Hanyar Sadarwa '%s' Ba"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Soke Ganowa"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Share Waɗanda Aka Tace"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Danna 'Ci gaba' don soke Gano Hanyar Sadarwa da ke gudana."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Danna 'Ci gaba' don goge Hanyar(Hanyoyin) Sadarwa masu zuwa."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Danna 'Ci gaba' don kashe Hanyar(Hanyoyin) Sadarwa masu zuwa."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Danna 'Ci gaba' don gano Hanyar(Hanyoyin) Sadarwa masu zuwa."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Danna 'Ci gaba' don kunna Hanyar(Hanyoyin) Sadarwa masu zuwa."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "Kullum"
 
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Mai Tattara Bayanai"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Kashe"
 
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "An Kashe"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Gano Yanzu"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Kunna"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "A Tsaye"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Lokacin Aiki na Ƙarshe"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Farawa ta Ƙarshe"
-
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "Da Hannu"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "Kowane Wata"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Kowane Wata a Rana"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Matatan Hanyar Sadarwa"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Sunan Hanyar Sadarwa"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "Hanyoyin Sadarwa"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "Ba Taɓa Ba"
 
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Farawa ta Gaba"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Ba a Sami Hanyoyin Sadarwa Ba"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Jiran Aiki/Ana Gudanarwa/An Gama"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Ci gaba"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
 msgid "Refresh"
 msgstr "Sabunta"
 
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Gudanar da bincike a yanayin gyaran kuskure"
-
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: data_debug.php pollers.php utilities.php
 msgid "Running"
 msgstr "Ana Gudanarwa"
 
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Jadawalin Lokaci"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Matsayin Yanzu na wannan Gano Cibiyoyin Sadarwa"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Wannan fom ɗin Kewayon Gano Cibiyar Sadarwa ya ƙare. Sake buɗe cibiyar sadarwar kuma yi amfani da fom ɗinta na yanzu."
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "Zaren Aiki (Threads)"
 
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Jimillar IPs"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Uwargarkuna Masu Aiki/SNMP"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "Mako-mako"
 
@@ -18310,5 +18198,3 @@ msgstr "VDEFs [sabo]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Ba za a iya Share VDEFs da ake amfani da su ba. Ana nufin amfani da su lokacin da Jadawali ko Samfurin Jadawali ya yi nuni zuwa gare su."
-
-

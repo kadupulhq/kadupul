@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "ಅಳಿಸಿ"
 
@@ -75,19 +75,18 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "ಕೆಳಗಿನ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್(ಗಳನ್ನು) ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ರದ್ದುಮಾಡಿ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ಮುಂದುವರಿಸಿ"
 
@@ -104,9 +103,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "ಕೆಳಗಿನ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್‌ಗಳನ್ನು ಟೆಂಪ್ಲೇಟ್ ಆಧಾರಿತ ಸಮುಚ್ಚಯಕ್ಕೆ ವರ್ಗಾಯಿಸಲು, ಅವು ಕೇವಲ ಒಂದು ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಅನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತಿರಬೇಕು.  ದಯವಿಟ್ಟು 'ಹಿಂತಿರುಗಿ' ಒತ್ತಿ, ನಂತರ ಒಂದೇ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಬಳಸುವ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್‌ಗಳನ್ನು ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "ಹಿಂತಿರುಗಿ"
@@ -309,10 +308,10 @@ msgid "Matching Graphs"
 msgstr "ಹೊಂದುವ ಗ್ರಾಫ್‌ಗಳು"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -327,12 +326,11 @@ msgid "Graphs"
 msgstr "ಗ್ರಾಫ್‌ಗಳು"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "ಡೀಫಾಲ್ಟ್"
@@ -342,10 +340,10 @@ msgid "Part of Aggregate"
 msgstr "ಸಮುಚ್ಚಯದ ಭಾಗ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
 msgid "Go"
@@ -361,9 +359,9 @@ msgid "Set/Refresh Filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ/ರಿಫ್ರೆಶ್ ಮಾಡಿ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -921,11 +919,10 @@ msgstr "ಅಪ್‌ಟೈಮ್"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "ಸ್ಥಿತಿ"
 
@@ -969,9 +966,9 @@ msgstr "ಅಳಿಸಿಹಾಕಿ"
 msgid "Purge Discovered Devices"
 msgstr "ಪತ್ತೆಹಚ್ಚಿದ ಸಾಧನಗಳನ್ನು ಅಳಿಸಿಹಾಕಿ"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "ಅನ್ವಯಿಸುವುದಿಲ್ಲ"
 
@@ -1046,191 +1043,82 @@ msgstr "ಸಾಧನ ಆಯ್ಕೆ ಮಾನದಂಡ"
 msgid "Graph Creation Criteria"
 msgstr "ಗ್ರಾಫ್ ರಚನೆ ಮಾನದಂಡ"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "ಸಕ್ರಿಯಗೊಳಿಸಿ"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "ಈಗ ಪತ್ತೆಹಚ್ಚಿ"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "ಪತ್ತೆಹಚ್ಚುವಿಕೆ ರದ್ದುಮಾಡಿ"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "ಈ ನೆಟ್‌ವರ್ಕ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆ ವ್ಯಾಪ್ತಿ ಫಾರ್ಮ್ ಅವಧಿ ಮುಗಿದಿದೆ. ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಮತ್ತೆ ತೆರೆದು ಅದರ ಪ್ರಸ್ತುತ ಫಾರ್ಮ್ ಬಳಸಿ."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "ನೆಟ್‌ವರ್ಕ್ '%s' ಗಾಗಿ ಪ್ರಗತಿಯಲ್ಲಿರುವ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯನ್ನು ಮರುಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದ ನೆಟ್‌ವರ್ಕ್ '%s' ಗಾಗಿ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯನ್ನು ನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "ಕೆಳಗಿನ ನೆಟ್‌ವರ್ಕ್(ಗಳನ್ನು) ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "ಕೆಳಗಿನ ನೆಟ್‌ವರ್ಕ್(ಗಳನ್ನು) ಸಕ್ರಿಯಗೊಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "ಕೆಳಗಿನ ನೆಟ್‌ವರ್ಕ್(ಗಳನ್ನು) ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "ಕೆಳಗಿನ ನೆಟ್‌ವರ್ಕ್(ಗಳನ್ನು) ಪತ್ತೆಹಚ್ಚಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "ಡೀಬಗ್ ಮೋಡ್‌ನಲ್ಲಿ ಪತ್ತೆಹಚ್ಚುವಿಕೆ ಚಲಾಯಿಸಿ"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "ನಡೆಯುತ್ತಿರುವ ನೆಟ್‌ವರ್ಕ್ ಪತ್ತೆಹಚ್ಚುವಿಕೆ(ಗಳನ್ನು) ರದ್ದುಮಾಡಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "ನೆಟ್‌ವರ್ಕ್ ಫಿಲ್ಟರ್‌ಗಳು"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "ನೆಟ್‌ವರ್ಕ್‌ಗಳು"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "ಕೈಯಾರೆ"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "ದೈನಂದಿನ"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "ಸಾಪ್ತಾಹಿಕ"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "ಮಾಸಿಕ"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "ತಿಂಗಳ ದಿನದಂದು"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "ನೆಟ್‌ವರ್ಕ್ ಹೆಸರು"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "ಡೇಟಾ ಸಂಗ್ರಾಹಕ"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "ವೇಳಾಪಟ್ಟಿ"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "ಒಟ್ಟು IPಗಳು"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಪತ್ತೆಹಚ್ಚುವಿಕೆಯ ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "ಬಾಕಿ/ಚಾಲನೆಯಲ್ಲಿ/ಪೂರ್ಣ"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "ಪ್ರಗತಿ"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "ಅಪ್/SNMP ಹೋಸ್ಟ್‌ಗಳು"
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "ಥ್ರೆಡ್‌ಗಳು"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "ಕೊನೆಯ ರನ್‌ಟೈಮ್"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "ಮುಂದಿನ ಪ್ರಾರಂಭ"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "ಕೊನೆಯ ಬಾರಿ ಪ್ರಾರಂಭಿಸಿದ್ದು"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: data_debug.php pollers.php utilities.php
 msgid "Running"
 msgstr "ಚಾಲನೆಯಲ್ಲಿದೆ"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "ನಿಷ್ಕ್ರಿಯ"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "ಯಾವುದೇ ನೆಟ್‌ವರ್ಕ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
 msgid "Refresh"
 msgstr "ರಿಫ್ರೆಶ್"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d ಸೆಕೆಂಡುಗಳು"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d ನಿಮಿಷ"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d ನಿಮಿಷಗಳು"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "ಫಿಲ್ಟರ್ ಮಾಡಿದವುಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"

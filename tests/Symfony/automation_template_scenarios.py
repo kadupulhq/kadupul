@@ -7,6 +7,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request
 import json
 import re
+import time
 
 from device_edit_scenarios import Inputs
 from harness import Session
@@ -286,3 +287,122 @@ def verify_automation_templates(harness, session, user_id, check):
         if prior_preference:
             value = prior_preference[0]['value'].replace("'", "''")
             harness.sql(f"INSERT INTO settings_user (user_id, name, value) VALUES ({user_id}, 'automation_template_filters', '{value}')")
+
+
+def verify_discovery_networks(harness, session, user_id, check):
+    """automation_networks.php and the Network list's bulk actions, through the real entry points."""
+    base = '/app.php/automation/networks'
+    action = base + '/actions/'
+    created = []
+
+    def fetch(path, fields=None, client=None):
+        data = None if fields is None else urlencode(fields, doseq=True).encode()
+        request = Request(harness.base + path, data=data, headers={'Origin': harness.base})
+        try:
+            response = (client or session).opener.open(request)
+        except HTTPError as error:
+            response = error
+        with response:
+            return response.status, response.read().decode(), response.url
+
+    def scalar(query):
+        return harness.sql(query).strip()
+
+    def state():
+        ids = ','.join(map(str, created))
+        return scalar(f"SELECT CONCAT((SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, enabled) ORDER BY id), '') FROM automation_networks WHERE id IN ({ids})), '|', "
+                      f"(SELECT COUNT(*) FROM automation_devices WHERE network_id IN ({ids})), '|', "
+                      f"(SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', pid, COALESCE(command, '')) ORDER BY pid), '') FROM automation_processes WHERE network_id IN ({ids})))")
+
+    def confirm(operation, ids):
+        query = '&'.join(f'ids[]={ident}' for ident in ids)
+        status, body, _ = fetch(f'{action}{operation}?{query}')
+        parser = Inputs()
+        parser.feed(body)
+        fields = {name: value for name, value in parser.fields.items() if name.startswith('automation_bulk_action[')}
+        check(status == 200 and 'automation_bulk_action[_token]' in fields and 'automation_bulk_action[revisions]' in fields,
+              f'Network {operation} confirmation renders the selection with a CSRF token: status={status}')
+        return f'{action}{operation}?{query}', fields
+
+    try:
+        marker = 'symfony-network-' + scalar('SELECT COALESCE(MAX(id),0)+100 FROM automation_networks')
+        for suffix, enabled in ((' <b>core</b>', 'on'), (' edge', '')):
+            created.append(int(scalar(
+                f"INSERT INTO automation_networks (poller_id, site_id, name, subnet_range, enabled) "
+                f"VALUES (1, 1, '{marker}{suffix}', '192.0.2.0/30', '{enabled}'); SELECT LAST_INSERT_ID()")))
+        core, edge = created
+        harness.sql(f"INSERT INTO automation_devices (network_id, ip, hostname) VALUES ({core}, '198.51.100.201', '{marker}-a'), ({edge}, '198.51.100.202', '{marker}-b')")
+        harness.sql(f"INSERT INTO automation_processes (pid, poller_id, network_id, task, status) VALUES (4000000001, 1, {core}, 'tmaster', 'running'), (4000000002, 1, {core}, 'tpoller', 'running')")
+
+        anonymous = Session(harness.base)
+        for path in ('/automation_networks.php', f'/automation_networks.php?action=edit&id={core}', f'{action}delete?ids[]={core}'):
+            check(fetch(path, client=anonymous)[0] == 401, 'Network anonymous refusal: ' + path)
+        check(fetch('/automation_networks.php', {'action': 'actions', 'drp_action': '1', 'chk_' + str(core): 'on'}, client=anonymous)[0] == 401,
+              'Network anonymous legacy post refused')
+        status, _, url = fetch('/automation_networks.php?header=false')
+        check(status == 200 and urlsplit(url).path == base, 'legacy automation_networks.php GET forwards to the Symfony Network list')
+        status, _, url = fetch(f'/automation_networks.php?action=edit&id={core}')
+        check(status == 200 and urlsplit(url).path == f'{base}/{core}/edit', 'legacy Network edit link opens the Symfony editor')
+        before = state()
+        status, _, _ = fetch('/automation_networks.php', {'action': 'actions', 'drp_action': '1', 'chk_' + str(core): 'on',
+                                                          'selected_items': 'a:1:{i:0;s:%d:"%d";}' % (len(str(core)), core), '__csrf_magic': session.token})
+        check(status == 409 and state() == before, 'legacy Network bulk delete post answers 409 and writes nothing: status=%d' % status)
+
+        status, body, _ = fetch(f'{action}delete?ids[]={core}&ids[]={edge}')
+        check(status == 200 and '&lt;b&gt;core&lt;/b&gt;' in body and '<b>core</b>' not in body, 'Network names are escaped on the confirmation')
+        uri, fields = confirm('disable', [core, edge])
+        check(fetch(uri, {k: v for k, v in fields.items() if not k.endswith('[_token]')})[0] == 422 and state() == before,
+              'a Network confirmation posted without its token is refused without writing')
+        status, _, url = fetch(uri, fields)
+        check(status == 200 and urlsplit(url).path == base and state().startswith(f'{core}:,{edge}:|'),
+              'Disable clears the enabled flag of the selected Networks')
+        check(fetch(uri, fields)[0] == 409, 'a replayed confirmation is refused once the Networks changed')
+        uri, fields = confirm('enable', [core])
+        fetch(uri, fields)
+        check(state().startswith(f'{core}:on,{edge}:|'), 'Enable sets the enabled flag of only the selected Network')
+
+        uri, fields = confirm('discover', [core, edge])
+        status, body, _ = fetch(uri, fields)
+        check(status == 200 and 'Can Not Restart Discovery for Discovery in Progress for Network' in body
+              and 'Can Not Perform Discovery for Disabled Network' in body and '&lt;b&gt;core&lt;/b&gt;' in body,
+              'Discover Now reports the running and the disabled Network without starting either: status=%d' % status)
+        # A free Network on this collector starts poller_automation.php in the background, as legacy did.
+        local = int(scalar(
+            f"INSERT INTO automation_networks (poller_id, site_id, name, subnet_range, enabled, ping_method, ping_timeout, ping_retries) "
+            f"VALUES (1, 1, '{marker} local', '192.0.2.1/32', 'on', 1, 100, 1); SELECT LAST_INSERT_ID()"))
+        created.append(local)
+        uri, fields = confirm('discover', [local])
+        fields['automation_bulk_action[debug]'] = '1'
+        status, body, _ = fetch(uri, fields)
+        check(status == 200 and "Discovery started for Network &#039;" + marker + " local&#039;." in body,
+              'Discover Now starts a free Network on this Data Collector: status=%d' % status)
+        # Let the started discovery finish before its Network is removed.
+        deadline = time.monotonic() + 90
+        while scalar(f'SELECT COUNT(*) FROM automation_processes WHERE network_id={local}') != '0' and time.monotonic() < deadline:
+            time.sleep(1)
+        check(scalar(f'SELECT COUNT(*) FROM automation_processes WHERE network_id={local}') == '0',
+              'the started discovery finished before its Network is removed')
+        uri, fields = confirm('cancel', [core])
+        fetch(uri, fields)
+        check(state().endswith('|4000000001:cancel,4000000002:'), 'Cancel Discovery asks only the master process to stop')
+
+        uri, fields = confirm('delete', [core])
+        harness.sql(f'DELETE FROM user_auth_realm WHERE user_id={user_id} AND realm_id=23')
+        try:
+            current = state()
+            check(fetch(uri, fields)[0] == 403 and fetch('/automation_networks.php')[0] == 403 and state() == current,
+                  'Automation realm revocation refuses the Network actions and the legacy page')
+        finally:
+            harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 23)')
+        status, _, url = fetch(uri, fields)
+        check(status == 200 and urlsplit(url).path == base
+              and scalar(f'SELECT COUNT(*) FROM automation_networks WHERE id={core}') == '0'
+              and scalar(f'SELECT COUNT(*) FROM automation_devices WHERE network_id={core}') == '0'
+              and scalar(f'SELECT COUNT(*) FROM automation_devices WHERE network_id={edge}') == '1',
+              'Delete removes the Network and its discovered devices only')
+    finally:
+        harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 23)')
+        for ident in created:
+            harness.sql(f'DELETE FROM automation_processes WHERE network_id={ident}')
+            harness.sql(f'DELETE FROM automation_devices WHERE network_id={ident}')
+            harness.sql(f'DELETE FROM automation_networks WHERE id={ident}')
