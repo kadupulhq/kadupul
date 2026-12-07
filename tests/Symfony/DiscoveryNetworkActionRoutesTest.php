@@ -358,7 +358,12 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
         $launcher = new LegacyDiscoveryLauncher($database, $audit, $access, $directory);
         $worker = $directory . '/bin/legacy-network-discover.php';
         $marker = LegacyDiscoveryLauncher::MARKER;
+        $failingAudit = $this->createMock(AuditTrail::class);
+        $failingAudit->method('record')->willThrowException(new \RuntimeException('audit table unavailable'));
         try {
+            // A failed audit write does not turn a confirmed start into an error.
+            file_put_contents($worker, '<?php echo "' . $marker . '={\\"status\\":\\"ok\\",\\"networks\\":{\\"3\\":\\"started\\"}}\\n";');
+            self::assertSame([3 => 'started'], (new LegacyDiscoveryLauncher($database, $failingAudit, $access, $directory))->discover(42, [3], false));
             foreach ([0, 1] as $exit) {
                 // The worker receives the command on STDIN and reports on STDOUT.
                 file_put_contents($worker, '<?php file_put_contents(__DIR__ . "/command", stream_get_contents(STDIN)); '
