@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+// include/auth.php admits reports_admin.php as realm 21, then every report is rechecked.
+$consoleHandoff = [
+    'page' => 'reports_admin.php',
+    'path' => 'page_path',
+    'suffix' => '/reports_admin.php',
+    'keys' => ['operation', 'reports', 'kind', 'term', 'filters'],
+    'valid' => static fn(array $command): bool => is_string($command['operation'] ?? null),
+    'realm' => 21,
+    'run' => static function (array $command): array {
+        require_once dirname(__DIR__) . '/lib/reports.php';
+        require_once dirname(__DIR__) . '/lib/html_reports.php';
+
+        // The runtime class autoloads only after include/auth.php has run.
+        if (!\Kadupul\Reporting\Infrastructure\Legacy\ReportWorkerRuntime::valid($command)) {
+            throw new InvalidArgumentException('Invalid report command.');
+        }
+
+        return (new \Kadupul\Reporting\Infrastructure\Legacy\ReportWorkerRuntime())->run($command, $command['actor']);
+    },
+    'json' => 0,
+];
+require __DIR__ . '/legacy-console-handoff.php';
