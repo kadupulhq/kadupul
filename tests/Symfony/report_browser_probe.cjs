@@ -148,8 +148,9 @@ async function main(input) {
             const problems = await page.locator('#report-item li, [role="alert"]').allInnerTexts();
             throw new Error(`item save answered ${submitted.status()}: ${JSON.stringify(problems)}`);
         }
-        const itemPattern = new RegExp(`^${input.front.replace(/[.]/g, '\\.')}/reports/admin/${input.reportId}/items/[1-9][0-9]*$`);
-        await page.waitForURL(url => itemPattern.test(url.pathname) && url.searchParams.get('saved') === '1');
+        const itemPrefix = `${input.front}/reports/admin/${input.reportId}/items/`;
+        await page.waitForURL(url => url.pathname.startsWith(itemPrefix) && /^[1-9][0-9]*$/.test(url.pathname.slice(itemPrefix.length))
+            && url.searchParams.get('saved') === '1');
         assert.equal(await page.locator('[role="status"]').count(), 1);
         assert.equal(await page.locator('#report_item_item_text').inputValue(), 'browser report ☃ 😁');
         assert.deepEqual(errors, []);
