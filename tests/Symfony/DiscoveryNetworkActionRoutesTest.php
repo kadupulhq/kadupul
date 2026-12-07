@@ -317,14 +317,23 @@ final class DiscoveryNetworkActionRoutesTest extends TestCase
     public function testTheLauncherRechecksAccessBeforeStartingAnything(): void
     {
         $access = $this->createMock(AutomationTemplateAccess::class);
-        $access->expects(self::once())->method('assertCurrent')->with(42)->willThrowException(new AutomationTemplateAccessDenied(false));
+        $access->expects(self::exactly(2))->method('authorize')->willReturnOnConsecutiveCalls(
+            self::throwException(new AutomationTemplateAccessDenied(false)),
+            // Another account's session is not this actor's.
+            new Actor(43, 'other'),
+        );
         $audit = $this->createMock(AuditTrail::class);
         // The refusal is audited as a denial, and nothing is started.
-        $audit->expects(self::once())->method('record')->with(self::callback(static fn(AuditEvent $event): bool => $event->decision === AuditEvent::DENIED
+        $audit->expects(self::exactly(2))->method('record')->with(self::callback(static fn(AuditEvent $event): bool => $event->decision === AuditEvent::DENIED
             && $event->outcome === AuditEvent::DENIED && $event->action === 'automation.discovery_network.discover'));
         $launcher = new LegacyDiscoveryLauncher($this->createMock(DatabaseConnection::class), $audit, $access, '/nonexistent');
-        $this->expectException(AutomationTemplateAccessDenied::class);
-        $launcher->discover(42, [3], false);
+        foreach (['revoked', 'other account'] as $case) {
+            try {
+                $launcher->discover(42, [3], false);
+                self::fail($case . ' started a discovery');
+            } catch (AutomationTemplateAccessDenied) {
+            }
+        }
     }
 
     public function testTheLauncherAcceptsOnlyAnOutcomeForEveryRequestedNetwork(): void

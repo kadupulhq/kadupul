@@ -11,6 +11,7 @@ namespace Kadupul\Automation\Infrastructure\Legacy;
 
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveryLauncher;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
@@ -45,8 +46,11 @@ final readonly class LegacyDiscoveryLauncher implements DiscoveryLauncher
         // Recorded as denied until the recheck passes, as the audited writes do.
         $decision = $outcome = AuditEvent::DENIED;
         try {
-            // The realm may have been withdrawn since the confirmation page; this is the last check before anything starts.
-            $this->access->assertCurrent($actorId);
+            // The realm may have been withdrawn since the request began; this is the last check before anything starts.
+            // assertCurrent() needs the caller's write transaction, and nothing here writes, so the account is read afresh.
+            if ($this->access->authorize()->id !== $actorId) {
+                throw new AutomationTemplateAccessDenied(false);
+            }
             $decision = AuditEvent::ALLOWED;
             $outcome = AuditEvent::FAILED;
             $process = new Process([$this->binary(), $this->projectDir . '/bin/legacy-network-discover.php'], $this->projectDir);
