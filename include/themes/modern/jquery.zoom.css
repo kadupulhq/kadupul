@@ -224,21 +224,21 @@
     color: white;
 	cursor: pointer;
     vertical-align: middle;
-	background: rgba(138,179,105,1);
-	background: -moz-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -webkit-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -o-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -ms-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
+	background: #3f750f;
+	background: -moz-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -webkit-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -o-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -ms-linear-gradient(top, #3f750f 0%, #24500a 100%);
 }
 
 .zoom-menu-highlight {
     color: white;
     vertical-align: middle;
-	background: rgba(138,179,105,1);
-	background: -moz-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -webkit-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -o-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
-	background: -ms-linear-gradient(top, rgba(138,179,105,1) 0%, rgba(63,117,15,1) 100%);
+	background: #3f750f;
+	background: -moz-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -webkit-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -o-linear-gradient(top, #3f750f 0%, #24500a 100%);
+	background: -ms-linear-gradient(top, #3f750f 0%, #24500a 100%);
 }
 
 .zoom-hidden {

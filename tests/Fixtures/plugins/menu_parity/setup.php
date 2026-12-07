@@ -29,11 +29,13 @@ function plugin_menu_parity_uninstall()
 
 function menu_parity_config_arrays()
 {
-    global $menu;
+    global $menu, $user_menu;
 
     $menu[__('Management')]['plugins/menu_parity/parity.php'] = __('Parity <Checks>');
     $menu[__('Parity Tools')]['plugins/menu_parity/parity_tools.php?action=list'] = __('Parity Tools');
     $menu[__('Parity Tools')]['https://parity.example.invalid/parity_tools.php'] = __('Remote Parity');
     $menu[__('Parity Tools')]['EXTERNAL::https://parity.example.invalid/'] = __('External Parity');
     $menu[__('Parity Tools')]['plugins/menu_parity/unregistered.php'] = __('Unregistered Parity');
+    // Pages drawn by general_header() render a plugin-selected menu in place of none.
+    $user_menu = [__('Parity Tools') => ['plugins/menu_parity/parity_tools.php?action=list' => __('Parity Tools')]];
 }

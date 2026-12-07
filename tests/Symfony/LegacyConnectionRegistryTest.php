@@ -112,7 +112,7 @@ final class LegacyConnectionRegistryTest extends TestCase
         $pdo = new \PDO('sqlite::memory:');
         LegacyConnectionRegistry::remember('h:1:d', $pdo, ['database_conn' => $pdo, 'database_password' => 'kept-for-reconnect']);
         self::assertSame(['h:1:d' => $pdo], $GLOBALS['database_sessions']);
-        self::assertSame([spl_object_hash($pdo) => ['database_conn' => $pdo, 'database_password' => 'kept-for-reconnect']], $GLOBALS['database_details']);
+        self::assertSame([spl_object_id($pdo) => ['database_conn' => $pdo, 'database_password' => 'kept-for-reconnect']], $GLOBALS['database_details']);
         self::assertSame($GLOBALS['database_details'], LegacyConnectionRegistry::settings());
     }
 

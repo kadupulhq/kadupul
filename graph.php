@@ -414,8 +414,8 @@ switch (get_request_var('action')) {
 		<td id='data'></td>
 	</tr>
 	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-	var graph_id      = <?php print get_request_var('local_graph_id');?>;
-	var rra_id        = <?php print get_request_var('rra_id');?>;
+	var graph_id      = <?php print (int) get_request_var('local_graph_id');?>;
+	var rra_id        = <?php print (int) get_request_var('rra_id');?>;
 	var graph_start   = 0;
 	var graph_end     = 0;
 	var graph_height  = 0;

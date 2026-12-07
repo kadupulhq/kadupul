@@ -5306,7 +5306,8 @@ msgstr "Pautan Luar"
 msgid "(Action)"
 msgstr "(Tindakan)"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "Perihal Kadupul"
 

@@ -3655,7 +3655,8 @@ msgstr "एईएस 256"
 msgid "AES-256-C"
 msgstr "एईएस 256"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "Kadupul के बारे में"
 

@@ -1094,7 +1094,8 @@ foreach ([2 => 'files', 3 => 'database', 4 => 'none'] as $argument => $handler) 
     // The original installed scenario, its completed behavior checks and each page's
     // actual source hash are required before these legacy caller observations enter Clover.
     $legacyCallerPaths = $handler === 'none' ? [] : ['graphs.php', 'cdef.php',
-        'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php'];
+        'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
+        'include/top_header.php', 'include/top_graph_header.php', 'include/top_general_header.php'];
     if ($handler !== 'none') {
         $checks = array_merge($checks, [
             'installed legacy write requires actual CSRF before mutation: /graphs.php',
@@ -1121,6 +1122,10 @@ foreach ([2 => 'files', 3 => 'database', 4 => 'none'] as $argument => $handler) 
             'installed aggregate graph cache refusal preserves cache and reports saved title',
             'installed aggregate graph regeneration refusal preserves generated items and reports saved settings',
             'installed legacy aggregate and color page scenarios completed cleanup',
+            'installed console page head is one unlabelled header landmark with a named logo and presentational menu: /graphs.php',
+            'installed graph page head is one unlabelled header landmark: /graph_view.php',
+            'installed general page head is one unlabelled header landmark without a user menu: /auth_profile.php',
+            'installed general page head with a plugin user menu names its logo and presents its menu table: /auth_profile.php',
         ]);
     }
     require_symfony_integration_checks($manifest, $checks);

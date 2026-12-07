@@ -5340,7 +5340,8 @@ msgstr "Vanjski link"
 msgid "(Action)"
 msgstr "(Radnja)"
 
-#: include/global_arrays.php lib/html.php
+#: include/global_arrays.php include/top_general_header.php
+#: include/top_header.php lib/html.php
 msgid "About Kadupul"
 msgstr "O sistemu Kadupul"
 

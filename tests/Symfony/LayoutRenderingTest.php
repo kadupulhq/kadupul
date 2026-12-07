@@ -49,6 +49,7 @@ final class LayoutRenderingTest extends TestCase
         foreach (['cactiPageHead', 'tabs', 'cactiContent', 'navigation', 'navigation_right'] as $id) {
             self::assertSame(1, $xpath->query('//*[@id="' . $id . '"]')->length, $id);
         }
+        self::assertSame(1, $xpath->query('//header[@id="cactiPageHead" and not(@role)]')->length, 'the page head is a native banner landmark');
         self::assertSame(0, $xpath->query('//*[@id="main" or @id="nav"]')->length, 'themes hide #main and #nav submenus until legacy JavaScript runs');
         self::assertSame(1, $xpath->query('//nav[@id="navigation" and contains(@class, "cactiConsoleNavigationArea")]')->length);
         self::assertSame(1, $xpath->query('//div[@id="navigation_right" and contains(@class, "cactiConsoleContentArea")]/main')->length);

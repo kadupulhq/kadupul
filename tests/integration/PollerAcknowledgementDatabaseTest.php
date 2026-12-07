@@ -144,10 +144,10 @@ test('poller reports failed source deletion even after earlier chunks made progr
     }
 })->with(array(1, 2));
 
-// Exercise the production batch on real engine collations; native consumer
-// tests separately verify which observed rows reach this boundary.
-test('Boost retains byte-distinct replacements in live and archive queues', function ($observed, $replacement, $collation, $consumer) use ($root) {
-    expect(file_get_contents($root . '/' . $consumer))->toContain('boost_delete_samples($table, $results)');
+// Exercise the on-demand production batch on real engine collations. Scheduled
+// Boost treats archive tables as partitions and never calls this delete path.
+test('on-demand Boost retains byte-distinct replacements in live and archive queues', function ($observed, $replacement, $collation) use ($root) {
+    expect(file_get_contents($root . '/lib/boost.php'))->toContain('boost_delete_samples($table, $results)');
     if (!function_exists('pollerQueueDbDeleteSamples')) {
         preg_match('/^function boost_delete_samples\(.*?^}\n/ms', file_get_contents($root . '/lib/boost.php'), $match);
         expect($match)->not->toBeEmpty();
@@ -177,27 +177,85 @@ test('Boost retains byte-distinct replacements in live and archive queues', func
             $db->exec("DROP TEMPORARY TABLE $table");
         }
     }
-})->with(array(array('U', 'u'), array('42', '42 '), array('café', 'CAFÉ'), array('café', 'café ')))->with(array('utf8mb4_unicode_ci', 'latin1_swedish_ci'))->with(array('lib/boost.php', 'poller_boost.php'));
+})->with(array(array('U', 'u'), array('42', '42 '), array('café', 'CAFÉ'), array('café', 'café ')))->with(array('utf8mb4_unicode_ci', 'latin1_swedish_ci'));
 
-test('Boost requeues retained archive samples without overwriting live samples', function () use ($root) {
-    if (!function_exists('pollerQueueDbRequeueArchive')) {
-        preg_match('/^function boost_requeue_archive\(.*?^}\n/ms', file_get_contents($root . '/lib/boost.php'), $match);
-        expect($match)->not->toBeEmpty();
-        eval(str_replace(array('boost_requeue_archive(', 'db_execute_prepared('), array('pollerQueueDbRequeueArchive(', 'pollerQueueDbDeletePrepared('), $match[0]));
+test('scheduled Boost returns only refused sources to the live queue and leaves owned archives unchanged', function () use ($root) {
+    if (!function_exists('pollerQueueDbCarryForward')) {
+        require_once $root . '/tests/Helpers/PhpSource.php';
+        foreach (array('boost_is_valid_archive_table', 'boost_parse_archive_table_list') as $function) {
+            if (!function_exists($function)) {
+                eval(test_php_function_source(file_get_contents($root . '/lib/boost.php'), $function));
+            }
+        }
+        $source = test_php_function_source(file_get_contents($root . '/poller_boost.php'), 'boost_carry_forward_failed_sources');
+        eval(str_replace(
+            array('function boost_carry_forward_failed_sources(', 'db_execute_prepared(', 'rrdtool_rejection_is_permanent(', 'poller_dead_letter_rejected(', 'boost_get_arch_table_names('),
+            array('function pollerQueueDbCarryForward(', 'pollerQueueDbDeletePrepared(', 'pollerQueueDbPermanent(', 'pollerQueueDbDeadLetter(', 'pollerQueueDbArchives('),
+            $source
+        ));
+        function pollerQueueDbPermanent($reason)
+        {
+            return str_starts_with($reason, 'illegal attempt');
+        }
+        function pollerQueueDbArchives()
+        {
+            return $GLOBALS['boost_archives'];
+        }
+        function pollerQueueDbDeadLetter(...$arguments)
+        {
+            $GLOBALS['boost_dead_letters'][] = $arguments;
+
+            return 0;
+        }
     }
+    $GLOBALS['boost_dead_letters'] = array();
+    $GLOBALS['boost_archives'] = array('poller_output_boost_arch_1', 'poller_output_boost_arch_2');
     $db = $GLOBALS['poller_contract_pdo'];
-    foreach (array('poller_output_boost', 'poller_output_boost_arch_1') as $table) {
+    $tables = array('poller_output_boost', 'poller_output_boost_arch_1', 'poller_output_boost_arch_2', 'poller_output_boost_arch_3');
+    foreach ($tables as $table) {
         $db->exec("CREATE TEMPORARY TABLE $table (local_data_id INT, rrd_name VARCHAR(19), time TIMESTAMP, output VARCHAR(512), PRIMARY KEY(local_data_id,rrd_name,time)) ENGINE=InnoDB");
     }
     try {
         $db->exec("INSERT INTO poller_output_boost VALUES (1, 'value', FROM_UNIXTIME(1700000000), 'live')");
-        $db->exec("INSERT INTO poller_output_boost_arch_1 VALUES (1, 'value', FROM_UNIXTIME(1700000000), 'retained'), (2, 'value', FROM_UNIXTIME(1700000000), 'retained')");
-        expect(pollerQueueDbRequeueArchive('poller_output_boost_arch_1'))->toBeTrue()
-            ->and($db->query('SELECT local_data_id, output FROM poller_output_boost ORDER BY local_data_id')->fetchAll(PDO::FETCH_NUM))->toBe(array(array(1, 'live'), array(2, 'retained')));
-        // Temporary tables are absent from SHOW TABLES, so probe the archive directly.
-        expect(fn() => $db->query('SELECT 1 FROM poller_output_boost_arch_1'))->toThrow(PDOException::class);
-        expect(pollerQueueDbRequeueArchive('poller_output_boost_arch_1`; DROP TABLE poller_output_boost; --'))->toBeFalse();
+        $db->exec("INSERT INTO poller_output_boost_arch_1 VALUES (1, 'value', FROM_UNIXTIME(1700000000), 'retained'), (1, 'value', FROM_UNIXTIME(1700000060), 'older'), (2, 'value', FROM_UNIXTIME(1700000000), 'written')");
+        $db->exec("INSERT INTO poller_output_boost_arch_2 VALUES (1, 'value', FROM_UNIXTIME(1700000120), 'newer'), (3, 'value', FROM_UNIXTIME(1700000120), 'lookup')");
+        $failed = array(
+            1 => array('path' => '/rra/1.rrd', 'reason' => "unknown DS name 'value'"),
+            3 => array('path' => '', 'reason' => null),
+        );
+
+        expect(pollerQueueDbCarryForward($failed, array('poller_output_boost_arch_2', 'poller_output_boost_arch_1')))->toBeTrue()
+            ->and($db->query('SELECT local_data_id, UNIX_TIMESTAMP(time), output FROM poller_output_boost ORDER BY local_data_id, time')->fetchAll(PDO::FETCH_NUM))
+            ->toBe(array(array(1, 1700000000, 'live'), array(1, 1700000060, 'older'), array(1, 1700000120, 'newer'), array(3, 1700000120, 'lookup')))
+            ->and((int) $db->query('SELECT COUNT(*) FROM poller_output_boost_arch_1')->fetchColumn())->toBe(3)
+            ->and((int) $db->query('SELECT COUNT(*) FROM poller_output_boost_arch_2')->fetchColumn())->toBe(2)
+            ->and($GLOBALS['boost_dead_letters'])->toBe(array(array(1, '/rra/1.rrd', "unknown DS name 'value'", array('poller_output_boost'))));
+
+        // A repeat after a crash adds nothing, and a failed copy reports failure.
+        expect(pollerQueueDbCarryForward($failed, array('poller_output_boost_arch_1', 'poller_output_boost_arch_2')))->toBeTrue()
+            ->and((int) $db->query('SELECT COUNT(*) FROM poller_output_boost')->fetchColumn())->toBe(4);
+        $GLOBALS['boost_delete_calls'] = 0;
+        $GLOBALS['boost_delete_fail_at'] = 1;
+        expect(pollerQueueDbCarryForward($failed, array('poller_output_boost_arch_1', 'poller_output_boost_arch_2')))->toBeFalse()
+            ->and(pollerQueueDbCarryForward($failed, array('poller_output_boost')))->toBeFalse();
+
+        // A run that claimed only the oldest archive returns samples to the
+        // oldest unclaimed one, which the next run claims before anything newer.
+        $GLOBALS['boost_delete_fail_at'] = 0;
+        $GLOBALS['boost_dead_letters'] = array();
+        $GLOBALS['boost_archives'] = array('poller_output_boost_arch_1', 'poller_output_boost_arch_2', 'poller_output_boost_arch_3');
+        $db->exec("INSERT INTO poller_output_boost_arch_3 VALUES (1, 'value', FROM_UNIXTIME(1700000180), 'newest')");
+        expect(pollerQueueDbCarryForward(array(1 => $failed[1]), array('poller_output_boost_arch_1')))->toBeTrue()
+            ->and($db->query('SELECT UNIX_TIMESTAMP(time), output FROM poller_output_boost_arch_2 WHERE local_data_id = 1 ORDER BY time')->fetchAll(PDO::FETCH_NUM))
+            ->toBe(array(array(1700000000, 'retained'), array(1700000060, 'older'), array(1700000120, 'newer')))
+            ->and((int) $db->query('SELECT COUNT(*) FROM poller_output_boost_arch_3')->fetchColumn())->toBe(1)
+            ->and((int) $db->query('SELECT COUNT(*) FROM poller_output_boost')->fetchColumn())->toBe(4)
+            ->and($GLOBALS['boost_dead_letters'])->toBe(array(array(1, '/rra/1.rrd', "unknown DS name 'value'", array('poller_output_boost_arch_2'))));
+
+        // Without a readable archive list nothing is copied.
+        $GLOBALS['boost_archives'] = false;
+        expect(pollerQueueDbCarryForward($failed, array('poller_output_boost_arch_1')))->toBeFalse();
     } finally {
-        $db->exec('DROP TEMPORARY TABLE IF EXISTS poller_output_boost, poller_output_boost_arch_1');
+        $db->exec('DROP TEMPORARY TABLE IF EXISTS ' . implode(', ', $tables));
     }
 });

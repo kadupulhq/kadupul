@@ -8,6 +8,7 @@ declare(strict_types=1);
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Platforms\MariaDBPlatform;
 use Doctrine\DBAL\Schema\Schema;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
@@ -15,7 +16,8 @@ use Symfony\Component\Messenger\Bridge\Doctrine\Transport\Connection;
 
 /**
  * The 1.2.38 step: run-scoped Boost partition status and the Messenger
- * transport table. The database tests need KADUPUL_TEST_MYSQL_DSN.
+ * transport table; and the 1.2.42 step: the durable, partition-keyed Boost
+ * assignment table. The database tests need KADUPUL_TEST_MYSQL_DSN.
  */
 #[RunTestsInSeparateProcesses]
 #[PreserveGlobalState(false)]
@@ -33,6 +35,7 @@ final class BoostSchemaUpgradeTest extends TestCase
         require_once $root . '/include/global_constants.php';
         require_once __DIR__ . '/Fixtures/forward_schema_repair_bridge.php';
         require_once $root . '/install/upgrades/1_2_38.php';
+        require_once $root . '/install/upgrades/1_2_42.php';
         $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
         if ($dsn === false || $dsn === '') {
             return;
@@ -90,6 +93,198 @@ final class BoostSchemaUpgradeTest extends TestCase
         self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
         self::assertSame('sock_int_value,run_id,process_handler,status', $this->columns(self::STATUS));
         self::assertSame('char(32)|YES|NULL', $this->runIdShape());
+    }
+
+    public function testTheAssignmentStepLeavesAFreshInstallUntouched(): void
+    {
+        $sql = (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+        $this->database()->exec(self::freshInstall($sql, self::WORK_LIST));
+        $fresh = $this->createStatement(self::WORK_LIST);
+
+        upgrade_to_1_2_42();
+
+        self::assertSame([], $GLOBALS['forward_schema_status'], 'a table already in its final shape needs no statement');
+        self::assertSame($fresh, $this->createStatement(self::WORK_LIST));
+    }
+
+    public function testTheAssignmentStepCreatesAMissingTableInItsFreshInstallShape(): void
+    {
+        $sql = (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+        $this->database()->exec(self::freshInstall($sql, self::WORK_LIST));
+        $fresh = $this->createStatement(self::WORK_LIST);
+        $this->database()->exec('DROP TABLE ' . self::WORK_LIST);
+
+        upgrade_to_1_2_42();
+
+        self::assertSame([DB_STATUS_SUCCESS], $GLOBALS['forward_schema_status']);
+        self::assertSame($fresh, $this->createStatement(self::WORK_LIST));
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function earlierAssignmentShapes(): iterable
+    {
+        // cacti.sql from 1.2.19 to 1.2.41, and the 1.2.38 upgrade.
+        yield 'MEMORY' => ['CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int(10) unsigned NOT NULL DEFAULT 0, process_handler int(10) unsigned DEFAULT 0, PRIMARY KEY (local_data_id), KEY process_handler (process_handler)) ENGINE=MEMORY'];
+        // What poller_boost.php created at run time before 1.2.42.
+        yield 'run-time InnoDB' => ['CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int unsigned default "0", process_handler int unsigned default "0", PRIMARY KEY (local_data_id), INDEX process_handler(process_handler)) ENGINE=InnoDB'];
+    }
+
+    #[DataProvider('earlierAssignmentShapes')]
+    public function testEarlierAssignmentShapesMigrateWithoutLosingOneHundredThousandRows(string $create): void
+    {
+        $db = $this->database();
+        $db->exec($create);
+        $digit = '(SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9)';
+        self::assertNotFalse($db->exec('INSERT INTO ' . self::WORK_LIST . ' (local_data_id, process_handler)
+            SELECT d0.n + d1.n * 10 + d2.n * 100 + d3.n * 1000 + d4.n * 10000 + 1,
+                IF(d0.n = 0, NULL, MOD(d0.n + d1.n * 10 + d2.n * 100 + d3.n * 1000 + d4.n * 10000, 16) + 1)
+            FROM ' . $digit . ' d0 CROSS JOIN ' . $digit . ' d1 CROSS JOIN ' . $digit . ' d2
+            CROSS JOIN ' . $digit . ' d3 CROSS JOIN ' . $digit . ' d4'));
+        $before = $this->assignmentDigest();
+        self::assertSame('100000|5000050000|10000', $before);
+
+        upgrade_to_1_2_42();
+
+        self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
+        self::assertSame('InnoDB', $this->engine(self::WORK_LIST));
+        self::assertSame(['process_handler', 'local_data_id'], $this->indexColumns(self::WORK_LIST, 'PRIMARY', 0));
+        self::assertSame([], $this->indexColumns(self::WORK_LIST, 'process_handler', 1));
+        self::assertSame('NO|NO', (string) $db->query("SELECT GROUP_CONCAT(IS_NULLABLE ORDER BY ORDINAL_POSITION SEPARATOR '|') FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = '" . self::WORK_LIST . "'")->fetchColumn());
+        // Every row is kept; a NULL partition becomes the column default 0.
+        self::assertSame('100000|5000050000|0', $this->assignmentDigest());
+        self::assertSame('10000', (string) $db->query('SELECT COUNT(*) FROM ' . self::WORK_LIST . ' WHERE process_handler = 0')->fetchColumn());
+
+        // A rerun after success changes nothing.
+        $GLOBALS['forward_schema_status'] = [];
+        upgrade_to_1_2_42();
+        self::assertSame([], $GLOBALS['forward_schema_status']);
+        self::assertSame('100000|5000050000|0', $this->assignmentDigest());
+
+        $converted = $this->createStatement(self::WORK_LIST);
+        $db->exec('DROP TABLE ' . self::WORK_LIST);
+        $db->exec(self::freshInstall((string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql'), self::WORK_LIST));
+        self::assertSame($this->createStatement(self::WORK_LIST), $converted, 'an upgraded install matches a fresh one');
+    }
+
+    public function testAnUnrecognisedAssignmentShapeStopsTheStepWithoutTouchingIt(): void
+    {
+        $db = $this->database();
+        $db->exec('CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int(10) unsigned NOT NULL DEFAULT 0, process_handler int(10) unsigned NOT NULL DEFAULT 0, PRIMARY KEY (local_data_id, process_handler)) ENGINE=MEMORY');
+        $db->exec('INSERT INTO ' . self::WORK_LIST . ' VALUES (7, 1), (7, 2)');
+        $before = $this->createStatement(self::WORK_LIST);
+
+        try {
+            upgrade_to_1_2_42();
+            self::fail('An unrecognised primary key must stop the upgrade.');
+        } catch (RuntimeException $failure) {
+            self::assertStringContainsString('poller_output_boost_local_data_ids', $failure->getMessage());
+            self::assertStringContainsString('rerun the upgrade', $failure->getMessage());
+        }
+
+        self::assertSame([], $GLOBALS['forward_schema_status']);
+        self::assertSame($before, $this->createStatement(self::WORK_LIST));
+        self::assertSame('2', (string) $db->query('SELECT COUNT(*) FROM ' . self::WORK_LIST)->fetchColumn());
+    }
+
+    public function testAnExtraIndexOnTheFinalKeyStopsTheStep(): void
+    {
+        $db = $this->database();
+        $sql = (string) file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
+        $db->exec(self::freshInstall($sql, self::WORK_LIST));
+        $db->exec('ALTER TABLE ' . self::WORK_LIST . ' ADD KEY local_data_id (local_data_id)');
+
+        $this->expectException(RuntimeException::class);
+        upgrade_to_1_2_42();
+    }
+
+    public function testAFailedConversionKeepsRowsAndARerunCompletesIt(): void
+    {
+        $db = $this->database();
+        $db->exec('CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int(10) unsigned NOT NULL DEFAULT 0, process_handler int(10) unsigned DEFAULT 0, PRIMARY KEY (local_data_id), KEY process_handler (process_handler)) ENGINE=MEMORY');
+        $db->exec('INSERT INTO ' . self::WORK_LIST . ' VALUES (7, 1), (8, NULL), (9, 2)');
+        $before = $this->createStatement(self::WORK_LIST);
+
+        // Another session holds the table, so the upgrade cannot change it.
+        $holder = new PDO((string) getenv('KADUPUL_TEST_MYSQL_DSN'), getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $holder->exec('LOCK TABLES ' . self::WORK_LIST . ' READ');
+        $db->exec('SET SESSION lock_wait_timeout = 1');
+        try {
+            upgrade_to_1_2_42();
+            self::fail('A conversion that cannot run must stop the upgrade.');
+        } catch (RuntimeException $failure) {
+            self::assertStringContainsString('Rerun the upgrade', $failure->getMessage());
+        } finally {
+            $holder->exec('UNLOCK TABLES');
+            $holder = null;
+        }
+
+        self::assertContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
+        self::assertSame($before, $this->createStatement(self::WORK_LIST));
+        self::assertSame('7:1,8:NULL,9:2', $this->assignmentRows());
+
+        $GLOBALS['forward_schema_status'] = [];
+        upgrade_to_1_2_42();
+
+        self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
+        self::assertSame('InnoDB', $this->engine(self::WORK_LIST));
+        self::assertSame('7:1,8:0,9:2', $this->assignmentRows());
+    }
+
+    /** @return iterable<string, array{string, string, string, string}> */
+    public static function failedAssignmentStatements(): iterable
+    {
+        $memory = 'CREATE TABLE ' . self::WORK_LIST . ' (local_data_id int(10) unsigned NOT NULL DEFAULT 0, process_handler int(10) unsigned DEFAULT 0, PRIMARY KEY (local_data_id), KEY process_handler (process_handler)) ENGINE=MEMORY';
+
+        // Rows are untouched before the partition UPDATE and keep 8:0 after it.
+        yield 'existence check' => [$memory, 'SELECT COUNT(*) FROM information_schema.TABLES', 'could not be inspected', '7:1,8:NULL,9:2'];
+        yield 'create' => ['', 'CREATE TABLE IF NOT EXISTS ' . self::WORK_LIST, 'could not be created', ''];
+        yield 'shape read' => [$memory, "SELECT CONCAT_WS('|'", 'differs from its required InnoDB definition', '7:1,8:0,9:2'];
+        yield 'primary key read' => [$memory, 'AND INDEX_NAME = ?', 'could not be inspected', '7:1,8:NULL,9:2'];
+        yield 'conversion' => [$memory, 'ALTER TABLE ' . self::WORK_LIST, 'could not be converted to InnoDB', '7:1,8:0,9:2'];
+    }
+
+    /**
+     * Each statement the assignment step depends on can fail. The step must
+     * stop with an operator message and leave the existing rows in place.
+     */
+    #[DataProvider('failedAssignmentStatements')]
+    public function testAFailedAssignmentStatementStopsTheStepAndKeepsRows(string $create, string $failing, string $message, string $rows): void
+    {
+        $db = $this->database();
+        if ($create !== '') {
+            $db->exec($create);
+            $db->exec('INSERT INTO ' . self::WORK_LIST . ' VALUES (7, 1), (8, NULL), (9, 2)');
+        }
+        // The database refuses exactly one statement; every other one runs for real.
+        $GLOBALS['forward_schema_pdo'] = new class ($db, $failing) {
+            public function __construct(private PDO $db, private string $failing) {}
+
+            public function prepare(string $sql): PDOStatement|false
+            {
+                return str_contains($sql, $this->failing) ? false : $this->db->prepare($sql);
+            }
+
+            public function query(string $sql): PDOStatement|false
+            {
+                return $this->db->query($sql);
+            }
+        };
+
+        try {
+            upgrade_to_1_2_42();
+            self::fail('A failed assignment statement must stop the upgrade.');
+        } catch (RuntimeException $failure) {
+            self::assertStringContainsString($message, $failure->getMessage());
+            self::assertStringContainsString('erun the upgrade', $failure->getMessage());
+        } finally {
+            $GLOBALS['forward_schema_pdo'] = $db;
+        }
+
+        if ($create === '') {
+            self::assertSame('0', (string) $db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = '" . self::WORK_LIST . "'")->fetchColumn());
+        } else {
+            self::assertSame($rows, $this->assignmentRows());
+        }
     }
 
     public function testAnEarlierAttemptsNotNullRunIdIsMadeNullable(): void
@@ -218,7 +413,10 @@ final class BoostSchemaUpgradeTest extends TestCase
         upgrade_to_1_2_38();
 
         self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
-        self::assertSame($fresh, $this->createStatement(self::WORK_LIST));
+        self::assertSame('MEMORY', $this->engine(self::WORK_LIST), '1.2.38 creates the shape of its own release');
+        upgrade_to_1_2_42();
+        self::assertNotContains(DB_STATUS_ERROR, $GLOBALS['forward_schema_status']);
+        self::assertSame($fresh, $this->createStatement(self::WORK_LIST), 'and 1.2.42 brings it to the fresh-install shape');
 
         // A table Boost already created, in its own shape and with rows, is kept as it is.
         self::assertNotFalse($db->exec('DROP TABLE ' . self::WORK_LIST));
@@ -241,6 +439,7 @@ final class BoostSchemaUpgradeTest extends TestCase
             self::assertStringStartsWith('CREATE TABLE IF NOT EXISTS ' . $table . ' (', $definition['create']);
             self::assertSame(self::normalized(self::freshInstall($sql, $table)), self::normalized($definition['create']), $table);
         }
+        self::assertSame(self::normalized(self::freshInstall($sql, self::WORK_LIST)), self::normalized(upgrade_boost_assignment_table_definition()));
     }
 
     public function testQueueTableMatchesTheLockedTransportSchema(): void
@@ -254,6 +453,17 @@ final class BoostSchemaUpgradeTest extends TestCase
         self::assertCount(7, self::columnDefinitions($statements[0]));
         self::assertSame(self::columnDefinitions($statements[0]), self::columnDefinitions($definition));
         self::assertSame(self::indexOf($statements[0]), self::indexOf($definition), 'the index name is derived from the table name and must match the transport');
+    }
+
+    /** Row count, sum of ids and NULL partitions. */
+    private function assignmentDigest(): string
+    {
+        return (string) $this->database()->query('SELECT CONCAT_WS(\'|\', COUNT(*), SUM(local_data_id), SUM(process_handler IS NULL)) FROM ' . self::WORK_LIST)->fetchColumn();
+    }
+
+    private function assignmentRows(): string
+    {
+        return (string) $this->database()->query("SELECT GROUP_CONCAT(CONCAT(local_data_id, ':', IFNULL(process_handler, 'NULL')) ORDER BY local_data_id) FROM " . self::WORK_LIST)->fetchColumn();
     }
 
     private function createStatement(string $table): string
