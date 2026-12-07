@@ -246,6 +246,9 @@ final class PluginManagementRoutesTest extends TestCase
         self::assertSame('/plugins?filter=thold&state=1', $this->get('/plugins/legacy?filter=thold&state=1')->headers->get('Location'));
         self::assertSame('/plugins?clear=1', $this->get('/plugins/legacy?mode=check&clear=true')->headers->get('Location'));
         self::assertSame(400, $this->get('/plugins/legacy?state=9')->getStatusCode());
+        // plugins.php ignored parameters it did not read; the native list does not.
+        self::assertSame('/plugins?state=1', $this->get('/plugins/legacy?plugin=thold&state=1')->headers->get('Location'));
+        self::assertSame(400, $this->get('/plugins?plugin=thold')->getStatusCode());
         self::assertSame(409, $this->kernel->handle(Request::create('/plugins/legacy', 'POST', ['mode' => 'install', 'id' => 'alpha']))->getStatusCode());
         self::assertSame([], $this->applied);
         self::assertSame([], $this->listed);

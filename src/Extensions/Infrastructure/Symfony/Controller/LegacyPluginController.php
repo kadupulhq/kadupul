@@ -65,7 +65,9 @@ final readonly class LegacyPluginController
             // plugins.php answered 405 to a plugin change that was not a POST.
             return new Response('', 405, PluginManagementGate::HEADERS + ['Allow' => 'POST']);
         }
-        // Any other mode, including check, only showed the list.
+        // Any other mode, including check, only showed the list, and
+        // plugins.php ignored parameters it did not read, such as ?plugin=.
+        $query = array_intersect_key($query, array_flip([...PluginListFilters::KEYS, 'clear', 'header']));
         try {
             $filters = PluginListFilters::fromQuery($query);
         } catch (\InvalidArgumentException) {
