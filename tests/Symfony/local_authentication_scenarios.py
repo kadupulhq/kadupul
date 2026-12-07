@@ -241,21 +241,31 @@ def verify_local_authentication(harness, database_sessions, check):
         )
         guest_id = int(scalar(f'SELECT id FROM user_auth WHERE username={literal(guest_username)} AND realm=0'))
         account_ids.append(guest_id)
+        harness.sql(f'INSERT INTO user_auth_realm(user_id,realm_id) VALUES({guest_id},7)')
         guest_session = Session(harness.base)
         guest_session.request('/index.php')
         guest_before = cookie(guest_session, 'Cacti')
         setting('guest_user', guest_username)
-        guest_page = guest_session.request('/help.php')
+        # help.php is a Symfony route that serves a guest session but does not
+        # start one; a native guest page does.
+        check(Session(harness.base).request('/help.php?page=Devices.html')['status'] == 401,
+              'a Symfony guest page does not start a guest session')
+        guest_page = guest_session.request('/graph_view.php')
         check(guest_page['status'] == 200 and not guest_page['login_form'],
               'disabled guest account can read a guest-enabled page')
         check(cookie(guest_session, 'Cacti') != guest_before,
               'guest admission rotates the anonymous session identifier')
+        guest_help = guest_session.request('/help.php?page=Devices.html')
+        check(guest_help['status'] == 200 and 'json' in guest_help,
+              'an established disabled-guest session reads a Symfony guest page')
+        check(guest_session.request('/graph_view.php')['status'] == 200,
+              'the Symfony guest page leaves the guest session in place')
         check(actor(guest_session)['status'] == 401,
               'guest identity cannot enter the Symfony console session route')
 
         harness.sql(f"UPDATE user_auth SET locked='on' WHERE id={guest_id}")
         locked_guest = Session(harness.base)
-        response = locked_guest.request('/help.php')
+        response = locked_guest.request('/graph_view.php')
         check(response['status'] == 403,
               'a locked guest account is refused on a guest-enabled page')
         check(actor(locked_guest)['status'] == 401,
