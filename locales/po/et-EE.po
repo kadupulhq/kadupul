@@ -112,10 +112,7 @@ msgstr "Joondus"
 msgid "All Items"
 msgstr "Kõik kirjed"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mis tahes"
 
@@ -144,12 +141,7 @@ msgstr "Loobu"
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Tühjenda filtrid"
 
@@ -205,13 +197,7 @@ msgstr "Teisenda tavalisteks graafikuteks"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Loo koondgraafikutest uus koondgraafik"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Vaikimisi"
 
@@ -232,7 +218,7 @@ msgstr "Kustuta graafikud"
 msgid "Destination Branch:"
 msgstr "Sihtharu:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Üksikasjad"
 
@@ -262,10 +248,7 @@ msgstr "Graafiku seadistus"
 msgid "Graph Title"
 msgstr "Graafiku pealkiri"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "Graafikud"
 
@@ -296,7 +279,7 @@ msgstr "Allolevate koondgraafikute migreerimiseks koondmalli kasutama peab see m
 msgid "Included in Aggregate"
 msgstr "Koondgraafikus sisalduv"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Kirjed"
 
@@ -328,13 +311,7 @@ msgstr "Koondgraafikuid ei leitud"
 msgid "No Graphs Found"
 msgstr "Graafikuid ei leitud"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Puudub"
 
@@ -391,23 +368,11 @@ msgstr "Aruande nimi"
 msgid "Return"
 msgstr "Tagasi"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Otsing"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Määra/värskenda filtreid"
 
@@ -424,10 +389,7 @@ msgstr "Kuva kirje üksikasjad"
 msgid "Size"
 msgstr "Suurus"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Mall"
 
@@ -771,8 +733,7 @@ msgstr "Tühjenda kõik oma sisselogimissessiooni märgid."
 msgid "Email Address"
 msgstr "E-posti aadress"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Täisnimi"
 
@@ -890,8 +851,7 @@ msgstr "Seadet %s ei lisatud Kadupul'i"
 msgid "Device Name"
 msgstr "Seadme nimi"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "Seadmed"
 
@@ -929,8 +889,7 @@ msgstr "Viimane kontroll"
 msgid "Location"
 msgstr "Asukoht"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -966,7 +925,7 @@ msgstr "Puhasta avastatud seadmed"
 msgid "Reset fields to defaults"
 msgstr "Lähtesta väljad vaikeväärtustele"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -978,9 +937,7 @@ msgstr "SNMP nimi"
 msgid "Select Template"
 msgstr "Vali mall"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Olek"
 
@@ -1022,11 +979,7 @@ msgstr "Ära kuva"
 msgid "Edit Rule Settings"
 msgstr "Muuda reegli seadeid"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Lubatud"
 
@@ -1418,7 +1371,7 @@ msgstr "Lubatud nimekirja kontroll ebaõnnestus.  Parandamiseks käivita CLI skr
 msgid "White List Verification Succeeded."
 msgstr "Lubatud nimekirja kontroll õnnestus."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "Tegevus"
 
@@ -1492,7 +1445,7 @@ msgstr "Andmepäringud [muuda: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "Kasutusel olevaid andmepäringuid ei saa kustutada. Kasutusel olemine tähendab, et neile viitab kas graafik või graafikumall."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "Andmepäringu nimi"
 
@@ -1537,7 +1490,6 @@ msgid "Equation"
 msgstr "Võrrand"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "Välja nimi"
 
@@ -1572,9 +1524,7 @@ msgstr "Liiguta alla"
 msgid "Move Up"
 msgstr "Liiguta üles"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "Nimi"
 
@@ -1688,9 +1638,7 @@ msgstr "Aktiivne"
 msgid "Aggregates"
 msgstr "Koondgraafikud"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Kõik"
 
@@ -1766,12 +1714,11 @@ msgstr "Andmeallika kirje %s"
 msgid "Data Source Item Fields"
 msgstr "Andmeallika kirje väljad"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Andmeallika nimi"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Andmeallikad"
 
@@ -1815,9 +1762,7 @@ msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sourc
 msgstr[0] "Kustuta kõik <strong>graafikud</strong>, mis viitavad sellele andmeallikale."
 msgstr[1] "Kustuta kõik <strong>graafikud</strong>, mis viitavad nendele andmeallikatele."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "Seade"
 
@@ -1836,10 +1781,7 @@ msgstr[1] "Keela andmeallikad"
 msgid "Disable Data Source."
 msgstr "Keela andmeallikas."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "Keelatud"
 
@@ -2527,7 +2469,7 @@ msgstr "[ Kohandatud graafikute loend rakendatud - filtreerimine LOENDIST ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Kohandatud graafikute loend rakendatud - filtreerimine loendist ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Kuupäev"
 
@@ -2928,8 +2870,7 @@ msgstr "Uued graafikud seadmele [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "Uued graafikud [ Kõik seadmed ]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Ridu"
 
@@ -3522,7 +3463,7 @@ msgstr "Automatiseerimine"
 msgid "Base Graph Order"
 msgstr "Graafiku põhijärjestus"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boosti olek"
 
@@ -3582,7 +3523,7 @@ msgstr "Klassikaline"
 msgid "Clear Log"
 msgstr "Tühjenda logi"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "Tühjenda kasutaja logi"
 
@@ -4351,7 +4292,7 @@ msgstr "Loetle kasutamata failid"
 msgid "Load Balancer"
 msgstr "Koormusjaotur"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "Logi haldus"
 
@@ -4807,7 +4748,7 @@ msgstr "Salvestamine õnnestus. Seaded on replitseeritud kaugandmekogujatele."
 msgid "Script Query"
 msgstr "Skriptipäring"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Skriptiserver"
 
@@ -4949,7 +4890,7 @@ msgstr "TCP ping suletud"
 msgid "Take Ownership"
 msgstr "Võta omandusõigus"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "Tehniline tugi"
 
@@ -5111,7 +5052,7 @@ msgstr "Paroolivälja suurust ei õnnestunud suurendada, palun kontrolli andmeba
 msgid "Unexpected error occurred"
 msgstr "Tekkis ootamatu viga"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Piiramatu"
 
@@ -5208,7 +5149,7 @@ msgstr "Versioon %d"
 msgid "Vietnamese"
 msgstr "Vietnami"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "Vaata andmepäringu vahemälu"
 
@@ -5216,15 +5157,15 @@ msgstr "Vaata andmepäringu vahemälu"
 msgid "View Log"
 msgstr "Vaata logi"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "Vaata pollija vahemälu"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "Vaata SNMP agendi vahemälu"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "Vaata SNMP agendi teavituste logi"
 
@@ -5232,7 +5173,7 @@ msgstr "Vaata SNMP agendi teavituste logi"
 msgid "View SNMP Notification Receivers"
 msgstr "Vaata SNMP teavituste vastuvõtjaid"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "Vaata kasutaja logi"
 
@@ -5609,7 +5550,7 @@ msgstr "E-posti aadress, mille kaudu kasutajaga ühendust saab."
 msgid "Any named color should be read only."
 msgstr "Iga nimega värv peaks olema kirjutuskaitstud."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Autentimise realm"
 
@@ -6807,7 +6748,7 @@ msgstr "Kalderežiimi kasutamine silub graafikute kuju mõningase ekraanilahutus
 msgid "VDEF Function"
 msgstr "VDEF-funktsioon"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Väärtus"
 
@@ -7708,7 +7649,7 @@ msgstr "Sisesta pöördotsinguteks kasutatav primaarne DNS-i IP-aadress."
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Sisesta pöördotsinguteks kasutatav sekundaarne DNS-i IP-aadress."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Vead"
 
@@ -8012,7 +7953,7 @@ msgstr "Selle valiku korral kontrollib Kadupul väljundit, mis ületab Kadupuli 
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Kui soovid pollimisprotsessi täielikult peatada, eemalda see märge."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Piltide vahemällu salvestamine"
 
@@ -8492,11 +8433,11 @@ msgstr "RRDtool-i proksiserver"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool-i proksiserver - varu"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool-i versioon"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA sõrmejälg"
 
@@ -8868,7 +8809,7 @@ msgstr "Eemalda seadmete rippmenüüdest domeenid"
 msgid "Structure RRDfile Paths"
 msgstr "Struktureeri RRDfile'i teed"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Kokkuvõte"
 
@@ -9577,7 +9518,7 @@ msgstr "Dispersiooni protsent"
 msgid "Visual"
 msgstr "Visuaalne"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Hoiatused"
 
@@ -9790,7 +9731,7 @@ msgstr "Puu loomise reegel (seade)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Puu loomise reegel (graafik)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Seadme kirjeldus"
 
@@ -9915,12 +9856,10 @@ msgid "There are no Objects that match this rule."
 msgstr "Sellele reeglile ei vasta ühtegi objekti."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Tüüp"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Teadmata"
 
@@ -10120,7 +10059,7 @@ msgstr "%s B"
 msgid "%s KBytes"
 msgstr "%s KB"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MB"
@@ -10137,7 +10076,7 @@ msgstr " - Administraator, filtreerimata"
 msgid " - Admin view"
 msgstr " - Administraatori vaade"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI MÄRKUS: Kadupuli logi tühjendati veebihaldusliidesest."
@@ -10154,7 +10093,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Logifaili tühjendamiseks klõpsa „Jätka“.<br><br><br>Märkus: kui logimine on seatud nii Kadupulile kui ka Syslogile, jääb logiteave Syslogi alles."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Silumine"
 
@@ -10170,7 +10109,7 @@ msgstr "Kuva"
 msgid "Does Not Match"
 msgstr "Ei sobi"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Kirjed"
 
@@ -10178,7 +10117,7 @@ msgstr "Kirjed"
 msgid "Errors++"
 msgstr "Vead++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Fail"
 
@@ -10186,7 +10125,7 @@ msgstr "Fail"
 msgid "Head Lines"
 msgstr "Algusread"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Logi filtrid"
 
@@ -10204,7 +10143,7 @@ msgstr "Logi [Ridu kokku: %d %s - Filtreerimata]"
 msgid "Matches"
 msgstr "Sobib"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Uuemad enne"
 
@@ -10212,11 +10151,11 @@ msgstr "Uuemad enne"
 msgid "Non Stats"
 msgstr "Mitte-statistika"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Vanemad enne"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Tühjenda logi"
 
@@ -10225,15 +10164,14 @@ msgid "Recaches"
 msgstr "Vahemälu uuendused"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "Värskenda"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL-kutsed"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Statistika"
 
@@ -10241,7 +10179,7 @@ msgstr "Statistika"
 msgid "System Device"
 msgstr "Süsteemiseade"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Lõpuread"
 
@@ -11375,7 +11313,7 @@ msgstr "Ajatemplid"
 msgid "Use System Color"
 msgstr "Kasuta süsteemi värvi"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Kasutaja"
 
@@ -11541,7 +11479,7 @@ msgstr "Graafiku kirjed [mall: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graafik [mall: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Intervall"
 
@@ -12365,7 +12303,7 @@ msgstr "Vali see primaarse saidi jaoks."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Kollatsioon"
 
@@ -12511,7 +12449,7 @@ msgstr "VIGA: Versiooni v%s nõutavat uuendusfaili ei leitud."
 msgid "EXAMPLE:"
 msgstr "NÄIDE:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Mootor"
 
@@ -12707,7 +12645,7 @@ msgstr "On tungivalt soovitatav värskendada faili config.php, et see funktsioon
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Kadupuli andmesisendi meetodeid, mis kutsuvad skripti, saab ära kasutada viisil, mis võimaldab mitteadministraatoril kahjustada pollija konto omanduses olevaid faile ja juhtudel, kui keegi käitab Kadupuli pollijat root-kasutajana, ohustada operatsioonisüsteemi, võimaldades ründajatel sinu taristut ära kasutada."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupuli versioon"
 
@@ -13008,7 +12946,7 @@ msgstr "Ressurss ei ole kirjutatav"
 msgid "Restart Required"
 msgstr "Vajalik on taaskäivitus"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Reavorming"
 
@@ -13288,7 +13226,7 @@ msgstr "Uuendamine versioonilt <strong>%s</strong> versioonile <strong>%s</stron
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Uuendamine versioonilt v%s (DB %s) versioonile v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "HOIATUS:"
 
@@ -14560,7 +14498,7 @@ msgstr "Logi Kadupulist välja"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Palun sulge oma brauser või %sLogi uuesti sisse%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Versioon %s"
@@ -14620,11 +14558,11 @@ msgstr "Id"
 msgid "Kind"
 msgstr "Liik"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
@@ -14632,7 +14570,7 @@ msgstr "Max-Access"
 msgid "Monitored"
 msgstr "Jälgitav"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "SNMP teavituste logikirjeid ei ole"
 
@@ -14644,7 +14582,7 @@ msgstr "SNMP teavituste vastuvõtjaid ei ole"
 msgid "No SNMP Notifications"
 msgstr "SNMP teavitusi ei ole"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "Teavitus"
 
@@ -14652,11 +14590,11 @@ msgstr "Teavitus"
 msgid "Notifications"
 msgstr "Teavitused"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "Tühjenda teavituste logi"
 
@@ -14673,11 +14611,11 @@ msgstr "SNMP teavituste vastuvõtja [muuda: %s]"
 msgid "SNMP Notification Receiver [new]"
 msgstr "SNMP teavituste vastuvõtja [uus]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "SNMP teavituste vastuvõtjad"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "Tõsidus"
 
@@ -14689,11 +14627,11 @@ msgstr "Tõsiduse tase"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "See SNMP teavituste vastuvõtja vorm on aegunud. Ava vastuvõtja uuesti ja kasuta selle praegust vormi."
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "Aeg"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "Varbind'id"
 
@@ -14766,7 +14704,7 @@ msgstr "Ei ühildu"
 msgid "Not Compatible, %s"
 msgstr "Ei ühildu, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "Ei ole paigaldatud"
 
@@ -15041,7 +14979,7 @@ msgstr[1] "Luba andmekogujad"
 msgid "Full Sync"
 msgstr "Täielik sünkroonimine"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "Jõude"
 
@@ -15133,7 +15071,7 @@ msgstr "Kaugandmebaasi SSL-võti"
 msgid "Remote Database User"
 msgstr "Kaugandmebaasi kasutaja"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "Töötab"
 
@@ -16755,792 +16693,125 @@ msgstr "Kasutajarühmade haldus [uus]"
 msgid "What to do when a User from this User Group logs in."
 msgstr "Mida teha, kui sellesse kasutajarühma kuuluv kasutaja sisse logib."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f protsenti uuendussagedusest)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d baiti"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minutit"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sekundit"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Kasutaja eemaldatud)"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Toiming[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Luba otsingutermin, mis hõlmab indeksiveergu"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "Võimaldab administraatoritel sirvida kasutajalogi.  Administraatorid saavad logi ka filtreerida ja eksportida."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "Võimaldab administraatoritel hallata SNMP teavituste vastuvõtjaid."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Ligikaudu töötlemisel:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Eeldab 100 reservühendust veebilehe kasutajate ja muude ühenduste jaoks."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Katseid"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Keskm baiti/kirje:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Keskmine rea pikkus"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost'i nõudmisel uuendamine:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost'i salvestusstatistika"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Boost'i utiliidid"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Vahemälu kataloog:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Vahemällu salvestatud failide suurus:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Vahemällu salvestatud failid:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Arvutusvalem"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Kataloogi ei saa avada"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Muudatuste logi"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Tühjenda"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Tühjenda Kadupuli logi"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Veeruandmed"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Kommentaar"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Kogukond:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Samaaegsed protsessid"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Samaaegsed protsessid:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Seadistusseaded"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Seadistatud"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Boost'i praegune olek"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Boost'i tabelite praegune suurus:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Andmete pikkus"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Andmepäringu vahemälu üksused"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "Andmeallika statistika puhastati."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "Andmeallika statistika utiliidid"
 
-#: utilities.php
-msgid "Database"
-msgstr "Andmebaas"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Andmebaasi mootor:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Andmebaasi seaded"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Andmebaasi olek"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Kustutatud/kehtetu"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Üksikasjalik käitusstatistika"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupuli ja Spine'i versioonid on erinevad!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Kataloogi EI eksisteeri!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Kuvamisjärjekord"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "VIGA: Paigaldatud RRDtooli versioon ei ületa seadistatud versiooni.<br>Palun külasta lehte %s ja vali õige RRDtooli utiliidi versioon."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "VIGA: RRDtool 1.2.x+ ei toeta GIF-pildivormingut, kuid %d graafikul ja/või mallil on pildivorminguks määratud GIF."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Iga brauseri vahekaart võib kasutada kuni 10 ühendust olenevalt brauserist."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Viga: logi tühjendamine ebaõnnestus, faili ei ole olemas."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Viga: logi tühjendamine ebaõnnestus, kirjutusõigusi ei ole."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Hinnanguline maksimaalne kirjete arv:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Ebaõnnestus"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Välja väärtus"
-
-#: utilities.php
-msgid "Found"
-msgstr "Leitud"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Üldteave"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Mine"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP-aadress"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Pildi vahemällu salvestamise olek:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Kaasa indeks"
-
-#: utilities.php
-msgid "Index"
-msgstr "Indeks"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Indeksi pikkus"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Paigaldatud. <span class=\"deviceDown\">Märkus: kui plaanid kasutada SNMPv3, pead eemaldama php-snmp ja kasutama Net-SNMP tööriistakomplekti.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "On tungivalt soovitatav muuta oma php.ini memory_limit väärtuseks %s või rohkem."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupuli logi tühjendati"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupuli OS"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "Kadupuli süsteemiutiliidid"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Kadupuli tehnilise toe leht.  Kasutavad arendajad ja tehnilise toe töötajad Kadupuli probleemide lahendamiseks.  Sisaldab levinud seadistusprobleemide kontrolle."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Viimane lõppaeg:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Viimase käivituse kestus:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Viimase käivituse statistika"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Viimane algusaeg:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Kohalik server: praegune: %s, nõutav min: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Logikirjed"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Logi [ridu kokku: %d - kõik üksused kuvatud]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Logi [ridu kokku: %d - mittesobivad üksused peidetud]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBaiti"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Peaserver: praegune: %s, nõutav min: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Boost'i tabeli lubatud max suurus:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Võimalik maksimaalne ühendusmälu"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Võimalik maksimaalne põhimälu"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Pollija lubatud max mälu:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Kirje max pikkus:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Max lõimed"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Võimalik maksimaalne kogumälu"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Lubatud maksimaalne tööaeg:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maksimaalne kirjete arv:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minimaalsed ühendused:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL-i tabeli teave - suurused KBaitides"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB mälustatistika (allikas: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP ei ole paigaldatud või selle teed ei ole määratud.  Paigalda see, kui soovid jälgida SNMP-d toetavaid seadmeid."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP versioon"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "MÄRKUS: Suurtes süsteemides võib selle käsu lõpuleviimine võtta mitu minutit kuni tundi ja seetõttu ei tohiks seda Kadupuli kasutajaliidesest käivitada.  Lisateabe saamiseks võid lihtsalt käsureal käivitada 'php -q cli/rebuild_poller_cache.php --help'."
 
-#: utilities.php
-msgid "Name: "
-msgstr "Nimi: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Pole kunagi käivitatud"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Järgmine algusaeg:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Pollitavaid üksusi ei ole"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID-d"
-
-#: utilities.php
-msgid "Other"
-msgstr "Muu"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Ületäitumise hoiatus"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP info"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP teave"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP mooduli teave"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP serverid"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP versioon"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "PHP versiooni 5.5.0+ soovitatakse tugeva paroolide räsimise toe tõttu."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Pollija mälu tipp:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "Pollija vahemälu haldus"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Pollija vahemälu üksused"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Pollija teave"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Eelmise käivituse statistika"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Eelmise käivituse taimerid:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Protsess: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Prots: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Puhasta"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "Puhasta andmeallika statistika"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Puhasta kasutajalogi"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Päringu nimi"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Järjekorras Boost'i kirjed:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD uuendused:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "RRD utiliidid"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "RRDfile'i kontrollija"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "RRDfile'i puhastaja"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "Ehita pollija vahemälu uuesti"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "Ehita ressursivahemälu uuesti"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "Ehita SNMP agendi vahemälu uuesti"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "Vastuvõtja"
-
-#: utilities.php
-msgid "Records"
-msgstr "Kirjed"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Kirjed: %s (ds-read), aeg: %s (sek), GetRows: %s (sek), ResultsCycle: %s (sek), FileAndTemplate: %s (sek), LastUpdate: %s (sek), RRDUpdate: %s (sek), Delete: %s (sek)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Vähenda MySQL/MariaDB mälu alla 80% süsteemimälust.  Säilita lisavahemälu RRDfile'ide jaoks, kui andmebaas asub samas süsteemis RRDfile'idega.  Arvutusmeetodi selgitust vaata allolevatest põhi- ja kliendisummadest."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Vähenda kliendimälu kogumahtu"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Vähenda põhimälu kogumahtu"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Värskendusintervall"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Allesjäänud andmeallikad:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Tulemus"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Käitusaja seadistus"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Töötavad protsessid:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "SNMP agendi vahemälu"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "SNMP agendi teavituste logi"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "SNMP agendi utiliidid"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP versioon:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalaar"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skript"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Skriptiserver:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Skripti ajalõpp"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skript:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Tõsiduse tase: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Olek: <span class=\"deviceRecovering\"><b>Jõude</b></span>, eelmine tööaeg: %s (sek), eelmine töödeldud: %10s (ds-rida)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Olek: <span class=\"deviceUp\"><b>Töötab</b></span>, järel: %s (ds-i), praegune tööaeg: %s (sek), eelmine tööaeg: %s (sek), eelmine töödeldud: %10s (ds-rida)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Õnnestus - parool"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Õnnestus - parooli muutmine"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Õnnestus - token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Süsteemimälu"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Tehniline tugi [%s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "Andmepäringu vahemälu salvestab andmepäringu sisendtüüpidest kogutud teavet. Nende väljade väärtusi saab kasutada graafikute tekstialas legendide, vertikaalsiltide ja GPRINT-ide jaoks ning samuti CDEF-ides."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "Kadupuli logi salvestab statistikat, vigu ja muid teateid olenevalt süsteemi seadetest.  Seda teavet saab kasutada pollija ja rakendusega seotud probleemide tuvastamiseks."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "Selle valiku korral genereeritakse pollija vahemälu uuesti. Kasuta seda valikut ainult andmebaasi krahhi korral, kui sul on pärast krahhi probleeme ja oled juba käivitanud andmebaasi parandustööriistad.  Teise võimalusena, kui sul on probleeme konkreetse seadmega, salvesta see seade lihtsalt uuesti, et selle pollija vahemälu uuesti ehitada.  Sellele käsule on olemas ka samaväärne käsurealiides, mida soovitatakse suurte süsteemide jaoks."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "Selle valiku korral SNMP vahemälu tühjendatakse ja genereeritakse uuesti. Pane tähele, et SNMP vahemälu täielikuks taastamiseks on vaja veel ühte pollija käivitust."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Nõutav miinimum võib suuresti varieeruda, kui kasutajate graafikute vaatamise tegevus on suur."
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "Need on andmed, mis antakse pollijale iga kord selle käivitumisel. Neid andmeid täidetakse/tõlgendatakse ja tulemused suunatakse RRDfile'idesse graafikute jaoks või andmebaasi kuvamiseks."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "See menüüvalik võimaldab vaadata viimaseid sündmusi, mida SNMP agent on registreeritud teavituste vastuvõtjatega seoses käsitlenud."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "See menüüvalik võimaldab vaadata mitmesuguseid boost'i seadeid ja statistikat, mis on seotud praegu töötava Boost'i seadistusega."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "See menüüvalik puhastab andmebaasist kogu olemasoleva andmeallika statistika.  Kui andmeallika statistika on lubatud, algab andmeallikate statistika kogumine uuesti andmekoguja järgmisel läbimisel."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "See näitab kõiki SNMP agendi poolt käsitletavaid objekte."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "See soovitatav mäluväärtus arvutatakse olemasolevate andmeallikate arvu põhjal ja seda tuleb kasutada ainult soovitusena, tegelikud väärtused võivad süsteemiti vajaduste põhjal erineda."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Lõimed: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Ajalõpp"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Boost'i kirjeid kokku:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Andmeallikaid kokku:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Pollija üksusi kokku:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Kokku: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Tabeli olekut ei saanud tuua"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Uuendussagedus:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "Kasuta seda utiliiti puuduvate rrd-failide või rrdfile'ides puuduvate väärtuste probleemide kuvamiseks. Pead lubama rrdcheck'i jaotises Seadistus->Seaded->Andmed"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "Kasutaja sisselogimisajalugu"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Kasutajate sisselogimised"
-
-#: utilities.php
-msgid "User:"
-msgstr "Kasutaja:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Muutuja nimi"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "Vaata Boost'i olekut"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "Kui Kadupulis töötab mitu andmekogujat, püüab Kadupul säilitada kõigi andmekogujate võtmefailide olekut.  See hõlmab kõiki põhi- ja mitte-paigaldusega seotud veebisaidi ja pistikprogrammi faile.  Ressursivahemälu uuesti ehitamise sundimisel tühjendab Kadupul kohaliku ressursivahemälu ja ehitab selle uuesti järgmisel ajastatud pollija käivitamisel.  See paneb kõik kaugandmekogujad oma veebisaidi ja pistikprogrammi faile järjepidevuse suhtes uuesti kontrollima."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Kui kustutate Kadupulist andmeallikaid, ei eemaldata vastavaid RRDfile'e automaatselt.  Kasuta seda utiliiti nende vanade failide eemaldamise hõlbustamiseks."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Oled määranud mälupiiriks 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

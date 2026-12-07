@@ -113,10 +113,7 @@ msgstr "יישור"
 msgid "All Items"
 msgstr "כל הפריטים"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "הכל"
 
@@ -145,12 +142,7 @@ msgstr "ביטול"
 msgid "Clear"
 msgstr "נקה"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "מחיקת מסננים"
 
@@ -206,13 +198,7 @@ msgstr "המר לגרפים רגילים"
 msgid "Create New Aggregate from Aggregates"
 msgstr "צור צבירה חדשה מתוך צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "ברירת מחדל"
 
@@ -233,7 +219,7 @@ msgstr "מחק גרפים"
 msgid "Destination Branch:"
 msgstr "סניף יעד:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "פרטים"
 
@@ -263,10 +249,7 @@ msgstr "תצורת גרף"
 msgid "Graph Title"
 msgstr "כותרת גרף"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "גרפים"
 
@@ -297,7 +280,7 @@ msgstr "כדי להעביר את הגרפים המצטברים להלן לשימ
 msgid "Included in Aggregate"
 msgstr "כלול במצטבר"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "פריטים"
 
@@ -329,13 +312,7 @@ msgstr "לא נמצאו גרפים מצטברים"
 msgid "No Graphs Found"
 msgstr "לא נמצאו גרפים"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ללא"
 
@@ -392,23 +369,11 @@ msgstr "שם הדוח"
 msgid "Return"
 msgstr "חזרה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "חיפוש"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "הגדר / רענן מסננים"
 
@@ -425,10 +390,7 @@ msgstr "הצג פרטי פריט"
 msgid "Size"
 msgstr "גודל"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "תבנית"
 
@@ -772,8 +734,7 @@ msgstr "נקה את כל אסימוני הכניסה לפעולה שלך."
 msgid "Email Address"
 msgstr "כתובת אימייל"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "שם מלא"
 
@@ -891,8 +852,7 @@ msgstr "ההתקן %s לא נוסף ל-Kadupul"
 msgid "Device Name"
 msgstr "שם ההתקן"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "התקנים"
 
@@ -930,8 +890,7 @@ msgstr "בדיקה אחרונה"
 msgid "Location"
 msgstr "מיקום"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "לא זמין"
 
@@ -967,7 +926,7 @@ msgstr "טיהור התגלה התקנים"
 msgid "Reset fields to defaults"
 msgstr "אפס שדות לברירות מחדל"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "Simple Network Management Protocol"
 
@@ -979,9 +938,7 @@ msgstr "שם SNMP"
 msgid "Select Template"
 msgstr "בחירת טמפלייט"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "סטטוס"
 
@@ -1023,11 +980,7 @@ msgstr "אל תציג"
 msgid "Edit Rule Settings"
 msgstr "עריכת הגדרות כלל"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "מאופשר"
 
@@ -1427,7 +1380,7 @@ msgstr "אימות רשימה לבנה נכשל. הפעל את סקריפט CLI 
 msgid "White List Verification Succeeded."
 msgstr "אימות רשימה לבנה עלה בהצלחה."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "פעולה"
 
@@ -1505,7 +1458,7 @@ msgstr "שאילתות נתונים [עריכה: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "לא ניתן למחוק שאילתות נתונים שנמצאות בשימוש. בשימוש מוגדר להיות מופנים על ידי גרף או תבנית גרף."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "שם שאילתה של נתונים"
 
@@ -1554,7 +1507,6 @@ msgid "Equation"
 msgstr "משוואה"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "שדה שם"
 
@@ -1589,9 +1541,7 @@ msgstr "עבור מטה"
 msgid "Move Up"
 msgstr "עבור מעלה"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "שם"
 
@@ -1705,9 +1655,7 @@ msgstr "פעיל"
 msgid "Aggregates"
 msgstr "אגרגטים"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "הכל"
 
@@ -1793,12 +1741,11 @@ msgstr "פריט מקור נתונים %s"
 msgid "Data Source Item Fields"
 msgstr "שדות פריט מקור נתונים"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "שם מקור הנתונים"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "מקורות מידע"
 
@@ -1848,9 +1795,7 @@ msgstr[1] "מחק את כל <strong>הגרפים</strong> המפנים לשני 
 msgstr[2] "מחק את כל <strong>הגרפים</strong> המפנים למקורות נתונים אלה."
 msgstr[3] "מחק את כל <strong>הגרפים</strong> המפנים למקורות נתונים אלה."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "התקן"
 
@@ -1871,10 +1816,7 @@ msgstr[3] "השבת מקורות נתונים"
 msgid "Disable Data Source."
 msgstr "השבת מקור נתונים."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "לא זמין"
 
@@ -2570,7 +2512,7 @@ msgstr "[רשימת גרפים מותאמים אישית - מסנן מתוך ר�
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[רשימת גרפים מותאמים אישית יישומית - סינון מהרשימה]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "תאריך"
 
@@ -2971,8 +2913,7 @@ msgstr "גרפים חדשים עבור [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "גרפים חדשים עבור [כל המכשירים]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "שורות"
 
@@ -3565,7 +3506,7 @@ msgstr "אוטומציה"
 msgid "Base Graph Order"
 msgstr "סדר גרפים בסיסי"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "מצב Boost"
 
@@ -3625,7 +3566,7 @@ msgstr "קלאסי"
 msgid "Clear Log"
 msgstr "נקה רישום"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "נקה יומן משתמש"
 
@@ -4394,7 +4335,7 @@ msgstr "רשימת קבצים שאינם בשימוש"
 msgid "Load Balancer"
 msgstr "איזון עומסים"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "יומן מנהל"
 
@@ -4850,7 +4791,7 @@ msgstr "שמור בהצלחה. הגדרות משוכפלות לאספני נתו
 msgid "Script Query"
 msgstr "שאילתת סקריפט"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "שרת סקריפט"
 
@@ -4992,7 +4933,7 @@ msgstr "TCP Ping סגור"
 msgid "Take Ownership"
 msgstr "לקחת בעלות"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "תמיכה טכנית"
 
@@ -5154,7 +5095,7 @@ msgstr "לא ניתן להגדיל את גודל שדה הסיסמה, בדוק �
 msgid "Unexpected error occurred"
 msgstr "אירעה שגיאה לא צפויה"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "ללא הגבלה"
 
@@ -5251,7 +5192,7 @@ msgstr "גרסה %d"
 msgid "Vietnamese"
 msgstr "ויאטנמית"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "הצג מטמון שאילתת נתונים"
 
@@ -5259,15 +5200,15 @@ msgstr "הצג מטמון שאילתת נתונים"
 msgid "View Log"
 msgstr "לצפות ביומן"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "הצג מטמון פולר"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "הצג מטמון סוכן SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "הצג יומן הודעות של סוכן SNMP"
 
@@ -5275,7 +5216,7 @@ msgstr "הצג יומן הודעות של סוכן SNMP"
 msgid "View SNMP Notification Receivers"
 msgstr "הצג מקלטי הודעות SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "הצג יומן משתמש"
 
@@ -5652,7 +5593,7 @@ msgstr "כתובת דוא\"ל שאליה ניתן להגיע למשתמש."
 msgid "Any named color should be read only."
 msgstr "כל צבע שם צריך להיות לקריאה בלבד."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "תחום אימות"
 
@@ -6850,7 +6791,7 @@ msgstr "שימוש במצב Slope מעיד על צורת הגרפים על חש�
 msgid "VDEF Function"
 msgstr "פונקציה VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "ערך"
 
@@ -7751,7 +7692,7 @@ msgstr "הזן את כתובת ה- IP הראשית של DNS כדי להשתמש 
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "הזן את כתובת ה- IP של ה- DNS המשנית כדי להשתמש בה לחיפוש הפוך."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "שגיאות"
 
@@ -8055,7 +7996,7 @@ msgstr "אם תבחר באפשרות זו, Kadupul תבדוק פלט שחורג 
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "אם ברצונך להפסיק לחלוטין את תהליך הסקרים, בטל את הסימון בתיבה זו."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "מטמון תמונות"
 
@@ -8535,11 +8476,11 @@ msgstr "RRDtool שרת פרוקסי"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool שרת פרוקסי - גיבוי"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDtool גירסה"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "טביעת אצבע של RSA"
 
@@ -8911,7 +8852,7 @@ msgstr "הפשט דומיינים מהתפריטים הנפתחים של מכש�
 msgid "Structure RRDfile Paths"
 msgstr "נתיבי RRD מובנים"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "סיכום"
 
@@ -9620,7 +9561,7 @@ msgstr "אחוז באחוזים"
 msgid "Visual"
 msgstr "חזותי"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "אזהרות"
 
@@ -9833,7 +9774,7 @@ msgstr "יצירת כלל עץ (התקן)"
 msgid "Create Tree Rule (Graph)"
 msgstr "יצירת כלל עץ (תרשים)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "תיאור המכשיר"
 
@@ -9958,12 +9899,10 @@ msgid "There are no Objects that match this rule."
 msgstr "אין אובייקטים שמתאימים לכלל זה."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "סוג"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "לא ידוע"
 
@@ -10163,7 +10102,7 @@ msgstr "%s בתים"
 msgid "%s KBytes"
 msgstr "%s קילובתים"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s מגה-בייט"
@@ -10180,7 +10119,7 @@ msgstr " - ללא סינון (מנהל)"
 msgid " - Admin view"
 msgstr " - תצוגת מנהל מערכת"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI הערה: Kadupul יומן מנקה ממשק ניהול האינטרנט."
@@ -10197,7 +10136,7 @@ msgstr "קדם"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "לחץ על 'המשך' כדי לנקות את קובץ היומן. <br><br><br> הערה: אם יוגדר רישום הן ל- Kadupul והן ל- Syslog, פרטי היומן יישארו ב- Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "איתור באגים"
 
@@ -10213,7 +10152,7 @@ msgstr "הצג"
 msgid "Does Not Match"
 msgstr "אינו תואם"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "רשומות"
 
@@ -10221,7 +10160,7 @@ msgstr "רשומות"
 msgid "Errors++"
 msgstr "שגיאות"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "קובץ"
 
@@ -10229,7 +10168,7 @@ msgstr "קובץ"
 msgid "Head Lines"
 msgstr "שורות ראשונות"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "מסננים יומן"
 
@@ -10247,7 +10186,7 @@ msgstr "התחבר [סה\"כ שורות: %d %s - ללא סינון]"
 msgid "Matches"
 msgstr "התאמות"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "הכי חדש ראשון"
 
@@ -10255,11 +10194,11 @@ msgstr "הכי חדש ראשון"
 msgid "Non Stats"
 msgstr "לא צויין"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "הישן ראשון"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "יומן טיהור"
 
@@ -10268,15 +10207,14 @@ msgid "Recaches"
 msgstr "התאמות"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "רענן"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "שיחות SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "סטטיסטיקה"
 
@@ -10284,7 +10222,7 @@ msgstr "סטטיסטיקה"
 msgid "System Device"
 msgstr "התקן מערכת"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "זנב קווים"
 
@@ -11418,7 +11356,7 @@ msgstr "חותם זמן"
 msgid "Use System Color"
 msgstr "השתמש בצבע מערכת"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "משתמש"
 
@@ -11584,7 +11522,7 @@ msgstr "גרף פריטים [תבנית: %s]"
 msgid "Graph [Template: %s]"
 msgstr "גרף [תבנית: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "מרווח"
 
@@ -12408,7 +12346,7 @@ msgstr "בחר באפשרות זו עבור האתר הראשי."
 msgid "Cli"
 msgstr "קלאסי"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "סדר אלפביתי"
 
@@ -12554,7 +12492,7 @@ msgstr "שגיאה: קובץ השדרוג הנדרש עבור v%s לא נמצא.
 msgid "EXAMPLE:"
 msgstr "דוגמא:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "מנוע"
 
@@ -12750,7 +12688,7 @@ msgstr "מומלץ מאוד לעדכן את הקובץ config.php כדי להפ�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "שיטות קלט נתונים של Kadupul הקוראות לסקריפט עלולות להיות מנוצלות לרעה באופן שמשתמש שאינו מנהל מערכת יוכל לגרום נזק לקבצים שבבעלות חשבון ה-poller, ובמקרים שבהם מישהו מריץ את ה-poller של Kadupul כ-root, עלולות לסכן את מערכת ההפעלה ולאפשר לתוקפים לנצל את התשתית שלך."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "גרסת Kadupul"
 
@@ -13051,7 +12989,7 @@ msgstr "המשאב אינו ניתן לכתיבה"
 msgid "Restart Required"
 msgstr "נדרש"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "פורמט"
 
@@ -13331,7 +13269,7 @@ msgstr "שדרג מ <strong> %s</strong> ל - <strong> %s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "שדרוג מ- v%s (DB%s) ל- v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "אזהרה:"
 
@@ -14603,7 +14541,7 @@ msgstr "התנתקות של Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "אנא סגור את הדפדפן שלך או %sהתחבר שוב%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "גרסה %s"
@@ -14669,11 +14607,11 @@ msgstr "מזהה"
 msgid "Kind"
 msgstr "סוג"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "גישה מקסימלית"
 
@@ -14681,7 +14619,7 @@ msgstr "גישה מקסימלית"
 msgid "Monitored"
 msgstr "פיקוח"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "אין ערכי רישום של הודעת SNMP"
 
@@ -14693,7 +14631,7 @@ msgstr "אין מקלטי הודעות SNMP"
 msgid "No SNMP Notifications"
 msgstr "אין הודעות SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "התראה"
 
@@ -14701,11 +14639,11 @@ msgstr "התראה"
 msgid "Notifications"
 msgstr "התראות"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "טיהור הודעה יומן"
 
@@ -14722,11 +14660,11 @@ msgstr "מקלט הודעת SNMP [עריכה: %s]"
 msgid "SNMP Notification Receiver [new]"
 msgstr "מקלט הודעות SNMP [חדש]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "מקבלי הודעות SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "חומרת"
 
@@ -14738,11 +14676,11 @@ msgstr "רמת החומרה"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "פג תוקפו של טופס מקלט התראות SNMP זה. פתח שוב את המקלט והשתמש בטופס הנוכחי שלו."
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "זמן"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "ורבינדס"
 
@@ -14815,7 +14753,7 @@ msgstr "אינו תואם"
 msgid "Not Compatible, %s"
 msgstr "לא תואם, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "לא הותקן"
 
@@ -15108,7 +15046,7 @@ msgstr[3] "הפעל אוספי נתונים"
 msgid "Full Sync"
 msgstr "סנכרון מלא"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "ממתין"
 
@@ -15200,7 +15138,7 @@ msgstr "מפתח SSL מרחוק מסד נתונים"
 msgid "Remote Database User"
 msgstr "משתמש מסד נתונים מרחוק"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "פועל"
 
@@ -16872,792 +16810,125 @@ msgstr "ניהול קבוצות משתמשים [חדש]"
 msgid "What to do when a User from this User Group logs in."
 msgstr "מה לעשות כאשר משתמש ממשתמש זה נכנס למערכת."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f אחוז תדירות העדכון)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d בתים"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "דקות %d"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d שניות"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GBytes"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(המשתמש הוסר)"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "פעולה [ %s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "אפשר למונח החיפוש לכלול את עמודת האינדקס"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "מאפשר למנהלי מערכת לעיין ביומן המשתמש. מנהלי מערכת יכולים לסנן ולייצא את היומן גם כן."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "מאפשר למנהלי מערכת לשמור על מקלטי התראה של SNMP."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "משוער בתהליך:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "מניח 100 חיבורים פנויים למשתמשי דפי אינטרנט וחיבורים שונים אחרים."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "ניסיונות"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "ממוצע בתים / הקלטה:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "אורך שורה ממוצע"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "שפר על פי דרישה עדכון:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "שפר סטטיסטיקות אחסון"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Boost Utilities"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Cache Directory:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "קבצים במטמון גודל:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "קבצים בקובץ שמור:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "נוסחת חישוב"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "לא ניתן לפתוח את המדריך"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "יומן שינויים"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "נקה"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "נקה יומן Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "נתוני עמודה"
-
-#: utilities.php
-msgid "Comment"
-msgstr "תגובה"
-
-#: utilities.php
-msgid "Community:"
-msgstr "קהילה:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "תהליכים מקבילים"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "תהליכים מקבילים:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "הגדרות תצורה"
-
-#: utilities.php
-msgid "Configured"
-msgstr "הוגדר"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "מצב Boost הנוכחי"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "טבלה Boost הנוכחי (ים) גודל:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "אורך נתונים"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "פריטים מטמון שאילתת נתונים"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "סטטיסטיקת מקור הנתונים נוקתה."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "נתונים סטטיסטיים"
 
-#: utilities.php
-msgid "Database"
-msgstr "מסד נתונים"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "מנוע מסד נתונים:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "הגדרות אחסון נתונים"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "מסד נתונים"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "נמחק / לא חוקי"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Runtime לסטטיסטיקה"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "גרסה שונה של Kadupul ו שדרה!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "מדריך לא קיים !!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "סדר הצגה"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "שגיאה: גרסה RRDtool מותקנת אינה חורגת מהגירסה המוגדרת. <br> אנא בקר %s ובחר את RRDtool כלי השירות הנכון."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "שגיאה: RRDtool 1.2.x + אינו תומך בתבנית תמונות GIF, אך %d \"גרפים ו / או תבניות מוגדרים כ- GIF כפורמט התמונה."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "כל כרטיסיית דפדפן יכולה להשתמש בעד 10 חיבורים בהתאם לדפדפן."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "שגיאה: אין אפשרות לנקות יומן, הקובץ אינו קיים."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "שגיאה: אין אפשרות לנקות יומן, אין הרשאות כתיבה."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "רשומות מרבי משוער:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "נכשל"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "ערך השדה"
-
-#: utilities.php
-msgid "Found"
-msgstr "נמצאו"
-
-#: utilities.php
-msgid "General Information"
-msgstr "פרטים כללים"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "עבור"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "כתובת IP"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "מצב שמור למטמון תמונה:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "כלול אינדקס"
-
-#: utilities.php
-msgid "Index"
-msgstr "אינדקס"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "אורך אינדקס"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "מותקן. <span class=\"deviceDown\">הערה: אם אתה מתכנן להשתמש ב- SNMPv3, עליך להסיר php-snmp ולהשתמש בערכת הכלים Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "זה מאוד הציע לך לשנות לך php.ini memory_limit ל %s או גבוה יותר."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "יומן Kadupul נוקה"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "מערכת ההפעלה Kadupul"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "כלי מערכת של Kadupul"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Kadupul דף תמיכה טכנית. בשימוש על ידי מפתחים ותמיכה טכנית אנשים כדי לסייע עם בעיות Kadupul. כולל בדיקות עבור בעיות תצורה נפוצות."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "זמן סיום אחרון:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "משך הפעלה אחרונה:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "סטטיסטיקה אחרונה"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "זמן התחלה אחרון:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "נוכחי: %s, מינימום נדרש: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "רשומות יומן"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "יומן [סה\"כ שורות: %d - כל הפריטים המוצגים]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "התחבר [סה\"כ שורות: %d - פריטים שאינם תואמים מוסתר]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "נוכחי: %s, מינימום נדרש: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "מקס מותר Boost גודל שולחן:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "זיכרון חיבור מרבי אפשרי"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "זיכרון ליבה מרבי אפשרי"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "מקסימום OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "זיכרון מקסימלי לפולרים מותרים:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "אורך שיא מרבי:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "חוטים מקסימליים"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "זיכרון כולל מרבי אפשרי"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "זמן ריצה מקסימלי:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "רשומות מרבי:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "מינימום חיבורים:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "מידע טבלה MySQL - גדלים ב KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "סטטיסטיקת זיכרון MySQL/MariaDB (מקור: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP לא מותקן או נתיביו אינם מוגדרים. התקן אם ברצונך לפקח על התקנים מופעלים SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP גירסה"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "הערה: במערכות גדולות, פקודה זו עלולה להימשך מספר דקות עד שעות ולכן אין להריץ אותה מממשק המשתמש של Kadupul. תוכל פשוט להריץ 'php -q cli/rebuild_poller_cache.php --help' בשורת הפקודה למידע נוסף."
 
-#: utilities.php
-msgid "Name: "
-msgstr "שם: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "לעולם לא לרוץ"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "זמן התחלה:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "אין פריטים לסקר"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "אחר"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "אזהרה על הצפת"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "מידע PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "מידע PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "מידע מודול PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "שרתי PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "גרסת PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "PHP גרסה 5.5.0+ מומלץ בשל תמיכה חזקה hashing הסיסמה."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "שיא זיכרון פולר:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "ניהול מטמון פולר"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "פריטים מטמון פולר"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "מידע על פולרים"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Runtime לסטטיסטיקה"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "מפורטת טיימרים Runtime:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "תהליך: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "תהליכים: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "מחק"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "ניקוי סטטיסטיקות מקור נתונים"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "טיהור משתמש יומן"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "שם שאילתה"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "רשומות Boost בהמתנה:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "עדכוני RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "RRD כלי עזר"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "RRDfile מנקה"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "RRDfile מנקה"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "לבנות מחדש את המטמון מטמון"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "לבנות מחדש מטמון משאבים"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "לבנות מחדש מטמון SNMPAgent"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "קולט"
-
-#: utilities.php
-msgid "Records"
-msgstr "רשומות"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "רשומות: %s (שורות ds), זמן: %s (שניות), GetRows: %s (שניות), ResultsCycle: %s (שניות), FileAndTemplate: %s (שניות), LastUpdate: %s (שניות), RRDUpdate: %s (שניות), Delete: %s (שניות)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "צמצם את זיכרון MySQL/MariaDB לפחות מ-80% מזיכרון המערכת.  שמור זיכרון מטמון נוסף עבור קבצי RRD אם מסד הנתונים נמצא באותה מערכת כמו קבצי ה-RRD.  ראה את סיכומי הליבה והלקוחות להלן להסבר על שיטת החישוב."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "הפחת את זיכרון הלקוח הכולל"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "הפחת את זיכרון הליבה הכולל"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "מרווח רענון"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "מקורות נתונים שנותרו:"
-
-#: utilities.php
-msgid "Result"
-msgstr "תוצאה"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "הפעל את תצורת הזמן"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "תהליכים פעילים:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "מטמון SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "יומן הודעות SNMPAgent"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "כלי עזר של SNMPAgent"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "גרסת SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "סקלר"
-
-#: utilities.php
-msgid "Script"
-msgstr "סקריפט"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "שרת Script:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "זמן קצוב לתסריט"
-
-#: utilities.php
-msgid "Script:"
-msgstr "תסריט:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "רמת חומרה: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "סטטוס: <span class=\"deviceRecovering\"><b>סרק, זמן</b></span> ריצה מראש: %s (שניות), עיבוד מראש: %10s (שורות ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "סטטוס: <span class=\"deviceUp\"><b>פועל</b></span>, נותר: %s (dses), זמן פעולה נוכחי: %s (שניות), זמן פעולה קודם: %s (שניות), עיבוד קודם: %10s (שורות ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "הצלחה - סיסמה"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "הצלחה - Pswd"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "הצלחה - אסימון"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "זיכרון מערכת"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "תמיכה טכנית [ %s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "מטמון השאילתה נתונים מאחסן מידע שנאסף סוגי קלט שאילתה נתונים. הערכים משדות אלה יכולים לשמש באזור הטקסט של גרפים עבור Legends, תוויות אנכי, וכן GPRINTS כמו גם של CDEF."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "ה- Kadupul Log מאחסן נתונים סטטיסטיים, שגיאה ושאר הודעה בהתאם להגדרות המערכת. מידע זה יכול לשמש כדי לזהות בעיות עם המארח ואת היישום."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "מטמון ה-Poller ייווצר מחדש אם תבחר באפשרות זו. השתמש באפשרות זו רק במקרה של קריסת מסד נתונים אם אתה נתקל בבעיות לאחר הקריסה וכבר הפעלת את כלי תיקון מסד הנתונים. לחלופין, אם אתה נתקל בבעיות בהתקן מסוים, פשוט שמור מחדש את ההתקן כדי לבנות מחדש את מטמון ה-Poller שלו. קיים גם מקביל בממשק שורת הפקודה לפקודה זו, המומלץ עבור מערכות גדולות."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "מטמון ה- SNMP יימחק ויופעל מחדש אם תבחר באפשרות זו. שים לב שזה לוקח עוד פוסטר לרוץ כדי לשחזר את המטמון SNMP לחלוטין."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "המינימום הנדרש יכול להשתנות במידה רבה אם ישנה פעילות כבדה של צפייה בגרף משתמשים."
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "זהו הנתונים המועברים לפולרים בכל פעם שהיא פועלת. נתונים אלה הוא בתורו מבוצע / לפרש את התוצאות מוזנים לתוך RRDfiles עבור גרפים או את מסד הנתונים לתצוגה."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "תפריט זה מאפשר לך להציג את האירועים האחרונים SNMPAgent טיפל ביחס מקלטי הודעה רשומים."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "בחירה זו בתפריט מאפשרת לך להציג הגדרות דחיפה שונים ונתונים סטטיסטיים הקשורים לתצורת Boost הנוכחית."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "בחירת תפריט זו תטהר את כל הנתונים הסטטיסטיים הקיימים על מקור הנתונים מהמאגר. אם סטטיסטיקה של מקור נתונים מופעלת, סטטיסטיקת מקורות הנתונים תחל לאסוף שוב במעבר הבא לאיסוף נתונים."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "זה מציג את כל האובייקטים להיות מטופלים על ידי SNMPAgent."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "ערך זיכרון מוצע זה מחושב על סמך מספר מקור הנתונים הנוכחי והוא רק כדי לשמש הצעה, הערכים בפועל עשויים להשתנות למערכת על פי דרישות."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "תהליכונים: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "נגמר הזמן"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "סה\"כ רשומות Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "סה\"כ מקורות נתונים:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "סך פריטי Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "סך הכל: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "לא ניתן לאחזר את סטטוס הטבלה"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "עדכון תדירות:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "השתמש בכלי שירות זה כדי להציג בעיות עם קבצי rrd חסרים או ערכים חסרים ב - rrdfiles. עליך להפעיל rrdcheck בתצורה ->הגדרות->נתונים"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "כניסה להיסטוריה"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "משתמש כניסות"
-
-#: utilities.php
-msgid "User:"
-msgstr "משתמש:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "שם משתנה"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "הצג מצב Boost"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "בעת הפעלת נתונים מרובים אספנים ב Kadupul, Kadupul ינסה לשמור על המדינה עבור קבצי מפתח על כל אספני נתונים. זה כולל את כל הליבה, שלא להתקין אתר אינטרנט ותוספים קבצים. כאשר אתה מאלץ משאבים מטמון לבנות מחדש, Kadupul יהיה לנקות את המטמון משאבים מקומיים, ולאחר מכן לבנות מחדש את זה ב הבא מתוזמן להתחיל. זה יפעילו את כל הנתונים מרחוק אספנים כדי לבדוק מחדש את אתר האינטרנט שלהם ואת תוסף קבצים עקביות."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "בעת מחיקת מקורות נתונים מ- Kadupul, ה- RRDfiles המקביל לא יוסרו באופן אוטומטי. השתמש בכלי זה כדי להקל על הסרת קבצים ישנים אלה."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "הגדרת את גבול הזיכרון ל'בלתי מוגבל '."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

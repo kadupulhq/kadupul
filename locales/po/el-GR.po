@@ -113,10 +113,7 @@ msgstr "Στοίχιση"
 msgid "All Items"
 msgstr "Όλα τα Είδη"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Οποιοδήποτε"
 
@@ -145,12 +142,7 @@ msgstr "Ακύρωση"
 msgid "Clear"
 msgstr "Καθαρισμός"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
@@ -206,13 +198,7 @@ msgstr "Μετατροπή σε γράφημα LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
@@ -233,7 +219,7 @@ msgstr "Διαγραφή γραφήματος (ων)"
 msgid "Destination Branch:"
 msgstr "Υποκατάστημα προορισμού:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -263,10 +249,7 @@ msgstr "Διαμόρφωση γραφήματος"
 msgid "Graph Title"
 msgstr "Τίτλος γραφήματος"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "Γραφήματα"
 
@@ -297,7 +280,7 @@ msgstr "Για να μεταφέρετε τα παρακάτω συγκεντρ�
 msgid "Included in Aggregate"
 msgstr "Συμπεριλαμβάνεται στο Σύνολο"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Στοιχεία"
 
@@ -329,13 +312,7 @@ msgstr "Δεν βρέθηκαν συγκεντρωτικά γραφήματα"
 msgid "No Graphs Found"
 msgstr "Δεν βρέθηκαν γραφήματα"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Κανένα"
 
@@ -392,23 +369,11 @@ msgstr "Όνομα αναφοράς"
 msgid "Return"
 msgstr "Επιστροφή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Ρύθμιση / Ανανέωση φίλτρων"
 
@@ -425,10 +390,7 @@ msgstr "Εμφάνιση στοιχείων στοιχείου"
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Πρότυπο"
 
@@ -772,8 +734,7 @@ msgstr "Καταργήστε όλα τα διακριτικά συνεδρίας
 msgid "Email Address"
 msgstr "Διεύθυνση Email"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Ονοματεπώνυμο"
 
@@ -891,8 +852,7 @@ msgstr "Η συσκευή %s δεν προστέθηκε στο Kadupul"
 msgid "Device Name"
 msgstr "Όνομα συσκευής"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "Τύπος Συσκευής"
 
@@ -930,8 +890,7 @@ msgstr "Τελευταία Έλεγχος"
 msgid "Location"
 msgstr "Τοποθεσία"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "Μη Διαθέσιμο"
 
@@ -967,7 +926,7 @@ msgstr "Εκκαθάριση εντοπισμένων συσκευών"
 msgid "Reset fields to defaults"
 msgstr "Επαναφέρετε τα πεδία στις προεπιλογές"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP (απλό πρωτόκολλο διαχείρισης δικτύου)"
 
@@ -979,9 +938,7 @@ msgstr "Όνομα SNMP"
 msgid "Select Template"
 msgstr "Επιλογή Πρότυπου"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -1023,11 +980,7 @@ msgstr "Μην εμφανίζεται"
 msgid "Edit Rule Settings"
 msgstr "Επεξεργασία ρυθμίσεων κανόνα"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Ενεργοποιημένο"
 
@@ -1419,7 +1372,7 @@ msgstr "Η επαλήθευση λευκής λίστας απέτυχε. Εκτ
 msgid "White List Verification Succeeded."
 msgstr "Επαλήθευση λευκής λίστας πέτυχε."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "Ενέργεια"
 
@@ -1493,7 +1446,7 @@ msgstr "Ερωτήματα δεδομένων [επεξεργασία: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "Τα ερωτήματα δεδομένων που χρησιμοποιούνται δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από ένα γράφημα ή ένα πρότυπο γραφήματος."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "Όνομα ερωτήματος δεδομένων"
 
@@ -1538,7 +1491,6 @@ msgid "Equation"
 msgstr "Εξίσωση"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "Όνομα Πεδίου"
 
@@ -1573,9 +1525,7 @@ msgstr "Προς τα κάτω"
 msgid "Move Up"
 msgstr "Προς τα πάνω"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "Όνομα"
 
@@ -1689,9 +1639,7 @@ msgstr "Ενεργό"
 msgid "Aggregates"
 msgstr "Μακροοικονομικά μεγέθη"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Όλα"
 
@@ -1767,12 +1715,11 @@ msgstr "Στοιχείο προέλευσης δεδομένων %s"
 msgid "Data Source Item Fields"
 msgstr "Πεδία στοιχείου πηγής δεδομένων"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Όνομα πηγής δεδομένων"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Πηγές δεδομένων"
 
@@ -1816,9 +1763,7 @@ msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sourc
 msgstr[0] "Διαγράψτε όλους τους <strong>διαγράμματα</strong> που αναφέρονται σε αυτή την Πηγή δεδομένων."
 msgstr[1] "Διαγράψτε όλα τα <strong>Γραφήματα</strong> που αναφέρονται σε αυτές τις Πηγές Δεδομένων."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "Συσκευή"
 
@@ -1837,10 +1782,7 @@ msgstr[1] "Απενεργοποιήστε τις Πηγές Δεδομένων"
 msgid "Disable Data Source."
 msgstr "Απενεργοποιήστε την Πηγή δεδομένων."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
@@ -2528,7 +2470,7 @@ msgstr "[Εφαρμογή προσαρμοσμένης γραφήματος - Φ
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[Εφαρμοσμένη προσαρμοσμένη λίστα γραφημάτων - Φιλτράρισμα από τη λίστα]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Ημερομηνία"
 
@@ -2929,8 +2871,7 @@ msgstr "Νέα γραφήματα για [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "Νέα γραφήματα για [Όλες οι συσκευές]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Σειρές"
 
@@ -3523,7 +3464,7 @@ msgstr "Αυτοματισμός"
 msgid "Base Graph Order"
 msgstr "Βασική σειρά γραφημάτων"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Κατάσταση ενίσχυσης"
 
@@ -3583,7 +3524,7 @@ msgstr "Κλασικό"
 msgid "Clear Log"
 msgstr "Διαγραφή αρχείου καταγραφής"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "Εκκαθάριση αρχείου καταγραφής χρήστη"
 
@@ -4352,7 +4293,7 @@ msgstr "Λίστα αχρησιμοποίητων αρχείων"
 msgid "Load Balancer"
 msgstr "Εξισορρόπηση φορτίου"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "Διαχείριση αρχείων καταγραφής"
 
@@ -4808,7 +4749,7 @@ msgstr "Επιτυχής αποθήκευση. Οι ρυθμίσεις αναπ�
 msgid "Script Query"
 msgstr "Ερώτημα δέσμης ενεργειών"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Script Server"
 
@@ -4950,7 +4891,7 @@ msgstr "Ping TCP κλειστό"
 msgid "Take Ownership"
 msgstr "Παίρνω ιδιοκτησία"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "Τεχνική υποστήριξη"
 
@@ -5112,7 +5053,7 @@ msgstr "Αδυναμία αύξησης του μεγέθους του πεδί�
 msgid "Unexpected error occurred"
 msgstr "Παρουσιάστηκε μη αναμενόμενο σφάλμα"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Απεριόριστα"
 
@@ -5209,7 +5150,7 @@ msgstr "Έκδοση %d"
 msgid "Vietnamese"
 msgstr "Βιετναμέζικα"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "Προβολή δεδομένων προσωρινής αποθήκευσης ερωτήματος δεδομένων"
 
@@ -5217,15 +5158,15 @@ msgstr "Προβολή δεδομένων προσωρινής αποθήκευ�
 msgid "View Log"
 msgstr "Προβολή αρχείου καταγραφής"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "Προβολή πολικής προσωρινής αποθήκευσης"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "Προβολή SNMP Agent Cache"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "Προβολή αρχείου καταγραφής ειδοποιήσεων πράκτορα SNMP"
 
@@ -5233,7 +5174,7 @@ msgstr "Προβολή αρχείου καταγραφής ειδοποιήσε�
 msgid "View SNMP Notification Receivers"
 msgstr "Δείτε τους δέκτες ειδοποίησης SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "Δείτε το αρχείο καταγραφής χρήστη"
 
@@ -5610,7 +5551,7 @@ msgstr "Μια διεύθυνση ηλεκτρονικού ταχυδρομεί�
 msgid "Any named color should be read only."
 msgstr "Οποιοδήποτε όνομα χρώματος πρέπει να διαβάζεται μόνο."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Περιοχή ελέγχου ταυτότητας"
 
@@ -6808,7 +6749,7 @@ msgstr "Η χρήση του Slope Mode εξισορροπεί τη μορφή �
 msgid "VDEF Function"
 msgstr "Λειτουργία VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Αξία"
 
@@ -7709,7 +7650,7 @@ msgstr "Καταχωρίστε την κύρια διεύθυνση IP DNS γι�
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Καταχωρίστε τη δευτερεύουσα διεύθυνση IP DNS για να χρησιμοποιήσετε για αντίστροφη αναζήτηση."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Σφάλματα"
 
@@ -8013,7 +7954,7 @@ msgstr "Αν επιλέξετε αυτήν την επιλογή, ο Kadupul θ�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Εάν θέλετε να διακόψετε τελείως τη διαδικασία ψηφοφορίας, καταργήστε την επιλογή αυτού του πλαισίου."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Image Caching"
 
@@ -8493,11 +8434,11 @@ msgstr "RRDtool διακομιστή μεσολάβησης"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Διακομιστή μεσολάβησης RRDtool - δημιουργία αντιγράφων ασφαλείας"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Έκδοση RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA δακτυλικό αποτύπωμα"
 
@@ -8869,7 +8810,7 @@ msgstr "Απογείωση τομέων από αναπτυσσόμενες συ
 msgid "Structure RRDfile Paths"
 msgstr "Δομημένες διαδρομές RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Περίληψη"
 
@@ -9578,7 +9519,7 @@ msgstr "Ποσοστό απόκλισης"
 msgid "Visual"
 msgstr "Οπτικό"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Προειδοποιήσεις"
 
@@ -9791,7 +9732,7 @@ msgstr "Δημιουργία κανόνα δέντρου (Συσκευή)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Δημιουργία κανόνων δέντρου (γράφημα)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Περιγραφή Συσκευής"
 
@@ -9916,12 +9857,10 @@ msgid "There are no Objects that match this rule."
 msgstr "Δεν υπάρχουν αντικείμενα που να ταιριάζουν με αυτόν τον κανόνα."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Τύπος"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Άγνωστο"
 
@@ -10121,7 +10060,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MBytes"
@@ -10138,7 +10077,7 @@ msgstr " - Διαχειριστής χωρίς φιλτράρισμα"
 msgid " - Admin view"
 msgstr " - Προβολή διαχειριστή"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - ΣΗΜΕΙΩΣΗ WEBUI: Το αρχείο καταγραφής Kadupul εκκαθαρίστηκε από τη διεπαφή διαχείρισης ιστού."
@@ -10155,7 +10094,7 @@ msgstr "Ενισχύστε"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να καθαρίσετε το αρχείο καταγραφής. <br><br><br> Σημείωση: Εάν η καταγραφή έχει οριστεί σε Kadupul και Syslog, οι πληροφορίες καταγραφής θα παραμείνουν στο Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Εντοπισμός σφαλμάτων"
 
@@ -10171,7 +10110,7 @@ msgstr "Εμφάνιση"
 msgid "Does Not Match"
 msgstr "Δεν ταιριάζει"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Εγγραφές"
 
@@ -10179,7 +10118,7 @@ msgstr "Εγγραφές"
 msgid "Errors++"
 msgstr "Σφάλματα"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Αρχείο"
 
@@ -10187,7 +10126,7 @@ msgstr "Αρχείο"
 msgid "Head Lines"
 msgstr "Πρώτες γραμμές"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Φίλτρα καταγραφής"
 
@@ -10205,7 +10144,7 @@ msgstr "Αρχειοθέτηση [Συνολικές γραμμές: %d %s - Μ�
 msgid "Matches"
 msgstr "Αντιστοιχίσεις"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Τα νεώτερα πρώτα"
 
@@ -10213,11 +10152,11 @@ msgstr "Τα νεώτερα πρώτα"
 msgid "Non Stats"
 msgstr "Χωρίς στατιστικά"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Τα παλαιότερα πρώτα"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Εκκαθάριση αρχείου καταγραφής"
 
@@ -10226,15 +10165,14 @@ msgid "Recaches"
 msgstr "Ανανεώσεις προσωρινής μνήμης"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL κλήσεις"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Στατιστικά"
 
@@ -10242,7 +10180,7 @@ msgstr "Στατιστικά"
 msgid "System Device"
 msgstr "Συγχρονισμός συσκευών"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Γραμμές ουράς"
 
@@ -11376,7 +11314,7 @@ msgstr "Χρονοδιακόπτες"
 msgid "Use System Color"
 msgstr "Χρήση χρώματος συστήματος"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Χρήστης"
 
@@ -11542,7 +11480,7 @@ msgstr "Στοιχεία γραφήματος [Πρότυπο: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Γράφημα [Πρότυπο: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Διάστημα"
 
@@ -12366,7 +12304,7 @@ msgstr "Επιλέξτε αυτό για τον πρωτεύοντα ιστότ�
 msgid "Cli"
 msgstr "Κλασικό"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Ταξινόμηση"
 
@@ -12512,7 +12450,7 @@ msgstr "ΣΦΑΛΜΑ: Το απαιτούμενο αρχείο αναβάθμι�
 msgid "EXAMPLE:"
 msgstr "ΠΑΡΑΔΕΙΓΜΑ:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Κινητήρας"
 
@@ -12708,7 +12646,7 @@ msgstr "Συνιστάται ανεπιφύλακτα να ενημερώσετ�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Οι μέθοδοι εισαγωγής δεδομένων Kadupul που καλούν ένα σενάριο μπορούν να αξιοποιηθούν με τρόπους που ένας μη διαχειριστής μπορεί να εκτελέσει ζημιά σε οποιοδήποτε αρχείο ανήκει στον λογαριασμό του ψηφοφόρου και σε περιπτώσεις όπου κάποιος εκτελεί το Kadupul poller ως root, μπορεί να θέσει σε κίνδυνο το λειτουργικό σύστημα επιτρέποντας στους εισβολείς να εκμεταλλευτείτε την υποδομή σας."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Έκδοση Kadupul"
 
@@ -13009,7 +12947,7 @@ msgstr "Ο πόρος δεν είναι εγγράψιμος"
 msgid "Restart Required"
 msgstr "Απαιτείται"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Μορφή γραμμής"
 
@@ -13289,7 +13227,7 @@ msgstr "Αναβάθμιση από <strong> %s</strong> σε <strong> %s</stron
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Αναβάθμιση από v%s (DB%s) σε v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ:"
 
@@ -14561,7 +14499,7 @@ msgstr "Αποσύνδεση του Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Παρακαλούμε κλείστε το πρόγραμμα περιήγησής σας ή %sΣυνδεθείτε ξανά%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Έκδοση%s"
@@ -14621,11 +14559,11 @@ msgstr "Id"
 msgid "Kind"
 msgstr "Είδος"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
@@ -14633,7 +14571,7 @@ msgstr "Max-Access"
 msgid "Monitored"
 msgstr "Παρακολούθησα"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Δεν υπάρχουν καταχωρήσεις καταγραφής ειδοποιήσεων SNMP"
 
@@ -14645,7 +14583,7 @@ msgstr "Δεν υπάρχουν δέκτες ειδοποίησης SNMP"
 msgid "No SNMP Notifications"
 msgstr "Δεν υπάρχουν ειδοποιήσεις SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "Ειδοποίηση"
 
@@ -14653,11 +14591,11 @@ msgstr "Ειδοποίηση"
 msgid "Notifications"
 msgstr "Ειδοποιήσεις"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "Έγγραφο ειδοποίησης καθαρισμού"
 
@@ -14674,11 +14612,11 @@ msgstr "Δέκτης ειδοποιήσεων SNMP [επεξεργασία: %s]"
 msgid "SNMP Notification Receiver [new]"
 msgstr "Δέκτης ειδοποιήσεων SNMP [νέος]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "Δέκτες ειδοποίησης SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "Σοβαρότητα"
 
@@ -14690,11 +14628,11 @@ msgstr "Επίπεδο σοβαρότητας"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "Αυτή η φόρμα δέκτη ειδοποιήσεων SNMP έχει λήξει. Ανοίξτε ξανά τον δέκτη και χρησιμοποιήστε την τρέχουσα φόρμα του."
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "Ώρα"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "Varbinds"
 
@@ -14767,7 +14705,7 @@ msgstr "Μη συμβατό"
 msgid "Not Compatible, %s"
 msgstr "Δεν είναι συμβατό, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "Μη εγκατεστημενο"
 
@@ -15042,7 +14980,7 @@ msgstr[1] "Ενεργοποίηση συλλεκτών δεδομένων"
 msgid "Full Sync"
 msgstr "Πλήρης συγχρονισμός"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "Σε αδράνεια"
 
@@ -15134,7 +15072,7 @@ msgstr "Κλειδί SSL απομακρυσμένης βάσης δεδομέν�
 msgid "Remote Database User"
 msgstr "Χρήστη απομακρυσμένης βάσης δεδομένων"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "Τρέχουσες"
 
@@ -16756,792 +16694,125 @@ msgstr "Διαχείριση ομάδων χρηστών [new]"
 msgid "What to do when a User from this User Group logs in."
 msgstr "Τι πρέπει να κάνετε όταν ένας χρήστης από αυτήν την ομάδα χρηστών συνδεθεί."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f τοις εκατό της συχνότητας ενημέρωσης)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Bytes"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d λεπτά"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d δευτερόλεπτα"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GBytes"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Ο χρήστης αφαιρέθηκε)"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Ενέργεια[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Επιτρέψτε στον όρο αναζήτησης να συμπεριλάβει τη στήλη δείκτη"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "Επιτρέπει στους διαχειριστές να περιηγούνται στο αρχείο καταγραφής χρηστών. Οι διαχειριστές μπορούν επίσης να φιλτράρουν και να εξάγουν το αρχείο καταγραφής."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "Επιτρέπει στους διαχειριστές τη διατήρηση των δεκτών ειδοποίησης SNMP."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Κατά προσέγγιση στη διαδικασία:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Υποθέτει 100 εφεδρικές συνδέσεις για χρήστες ιστοσελίδων και άλλες διάφορες συνδέσεις."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Προσπάθειες"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Μ.Ο. Bytes/Εγγραφή:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Μέση γραμμή γραμμής"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Ενίσχυση Ενημέρωση κατ 'απαίτηση:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Ενισχύστε τις στατιστικές αποθήκευσης"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Boost Utilities"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Κατάλογος Cache:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Cached αρχεία Μέγεθος:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Αποθηκευμένα αρχεία:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Τύπος υπολογισμού"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Δεν είναι δυνατή η πρόσβαση στον κατάλογο"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "ChangeLog"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Καθαρισμός"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Διαγραφή του αρχείου Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Στοιχεία στήλης"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Σχόλιο"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Κοινότητα:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Συγχρόνες διαδικασίες"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Ταυτόχρονες διεργασίες:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Ρυθμίσεις διαμόρφωσης"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Ρυθμισμένο"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Κατάσταση τρέχουσας ώθησης"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Τρέχων Πίνακας Ενίσχυσης Μέγεθος:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Μήκος δεδομένων"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Στοιχεία προσωρινής αποθήκευσης ερωτημάτων δεδομένων"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "Τα στατιστικά στοιχεία πηγών δεδομένων εκκαθαρίστηκαν."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "Στατιστικά στοιχεία πηγών δεδομένων"
 
-#: utilities.php
-msgid "Database"
-msgstr "Βάση Δεδομένων"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Μηχανή βάσης δεδομένων:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Ρυθμίσεις αποθήκευσης δεδομένων"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Βάση δεδομένων"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Διαγραφή / Μη έγκυρη"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Στατιστικά χρόνου εκτέλεσης"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Διαφορετική έκδοση του Kadupul και του Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Κατάλογος δεν υπάρχει!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Σειρά εμφάνισης"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERROR: Η εγκατεστημένη έκδοση RRDtool δεν υπερβαίνει τη διαμορφωμένη έκδοση. <br> Επισκεφτείτε το %s και επιλέξτε τη σωστή έκδοση του εργαλείου RRDtool Utility."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: Το εργαλείο RRDtool 1.2.x + δεν υποστηρίζει τη μορφή των εικόνων GIF, αλλά το %d \"γράμματα και / ή τα πρότυπα έχουν οριστεί ως μορφή εικόνας GIF."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Κάθε καρτέλα προγράμματος περιήγησης μπορεί να χρησιμοποιήσει έως και 10 συνδέσεις ανάλογα με το πρόγραμμα περιήγησης."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Σφάλμα: Δεν είναι δυνατή η διαγραφή του αρχείου καταγραφής, το αρχείο δεν υπάρχει."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Σφάλμα: Δεν είναι δυνατή η διαγραφή του αρχείου καταγραφής, δεν υπάρχουν δικαιώματα εγγραφής."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Εκτιμώμενες μέγιστες εγγραφές:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Απέτυχε"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Τιμή πεδίου"
-
-#: utilities.php
-msgid "Found"
-msgstr "Βρέθηκε"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Γενικές πληροφορίες"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Πήγαινε"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP Address"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Κατάσταση προσωρινής αποθήκευσης εικόνων:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Συμπεριλάβετε ευρετήριο"
-
-#: utilities.php
-msgid "Index"
-msgstr "Ευρετήριο"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Μήκος ευρετηρίου"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Εγκατεστημένο. <span class=\"deviceDown\">Σημείωση: Εάν σκοπεύετε να χρησιμοποιήσετε το SNMPv3, πρέπει να καταργήσετε το php-snmp και να χρησιμοποιήσετε το σύνολο εργαλείων Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Προτείνεται ιδιαίτερα να αλλάξετε το php.ini memory_limit σε %s ή υψηλότερο."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Το αρχείο καταγραφής Kadupul εκκαθαρίστηκε"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "Kadupul System Utilities"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Kadupul σελίδα τεχνικής υποστήριξης. Χρησιμοποιείται από προγραμματιστές και άτομα τεχνικής υποστήριξης για να βοηθήσουν σε θέματα στο Kadupul. Περιλαμβάνει ελέγχους για κοινά θέματα διαμόρφωσης."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Τελευταία ώρα λήξης:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Διάρκεια τελευταίας εκτέλεσης:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Στατιστικά τελευταίας εκτέλεσης"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Τελευταία ώρα έναρξης:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Τρέχον: %s, Απαιτείται ελάχιστο: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Καταχωρίσεις καταγραφών"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Καταγραφή [Συνολικές γραμμές: %d - Όλα τα στοιχεία εμφανίζονται]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Αρχειοθέτηση [Συνολικές γραμμές: %d - Στοιχεία που δεν αντιστοιχούν]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MBytes"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Τρέχον: %s, Απαιτείται ελάχιστο: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Μέγιστο επιτρεπόμενο μέγεθος πίνακα ώθησης:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Δυνατότητα μέγιστης μνήμης σύνδεσης"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Μέγιστη δυνατή μνήμη πυρήνα"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Μέγιστο OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Μέγιστη χωρητικότητα μνήμης:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Μέγιστο μήκος εγγραφής:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Μέγιστα θέματα"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Μέγιστη δυνατή συνολική μνήμη"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Μέγιστος επιτρεπόμενος χρόνος εκτέλεσης:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Μέγιστες εγγραφές:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Ελάχιστες συνδέσεις:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Πληροφορίες Πίνακα MySQL - Μεγέθη σε KBytes"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Στατιστικά Μνήμης MySQL/MariaDB (Πηγή: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "Το NET-SNMP δεν έχει εγκατασταθεί ή οι διαδρομές του δεν έχουν ρυθμιστεί. Εγκαταστήστε εάν θέλετε να παρακολουθήσετε συσκευές με δυνατότητα SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Έκδοση NET-SNMP"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "ΣΗΜΕΊΩΣΗ: Σε μεγάλα συστήματα, αυτή η εντολή μπορεί να διαρκέσει αρκετά λεπτά έως ώρες για να ολοκληρωθεί και, ως εκ τούτου, δεν πρέπει να εκτελείται από το περιβάλλον εργασίας χρήστη Kadupul.  Μπορείτε απλά να εκτελέσετε το 'php -q cli/rebuild_poller_cache.php --help' στη γραμμή εντολών για περισσότερες πληροφορίες."
 
-#: utilities.php
-msgid "Name: "
-msgstr "Όνομα: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Ποτέ μην τρέχεις"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Επόμενη ώρα έναρξης:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Δεν υπάρχουν στοιχεία για δημοσκόπηση"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "Άλλο"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Προειδοποίηση υπέρβασης"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Πληροφορίες PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Πληροφορίες PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Πληροφορίες για τις λειτουργικές μονάδες PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Διακομιστές PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Έκδοση PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Συνιστάται η έκδοση PHP 5.5.0+ λόγω της υποστήριξης ισχυρού κατακερματισμού κωδικών πρόσβασης."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Peak Poller Memory:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "Διαχείριση πολικής προσωρινής μνήμης"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Poller Cache στοιχεία"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Περισσότερες πληροφορίες"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Στατιστικά χρόνου εκτέλεσης"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Λεπτομερείς χρονομετρητές χρόνου εκτέλεσης:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Διεργασία: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Διεργασίες: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Διαγραφή"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "Εκκαθάριση στατιστικών πηγών δεδομένων"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Καθαρίστε το αρχείο καταγραφής χρήστη"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Όνομα Ερωτήματος"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Αναμενόμενες εγγραφές ώθησης:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Ενημερώσεις RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "RRD Utilities"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "Ελεγκτής RRDfile"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "RRDfile Cleaner"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "Ανασυγκρότηση της προσωρινής κρυφής μνήμης"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "Επαναδημιουργία προσωρινής μνήμης πόρων"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "Ανακατασκευή της προσωρινής μνήμης SNMPAgent"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "Παραλήπτης"
-
-#: utilities.php
-msgid "Records"
-msgstr "Μητρώα"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Εγγραφές: %s (σειρές ds), Ώρα: %s (δευτ.), GetRows: %s (δευτ.), ResultsCycle: %s (δευτ.), FileAndTemplate: %s (δευτ.), LastUpdate: %s (δευτ.), RRDUpdate: %s (δευτ.), Διαγραφή: %s (δευτ.)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Μειώστε τη μνήμη της MySQL/MariaDB σε λιγότερο από 80% της μνήμης του συστήματος.  Διατηρήστε πρόσθετη προσωρινή μνήμη για τα αρχεία RRD εάν η βάση δεδομένων βρίσκεται στο ίδιο σύστημα με τα αρχεία RRD.  Δείτε παρακάτω τα σύνολα πυρήνα (Core) και πελατών (Client) για επεξήγηση της μεθόδου υπολογισμού."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Μείωση συνολικής μνήμης πελάτη"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Μείωση της συνολικής βασικής μνήμης"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Μεσοδιάστημα ανανέωσης"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Υπολειπόμενες πηγές δεδομένων:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Αποτέλεσμα"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Εκτέλεση ρύθμισης ώρας"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Εκτελούμενες διεργασίες:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Κρυφή μνήμη πράκτορα SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Μητρώο ειδοποιήσεων SNMPAgent"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "Βοηθητικά προγράμματα πράκτορα SNMP"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Έκδοση SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Βαθμωτό μέγεθος"
-
-#: utilities.php
-msgid "Script"
-msgstr "Κείμενο"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Script Server:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Χρονικό όριο δέσμης ενεργειών"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Σενάριο:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Επίπεδο σοβαρότητας: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Κατάσταση: <span class=\"deviceRecovering\"><b>Σε αδράνεια</b></span>, Προηγούμενος χρόνος εκτέλεσης: %s (δευτερόλεπτα), Προηγούμενος επεξεργασμένος: %10s (σειρές ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Κατάσταση: <span class=\"deviceUp\"><b>Εκτέλεση</b></span>, Υπόλοιπο: %s (dses), Τρέχων χρόνος εκτέλεσης: %s (δευτ.), Προηγούμενος χρόνος εκτέλεσης: %s (δευτ.), Προηγούμενος επεξεργασμένος: %10s (σειρές ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Επιτυχία - Κωδικός πρόσβασης"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Επιτυχία - Αλλαγή κωδικού πρόσβασης"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Επιτυχία - Token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Μνήμη συστήματος"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Τεχνική υποστήριξη [ %s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "Η προσωρινή μνήμη ερωτήματος δεδομένων αποθηκεύει τις πληροφορίες που συλλέγονται από τους τύπους εισόδου δεδομένων ερωτήματος. Οι τιμές από αυτά τα πεδία μπορούν να χρησιμοποιηθούν στην περιοχή κειμένου του Graphs for Legends, Vertical Labels και GPRINTS καθώς και στα CDEF."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "Το αρχείο καταγραφής Kadupul αποθηκεύει στατιστικά στοιχεία, σφάλματα και άλλα μηνύματα ανάλογα με τις ρυθμίσεις του συστήματος. Αυτές οι πληροφορίες μπορούν να χρησιμοποιηθούν για τον εντοπισμό προβλημάτων με το poller και την εφαρμογή."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "Η Poller Cache θα επαναδημιουργηθεί αν επιλέξετε αυτήν την επιλογή. Χρησιμοποιήστε αυτήν την επιλογή μόνο σε περίπτωση συντριβής βάσης δεδομένων, εάν αντιμετωπίζετε ζητήματα μετά τη συντριβή και έχετε ήδη εκτελέσει τα εργαλεία επισκευής βάσης δεδομένων. Εναλλακτικά, εάν αντιμετωπίζετε προβλήματα με μια συγκεκριμένη συσκευή, απλά αποθηκεύστε εκ νέου τη Συσκευή για να δημιουργήσετε ξανά τη Poller Cache. Υπάρχει επίσης μια διεπαφή γραμμής εντολών ισοδύναμη με αυτήν την εντολή που συνιστάται για μεγάλα συστήματα."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "Η προσωρινή μνήμη SNMP θα εκκαθαριστεί και θα επανέλθει εάν επιλέξετε αυτήν την επιλογή. Λάβετε υπόψη ότι χρειάζεται να εκτελεστεί άλλη λειτουργία πολλικής αποκατάστασης για την πλήρη αποκατάσταση της προσωρινής μνήμης SNMP."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Το ελάχιστο απαιτούμενο μπορεί να διαφέρει πολύ εάν υπάρχει έντονη δραστηριότητα προβολής γραφικών χρηστών."
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "Αυτά είναι τα δεδομένα που μεταφέρονται στο poller κάθε φορά που εκτελείται. Αυτά τα δεδομένα μετά με τη σειρά τους εκτελούνται / ερμηνεύονται και τα αποτελέσματα τροφοδοτούνται στα RRDfiles για τη γραφική παράσταση ή τη βάση δεδομένων για εμφάνιση."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "Αυτή η επιλογή μενού σας επιτρέπει να δείτε τα τελευταία συμβάντα που έχει χειριστεί το SNMPAgent σε σχέση με τους καταχωρημένους δέκτες ειδοποίησης."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "Αυτή η επιλογή μενού σας επιτρέπει να δείτε διάφορες ρυθμίσεις ώθησης και στατιστικά στοιχεία που σχετίζονται με την τρέχουσα διαμόρφωση Boost."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "Αυτή η επιλογή μενού θα εκκαθαρίσει όλα τα υπάρχοντα στατιστικά στοιχεία προέλευσης δεδομένων από τη βάση δεδομένων. Εάν είναι ενεργοποιημένη η Στατιστική Πηγής Δεδομένων, τα Στατιστικά Πηγών Δεδομένων θα αρχίσουν ξανά τη συλλογή τους στο επόμενο πάσο Συλλέκτη Δεδομένων."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "Αυτό δείχνει όλα τα αντικείμενα που χειρίζεται το SNMPAgent."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Αυτή η προτεινόμενη τιμή μνήμης υπολογίζεται με βάση τον αριθμό των πηγών δεδομένων που υπάρχουν και πρόκειται να χρησιμοποιηθεί μόνο ως πρόταση, οι πραγματικές τιμές μπορεί να ποικίλουν από σύστημα σε σύστημα βάσει των απαιτήσεων."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Νήματα: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Λήξη χρόνου"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Συνολικές εγγραφές ώθησης:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Συνολικές πηγές δεδομένων:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Σύνολο στοιχείων Poller:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Σύνολο: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Δεν είναι δυνατή η ανάκτηση της κατάστασης του πίνακα"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Συχνότητα ενημέρωσης:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "Χρησιμοποιήστε αυτό το βοηθητικό πρόγραμμα για να εμφανίσετε προβλήματα με αρχεία που λείπουν ή τιμές που λείπουν σε αρχεία rrd. Χρειάζεται να ενεργοποιήσετε το rrdcheck στο Configuration->Settings->Data"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "Ιστορικό σύνδεσης χρήστη"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Σύνδεση χρήστη"
-
-#: utilities.php
-msgid "User:"
-msgstr "Χρήστης:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Όνομα Μεταβλητής"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "Προβολή κατάστασης αύξησης"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "Όταν χρησιμοποιείτε πολλαπλούς συλλέκτες δεδομένων στο Kadupul, ο Kadupul θα επιχειρήσει να διατηρήσει την κατάσταση για τα βασικά αρχεία σε όλους τους συλλέκτες δεδομένων. Αυτό περιλαμβάνει όλες τις βασικές ιστοσελίδες και αρχεία προσθηκών που δεν σχετίζονται με την εγκατάσταση. Όταν αναγκάζετε την ανασύσταση της προσωρινής μνήμης πόρων, ο Kadupul θα εκκαθαρίσει την τοπική προσωρινή μνήμη πόρων και, στη συνέχεια, θα την ανοικοδομήσει κατά την επόμενη προγραμματισμένη εκκίνηση του poller. Αυτό θα ενεργοποιήσει όλους τους συλλέκτες απομακρυσμένων δεδομένων για να ελέγξουν εκ νέου τον ιστοτόπο τους και τα αρχεία προσθηκών για λόγους συνέπειας."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Όταν διαγράφετε τις Πηγές Δεδομένων από τον Kadupul, τα αντίστοιχα αρχεία RRD δεν καταργούνται αυτόματα. Χρησιμοποιήστε αυτό το βοηθητικό πρόγραμμα για να διευκολύνετε την αφαίρεση αυτών των παλιών αρχείων."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Έχετε ορίσει το όριο μνήμης σε 'απεριόριστο'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

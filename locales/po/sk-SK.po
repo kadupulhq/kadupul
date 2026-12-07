@@ -112,10 +112,7 @@ msgstr "Zarovnanie"
 msgid "All Items"
 msgstr "Všetky položky"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Ľubovoľné"
 
@@ -144,12 +141,7 @@ msgstr "Zrušiť"
 msgid "Clear"
 msgstr "Vymazať"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Vymazať filtre"
 
@@ -205,13 +197,7 @@ msgstr "Previesť na normálne grafy"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Vytvoriť nový agregát z agregátov"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Predvolené"
 
@@ -232,7 +218,7 @@ msgstr "Odstrániť grafy"
 msgid "Destination Branch:"
 msgstr "Cieľová vetva:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Podrobnosti"
 
@@ -262,10 +248,7 @@ msgstr "Konfigurácia grafu"
 msgid "Graph Title"
 msgstr "Názov grafu"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "Grafy"
 
@@ -296,7 +279,7 @@ msgstr "Aby bolo možné nižšie uvedené agregované grafy migrovať na použi
 msgid "Included in Aggregate"
 msgstr "Zahrnuté v agregáte"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Položky"
 
@@ -328,13 +311,7 @@ msgstr "Nenašli sa žiadne agregované grafy"
 msgid "No Graphs Found"
 msgstr "Nenašli sa žiadne grafy"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Žiadne"
 
@@ -391,23 +368,11 @@ msgstr "Názov reportu"
 msgid "Return"
 msgstr "Späť"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Hľadať"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Nastaviť/obnoviť filtre"
 
@@ -424,10 +389,7 @@ msgstr "Zobraziť podrobnosti položiek"
 msgid "Size"
 msgstr "Veľkosť"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Šablóna"
 
@@ -771,8 +733,7 @@ msgstr "Vymazať všetky vaše tokeny prihlasovacích relácií."
 msgid "Email Address"
 msgstr "E-mailová adresa"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Celé meno"
 
@@ -890,8 +851,7 @@ msgstr "Zariadenie %s nebolo pridané do Kadupul"
 msgid "Device Name"
 msgstr "Názov zariadenia"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "Zariadenia"
 
@@ -929,8 +889,7 @@ msgstr "Posledná kontrola"
 msgid "Location"
 msgstr "Umiestnenie"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -966,7 +925,7 @@ msgstr "Vyčistiť objavené zariadenia"
 msgid "Reset fields to defaults"
 msgstr "Obnoviť polia na predvolené hodnoty"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -978,9 +937,7 @@ msgstr "Názov SNMP"
 msgid "Select Template"
 msgstr "Vybrať šablónu"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Stav"
 
@@ -1022,11 +979,7 @@ msgstr "Nezobrazovať"
 msgid "Edit Rule Settings"
 msgstr "Upraviť nastavenia pravidla"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Povolené"
 
@@ -1422,7 +1375,7 @@ msgstr "Overenie zoznamu povolených zlyhalo.  Spustite skript CLI input_whiteli
 msgid "White List Verification Succeeded."
 msgstr "Overenie zoznamu povolených bolo úspešné."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "Akcia"
 
@@ -1498,7 +1451,7 @@ msgstr "Dotazy na dáta [úprava: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "Dotazy na dáta, ktoré sa používajú, nie je možné odstrániť. Používaný znamená, že sa naň odkazuje graf alebo šablóna grafu."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "Názov dotazu na dáta"
 
@@ -1545,7 +1498,6 @@ msgid "Equation"
 msgstr "Rovnica"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "Názov poľa"
 
@@ -1580,9 +1532,7 @@ msgstr "Posunúť nižšie"
 msgid "Move Up"
 msgstr "Posunúť vyššie"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "Názov"
 
@@ -1696,9 +1646,7 @@ msgstr "Aktívne"
 msgid "Aggregates"
 msgstr "Agregáty"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Všetky"
 
@@ -1779,12 +1727,11 @@ msgstr "Položka zdroja dát %s"
 msgid "Data Source Item Fields"
 msgstr "Polia položky zdroja dát"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Názov zdroja dát"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Zdroje dát"
 
@@ -1831,9 +1778,7 @@ msgstr[0] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tento
 msgstr[1] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tieto zdroje dát."
 msgstr[2] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tieto zdroje dát."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "Zariadenie"
 
@@ -1853,10 +1798,7 @@ msgstr[2] "Zakázať zdroje dát"
 msgid "Disable Data Source."
 msgstr "Zakázať zdroj dát."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "Zakázané"
 
@@ -2548,7 +2490,7 @@ msgstr "[ Použitý vlastný zoznam grafov - filtrovanie ZO zoznamu ]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Použitý vlastný zoznam grafov - filtrovanie zo zoznamu ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Dátum"
 
@@ -2949,8 +2891,7 @@ msgstr "Nové grafy pre [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "Nové grafy pre [ Všetky zariadenia ]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Riadky"
 
@@ -3543,7 +3484,7 @@ msgstr "Automatizácia"
 msgid "Base Graph Order"
 msgstr "Základné poradie grafov"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Stav Boost"
 
@@ -3603,7 +3544,7 @@ msgstr "Klasická"
 msgid "Clear Log"
 msgstr "Vymazať log"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "Vymazať používateľský log"
 
@@ -4372,7 +4313,7 @@ msgstr "Zoznam nepoužívaných súborov"
 msgid "Load Balancer"
 msgstr "Záťažový balancér"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "Správa logov"
 
@@ -4828,7 +4769,7 @@ msgstr "Uloženie bolo úspešné. Nastavenia boli replikované do vzdialených 
 msgid "Script Query"
 msgstr "Dotaz skriptom"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Skriptový server"
 
@@ -4970,7 +4911,7 @@ msgstr "TCP Ping uzavretý"
 msgid "Take Ownership"
 msgstr "Prevziať vlastníctvo"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "Technická podpora"
 
@@ -5132,7 +5073,7 @@ msgstr "Nepodarilo sa zväčšiť pole hesla, skontrolujte oprávnenia používa
 msgid "Unexpected error occurred"
 msgstr "Vyskytla sa neočakávaná chyba"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Neobmedzene"
 
@@ -5229,7 +5170,7 @@ msgstr "Verzia %d"
 msgid "Vietnamese"
 msgstr "Vietnamčina"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "Zobraziť cache dotazov na dáta"
 
@@ -5237,15 +5178,15 @@ msgstr "Zobraziť cache dotazov na dáta"
 msgid "View Log"
 msgstr "Zobraziť log"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "Zobraziť cache pollera"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "Zobraziť cache agenta SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "Zobraziť log oznámení agenta SNMP"
 
@@ -5253,7 +5194,7 @@ msgstr "Zobraziť log oznámení agenta SNMP"
 msgid "View SNMP Notification Receivers"
 msgstr "Zobraziť príjemcov oznámení SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "Zobraziť používateľský log"
 
@@ -5630,7 +5571,7 @@ msgstr "E-mailová adresa, na ktorej je používateľ dostupný."
 msgid "Any named color should be read only."
 msgstr "Každá pomenovaná farba by mala byť len na čítanie."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Oblasť overovania"
 
@@ -6828,7 +6769,7 @@ msgstr "Režim sklonu vyhladí tvar grafov na úkor určitého rozlíšenia na o
 msgid "VDEF Function"
 msgstr "Funkcia VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Hodnota"
 
@@ -7729,7 +7670,7 @@ msgstr "Zadajte primárnu adresu IP DNS, ktorá sa použije na spätné vyhľad�
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Zadajte sekundárnu adresu IP DNS, ktorá sa použije na spätné vyhľadávania."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Chyby"
 
@@ -8033,7 +7974,7 @@ msgstr "Ak vyberiete túto možnosť, Kadupul skontroluje výstup, ktorý presah
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Ak chcete proces pollingu úplne zastaviť, zrušte zaškrtnutie tohto políčka."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Ukladanie obrázkov do vyrovnávacej pamäte"
 
@@ -8513,11 +8454,11 @@ msgstr "Proxy server RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Proxy server RRDtool - záloha"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Verzia RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Odtlačok RSA"
 
@@ -8889,7 +8830,7 @@ msgstr "Odstrániť domény z rozbaľovacích zoznamov zariadení"
 msgid "Structure RRDfile Paths"
 msgstr "Štruktúrované cesty RRDfile"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Súhrn"
 
@@ -9598,7 +9539,7 @@ msgstr "Percento rozptylu"
 msgid "Visual"
 msgstr "Vzhľad"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Upozornenia"
 
@@ -9811,7 +9752,7 @@ msgstr "Pravidlo vytvorenia stromu (zariadenie)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Pravidlo vytvorenia stromu (graf)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Popis zariadenia"
 
@@ -9936,12 +9877,10 @@ msgid "There are no Objects that match this rule."
 msgstr "Neexistujú žiadne objekty zodpovedajúce tomuto pravidlu."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Typ"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Neznáme"
 
@@ -10141,7 +10080,7 @@ msgstr "%s B"
 msgid "%s KBytes"
 msgstr "%s KB"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s MB"
@@ -10158,7 +10097,7 @@ msgstr " - Správca bez filtra"
 msgid " - Admin view"
 msgstr " - Zobrazenie správcu"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - POZNÁMKA WEBUI: Log Kadupul bol vymazaný z webového rozhrania správy."
@@ -10175,7 +10114,7 @@ msgstr "Boost"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Kliknutím na 'Pokračovať' vymažete súbor logu.<br><br><br>Poznámka: Ak je logovanie nastavené na Kadupul aj Syslog, informácie logu zostanú v Syslog."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Ladenie"
 
@@ -10191,7 +10130,7 @@ msgstr "Zobrazenie"
 msgid "Does Not Match"
 msgstr "Nezodpovedá"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Záznamy"
 
@@ -10199,7 +10138,7 @@ msgstr "Záznamy"
 msgid "Errors++"
 msgstr "Chyby++"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Súbor"
 
@@ -10207,7 +10146,7 @@ msgstr "Súbor"
 msgid "Head Lines"
 msgstr "Riadky od začiatku"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Filtre logu"
 
@@ -10225,7 +10164,7 @@ msgstr "Log [Celkový počet riadkov: %d %s - bez filtra]"
 msgid "Matches"
 msgstr "Zodpovedá"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Najnovšie prvé"
 
@@ -10233,11 +10172,11 @@ msgstr "Najnovšie prvé"
 msgid "Non Stats"
 msgstr "Bez štatistík"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Najstaršie prvé"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Vymazať log"
 
@@ -10246,15 +10185,14 @@ msgid "Recaches"
 msgstr "Opätovné ukladanie do vyrovnávacej pamäte"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "Obnoviť"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "Volania SQL"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Štatistiky"
 
@@ -10262,7 +10200,7 @@ msgstr "Štatistiky"
 msgid "System Device"
 msgstr "Systémové zariadenie"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Riadky od konca"
 
@@ -11396,7 +11334,7 @@ msgstr "Časové pečiatky"
 msgid "Use System Color"
 msgstr "Použiť systémovú farbu"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Používateľ"
 
@@ -11562,7 +11500,7 @@ msgstr "Položky grafu [Šablóna: %s]"
 msgid "Graph [Template: %s]"
 msgstr "Graf [Šablóna: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Interval"
 
@@ -12386,7 +12324,7 @@ msgstr "Vyberte túto možnosť pre primárnu lokalitu."
 msgid "Cli"
 msgstr "Cli"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Porovnávanie"
 
@@ -12532,7 +12470,7 @@ msgstr "CHYBA: Požadovaný súbor upgradu pre v%s sa nenašiel."
 msgid "EXAMPLE:"
 msgstr "PRÍKLAD:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Engine"
 
@@ -12728,7 +12666,7 @@ msgstr "Dôrazne sa odporúča aktualizovať config.php na povolenie tejto funkc
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Metódy vstupu dát Kadupul, ktoré volajú skript, sa dajú zneužiť tak, že neadministrátor môže poškodiť súbory vlastnené účtom pollera, a v prípadoch, keď niekto spúšťa poller Kadupul ako root, môže ohroziť operačný systém, čo umožňuje útočníkom zneužiť vašu infraštruktúru."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Verzia Kadupul"
 
@@ -13029,7 +12967,7 @@ msgstr "Zdroj nie je zapisovateľný"
 msgid "Restart Required"
 msgstr "Vyžaduje sa reštart"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Formát riadkov"
 
@@ -13309,7 +13247,7 @@ msgstr "Upgrade z <strong>%s</strong> na <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Upgrade z v%s (DB %s) na v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "UPOZORNENIE:"
 
@@ -14581,7 +14519,7 @@ msgstr "Odhlásiť sa z Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Zatvorte prosím prehliadač alebo %sPrihláste sa znova%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Verzia %s"
@@ -14644,11 +14582,11 @@ msgstr "Id"
 msgid "Kind"
 msgstr "Druh"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "Max-Access"
 
@@ -14656,7 +14594,7 @@ msgstr "Max-Access"
 msgid "Monitored"
 msgstr "Monitorované"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Žiadne záznamy v logu oznámení SNMP"
 
@@ -14668,7 +14606,7 @@ msgstr "Žiadni príjemcovia oznámení SNMP"
 msgid "No SNMP Notifications"
 msgstr "Žiadne oznámenia SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "Oznámenie"
 
@@ -14676,11 +14614,11 @@ msgstr "Oznámenie"
 msgid "Notifications"
 msgstr "Oznámenia"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "Vyčistiť log oznámení"
 
@@ -14697,11 +14635,11 @@ msgstr "Príjemca oznámení SNMP [upraviť: %s]"
 msgid "SNMP Notification Receiver [new]"
 msgstr "Príjemca oznámení SNMP [nový]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "Príjemcovia oznámení SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "Závažnosť"
 
@@ -14713,11 +14651,11 @@ msgstr "Úroveň závažnosti"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "Platnosť tohto formulára príjemcu oznámení SNMP vypršala. Otvorte príjemcu znova a použite jeho aktuálny formulár."
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "Čas"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "Varbinds"
 
@@ -14790,7 +14728,7 @@ msgstr "Nekompatibilné"
 msgid "Not Compatible, %s"
 msgstr "Nekompatibilné, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "Nenainštalované"
 
@@ -15074,7 +15012,7 @@ msgstr[2] "Povoliť zberačov dát"
 msgid "Full Sync"
 msgstr "Úplná synchronizácia"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "Nečinné"
 
@@ -15166,7 +15104,7 @@ msgstr "Kľúč SSL vzdialenej databázy"
 msgid "Remote Database User"
 msgstr "Používateľ vzdialenej databázy"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "Beží"
 
@@ -16813,792 +16751,125 @@ msgstr "Správa skupín používateľov [nová]"
 msgid "What to do when a User from this User Group logs in."
 msgstr "Čo sa má stať, keď sa prihlási používateľ z tejto skupiny používateľov."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f percenta frekvencie aktualizácie)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d bajtov"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d minút"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d sekúnd"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GB"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Používateľ odstránený)"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Akcia[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Povoliť, aby hľadaný výraz zahŕňal stĺpec indexu"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "Umožňuje administrátorom prehliadať log používateľov.  Administrátori môžu log aj filtrovať a exportovať."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "Umožňuje administrátorom spravovať príjemcov oznámení SNMP."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Približne v spracovaní:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Predpokladá 100 rezervných pripojení pre používateľov webových stránok a rôzne ďalšie pripojenia."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Pokusy"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Priem. bajtov/záznam:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Priem. dĺžka riadka"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Aktualizácia Boost na požiadanie:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Štatistiky úložiska Boost"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Nástroje Boost"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Adresár vyrovnávacej pamäte:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Veľkosť súborov vo vyrovnávacej pamäti:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Súbory vo vyrovnávacej pamäti:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Vzorec výpočtu"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Nepodarilo sa otvoriť adresár"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Zoznam zmien"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Vymazať"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Vymazať log Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Dáta stĺpca"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Komentár"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Komunita:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Súbežné procesy"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Súbežné procesy:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Konfiguračné nastavenia"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Nakonfigurované"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Aktuálny stav Boost"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Aktuálna veľkosť tabuliek Boost:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Dĺžka dát"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Položky vyrovnávacej pamäte dotazov na dáta"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "Štatistiky zdroja dát boli vyčistené."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "Nástroje štatistík zdrojov dát"
 
-#: utilities.php
-msgid "Database"
-msgstr "Databáza"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Databázový engine:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Nastavenia databázy"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "Stav databázy"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Odstránené/neplatné"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Podrobné štatistiky behu"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Rôzne verzie Kadupul a Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Adresár NEEXISTUJE!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Poradie zobrazenia"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "CHYBA: Nainštalovaná verzia RRDtool nepresahuje nakonfigurovanú verziu.<br>Navštívte %s a vyberte správnu verziu nástroja RRDtool."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "CHYBA: RRDtool 1.2.x+ nepodporuje obrazový formát GIF, ale %d graf(ov) a/alebo šablón má ako obrazový formát nastavený GIF."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Každá karta prehliadača môže použiť až 10 pripojení v závislosti od prehliadača."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Chyba: Nepodarilo sa vymazať log, súbor neexistuje."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Chyba: Nepodarilo sa vymazať log, chýbajú oprávnenia na zápis."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Odhadovaný maximálny počet záznamov:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Zlyhalo"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Hodnota poľa"
-
-#: utilities.php
-msgid "Found"
-msgstr "Nájdené"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Všeobecné informácie"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Použiť"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP adresa"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Stav ukladania obrázkov do vyrovnávacej pamäte:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Zahrnúť index"
-
-#: utilities.php
-msgid "Index"
-msgstr "Index"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Dĺžka indexu"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Nainštalované. <span class=\"deviceDown\">Poznámka: Ak plánujete používať SNMPv3, musíte odstrániť php-snmp a použiť sadu nástrojov Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Dôrazne sa odporúča zmeniť memory_limit v php.ini na %s alebo vyššie."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Log Kadupul bol vymazaný"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "OS Kadupul"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "Systémové nástroje Kadupul"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Stránka technickej podpory Kadupul.  Používajú ju vývojári a pracovníci technickej podpory na pomoc pri problémoch v Kadupul.  Obsahuje kontroly bežných problémov s konfiguráciou."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Čas posledného konca:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Trvanie posledného behu:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Štatistiky posledného behu"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Čas posledného štartu:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Lokálny server: Aktuálne: %s, min. požadované: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Záznamy logu"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Log [Celkový počet riadkov: %d - zobrazené všetky položky]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Log [Celkový počet riadkov: %d - nezodpovedajúce položky skryté]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "MB"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Hlavný server: Aktuálne: %s, min. požadované: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Max. povolená veľkosť tabuľky Boost:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Maximálna možná pamäť pripojení"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Maximálna možná pamäť jadra"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Max. OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Max. povolená pamäť pollera:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Max. dĺžka záznamu:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Max. vlákien"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Maximálna možná celková pamäť"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Maximálny povolený čas behu:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Maximálny počet záznamov:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Minimálny počet pripojení:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Informácie o tabuľkách MySQL - veľkosti v KB"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Štatistiky pamäte MySQL/MariaDB (zdroj: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP nie je nainštalovaný alebo jeho cesty nie sú nastavené.  Ak chcete monitorovať zariadenia s povoleným SNMP, nainštalujte ho."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "Verzia NET-SNMP"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "POZNÁMKA: Vo veľkých systémoch môže tento príkaz trvať niekoľko minút až hodín, preto by sa nemal spúšťať z používateľského rozhrania Kadupul.  Ďalšie informácie získate jednoduchým spustením 'php -q cli/rebuild_poller_cache.php --help' v príkazovom riadku."
 
-#: utilities.php
-msgid "Name: "
-msgstr "Názov: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Nikdy nebežalo"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Čas ďalšieho štartu:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Žiadne položky na polling"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "Iné"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Upozornenie na preťaženie"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Informácie o PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Informácie o PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Informácie o module PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "OS PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "Servery PHP"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Verzia PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Odporúča sa PHP verzie 5.5.0+ vďaka podpore silného hashovania hesiel."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Špičková pamäť pollera:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "Správa vyrovnávacej pamäte pollera"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Položky vyrovnávacej pamäte pollera"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Informácie o pollerovi"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Štatistiky predchádzajúceho behu"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Časovače predchádzajúceho behu:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Proces: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Procesy: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Vyčistiť"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "Vyčistiť štatistiky zdrojov dát"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Vyčistiť log používateľov"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Názov dotazu"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Záznamy Boost vo fronte:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Aktualizácie RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "Nástroje RRD"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "Kontrola RRDfile"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "Čistič RRDfile"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "Znova zostaviť vyrovnávaciu pamäť pollera"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "Znova zostaviť vyrovnávaciu pamäť zdrojov"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "Znova zostaviť vyrovnávaciu pamäť agenta SNMP"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "Príjemca"
-
-#: utilities.php
-msgid "Records"
-msgstr "Záznamy"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Záznamy: %s (riadky ds), Čas: %s (s), GetRows: %s (s), ResultsCycle: %s (s), FileAndTemplate: %s (s), LastUpdate: %s (s), RRDUpdate: %s (s), Delete: %s (s)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Znížte pamäť MySQL/MariaDB na menej ako 80% systémovej pamäte.  Ak je databáza v rovnakom systéme ako RRDfiles, ponechajte dodatočnú pamäť cache pre RRDfiles.  Vysvetlenie spôsobu výpočtu nájdete v celkových hodnotách jadra a klientov nižšie."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Znížiť celkovú pamäť klientov"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Znížiť celkovú pamäť jadra"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Interval obnovenia"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Zostávajúce zdroje dát:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Výsledok"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Konfigurácia behu"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Bežiace procesy:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Vyrovnávacia pamäť agenta SNMP"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Log oznámení agenta SNMP"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "Nástroje agenta SNMP"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Verzia SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Skalár"
-
-#: utilities.php
-msgid "Script"
-msgstr "Skript"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Script Server:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Časový limit skriptu"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Skript:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Úroveň závažnosti: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Stav: <span class=\"deviceRecovering\"><b>Nečinný</b></span>, PredchádzajúciČasBehu: %s (s), PredchádzajúceSpracované: %10s (riadky ds)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Stav: <span class=\"deviceUp\"><b>Beží</b></span>, Zostáva: %s (ds), AktuálnyČasBehu: %s (s), PredchádzajúciČasBehu: %s (s), PredchádzajúceSpracované: %10s (riadky ds)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Úspech - heslo"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Úspech - zmena hesla"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Úspech - token"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Systémová pamäť"
-
-#: utilities.php
-msgid "TBD"
-msgstr "Bude určené"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Technická podpora [%s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "Vyrovnávacia pamäť dotazov na dáta ukladá informácie zozbierané zo vstupných typov dotazov na dáta. Hodnoty z týchto polí možno použiť v textovej oblasti grafov pre legendy, zvislé popisky a GPRINT, ako aj v CDEF."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "Log Kadupul ukladá štatistiky, chyby a ďalšie správy v závislosti od systémových nastavení.  Tieto informácie možno použiť na identifikáciu problémov s pollerom a aplikáciou."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "Ak vyberiete túto možnosť, vyrovnávacia pamäť pollera sa vygeneruje znova. Použite túto možnosť iba v prípade pádu databázy, ak po páde máte problémy a už ste spustili nástroje na opravu databázy.  Alternatívne, ak máte problémy s konkrétnym zariadením, jednoducho toto zariadenie znova uložte, aby sa znova zostavila jeho vyrovnávacia pamäť pollera.  Existuje aj ekvivalent tohto príkazu v rozhraní príkazového riadka, ktorý sa odporúča pre veľké systémy."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "Ak vyberiete túto možnosť, vyrovnávacia pamäť SNMP sa vymaže a vygeneruje znova. Upozorňujeme, že na úplné obnovenie vyrovnávacej pamäte SNMP je potrebný ďalší beh pollera."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Minimálny požadovaný počet sa môže výrazne líšiť pri intenzívnom prezeraní grafov používateľmi."
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "Toto sú dáta, ktoré sa odovzdávajú pollerovi pri každom spustení. Tieto dáta sa potom vykonávajú/interpretujú a výsledky sa zapisujú do RRDfiles na tvorbu grafov alebo do databázy na zobrazenie."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "Táto položka ponuky umožňuje zobraziť najnovšie udalosti, ktoré agent SNMP spracoval v súvislosti s registrovanými príjemcami oznámení."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "Táto položka ponuky umožňuje zobraziť rôzne nastavenia a štatistiky boost súvisiace s aktuálne bežiacou konfiguráciou Boost."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "Táto položka ponuky vyčistí z databázy všetky existujúce štatistiky zdrojov dát.  Ak sú štatistiky zdrojov dát povolené, zber štatistík zdrojov dát sa začne znova pri ďalšom prechode zberača dát."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "Toto zobrazuje všetky objekty spracovávané agentom SNMP."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Táto navrhovaná hodnota pamäte sa vypočítava na základe počtu prítomných zdrojov dát a má slúžiť iba ako návrh, skutočné hodnoty sa môžu líšiť podľa systému v závislosti od požiadaviek."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Vlákna: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Časový limit vypršal"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Celkový počet záznamov Boost:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Celkový počet zdrojov dát:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Celkový počet položiek pollera:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Celkom: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Nepodarilo sa získať stav tabuľky"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Frekvencia aktualizácie:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "Pomocou tohto nástroja zobrazíte problémy s chýbajúcimi súbormi rrd alebo chýbajúcimi hodnotami v súboroch rrd. Musíte povoliť rrdcheck v Konfigurácia->Nastavenia->Dáta"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "História prihlásení používateľov"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Prihlásenia používateľov"
-
-#: utilities.php
-msgid "User:"
-msgstr "Používateľ:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Názov premennej"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "Zobraziť stav Boost"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "Pri prevádzke viacerých zberačov dát v Kadupul sa Kadupul pokúsi udržiavať stav kľúčových súborov na všetkých zberačoch dát.  To zahŕňa všetky základné súbory webu a doplnkov nesúvisiace s inštaláciou.  Keď vynútite opätovné zostavenie vyrovnávacej pamäte zdrojov, Kadupul vymaže lokálnu vyrovnávaciu pamäť zdrojov a znova ju zostaví pri ďalšom naplánovanom štarte pollera.  To spustí u všetkých vzdialených zberačov dát opätovnú kontrolu konzistencie ich súborov webu a doplnkov."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "Keď odstránite zdroje dát z Kadupul, zodpovedajúce RRDfiles sa automaticky neodstránia.  Pomocou tohto nástroja uľahčíte odstránenie týchto starých súborov."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Nastavili ste limit pamäte na 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

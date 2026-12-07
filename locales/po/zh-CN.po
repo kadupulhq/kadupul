@@ -113,10 +113,7 @@ msgstr "对齐"
 msgid "All Items"
 msgstr "所有项目"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "任何"
 
@@ -145,12 +142,7 @@ msgstr "取消"
 msgid "Clear"
 msgstr "清除"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "清除过滤器"
 
@@ -206,13 +198,7 @@ msgstr "转换为LINE1图形"
 msgid "Create New Aggregate from Aggregates"
 msgstr "从聚合创建新聚合"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "默认"
 
@@ -233,7 +219,7 @@ msgstr "删除图形"
 msgid "Destination Branch:"
 msgstr "目标分支:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "详情"
 
@@ -263,10 +249,7 @@ msgstr "图形配置"
 msgid "Graph Title"
 msgstr "图形标题"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "图形"
 
@@ -297,7 +280,7 @@ msgstr "为了将下面的聚合图形迁移为使用聚合模板，必须先存
 msgid "Included in Aggregate"
 msgstr "包含在聚合中"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "项目"
 
@@ -329,13 +312,7 @@ msgstr "未找到聚合图形"
 msgid "No Graphs Found"
 msgstr "未找到图形"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "无"
 
@@ -392,23 +369,11 @@ msgstr "报告名称"
 msgid "Return"
 msgstr "返回"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "搜索"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "设置/刷新过滤器"
 
@@ -425,10 +390,7 @@ msgstr "显示项目详情"
 msgid "Size"
 msgstr "大小"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "模板"
 
@@ -772,8 +734,7 @@ msgstr "清除所有登录会话标记."
 msgid "Email Address"
 msgstr "电子邮件地址"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "全名"
 
@@ -891,8 +852,7 @@ msgstr "设备%s未添加到Kadupul"
 msgid "Device Name"
 msgstr "设备名称"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "设备"
 
@@ -930,8 +890,7 @@ msgstr "上次检查"
 msgid "Location"
 msgstr "位置"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "不可用"
 
@@ -967,7 +926,7 @@ msgstr "清空已发现的设备"
 msgid "Reset fields to defaults"
 msgstr "将字段重置为默认值"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -979,9 +938,7 @@ msgstr "SNMP 名称"
 msgid "Select Template"
 msgstr "选择模板"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "状态"
 
@@ -1023,11 +980,7 @@ msgstr "不显示"
 msgid "Edit Rule Settings"
 msgstr "编辑规则设置"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "已启用"
 
@@ -1415,7 +1368,7 @@ msgstr "白名单验证失败.运行CLI脚本input_whitelist.php进行更正."
 msgid "White List Verification Succeeded."
 msgstr "白名单验证成功."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "启动"
 
@@ -1487,7 +1440,7 @@ msgstr "数据查询 [编辑: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "正在使用的数据查询不能被删除. 在使用中被定义为被图形或图形模板引用."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "数据查询名称"
 
@@ -1530,7 +1483,6 @@ msgid "Equation"
 msgstr "方程"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "字段名称"
 
@@ -1565,9 +1517,7 @@ msgstr "下移"
 msgid "Move Up"
 msgstr "上移"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "名称"
 
@@ -1681,9 +1631,7 @@ msgstr "活跃"
 msgid "Aggregates"
 msgstr "聚合"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "所有"
 
@@ -1754,12 +1702,11 @@ msgstr "数据源的项目%s"
 msgid "Data Source Item Fields"
 msgstr "数据源项字段"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "数据源名称"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "数据源"
 
@@ -1800,9 +1747,7 @@ msgid "Delete all <strong>Graphs</strong> that reference this Data Source."
 msgid_plural "Delete all <strong>Graphs</strong> that reference these Data Sources."
 msgstr[0] "删除引用此数据源的所有<strong>图形</strong>."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "设备"
 
@@ -1820,10 +1765,7 @@ msgstr[0] "禁用数据源"
 msgid "Disable Data Source."
 msgstr "禁用数据源."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "禁用"
 
@@ -2507,7 +2449,7 @@ msgstr "[自定义图形列表应用 - 过滤器从列表]"
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[已应用自定义图形列表 - 从列表中过滤]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "日期"
 
@@ -2908,8 +2850,7 @@ msgstr "新图形 [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "所有设备的新图"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "行数"
 
@@ -3502,7 +3443,7 @@ msgstr "自动化"
 msgid "Base Graph Order"
 msgstr "基础图形顺序"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Boost 状态"
 
@@ -3562,7 +3503,7 @@ msgstr "经典"
 msgid "Clear Log"
 msgstr "清除日志"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "清除用户日志"
 
@@ -4331,7 +4272,7 @@ msgstr "列出未使用的文件"
 msgid "Load Balancer"
 msgstr "负载均衡"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "日志管理"
 
@@ -4787,7 +4728,7 @@ msgstr "保存成功. 配置已复制到远程数据采集器."
 msgid "Script Query"
 msgstr "脚本查询"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "脚本服务器"
 
@@ -4929,7 +4870,7 @@ msgstr "TCP Ping 已关闭"
 msgid "Take Ownership"
 msgstr "取得所有权"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "技术支持"
 
@@ -5091,7 +5032,7 @@ msgstr "无法增大密码字段的大小，请检查数据库用户的权限"
 msgid "Unexpected error occurred"
 msgstr "出现意外错误"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "无限"
 
@@ -5188,7 +5129,7 @@ msgstr "版本 %d"
 msgid "Vietnamese"
 msgstr "越南语"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "查看数据查询缓存"
 
@@ -5196,15 +5137,15 @@ msgstr "查看数据查询缓存"
 msgid "View Log"
 msgstr "查看日志"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "查看Poller 缓存"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "查看SNMP Agent缓存"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "查看SNMP Agent 通知日志"
 
@@ -5212,7 +5153,7 @@ msgstr "查看SNMP Agent 通知日志"
 msgid "View SNMP Notification Receivers"
 msgstr "查看SNMP 通知接收器"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "查看用户登录日志"
 
@@ -5589,7 +5530,7 @@ msgstr "用户可以送达的电子邮件地址."
 msgid "Any named color should be read only."
 msgstr "任何指定的颜色都应该是只读的."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "认证域"
 
@@ -6787,7 +6728,7 @@ msgstr "使用斜率模式以牺牲某些屏幕分辨率为代价来消除图形
 msgid "VDEF Function"
 msgstr "VDEF 功能"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "值"
 
@@ -7688,7 +7629,7 @@ msgstr "输入用于反向查询的主DNS IP."
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "输入备DNS IP 地址以用于反向查询."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "错误"
 
@@ -7992,7 +7933,7 @@ msgstr "如果选择此选项,Kadupul 将检查超出Kadupul 存储能力的输�
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "如果您希望完全停止采集, 请取消选中此框."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "图像缓存"
 
@@ -8472,11 +8413,11 @@ msgstr "RRDtool 代理服务器"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "RRDtool 代理服务器 - 备份"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "RRDTool 版本"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "RSA指纹"
 
@@ -8848,7 +8789,7 @@ msgstr "从设备下拉列表中剥离域"
 msgid "Structure RRDfile Paths"
 msgstr "结构化RRD 路径"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "概要"
 
@@ -9557,7 +9498,7 @@ msgstr "差异百分比"
 msgid "Visual"
 msgstr "外观"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "警告"
 
@@ -9770,7 +9711,7 @@ msgstr "创建树规则(设备)"
 msgid "Create Tree Rule (Graph)"
 msgstr "创建树规则(图)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "设备描述"
 
@@ -9895,12 +9836,10 @@ msgid "There are no Objects that match this rule."
 msgstr "没有符合此规则的对象."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Type"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "未知"
 
@@ -10100,7 +10039,7 @@ msgstr "%s Bytes"
 msgid "%s KBytes"
 msgstr "%s KBytes"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s 兆字节"
@@ -10117,7 +10056,7 @@ msgstr " - 管理员未筛选"
 msgid " - Admin view"
 msgstr " - 管理员视图"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - WEBUI注意: Kadupul 日志已从Web 管理界面清除."
@@ -10134,7 +10073,7 @@ msgstr "Boost 加速"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "单击 '继续' 以清空日志文件.<br><br><br>注意: 如果将日志记录设置为Kadupul 和Syslog,则日志信息将保留在Syslog 中."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Debug"
 
@@ -10150,7 +10089,7 @@ msgstr "显示"
 msgid "Does Not Match"
 msgstr "不匹配"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "条目"
 
@@ -10158,7 +10097,7 @@ msgstr "条目"
 msgid "Errors++"
 msgstr "错误"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "文件"
 
@@ -10166,7 +10105,7 @@ msgstr "文件"
 msgid "Head Lines"
 msgstr "头部行数"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "日志过滤器"
 
@@ -10184,7 +10123,7 @@ msgstr "日志[总行:%d %s -未过滤]"
 msgid "Matches"
 msgstr "匹配"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "最新的优先"
 
@@ -10192,11 +10131,11 @@ msgstr "最新的优先"
 msgid "Non Stats"
 msgstr "没有说明"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "最早的优先"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "清空日志"
 
@@ -10205,15 +10144,14 @@ msgid "Recaches"
 msgstr "重新缓存"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "刷新"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL调用"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "状态"
 
@@ -10221,7 +10159,7 @@ msgstr "状态"
 msgid "System Device"
 msgstr "同步设备"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "尾行"
 
@@ -11355,7 +11293,7 @@ msgstr "时间戳"
 msgid "Use System Color"
 msgstr "项目颜色"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "User"
 
@@ -11521,7 +11459,7 @@ msgstr "图形项目 [模板: %s]"
 msgid "Graph [Template: %s]"
 msgstr "图形 [模板: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "间隔"
 
@@ -12345,7 +12283,7 @@ msgstr "为主站点选择此项."
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "校验"
 
@@ -12491,7 +12429,7 @@ msgstr "错误：未找到 v%s 所需的升级文件。"
 msgid "EXAMPLE:"
 msgstr "例子:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "引擎"
 
@@ -12687,7 +12625,7 @@ msgstr "强烈建议您通过取消注释<b>$input_whitelist</b>变量并在基�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "可以以某种方式利用调用脚本的Kadupul数据输入法，即非管理员可以破坏轮询器帐户拥有的任何文件，并且在有人以root身份运行Kadupul轮询器的情况下，可以破坏操作系统，从而使攻击者能够利用您的基础架构。"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Kadupul 版本"
 
@@ -12988,7 +12926,7 @@ msgstr "资源不可写"
 msgid "Restart Required"
 msgstr "要求"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "列格式"
 
@@ -13268,7 +13206,7 @@ msgstr "从 <strong>%s</strong> 到 <strong>%s</strong> 升级"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "从v%s（数据库%s）升级到v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "WARNING:"
 
@@ -14540,7 +14478,7 @@ msgstr "注销Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "请关闭浏览器或 %s重新登录%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "版本 %s"
@@ -14597,11 +14535,11 @@ msgstr "Id"
 msgid "Kind"
 msgstr "种类"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "最大权限"
 
@@ -14609,7 +14547,7 @@ msgstr "最大权限"
 msgid "Monitored"
 msgstr "监控"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "没有SNMP 通知日志条目"
 
@@ -14621,7 +14559,7 @@ msgstr "没有SNMP 通知接收器"
 msgid "No SNMP Notifications"
 msgstr "没有SNMP 通知"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "通知"
 
@@ -14629,11 +14567,11 @@ msgstr "通知"
 msgid "Notifications"
 msgstr "通知"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "清空通知日志"
 
@@ -14650,11 +14588,11 @@ msgstr "SNMP 通知接收器 [编辑: %s]"
 msgid "SNMP Notification Receiver [new]"
 msgstr "SNMP 通知接收器[新建]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "SNMP 通知接收器"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "严重"
 
@@ -14666,11 +14604,11 @@ msgstr "严重级别"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "此 SNMP 通知接收器表单已过期。请重新打开接收器并使用其当前表单。"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "时间"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "变量绑定"
 
@@ -14743,7 +14681,7 @@ msgstr "不兼容"
 msgid "Not Compatible, %s"
 msgstr "不兼容, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "未安装"
 
@@ -15009,7 +14947,7 @@ msgstr[0] "开启数据采集器"
 msgid "Full Sync"
 msgstr "完全同步"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "空闲"
 
@@ -15101,7 +15039,7 @@ msgstr "远程数据库SSL密钥"
 msgid "Remote Database User"
 msgstr "远程数据库用户"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "运行中"
 
@@ -16698,792 +16636,125 @@ msgstr "用户组管理[新建]"
 msgid "What to do when a User from this User Group logs in."
 msgstr "当此用户组中的用户登录时该怎么做."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f 更新频率的)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d Bytes"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d分钟"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d秒"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s GBytes"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "用户已删除"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "操作[%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "允许搜索字词包含索引列"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "允许管理员浏览用户日志. 管理员也可以过滤和导出日志."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "允许管理员维护SNMP 通知接收者."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "过程中的大约："
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "为网页用户和其他各种连接假设 100 个备用连接。"
-
-#: utilities.php
-msgid "Attempts"
-msgstr "尝试"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "平均字节/记录:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "平均行长度"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Boost 按需更新:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Boost 存储统计"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Boost 工具"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "缓存目录:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "缓存文件大小:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "缓存文件:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "计算公式"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "无法打开目录"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "更新日志"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "清除"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "清除Kadupul 日志"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "列数据"
-
-#: utilities.php
-msgid "Comment"
-msgstr "评论"
-
-#: utilities.php
-msgid "Community:"
-msgstr "团体名:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "并发进程"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "并发进程:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "配置设置"
-
-#: utilities.php
-msgid "Configured"
-msgstr "已配置"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "当前Boost 状态"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "目前Boost 表的大小:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "数据长度"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "数据查询缓存项目"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "数据来源统计清除."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "数据来源统计"
 
-#: utilities.php
-msgid "Database"
-msgstr "数据库"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "数据库引擎:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "数据库设置"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "数据库状态"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "已删除/无效"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "运行时统计"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Kadupul 和Spine 的版本不一致!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "目录不存在!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "显示顺序"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "错误：已安装的 RRDtool 版本未超过已配置的版本。<br>请访问 %s 并选择正确的 RRDtool 实用程序版本。"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ERROR: RRDtool 1.2.x+不支持GIF 图像格式,但 %d\"图形和/或模板将GIF 设置为图像格式."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "每个浏览器选项卡最多可以使用 10 个连接，具体取决于浏览器。"
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Error: 无法清除日志,文件不存在."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Error: 无法清除日志,没有写入权限."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "预计最大记录数:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "失败"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "字段值"
-
-#: utilities.php
-msgid "Found"
-msgstr "已找到"
-
-#: utilities.php
-msgid "General Information"
-msgstr "基本信息"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "运行"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP 地址"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "图像缓存状态:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "包含索引"
-
-#: utilities.php
-msgid "Index"
-msgstr "索引"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "索引长度"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "已安装。 <span class=\"deviceDown\">注意：如果您打算使用SNMPv3，则必须删除php-snmp并使用Net-SNMP工具集。</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "强烈建议您将 php.ini 的 memory_limit 改为 %s 或更高."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Kadupul 日志已清除"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "Kadupul OS"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "Kadupul 系统工具"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Kadupul 技术支持页面. 由开发人员和技术支持人员用来协助处理Kadupul 中的问题.包括检查常见的配置问题."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "上次结束时间:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "上次运行时间:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "上次运行统计"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "上次开始时间:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "当前：%s，最低要求：%s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "日志条目"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "日志[总行数: %d - 显示的所有项目]"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "日志[总行数: %d - 隐藏的不匹配项目]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "兆字节"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "当前：%s，最低要求：%s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Boost 表的最大大小:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "最大连接内存"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "可能的最大核心内存"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "最大 OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "poller 允许使用的的最大内存:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "最大记录长度:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "最大线程"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "可能的最大总内存"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "最大允许运行时间:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "最大记录:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "测试连接:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "MySQL表信息 - 以KB为单位的大小"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "MySQL/MariaDB 内存统计（来源：MySQL Tuner）"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "未安装NET-SNMP 或者其路径未设置. 如果您希望监视启用SNMP 的设备,请安装NET-SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP 版本"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "注意：在大型系统上，此命令可能需要几分钟到几小时才能完成，因此不应从 Kadupul UI 运行。 您只需在命令行中运行“php -q cli/rebuild_poller_cache.php --help”即可了解更多信息。"
 
-#: utilities.php
-msgid "Name: "
-msgstr "名称: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "从没有运行"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "下次开始时间:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "没有项目可采集"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OID"
-
-#: utilities.php
-msgid "Other"
-msgstr "其他"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "超限警告"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "PHP Info"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "PHP的信息"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "PHP的模块信息"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "PHP OS"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP服务器"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "PHP 版本"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "由于强大的密码散列支持,建议使用PHP版本5.5.0以上的版本."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP 未命名"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "峰值轮询内存:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "poller 缓存管理"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "poller 缓存项目"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "poller 信息"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "运行时统计"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "详细的运行时间定时器:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "进程：%d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "1个进程: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "清空"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "清除数据源统计信息"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "清空用户日志"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "查询名称"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "等待Boost 记录:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "RRD 更新:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "RRD 工具"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "RRD 文件清理器"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "RRD 文件清理器"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "重建poller 缓存"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "重建资源缓存"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "重建SNMPAgent 缓存"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "接收器"
-
-#: utilities.php
-msgid "Records"
-msgstr "记录"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "记录：%s（ds 行）、时间：%s（秒）、GetRows：%s（秒）、ResultsCycle：%s（秒）、FileAndTemplate：%s（秒）、LastUpdate：%s（秒）、RRDUpdate：%s（秒）、删除：%s（秒）"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "将 MySQL/MariaDB 内存减少到低于系统内存的 80% o。如果数据库与 RRDfiles 位于同一系统上，请为 RRDfiles 保留额外的缓存内存。有关计算方法的说明，请参阅下方的核心和客户端总计。"
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "减少客户端总内存"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "减少总核心内存"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "刷新频率"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "剩余数据源:"
-
-#: utilities.php
-msgid "Result"
-msgstr "结果"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "运行时间配置"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "运行进程："
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "查看SNMP Agent缓存"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "查看SNMP Agent 通知日志"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "SNMPAgent 工具"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "SNMP 版本:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "纯量"
-
-#: utilities.php
-msgid "Script"
-msgstr "脚本"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "脚本服务器:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "脚本超时"
-
-#: utilities.php
-msgid "Script:"
-msgstr "脚本:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "严重级别: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "状态： <span class=\"deviceRecovering\"><b>空闲</b></span>，PrevRuntime： %s （秒），PrevProcessed： %10s （ds 行）"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "状态： <span class=\"deviceUp\"><b>正在运行</b></span>，剩余： %s （dses），CurrentRuntime： %s （秒），PrevRuntime： %s （秒），PrevProcessed： %10s （ds行）"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "成功 - 密码"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "成功 - Pswd"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "成功 - 令牌"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "系统内存"
-
-#: utilities.php
-msgid "TBD"
-msgstr "待定"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "技术支持 [%s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "数据查询缓存存储从数据查询输入类型收集的信息.来自这些字段的值可以在图形的图例,垂直标签和GPRINTS以及CDEF中使用."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "Kadupul Log 根据系统设置存储统计信息,错误信息和其他信息.这些信息可以用来识别poller 和应用程序的问题."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "如果选择此选项，将重新生成轮询器缓存。仅在数据库崩溃的情况下使用此选项，如果您在崩溃后遇到问题并且已经运行了数据库修复工具。或者，如果您在特定设备上遇到问题，只需重新保存该设备以重建其轮询器缓存。还有一个与此命令等效的命令行界面，建议用于大型系统."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "如果您选择此选项,SNMP 缓存将被清除并重新生成. 请注意,它需要另一个poller 才能完全恢复SNMP 缓存."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "如果有大量用户图表查看活动，所需的最低限度可能会有很大差异。"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "这是每次运行时传递给poller 的数据.然后依次执行/解释这些数据,并将结果输入到RRD 文件中进行画图或显示数据库."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "通过此菜单,您可以查看SNMPAgent 处理的与注册的通知接收方有关的最新事件."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "通过此菜单,您可以查看与当前Boost 相关的各种设置和统计信息."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "该菜单选项将清除数据库中所有现有的数据源统计信息。如果启用了数据源统计信息，则数据源统计信息将在下一次数据收集器传递时再次开始收集。"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "这显示了SNMPAgent 处理的所有对象."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "这个建议的内存值是根据数据源的数量来计算的,只是作为一个建议,根据需要,实际值可能会随系统的不同而不同."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "线程: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "超时"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Boost 总记录:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "数据源计数:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "poller 缓存项目:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "总计: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "无法检索表格状态"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "更新频率:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "使用此实用程序可以显示缺少 rrd 文件或 rrdfiles 中缺少值的问题。您需要在 Configuration->Settings->Data 中启用 rrdcheck"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "用户登录历史"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "用户登录"
-
-#: utilities.php
-msgid "User:"
-msgstr "用户："
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "变量名"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "查看Boost 状态"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "在Kadupul中操作多个数据采集器时，Kadupul将尝试维护所有数据采集器上的密钥文件的状态.这包括所有核心，非安装相关的网站和插件文件.强制执行资源缓存重建时，Kadupul将清除本地资源缓存，然后在下一个计划的poller 启动时重建它.这将触发所有远程数据采集器重新检查其网站和插件文件的一致性."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "从Kadupul 中删除数据源时,相应的RRD 文件不会自动删除. 使用此工具来帮助删除这些旧文件."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "您已将内存限制设置为 'unlimited'."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

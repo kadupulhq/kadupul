@@ -110,10 +110,7 @@ msgstr "Выравнивание"
 msgid "All Items"
 msgstr "Все элементы"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Любой"
 
@@ -142,12 +139,7 @@ msgstr "Отмена"
 msgid "Clear"
 msgstr "Очистить"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
@@ -203,13 +195,7 @@ msgstr "Конвертировать в нормальный График(и)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Создать новую агрегацию из агрегаций"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Стандартно"
 
@@ -230,7 +216,7 @@ msgstr "Удалить график(и)"
 msgid "Destination Branch:"
 msgstr "Ветка назначения:"
 
-#: aggregate_graphs.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php lib/html_reports.php
 msgid "Details"
 msgstr "Детали"
 
@@ -260,10 +246,7 @@ msgstr "Настройки графика"
 msgid "Graph Title"
 msgstr "Название Графика"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php lib/api_automation.php lib/html.php
-#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
-#: user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
 msgid "Graphs"
 msgstr "Графики"
 
@@ -294,7 +277,7 @@ msgstr "Чтобы перенести приведенные ниже агрег
 msgid "Included in Aggregate"
 msgstr "Включено в Агрегацию"
 
-#: aggregate_graphs.php graphs_new.php lib/html_reports.php utilities.php
+#: aggregate_graphs.php graphs_new.php lib/html_reports.php
 msgid "Items"
 msgstr "Элементы"
 
@@ -326,13 +309,7 @@ msgstr "Агрегированные графики не найдены"
 msgid "No Graphs Found"
 msgstr "Графики не найдены"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Нет"
 
@@ -389,23 +366,11 @@ msgstr "Название отчета"
 msgid "Return"
 msgstr "Вернуть"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Поиск"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Выбрать/Обновить фильтры"
 
@@ -422,10 +387,7 @@ msgstr "Показать подробности"
 msgid "Size"
 msgstr "Размер"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Шаблон"
 
@@ -769,8 +731,7 @@ msgstr "Очистить все свои сеансовые токены вхо�
 msgid "Email Address"
 msgstr "Адрес электронной почты"
 
-#: auth_profile.php include/global_form.php include/global_settings.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Полное Имя"
 
@@ -888,8 +849,7 @@ msgstr "%s устройств не было добавлено в Kadupul"
 msgid "Device Name"
 msgstr "Имя устройства"
 
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "Devices"
 msgstr "Устройства"
 
@@ -927,8 +887,7 @@ msgstr "Последняя проверка"
 msgid "Location"
 msgstr "Местоположение"
 
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -964,7 +923,7 @@ msgstr "Очистить обнаруженные устройства"
 msgid "Reset fields to defaults"
 msgstr "Сбросить поля по умолчанию"
 
-#: automation_devices.php include/global_arrays.php utilities.php
+#: automation_devices.php include/global_arrays.php
 msgid "SNMP"
 msgstr "SNMP"
 
@@ -976,9 +935,7 @@ msgstr "Имя SNMP"
 msgid "Select Template"
 msgstr "Выбрать шаблон"
 
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Статус"
 
@@ -1020,11 +977,7 @@ msgstr "Не показывать"
 msgid "Edit Rule Settings"
 msgstr "Изменить параметры правила"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Включенные"
 
@@ -1420,7 +1373,7 @@ msgstr "Проверка Белого списка не прошла.  Запу�
 msgid "White List Verification Succeeded."
 msgstr "Проверка Белого списка прошла успешно."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Action"
 msgstr "Действие"
 
@@ -1496,7 +1449,7 @@ msgstr "Запросы данных [редактировать: %s]"
 msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
 msgstr "Использованные запросы данных удалить нельзя. Используемый определяется как ссылка либо на используемый график, либо на шаблон графика."
 
-#: data_queries.php utilities.php
+#: data_queries.php
 msgid "Data Query Name"
 msgstr "Название запроса данных"
 
@@ -1543,7 +1496,6 @@ msgid "Equation"
 msgstr "Уравнение"
 
 #: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
 msgid "Field Name"
 msgstr "Имя поля"
 
@@ -1578,9 +1530,7 @@ msgstr "Переместить вниз"
 msgid "Move Up"
 msgstr "Движение вверх"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Name"
 msgstr "Имя"
 
@@ -1694,9 +1644,7 @@ msgstr "Активный"
 msgid "Aggregates"
 msgstr "Агрегаты"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Все"
 
@@ -1777,12 +1725,11 @@ msgstr "Источник данных Пункт %s"
 msgid "Data Source Item Fields"
 msgstr "Источник данных Поля позиций"
 
-#: data_sources.php utilities.php
+#: data_sources.php
 msgid "Data Source Name"
 msgstr "Имя источника данных"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php
-#: user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Источники Данных"
 
@@ -1829,9 +1776,7 @@ msgstr[0] "Удалить все <strong>графики</strong>, ссылающ
 msgstr[1] "Удалить все <strong>графики</strong>, ссылающиеся на эти источники данных."
 msgstr[2] "Удалить все <strong>графики</strong>, ссылающиеся на эти источники данных."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php
-#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
-#: utilities.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "Устройство"
 
@@ -1851,10 +1796,7 @@ msgstr[2] "Отключить источники данных"
 msgid "Disable Data Source."
 msgstr "Отключить источник данных."
 
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "Выключен"
 
@@ -2546,7 +2488,7 @@ msgstr "[ Применяется пользовательский список �
 msgid "[ Custom Graph List Applied - Filtering from List ]"
 msgstr "[ Применяется пользовательский список графиков - Фильтрация из списка ]"
 
-#: graph_xport.php utilities.php
+#: graph_xport.php
 msgid "Date"
 msgstr "Дата"
 
@@ -2947,8 +2889,7 @@ msgstr "Новые графики для [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "Новые графики для [ Все устройства ]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
-#: lib/installer.php lib/rrd.php utilities.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Строк"
 
@@ -3545,7 +3486,7 @@ msgstr "Автоматизация"
 msgid "Base Graph Order"
 msgstr "Имеет графики"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Boost Status"
 msgstr "Ускорение статуса"
 
@@ -3605,7 +3546,7 @@ msgstr "Классический"
 msgid "Clear Log"
 msgstr "Очистить журнал"
 
-#: include/global_arrays.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Clear User Log"
 msgstr "Очистить журнал пользователя"
 
@@ -4384,7 +4325,7 @@ msgstr "Список неиспользуемых файлов"
 msgid "Load Balancer"
 msgstr "Выравнивание нагрузки"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Log Administration"
 msgstr "Администрирование журналов"
 
@@ -4846,7 +4787,7 @@ msgstr "Сохранить успех. Настройки копируются �
 msgid "Script Query"
 msgstr "Сценарий запроса"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Script Server"
 msgstr "Сервер Скриптов"
 
@@ -4992,7 +4933,7 @@ msgstr "TCP Ping закрыт"
 msgid "Take Ownership"
 msgstr "Стать владельцем"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "Technical Support"
 msgstr "Техническая Поддержка"
 
@@ -5154,7 +5095,7 @@ msgstr "Не удалось увеличить размер поля парол�
 msgid "Unexpected error occurred"
 msgstr "Произошла непредвиденная ошибка"
 
-#: include/global_arrays.php utilities.php
+#: include/global_arrays.php
 msgid "Unlimited"
 msgstr "Неограниченно"
 
@@ -5251,7 +5192,7 @@ msgstr "Версия %d"
 msgid "Vietnamese"
 msgstr "Вьетнамский"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Data Query Cache"
 msgstr "Просмотр кэша запросов данных"
 
@@ -5259,15 +5200,15 @@ msgstr "Просмотр кэша запросов данных"
 msgid "View Log"
 msgstr "Посмотреть лог"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View Poller Cache"
 msgstr "Просмотр кэша Поллера"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Cache"
 msgstr "Просмотр кэша агента SNMP Agent Cache"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View SNMP Agent Notification Log"
 msgstr "Просмотр журнала уведомлений агента SNMP"
 
@@ -5275,7 +5216,7 @@ msgstr "Просмотр журнала уведомлений агента SNMP
 msgid "View SNMP Notification Receivers"
 msgstr "Просмотр приемников уведомлений SNMP"
 
-#: include/global_arrays.php utilities.php
+#: bin/legacy-utilities.php include/global_arrays.php
 msgid "View User Log"
 msgstr "Просмотр журнала пользователя"
 
@@ -5652,7 +5593,7 @@ msgstr "Адрес электронной почты, по которому мо
 msgid "Any named color should be read only."
 msgstr "Любой именованный цвет должен быть только для чтения."
 
-#: include/global_form.php utilities.php
+#: include/global_form.php
 msgid "Authentication Realm"
 msgstr "Царство Аутентификации"
 
@@ -6850,7 +6791,7 @@ msgstr "Использование режима Slope Mode выравнивае�
 msgid "VDEF Function"
 msgstr "Функция VDEF"
 
-#: include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php
 msgid "Value"
 msgstr "Значение"
 
@@ -7753,7 +7694,7 @@ msgstr "Введите первичный IP-адрес DNS, который бу
 msgid "Enter the secondary DNS IP Address to utilize for reverse lookups."
 msgstr "Введите вторичный IP-адрес DNS, который будет использоваться для обратного поиска."
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Errors"
 msgstr "Ошибки"
 
@@ -8057,7 +7998,7 @@ msgstr "Если вы выберете этот параметр, Kadupul буд
 msgid "If you wish to stop the polling process completely, uncheck this box."
 msgstr "Если вы хотите полностью остановить процесс опроса, снимите этот флажок."
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Image Caching"
 msgstr "Кэширование изображений"
 
@@ -8537,11 +8478,11 @@ msgstr "Прокси-сервер RRDtool"
 msgid "RRDtool Proxy Server - Backup"
 msgstr "Прокси-сервер RRDtool - Бэкап"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RRDtool Version"
 msgstr "Версия RRDtool"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "RSA Fingerprint"
 msgstr "Отпечаток RSA"
 
@@ -8913,7 +8854,7 @@ msgstr "Убрать домены из выпадающих списков ус�
 msgid "Structure RRDfile Paths"
 msgstr "Структурированные пути RRD"
 
-#: include/global_settings.php utilities.php
+#: include/global_settings.php
 msgid "Summary"
 msgstr "Резюме"
 
@@ -9622,7 +9563,7 @@ msgstr "Процент отклонения"
 msgid "Visual"
 msgstr "Визуально"
 
-#: include/global_settings.php lib/clog_webapi.php utilities.php
+#: include/global_settings.php lib/clog_webapi.php
 msgid "Warnings"
 msgstr "Предупреждения"
 
@@ -9835,7 +9776,7 @@ msgstr "Создать правило дерева (устройство)"
 msgid "Create Tree Rule (Graph)"
 msgstr "Создать правило дерева (график)"
 
-#: lib/api_automation.php tree.php utilities.php
+#: lib/api_automation.php tree.php
 msgid "Device Description"
 msgstr "Описание устройства"
 
@@ -9960,12 +9901,10 @@ msgid "There are no Objects that match this rule."
 msgstr "Нет объектов, соответствующих этому правилу."
 
 #: lib/api_automation.php lib/clog_webapi.php lib/html_reports.php lib/rrd.php
-#: utilities.php
 msgid "Type"
 msgstr "Тип"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -10165,7 +10104,7 @@ msgstr "%s Байты"
 msgid "%s KBytes"
 msgstr "%s Кбайт"
 
-#: lib/boost.php utilities.php
+#: lib/boost.php
 #, php-format
 msgid "%s MBytes"
 msgstr "%s Мбайт"
@@ -10182,7 +10121,7 @@ msgstr " - Администратор Нефильтрованный"
 msgid " - Admin view"
 msgstr " - Вид администратора"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr "%s - ПРИМЕЧАНИЕ WEBUI: журнал Kadupul очищен через веб-интерфейс управления."
@@ -10199,7 +10138,7 @@ msgstr "Ускорение"
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr "Нажмите «Продолжить», чтобы очистить файл журнала.<br><br><br>Примечание: если журналирование настроено одновременно в Kadupul и Syslog, записи в Syslog сохранятся."
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Debug"
 msgstr "Отладка"
 
@@ -10215,7 +10154,7 @@ msgstr "Показать"
 msgid "Does Not Match"
 msgstr "Пароли не совпадают"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Entries"
 msgstr "Записи"
 
@@ -10223,7 +10162,7 @@ msgstr "Записи"
 msgid "Errors++"
 msgstr "Ошибки"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "File"
 msgstr "Файл"
 
@@ -10231,7 +10170,7 @@ msgstr "Файл"
 msgid "Head Lines"
 msgstr "Начальные строки"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Log Filters"
 msgstr "Журнал фильтров"
 
@@ -10249,7 +10188,7 @@ msgstr "Журнал [Total Lines: %d %s - Нефильтрованные]"
 msgid "Matches"
 msgstr "совпадает"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Newest First"
 msgstr "Новые Сначала"
 
@@ -10257,11 +10196,11 @@ msgstr "Новые Сначала"
 msgid "Non Stats"
 msgstr "Не указано"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Сначала старые"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Purge Log"
 msgstr "Журнал очистки"
 
@@ -10270,15 +10209,14 @@ msgid "Recaches"
 msgstr "Перекэширования"
 
 #: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
 msgid "Refresh"
 msgstr "Обновить"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "SQL Calls"
 msgstr "SQL Вызовы"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Stats"
 msgstr "Статистика"
 
@@ -10286,7 +10224,7 @@ msgstr "Статистика"
 msgid "System Device"
 msgstr "Системное устройство"
 
-#: lib/clog_webapi.php utilities.php
+#: lib/clog_webapi.php
 msgid "Tail Lines"
 msgstr "Линии хвоста"
 
@@ -11420,7 +11358,7 @@ msgstr "Временные метки"
 msgid "Use System Color"
 msgstr "Цвет элемента"
 
-#: lib/html.php utilities.php
+#: lib/html.php
 msgid "User"
 msgstr "Пользователь"
 
@@ -11586,7 +11524,7 @@ msgstr "Графические элементы [Шаблон: %s]"
 msgid "Graph [Template: %s]"
 msgstr "График [Шаблон: %s]"
 
-#: lib/html_graph.php utilities.php
+#: lib/html_graph.php
 msgid "Interval"
 msgstr "Интервал"
 
@@ -12410,7 +12348,7 @@ msgstr "Выберите этот параметр для основного с�
 msgid "Cli"
 msgstr "CLI"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Collation"
 msgstr "Сравнение"
 
@@ -12556,7 +12494,7 @@ msgstr "ОШИБКА: Не найден необходимый файл обно
 msgid "EXAMPLE:"
 msgstr "ПРИМЕР:"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Engine"
 msgstr "Двигатель"
 
@@ -12752,7 +12690,7 @@ msgstr "Настоятельно рекомендуется обновить ф�
 msgid "Kadupul Data Input methods that call a script can be exploited in ways that a non-administrator can perform damage to either files owned by the poller account, and in cases where someone runs the Kadupul poller as root, can compromise the operating system allowing attackers to exploit your infrastructure."
 msgstr "Методы ввода данных Kadupul, вызывающие сценарий, можно использовать таким образом, чтобы неадминистратор мог нанести ущерб любому из файлов, принадлежащих учетной записи опроса, и в тех случаях, когда кто-либо запускает опрашивающий Kadupul от имени root, может поставить под угрозу операционную систему, позволяя злоумышленникам эксплуатировать вашу инфраструктуру."
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Kadupul Version"
 msgstr "Версия Kadupul"
 
@@ -13053,7 +12991,7 @@ msgstr "Ресурс не подлежит записи"
 msgid "Restart Required"
 msgstr "Обязательно"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "Row Format"
 msgstr "Формат строки"
 
@@ -13333,7 +13271,7 @@ msgstr "Обновление с <strong>%s</strong> до <strong>%s</strong>"
 msgid "Upgrading from v%s (DB %s) to v%s"
 msgstr "Обновление с v%s (DB%s) до v%s"
 
-#: lib/installer.php utilities.php
+#: lib/installer.php
 msgid "WARNING:"
 msgstr "ВНИМАНИЕ:"
 
@@ -14607,7 +14545,7 @@ msgstr "Выход из системы Kadupul"
 msgid "Please close your browser or %sLogin Again%s"
 msgstr "Закройте браузер или %sвойдите снова%s"
 
-#: logout.php utilities.php
+#: logout.php
 #, php-format
 msgid "Version %s"
 msgstr "Версия %s"
@@ -14670,11 +14608,11 @@ msgstr "Id"
 msgid "Kind"
 msgstr "Вид"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "MIB"
 msgstr "MIB"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Max-Access"
 msgstr "Макс-Аксесс"
 
@@ -14682,7 +14620,7 @@ msgstr "Макс-Аксесс"
 msgid "Monitored"
 msgstr "контролируемый"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "No SNMP Notification Log Entries"
 msgstr "Отсутствие записей в журнале уведомлений SNMP"
 
@@ -14694,7 +14632,7 @@ msgstr "Приемники уведомлений SNMP отсутствуют"
 msgid "No SNMP Notifications"
 msgstr "Отсутствие уведомлений по протоколу SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Notification"
 msgstr "Уведомление"
 
@@ -14702,11 +14640,11 @@ msgstr "Уведомление"
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "OID"
 msgstr "OID"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "Purge Notification Log"
 msgstr "Журнал уведомлений об очистке"
 
@@ -14723,11 +14661,11 @@ msgstr "Приемник уведомлений SNMP [редактировани
 msgid "SNMP Notification Receiver [new]"
 msgstr "Приемник уведомления SNMP [новый]"
 
-#: managers.php utilities.php
+#: bin/legacy-utilities.php managers.php
 msgid "SNMP Notification Receivers"
 msgstr "Получатели уведомлений SNMP"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Severity"
 msgstr "Важность"
 
@@ -14739,11 +14677,11 @@ msgstr "Уровень серьёзности"
 msgid "This SNMP Notification Receiver form has expired. Open the receiver again and use its current form."
 msgstr "Срок действия этой формы получателя уведомлений SNMP истёк. Откройте получателя заново и используйте текущую форму."
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Time"
 msgstr "Время"
 
-#: managers.php utilities.php
+#: managers.php
 msgid "Varbinds"
 msgstr "Варбинды"
 
@@ -14816,7 +14754,7 @@ msgstr "Несовместимо"
 msgid "Not Compatible, %s"
 msgstr "Несовместимость, %s"
 
-#: plugins.php utilities.php
+#: plugins.php
 msgid "Not Installed"
 msgstr "Не Установленно"
 
@@ -15100,7 +15038,7 @@ msgstr[2] "Включить коллекторы данных"
 msgid "Full Sync"
 msgstr "Полная синхронизация"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Idle"
 msgstr "Неактивно"
 
@@ -15192,7 +15130,7 @@ msgstr "Удаленный ключ SSL базы данных"
 msgid "Remote Database User"
 msgstr "Удаленная база данных Пользователь"
 
-#: pollers.php utilities.php
+#: pollers.php
 msgid "Running"
 msgstr "В процессе"
 
@@ -16853,792 +16791,125 @@ msgstr "Управление группами пользователей [нов
 msgid "What to do when a User from this User Group logs in."
 msgstr "Что делать при входе в систему пользователя из этой группы пользователей."
 
-#: utilities.php
-#, php-format
-msgid "%0.2f percent of update frequency)"
-msgstr "%0.2f процентов от частоты обновления)"
-
-#: utilities.php
-#, php-format
-msgid "%d Bytes"
-msgstr "%d байты"
-
-#: utilities.php
-#, php-format
-msgid "%d minutes"
-msgstr "%d Минут"
-
-#: utilities.php
-#, php-format
-msgid "%d seconds"
-msgstr "%d секунд"
-
-#: utilities.php
-#, php-format
-msgid "%s GB"
-msgstr "%s Гбайт"
-
-#: utilities.php
-msgid "(User Removed)"
-msgstr "(Пользователь удален)"
-
-#: utilities.php
-#, php-format
-msgid "Action[%s]"
-msgstr "Действие [%s]"
-
-#: utilities.php
-msgid "Allow the search term to include the index column"
-msgstr "Разрешить поисковому термину включать индексную колонку"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
 msgstr "Позволяет администраторам просматривать журнал пользователя.  Администраторы также могут фильтровать и экспортировать журнал."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Allows Administrators to maintain SNMP notification receivers."
 msgstr "Позволяет администраторам поддерживать приемники уведомлений SNMP."
 
-#: utilities.php
-msgid "Approximate in Process:"
-msgstr "Примерно в процессе:"
-
-#: utilities.php
-msgid "Assumes 100 spare connections for Web page users and other various connections."
-msgstr "Предполагает 100 запасных соединений для пользователей веб-страниц и других различных соединений."
-
-#: utilities.php
-msgid "Attempts"
-msgstr "Попыток"
-
-#: utilities.php
-msgid "Avg Bytes/Record:"
-msgstr "Avg Bytes/Record:"
-
-#: utilities.php
-msgid "Avg Row Length"
-msgstr "Длина ряда Avg"
-
-#: utilities.php
-msgid "Boost On-demand Updating:"
-msgstr "Активизация обновления по требованию:"
-
-#: utilities.php
-msgid "Boost Storage Statistics"
-msgstr "Усиление статистики хранилища данных"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Boost Utilities"
 msgstr "Ускорение коммунальных услуг"
 
-#: utilities.php
-msgid "Cache Directory:"
-msgstr "Директория кэша:"
-
-#: utilities.php
-msgid "Cached Files Size:"
-msgstr "Размер кэшированных файлов:"
-
-#: utilities.php
-msgid "Cached Files:"
-msgstr "Кэшированные файлы:"
-
-#: utilities.php
-msgid "Calculation Formula"
-msgstr "Формула вычисления"
-
-#: utilities.php
-msgid "Cannot open directory"
-msgstr "Невозможно открыть каталог"
-
-#: utilities.php
-msgid "ChangeLog"
-msgstr "Список изменений"
-
-#: utilities.php
-msgctxt "Button: reset filter settings"
-msgid "Clear"
-msgstr "Очистить"
-
-#: utilities.php
-msgid "Clear Kadupul Log"
-msgstr "Очистить журнал Kadupul"
-
-#: utilities.php
-msgid "Column Data"
-msgstr "Данные колонки"
-
-#: utilities.php
-msgid "Comment"
-msgstr "Комментарий"
-
-#: utilities.php
-msgid "Community:"
-msgstr "Сообщество:"
-
-#: utilities.php
-msgid "Concurrent Processes"
-msgstr "Количество Конкурирующих процессов"
-
-#: utilities.php
-msgid "Concurrent Processes:"
-msgstr "Параллельные процессы:"
-
-#: utilities.php
-msgid "Configuration Settings"
-msgstr "Настройки"
-
-#: utilities.php
-msgid "Configured"
-msgstr "Настроенные"
-
-#: utilities.php
-msgid "Current Boost Status"
-msgstr "Текущее состояние усиления"
-
-#: utilities.php
-msgid "Current Boost Table(s) Size:"
-msgstr "Текущий размер таблицы (таблиц) увеличения:"
-
-#: utilities.php
-msgid "Data Length"
-msgstr "Длина данных"
-
-#: utilities.php
-msgid "Data Query Cache Items"
-msgstr "Элементы кэша запросов данных"
-
-#: utilities.php
+#: bin/legacy-utilities-maintenance.php
 msgid "Data Source Statistics Purged."
 msgstr "Статистика источников данных удалена."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Data Source Statistics Utilities"
 msgstr "Источники данных Статистика"
 
-#: utilities.php
-msgid "Database"
-msgstr "База Данных"
-
-#: utilities.php
-msgid "Database Engine:"
-msgstr "Двигатель базы данных:"
-
-#: utilities.php
-msgid "Database Settings"
-msgstr "Конфигурация баз данных"
-
-#: utilities.php
-msgid "Database Status"
-msgstr "База Данных"
-
-#: utilities.php
-msgid "Deleted/Invalid"
-msgstr "Исключено/непроверено"
-
-#: utilities.php
-msgid "Detailed Runtime Statistics"
-msgstr "Статистика времени работы"
-
-#: utilities.php
-msgid "Different versions of Kadupul and Spine!"
-msgstr "Несовпадение версий Kadupul и Spine!"
-
-#: utilities.php
-msgid "Directory Does NOT Exist!"
-msgstr "Каталог НЕ существует!!"
-
-#: utilities.php
-msgid "Display Order"
-msgstr "Сортировать по"
-
-#: utilities.php
-#, php-format
-msgid "ERROR: Installed RRDtool version does not exceed configured version.<br>Please visit the %s and select the correct RRDtool Utility Version."
-msgstr "ERRROR: установленная версия RRDtool не превышает настроенной версии.<br>Пожалуйста, посетите раздел %s и выберите правильную версию утилиты RRDtool Utility."
-
-#: utilities.php
-#, php-format
-msgid "ERROR: RRDtool 1.2.x+ does not support the GIF image format, but %d graph(s) and/or templates have GIF set as the image format."
-msgstr "ОШИБКА: RRDtool 1.2.x+ не поддерживает формат изображений GIF, но у %d\" графика(ов) и/или шаблонов в качестве формата изображения выбран GIF."
-
-#: utilities.php
-msgid "Each browser tab can use up to 10 connections depending on the browser."
-msgstr "Каждая вкладка браузера может использовать до 10 подключений в зависимости от браузера."
-
-#: utilities.php
-msgid "Error: Unable to clear log, file does not exist."
-msgstr "Ошибка: Невозможно очистить журнал, файл не существует."
-
-#: utilities.php
-msgid "Error: Unable to clear log, no write permissions."
-msgstr "Ошибка: Невозможно очистить журнал, нет прав на запись."
-
-#: utilities.php
-msgid "Estimated Maximum Records:"
-msgstr "Расчетный максимум записей:"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Ошибка"
-
-#: utilities.php
-msgid "Field Value"
-msgstr "Значение поля"
-
-#: utilities.php
-msgid "Found"
-msgstr "Найдено"
-
-#: utilities.php
-msgid "General Information"
-msgstr "Основная Информация"
-
-#: utilities.php
-msgctxt "Button: use filter settings"
-msgid "Go"
-msgstr "Перейти"
-
-#: utilities.php
-msgid "IP Address"
-msgstr "IP адрес"
-
-#: utilities.php
-msgid "Image Caching Status:"
-msgstr "Состояние кэширования изображений:"
-
-#: utilities.php
-msgid "Include Index"
-msgstr "Включить индекс"
-
-#: utilities.php
-msgid "Index"
-msgstr "Индекс"
-
-#: utilities.php
-msgid "Index Length"
-msgstr "Индекс Длина"
-
-#: utilities.php
-msgid "Installed. <span class=\"deviceDown\">Note: If you are planning on using SNMPv3, you must remove php-snmp and use the Net-SNMP toolset.</span>"
-msgstr "Установлены. <span class=\"deviceDown\">Примечание. Если вы планируете использовать SNMPv3, вы должны удалить php-snmp и использовать набор инструментов Net-SNMP.</span>"
-
-#: utilities.php
-#, php-format
-msgid "It is highly suggested that you alter your php.ini memory_limit to %s or higher."
-msgstr "Настоятельно рекомендуется изменить ограничение php.ini memory_limit на %s или выше."
-
-#: utilities.php
-msgid "Kadupul Log Cleared"
-msgstr "Журнал Kadupul очищен"
-
-#: utilities.php
-msgid "Kadupul OS"
-msgstr "ОС Kadupul"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul System Utilities"
 msgstr "Утилиты Kadupul"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
 msgstr "Страница технической поддержки Kadupul.  Используется разработчиками и специалистами технической поддержки для помощи при возникновении проблем в Kadupul.  Включает в себя проверку на наличие распространенных проблем с конфигурацией."
 
-#: utilities.php
-msgid "Last End Time:"
-msgstr "Последнее время завершения:"
-
-#: utilities.php
-msgid "Last Run Duration:"
-msgstr "Последняя продолжительность пробега:"
-
-#: utilities.php
-msgid "Last Run Statistics"
-msgstr "Статистика последнего запуска"
-
-#: utilities.php
-msgid "Last Start Time:"
-msgstr "Последнее время старта:"
-
-#: utilities.php
-#, php-format
-msgid "Local Server: Current: %s, Min Required: %s"
-msgstr "Текущее: %s, необходимое минимум: %s"
-
-#: utilities.php
-msgid "Log Entries"
-msgstr "Записи в журнале"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - All Items Shown]"
-msgstr "Журнал [Total Lines: %d - All Items Show] (Все позиции показаны)"
-
-#: utilities.php
-#, php-format
-msgid "Log [Total Lines: %d - Non-Matching Items Hidden]"
-msgstr "Журнал [Всего строк: %d - Несоответствующие элементы скрыты]"
-
-#: utilities.php
-msgid "MBytes"
-msgstr "мегабайты"
-
-#: utilities.php
-#, php-format
-msgid "Main Server: Current: %s, Min Required: %s"
-msgstr "Текущее: %s, необходимое минимум: %s"
-
-#: utilities.php
-msgid "Max Allowed Boost Table Size:"
-msgstr "Максимально допустимый размер таблицы увеличения:"
-
-#: utilities.php
-msgid "Max Connection Memory Possible"
-msgstr "Максимально возможное количество памяти подключения"
-
-#: utilities.php
-msgid "Max Core Memory Possible"
-msgstr "Максимально возможная память ядра"
-
-#: utilities.php
-msgid "Max OID"
-msgstr "Максимальный OID"
-
-#: utilities.php
-msgid "Max Poller Memory Allowed:"
-msgstr "Макс Поллер Память разрешена:"
-
-#: utilities.php
-msgid "Max Record Length:"
-msgstr "Максимальная длина записи:"
-
-#: utilities.php
-msgid "Max Threads"
-msgstr "Макс Резьбы"
-
-#: utilities.php
-msgid "Max Total Memory Possible"
-msgstr "Максимально возможный общий объём памяти"
-
-#: utilities.php
-msgid "Maximum Allowed Runtime:"
-msgstr "Максимально допустимое время работы:"
-
-#: utilities.php
-msgid "Maximum Records:"
-msgstr "Максимальное количество записей:"
-
-#: utilities.php
-msgid "Minimum Connections:"
-msgstr "Минимум подключений:"
-
-#: utilities.php
-msgid "MySQL Table Information - Sizes in KBytes"
-msgstr "Таблица MySQL Информация о таблицах - Размеры в Кбайтах"
-
-#: utilities.php
-msgid "MySQL/MariaDB Memory Statistics (Source: MySQL Tuner)"
-msgstr "Статистика памяти MySQL/MariaDB (источник: MySQL Tuner)"
-
-#: utilities.php
-msgid "NET-SNMP Not Installed or its paths are not set.  Please install if you wish to monitor SNMP enabled devices."
-msgstr "NET-SNMP Не установлено или пути к нему не установлены.  Пожалуйста, установите, если вы хотите контролировать устройства с поддержкой SNMP."
-
-#: utilities.php
-msgid "NET-SNMP Version"
-msgstr "NET-SNMP версия"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
 msgstr "ПРИМЕЧАНИЕ. На больших системах выполнение этой команды может занять от нескольких минут до нескольких часов, поэтому её не следует запускать из пользовательского интерфейса Kadupul.  Вы можете просто выполнить 'php -q cli/rebuild_poller_cache.php --help' в командной строке для получения дополнительной информации."
 
-#: utilities.php
-msgid "Name: "
-msgstr "Имя: "
-
-#: utilities.php
-msgid "Never Run"
-msgstr "Никогда не беги"
-
-#: utilities.php
-msgid "Next Start Time:"
-msgstr "Следующее время старта:"
-
-#: utilities.php
-msgid "No items to poll"
-msgstr "Нет элементов для опроса"
-
-#: utilities.php
-msgid "OID:"
-msgstr "OID:"
-
-#: utilities.php
-msgid "OIDs"
-msgstr "OIDs"
-
-#: utilities.php
-msgid "Other"
-msgstr "Другое"
-
-#: utilities.php
-msgid "Overrun Warning"
-msgstr "Предупреждение о перебеге"
-
-#: utilities.php
-msgid "PHP Info"
-msgstr "Информация по PHP"
-
-#: utilities.php
-msgid "PHP Information"
-msgstr "Информация PHP"
-
-#: utilities.php
-msgid "PHP Module Information"
-msgstr "Информация о модуле PHP"
-
-#: utilities.php
-msgid "PHP OS"
-msgstr "ОС PHP"
-
-#: utilities.php
-msgid "PHP SNMP"
-msgstr "PHP SNMP"
-
-#: utilities.php
-msgid "PHP Servers"
-msgstr "PHP-серверы"
-
-#: utilities.php
-msgid "PHP Version"
-msgstr "Версия PHP"
-
-#: utilities.php
-msgid "PHP Version 5.5.0+ is recommended due to strong password hashing support."
-msgstr "Версия PHP 5.5.0+ рекомендуется из-за надежной поддержки хэширования паролей."
-
-#: utilities.php
-msgid "PHP uname"
-msgstr "PHP uname"
-
-#: utilities.php
-msgid "Peak Poller Memory:"
-msgstr "Пик памяти Поллера:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Poller Cache Administration"
 msgstr "Администрирование кэша Poller"
 
-#: utilities.php
-msgid "Poller Cache Items"
-msgstr "Элементы кэша опросчика"
-
-#: utilities.php
-msgid "Poller Information"
-msgstr "Информация о респонденте"
-
-#: utilities.php
-msgid "Previous Runtime Statistics"
-msgstr "Статистика времени работы"
-
-#: utilities.php
-msgid "Previous Runtime Timers:"
-msgstr "Подробные таймеры времени работы:"
-
-#: utilities.php
-#, php-format
-msgid "Process: %d"
-msgstr "Процесс: %d"
-
-#: utilities.php
-msgid "Procs: "
-msgstr "Процессы: "
-
-#: utilities.php
-msgctxt "Button: delete all table entries"
-msgid "Purge"
-msgstr "Удалить"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Purge Data Source Statistics"
 msgstr "Очистить статистику источников данных"
 
-#: utilities.php
-msgid "Purge User Log"
-msgstr "Журнал пользователя очистки"
-
-#: utilities.php
-msgid "Query Name"
-msgstr "Имя запроса"
-
-#: utilities.php
-msgid "Queued Boost Records:"
-msgstr "Ожидаются дополнительные записи:"
-
-#: utilities.php
-msgid "RRD Updates:"
-msgstr "Обновления RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRD Utilities"
 msgstr "RRD Коммунальные предприятия"
 
-#: utilities.php
-msgid "RRD:"
-msgstr "RRD:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Checker"
 msgstr "Проверка RRDfile"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "RRDfile Cleaner"
 msgstr "Очистка RRDfile"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Poller Cache"
 msgstr "Восстановление кэша Поллера"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild Resource Cache"
 msgstr "Восстановление кэша ресурсов"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Rebuild SNMP Agent Cache"
 msgstr "Восстановление кэша SNMPAgent"
 
-#: utilities.php
-msgid "Receiver"
-msgstr "Получатель"
-
-#: utilities.php
-msgid "Records"
-msgstr "Записи"
-
-#: utilities.php
-#, php-format
-msgid "Records: %s (ds rows), Time: %s (secs), GetRows: %s (secs), ResultsCycle: %s (secs), FileAndTemplate: %s (secs), LastUpdate: %s (secs), RRDUpdate: %s (secs), Delete: %s (secs)"
-msgstr "Записи: %s (дс строк), Время: %s (сек), GetRows: %s (сек), ResultsCycle: %s (сек), FileAndTemplate: %s (сек), LastUpdate: %s (сек), RRDUpdate: %s (сек), Delete: %s (сек)"
-
-#: utilities.php
-msgid "Reduce MySQL/MariaDB Memory to less than 80% of System Memory.  Preserve additional Cache Memory for RRDfiles if the Database is on the same system as the RRDfiles.  See Core and Client Totals below for explanation of calculation method."
-msgstr "Уменьшите объем памяти MySQL/MariaDB до значения менее 80% от системной памяти.  Сохраните дополнительную кэш-память для файлов RRD, если база данных находится в той же системе, что и файлы RRD.  См. «Основные и клиентские итоги» ниже для объяснения метода расчета."
-
-#: utilities.php
-msgid "Reduce Total Client Memory"
-msgstr "Сокращение общей клиентской памяти"
-
-#: utilities.php
-msgid "Reduce Total Core Memory"
-msgstr "Уменьшение общей памяти ядра"
-
-#: utilities.php
-msgid "Refresh Interval"
-msgstr "Интервал обновления"
-
-#: utilities.php
-msgid "Remaining Data Sources:"
-msgstr "Оставшиеся источники данных:"
-
-#: utilities.php
-msgid "Result"
-msgstr "Результат"
-
-#: utilities.php
-msgid "Run Time Configuration"
-msgstr "Настройка времени работы Конфигурация времени работы"
-
-#: utilities.php
-msgid "Running Processes:"
-msgstr "Запущенные процессы:"
-
-#: utilities.php
-msgid "SNMP Agent Cache"
-msgstr "Кэш SNMPAgent"
-
-#: utilities.php
-msgid "SNMP Agent Notification Log"
-msgstr "Журнал уведомлений SNMPAgent"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "SNMPAgent Utilities"
 
-#: utilities.php
-msgid "SNMP Version:"
-msgstr "Версия SNMP:"
-
-#: utilities.php
-msgid "Scalar"
-msgstr "Скаляр"
-
-#: utilities.php
-msgid "Script"
-msgstr "Скрипт"
-
-#: utilities.php
-msgid "Script Server:"
-msgstr "Сервер скриптов:"
-
-#: utilities.php
-msgid "Script Timeout"
-msgstr "Тайм-аут сценария"
-
-#: utilities.php
-msgid "Script:"
-msgstr "Скрипт:"
-
-#: utilities.php
-#, php-format
-msgid "Severity Level: %s"
-msgstr "Уровень тяжести: %s"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceRecovering\"><b>Idle</b></span>, PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-#, php-format
-msgid "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-msgstr "Status: <span class=\"deviceUp\"><b>Running</b></span>, Remaining: %s (dses), CurrentRuntime: %s (secs), PrevRuntime: %s (secs), PrevProcessed: %10s (ds rows)"
-
-#: utilities.php
-msgid "Success - Password"
-msgstr "Успех - Pswd"
-
-#: utilities.php
-msgid "Success - Password Change"
-msgstr "Успех - Pswd"
-
-#: utilities.php
-msgid "Success - Token"
-msgstr "Успех - жетон"
-
-#: utilities.php
-msgid "System Memory"
-msgstr "Системная память"
-
-#: utilities.php
-msgid "TBD"
-msgstr "TBD"
-
-#: utilities.php
-#, php-format
-msgid "Technical Support [%s]"
-msgstr "Техническая поддержка [%s]"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
 msgstr "Кэш запросов данных хранит информацию, собранную с помощью типов ввода запросов данных. Значения из этих полей могут быть использованы в текстовой области Графиков для легенд, вертикальных меток и GPRINTS, а также в CDEF."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
 msgstr "В журнале Kadupul сохраняются статистические данные, сообщения об ошибках и другие сведения в зависимости от настроек системы. Эта информация помогает выявлять проблемы в работе опросчика и приложения."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
 msgstr "Кэш Poller Cache будет сгенерирован заново, если вы выберете эту опцию. Используйте эту опцию только в случае сбоя базы данных, если у вас возникли проблемы после сбоя и вы уже запустили инструменты для восстановления базы данных.  В качестве альтернативы, если у вас возникли проблемы с конкретным устройством, просто сохраните это устройство для восстановления кэша Poller.  Существует также интерфейс командной строки, эквивалентный этой команде, который рекомендуется для больших систем."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
 msgstr "Кэш SNMP будет очищен и сгенерирован заново, если вы выберете эту опцию. Обратите внимание, что для полного восстановления кэша SNMP требуется повторный запуск опроса."
 
-#: utilities.php
-msgid "The minimum required can vary greatly if there is heavy user Graph viewing activity."
-msgstr "Требуемый минимум может сильно различаться, если пользователь активно просматривает графики."
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
 msgstr "Это данные, которые передаются опросу каждый раз, когда он запускается. Эти данные, в свою очередь, выполняются/интерпретируются и результаты передаются в RRD-файлы для графического отображения или в базу данных для отображения."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
 msgstr "Этот выбор меню позволяет просматривать последние события, обработанные SNMPAgent по отношению к зарегистрированным получателям уведомлений."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
 msgstr "Этот пункт меню позволяет просматривать различные параметры усиления и статистику, связанную с текущей запущенной конфигурацией усиления."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
 msgstr "Этот пункт меню удалит всю существующую статистику источника данных из базы данных. Если статистика источников данных включена, статистика источников данных начнет сбор снова при следующем проходе сборщика данных."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "This shows all objects being handled by the SNMP Agent."
 msgstr "Здесь показаны все объекты, обрабатываемые SNMPAgent'ом."
 
-#: utilities.php
-msgid "This suggested memory value is calculated based on the number of data sources present and is only to be used as a suggestion, actual values may vary system to system based on requirements."
-msgstr "Предлагаемое значение памяти рассчитано на основании количества имеющихся источников данных и может быть использовано только в качестве рекомендации, фактические значения могут отличаться в зависимости от требований к системе."
-
-#: utilities.php
-msgid "Threads: "
-msgstr "Потоки: "
-
-#: utilities.php
-msgid "Timed Out"
-msgstr "Тайм-аут"
-
-#: utilities.php
-msgid "Total Boost Records:"
-msgstr "Полное увеличение количества записей:"
-
-#: utilities.php
-msgid "Total Data Sources:"
-msgstr "Общие источники данных:"
-
-#: utilities.php
-msgid "Total Poller Items:"
-msgstr "Всего элементов опросчика:"
-
-#: utilities.php
-#, php-format
-msgid "Total: %s"
-msgstr "Всего: %s"
-
-#: utilities.php
-msgid "Unable to retrieve table status"
-msgstr "Невозможно получить информацию о состоянии таблицы"
-
-#: utilities.php
-msgid "Update Frequency:"
-msgstr "Обновить частоту:"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
 msgstr "Используйте эту утилиту для отображения проблем с отсутствующими rrd-файлами или отсутствующими значениями в rrd-файлах. Вам необходимо включить rrdcheck в Configuration->Settings- > Data (Конфигурация->Настройки->Данные)"
 
-#: utilities.php
-msgid "User Login History"
-msgstr "История входа пользователя"
-
-#: utilities.php
-msgid "User Logins"
-msgstr "Имена пользователей"
-
-#: utilities.php
-msgid "User:"
-msgstr "Пользователь:"
-
-#: utilities.php
-msgid "Variable Name"
-msgstr "Имя переменной"
-
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "View Boost Status"
 msgstr "Просмотр статуса увеличения"
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
 msgstr "При работе с несколькими сборщиками данных в Kadupul, Kadupul будет пытаться поддерживать состояние ключевых файлов на всех сборщиках данных.  Сюда входят все основные, не связанные с установкой веб-сайты и файлы плагинов.  Когда вы принуждаете к перестройке кэша ресурсов, Kadupul очищает локальный кэш ресурсов, а затем восстанавливает его при следующем запуске запланированного опроса.  Это заставит всех удаленных сборщиков данных перепроверить свой веб-сайт и файлы плагинов на согласованность."
 
-#: utilities.php
+#: bin/legacy-utilities.php
 msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
 msgstr "При удалении источников данных из Kadupul соответствующие RRD-файлы не удаляются автоматически.  Используйте эту утилиту для облегчения удаления этих старых файлов."
-
-#: utilities.php
-msgid "You've set memory limit to 'unlimited'."
-msgstr "Ты установил лимит памяти на \"неограниченное\"."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."
