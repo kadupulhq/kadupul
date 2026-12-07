@@ -48,6 +48,17 @@ CASES = {
         "<?php\nob_start();\n$guest_account = true;\n" + AUTH, 'guest-or-realm:3'),
     'reviewed refusal before the auth include': (
         "<?php\nif (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {\n\thttp_response_code(405);\n\texit;\n}\n" + AUTH, 'realm:3'),
+    'token refusal before the auth include': (
+        "<?php\nif (!is_string($_POST['_csrf_token'] ?? null)) {\n\thttp_response_code(403);\n\texit;\n}\n" + AUTH, 'realm:3'),
+    'token chain refusal before the auth include': (
+        "<?php\nif (!is_string($_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['_csrf_token'] ?? $_POST['__csrf_magic'] ?? null)) {\n"
+        "\thttp_response_code(403);\n\texit;\n}\n" + AUTH, 'realm:3'),
+    'token chain ending in a call before the auth include': (
+        "<?php\nif (!is_string($_POST['_csrf_token'] ?? unlink($_GET['f']))) {\n\texit;\n}\n" + AUTH, 'unknown'),
+    'token chain through another global before the auth include': (
+        "<?php\nif (!is_string($_SERVER['HTTP_X'] ?? $_GET['t'] ?? null)) {\n\texit;\n}\n" + AUTH, 'unknown'),
+    'token chain through a server value that is not a header': (
+        "<?php\nif (!is_string($_SERVER['DOCUMENT_ROOT'] ?? null)) {\n\texit;\n}\n" + AUTH, 'unknown'),
 }
 
 # Constructs the regex lexer misread as inert or gated.

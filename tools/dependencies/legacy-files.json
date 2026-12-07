@@ -269,9 +269,9 @@
     "include/vendor/phpdiff/example/b.txt": "2087117bc601b4c28bdbd8f530292de04119e0f458e93047c955648df832fe13",
     "include/vendor/phpdiff/example/example.php": "feeda324ad1c08e9ee5c012fb4e4c82a535dcc7d53435208aa2905526958aac9",
     "include/vendor/phpdiff/example/styles.css": "f2bf95c5fa258e5c33cb2e0568bed77b7a4f29ca1e02c26bb5487e2f684a174c",
-    "include/vendor/phpgettext/gettext.php": "ed4a3359798b052b5a52a942cf0fee1f107d18b673e9c098895d30d320f14328",
+    "include/vendor/phpgettext/gettext.php": "6f0b1b8eea0f1bf97c09d3badfaf5c95c3dcd9bd46c6af6f83f96fdb693bd01d",
     "include/vendor/phpgettext/index.php": "ab4a930fc908f8b59d7c6638572534c23d7899b77a092c3b5b7012a053753f4c",
-    "include/vendor/phpgettext/streams.php": "ade7f0e60da05130be3a432edc2ef207eb6e2f599aa06935ce63dc4b1739b245",
+    "include/vendor/phpgettext/streams.php": "19bffc2f9868a0a0a695c6627a9943ec67dd55de3403a6848e380429b9a63f97",
     "include/vendor/phpmailer/COMMITMENT": "340ae872d625b128586b8751f3d599f63893417d8867cdb488702c48ea58fbc1",
     "include/vendor/phpmailer/LICENSE": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b",
     "include/vendor/phpmailer/README.md": "5a00934a50f21e97c61f4201df2f321be80ca65ed2a5e674c167768b93cfa10a",
@@ -404,6 +404,28 @@
     "include/vendor/phpsnmp/mib_parser.php": "10388295e200c954c5a0c74e93f8a0eb9d9a9cfc04b9d6f8ca7b2c80f299cfe6"
   },
   "patches": {
+    "include/vendor/phpgettext/streams.php": {
+      "source_sha256": "ade7f0e60da05130be3a432edc2ef207eb6e2f599aa06935ce63dc4b1739b245",
+      "replacements": [
+        {
+          "before": "      if (!$this->_fd) {\n        $this->error = 3; // Cannot read file, probably permissions\n        return false;\n      }\n    } else {\n      $this->error = 2; // File doesn't exist\n      return false;\n    }\n  }\n\n  function read(",
+          "after": "      if (!$this->_fd) {\n        $this->error = 3; // Cannot read file, probably permissions\n        return;\n      }\n    } else {\n      $this->error = 2; // File doesn't exist\n      return;\n    }\n  }\n\n  function read("
+        },
+        {
+          "before": "      if (!$fd) {\n        $this->error = 3; // Cannot read file, probably permissions\n        return false;\n      }\n      $this->_str = fread($fd, $length);\n      fclose($fd);\n\n    } else {\n      $this->error = 2; // File doesn't exist\n      return false;\n    }\n",
+          "after": "      if (!$fd) {\n        $this->error = 3; // Cannot read file, probably permissions\n        return;\n      }\n      $this->_str = fread($fd, $length);\n      fclose($fd);\n\n    } else {\n      $this->error = 2; // File doesn't exist\n      return;\n    }\n"
+        }
+      ]
+    },
+    "include/vendor/phpgettext/gettext.php": {
+      "source_sha256": "ed4a3359798b052b5a52a942cf0fee1f107d18b673e9c098895d30d320f14328",
+      "replacements": [
+        {
+          "before": "    } else {\n      $this->error = 1; // not MO file\n      return false;\n    }\n",
+          "after": "    } else {\n      $this->error = 1; // not MO file\n      return;\n    }\n"
+        }
+      ]
+    }
   },
   "archive_sha256": "61dfc1f7cf348b8c05783fbfb0f0acbc220ee04e06cbec0b5c89c7d5d103a05f"
 }

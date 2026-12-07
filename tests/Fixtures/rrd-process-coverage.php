@@ -47,6 +47,9 @@ if (defined('SNMP_QUERY_NATIVE_TEST_COVERAGE')) {
     foreach (array('lib/data_query.php', 'lib/data_query_runtime.php', 'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',
         'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/xml.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
 }
+if (defined('LEGACY_DATABASE_RUNTIME_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
+}
 if (defined('UPGRADE_BOUNDARY_TEST_COVERAGE') || defined('INSTALLER_VERSION_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/installer.php');
     $coverageFilter->includeFile($coverageRoot . '/src/Platform/Infrastructure/Persistence/InstallerVersionWriter.php');

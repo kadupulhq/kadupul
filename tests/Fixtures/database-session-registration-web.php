@@ -35,9 +35,50 @@ function db_rollback_transaction(): bool { return $GLOBALS['database']->rollBack
 function get_client_addr(): string { return '192.0.2.42'; }
 require dirname(__DIR__, 2) . '/include/session.php';
 ini_set('session.use_cookies', '0');
-session_id('native-owned-session');
-if (!session_start()) throw new RuntimeException('Session startup failed.');
 $action = $_GET['action'] ?? '';
+$strict = str_starts_with($action, 'strict-');
+if ($strict) {
+    // include/global.php enables strict mode for every web request.
+    ini_set('session.use_strict_mode', '1');
+    $requested = $_GET['id'] ?? '';
+    if (!is_string($requested)) throw new RuntimeException('Invalid requested session ID.');
+    session_id($requested);
+} else {
+    session_id('native-owned-session');
+}
+if (!session_start()) throw new RuntimeException('Session startup failed.');
+if ($strict) {
+    $started = session_id();
+    // The store keeps only authenticated sessions; anonymous data is never written.
+    if ($action === 'strict-write') $_SESSION = ['sess_user_id' => 42, 'value' => 'strict retained value'];
+    if ($action === 'strict-anonymous') $_SESSION['value'] = 'anonymous value';
+    if ($action === 'strict-slow') usleep(200000);
+    $regenerated = null;
+    if ($action === 'strict-regenerate') {
+        if (!session_regenerate_id(true)) throw new RuntimeException('Session regeneration failed.');
+        $regenerated = session_id();
+    }
+    $created = $action === 'strict-create' ? session_create_id() : null;
+    if ($action === 'strict-restart') {
+        // Legacy pages close and reopen the session within one request.
+        if (!session_write_close() || !session_start()) throw new RuntimeException('Session restart failed.');
+        $created = session_id();
+    }
+    if ($action === 'strict-collision') {
+        // The registered handler is not reachable, so probe a second instance
+        // through the same store. PHP marks the IDs create_sid() issued.
+        $probe = new CactiDatabaseSessionHandler();
+        $issued = $probe->create_sid();
+        $generated = new ReflectionProperty(CactiDatabaseSessionHandler::class, 'generated');
+        $generated->setValue($probe, [$started => true] + $generated->getValue($probe));
+        $created = ['stored' => $probe->validateId($started), 'fresh' => $probe->validateId($issued), 'presented' => $probe->validateId('presentedbutnotstored0123456789a')];
+    }
+    $value = $_SESSION['value'] ?? null;
+    if (!session_write_close()) throw new RuntimeException('Session close failed.');
+    header('Content-Type: application/json');
+    print json_encode(['started' => $started, 'regenerated' => $regenerated, 'created' => $created, 'value' => $value], JSON_THROW_ON_ERROR);
+    return;
+}
 if ($action === 'write') $_SESSION = ['sess_user_id' => 42, 'value' => 'native retained value'];
 $identity = $_SESSION['sess_user_id'] ?? null;
 $module = session_module_name();
