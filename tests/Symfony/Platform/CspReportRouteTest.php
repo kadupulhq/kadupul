@@ -12,8 +12,15 @@ namespace Kadupul\Tests\Platform;
 use Kadupul\Kernel;
 use Kadupul\Platform\Infrastructure\Csp\ErrorLogCspViolationLog;
 use Kadupul\Platform\Infrastructure\Symfony\Controller\CspReportController;
+use Kadupul\IdentityAccess\Contract\LocalePreference;
+use Kadupul\Platform\Contract\DatabaseConnection;
+use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder;
+use Kadupul\Platform\Infrastructure\Symfony\LocaleSubscriber;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\PruneableInterface;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\LimiterInterface;
@@ -52,6 +59,9 @@ final class CspReportRouteTest extends TestCase
             self::assertSame('POST', $response->headers->get('Allow'));
             self::assertSame('', $response->getContent());
         }
+        // Request::create() upper-cases the method; a web server passes it through as sent.
+        $lowercase = new Request(server: ['REQUEST_METHOD' => 'post', 'REQUEST_URI' => '/csp-report', 'CONTENT_TYPE' => 'application/csp-report', 'REMOTE_ADDR' => self::address()], content: self::REPORT);
+        self::assertSame(405, $this->kernel->handle($lowercase)->getStatusCode());
         self::assertSame([], $this->logged());
     }
 
@@ -103,7 +113,7 @@ final class CspReportRouteTest extends TestCase
         $limiter->method('create')->willThrowException(new \RuntimeException('storage unavailable'));
         $request = Request::create('/csp-report', 'POST', server: ['CONTENT_TYPE' => 'application/csp-report', 'REMOTE_ADDR' => self::address()], content: self::REPORT);
 
-        $response = new CspReportController()($request, new ErrorLogCspViolationLog(), $limiter);
+        $response = new CspReportController()($request, new ErrorLogCspViolationLog(), $limiter, self::counters());
         self::assertSame(204, $response->getStatusCode());
         self::assertSame([], $this->logged());
 
@@ -111,7 +121,7 @@ final class CspReportRouteTest extends TestCase
         $refused->method('consume')->willThrowException(new \RuntimeException('lock unavailable'));
         $factory = self::createStub(RateLimiterFactoryInterface::class);
         $factory->method('create')->willReturn($refused);
-        self::assertSame(204, new CspReportController()($request, new ErrorLogCspViolationLog(), $factory)->getStatusCode());
+        self::assertSame(204, new CspReportController()($request, new ErrorLogCspViolationLog(), $factory, self::counters())->getStatusCode());
         self::assertSame([], $this->logged());
     }
 
@@ -128,6 +138,64 @@ final class CspReportRouteTest extends TestCase
             self::assertSame(204, $this->kernel->handle($request)->getStatusCode(), $path);
         }
         self::assertCount(2, $this->logged());
+    }
+
+    public function testTheBodyIsReadNoFurtherThanOneBytePastTheLimit(): void
+    {
+        $stream = fopen('php://temp', 'w+b');
+        self::assertIsResource($stream);
+        fwrite($stream, str_repeat('a', 1048576));
+        rewind($stream);
+        $request = Request::create('/csp-report', 'POST', server: ['CONTENT_TYPE' => 'application/csp-report', 'REMOTE_ADDR' => self::address()], content: $stream);
+        $limiter = self::createStub(RateLimiterFactoryInterface::class);
+
+        $response = new CspReportController()($request, new ErrorLogCspViolationLog(), $limiter, self::counters());
+        self::assertSame('Body exceeds size limit', $response->getContent());
+        self::assertSame(16385, ftell($stream));
+        fclose($stream);
+    }
+
+    public function testExpiredCountersAreSweptAsReportsArrive(): void
+    {
+        $counters = new class implements PruneableInterface {
+            public int $sweeps = 0;
+
+            public function prune(): bool
+            {
+                ++$this->sweeps;
+
+                return true;
+            }
+        };
+        $limiter = self::createStub(RateLimiterFactoryInterface::class);
+        $limiter->method('create')->willThrowException(new \RuntimeException('not needed'));
+        $request = Request::create('/csp-report', 'POST', server: ['CONTENT_TYPE' => 'application/csp-report', 'REMOTE_ADDR' => self::address()], content: self::REPORT);
+        $controller = new CspReportController();
+        // One report in twenty sweeps; 400 reports miss every sweep with probability 0.95^400.
+        for ($i = 0; $i < 400; $i++) {
+            $controller($request, new ErrorLogCspViolationLog(), $limiter, $counters);
+        }
+        self::assertGreaterThan(0, $counters->sweeps);
+        self::assertLessThan(400, $counters->sweeps);
+    }
+
+    public function testCookiesDoNotMakeTheLocaleSubscriberReadTheDatabase(): void
+    {
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->expects(self::never())->method('get');
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->expects(self::never())->method('values');
+        $request = Request::create('/csp-report', 'POST', cookies: ['Cacti' => 'session', 'cacti_remembers' => 'token']);
+        $request->attributes->set('_route', 'platform_csp_report');
+
+        new LocaleSubscriber(self::createStub(LocalePreference::class), $database, $configuration)
+            ->onRequest(new RequestEvent(self::createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
+        self::assertFalse($request->attributes->has('_locale'));
+    }
+
+    private static function counters(): PruneableInterface
+    {
+        return self::createStub(PruneableInterface::class);
     }
 
     private function post(string $body, string $type = 'application/csp-report', string $method = 'POST', ?string $address = null): Response

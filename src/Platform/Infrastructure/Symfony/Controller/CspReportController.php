@@ -11,6 +11,7 @@ namespace Kadupul\Platform\Infrastructure\Symfony\Controller;
 
 use Kadupul\Platform\Domain\CspViolationReport;
 use Kadupul\Platform\Infrastructure\Csp\ErrorLogCspViolationLog;
+use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,8 +32,11 @@ final readonly class CspReportController
         ErrorLogCspViolationLog $log,
         #[Autowire(service: 'limiter.csp_report')]
         RateLimiterFactoryInterface $limiter,
+        #[Autowire(service: 'cache.csp_report_rate_limiter')]
+        PruneableInterface $counters,
     ): Response {
-        if (!$request->isMethod('POST')) {
+        // Methods are case-sensitive; only an exact POST was ever accepted.
+        if ($request->server->get('REQUEST_METHOD') !== 'POST') {
             return new Response('', 405, ['Allow' => 'POST', 'Cache-Control' => 'no-store']);
         }
         $report = CspViolationReport::parse(
@@ -48,6 +52,12 @@ final readonly class CspReportController
         // the web server saw, not a forwarded header the client controls.
         if (self::admitted($limiter, self::serverString($request, 'REMOTE_ADDR') ?? 'unknown')) {
             $log->record($report->summary);
+        }
+        // Each address leaves a counter file that the filesystem pool removes
+        // only when the same key is read again, so one report in twenty sweeps
+        // expired counters, as the bucket directory sweep did before.
+        if (random_int(1, 20) === 1) {
+            $counters->prune();
         }
 
         return new Response('', 204, ['Cache-Control' => 'no-store']);

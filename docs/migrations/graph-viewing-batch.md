@@ -20,11 +20,11 @@ the only implementation.
 
 | Legacy behaviour | Symfony |
 | --- | --- |
-| Any method but POST: 405, `Allow: POST`, empty body | Same; the route accepts every method so the reply is not an error page |
+| Any method but an exact `POST`: 405, `Allow: POST`, empty body | Same; the route accepts every method so the reply is not an error page |
 | Content type, empty, oversized (16,385 bytes read at most), invalid JSON, non-object root, missing report: 400 with the plain-text reason | Same reasons and status from `Platform\Domain\CspViolationReport` |
 | Accepted: 204, one `CACTI CSP-REPORT: ...` line in PHP's error log | Same, through `ErrorLogCspViolationLog` |
 | 30 logged reports per `REMOTE_ADDR` and calendar minute; 204 either way | 30 per `REMOTE_ADDR` per one-minute fixed window (`limiter.csp_report`); 204 either way |
-| Counters in `<temp>/kadupul_csp`, refused unless private to the web user | Counters in the `cache.csp_report_rate_limiter` filesystem pool under `var/`; a limiter failure drops the report |
+| Counters in `<temp>/kadupul_csp`, refused unless private to the web user; one request in twenty sweeps expired buckets | Counters in the `cache.csp_report_rate_limiter` filesystem pool under `var/`; a limiter failure drops the report; one report in twenty prunes expired counters |
 
 Intentional differences: the fixed window starts at the first report rather
 than on the minute; counters move from the shared temporary directory to
@@ -34,9 +34,12 @@ route reads no session, setting or database row and is locale-neutral.
 
 ### Verification
 
-- `tests/Symfony/Platform/CspViolationReportTest.php` (14 tests) and
-  `tests/Symfony/Platform/CspReportRouteTest.php` (7 tests) through the
-  kernel and the `csp_report.php` forwarder at `/` and `/cacti/`.
+- `tests/Symfony/Platform/CspViolationReportTest.php` (14 tests),
+  `tests/Symfony/Platform/CspReportRouteTest.php` (10 tests: the kernel and
+  the `csp_report.php` forwarder at `/` and `/cacti/`, a 1 MiB stream read
+  only to byte 16,385, counter pruning, and no database read when the browser
+  sends cookies) and `tests/Symfony/Platform/CspReportServerTest.php`, which
+  posts to the shipped `csp_report.php` under PHP's built-in server.
 - Entry-point inventory: `csp_report.php` is `symfony:forward`;
   `app.php/csp-report` is an anonymous-allowed route with its reason. The
   legacy page ratchet drops from 50 to 49.
