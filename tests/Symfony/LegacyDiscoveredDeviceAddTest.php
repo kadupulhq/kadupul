@@ -62,7 +62,7 @@ final class LegacyDiscoveredDeviceAddTest extends TestCase
         self::assertSame([['session', 42], ['session', 42], ['session', 42]], array_values(array_filter($this->calls, static fn(array $call): bool => $call[0] === 'session')));
     }
 
-    public function testAMalformedCommandOrFailedReadAddsNothing(): void
+    public function testAMalformedCommandAddsNothingAndAFailedReadFailsTheRun(): void
     {
         $add = ['command' => 'add', 'actor' => 42, 'devices' => [7], 'poller_id' => 1, 'host_template' => 5, 'availability_method' => 3];
         foreach ([
@@ -78,13 +78,18 @@ final class LegacyDiscoveredDeviceAddTest extends TestCase
             'actor zero' => ['actor' => 0] + $add,
             'negative template' => ['host_template' => -1] + $add,
             'extra field' => $add + ['notes' => 'x'],
-            'failed read' => ['devices' => [7, 10]] + $add,
         ] as $case => $command) {
-            $this->calls = [];
             $this->command = $command;
-            self::assertSame(['status' => 'failed'], $this->worker()->run(), $case);
-            self::assertSame([], array_filter($this->calls, static fn(array $call): bool => $call[0] === 'add' && $call[1]['id'] === '10'), $case);
+            $worker = $this->worker();
+            self::assertSame(['status' => 'failed'], $worker->run(), $case);
+            self::assertSame([], array_filter($this->calls, static fn(array $call): bool => $call[0] === 'add'), $case);
         }
+        // As legacy did, a read that fails part way stops the run: results added before it stay added,
+        // and the whole run reports failure, so the caller shows an uncertain outcome.
+        $this->command = ['devices' => [7, 10, 8]] + $add;
+        $worker = $this->worker();
+        self::assertSame(['status' => 'failed'], $worker->run());
+        self::assertSame(['7'], array_values(array_map(static fn(array $call): string => $call[1]['id'], array_filter($this->calls, static fn(array $call): bool => $call[0] === 'add'))));
     }
 
     private function worker(): LegacyDiscoveredDeviceAdd
