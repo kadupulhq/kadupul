@@ -25,6 +25,7 @@
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/AuthEntryProbe.php';
+require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 
 function profile_setting_prelude() : string {
 	return <<<'PHP'
@@ -68,7 +69,25 @@ function is_tree_allowed($tree_id, $user_id = 0) {
 }
 
 function db_fetch_assoc($sql) {
+	/* every tree the scenarios name exists; is_tree_allowed() decides access */
+	if (strpos($sql, 'graph_tree') !== false) {
+		return array(array('id' => 1, 'name' => 'Main'), array('id' => 4, 'name' => 'Core'), array('id' => 5, 'name' => 'Private'));
+	}
+
 	return array(array('id' => 1, 'name' => 'Daily'), array('id' => 2, 'name' => 'Weekly'));
+}
+
+function db_fetch_cell_prepared($sql, $params = array()) {
+	/* colors 3 and 7 exist; branch 12 is in tree 4 */
+	if (strpos($sql, 'FROM colors') !== false) {
+		return in_array($params[0], array('3', '7'), true) ? $params[0] : false;
+	}
+
+	if (strpos($sql, 'FROM graph_tree_items') !== false) {
+		return $params[0] === '12' && (string) $params[1] === '4' ? '12' : false;
+	}
+
+	return false;
 }
 
 function db_execute_prepared($sql, $params = array()) {
@@ -94,6 +113,12 @@ function profile_setting_update(string $name, $value, bool $graph_settings = tru
 
 	foreach (array('api_auth_update_user_setting', 'api_auth_user_setting_valid') as $function) {
 		$source .= cacti_test_function_source($profile, $function) . "\n\n";
+	}
+
+	$functions = file_get_contents(dirname(__DIR__, 4) . '/lib/functions.php');
+
+	if (strpos($functions, "\nfunction user_setting_value_allowed(") !== false) {
+		$source .= cacti_test_function_source($functions, 'user_setting_value_allowed') . "\n\n";
 	}
 
 	$source .= "api_auth_update_user_setting(\$scenario['name'], \$scenario['value']);\n";
@@ -159,7 +184,7 @@ test('a user without graph_settings still edits their name and email as before',
 		->and(profile_setting_update('email_address', 'alice@example.com', false))->toBe(array(array('alice@example.com', 42)));
 });
 
-function profile_form_save(array $request, $session_user = 42) : array {
+function profile_form_save(array $request, $session_user = 42, string $call = 'form_save();', ?array $plugin = null) : array {
 	$profile   = file_get_contents(dirname(__DIR__, 4) . '/auth_profile.php');
 	$functions = file_get_contents(dirname(__DIR__, 4) . '/lib/functions.php');
 	$source    = profile_setting_prelude();
@@ -202,14 +227,22 @@ PHP;
 		$source .= cacti_test_function_source($profile, $function) . "\n\n";
 	}
 
-	foreach (array('settings_user_id_is_valid', 'save_user_settings', 'is_error_message') as $function) {
-		$source .= cacti_test_function_source($functions, $function) . "\n\n";
+	foreach (array('settings_user_id_is_valid', 'save_user_settings', 'is_error_message', 'user_setting_value_allowed') as $function) {
+		if (strpos($functions, "\nfunction $function(") !== false) {
+			$source .= cacti_test_function_source($functions, $function) . "\n\n";
+		}
 	}
 
-	$source .= "form_save();\n";
-	$source .= "print json_encode(array('saved' => \$GLOBALS['saved'], 'messages' => \$GLOBALS['messages'], 'error_fields' => array_keys(\$_SESSION['sess_error_fields'] ?? array())));\n";
+	$source .= $call . "\n";
+	$source .= "print json_encode(array('saved' => \$GLOBALS['saved'], 'messages' => \$GLOBALS['messages'], 'error_fields' => array_keys(\$_SESSION['sess_error_fields'] ?? array()), 'field_values' => \$_SESSION['sess_field_values'] ?? array()));\n";
 
-	return cacti_test_run_php_source($source, array('request' => array('tab' => 'general') + $request, 'graph_settings' => true, 'session_user' => $session_user));
+	$scenario = array('request' => array('tab' => 'general') + $request, 'graph_settings' => true, 'session_user' => $session_user);
+
+	if ($plugin !== null) {
+		$scenario += $plugin;
+	}
+
+	return cacti_test_run_php_source($source, $scenario);
 }
 
 $validForm = array(
@@ -289,7 +322,50 @@ test('plugin fields save offered values and refuse values their form cannot subm
 	'callback' => array(array('method' => 'drop_callback', 'sql' => 'SELECT id, name FROM plugin_choices'), '2', '99'),
 	'radio' => array(array('method' => 'radio', 'items' => array(array('radio_value' => 'safe', 'radio_caption' => 'Safe'))), 'safe', 'absent'),
 	'password' => array(array('method' => 'textbox_password', 'max_length' => 8), 'sample', 'oversized'),
+	'textarea' => array(array('method' => 'textarea', 'textarea_rows' => 3, 'textarea_cols' => 40), "line one\r\nline two\twith a tab", "bell\x07"),
+	'textarea over the column' => array(array('method' => 'textarea', 'textarea_rows' => 3, 'textarea_cols' => 40), str_repeat('a', 4096), str_repeat('a', 4097)),
+	'multiple select' => array(array('method' => 'drop_multi', 'array' => array('cpu' => 'CPU', 'mem' => 'Memory')), 'cpu,mem', 'cpu,disk'),
+	'color' => array(array('method' => 'drop_color', 'default' => '0'), '7', '9'),
+	'color none' => array(array('method' => 'drop_color'), '0', '7x'),
+	'tree branch' => array(array('method' => 'drop_tree', 'tree_id' => 4), '12', '13'),
+	'template checkbox' => array(array('method' => 'template_checkbox'), 'on', 'yes'),
+	'path' => array(array('method' => 'filepath', 'max_length' => 255), '/usr/bin/plugin tool', "/tmp/x\n"),
 ));
+
+test('plugin fields of a method the form library does not draw are refused', function () {
+	expect(profile_setting_update('plugin_setting', 'x', true, array('method' => 'file')))->toBe(array())
+		->and(profile_setting_update('plugin_setting', 'x', true, array('method' => 'not_a_method')))->toBe(array());
+});
+
+test('the settings form saves a plugin multiple select comma joined and refuses an item it does not offer', function () use ($validForm) {
+	$field = array('name' => 'plugin_items', 'field' => array('method' => 'drop_multi', 'array' => array('cpu' => 'CPU', 'mem' => 'Memory')));
+
+	$saved = profile_form_save($validForm + array('plugin_items' => array('cpu', 'mem')), 42, 'form_save();', $field);
+	$refused = profile_form_save($validForm + array('plugin_items' => array('cpu', 'disk')), 42, 'form_save();', $field);
+
+	expect($saved['saved']['plugin_items'])->toBe(array('cpu,mem', 42))
+		->and($refused['saved'])->not->toHaveKey('plugin_items')
+		->and($refused['error_fields'])->toBe(array('plugin_items'));
+});
+
+test('the settings form saves plugin textarea and color fields', function () use ($validForm) {
+	$text  = profile_form_save($validForm + array('plugin_note' => "first\r\nsecond"), 42, 'form_save();', array('name' => 'plugin_note', 'field' => array('method' => 'textarea', 'textarea_rows' => 2, 'textarea_cols' => 20)));
+	$color = profile_form_save($validForm + array('plugin_color' => '3'), 42, 'form_save();', array('name' => 'plugin_color', 'field' => array('method' => 'drop_color', 'default' => '0')));
+
+	expect($text['saved']['plugin_note'])->toBe(array("first\r\nsecond", 42))
+		->and($text['error_fields'])->toBe(array())
+		->and($color['saved']['plugin_color'])->toBe(array('3', 42))
+		->and($color['error_fields'])->toBe(array());
+});
+
+test('a mismatched plugin password is flagged and not kept for the form to show again', function () use ($validForm) {
+	$field  = array('name' => 'plugin_secret', 'field' => array('method' => 'textbox_password', 'max_length' => 64));
+	$result = profile_form_save($validForm + array('plugin_secret' => 'first-entry', 'plugin_secret_confirm' => 'second-entry'), 42, 'form_save();', $field);
+
+	expect($result['error_fields'])->toBe(array('plugin_secret'))
+		->and($result['saved'])->not->toHaveKey('plugin_secret')
+		->and(json_encode($result['field_values']))->not->toContain('entry');
+});
 
 test('plugin file selections match the rendered directory and exclusions', function () {
 	$directory = sys_get_temp_dir() . '/kadupul-profile-files-' . bin2hex(random_bytes(8));
@@ -307,4 +383,108 @@ test('plugin file selections match the rendered directory and exclusions', funct
 		foreach (array('offered', 'excluded') as $file) { if (is_file($directory . '/' . $file)) { unlink($directory . '/' . $file); } }
 		rmdir($directory);
 	}
+});
+
+/* free text is checked too, and the same rules hold where an administrator
+ * saves another user's settings through save_user_settings() in user_admin.php */
+test('update_data refuses markup, quotes and control characters in free-text settings', function (string $name, string $value) {
+	expect(profile_setting_update($name, $value))->toBe(array());
+})->with(array(
+	'markup in a font' => array('title_font', '"><b>x'),
+	'quote in a font'  => array('title_font', "x'y"),
+	'markup in a time' => array('day_shift_start', '<b>'),
+	'control in a time' => array('day_shift_start', "7\n00"),
+));
+
+test('update_data still saves an ordinary font and time', function () {
+	expect(profile_setting_update('title_font', '/usr/share/fonts/DejaVuSans.ttf'))->toBe(array(array('title_font', '/usr/share/fonts/DejaVuSans.ttf', 42)))
+		->and(profile_setting_update('day_shift_start', '08:30'))->toBe(array(array('day_shift_start', '08:30', 42)));
+});
+
+test('the settings form flags free text it could not submit and saves the rest', function () use ($validForm) {
+	$result = profile_form_save(array('day_shift_start' => '<b>', 'title_font' => "x'y") + $validForm);
+
+	expect($result['saved'])->not->toHaveKey('day_shift_start')
+		->and($result['saved'])->not->toHaveKey('title_font')
+		->and($result['saved']['selected_theme'])->toBe(array('classic', 42))
+		->and($result['error_fields'])->toBe(array('day_shift_start', 'title_font'))
+		->and($result['messages'])->toContain(35)
+		->and($result['messages'])->not->toContain(1);
+});
+
+test('saving another user\'s settings stores only values the form could submit', function () {
+	$result = profile_form_save(array('selected_theme' => 'classic', 'page_refresh' => '1', 'default_rra_id' => '9', 'title_font' => '"><b>x', 'min_tree_width' => '250'), 42, 'save_user_settings(70);');
+
+	expect($result['saved']['selected_theme'])->toBe(array('classic', 70))
+		->and($result['saved']['min_tree_width'])->toBe(array('250', 70))
+		->and($result['saved'])->not->toHaveKey('page_refresh')
+		->and($result['saved'])->not->toHaveKey('default_rra_id')
+		->and($result['saved'])->not->toHaveKey('title_font')
+		->and($result['error_fields'])->toBe(array('page_refresh', 'default_rra_id', 'title_font'));
+});
+
+test('a custom field value is refused on save', function () use ($validForm) {
+	$field = array('method' => 'custom', 'value' => '<span>plugin markup</span>');
+
+	expect(profile_setting_update('plugin_markup', '<b>x</b>', true, $field))->toBe(array())
+		->and(profile_setting_update('plugin_markup', 'plain', true, $field))->toBe(array());
+
+	$result = profile_form_save($validForm + array('plugin_markup' => '<b>x</b>'), 42, 'form_save();', array('name' => 'plugin_markup', 'field' => $field));
+
+	expect($result['saved'])->not->toHaveKey('plugin_markup')
+		->and($result['error_fields'])->toBe(array('plugin_markup'));
+});
+
+test('path settings refuse the characters free text refuses', function () {
+	foreach (array('filepath', 'dirpath') as $method) {
+		expect(profile_setting_update('plugin_path', "/opt/x'><b>", true, array('method' => $method)))->toBe(array())
+			->and(profile_setting_update('plugin_path', '/opt/plugin data', true, array('method' => $method)))->toBe(array(array('plugin_path', '/opt/plugin data', 42)));
+	}
+});
+
+/* the loop each settings page uses to fill its fields from settings_user */
+function profile_settings_form_fields(string $page, string $anchor) : array {
+	$source = file_get_contents(dirname(__DIR__, 4) . '/' . $page);
+	$loop   = test_php_block_source($source, 'foreach ($tab_fields as $field_name => $field_array)', $anchor);
+
+	$program = '<?php '
+		. '$_SESSION = array("sess_user_id" => 42);'
+		. 'function get_request_var($n, $d = "") { return "42"; }'
+		. 'function graph_config_value_exists($n, $u) { return true; }'
+		. 'function cacti_sizeof($a) { return is_array($a) ? count($a) : 0; }'
+		. 'function db_fetch_cell_prepared($sql, $p = array()) { return "<script>stored</script>"; }'
+		. 'function db_fetch_row_prepared($sql, $p = array()) { return array("value" => "<script>stored</script>"); }'
+		. '$settings_user = array("plugins" => array('
+		. '  "plugin_markup" => array("method" => "custom", "value" => "<span>plugin markup</span>"),'
+		. '  "plugin_note" => array("method" => "textarea"),'
+		. '));'
+		. 'foreach ($settings_user as $tab_short_name => $tab_fields) { $form_array = array();'
+		. $loop
+		. ' $fields[$tab_short_name] = $form_array; }'
+		. 'echo json_encode($fields["plugins"]);';
+
+	return cacti_test_run_php_source($program, array());
+}
+
+test('the settings pages never put a stored setting into a custom field', function (string $page, string $anchor) {
+	$fields = profile_settings_form_fields($page, $anchor);
+
+	expect($fields['plugin_markup']['value'])->toBe('<span>plugin markup</span>')
+		->and($fields['plugin_note']['value'])->toBe('<script>stored</script>');
+})->with(array(
+	'Edit Profile'           => array('auth_profile.php', 'function settings()'),
+	'User Management'        => array('user_admin.php', 'function settings_edit('),
+));
+
+test('a stored textarea setting is printed escaped', function () {
+	$lib = file_get_contents(dirname(__DIR__, 4) . '/lib/html_form.php');
+
+	$program = '<?php ' . test_php_function_source($lib, 'form_text_area')
+		. 'ob_start(); form_text_area("plugin_note", "</textarea><script>stored</script>", 3, 40, "");'
+		. 'echo json_encode(array("html" => ob_get_clean()));';
+
+	$html = cacti_test_run_php_source($program, array())['html'];
+
+	expect($html)->not->toContain('<script>')
+		->and($html)->toContain('&lt;/textarea&gt;&lt;script&gt;stored');
 });

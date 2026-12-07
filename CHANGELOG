@@ -35,6 +35,8 @@ Cacti CHANGELOG
 -security: Settings pages no longer render saved passwords, and a password whose confirmation differs is not kept for the redisplay
 -issue: A percent sign in the text of an AVERAGE, LAST, MAX or MIN GPRINT item, or graph item text ending in a backslash, no longer breaks the graph
 -security: Remove quotes, backslashes and control characters from the graph title used as the CSV export filename
+-security: Store a user graph setting only when its field allows the value, including settings an administrator saves for another user, and refuse markup, quotes and control characters in free-text settings. Plugin user settings are checked by their field type: a value outside a drop-down, multiple select, color or tree list, path text with markup or quotes, or textarea text over 4096 characters, is now refused and flagged instead of saved; a custom field never takes a user's value; and a mismatched password is no longer kept for redisplay
+-security: Saving an account as locked in User Management, including one the failed-login lockout locked, ends its open sessions and remembered logins; the lockout itself still leaves them
 
 1.2.32
 -issue: Retain the previous poller cache on failed reads or transactional replacement and report rebuild failures; tables that are not InnoDB keep the 1.2.31 non-transactional writes

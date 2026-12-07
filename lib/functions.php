@@ -168,9 +168,9 @@ function save_user_settings($user = -1) {
 						set_user_setting($sub_field_name, (isset_request_var($sub_field_name) ? 'on' : ''), $user);
 					}
 				} elseif ($field_array['method'] == 'textbox_password') {
+					/* a mismatched password is not kept for the form to show again */
 					if (get_nfilter_request_var($field_name) != get_nfilter_request_var($field_name.'_confirm')) {
 						$_SESSION['sess_error_fields'][$field_name] = $field_name;
-						$_SESSION['sess_field_values'][$field_name] = get_nfilter_request_var($field_name);
 						$errors[4] = 4;
 					} elseif (isset_request_var($field_name)) {
 						set_user_setting($field_name, get_nfilter_request_var($field_name), $user);
@@ -178,11 +178,26 @@ function save_user_settings($user = -1) {
 				} elseif ((isset($field_array['items'])) && (is_array($field_array['items']))) {
 					foreach ($field_array['items'] as $sub_field_name => $sub_field_array) {
 						if (isset_request_var($sub_field_name)) {
-							set_user_setting($sub_field_name, get_nfilter_request_var($sub_field_name), $user);
+							if (user_setting_value_allowed($sub_field_array, get_nfilter_request_var($sub_field_name))) {
+								set_user_setting($sub_field_name, get_nfilter_request_var($sub_field_name), $user);
+							} else {
+								$_SESSION['sess_error_fields'][$sub_field_name] = $sub_field_name;
+							}
 						}
 					}
 				} elseif (isset_request_var($field_name)) {
-					set_user_setting($field_name, get_nfilter_request_var($field_name), $user);
+					$value = get_nfilter_request_var($field_name);
+
+					/* a multiple select is stored comma joined, as settings.php stores it */
+					if ($field_array['method'] == 'drop_multi' && is_array($value) && cacti_sizeof(array_filter($value, 'is_scalar')) == cacti_sizeof($value)) {
+						$value = implode(',', $value);
+					}
+
+					if (user_setting_value_allowed($field_array, $value)) {
+						set_user_setting($field_name, $value, $user);
+					} else {
+						$_SESSION['sess_error_fields'][$field_name] = $field_name;
+					}
 				}
 			}
 		}
@@ -199,6 +214,152 @@ function save_user_settings($user = -1) {
 function settings_user_id_is_valid($user) {
 	/* settings_user.user_id is mediumint unsigned: other ids are coerced, 'abc' to user 0 and 16777216 onto user 16777215 */
 	return (is_int($user) && $user >= 0 && $user <= 16777215) || (is_string($user) && preg_match('/^[0-9]+$/D', $user) && strlen(ltrim($user, '0')) <= 8 && (int) $user <= 16777215);
+}
+
+/**
+ * user_setting_value_allowed - accept only a value the user settings form
+ *   could have submitted for the field. Stored values reach script blocks,
+ *   HTML attributes and rrdtool, so anything else is refused.
+ *
+ * @param  (array) $field The setting's definition from $settings_user
+ * @param  (mixed) $value The submitted value
+ *
+ * @return (bool) true when the value may be saved
+ */
+function user_setting_value_allowed($field, $value) {
+	if (!is_scalar($value) || !isset($field['method'])) {
+		return false;
+	}
+
+	/* save_user_settings() substitutes the default for a non-numeric value */
+	$value = (string) $value;
+
+	if (isset($field['default']) && is_scalar($field['default']) && $value === (string) $field['default']) {
+		return true;
+	}
+
+	if (isset($field['max_length']) && strlen($value) > $field['max_length']) {
+		return false;
+	}
+
+	switch ($field['method']) {
+		case 'checkbox':
+		case 'template_checkbox':
+			return $value === 'on' || $value === '';
+		case 'drop_array':
+		case 'drop_language':
+		case 'template_drop_array':
+			return isset($field['array']) && is_array($field['array']) && array_key_exists($value, $field['array']);
+		case 'drop_multi':
+			/* the browser sends a list; save_user_settings() stores it comma joined */
+			if ($value === '') {
+				return true;
+			}
+
+			if (!isset($field['array']) || !is_array($field['array'])) {
+				return false;
+			}
+
+			foreach (explode(',', $value) as $item) {
+				if (!array_key_exists($item, $field['array'])) {
+					return false;
+				}
+			}
+
+			return true;
+		case 'drop_color':
+			/* 0 is the None entry; anything else is a row of colors */
+			if ($value === '0') {
+				return true;
+			}
+
+			return ctype_digit($value) && db_fetch_cell_prepared('SELECT id FROM colors WHERE id = ?', array($value)) == $value;
+		case 'drop_tree':
+			/* 0 is the [root] entry; anything else is a branch of the field's tree */
+			if ($value === '0') {
+				return true;
+			}
+
+			return ctype_digit($value) && isset($field['tree_id'])
+				&& db_fetch_cell_prepared('SELECT id FROM graph_tree_items WHERE id = ? AND graph_tree_id = ? AND host_id = 0 AND local_graph_id = 0 AND site_id = 0', array($value, $field['tree_id'])) == $value;
+		case 'drop_callback':
+		case 'drop_sql':
+			if (isset($field['default']) && $value === (string) $field['default']) {
+				return true;
+			}
+
+			if ($field['method'] === 'drop_callback' && !empty($field['none_value']) && $value === '0') {
+				return true;
+			}
+
+			if ($field['method'] === 'drop_sql' && !ctype_digit($value)) {
+				return false;
+			}
+
+			$rows = db_fetch_assoc($field['sql']);
+
+			if (cacti_sizeof($rows)) {
+				foreach ($rows as $row) {
+					if ((string) $row['id'] === $value) {
+						return true;
+					}
+				}
+			}
+
+			return false;
+		case 'radio':
+			foreach ($field['items'] ?? array() as $item) {
+				if (isset($item['radio_value']) && $value === (string) $item['radio_value']) {
+					return true;
+				}
+			}
+
+			return false;
+		case 'drop_files':
+			$directory = $field['directory'] ?? '';
+			if (!is_string($directory) || !is_dir($directory) || !is_readable($directory)) {
+				return false;
+			}
+			$files = scandir($directory);
+			return $files !== false && $value !== '.' && $value !== '..'
+				&& in_array($value, $files, true)
+				&& !in_array($value, $field['exclusions'] ?? array(), true)
+				&& is_readable($directory . '/' . $value);
+		case 'textbox_password':
+			/* save_user_settings() treats a field with a numeric default as numeric */
+			if (isset($field['default']) && is_numeric($field['default'])) {
+				return is_numeric($value);
+			}
+
+			return true;
+		case 'textbox':
+		case 'font':
+		case 'filepath':
+		case 'dirpath':
+			if (isset($field['default']) && is_numeric($field['default'])) {
+				return is_numeric($value);
+			}
+
+			/* free text is printed into pages and graph commands; no setting
+			 * the form offers needs markup, quotes or control characters */
+			return preg_match('/[\x00-\x1f\x7f<>"\'`]/', $value) === 0;
+		case 'textarea':
+			if (isset($field['default']) && is_numeric($field['default'])) {
+				return is_numeric($value);
+			}
+
+			/* form_text_area() escapes what it prints; keep anything
+			 * settings_user can hold, without control characters other than
+			 * the line breaks and tabs a textarea sends */
+			return strlen($value) <= 4096 && preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $value) === 0;
+		case 'button':
+		case 'submit':
+			return isset($field['value']) && $value === (string) $field['value'];
+	}
+
+	/* a custom field's value is markup the form prints as it is, so it is
+	 * never a user's setting; nor are file uploads or unknown methods */
+	return false;
 }
 
 /**

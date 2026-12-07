@@ -14,6 +14,7 @@
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/AuthEntryProbe.php';
+require_once dirname(__DIR__, 3) . '/Helpers/PhpSource.php';
 
 function disabled_account_user(array $override = array()) : array {
 	return $override + array(
@@ -151,7 +152,7 @@ test('cacti_auth_transition keeps the guest exemption off the cookie and Web Bas
  * revocation helpers are lifted out and run in a child with request and
  * database stubs.
  */
-function disabled_account_run_user_save(array $request, bool $template = false) : array {
+function disabled_account_run_user_save(array $request, bool $template = false, string $was_locked = '') : array {
 	$root   = dirname(__DIR__, 4);
 	$admin  = file_get_contents($root . '/user_admin.php');
 	$auth   = file_get_contents($root . '/lib/auth.php');
@@ -164,6 +165,7 @@ $GLOBALS['req']      = $scenario['request'];
 $GLOBALS['executed'] = array();
 $GLOBALS['saved']    = array();
 $GLOBALS['template'] = $scenario['template'];
+$GLOBALS['was_locked'] = $scenario['was_locked'];
 $_SESSION            = array('sess_user_id' => 1);
 
 function isset_request_var($name) {
@@ -220,7 +222,7 @@ function api_plugin_hook($name) {
 }
 
 function db_fetch_cell_prepared($sql, $params = array()) {
-	return '';
+	return strpos($sql, 'locked') !== false ? $GLOBALS['was_locked'] : '';
 }
 
 function db_fetch_row_prepared($sql, $params = array()) {
@@ -248,10 +250,16 @@ PHP;
 	$source .= cacti_test_function_source($admin, 'form_save') . "\n\n";
 	$source .= cacti_test_function_source($auth, 'user_disable') . "\n\n";
 	$source .= cacti_test_function_source($auth, 'reset_user_perms') . "\n\n";
+
+	foreach (array('auth_user_lock_revoke', 'auth_session_epoch_bump') as $function) {
+		if (strpos($auth, "\nfunction $function(") !== false) {
+			$source .= cacti_test_function_source($auth, $function) . "\n\n";
+		}
+	}
 	$source .= "form_save();\n";
 	$source .= "print json_encode(array('executed' => \$GLOBALS['executed'], 'saved' => \$GLOBALS['saved']));\n";
 
-	return cacti_test_run_php_source($source, array('template' => $template, 'request' => $request + array(
+	return cacti_test_run_php_source($source, array('template' => $template, 'was_locked' => $was_locked, 'request' => $request + array(
 		'save_component_user' => 1,
 		'id'                  => '7',
 		'username'            => 'bob',
@@ -283,4 +291,48 @@ test('saving a template or guest account from the edit form keeps its sessions',
 	expect($result['saved'][0]['enabled'])->toBe('')
 		->and(disabled_account_executed($result, 'DELETE FROM user_auth_cache'))->toBe(array())
 		->and(disabled_account_executed($result, 'DELETE FROM sessions'))->toBe(array());
+});
+
+test('locking an account from the edit form ends its sessions and remembered logins', function () {
+	$result = disabled_account_run_user_save(array('enabled' => 'on', 'locked' => 'on'));
+
+	expect($result['saved'][0]['locked'])->toBe('on')
+		->and(disabled_account_executed($result, 'DELETE FROM user_auth_cache WHERE user_id = ?'))->toContain(array('sql' => 'DELETE FROM user_auth_cache WHERE user_id = ?', 'params' => array('7')))
+		->and(disabled_account_executed($result, 'DELETE FROM sessions WHERE user_id = ?'))->toContain(array('sql' => 'DELETE FROM sessions WHERE user_id = ?', 'params' => array('7')))
+		->and(disabled_account_executed($result, 'session_epoch'))->toHaveCount(1)
+		->and($result['executed'][count($result['executed']) - 1]['params'])->toBe(array('7'));
+});
+
+test('an administrator saving an account the failed-login lockout locked ends its sessions', function () {
+	$result = disabled_account_run_user_save(array('enabled' => 'on', 'locked' => 'on'), false, 'on');
+
+	expect(disabled_account_executed($result, 'DELETE FROM sessions WHERE user_id = ?'))->toContain(array('sql' => 'DELETE FROM sessions WHERE user_id = ?', 'params' => array('7')))
+		->and(disabled_account_executed($result, 'session_epoch'))->toHaveCount(1);
+});
+
+test('saving a locked template account keeps its sessions', function () {
+	$result = disabled_account_run_user_save(array('enabled' => 'on', 'locked' => 'on'), true);
+
+	expect(disabled_account_executed($result, 'DELETE FROM sessions'))->toBe(array())
+		->and(disabled_account_executed($result, 'session_epoch'))->toBe(array());
+});
+
+test('unlocking or leaving an account unlocked keeps its sessions', function (string $was) {
+	$result = disabled_account_run_user_save(array('enabled' => 'on', 'locked' => ''), false, $was);
+
+	expect(disabled_account_executed($result, 'DELETE FROM sessions'))->toBe(array())
+		->and(disabled_account_executed($result, 'session_epoch'))->toBe(array());
+})->with(array('was locked' => array('on'), 'was unlocked' => array('')));
+
+test('the failed-login lockout does not end sessions', function () {
+	$auth  = file_get_contents(dirname(__DIR__, 4) . '/lib/auth.php');
+	$start = strpos($auth, "if (\$failed >= \$max && \$user['locked'] != 'on') {");
+
+	expect($start)->not->toBeFalse();
+
+	$lock = test_php_block_source($auth, "if (\$failed >= \$max && \$user['locked'] != 'on')");
+
+	expect($lock)->toContain("SET `locked` = 'on'")
+		->and($lock)->not->toContain('auth_user_lock_revoke')
+		->and($lock)->not->toContain('DELETE FROM sessions');
 });

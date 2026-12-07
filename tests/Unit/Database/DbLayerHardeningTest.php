@@ -158,7 +158,7 @@ if ($renamed !== 1) {
     throw new \RuntimeException('user_admin.php form_save() was not found');
 }
 
-foreach (['settings_user_id_is_valid', 'user_setting_exists', 'get_graph_group', 'build_where_from_array', 'get_item', 'set_config_option', 'get_associated_rras', 'set_user_setting', 'save_user_settings', 'clear_user_setting', 'read_default_user_setting', 'read_user_setting', 'is_error_message', 'raise_message', 'get_message_level'] as $function) {
+foreach (['settings_user_id_is_valid', 'user_setting_exists', 'get_graph_group', 'build_where_from_array', 'get_item', 'set_config_option', 'get_associated_rras', 'set_user_setting', 'save_user_settings', 'user_setting_value_allowed', 'clear_user_setting', 'read_default_user_setting', 'read_user_setting', 'is_error_message', 'raise_message', 'get_message_level'] as $function) {
     load_production_function($function);
 }
 

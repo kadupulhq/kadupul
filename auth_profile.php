@@ -245,81 +245,13 @@ function api_auth_update_user_setting($name, $value) {
  * @return (bool) true when the value may be saved
  */
 function api_auth_user_setting_valid($name, $field, $value) {
-	if (!is_string($value) || !isset($field['method'])) {
-		return false;
+	/* the form offers only the trees this user may view */
+	if ($name == 'default_tree_id' && is_string($value) && ($field['method'] ?? '') === 'drop_sql'
+		&& !(isset($field['default']) && $value === (string) $field['default'])) {
+		return ctype_digit($value) && is_tree_allowed($value);
 	}
 
-	if (isset($field['max_length']) && strlen($value) > $field['max_length']) {
-		return false;
-	}
-
-	switch ($field['method']) {
-		case 'checkbox':
-			return $value === 'on' || $value === '';
-		case 'drop_array':
-		case 'drop_language':
-			return isset($field['array']) && is_array($field['array']) && array_key_exists($value, $field['array']);
-		case 'drop_callback':
-		case 'drop_sql':
-			if (isset($field['default']) && $value === (string) $field['default']) {
-				return true;
-			}
-
-			if ($field['method'] === 'drop_callback' && !empty($field['none_value']) && $value === '0') {
-				return true;
-			}
-
-			if ($field['method'] === 'drop_sql' && !ctype_digit($value)) {
-				return false;
-			}
-
-			/* the form offers only the trees this user may view */
-			if ($name == 'default_tree_id') {
-				return is_tree_allowed($value);
-			}
-
-			$rows = db_fetch_assoc($field['sql']);
-
-			if (cacti_sizeof($rows)) {
-				foreach ($rows as $row) {
-					if ((string) $row['id'] === $value) {
-						return true;
-					}
-				}
-			}
-
-			return false;
-		case 'radio':
-			foreach ($field['items'] ?? array() as $item) {
-				if (isset($item['radio_value']) && $value === (string) $item['radio_value']) {
-					return true;
-				}
-			}
-
-			return false;
-		case 'drop_files':
-			$directory = $field['directory'] ?? '';
-			if (!is_string($directory) || !is_dir($directory) || !is_readable($directory)) {
-				return false;
-			}
-			$files = scandir($directory);
-			return $files !== false && $value !== '.' && $value !== '..'
-				&& in_array($value, $files, true)
-				&& !in_array($value, $field['exclusions'] ?? array(), true)
-				&& is_readable($directory . '/' . $value);
-		case 'textbox_password':
-		case 'textbox':
-			/* save_user_settings() treats a field with a numeric default as numeric */
-			if (isset($field['default']) && is_numeric($field['default'])) {
-				return is_numeric($value);
-			}
-
-			return true;
-		case 'font':
-			return true;
-	}
-
-	return false;
+	return user_setting_value_allowed($field, $value);
 }
 
 function form_save() {
@@ -531,6 +463,10 @@ function settings() {
 							AND user_id = ?',
 							array($sub_field_name, $_SESSION['sess_user_id']));
 					}
+				} elseif (isset($field_array['method']) && $field_array['method'] == 'custom') {
+					/* a custom field's value is markup printed as it is; it is
+					 * never replaced by a stored setting */
+					continue;
 				} else {
 					if (graph_config_value_exists($field_name, $_SESSION['sess_user_id'])) {
 						$form_array[$field_name]['form_id'] = 1;

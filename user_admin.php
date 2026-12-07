@@ -672,6 +672,13 @@ function form_save() {
 					user_disable($user_id);
 				}
 
+				/* an administrator saving an account as locked ends its sessions,
+				 * including one the failed-login lockout locked; the lockout
+				 * itself leaves them, so a username alone can not end them */
+				if (isset($save['locked']) && $save['locked'] == 'on' && !is_template_account($user_id)) {
+					auth_user_lock_revoke($user_id);
+				}
+
 				raise_message(1);
 			} else {
 				raise_message(2);
@@ -1816,6 +1823,10 @@ function settings_edit($header_label) {
 
 					$form_array[$field_name]['items'][$sub_field_name]['value'] =  db_fetch_cell_prepared('SELECT value FROM settings_user WHERE name = ? AND user_id = ?', array($sub_field_name, get_request_var('id')));
 				}
+			} elseif (isset($field_array['method']) && $field_array['method'] == 'custom') {
+				/* a custom field's value is markup printed as it is; it is
+				 * never replaced by a stored setting */
+				continue;
 			} else {
 				if (graph_config_value_exists($field_name, get_request_var('id'))) {
 					$form_array[$field_name]['form_id'] = 1;

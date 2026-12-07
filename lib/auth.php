@@ -5733,6 +5733,42 @@ function auth_session_epoch($user_id) {
 }
 
 /**
+ * auth_session_epoch_bump - move the account's "logout everywhere" counter,
+ *   so every session bound to the old value ends on its next request.
+ *
+ * @param  (int) $user_id The account
+ *
+ * @return (void)
+ */
+function auth_session_epoch_bump($user_id) {
+	db_execute_prepared("INSERT INTO settings_user
+		(user_id, name, value)
+		VALUES (?, 'session_epoch', '1')
+		ON DUPLICATE KEY UPDATE value = CAST(value AS UNSIGNED) + 1",
+		array($user_id));
+}
+
+/**
+ * auth_user_lock_revoke - end the open sessions and remembered logins of an
+ *   account an administrator saves as locked. The failed-login lockout does
+ *   not call this, so knowing a username is not enough to sign someone out.
+ *
+ * @param  (int) $user_id The account
+ *
+ * @return (void)
+ */
+function auth_user_lock_revoke($user_id) {
+	/* ================= input validation ================= */
+	input_validate_input_number($user_id);
+	/* ==================================================== */
+
+	db_execute_prepared('DELETE FROM user_auth_cache WHERE user_id = ?', array($user_id));
+	db_execute_prepared('DELETE FROM sessions WHERE user_id = ?', array($user_id));
+
+	auth_session_epoch_bump($user_id);
+}
+
+/**
  * auth_session_epoch_advance - end every other session of the account, and
  *   keep the current one by binding it to the new counter.
  *
@@ -5741,11 +5777,7 @@ function auth_session_epoch($user_id) {
  * @return (void)
  */
 function auth_session_epoch_advance($user_id) {
-	db_execute_prepared("INSERT INTO settings_user
-		(user_id, name, value)
-		VALUES (?, 'session_epoch', '1')
-		ON DUPLICATE KEY UPDATE value = CAST(value AS UNSIGNED) + 1",
-		array($user_id));
+	auth_session_epoch_bump($user_id);
 
 	$epoch = auth_session_epoch($user_id);
 
@@ -5772,7 +5804,9 @@ function auth_session_epoch_advance($user_id) {
  *
  * A locked account keeps its open sessions, as in 1.2.31. The failed-login
  * lockout sets the same flag, so anyone who knows a username could otherwise
- * end that user's sessions. Login and remember-me still refuse it.
+ * end that user's sessions. Login and remember-me still refuse it. When an
+ * administrator locks an account, user_admin.php ends its sessions through
+ * auth_user_lock_revoke() instead.
  * The idle limit is the one PHP's session garbage collector and the
  * client-side logout timer already use, so it does not shorten any session
  * that would have survived before; it only stops a copied session ID from
