@@ -12,6 +12,7 @@ namespace Kadupul\Tests;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
+use Kadupul\IdentityAccess\Contract\ViewerAccess;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionRoutes;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionIdentity;
 use Kadupul\Kernel;
@@ -59,6 +60,41 @@ final class NativeSessionFirewallTest extends TestCase
             $this->assertSame('10', $tokens->getToken()->getUserIdentifier());
             $this->assertSame(200, $kernel->handle(Request::create('/healthz'))->getStatusCode());
             $this->assertNull($tokens->getToken());
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
+    public function testAGuestSessionIsNotConsultedOutsideTheViewerRoutes(): void
+    {
+        $kernel = new Kernel('test', true);
+        try {
+            $kernel->boot();
+            $container = $kernel->getContainer()->get('test.service_container');
+            $viewer = $this->createMock(ViewerAccess::class);
+            $viewer->expects($this->never())->method('viewer');
+            $container->set(ViewerAccess::class, $viewer);
+            $about = $this->createMock(AuthenticatedAccess::class);
+            $about->expects($this->once())->method('authenticatedActor')->willReturn(null);
+            $container->set(AuthenticatedAccess::class, $about);
+
+            // About admits signed-in accounts only, so a guest session must not reach it.
+            $response = $kernel->handle(Request::create('/about'));
+            $this->assertNotSame(200, $response->getStatusCode());
+            $this->assertNull($container->get(TokenStorageInterface::class)->getToken());
+
+            $routes = $container->get(NativeSessionRoutes::class);
+            $guestRoutes = [];
+            foreach ($container->get('router')->getRouteCollection()->all() as $name => $route) {
+                $request = Request::create('/');
+                $request->attributes->set('_route', $name);
+                if ($routes->admitsGuest($request)) {
+                    $guestRoutes[] = $name;
+                }
+            }
+            sort($guestRoutes);
+            $this->assertSame(['navigation_link_view', 'navigation_link_view_legacy', 'platform_help_legacy', 'platform_log_purge',
+                'platform_logs', 'platform_logs_legacy', 'platform_logs_user', 'platform_logs_user_legacy'], $guestRoutes);
         } finally {
             $kernel->shutdown();
         }

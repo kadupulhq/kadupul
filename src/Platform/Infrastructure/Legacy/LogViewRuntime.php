@@ -79,8 +79,8 @@ final class LogViewRuntime
             if ((int) \get_request_var('reverse') === 1) {
                 $contents = array_reverse($contents);
             }
-            if ($exclude !== '' && \validate_is_regex($exclude) !== true) {
-                \cacti_log('Kadupul Log Exclude Regex "' . $exclude . '" is Invalid.  Update your Exclude Regex to be valid!');
+            if ($exclude !== '' && !LogPatternBudget::compiles($exclude)) {
+                self::reportInvalidExclusion($exclude);
             }
             $regex = \clog_get_regex_array();
             $even = false;
@@ -131,5 +131,22 @@ final class LogViewRuntime
             'regex_error' => $regexError,
             'limited' => $limited,
         ];
+    }
+
+    /**
+     * Logs a pattern that does not compile at most once an hour, so each view
+     * does not repeat the entry. validate_is_regex() also refused long or
+     * semicolon patterns that compile; those are not reported.
+     */
+    private static function reportInvalidExclusion(string $pattern): void
+    {
+        $key = hash('sha256', $pattern);
+        $last = \read_config_option('clog_exclude_invalid_reported', true);
+        [$reported, $at] = array_pad(explode(':', is_string($last) ? $last : '', 2), 2, '0');
+        if ($reported === $key && time() - (int) $at < 3600) {
+            return;
+        }
+        \set_config_option('clog_exclude_invalid_reported', $key . ':' . time());
+        \cacti_log('Kadupul Log Exclude Regex "' . $pattern . '" is Invalid.  Update your Exclude Regex to be valid!');
     }
 }

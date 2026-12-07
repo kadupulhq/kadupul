@@ -24,7 +24,7 @@ $consoleHandoff = [
     'valid' => static fn(array $command): bool => is_int($command['link_id'] ?? null) && $command['link_id'] > 0 && $command['link_id'] <= 16777215,
     'realm' => null,
     'run' => static fn(array $command): array => (new \Kadupul\Navigation\Infrastructure\Legacy\ExternalLinkContentRuntime())
-        ->render($command['link_id'], (string) $GLOBALS['config']['base_path']),
+        ->render($command['link_id'], (string) $GLOBALS['config']['base_path'], $GLOBALS['config']),
     'json' => JSON_INVALID_UTF8_SUBSTITUTE,
 ];
 require __DIR__ . '/legacy-console-handoff.php';
