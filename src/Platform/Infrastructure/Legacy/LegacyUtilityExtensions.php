@@ -128,6 +128,26 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
         return [$link, str_starts_with($link, $base . '/')];
     }
 
+    /** Whether a link leads to utilities.php or its compatibility route, however its path is spelled. */
+    private static function isLegacyEntry(string $href, string $base): bool
+    {
+        $path = parse_url($href, PHP_URL_PATH);
+        if (!is_string($path)) {
+            return false;
+        }
+        $segments = [];
+        foreach (explode('/', $path) as $segment) {
+            if ($segment === '..') {
+                array_pop($segments);
+            } elseif ($segment !== '.' && $segment !== '') {
+                $segments[] = $segment;
+            }
+        }
+        $path = '/' . implode('/', $segments);
+
+        return in_array($path, [$base . '/utilities.php', $base . '/app.php/utilities/legacy'], true);
+    }
+
     /**
      * @param array<string, mixed> $entry
      * @return array<string, mixed>
@@ -151,7 +171,7 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
         $operation = $entry['post'] ? UtilityOperation::fromLink($entry['link']) : null;
         // The legacy route refuses every POST with 409, so a plugin's POST entry
         // aimed at utilities.php would be a button that always fails: show its title only.
-        if ($entry['post'] && $operation === null && $href !== null && parse_url($href, PHP_URL_PATH) === $base . '/utilities.php') {
+        if ($entry['post'] && $operation === null && $href !== null && self::isLegacyEntry($href, $base)) {
             $local = false;
         }
 

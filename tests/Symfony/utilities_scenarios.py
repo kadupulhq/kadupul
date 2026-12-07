@@ -135,10 +135,11 @@ def verify_utilities(harness, session, user_id, check):
         check(status == 200 and urlsplit(url).path == menu and count('settings', "name LIKE 'md5dirsum%'") == 0 and count('poller_resource_cache') == 0,
               'System Utilities resource cache rebuild clears the cache and its checksums')
         # The rebuild must restore the cache of every data source from data_local, not just answer.
-        cached = ("SELECT COALESCE(GROUP_CONCAT(CONCAT(local_data_id, ':', rrd_name, ':', action) ORDER BY local_data_id, rrd_name, action), '') "
+        # A count and checksum, not GROUP_CONCAT, which group_concat_max_len would truncate.
+        cached = ("SELECT CONCAT(COUNT(*), ':', COALESCE(SUM(CRC32(CONCAT_WS(':', local_data_id, rrd_name, action, arg1))), 0)) "
                   'FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
         before = harness.sql(cached).strip()
-        check(count('data_local') == 0 or before != '', 'the poller cache fixture has data sources to rebuild')
+        check(count('data_local') > 0 and not before.startswith('0:'), 'the poller cache fixture has data sources to rebuild')
         rebuild_fields = form('poller-cache')
         harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
         status, _, url = fetch(maintenance + 'poller-cache', rebuild_fields)

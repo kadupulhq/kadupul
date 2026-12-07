@@ -86,6 +86,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
         // utilities.php refuses every POST, so a plugin POST entry aimed at it renders as text.
         self::assertSame(['/monitoring/utilities.php?action=demo', false], [$entries[5]->href, $entries[5]->local]);
         self::assertSame(['/monitoring/utilities.php?action=demo', true], [$entries[6]->href, $entries[6]->local]);
+        self::assertFalse($entries[7]->local, 'dot segments still lead to utilities.php');
+        self::assertFalse($entries[8]->local, 'the compatibility route refuses POST too');
         self::assertFalse($page->hasPluginMarkup());
         self::assertSame(self::POLICY, $page->policies);
     }
@@ -210,6 +212,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
                 $entry('Script', 'javascript:alert(1)', false),
                 $entry('Legacy POST', 'utilities.php?action=demo', true),
                 $entry('Legacy GET', 'utilities.php?action=demo', false),
+                $entry('Dotted POST', './plugins/../utilities.php?action=demo', true),
+                $entry('Route POST', 'app.php/utilities/legacy?action=demo', true),
             ]]],
             'messages' => [['text' => 'Purged.', 'error' => false]],
             'csrf' => ['name' => '__csrf_magic', 'token' => 'sid:abc,123'],
