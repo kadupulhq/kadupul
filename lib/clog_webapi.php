@@ -77,6 +77,21 @@ function clog_validate_filename(&$file, &$filepath, &$filename, $filecheck = fal
     return ($filecheck ? file_exists($filefull) : !empty($filefull));
 }
 
+/**
+ * clog_line_is_excluded - whether the exclusion filter hides a log line from
+ *   users who are not log administrators. A pattern that fails on the line,
+ *   for example by reaching the backtracking limit, hides the line.
+ *
+ * @param string $exclude_regex The validated exclusion pattern
+ * @param string $line          The log line
+ *
+ * @return bool
+ */
+function clog_line_is_excluded($exclude_regex, $line)
+{
+    return preg_match($exclude_regex, $line) !== 0;
+}
+
 function clog_purge_logfile()
 {
     global $config;
@@ -317,7 +332,7 @@ function clog_view_logfile()
         /* respect the exclusion filter */
         if ($exclude_regex != '' && !$clogAdmin) {
             if (validate_is_regex($exclude_regex)) {
-                if (preg_match($exclude_regex, $new_item)) {
+                if (clog_line_is_excluded($exclude_regex, $new_item)) {
                     continue;
                 }
             } elseif (!$exclude_reported) {
