@@ -16,12 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Odstranit"
 
@@ -74,20 +69,11 @@ msgstr "Obnovení agregovaného grafu selhalo. Obnovení grafu se nepodařilo po
 msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "Kliknutím na 'Pokračovat' odstraníte následující agregované grafy."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -103,11 +89,7 @@ msgstr "Vybrané agregované grafy obsahují prvky z více než jedné šablony 
 msgid "In order to migrate the Aggregate Graphs below to a Template based Aggregate, they must only be using one Graph Template.  Please press 'Return' and then select only Aggregate Graphs that utilize the same Graph Template."
 msgstr "Aby bylo možné níže uvedené agregované grafy převést na agregaci založenou na šabloně, musí používat pouze jednu šablonu grafu.  Stiskněte 'Zpět' a poté vyberte pouze agregované grafy, které používají stejnou šablonu grafu."
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Zpět"
 
@@ -308,14 +290,7 @@ msgstr "Skrýt podrobnosti položek"
 msgid "Matching Graphs"
 msgstr "Odpovídající grafy"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr "Hledat"
 
@@ -326,14 +301,7 @@ msgstr "Hledat"
 msgid "Graphs"
 msgstr "Grafy"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr "Výchozí"
 
@@ -341,41 +309,19 @@ msgstr "Výchozí"
 msgid "Part of Aggregate"
 msgstr "Součást agregace"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Přejít"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavit/obnovit filtry"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Vymazat"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Vymazat filtry"
 
@@ -384,10 +330,7 @@ msgstr "Vymazat filtry"
 msgid "Graph Title"
 msgstr "Název grafu"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -400,19 +343,11 @@ msgstr "Zahrnuto v agregaci"
 msgid "Size"
 msgstr "Velikost"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ano"
 
@@ -442,14 +377,7 @@ msgstr "Šablona"
 msgid "Any"
 msgstr "Libovolná"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Žádná"
 
@@ -523,12 +451,11 @@ msgstr "Název šablony"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "Šablony agregací, které se používají, nelze odstranit.  Používanou šablonou se rozumí šablona, na kterou odkazuje nějaká agregace."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Lze odstranit"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Používající grafy"
 
@@ -903,9 +830,7 @@ msgstr "Umístění"
 msgid "Contact"
 msgstr "Kontakt"
 
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Popis"
 
@@ -1349,9 +1274,7 @@ msgstr "Oprava zdroje dat obdržela neplatné ID zdroje dat."
 msgid "The requested Data Source is not available."
 msgstr "Požadovaný zdroj dat není dostupný."
 
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Zdroj dat"
 
@@ -1652,240 +1575,69 @@ msgstr "Vše"
 msgid "Debugging"
 msgstr "Ladí se"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplikovat"
 
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Platnost tohoto formuláře datového dotazu vypršela. Otevřete datový dotaz znovu a použijte jeho aktuální formulář."
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Kliknutím na 'Pokračovat' odstraníte následující datový dotaz."
-msgstr[1] "Kliknutím na 'Pokračovat' odstraníte následující datové dotazy."
-msgstr[2] "Kliknutím na 'Pokračovat' odstraníte následující datové dotazy."
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Odstranit datový dotaz"
-msgstr[1] "Odstranit datové dotazy"
-msgstr[2] "Odstranit datové dotazy"
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Kliknutím na 'Pokračovat' duplikujete následující datový dotaz."
-msgstr[1] "Kliknutím na 'Pokračovat' duplikujete následující datové dotazy."
-msgstr[2] "Kliknutím na 'Pokračovat' duplikujete následující datové dotazy."
-
-#: data_queries.php lib/html_reports.php
+#: lib/html_reports.php
 msgid "Name Format:"
 msgstr "Formát názvu:"
 
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Duplikovat datový dotaz"
-msgstr[1] "Duplikovat datové dotazy"
-msgstr[2] "Duplikovat datové dotazy"
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Kliknutím na 'Pokračovat' odstraníte následující přiřazení grafu k datovému dotazu."
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Název grafu: %s"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Odebrat šablonu grafu datového dotazu"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Přiřazené šablony grafů/dat [úprava: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Přiřazené šablony grafů/dat [nové]"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Přiřazené šablony dat"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Šablona dat - %s"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Pokud tato šablona grafu vyžaduje zdroj dat šablony dat vlevo, vyberte správný výstupní sloupec XML a poté zaškrtnutím nebo přepnutím zde povolte mapování."
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Navrhované hodnoty - grafy"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Název"
 
-#: data_queries.php tree.php
+#: tree.php
 msgid "Order"
 msgstr "Pořadí"
 
-#: data_queries.php
-msgid "Equation"
-msgstr "Rovnice"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Down"
 msgstr "Posunout dolů"
 
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Up"
 msgstr "Posunout nahoru"
 
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Nebyly nalezeny žádné navrhované hodnoty"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
+#: include/global_form.php lib/api_automation.php utilities.php
 msgid "Field Name"
 msgstr "Název pole"
 
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Navrhovaná hodnota"
-
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: host_templates.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "Přidat"
 
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Přidat navrhovaný název titulku grafu"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Navrhované hodnoty - zdroje dat"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Přidat navrhovaný název zdroje dat"
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Datový dotaz s ID [%s], který se pokoušíte upravit, neexistuje.  Spusťte CLI skript repair_database.php a tento problém databáze vyřešte."
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Datové dotazy [úprava: %s]"
-
-#: data_queries.php include/global_form.php
+#: include/global_form.php
 msgid "XML Path"
 msgstr "Cesta XML"
 
-#: data_queries.php include/global_arrays.php include/global_form.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Input Method"
 msgstr "Metoda vstupu dat"
 
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Upravit nastavení datového dotazu"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "Soubor XML byl úspěšně nalezen"
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Soubor XML se nepodařilo najít."
-
-#: data_queries.php host_templates.php include/global_arrays.php
+#: host_templates.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "Přiřazené šablony grafů"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Název šablony grafu"
 
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID mapování"
-
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Action"
 msgstr "Akce"
 
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Přiřazení je pouze pro čtení, dokud nebude nalezen soubor XML"
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Namapované šablony grafů s grafy jsou pouze pro čtení"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Nejsou definovány žádné šablony grafů."
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Odstranit přiřazený graf"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Queries"
 msgstr "Datové dotazy"
 
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Data Query Name"
 msgstr "Název datového dotazu"
 
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Název tohoto datového dotazu."
-
-#: data_queries.php graph_templates.php
+#: graph_templates.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "Interní ID této šablony grafu.  Užitečné při automatizaci nebo ladění."
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Datové dotazy, které se používají, nelze odstranit. Používaným se rozumí dotaz, na který odkazuje graf nebo šablona grafu."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Počet grafů používajících tento datový dotaz."
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Používající šablony"
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Počet šablon grafů používajících tento datový dotaz."
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Metoda vstupu dat použitá ke sběru dat pro zdroje dat přiřazené k tomuto datovému dotazu."
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Nebyly nalezeny žádné datové dotazy"
 
 #: data_sources.php graphs.php
 msgid "Change Device"

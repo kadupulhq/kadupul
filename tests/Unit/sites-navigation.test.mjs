@@ -72,3 +72,19 @@ test('graph item input links from the legacy template page open the Symfony edit
   }
   assert.deepEqual(locations, []);
 });
+
+test('data query links from the console menu and legacy pages open the Symfony pages as a full document', () => {
+  for (const loader of ['loadPage', 'loadPageNoHeader']) {
+    for (const path of ['data_queries.php', 'data_queries.php?action=edit&id=1', 'data_queries.php?action=item_edit&id=5&snmp_query_id=1',
+      'app.php/data-collection/queries/1/graphs', 'app.php/data-collection/queries/1/graphs/5/edit']) {
+      const { scope, locations } = context();
+      scope[loader](path);
+      assert.deepEqual(locations, [new URL(path, scope.window.location.href).href], path);
+    }
+  }
+  const { scope, locations } = context();
+  for (const path of ['data_queries.php.bak', 'xdata_queries.php', 'data_sources.php?action=ds_edit']) {
+    assert.equal(scope.navigateToSymfonySites(path), false, path);
+  }
+  assert.deepEqual(locations, []);
+});

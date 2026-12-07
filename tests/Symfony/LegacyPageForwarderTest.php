@@ -51,6 +51,7 @@ final class LegacyPageForwarderTest extends TestCase
             ['cdef.php', '/graph-definitions/cdefs/legacy'],
             ['color.php', '/graphing/colors/legacy'],
             ['data_input.php', '/data-inputs/legacy'],
+            ['data_queries.php', '/data-collection/queries/legacy'],
             ['data_source_profiles.php', '/graphing/data-source-profiles/legacy'],
             ['gprint_presets.php', '/graphing/gprint-presets/legacy'],
             ['graph_templates_inputs.php', '/graphing/graph-templates/inputs/legacy'],

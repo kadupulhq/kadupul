@@ -32,6 +32,10 @@
     "symfony": "app.php/data-inputs/legacy"
   },
   {
+    "legacy": "data_queries.php",
+    "symfony": "app.php/data-collection/queries/legacy"
+  },
+  {
     "legacy": "data_source_profiles.php",
     "symfony": "app.php/graphing/data-source-profiles/legacy"
   },

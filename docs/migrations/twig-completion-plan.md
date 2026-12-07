@@ -208,7 +208,7 @@ Order is by risk and by dependency: later batches reuse readers and forms from e
 
 | Phase | Batch | Pages | Lines | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Templates | `graph_templates.php`, `graph_templates_items.php`, `graph_templates_inputs.php`, `data_templates.php`, `host_templates.php`, `aggregate_templates.php`, `data_queries.php` | 6,620 | Lists already native; this moves editors and actions. |
+| 1 | Templates | `graph_templates.php`, `graph_templates_items.php`, `graph_templates_inputs.php`, `data_templates.php`, `host_templates.php`, `aggregate_templates.php`, `data_queries.php` | 6,620 | Lists already native; this moves editors and actions. Done: `graph_templates_inputs.php` ([graph item inputs](graph-template-inputs.md)) and `data_queries.php` ([data query templates](data-query-templates.md)). |
 | 1 | Automation | `automation_graph_rules.php`, `automation_tree_rules.php`, `automation_networks.php`, `automation_snmp.php`, `automation_devices.php` | 4,861 | Shared rule-item editor between graph and tree rules. |
 | 2 | Graphs and data sources | `graphs.php`, `graphs_items.php`, `graphs_new.php`, `data_sources.php`, `aggregate_graphs.php`, `data_debug.php` | 9,475 | Largest write surface; split into two batch plans if the first exceeds Copilot's 20,000-line review limit. |
 | 2 | Trees | `tree.php` | 2,447 | Drag-and-drop ordering needs a pinned local script (Global Constraints). |

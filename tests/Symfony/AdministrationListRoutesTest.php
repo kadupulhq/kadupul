@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -120,6 +120,14 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::DataQueries) {
+                // A data query opens its associations; creation and the bulk actions are Symfony routes too.
+                self::assertContains('/data-collection/queries/new', $links);
+                self::assertContains('/data-collection/queries/7/graphs', $links);
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
+                self::assertStringContainsString('formaction="/data-collection/queries/actions/duplicate"', $html);
                 continue;
             }
             if ($native) {
@@ -266,7 +274,7 @@ final class AdministrationListRoutesTest extends TestCase
             $response = $this->kernel->handle($request);
             self::assertSame(200, $response->getStatusCode());
             self::assertSame('fr', $request->getLocale());
-            if (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
+            if (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
@@ -295,10 +303,9 @@ final class AdministrationListRoutesTest extends TestCase
             $selected = $xpath->query('//select[@name="rows"]/option[@selected]')->item(0);
             self::assertSame('-1', $selected?->getAttribute('value'));
             self::assertSame('Default (40)', trim((string) $selected?->textContent));
-            // Pagination and the legacy form both keep asking for the configured size.
+            // Pagination keeps asking for the configured size.
             self::assertStringContainsString('rows=-1', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
-            $links = array_map(static fn(\DOMElement $link): string => $link->getAttribute('href'), iterator_to_array($xpath->query('//a')));
-            self::assertContains('/monitor/data_queries.php?filter=&rows=-1', $links);
+            self::assertSame('/data-collection/queries/actions/delete', $xpath->query('//form[@aria-describedby="administration-list-selection"]')->item(0)?->getAttribute('action'));
         }
         self::assertSame(200, $this->get(ListScreen::DataQueries, '?rows=5000')->getStatusCode());
         self::assertSame(5000, $this->lastFilters?->rows);

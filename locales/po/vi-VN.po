@@ -128,31 +128,15 @@ msgstr "Đồ thị liên kết"
 msgid "Associate with Aggregate"
 msgstr "Liên kết với cốt liệu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Hủy"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Xóa"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
@@ -188,11 +172,7 @@ msgstr "Nhấp vào 'Tiếp tục' để tách liên kết (các) Biểu đồ s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ Tổng hợp sau dưới nhánh Cây."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -208,23 +188,11 @@ msgstr "Chuyển đổi sang đồ thị LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Tạo tập hợp mới từ tập hợp"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Mặc định"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Xóa"
 
@@ -248,13 +216,7 @@ msgstr "Hủy liên kết (các) đồ thị"
 msgid "Disassociate with Aggregate"
 msgstr "Không liên kết với Uẩn"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Đi"
 
@@ -278,10 +240,7 @@ msgstr "Đồ thị"
 msgid "Hide Item Details"
 msgstr "Ẩn chi tiết mục"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -318,11 +277,7 @@ msgstr "Di chuyển Uẩn để sử dụng Mẫu"
 msgid "New Aggregate"
 msgstr "Tập hợp mới"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Không"
 
@@ -334,14 +289,7 @@ msgstr "Không tìm thấy đồ thị tổng hợp"
 msgid "No Graphs Found"
 msgstr "Không tìm thấy đồ thị"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
 msgid "None"
 msgstr "Không"
 
@@ -390,31 +338,15 @@ msgstr "RRDtool nói:"
 msgid "Report Name"
 msgstr "Tên báo cáo"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Trở về trang cài đặt bắt buộc Plugins"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Đặt / Làm mới Bộ lọc"
 
@@ -479,11 +411,7 @@ msgstr "Tắt chế độ gỡ lỗi đồ thị"
 msgid "Turn On Graph Debug Mode"
 msgstr "Bật chế độ gỡ lỗi đồ thị"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Có"
 
@@ -533,8 +461,7 @@ msgstr "Không thể xác nhận cài đặt mẫu tổng hợp. Hãy xem lại 
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Mẫu biểu đồ tổng hợp sau."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Xóa"
 
@@ -548,7 +475,7 @@ msgstr "Xóa (các) mẫu màu"
 msgid "Graph Template"
 msgstr "Mẫu biểu đồ"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Đồ thị sử dụng"
 
@@ -877,9 +804,7 @@ msgstr "Xóa thiết bị"
 msgid "Delete Device(s)"
 msgstr "Xóa thiết bị"
 
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "Mô tả"
 
@@ -1493,9 +1418,7 @@ msgstr "Kiểm tra"
 msgid "Command"
 msgstr "Command"
 
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Nguồn dữ liệu"
 
@@ -1949,230 +1872,67 @@ msgstr "Xác minh danh sách trắng không thành công. Chạy tập lệnh CL
 msgid "White List Verification Succeeded."
 msgstr "Xác minh danh sách trắng thành công."
 
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Action"
 msgstr "Hành động"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: host_templates.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "Thêm"
 
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Thêm tên nguồn dữ liệu Tên được đề xuất"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Thêm tên đề xuất tên đề xuất"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Mẫu dữ liệu liên kết"
-
-#: data_queries.php host_templates.php include/global_arrays.php
+#: host_templates.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "Mẫu biểu đồ liên kết"
 
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Biểu đồ liên kết / Mẫu dữ liệu [chỉnh sửa: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Mẫu đồ thị/dữ liệu liên kết [mới]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Hiệp hội Chỉ đọc cho đến khi định vị được tệp XML"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Nhấp vào 'Tiếp tục' để xóa Truy vấn dữ liệu sau."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Nhấp vào 'Tiếp tục' để xóa Hiệp hội đồ thị truy vấn dữ liệu sau đây."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Nhấp vào 'Tiếp tục' để nhân bản (các) Truy vấn dữ liệu sau."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Không thể định vị tệp XML."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Input Method"
 msgstr "Phương thức nhập dữ liệu"
 
-#: data_queries.php include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Queries"
 msgstr "Truy vấn dữ liệu"
 
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Truy vấn dữ liệu [chỉnh sửa: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Truy vấn dữ liệu đang sử dụng không thể bị xóa. Đang sử dụng được định nghĩa là được tham chiếu bởi Biểu đồ hoặc Mẫu biểu đồ."
-
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Data Query Name"
 msgstr "Tên truy vấn dữ liệu"
 
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Mẫu dữ liệu - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Xóa đồ thị liên kết"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Xóa truy vấn dữ liệu"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Bản sao"
 
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Nhân bản Truy vấn dữ liệu"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Chỉnh sửa cài đặt Truy vấn dữ liệu"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Phương trình"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
+#: include/global_form.php lib/api_automation.php utilities.php
 msgid "Field Name"
 msgstr "Tên trường"
 
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Tên đồ thị: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Tên mẫu biểu đồ"
 
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Nếu Mẫu biểu đồ này yêu cầu Nguồn dữ liệu mẫu dữ liệu ở bên trái, hãy chọn cột đầu ra XML chính xác và sau đó để bật ánh xạ hoặc kiểm tra hoặc chuyển đổi ở đây."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Mẫu biểu đồ đã ánh xạ với biểu đồ chỉ được đọc"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID bản đồ"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Down"
 msgstr "Chuyển xuống"
 
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Up"
 msgstr "Chuyển lên"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Tên"
 
-#: data_queries.php lib/html_reports.php
+#: lib/html_reports.php
 msgid "Name Format:"
 msgstr "Định dạng tên:"
 
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Không tìm thấy truy vấn dữ liệu"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Không có mẫu đồ thị được xác định."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Không tìm thấy giá trị đề xuất"
-
-#: data_queries.php tree.php
+#: tree.php
 msgid "Order"
 msgstr "Đặt hàng"
 
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Xóa mẫu biểu đồ truy vấn dữ liệu"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "Định vị tệp XML thành công"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Giá trị đề xuất"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Giá trị được đề xuất - Nguồn dữ liệu"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Giá trị đề xuất - Đồ thị"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Mẫu sử dụng"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Phương thức nhập dữ liệu được sử dụng để thu thập dữ liệu cho các nguồn dữ liệu được liên kết với truy vấn dữ liệu này."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Truy vấn dữ liệu ID [%s] mà bạn đang cố Chỉnh sửa không tồn tại. Vui lòng chạy script CLI repair_database.php để giải quyết sự cố cơ sở dữ liệu này."
-
-#: data_queries.php graph_templates.php
+#: graph_templates.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "ID nội bộ cho Mẫu biểu đồ này. Hữu ích khi thực hiện tự động hóa hoặc gỡ lỗi."
 
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Tên của truy vấn dữ liệu này."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Số lượng mẫu biểu đồ sử dụng truy vấn dữ liệu này."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Số lượng biểu đồ sử dụng truy vấn dữ liệu này."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Biểu mẫu Truy vấn dữ liệu này đã hết hạn. Hãy mở lại truy vấn dữ liệu và sử dụng biểu mẫu hiện tại của nó."
-
-#: data_queries.php include/global_form.php
+#: include/global_form.php
 msgid "XML Path"
 msgstr "Đường dẫn XML"
 

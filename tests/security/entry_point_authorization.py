@@ -185,7 +185,8 @@ def has_feature_realm(entry):
     """These migrated pages require a feature grant in addition to Console."""
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
-              'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php'}
+              'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
+              'data_queries.php'}
     prefixes = ('relationships', 'graphing/gprint-presets', 'graph-definitions/vdefs',
                 'graph-definitions/cdefs', 'automation/templates', 'graphing/color-templates',
                 'graphing/color-template-items', 'aggregate-templates',
@@ -282,7 +283,10 @@ def route_fixtures(rig, rows, ids):
         ids['data-inputs'] = {'id': method, 'field': field}
     if present('data-collection/queries/'):
         query = int(rig.sql("INSERT INTO snmp_query (hash,xml_path,name,description,graph_template_id,data_input_id) VALUES (MD5('entry-sweep'),'<path_cacti>/resource/snmp_queries/interface.xml','entry-sweep','',0,2); SELECT LAST_INSERT_ID()").strip())
-        ids['data-collection/queries'] = {'id': query}
+        # An association and a graph suggested value of it, for the association editor's child routes.
+        graph = int(rig.sql(f"INSERT INTO snmp_query_graph (hash,snmp_query_id,name,graph_template_id) VALUES (MD5('entry-sweep-graph'),{query},'entry-sweep',0); SELECT LAST_INSERT_ID()").strip())
+        value = int(rig.sql(f"INSERT INTO snmp_query_graph_sv (hash,snmp_query_graph_id,sequence,field_name,text) VALUES (MD5('entry-sweep-value'),{graph},1,'title','entry-sweep'); SELECT LAST_INSERT_ID()").strip())
+        ids['data-collection/queries'] = {'id': query, 'graphId': graph, 'template': 0, 'valueId': value}
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}

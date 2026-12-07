@@ -127,31 +127,15 @@ msgstr "گراف(س) منسلک کریں"
 msgid "Associate with Aggregate"
 msgstr "ایگریگیٹ کے ساتھ منسلک کریں"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "صاف کریں"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "فلٹرز صاف کریں"
 
@@ -187,11 +171,7 @@ msgstr "ایگریگیٹ سے درج ذیل گراف(س) کو الگ کرنے ک
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "درج ذیل ایگریگیٹ گراف(س) کو ٹری برانچ کے نیچے رکھنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "جاری رکھیں"
 
@@ -207,23 +187,11 @@ msgstr "عام گراف(س) میں تبدیل کریں"
 msgid "Create New Aggregate from Aggregates"
 msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "طے شدہ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_networks.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف کریں"
 
@@ -247,13 +215,7 @@ msgstr "گراف(س) الگ کریں"
 msgid "Disassociate with Aggregate"
 msgstr "ایگریگیٹ سے الگ کریں"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "جائیں"
 
@@ -277,10 +239,7 @@ msgstr "گرافس"
 msgid "Hide Item Details"
 msgstr "آئٹم کی تفصیلات چھپائیں"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,11 +276,7 @@ msgstr "ٹیمپلیٹ استعمال کرنے کے لیے ایگریگیٹ من
 msgid "New Aggregate"
 msgstr "نیا ایگریگیٹ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "نہیں"
 
@@ -333,14 +288,7 @@ msgstr "کوئی ایگریگیٹ گرافس نہیں ملے"
 msgid "No Graphs Found"
 msgstr "کوئی گرافس نہیں ملے"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
 msgid "None"
 msgstr "کوئی نہیں"
 
@@ -389,31 +337,15 @@ msgstr "RRDtool کا بیان:"
 msgid "Report Name"
 msgstr "رپورٹ کا نام"
 
-#: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
-#: templates/platform/permission_denied.html.twig
+#: aggregate_graphs.php auth_changepassword.php auth_profile.php automation_graph_rules.php automation_networks.php automation_tree_rules.php graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php lib/html_reports.php managers.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "واپس"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "تلاش کریں"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "فلٹرز مقرر/ریفریش کریں"
 
@@ -478,11 +410,7 @@ msgstr "گراف ڈیبگ موڈ بند کریں"
 msgid "Turn On Graph Debug Mode"
 msgstr "گراف ڈیبگ موڈ آن کریں"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_debug.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ہاں"
 
@@ -532,8 +460,7 @@ msgstr "ایگریگیٹ ٹیمپلیٹ کی ترتیبات کی تصدیق نہ
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "درج ذیل ایگریگیٹ گراف ٹیمپلیٹ(س) کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "حذف کے قابل"
 
@@ -547,7 +474,7 @@ msgstr "رنگ ٹیمپلیٹ(س) حذف کریں"
 msgid "Graph Template"
 msgstr "گراف ٹیمپلیٹ"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "استعمال کرنے والے گرافس"
 
@@ -876,9 +803,7 @@ msgstr "ڈیوائس حذف کریں"
 msgid "Delete Device(s)"
 msgstr "ڈیوائس(ز) حذف کریں"
 
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
+#: automation_devices.php include/global_form.php lib/api_automation.php lib/installer.php managers.php user_admin.php user_group_admin.php
 msgid "Description"
 msgstr "تفصیل"
 
@@ -1494,9 +1419,7 @@ msgstr "چیک کریں"
 msgid "Command"
 msgstr "کمانڈ"
 
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_debug.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "ڈیٹا سورس"
 
@@ -1952,234 +1875,67 @@ msgstr "وائٹ لسٹ کی تصدیق ناکام ہو گئی۔ درست کرن
 msgid "White List Verification Succeeded."
 msgstr "وائٹ لسٹ کی تصدیق کامیاب رہی۔"
 
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Action"
 msgstr "عمل"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: host_templates.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "شامل کریں"
 
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "ڈیٹا سورس نام تجویز کردہ نام شامل کریں"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "گراف عنوان تجویز کردہ نام شامل کریں"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "منسلک ڈیٹا ٹیمپلیٹس"
-
-#: data_queries.php host_templates.php include/global_arrays.php
+#: host_templates.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "وابستہ گراف ٹیمپلیٹس"
 
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "منسلک گراف/ڈیٹا ٹیمپلیٹس [ترمیم: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "منسلک گراف/ڈیٹا ٹیمپلیٹس [نیا]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "XML فائل ملنے تک ایسوسی ایشن صرف پڑھنے کے لیے ہے"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "درج ذیل ڈیٹا کوئری کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "درج ذیل ڈیٹا کوئریز کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "درج ذیل ڈیٹا کوئری گراف ایسوسی ایشن کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "درج ذیل ڈیٹا کوئری کی نقل بنانے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-msgstr[1] "درج ذیل ڈیٹا کوئریز کی نقل بنانے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XML فائل تلاش نہیں کی جا سکی۔"
-
-#: data_queries.php include/global_arrays.php include/global_form.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Input Method"
 msgstr "ڈیٹا ان پٹ کا طریقہ"
 
-#: data_queries.php include/global_arrays.php lib/api_automation.php
+#: include/global_arrays.php lib/api_automation.php
 msgid "Data Queries"
 msgstr "ڈیٹا کوئریز"
 
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "ڈیٹا کوئریز [ترمیم: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "زیر استعمال ڈیٹا کوئریز کو حذف نہیں کیا جا سکتا۔ زیر استعمال کی تعریف کسی گراف یا گراف ٹیمپلیٹ کے ذریعے حوالہ دیے جانے سے کی جاتی ہے۔"
-
-#: data_queries.php utilities.php
+#: utilities.php
 msgid "Data Query Name"
 msgstr "ڈیٹا کوئری کا نام"
 
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "ڈیٹا ٹیمپلیٹ - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "منسلک گراف حذف کریں"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "ڈیٹا کوئری حذف کریں"
-msgstr[1] "ڈیٹا کوئریز حذف کریں"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "ڈپلیکیٹ کریں"
 
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "ڈیٹا کوئری کی نقل بنائیں"
-msgstr[1] "ڈیٹا کوئریز کی نقل بنائیں"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "ڈیٹا کوئری کی ترتیبات میں ترمیم کریں"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "مساوات"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
+#: include/global_form.php lib/api_automation.php utilities.php
 msgid "Field Name"
 msgstr "فیلڈ کا نام"
 
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "گراف کا نام: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "گراف ٹیمپلیٹ کا نام"
 
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "اگر اس گراف ٹیمپلیٹ کو بائیں جانب ڈیٹا ٹیمپلیٹ ڈیٹا سورس کی ضرورت ہو، تو درست XML آؤٹ پٹ کالم منتخب کریں اور پھر میپنگ فعال کرنے کے لیے یہاں چیک یا ٹوگل کریں۔"
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "گرافس والے میپ شدہ گراف ٹیمپلیٹس صرف پڑھنے کے لیے ہیں"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "میپنگ ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Down"
 msgstr "نیچے منتقل کریں"
 
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
 msgid "Move Up"
 msgstr "اوپر منتقل کریں"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "نام"
 
-#: data_queries.php lib/html_reports.php
+#: lib/html_reports.php
 msgid "Name Format:"
 msgstr "نام کا فارمیٹ:"
 
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "کوئی ڈیٹا کوئریز نہیں ملیں"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "کوئی گراف ٹیمپلیٹس متعین نہیں ہیں۔"
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "کوئی مجوزہ اقدار نہیں ملیں"
-
-#: data_queries.php tree.php
+#: tree.php
 msgid "Order"
 msgstr "ترتیب"
 
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Data Query گراف ٹیمپلیٹ ہٹائیں"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML فائل کامیابی سے مل گئی"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "تجویز کردہ قدر"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "مجوزہ اقدار - Data Sources"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "مجوزہ اقدار - گرافس"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "استعمال کرنے والے ٹیمپلیٹس"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "اس Data Query سے منسلک Data Sources کے لیے ڈیٹا جمع کرنے کے لیے استعمال ہونے والا Data Input Method۔"
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "جس Data Query ID [%s] میں آپ ترمیم کرنے کی کوشش کر رہے ہیں وہ موجود نہیں ہے۔ اس ڈیٹابیس کے مسئلے کو حل کرنے کے لیے براہ کرم repair_database.php CLI اسکرپٹ چلائیں۔"
-
-#: data_queries.php graph_templates.php
+#: graph_templates.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "اس Graph Template کے لیے اندرونی ID۔ آٹومیشن یا ڈیبگنگ انجام دیتے وقت مفید ہے۔"
 
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "اس Data Query کا نام۔"
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "اس Data Query کو استعمال کرنے والے Graphs Templates کی تعداد۔"
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "اس Data Query کو استعمال کرنے والے گرافس کی تعداد۔"
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "اس Data Query فارم کی میعاد ختم ہو گئی ہے۔ ڈیٹا کوئیری کو دوبارہ کھولیں اور اس کا موجودہ فارم استعمال کریں۔"
-
-#: data_queries.php include/global_form.php
+#: include/global_form.php
 msgid "XML Path"
 msgstr "XML راستہ"
 

@@ -2383,7 +2383,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/IdentityAccess/Application/Port/AccountLockoutStatus.php' => '54d4a8d16b5df9320d99752c35e5173e96ceac8500eab86945115809e41c1e32',
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
-    'include/layout.js' => '1ccc4fac42d10c271559be80e6c02372a08ac167337902f4df8f132606ed7549',
+    'include/layout.js' => '9eff6cdb966b2c02fbafe8c2fc5f2e98b6583a57d8cf699e9466210d6a5ce3fb',
     'include/vendor/csrf/csrf-magic.php' => '4159c4d545c18181fbda73c99d00722de5dc9138ad1e75830d45740ce09511f0',
     'include/vendor/csrf/csrf-conf.php' => '61034f42285445bda52e24bb14d53697909553c96eec7f6a9d93247b28689514',
 ];
@@ -2978,6 +2978,39 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\AdministrationListAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
+    ],
+    // data_queries.php's bulk actions, Graph Template associations and legacy
+    // forwarder check the Data Queries realm through DbalRealmPolicy; these keys
+    // precede the settings editor's {id} key and the list page's prefix.
+    '/data-collection/queries/actions' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
+    ],
+    '/data-collection/queries/legacy' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
+    ],
+    '/data-collection/queries/{id}/graphs' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
     ],
     // The data query settings editor checks the Data Queries realm through the
     // reviewed data input account rules; these keys precede the list page's prefix,
