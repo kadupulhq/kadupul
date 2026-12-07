@@ -3106,6 +3106,17 @@ remote-collector calls, and lists each network's outcome. See
 [the batch record](migrations/automation-pages-batch.md) for the differences
 from legacy and the verification.
 
+### Discovered Device actions, export and purge
+
+The Discovered Device list's Add Device and Delete Device actions use
+`/automation/discovered-devices/actions/{operation}`; Export and Purge use
+`/automation/discovered-devices/export` and `/purge`. `automation_devices.php`
+forwards to `/automation/discovered-devices/legacy`. Every route requires
+console access and the Automation realm (23) before any read. Add Device runs
+`bin/legacy-discovered-device-add.php`, which calls `automation_add_device()`;
+Purge now asks for confirmation. See
+[the batch record](migrations/automation-pages-batch.md).
+
 ### Data Source Profile administration
 
 The profile list, editor, RRA editor and the duplicate and delete confirmations
