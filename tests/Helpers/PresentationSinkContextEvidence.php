@@ -49,6 +49,7 @@ final class PresentationSinkContextEvidence
     {
         return [
             'cacti.sql',
+            'cli/md5sum.php',
             'color_templates.php',
             'composer.json',
             'composer.lock',
