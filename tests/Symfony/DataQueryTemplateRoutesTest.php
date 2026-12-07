@@ -38,6 +38,9 @@ final class DataQueryTemplateRoutesTest extends TestCase
     /** @var list<array{string, list<mixed>}> */
     private array $writes = [];
     private ?\Throwable $failure = null;
+    private ?\Throwable $authorizationFailure = null;
+    /** @var list<string> */
+    private array $failingReads = [];
     private bool $xmlFound = true;
     private DataQueryGraph $graph;
 
@@ -52,7 +55,7 @@ final class DataQueryTemplateRoutesTest extends TestCase
         $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->actor);
         $container->set(ConsoleAccess::class, $console);
         $access = $this->createMock(DataQueryTemplateAccess::class);
-        $access->method('authorize')->willReturnCallback(fn(): Actor => $this->denied || $this->actor === null ? throw new DataQueryTemplateAccessDenied($this->actor === null) : $this->actor);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => $this->authorizationFailure ?? ($this->denied || $this->actor === null ? throw new DataQueryTemplateAccessDenied($this->actor === null) : $this->actor));
         $container->set(DataQueryTemplateAccess::class, $access);
         $container->set(DataQueryTemplateStore::class, $this->store());
         $xml = $this->createMock(DataQueryXmlFields::class);
@@ -228,6 +231,57 @@ final class DataQueryTemplateRoutesTest extends TestCase
         self::assertSame(404, $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/9/delete', 'data_query_change', ['_token' => 'csrf-token'])->getStatusCode());
     }
 
+    public function testAnUnavailableDatabaseIsReportedAsATemporaryFailureForEveryRead(): void
+    {
+        $this->authorizationFailure = new \RuntimeException('policy tables unavailable');
+        self::assertSame(502, $this->request('GET', '/data-collection/queries/actions/delete?ids[]=8')->getStatusCode());
+        $this->authorizationFailure = null;
+        foreach ([
+            ['findQueries', 'GET', '/data-collection/queries/actions/delete?ids[]=8'],
+            ['graphs', 'GET', '/data-collection/queries/7/graphs'],
+            ['graphsUsing', 'GET', '/data-collection/queries/7/graphs/5/delete'],
+            ['suggestions', 'GET', '/data-collection/queries/7/graphs/5/edit'],
+        ] as [$read, $method, $uri]) {
+            $this->failingReads = [$read];
+            $response = $this->request($method, $uri);
+            self::assertSame(502, $response->getStatusCode(), $uri);
+            self::assertStringNotContainsString('database unavailable', (string) $response->getContent());
+        }
+        $this->failingReads = [];
+        self::assertSame([], $this->writes);
+    }
+
+    public function testWriteFailuresAreReportedWithoutLeakingTheirCause(): void
+    {
+        $token = ['_token' => 'csrf-token'];
+        $this->failure = new \RuntimeException('lost connection to the database');
+        $duplicate = $this->post('/data-collection/queries/actions/duplicate?ids[]=8', 'data_query_action', ['selection' => '[8]', 'revisions' => '{"8":"r8"}', 'name_format' => '<dataquery_name> copy'] + $token);
+        self::assertSame(502, $duplicate->getStatusCode());
+        self::assertStringContainsString('Duplicate outcome is uncertain', (string) $duplicate->getContent());
+        $delete = $this->post('/data-collection/queries/7/graphs/5/delete', 'data_query_change', ['revision' => 'x'] + $token);
+        self::assertSame(502, $delete->getStatusCode());
+        self::assertStringContainsString('Delete outcome is uncertain', (string) $delete->getContent());
+        $add = $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/0/new', 'suggestion_graph', ['field' => 'title', 'text' => 'x'] + $token);
+        self::assertStringContainsString('Save outcome is uncertain', (string) $add->getContent());
+        self::assertSame(502, $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/1/up', 'data_query_change', $token)->getStatusCode());
+        foreach ([$delete, $add] as $response) {
+            self::assertStringNotContainsString('lost connection', (string) $response->getContent());
+        }
+
+        $this->failure = new DataQueryTemplateAccessDenied(false);
+        self::assertSame(403, $this->post('/data-collection/queries/7/graphs/5/delete', 'data_query_change', ['revision' => 'x'] + $token)->getStatusCode());
+        self::assertSame(403, $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/0/new', 'suggestion_graph', ['field' => 'title', 'text' => 'x'] + $token)->getStatusCode());
+        self::assertSame(403, $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/1/up', 'data_query_change', $token)->getStatusCode());
+
+        $this->failure = new \InvalidArgumentException('Enter a valid suggested value.');
+        $refused = $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/0/new', 'suggestion_graph', ['field' => 'title', 'text' => 'x'] + $token);
+        self::assertStringContainsString('Enter a valid suggested value.', (string) $refused->getContent());
+        $this->failure = null;
+        $extra = $this->post('/data-collection/queries/7/graphs/5/suggestions/graph/0/new', 'suggestion_graph', ['field' => 'title', 'text' => 'x', 'surprise' => '1'] + $token);
+        self::assertStringContainsString('Unexpected fields were submitted.', (string) $extra->getContent());
+        self::assertSame([], $this->writes);
+    }
+
     public function testLegacyUrlsRedirectAndOldFormsWriteNothing(): void
     {
         foreach ([
@@ -257,8 +311,15 @@ final class DataQueryTemplateRoutesTest extends TestCase
             $this->writes[] = [$method, $arguments];
             return $result;
         };
-        $store->method('findQueries')->willReturnCallback(function (array $ids): array {
+        $read = function (string $method, mixed $result): mixed {
+            if (in_array($method, $this->failingReads, true)) {
+                throw new \RuntimeException('database unavailable');
+            }
+            return $result;
+        };
+        $store->method('findQueries')->willReturnCallback(function (array $ids) use ($read): array {
             $this->reads++;
+            $read('findQueries', null);
             $known = [7 => new DataQueryRecord(7, 'Interfaces <b>', 2, 'r7'), 8 => new DataQueryRecord(8, 'Unused', 0, 'r8')];
             return array_intersect_key($known, array_flip($ids));
         });
@@ -266,12 +327,12 @@ final class DataQueryTemplateRoutesTest extends TestCase
             $this->reads++;
             return $id === 7 ? ['id' => 7, 'name' => 'Interfaces <b>', 'description' => 'Stored <i>', 'xml_path' => 'x.xml', 'data_input_name' => null] : null;
         });
-        $store->method('graphs')->willReturn([['id' => 5, 'name' => 'In/Out <b>', 'graph_template_name' => 'Traffic', 'graphs' => 3], ['id' => 6, 'name' => 'Errors', 'graph_template_name' => null, 'graphs' => 0]]);
+        $store->method('graphs')->willReturnCallback(fn(): array => $read('graphs', [['id' => 5, 'name' => 'In/Out <b>', 'graph_template_name' => 'Traffic', 'graphs' => 3], ['id' => 6, 'name' => 'Errors', 'graph_template_name' => null, 'graphs' => 0]]));
         $store->method('graphTemplateChoices')->willReturn([10 => 'Interface - Traffic']);
         $store->method('findGraph')->willReturnCallback(fn(int $query, int $graph): ?DataQueryGraph => $query === 7 && $graph === 5 ? $this->graph : null);
-        $store->method('graphsUsing')->willReturn(0);
+        $store->method('graphsUsing')->willReturnCallback(fn(): int => $read('graphsUsing', 0));
         $store->method('dataTemplates')->willReturn([['id' => 20, 'name' => 'Interface <Traffic>', 'sources' => [['id' => 200, 'name' => 'traffic_in'], ['id' => 201, 'name' => 'ifOutOctets']]]]);
-        $store->method('suggestions')->willReturn(['graph' => [new Suggestion(1, 'title', '|host_description| <Title>', 1), new Suggestion(2, 'title', 'Second', 2)], 'data' => []]);
+        $store->method('suggestions')->willReturnCallback(fn(): array => $read('suggestions', ['graph' => [new Suggestion(1, 'title', '|host_description| <Title>', 1), new Suggestion(2, 'title', 'Second', 2)], 'data' => []]));
         $store->method('deleteQueries')->willReturnCallback(fn(...$arguments) => $record('deleteQueries', $arguments));
         $store->method('duplicateQueries')->willReturnCallback(fn(...$arguments): array => $record('duplicateQueries', $arguments, [9]));
         $store->method('saveGraph')->willReturnCallback(fn(...$arguments): int => $record('saveGraph', $arguments, $arguments[2] ?? 12));

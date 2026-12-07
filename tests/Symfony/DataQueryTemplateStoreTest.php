@@ -26,10 +26,22 @@ use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
 
+/** A connection whose driver can be told to report that an insert produced no row ID. */
+final class UnconfirmedInsertConnection extends Connection
+{
+    public bool $unconfirmed = false;
+
+    #[\Override]
+    public function lastInsertId(): int|string
+    {
+        return $this->unconfirmed ? 0 : parent::lastInsertId();
+    }
+}
+
 /** The data query writes data_queries.php made, on SQLite with the cacti.sql columns. */
 final class DataQueryTemplateStoreTest extends TestCase
 {
-    private Connection $database;
+    private UnconfirmedInsertConnection $database;
     private DbalDataQueryTemplateStore $store;
     private bool $revoked = false;
     /** @var list<bool> */
@@ -39,7 +51,7 @@ final class DataQueryTemplateStoreTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $this->database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true, 'wrapperClass' => UnconfirmedInsertConnection::class]);
         foreach ([
             "CREATE TABLE snmp_query (id INTEGER PRIMARY KEY AUTOINCREMENT, hash TEXT NOT NULL DEFAULT '', xml_path TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '',
                 description TEXT DEFAULT NULL, graph_template_id INT NOT NULL DEFAULT 0, data_input_id INT NOT NULL DEFAULT 0)",
@@ -322,6 +334,83 @@ final class DataQueryTemplateStoreTest extends TestCase
             }
         }
         self::assertSame(['1', '3'], $this->column('SELECT id FROM snmp_query_graph_sv WHERE id IN (1, 3) ORDER BY id'));
+    }
+
+    public function testWritesThatTheDatabaseDoesNotConfirmAreRolledBack(): void
+    {
+        $before = $this->snapshot();
+        // A row that survives its own DELETE, as a concurrent writer or trigger could leave it.
+        $this->database->executeStatement('CREATE TRIGGER keep_query BEFORE DELETE ON snmp_query BEGIN SELECT RAISE(IGNORE); END');
+        try {
+            $this->store->deleteQueries(7, [3], $this->revisions([3]));
+            self::fail('An unconfirmed data query deletion was accepted.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Data Query deletion was not confirmed.', $error->getMessage());
+        }
+        self::assertSame($before, $this->snapshot());
+        $graph = $this->store->saveGraph(7, 3, null, new DataQueryGraphChange('Traffic', 10, []), null);
+        $this->database->executeStatement('CREATE TRIGGER keep_graph BEFORE DELETE ON snmp_query_graph BEGIN SELECT RAISE(IGNORE); END');
+        try {
+            $this->store->deleteGraph(7, 3, $graph, (string) $this->store->findGraph(3, $graph)?->revision);
+            self::fail('An unconfirmed association deletion was accepted.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Association deletion was not confirmed.', $error->getMessage());
+        }
+        self::assertNotNull($this->store->findGraph(3, $graph));
+        $this->database->unconfirmed = true;
+        $count = (string) $this->database->fetchOne('SELECT COUNT(*) FROM snmp_query_graph');
+        try {
+            $this->store->saveGraph(7, 3, null, new DataQueryGraphChange('Lost', 10, []), null);
+            self::fail('An insert without a row ID was accepted.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('The new row was not confirmed.', $error->getMessage());
+        }
+        $this->database->unconfirmed = false;
+        self::assertSame($count, (string) $this->database->fetchOne('SELECT COUNT(*) FROM snmp_query_graph'));
+    }
+
+    public function testAssociationSavesRefuseMissingQueriesMappingsWithoutAGraphAndStaleRetargets(): void
+    {
+        try {
+            $this->store->saveGraph(7, 99, null, new DataQueryGraphChange('x', 10, []), null);
+            self::fail('An association was saved on a missing data query.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Data query not found.', $error->getMessage());
+        }
+        try {
+            $this->store->saveGraph(7, 3, null, new DataQueryGraphChange('x', 10, [new DataQueryMapping(20, 200, 'ifInOctets')]), null);
+            self::fail('Mappings were saved for an association that does not exist.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame(DataQueryTemplateStore::GRAPH_MISSING, $error->getMessage());
+        }
+        // A retarget drops every mapping, so a submission that still carries some was built from another revision.
+        $this->database->executeStatement("INSERT INTO graph_templates VALUES (13, 'Other')");
+        $this->database->executeStatement('INSERT INTO graph_templates_item VALUES (9, 13, 0, 200)');
+        $graph = $this->store->findGraph(2, 6);
+        self::assertNotNull($graph);
+        try {
+            $this->store->saveGraph(7, 2, 6, new DataQueryGraphChange('Disk', 13, [new DataQueryMapping(20, 200, 'dskUsed')]), $graph->revision);
+            self::fail('A retarget kept its mappings.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame(DataQueryTemplateStore::STALE, $error->getMessage());
+        }
+        self::assertSame(['dskUsed'], $this->column('SELECT snmp_field_name FROM snmp_query_graph_rrd WHERE snmp_query_graph_id = 6'));
+    }
+
+    public function testAGraphTemplateWhoseDataTemplateVanishedCannotBeMapped(): void
+    {
+        // The choice list reads the rows the graph template draws; the editor reads the data template itself, which this one lacks.
+        $this->database->executeStatement("INSERT INTO graph_templates VALUES (14, 'Orphan')");
+        $this->database->executeStatement("INSERT INTO data_template_rrd VALUES (300, 22, 0, 'orphan')");
+        $this->database->executeStatement('INSERT INTO data_template_data VALUES (3, 22, 0, 2)');
+        $this->database->executeStatement('INSERT INTO graph_templates_item VALUES (10, 14, 0, 300)');
+        $graph = $this->store->saveGraph(7, 3, null, new DataQueryGraphChange('Orphan', 14, []), null);
+        try {
+            $this->store->saveGraph(7, 3, $graph, new DataQueryGraphChange('Orphan', 14, []), (string) $this->store->findGraph(3, $graph)?->revision);
+            self::fail('An association was mapped without data templates.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Your Graph Template has no Data Templates in use.  Please correct your Graph Template', $error->getMessage());
+        }
     }
 
     public function testDomainValidationRefusesMalformedInput(): void

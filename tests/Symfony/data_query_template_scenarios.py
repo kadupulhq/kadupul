@@ -52,6 +52,7 @@ def verify_data_query_templates(harness, session, user_id, check):
         status, body, url = fetch(f'/data_queries.php?action=edit&id={source}')
         check(status == 200 and urlsplit(url).path == f'{BASE}/{source}/graphs', 'legacy data_queries.php edit forwards to the associations page')
         check('Successfully located XML file' in body, 'the associations page locates the XML file through the worker')
+        check(fetch('/bin/legacy-data-query-fields.php')[0] in (403, 404), 'the XML fields worker is not reachable over HTTP')
         status, _, url = fetch('/data_queries.php?header=false')
         check(status == 200 and urlsplit(url).path == BASE, 'legacy data_queries.php list forwards to the Symfony list')
         before = children(source)
