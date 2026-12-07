@@ -4,4 +4,5 @@
 "Access denied.": "액세스가 거부되었습니다."
 "FATAL: Spike Kill method '%method%' is Invalid": "치명적 오류: Spike Kill 방법 '%method%'이(가) 잘못되었습니다"
 "Graph access denied": "그래프 접근이 거부되었습니다"
+"Spike removal did not run. Check the PHP binary path setting.": "스파이크 제거가 실행되지 않았습니다. PHP 바이너리 경로 설정을 확인하십시오."
 "Spike removal outcome is unknown. Check the graph before retrying.": "스파이크 제거 결과를 알 수 없습니다. 다시 시도하기 전에 그래프를 확인하십시오."

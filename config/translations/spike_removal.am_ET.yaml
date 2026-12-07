@@ -4,4 +4,5 @@
 "Access denied.": "መዳረሻ ተከልክሏል።"
 "FATAL: Spike Kill method '%method%' is Invalid": "ከባድ ስህተት፦ የSpike Kill ዘዴ '%method%' ልክ አይደለም"
 "Graph access denied": "የግራፍ መዳረሻ ተከልክሏል"
+"Spike removal did not run. Check the PHP binary path setting.": "የስፓይክ ማስወገድ አልተካሄደም። የPHP ሁለትዮሽ ዱካ ቅንብሩን ይፈትሹ።"
 "Spike removal outcome is unknown. Check the graph before retrying.": "የስፓይክ ማስወገድ ውጤት አይታወቅም። እንደገና ከመሞከርዎ በፊት ግራፉን ይፈትሹ።"

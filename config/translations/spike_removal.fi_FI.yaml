@@ -4,4 +4,5 @@
 "Access denied.": "Pääsy estetty."
 "FATAL: Spike Kill method '%method%' is Invalid": "KRIITTINEN VIRHE: Spike Kill -menetelmä '%method%' on virheellinen"
 "Graph access denied": "Kaavion käyttö estetty"
+"Spike removal did not run. Check the PHP binary path setting.": "Piikkien poistoa ei suoritettu. Tarkista PHP-ohjelman polun asetus."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Piikkien poiston lopputulos on tuntematon. Tarkista kaavio ennen uutta yritystä."

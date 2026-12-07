@@ -4,4 +4,5 @@
 "Access denied.": "Dostop zavrnjen."
 "FATAL: Spike Kill method '%method%' is Invalid": "USODNA NAPAKA: Metoda Spike Kill '%method%' ni veljavna"
 "Graph access denied": "Dostop do grafa zavrnjen"
+"Spike removal did not run. Check the PHP binary path setting.": "Odstranjevanje konic se ni izvedlo. Preverite nastavitev poti do izvršljive datoteke PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Izid odstranjevanja konic ni znan. Pred ponovnim poskusom preverite graf."

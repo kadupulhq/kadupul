@@ -4,4 +4,5 @@
 "Access denied.": "ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ."
 "FATAL: Spike Kill method '%method%' is Invalid": "ಗಂಭೀರ ದೋಷ: Spike Kill ವಿಧಾನ '%method%' ಅಮಾನ್ಯವಾಗಿದೆ"
 "Graph access denied": "ಗ್ರಾಫ್ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ"
+"Spike removal did not run. Check the PHP binary path setting.": "ಸ್ಪೈಕ್ ತೆಗೆಯುವಿಕೆ ಚಲಿಸಲಿಲ್ಲ. PHP ಬೈನರಿ ಪಾತ್ ಸೆಟ್ಟಿಂಗ್ ಪರಿಶೀಲಿಸಿ."
 "Spike removal outcome is unknown. Check the graph before retrying.": "ಸ್ಪೈಕ್ ತೆಗೆಯುವಿಕೆಯ ಫಲಿತಾಂಶ ತಿಳಿದಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಗ್ರಾಫ್ ಪರಿಶೀಲಿಸಿ."

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Application\Port\SpikeRemovalDenied;
+use Kadupul\Graphing\Application\Port\SpikeRemovalNotStarted;
 use Kadupul\Graphing\Application\Port\SpikeRemover;
 use Kadupul\Graphing\Domain\SpikeRemovalRequest;
 use Kadupul\IdentityAccess\Application\Port\AuthenticatedSession;
@@ -107,6 +108,9 @@ final class SpikeRemovalRoutesTest extends TestCase
         self::assertSame(400, $this->post('/graphing/spike-removal/legacy?local_graph_id=5&method[]=fill')->getStatusCode());
         $invalid = $this->post('/graphing/spike-removal/legacy?local_graph_id=5&method=<x>');
         self::assertSame([200, "FATAL: Spike Kill method '&lt;x&gt;' is Invalid\n"], [$invalid->getStatusCode(), $invalid->getContent()]);
+        // A present but empty method is invalid, as in spikekill.php; an absent one uses the account's default.
+        $empty = $this->post('/graphing/spike-removal/legacy?local_graph_id=5&method=');
+        self::assertSame([200, "FATAL: Spike Kill method '' is Invalid\n"], [$empty->getStatusCode(), $empty->getContent()]);
         foreach (['local_graph_id=5x', 'local_graph_id[]=5', 'local_graph_id=5&avgnan[]=x', 'local_graph_id=5&outlier-start=' . str_repeat('9', 65)] as $query) {
             self::assertSame(400, $this->post('/graphing/spike-removal/legacy?' . $query)->getStatusCode(), $query);
         }
@@ -131,6 +135,10 @@ final class SpikeRemovalRoutesTest extends TestCase
         $response = $this->post('/graphing/spike-removal/legacy?local_graph_id=5');
         self::assertSame(502, $response->getStatusCode());
         self::assertStringNotContainsString('/var/secret', (string) $response->getContent());
+        self::assertSame('Spike removal outcome is unknown. Check the graph before retrying.', $response->getContent());
+        $this->failure = new SpikeRemovalNotStarted();
+        $response = $this->post('/graphing/spike-removal/legacy?local_graph_id=5');
+        self::assertSame([503, 'Spike removal did not run. Check the PHP binary path setting.'], [$response->getStatusCode(), $response->getContent()]);
     }
 
     public function testTheSessionLanguageTranslatesRefusals(): void

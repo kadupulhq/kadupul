@@ -4,4 +4,5 @@
 "Access denied.": "Åtkomst nekad."
 "FATAL: Spike Kill method '%method%' is Invalid": "ALLVARLIGT FEL: Spike Kill-metoden '%method%' är ogiltig"
 "Graph access denied": "Grafåtkomst nekad"
+"Spike removal did not run. Check the PHP binary path setting.": "Borttagningen av toppar kördes inte. Kontrollera inställningen för sökvägen till PHP-programmet."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Resultatet av borttagningen av toppar är okänt. Kontrollera grafen innan du försöker igen."

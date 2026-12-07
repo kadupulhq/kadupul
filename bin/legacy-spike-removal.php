@@ -39,6 +39,9 @@ try {
         $status = 'denied';
         throw new RuntimeException('Access denied');
     }
+    // lib/spikekill.php reads the account's spikekill_* preferences for every
+    // parameter the request leaves empty, as it did under spikekill.php's session.
+    $_SESSION = ['sess_user_id' => $command['actor']];
     $local_data_ids = db_fetch_assoc_prepared('SELECT DISTINCT data_template_rrd.local_data_id
         FROM graph_templates_item
         LEFT JOIN data_template_rrd

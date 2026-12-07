@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
 use Kadupul\Graphing\Application\Port\SpikeRemovalDenied;
+use Kadupul\Graphing\Application\Port\SpikeRemovalNotStarted;
 use Kadupul\Graphing\Application\Port\SpikeRemover;
 use Kadupul\Graphing\Domain\SpikeRemovalRequest;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -55,7 +56,8 @@ final readonly class SpikeRemovalController
         if (!is_string($method)) {
             return new Response('', 400, self::HEADERS);
         }
-        if ($method !== '' && !in_array($method, SpikeRemovalRequest::METHODS, true)) {
+        // As spikekill.php did, a method that is present must name one; an empty one is invalid too.
+        if ($query->has('method') && !in_array($method, SpikeRemovalRequest::METHODS, true)) {
             return new Response($translator->trans("FATAL: Spike Kill method '%method%' is Invalid", ['%method%' => htmlspecialchars($method, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8')], 'spike_removal') . PHP_EOL, 200, [...self::HEADERS, 'Content-Type' => 'text/plain; charset=UTF-8']);
         }
         $graph = $query->all()['local_graph_id'] ?? '';
@@ -83,6 +85,8 @@ final readonly class SpikeRemovalController
             $results = $remover->remove(self::actorId($actor->getUserIdentifier()), $spikes);
         } catch (SpikeRemovalDenied) {
             return self::graphDenied($graphId, $translator);
+        } catch (SpikeRemovalNotStarted) {
+            return new Response($translator->trans('Spike removal did not run. Check the PHP binary path setting.', [], 'spike_removal'), 503, self::HEADERS);
         } catch (\Throwable) {
             return new Response($translator->trans('Spike removal outcome is unknown. Check the graph before retrying.', [], 'spike_removal'), 502, self::HEADERS);
         }

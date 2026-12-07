@@ -4,4 +4,5 @@
 "Access denied.": "A kọ̀ ìráyè."
 "FATAL: Spike Kill method '%method%' is Invalid": "ÀṢÌṢE ŃLÁ: Ọ̀nà Spike Kill '%method%' kò bófin mu"
 "Graph access denied": "A kọ àǹfààní àtẹ àwòrán"
+"Spike removal did not run. Check the PHP binary path setting.": "Yíyọ àwọn ìfòsókè kúrò kò ṣiṣẹ́. Ṣàyẹ̀wò ètò ọ̀nà fáìlì PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "A kò mọ àbájáde yíyọ àwọn ìfòsókè kúrò. Ṣàyẹ̀wò àwòrán-àtẹ kí o tó tún gbìyànjú."

@@ -4,4 +4,5 @@
 "Access denied.": "Ukufinyelela kwenqatshiwe."
 "FATAL: Spike Kill method '%method%' is Invalid": "IPHUTHA ELIBUCAYI: Indlela ye-Spike Kill '%method%' ayivumelekile"
 "Graph access denied": "Ukufinyelela egrafini kunqatshelwe"
+"Spike removal did not run. Check the PHP binary path setting.": "Ukususa ukweqa akuzange kusebenze. Hlola isilungiselelo sendlela yefayela le-PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Umphumela wokususa ukweqa awaziwa. Hlola igrafu ngaphambi kokuzama futhi."

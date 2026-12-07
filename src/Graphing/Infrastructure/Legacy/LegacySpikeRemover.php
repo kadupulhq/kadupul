@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Legacy;
 
 use Kadupul\Graphing\Application\Port\SpikeRemovalDenied;
+use Kadupul\Graphing\Application\Port\SpikeRemovalNotStarted;
 use Kadupul\Graphing\Application\Port\SpikeRemover;
 use Kadupul\Graphing\Domain\SpikeRemovalRequest;
+use Kadupul\Platform\Contract\LegacyWorkerNotStarted;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -24,6 +26,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class LegacySpikeRemover implements SpikeRemover
 {
     public const string MARKER = 'KADUPUL_SPIKE_REMOVAL_RESULT';
+    public const float TIMEOUT = 3600.0;
 
     public function __construct(
         // Started from a web request, so not under PHP_BINARY.
@@ -34,16 +37,21 @@ final readonly class LegacySpikeRemover implements SpikeRemover
     #[\Override]
     public function remove(int $actorId, SpikeRemovalRequest $request): string
     {
-        // No timeout: stopping the engine between its dump and restore is not safe to retry blind.
-        $run = $this->worker->run('legacy-spike-removal.php', self::MARKER, [
-            'actor' => $actorId,
-            'graph' => $request->localGraphId,
-            'method' => $request->method,
-            'dryrun' => $request->dryrun,
-            'avgnan' => $request->avgnan,
-            'outlier_start' => $request->outlierStart,
-            'outlier_end' => $request->outlierEnd,
-        ], null);
+        // An hour, spikekill's own default per RRDtool command. Stopping the worker
+        // leaves the live file intact: the engine replaces it by an atomic rename.
+        try {
+            $run = $this->worker->run('legacy-spike-removal.php', self::MARKER, [
+                'actor' => $actorId,
+                'graph' => $request->localGraphId,
+                'method' => $request->method,
+                'dryrun' => $request->dryrun,
+                'avgnan' => $request->avgnan,
+                'outlier_start' => $request->outlierStart,
+                'outlier_end' => $request->outlierEnd,
+            ], self::TIMEOUT);
+        } catch (LegacyWorkerNotStarted $error) {
+            throw new SpikeRemovalNotStarted('Spike removal did not start.', 0, $error);
+        }
         if (($run['result']['status'] ?? null) === 'denied') {
             throw new SpikeRemovalDenied('Graph access denied');
         }

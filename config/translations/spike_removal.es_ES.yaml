@@ -4,4 +4,5 @@
 "Access denied.": "Acceso denegado."
 "FATAL: Spike Kill method '%method%' is Invalid": "FATAL: el método de Spike Kill '%method%' no es válido"
 "Graph access denied": "Acceso al gráfico denegado"
+"Spike removal did not run. Check the PHP binary path setting.": "La eliminación de picos no se ejecutó. Compruebe el ajuste de la ruta del binario de PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Se desconoce el resultado de la eliminación de picos. Compruebe el gráfico antes de volver a intentarlo."

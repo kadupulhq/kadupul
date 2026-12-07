@@ -4,4 +4,5 @@
 "Access denied.": "Доступ заборонено."
 "FATAL: Spike Kill method '%method%' is Invalid": "КРИТИЧНА ПОМИЛКА: Неприпустимий метод Spike Kill '%method%'"
 "Graph access denied": "Доступ до графіка заборонено"
+"Spike removal did not run. Check the PHP binary path setting.": "Видалення викидів не виконувалося. Перевірте параметр шляху до виконуваного файлу PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Результат видалення викидів невідомий. Перевірте графік перед повторною спробою."

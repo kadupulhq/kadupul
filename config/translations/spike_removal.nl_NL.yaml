@@ -4,4 +4,5 @@
 "Access denied.": "Toegang geweigerd."
 "FATAL: Spike Kill method '%method%' is Invalid": "FATAAL: Spike Kill-methode '%method%' is ongeldig"
 "Graph access denied": "Grafiektoegang geweigerd"
+"Spike removal did not run. Check the PHP binary path setting.": "Het verwijderen van pieken is niet uitgevoerd. Controleer de instelling voor het pad naar het PHP-programma."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Het resultaat van het verwijderen van pieken is onbekend. Controleer de grafiek voordat u het opnieuw probeert."

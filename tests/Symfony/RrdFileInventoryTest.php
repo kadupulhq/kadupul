@@ -104,7 +104,8 @@ final class RrdFileInventoryTest extends TestCase
     {
         $database = $this->createMock(Connection::class);
         $database->method('fetchOne')->willReturn($this->root . '/missing-php');
-        $this->expectException(\RuntimeException::class);
+        // Distinct from an unknown outcome: nothing ran.
+        $this->expectException(\Kadupul\Platform\Contract\LegacyWorkerNotStarted::class);
         (new WebLegacyWorkerProcess($database, $this->root))->run('legacy-probe.php', 'PROBE', [], 30.0);
     }
 

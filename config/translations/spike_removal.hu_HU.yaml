@@ -4,4 +4,5 @@
 "Access denied.": "A hozzáférés megtagadva."
 "FATAL: Spike Kill method '%method%' is Invalid": "VÉGZETES HIBA: A(z) '%method%' Spike Kill módszer érvénytelen"
 "Graph access denied": "A grafikon elérése megtagadva"
+"Spike removal did not run. Check the PHP binary path setting.": "A tüskeeltávolítás nem futott le. Ellenőrizze a PHP futtatható fájl elérési útjának beállítását."
 "Spike removal outcome is unknown. Check the graph before retrying.": "A tüskeeltávolítás eredménye ismeretlen. Ellenőrizze a grafikont, mielőtt újra próbálkozna."

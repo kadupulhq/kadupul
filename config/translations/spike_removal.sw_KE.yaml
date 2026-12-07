@@ -4,4 +4,5 @@
 "Access denied.": "Ufikiaji umekataliwa."
 "FATAL: Spike Kill method '%method%' is Invalid": "HITILAFU KUBWA: Mbinu ya Spike Kill '%method%' si sahihi"
 "Graph access denied": "Ufikiaji wa grafu umekataliwa"
+"Spike removal did not run. Check the PHP binary path setting.": "Kuondoa miinuko hakukuendeshwa. Kagua mpangilio wa njia ya programu ya PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Matokeo ya kuondoa miinuko hayajulikani. Kagua grafu kabla ya kujaribu tena."

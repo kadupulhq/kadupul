@@ -4,4 +4,5 @@
 "Access denied.": "الولوج مرفوض."
 "FATAL: Spike Kill method '%method%' is Invalid": "خطأ فادح: طريقة Spike Kill '%method%' غير صالحة"
 "Graph access denied": "تم رفض الولوج إلى المبيان"
+"Spike removal did not run. Check the PHP binary path setting.": "لم تُنفَّذ إزالة القمم. تحقق من إعداد مسار ملف PHP التنفيذي."
 "Spike removal outcome is unknown. Check the graph before retrying.": "نتيجة إزالة القمم غير معروفة. تحقق من الرسم البياني قبل إعادة المحاولة."

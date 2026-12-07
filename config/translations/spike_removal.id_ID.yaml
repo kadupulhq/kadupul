@@ -4,4 +4,5 @@
 "Access denied.": "Akses ditolak."
 "FATAL: Spike Kill method '%method%' is Invalid": "FATAL: Metode Spike Kill '%method%' tidak valid"
 "Graph access denied": "Akses grafik ditolak"
+"Spike removal did not run. Check the PHP binary path setting.": "Penghapusan lonjakan tidak dijalankan. Periksa pengaturan jalur biner PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Hasil penghapusan lonjakan tidak diketahui. Periksa grafik sebelum mencoba lagi."

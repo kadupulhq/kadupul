@@ -4,4 +4,5 @@
 "Access denied.": "Άρνηση πρόσβασης."
 "FATAL: Spike Kill method '%method%' is Invalid": "ΚΡΙΣΙΜΟ ΣΦΑΛΜΑ: Η μέθοδος Spike Kill '%method%' δεν είναι έγκυρη"
 "Graph access denied": "Άρνηση πρόσβασης στο γράφημα"
+"Spike removal did not run. Check the PHP binary path setting.": "Η αφαίρεση αιχμών δεν εκτελέστηκε. Ελέγξτε τη ρύθμιση διαδρομής του εκτελέσιμου PHP."
 "Spike removal outcome is unknown. Check the graph before retrying.": "Το αποτέλεσμα της αφαίρεσης αιχμών είναι άγνωστο. Ελέγξτε το γράφημα πριν δοκιμάσετε ξανά."
