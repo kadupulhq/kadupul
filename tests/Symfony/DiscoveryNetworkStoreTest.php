@@ -258,6 +258,25 @@ final class DiscoveryNetworkStoreTest extends TestCase
         self::assertSame([AuditEvent::SUCCEEDED], array_values(array_unique(array_map(static fn(AuditEvent $event): string => $event->outcome, $this->audit))));
     }
 
+    public function testAnUnconfirmedDeleteRollsBackAndKeepsTheDevices(): void
+    {
+        $this->database->executeStatement("INSERT INTO automation_devices (network_id, ip) VALUES (1, '192.168.1.1')");
+        // Another writer's trigger keeps the row, so the delete affects nothing.
+        $this->database->executeStatement('CREATE TRIGGER keep_network BEFORE DELETE ON automation_networks BEGIN SELECT RAISE(IGNORE); END');
+        $network = $this->store->find(1);
+        self::assertNotNull($network);
+        $this->audit = [];
+        try {
+            $this->store->deleteNetworks(7, [1], [1 => $network->revision]);
+            self::fail('An unconfirmed delete was reported as done.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Network deletion was not confirmed.', $error->getMessage());
+        }
+        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_devices WHERE network_id = 1'));
+        self::assertFalse($this->database->isTransactionActive());
+        self::assertSame([AuditEvent::FAILED], array_map(static fn(AuditEvent $event): string => $event->outcome, $this->audit));
+    }
+
     public function testBulkActionsRefuseStaleMissingAndMalformedSelections(): void
     {
         $network = $this->store->find(1);
