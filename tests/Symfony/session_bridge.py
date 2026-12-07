@@ -289,8 +289,9 @@ def cdefs(fixture):
 
 
 def automation_templates(fixture):
-    from automation_template_scenarios import verify_automation_templates
+    from automation_template_scenarios import verify_automation_templates, verify_discovery_networks
     verify_automation_templates(fixture.harness, fixture.session, fixture.user_id, check)
+    verify_discovery_networks(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def data_source_debug(fixture):

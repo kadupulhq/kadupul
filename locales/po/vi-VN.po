@@ -126,15 +126,19 @@ msgid "Associate with Aggregate"
 msgstr "Liên kết với cốt liệu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Hủy"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Xóa"
 
@@ -175,10 +179,10 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ Tổng hợp sau dưới nhánh Cây."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -194,16 +198,22 @@ msgstr "Chuyển đổi sang đồ thị LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Tạo tập hợp mới từ tập hợp"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Mặc định"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Xóa"
 
@@ -227,7 +237,12 @@ msgstr "Hủy liên kết (các) đồ thị"
 msgid "Disassociate with Aggregate"
 msgstr "Không liên kết với Uẩn"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Đi"
 
@@ -354,14 +369,21 @@ msgid "Report Name"
 msgstr "Tên báo cáo"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Trở về trang cài đặt bắt buộc Plugins"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -880,7 +902,8 @@ msgstr "Lần cuối kiểm tra vào"
 msgid "Location"
 msgstr "Vị trí"
 
-#: automation_devices.php automation_networks.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -928,7 +951,10 @@ msgstr "Tên SNMP"
 msgid "Select Template"
 msgstr "Chọn mẫu"
 
-#: automation_devices.php automation_networks.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php package_import.php plugins.php pollers.php templates_import.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Trạng thái"
 
@@ -1007,184 +1033,80 @@ msgstr "Không tìm thấy quy tắc."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Biểu mẫu Quy tắc đồ thị này đã hết hạn. Hãy mở lại quy tắc và sử dụng biểu mẫu hiện tại của nó."
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d phút"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d phút"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Giây"
 
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Không thể thực hiện khám phá cho mạng bị vô hiệu hóa ' %s'"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Không thể khởi động lại Discovery để khám phá trong tiến trình cho mạng ' %s'"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Hủy khám phá"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Đã lọc"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Nhấp vào 'Tiếp tục' để hủy khi đi khám phá mạng."
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Mạng sau."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Nhấp vào 'Tiếp tục' để tắt (các) Mạng sau."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Nhấp vào 'Tiếp tục' để khám phá (các) Mạng sau."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Nhấp vào 'Tiếp tục' để bật (các) Mạng sau."
-
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "Hàng ngày"
 
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Thu thập dữ liệu"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Vô hiệu hóa"
 
-#: automation_networks.php data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Vô hiệu hóa"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Khám phá ngay"
-
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "Bật"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "Rảnh rỗi"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Thời gian chạy cuối cùng"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Bắt đầu lần cuối"
-
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "Thủ công"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "Hàng tháng"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Hàng tháng vào ngày"
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Bộ lọc mạng"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Tên mạng"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "Mạng"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "Không bao giờ"
 
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Bắt đầu tiếp theo"
-
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Không tìm thấy kết nối mạng"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Đang chờ / Chạy / Xong"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Tiến độ"
-
-#: automation_networks.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Chạy khám phá trong chế độ gỡ lỗi"
-
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Đang chạy"
 
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Lịch trình"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Trạng thái hiện tại của Khám phá Mạng này"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Biểu mẫu Phạm vi khám phá mạng này đã hết hạn. Hãy mở lại mạng và sử dụng biểu mẫu hiện tại của nó."
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "Chủ đề"
 
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Tổng số IP"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Máy chủ lưu trữ lên / SNMP"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "Hàng tuần"
 
@@ -17899,5 +17821,3 @@ msgstr "VDEFs [mới]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs đang sử dụng không thể bị xóa. Đang sử dụng được định nghĩa là được tham chiếu bởi Biểu đồ hoặc Mẫu biểu đồ."
-
-

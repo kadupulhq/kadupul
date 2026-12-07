@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Burahin"
 
@@ -75,19 +75,18 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "I-click ang 'Magpatuloy' para burahin ang sumusunod na Aggregate Graph."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -104,9 +103,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "Upang i-migrate ang mga Aggregate Graph sa ibaba sa isang Aggregate na batay sa Template, dapat isang Graph Template lamang ang ginagamit ng mga ito.  Pindutin ang 'Bumalik' at pumili lamang ng mga Aggregate Graph na gumagamit ng parehong Graph Template."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Bumalik"
@@ -308,7 +307,14 @@ msgstr "Itago ang Mga Detalye ng Item"
 msgid "Matching Graphs"
 msgstr "Mga Katugmang Graph"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Maghanap"
 
@@ -319,7 +325,13 @@ msgstr "Maghanap"
 msgid "Graphs"
 msgstr "Mga Graph"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Karaniwan"
 
@@ -327,7 +339,12 @@ msgstr "Karaniwan"
 msgid "Part of Aggregate"
 msgstr "Bahagi ng Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -335,7 +352,12 @@ msgstr "Pumunta"
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php automation_networks.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
@@ -865,7 +887,10 @@ msgstr "Oras ng Pagtakbo"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php package_import.php plugins.php pollers.php templates_import.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Katayuan"
 
@@ -909,7 +934,8 @@ msgstr "I-purge"
 msgid "Purge Discovered Devices"
 msgstr "I-purge ang mga Natuklasang Device"
 
-#: automation_devices.php automation_networks.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -980,186 +1006,82 @@ msgstr "Pamantayan sa Pagpili ng Device"
 msgid "Graph Creation Criteria"
 msgstr "Pamantayan sa Paglikha ng Graph"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "I-disable"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "I-enable"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Tuklasin Ngayon"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Kanselahin ang Discovery"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Nag-expire na ang Network Discovery Range form na ito. Buksan muli ang network at gamitin ang kasalukuyang form nito."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Hindi Maaaring Ulitin ang Discovery para sa Discovery na Isinasagawa para sa Network na '%s'"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Hindi Maaaring Magsagawa ng Discovery para sa Naka-disable na Network na '%s'"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "I-click ang 'Magpatuloy' para burahin ang sumusunod na Network."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "I-click ang 'Magpatuloy' para i-enable ang sumusunod na Network."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "I-click ang 'Magpatuloy' para i-disable ang sumusunod na Network."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "I-click ang 'Magpatuloy' para tuklasin ang sumusunod na Network."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Patakbuhin ang discover sa debug mode"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "I-click ang 'Magpatuloy' para kanselahin ang kasalukuyang Network Discovery."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Mga Network Filter"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "Mga Network"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "Mano-mano"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "Araw-araw"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "Lingguhan"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "Buwanan"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Buwanan sa Araw"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Pangalan ng Network"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Data Collector"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Iskedyul"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Kabuuang IP"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Ang Kasalukuyang Status ng Discovery ng Network na Ito"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Nakabinbin/Tumatakbo/Tapos"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Progreso"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Up/SNMP Host"
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "Mga Thread"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Huling Runtime"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Susunod na Simula"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Huling Nagsimula"
-
-#: automation_networks.php data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Naka-disable"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Tumatakbo"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "Walang Ginagawa"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "Hindi Pa Kailanman"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Walang Nakitang Network"
-
-#: automation_networks.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "I-refresh"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d Segundo"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d Minuto"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d Minuto"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "I-clear ang Na-filter"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
