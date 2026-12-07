@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Kinyarwanda Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:52-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Kinyarwanda\n"
@@ -112,7 +112,10 @@ msgstr "Kuringaniza"
 msgid "All Items"
 msgstr "Ibintu byose"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
+#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Icyo ari cyo cyose"
 
@@ -141,7 +144,12 @@ msgstr "Hagarika"
 msgid "Clear"
 msgstr "Hanagura"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Hanagura imiyunguruzo"
 
@@ -265,7 +273,9 @@ msgstr "Ibishushanyo"
 msgid "Hide Item Details"
 msgstr "Hisha ibisobanuro by'ikintu"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -318,7 +328,13 @@ msgstr "Nta bishushanyo biteranyije byabonetse"
 msgid "No Graphs Found"
 msgstr "Nta bishushanyo byabonetse"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php
+#: graph_templates_items.php graphs.php graphs_items.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Nta na kimwe"
 
@@ -386,7 +402,12 @@ msgstr "Subira inyuma"
 msgid "Search"
 msgstr "Shakisha"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Shiraho/Vugurura imiyunguruzo"
 
@@ -403,7 +424,10 @@ msgstr "Erekana Ibisobanuro by'Ibigize"
 msgid "Size"
 msgstr "Ingano"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Inyandikorugero"
 
@@ -448,7 +472,11 @@ msgstr "Funga Uburyo bwo Gukosora Igishushanyo"
 msgid "Turn On Graph Debug Mode"
 msgstr "Fungura Uburyo bwo Gukosora Igishushanyo"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php host_templates.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Yego"
 
@@ -952,8 +980,7 @@ msgstr "Hitamo inyandikorugero"
 
 #: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
+#: plugins.php pollers.php user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Imimerere"
 
@@ -995,7 +1022,11 @@ msgstr "Ntubigaragaze"
 msgid "Edit Rule Settings"
 msgstr "Hindura amagenamiterere y'itegeko"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "Birakora"
 
@@ -1031,83 +1062,6 @@ msgstr "Itegeko ntiryabonetse."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Iyi fomu y'Itegeko ry'igishushanyo yarangiranye igihe. Ongera ufungure itegeko ukoreshe ifomu yaryo y'ubu."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "Umunota %d"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "Iminota %d"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "Amasegonda %d"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Buri munsi"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Funga"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Bihagaritswe"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Fungura"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Biruhutse"
-
-#: tree.php
-msgid "Manual"
-msgstr "Mu buryo bw'intoki"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "Buri kwezi"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Imiyoboro"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Nta na rimwe"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "Vugurura"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Birimo gukora"
-
-#: pollers.php
-msgid "Threads"
-msgstr "Imirongo y'imirimo"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "Buri cyumweru"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1306,62 +1260,6 @@ msgstr "Umubare w'ibishushanyo bikoresha iri bara."
 #: color.php
 msgid "Unnamed Color"
 msgstr "Ibara Ritagira Izina"
-
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Bikora"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Byose"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Inkomoko y'amakuru"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Inkomoko y'amakuru"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Biriho"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Byanze"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "Ntibikoreshwa"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Ntibyabonetse"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "Byatsinze"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Umwirondoro"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "Ukoresha"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Agaciro"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "Iburira"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Gishobora kwandikwamo"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1598,6 +1496,12 @@ msgstr "Amashakisha y'amakuru arimo gukoreshwa ntashobora gusibwa. Gukoreshwa bi
 msgid "Data Query Name"
 msgstr "Izina ry'ibaza ry'amakuru"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Inkomoko y'amakuru"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -1751,6 +1655,18 @@ msgstr "Iyi fomu y'Ikibazo cy'amakuru yarangiranye igihe. Ongera ufungure ikibaz
 msgid "XML Path"
 msgstr "Inzira ya XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "Iminota %d"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "Amasegonda %d"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(Bivuye mu cyitegererezo cy'amakuru)"
@@ -1764,9 +1680,19 @@ msgstr "(Biva ku gikoresho: %s)"
 msgid "1 Minute"
 msgstr "Umunota 1"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Bikora"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Ibiteranyo"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Byose"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1844,6 +1770,11 @@ msgstr "Imyanya y'ikigize inkomoko y'amakuru"
 msgid "Data Source Name"
 msgstr "Izina ry'inkomoko y'amakuru"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Inkomoko y'amakuru"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -1890,6 +1821,11 @@ msgstr[1] "Siba <strong>Ibishushanyo</strong> byose byerekeza kuri izi nkomoko z
 msgid "Device"
 msgstr "Igikoresho"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Funga"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1899,6 +1835,13 @@ msgstr[1] "Funga inkomoko z'amakuru"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Hagarika inkomoko y'amakuru."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Bihagaritswe"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1912,6 +1855,12 @@ msgstr "Hindura igikoresho."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Hindura igishushanyo: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Fungura"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1937,7 +1886,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Reka <strong>Igishushanyo</strong> ntukikoreho."
 msgstr[1] "Reka <strong>Ibishushanyo</strong> byose ntugire icyo ubikoraho."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Gishya"
 
@@ -1977,6 +1926,10 @@ msgstr "Itagira aho ibarizwa"
 msgid "Poller Interval"
 msgstr "Intera ya Poller"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Umwirondoro"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "Amakuru yo gutunganya ya RRDtool"
@@ -1999,8 +1952,7 @@ msgstr "Icyitegererezo cy'amakuru cyahiswemo"
 msgid "Supplemental Data Template Data"
 msgstr "Amakuru y'inyongera y'icyitegererezo cy'amakuru"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Izina ry'Inyandikorugero"
 
@@ -3207,7 +3159,7 @@ msgstr "Abayobozi ba Kadupul bafite uburenganzira bwo Gushyiramo/Kuvugurura gusa
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Hari iyishyiramo cyangwa ivugurura ririmo gukorwa."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php plugins.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verisiyo"
@@ -3751,6 +3703,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Urwego rwa DEBUG rw'abateza imbere porogaramu"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Buri munsi"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Cyijimye"
@@ -3823,7 +3779,7 @@ msgstr "Ishakisha ry'amakuru ntiryabonetse mu gihe cyo kohereza hanze. Nyamuneka
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Umwanya w'ikigize inkomoko y'amakuru ufite agaciro ifishi y'inkomoko y'amakuru yakwanga."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Umwirondoro w'inkomoko y'amakuru"
 
@@ -3985,7 +3941,7 @@ msgstr "Buri cyiciro cyo gukusanya amakuru, hazakorwa kongera gutondeka index. B
 msgid "Export Results"
 msgstr "Kohereza ibisubizo hanze"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Kohereza inyandikorugero"
 
@@ -4495,6 +4451,10 @@ msgid "Month(s), Day of Week"
 msgstr "Ukwezi/Amezi, Umunsi w'icyumweru"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Buri kwezi"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Domene nyinshi za LDAP/AD"
 
@@ -4521,6 +4481,15 @@ msgstr "Router y'umuyoboro"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Switch y'umuyoboro"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Imiyoboro"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Nta na rimwe"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5289,6 +5258,10 @@ msgid "Week(s)"
 msgstr "Icyumweru/Ibyumweru"
 
 #: include/global_arrays.php
+msgid "Weekly"
+msgstr "Buri cyumweru"
+
+#: include/global_arrays.php
 msgid "West"
 msgstr "Uburengerazuba"
 
@@ -5810,7 +5783,7 @@ msgstr "Umukoro wo guhuriza hamwe"
 msgid "Consolidation Functions"
 msgstr "Imikorere yo guhuriza hamwe amakuru"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Hanga gishya uvanye ku nyandikorugero"
 
@@ -5830,7 +5803,7 @@ msgstr "Igihe cyo kubika amakuru"
 msgid "Data Source Active"
 msgstr "Inkomoko y'amakuru irakora"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Ibisimbura amahitamo y'inkomoko y'amakuru"
 
@@ -6000,19 +5973,19 @@ msgstr "Ubwoko bw'ikintu cy'igishushanyo"
 msgid "Graph Options"
 msgstr "Amahitamo y'igishushanyo"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Ubuhagarike bw'inyandikorugero y'igishushanyo"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Imiterere y'ishusho y'inyandikorugero y'igishushanyo"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ubugari bw'inyandikorugero y'igishushanyo"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Ibisimbura inyandikorugero y'igishushanyo/amakuru"
 
@@ -6073,7 +6046,7 @@ msgstr "Ni imibare ingahe RRDtool igomba gutekereza ko inyandiko z'umurongo fati
 msgid "How many generations data is kept in the RRA."
 msgstr "Umubare w'ibyiciro amakuru abikwa muri RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Niba byemejwe, Kadupul izasiba Ibintu byose by'Igishushanyo mu Nyandikorugero y'Igishushanyo no mu Bishushanyo bijyana na yo bitari mu Nyandikorugero y'Igishushanyo yinjijwe."
 
@@ -6346,7 +6319,7 @@ msgstr "Gusomwa gusa"
 msgid "Regular Expression Match"
 msgstr "Guhuza na Regular Expression"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Kuraho ibice by'igishushanyo bitagira aho bibarizwa"
 
@@ -6358,7 +6331,7 @@ msgstr "Ubwoko bwo gutondeka bundi bushya"
 msgid "Reordering of Graphs."
 msgstr "Gutondeka bundi bushya ibishushanyo."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Simbuza imiterere y'agaciro gasabwa k'ibaza ry'amakuru"
 
@@ -6466,7 +6439,7 @@ msgstr "Izina ry'umukoresha rya SNMP v3 kuri iki gikoresho."
 msgid "Scaling Options"
 msgstr "Amahitamo y'ikigero"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Hitamo Porofayili y'inkomoko y'amakuru. Porofayili y'inkomoko y'amakuru igenzura intera y'ikusanyamakuru, ihuriza hamwe ry'amakuru, na politiki yo kubika ku nkomoko z'amakuru zibonetse."
 
@@ -6562,11 +6535,11 @@ msgstr "Izina ry'umwanya rigomba gukoreshwa kuri iki gice cy'itegeko."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Inyandikorugero y'igishushanyo iyi nyandikorugero ihurije hamwe ishingiyeho."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Ubuhagarike bugomba gukoreshwa igihe uzana cyangwa uvugurura inyandikorugero z'ibishushanyo."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Imiterere y'ishusho igomba gukoreshwa igihe uzana cyangwa uvugurura inyandikorugero z'ibishushanyo."
 
@@ -6586,7 +6559,7 @@ msgstr "Imiterere y'inyandiko isimbura ikoreshwa nk'Umutwe w'igiti.<br>Garagaza 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Imiterere y'inyandiko (Regular Expression) yo kugereranya na yo.<br>Udushyengo '/' dupfundikira ku mpande <strong>NTITUGOMBA</strong> gutangwa!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ubugari bugomba gukoreshwa igihe uzana cyangwa uvugurura inyandikorugero z'ibishushanyo."
 
@@ -6834,6 +6807,10 @@ msgstr "Gukoresha Uburyo bw'ubuhaname biringaniza imiterere y'ibishushanyo ariko
 msgid "VDEF Function"
 msgstr "Umukoro wa VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Agaciro"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Inyandiko ihagaritse (--vertical-label)"
@@ -6933,6 +6910,11 @@ msgstr "Inkingi %d"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "Ingero %d zo hejuru/hasi"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "Umunota %d"
 
 #: include/global_settings.php
 #, php-format
@@ -7606,7 +7588,7 @@ msgstr "Izina ryihariye ry'itsinda umukoresha agomba kuba arimo."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Wifuza kujya ukuraho amazamuka adasanzwe mu bishushanyo byawe buri gihe runaka? Niba ari byo, hitamo incuro hasi aha."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Imeri"
 
@@ -9882,6 +9864,10 @@ msgstr "Nta bikoresho bihuye"
 msgid "No Tree Creation Criteria"
 msgstr "Nta bisabwa byo kurema igiti"
 
+#: lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Ntibyabonetse"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ntikikora"
@@ -9934,8 +9920,7 @@ msgid "Type"
 msgstr "Ubwoko"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Bitazwi"
 
@@ -10238,6 +10223,11 @@ msgstr "Siba burundu Igitabo cy'ibikorwa"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Isubiramo ry'ububiko bw'agateganyo"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Vugurura"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10949,6 +10939,10 @@ msgstr "Igikoresho cyahurijwe hamwe"
 msgid "Damaged Graph"
 msgstr "Igishushanyo cyangiritse"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Ntibikoreshwa"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11380,6 +11374,10 @@ msgstr "Ibimenyetso by'igihe"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Koresha ibara rya sisitemu"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Ukoresha"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -12197,7 +12195,7 @@ msgstr "Inyandikorugero nshya y'Igishushanyo: %s"
 msgid "Package Files"
 msgstr "Amadosiye ya Paki"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Bitahindutse"
 
@@ -12334,7 +12332,7 @@ msgstr "Urugero rw'uko washyiraho uburenganzira bw'ububiko rwerekanwe hano, nubw
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Imbonerahamwe zose zaremwe n'inyongera zishobora kugira ibibazo igihe zihuzwa n'imbonerahamwe shingiro za Kadupul niba imiterere y'inyuguti (collation) idahuje. Nyamuneka reba neza ko ububikoshamakuru bwawe buhindurwa kuri 'utf8mb4_unicode_ci' ukoresheje ibi bikurikira: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php plugins.php
 msgid "Author"
 msgstr "Uwanditse"
 
@@ -12617,7 +12615,7 @@ msgstr "Bona Ubufasha"
 msgid "Get Started"
 msgstr "Tangira"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Urupapuro rw'itangiriro"
 
@@ -12813,7 +12811,7 @@ msgstr "Nta bishushanyo bishingiye ku nyandikorugero by'Igikoresho Mbanziriza by
 msgid "No templates were selected for import"
 msgstr "Nta nyandikorugero zahiswemo zo kwinjiza"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Ntibyandikwamo"
 
@@ -12881,6 +12879,10 @@ msgstr "Ibyifuzo bya PHP ("
 #: lib/installer.php
 msgid "PHP is not in the server-configured installer allowlist or did not return the expected result"
 msgstr "PHP ntiri ku rutonde rwemewe rwashyizweho na seriveri rwo kwinjiza porogaramu cyangwa ntiyatanze igisubizo cyari cyitezwe"
+
+#: lib/installer.php
+msgid "Passed"
+msgstr "Byatsinze"
 
 #: lib/installer.php
 msgid "Path is not writable"
@@ -13295,8 +13297,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "UMUBURO: Inyandikorugero y'Igikoresho ya Sisitemu yawe y'Imikorere Ntiyabonetse. Uzakenera gutumiza Inyandikorugero z'Ibikoresho cyangwa Amapaki ya Kadupul kugira ngo ukurikirane seriveri yawe ya Kadupul."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Iburira"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php
+msgid "Writable"
+msgstr "Gishobora kwandikwamo"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -14691,149 +14701,6 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Ugomba guhitamo nibura ikintu kimwe cy'imenyesha."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Izera Uwashyizeho Umukono mu Buryo Bwikora"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Impinduka/Ibitandukaniro"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Sura idosiye y'ububiko bw'ipaki urebe amadosiye agomba kubamo maze ushake ibura"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Uburenganzira bw'umuhanzi"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Icyiciro cy'igikoresho"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Ibitandukaniro"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Ikosa mu ipaki"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Ikosa: Inzira y'idosiye ntiyemewe."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Ibitandukaniro by'idosiye kuri: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Izina ry'idosiye"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Niba gahiswemo, Kadupul izajya yizera mu buryo bwikora Uwashyizeho Umukono kuri iyi paki n'izindi zose zizaza z'uwo mwanditsi."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Kuzana amazina y'amadosiye y'ipaki [ Ntacyo wahisemo bizana byose, Hitamo kugira ngo uzane ibyo ushaka gusa ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Kuzana inyandikorugero z'ipaki [ Ntacyo wahisemo bizana byose, Hitamo kugira ngo uzane izo ushaka gusa ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Kugira ngo ukoreshe uyu mugereka, ugomba kubanza gukoresha inyandikoporogaramu ya <b><i class=\"deviceUp\">genkey.php</i></b> iri mu bubiko bw'umugereka.  Ibyo nibimara kurangira, uzaba ufite urufunguzo rusange n'urw'ibanga bikoreshwa mu gusinya amapaki yawe."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Bisaba guhanga urufunguzo kugira ngo ukoreshe umugereka"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Idosiye y'ipaki yo kuri mudasobwa yawe yo kuzana"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Ibidafite aho bibarizwa"
-
-#: package_import.php
-msgid "Package"
-msgstr "Ipaki"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Ibisobanuro by'amapaki"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Kuzana ipaki"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Amakuru y'urufunguzo rw'ipaki ntiyabonetse"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Idosiye ya XML y'ipaki yangiritse."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Simbuza ibyanditswe by'agaciro gasabwe by'Inkomoko y'amakuru n'Inyandikorugero y'igishushanyo. Ibishushanyo n'Inkomoko z'amakuru bizafata amazina mashya nyuma yo kongera gukora Data Query Reindex cyangwa ukoresheje igikorwa cyo gusimbuza ku gahato agaciro gasabwe."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Reba muri cacti.log kugira ngo ubone ibisobanuro birambuye. Birashoboka ko habayeho ikosa ry'urufunguzo rwa API, cyangwa ipaki yahinduwe mu buryo butemewe, cyangwa aho iherereye ntihaboneka"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Reba cacti.log kugira ngo ubone amakuru arambuye.  Bishobora kuba byatewe n'ikosa ry'urufunguzo rwa API cyangwa ipaki yarahinduwe mu buryo butemewe, cyangwa aho iherereye ntihaboneka."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Ubwoko bw'inyandikorugero"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Idosiye ya *.xml.gz iri kuri mudasobwa yawe yo kohereza no kuzana."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Kwinjiza ipaki %s byanze"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Ipaki %s yinjijwe neza"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Amadosiye ya XML agaragara nk'atemeye. Nyamuneka vugana n'uwakoze iyi paki"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Amadosiye ya XML y'iyi paki ntabaho"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Gukurura cyangwa kwemeza ipaki \"%s\" byanze"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Gukurura ipaki cyangwa kuyemeza byanze"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Ntibishoboka gukora idosiye y'ipaki y'igihe gito."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Nturizera uyu Mwanditsi w'Ipaki. Niba wifuza gutumiza, hitamo agasanduku ka Izera Umwanditsi mu Buryo Bwikora"
-
 #: plugins.php
 msgid "A description that the Plugin's author has given to the Plugin."
 msgstr "Ibisobanuro uwakoze umugereka yahaye uwo mugereka."
@@ -15174,6 +15041,10 @@ msgstr[1] "Fungura Ibikusanya Amakuru"
 msgid "Full Sync"
 msgstr "Guhuza Kwuzuye"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Biruhutse"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Niba ububiko bw'amakuru bwo kure bukoresha SSL mu kwihuza, hitamo agasanduku kari hasi."
@@ -15261,6 +15132,10 @@ msgstr "Urufunguzo rwa SSL rw'Ububiko bw'Amakuru bwo Kure"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "Umukoresha w'Ububiko bw'Amakuru bwo Kure"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Birimo gukora"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15406,6 +15281,10 @@ msgstr "Izina ry'ukoresha rigomba gukoreshwa mu kwihuza n'ububiko bw'amakuru bwo
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Ijambobanga ry'ukoresha rigomba gukoreshwa mu kwihuza n'ububiko bw'amakuru bwo kure."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Imirongo y'imirimo"
 
 #: pollers.php
 msgid "TimeZone"
@@ -15878,123 +15757,6 @@ msgstr "Imiterere y'Umukusanyi w'amakuru wa kure:"
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Ubu winjiye muri <a href=\"%s\"><b>Kadupul</b></a>. Ushobora gukurikiza izi ntambwe z'ibanze kugira ngo utangire."
 
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Inyandikorugero Ziboneka [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Hitamo Inyandikorugero yo gusohora muri XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Hitamo imiterere yo gusohoramo idosiye ya XML izavamo."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Inyandikorugero y'Igikoresho yo Gusohora"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Shiramo Ibishingirwaho"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Imiterere y'Ibisohorwa"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Sohorera muri Mushakisha (XML y'umwimerere)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Garagariza muri Browser (imbere muri Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Bika Idosiye kuri Mudasobwa"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Hitamo ubwoko bw'Inyandikorugero wifuza gukura muri Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Inyandikorugero zimwe zishingira ku bindi bice muri Kadupul kugira ngo zikore neza. Birasabwa cyane ko uhitamo aka kazu cyangwa kwinjiza amakuru bikaba byananirana."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "UMUBURO: Hagaragaye Amakosa mu Gusohora. Vugurura Idirishya rya Mushakisha kugira ngo ubone Ibisobanuro!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ni iki wifuza gusohora?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Ibishingirwaho"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "IKOSA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Ikosa mu Nyandikorugero"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Kugera mu bubiko bw'agateganyo byananiranye, uburyo bwo kwinjiza bwahagaritswe"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Izina ry'Idosiye"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Injiza Amadosiye [ Niba hari Amadosiye abura, yashake kandi uyashyiremo mbere yo gukoresha ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Injiza Inyandikorugero"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Injiza Inyandikorugero [ Iyo nta na imwe ihiswemo byinjiza zose, Hitamo kugira ngo winjize izo ushaka ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Byujujwe: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Ntisomeka"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Reba muri cacti.log kugira ngo ubone amakuru arambuye, kandi usuzume idosiye ya XML niba yanditse neza.  Ibisobanuro by'ikosa bigaragara hasi.<br><br><b>Amakosa:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Ibintu bimwe bya CDEF ntibizinjizwa kubera ikosa ryo gusohora! Vugana n'uwatanze Inyandikorugero kugira ngo aguhe iyashyizwe ku gihe."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Kwinjiza Inyandikorugero Byagenze Neza."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Igenzura ry'idosiye ya XML y'Inyandikorugero \"%s\" ryanze"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Bitujujwe: %d"
-
 #: tree.php
 msgid "A Tree must be locked in order to be edited."
 msgstr "Igiti kigomba gufungwa kugira ngo gishobore guhindurwa."
@@ -16088,6 +15850,10 @@ msgstr "Komora"
 #: tree.php
 msgid "Last Edited"
 msgstr "Igihe cyahinduriwe bwa nyuma"
+
+#: tree.php
+msgid "Manual"
+msgstr "Mu buryo bw'intoki"
 
 #: tree.php
 msgid "Natural"
@@ -17213,6 +16979,10 @@ msgstr "Ikosa: Ntibishoboka gusukura inyandiko y'ibikorwa, nta burenganzira bwo 
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Umubare ntarengwa w'inyandiko uteganyijwe:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Byanze"
 
 #: utilities.php
 msgid "Field Value"
