@@ -976,6 +976,7 @@ services:
         alias: Kadupul\Collection\Infrastructure\Persistence\DbalPollerCacheInvalidator
     Kadupul\Collection\Application\UseCase\ListCollectors: ~
     Kadupul\Collection\Application\UseCase\InvalidatePollerCache: ~
+    Kadupul\Collection\Application\Command\SaveCollector: ~
     Kadupul\Collection\Contract\CollectorCatalog:
         alias: Kadupul\Collection\Application\UseCase\ListCollectors
     Kadupul\Collection\Contract\PollerCacheInvalidator:
