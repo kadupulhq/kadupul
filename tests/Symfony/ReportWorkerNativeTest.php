@@ -1,0 +1,236 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+namespace Kadupul\Tests;
+
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Process\Process;
+
+/**
+ * Runs the unchanged bin/legacy-report-{admin,user}.php workers through the
+ * real legacy-console-handoff.php, include/auth.php, lib/reports.php,
+ * lib/html_reports.php and ReportWorkerRuntime, against cacti.sql in MySQL or
+ * MariaDB and a real native session. Mail goes to a sendmail stand-in that
+ * keeps or refuses the message; nothing is delivered.
+ */
+final class ReportWorkerNativeTest extends TestCase
+{
+    private const int OWNER = 42;
+    private const int OTHER = 43;
+
+    private ?\PDO $database = null;
+    private string $schema = '';
+    private string $directory = '';
+    private string $dsn = '';
+    private string $credential = '';
+
+    protected function setUp(): void
+    {
+        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
+        if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:')) {
+            self::markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for the native report workers.');
+        }
+        $root = dirname(__DIR__, 2);
+        $this->database = new \PDO($dsn, getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: 'root', getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: '', [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+        $this->schema = 'report_worker_' . bin2hex(random_bytes(8));
+        $this->database->exec('CREATE DATABASE `' . $this->schema . '` CHARACTER SET utf8mb4');
+        $this->database->exec('USE `' . $this->schema . '`');
+        $this->database->exec("SET SESSION sql_mode = ''");
+        $source = (string) file_get_contents($root . '/cacti.sql');
+        preg_match_all('/^CREATE TABLE `?([a-z_]+)`? \(/m', $source, $tables);
+        self::assertGreaterThan(50, count($tables[1]));
+        foreach ($tables[1] as $table) {
+            self::assertSame(1, preg_match('/CREATE TABLE `?' . $table . '`? \([^;]*?\)\s+ENGINE\s*=[^;]*;/s', $source, $match), $table);
+            $this->database->exec($match[0]);
+        }
+        $this->directory = (string) realpath(sys_get_temp_dir()) . '/report-native-worker-' . bin2hex(random_bytes(10));
+        foreach (['', '/bin', '/include', '/sessions', '/log', '/mail'] as $folder) {
+            self::assertTrue(mkdir($this->directory . $folder, 0700));
+        }
+        foreach (['legacy-report-admin.php', 'legacy-report-user.php', 'legacy-console-handoff.php'] as $worker) {
+            self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
+        }
+        // The real include/ tree; only include/config.php is the fixture. global.php
+        // and auth.php are copies because they locate the installation by __DIR__.
+        foreach ((array) scandir($root . '/include') as $entry) {
+            if (!is_string($entry) || in_array($entry, ['.', '..', 'config.php', 'config.php.dist'], true)) {
+                continue;
+            }
+            $from = $root . '/include/' . $entry;
+            $to = $this->directory . '/include/' . $entry;
+            self::assertTrue(in_array($entry, ['global.php', 'auth.php'], true) ? copy($from, $to) : symlink($from, $to), $entry);
+        }
+        self::assertTrue(copy($root . '/tests/Fixtures/report-runtime-config.php', $this->directory . '/include/config.php'));
+        foreach (['lib', 'locales', 'src', 'formats', 'images', 'resource', 'plugins'] as $link) {
+            if (file_exists($root . '/' . $link)) {
+                self::assertTrue(symlink($root . '/' . $link, $this->directory . '/' . $link));
+            }
+        }
+        self::assertNotFalse(file_put_contents($this->directory . '/log/cacti.log', ''));
+        $this->credential = hash('sha256', 'local-report-fixture-password-hash');
+        $users = $this->database->prepare("INSERT INTO user_auth (id, username, password, enabled, realm, must_change_password, password_change) VALUES (?, ?, 'local-report-fixture-password-hash', 'on', 0, '', 'on')");
+        $users->execute([self::OWNER, 'owner']);
+        $users->execute([self::OTHER, 'other']);
+        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 8), (42, 22), (43, 8), (43, 22)');
+        $settings = $this->database->prepare('INSERT INTO settings (name, value) VALUES (?, ?)');
+        foreach (['auth_method' => '1', 'guest_user' => '0', 'path_cactilog' => $this->directory . '/log/cacti.log', 'path_stderrlog' => '',
+            'log_destination' => '1', 'log_verbosity' => '1', 'i18n_language_support' => '0', 'poller_interval' => '300',
+            'settings_how' => '1', 'settings_sendmail_path' => $root . '/tests/Fixtures/report-sendmail.php', 'storage_location' => '0',
+            'path_rrdtool' => '', 'graph_auth_method' => '2', 'auth_cache_enabled' => ''] as $name => $value) {
+            self::assertTrue($settings->execute([$name, $value]));
+        }
+        $this->database->exec("INSERT INTO version (cacti) VALUES ('" . trim((string) file_get_contents($root . '/include/cacti_version')) . "')");
+        $report = $this->database->prepare("INSERT INTO reports (id, user_id, name, cformat, format_file, font_size, alignment, graph_linked, intrvl, `count`, `offset`, mailtime, subject, from_name, from_email, email, bcc, attachment_type, graph_height, graph_width, graph_columns, thumbnails, lastsent, enabled)
+            VALUES (?, ?, ?, '', '', 16, 1, '', 1, 1, 0, 1767254400, '', 'Ops', 'ops@example.test', ?, '', 1, 150, 300, 1, '', 0, 'on')");
+        $report->execute([1, self::OWNER, 'Mine <b>', 'team@example.test']);
+        $report->execute([2, self::OTHER, 'Theirs', 'other@example.test']);
+        $report->execute([3, self::OWNER, 'No recipients', '']);
+        $this->database->exec("INSERT INTO reports_items (report_id, item_type, tree_id, branch_id, tree_cascade, graph_name_regexp, site_id, host_template_id, host_id, graph_template_id, local_graph_id, timespan, align, item_text, font_size, sequence)
+            VALUES (1, 2, 0, 0, '', '', -1, -1, -1, -1, 0, 7, 1, 'Weekly <note>', 10, 1)");
+        $this->database->exec("INSERT INTO graph_tree (id, enabled, name, sequence) VALUES (5, 'on', 'Open tree', 1), (6, 'on', 'Closed tree', 2)");
+        $this->database->exec("INSERT INTO graph_tree_items (id, graph_tree_id, parent, title, host_id, local_graph_id, position) VALUES (7, 5, 0, 'Open branch', 0, 0, 1), (8, 6, 0, 'Closed branch', 0, 0, 1)");
+        $this->database->exec("INSERT INTO host (id, description, hostname, deleted, disabled) VALUES (10, 'visible host', '192.0.2.10', '', ''), (11, 'secret host', '192.0.2.11', '', '')");
+        // Strict graph permissions: OWNER may see device 10 only, and every tree but 6.
+        $this->database->exec('UPDATE user_auth SET policy_hosts = 2, policy_trees = 1, policy_graphs = 2, policy_graph_templates = 1 WHERE id = 42');
+        $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 6, 2), (42, 10, 3)');
+        $this->dsn = preg_replace('/;dbname=[^;]*/', '', $dsn) . ';dbname=' . $this->schema;
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->database !== null && $this->schema !== '') {
+            $this->database->exec('DROP DATABASE `' . $this->schema . '`');
+        }
+        if ($this->directory !== '') {
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->directory, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+            foreach ($files as $file) {
+                if ($file->isDir() && !$file->isLink()) {
+                    rmdir($file->getPathname());
+                } else {
+                    unlink($file->getPathname());
+                }
+            }
+            rmdir($this->directory);
+        }
+    }
+
+    public function testSendNowMailsOnlyTheActorsOwnReportAndReportsEachOutcome(): void
+    {
+        $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1, 2, 3]]);
+        self::assertSame([
+            ['report' => 1, 'sent' => true, 'message' => "Report 'Mine <b>' Sent Successfully"],
+            ['report' => 2, 'sent' => false, 'message' => 'denied'],
+            ['report' => 3, 'sent' => false, 'message' => "Unable to send Report 'No recipients'.  Please set destination Email addresses"],
+        ], $answer['results']);
+        $mail = glob($this->directory . '/mail/*.eml');
+        self::assertIsArray($mail);
+        self::assertCount(1, $mail);
+        $message = (string) file_get_contents($mail[0]);
+        self::assertStringContainsString('team@example.test', $message);
+        self::assertStringNotContainsString('other@example.test', $message);
+        self::assertSame(1, preg_match('~Content-Type: text/html; charset=UTF-8\nContent-Transfer-Encoding: base64\n\n([A-Za-z0-9+/=\n]+)~', $message, $html));
+        self::assertStringContainsString('Weekly &lt;note&gt;', base64_decode($html[1]));
+        self::assertNotSame('0', $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
+
+        // An administrator may send only reports it owns, as reports_send() did.
+        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
+        $admin = $this->worker('admin', self::OWNER, ['operation' => 'send', 'reports' => [2]]);
+        self::assertSame([['report' => 2, 'sent' => false, 'message' => 'not-owner']], $admin['results']);
+        self::assertCount(1, (array) glob($this->directory . '/mail/*.eml'));
+    }
+
+    public function testARefusedMessageIsReportedAsNotSent(): void
+    {
+        self::assertTrue(touch($this->directory . '/mail/refuse'));
+        $answer = $this->worker('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+        self::assertFalse($answer['results'][0]['sent']);
+        self::assertStringStartsWith("Problems sending Report 'Mine <b>'", $answer['results'][0]['message']);
+        self::assertSame([], glob($this->directory . '/mail/*.eml'));
+        self::assertSame('0', (string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
+    }
+
+    public function testPreviewAndEventsAreLimitedToManageableReports(): void
+    {
+        $preview = $this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [1]]);
+        self::assertStringContainsString('Weekly &lt;note&gt;', $preview['html']);
+        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'preview', 'reports' => [2]]));
+        $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'];
+        self::assertCount(14, $events);
+        self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [2]]));
+    }
+
+    public function testChoicesAndChecksFollowTheActorsPermissions(): void
+    {
+        $choices = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 6, 'host_id' => 11, 'graph_template_id' => -1, 'local_graph_id' => 0]]);
+        self::assertArrayHasKey(5, $choices['trees']);
+        self::assertArrayNotHasKey(6, $choices['trees']);
+        // A tree the actor may not see lists no branches, and a denied device shows only its id.
+        self::assertSame([], $choices['branches']);
+        self::assertSame(['host_id' => '#11', 'graph_template_id' => 'Any', 'local_graph_id' => 'None'], $choices['labels']);
+        self::assertSame('visible host', $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5, 'host_id' => 10]])['labels']['host_id']);
+
+        $check = fn(array $ids): array => $this->worker('user', self::OWNER, ['operation' => 'check', 'filters' => $ids])['rejected'];
+        self::assertSame([], $check(['tree_id' => 5, 'branch_id' => 7, 'host_id' => 10, 'site_id' => -1, 'graph_template_id' => -1, 'local_graph_id' => 0]));
+        self::assertSame(['tree_id', 'host_id'], $check(['tree_id' => 6, 'host_id' => 11]));
+        self::assertSame(['branch_id'], $check(['tree_id' => 5, 'branch_id' => 8]));
+        self::assertSame(['host_id', 'local_graph_id'], $check(['host_id' => 999, 'local_graph_id' => 999]));
+    }
+
+    public function testTheHandoffRefusesAnActorWithoutTheRealmOrSession(): void
+    {
+        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
+        [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
+        [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'send', 'reports' => [1]]);
+        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
+        self::assertSame([], glob($this->directory . '/mail/*.eml'));
+    }
+
+    /**
+     * @param array<string, mixed> $command
+     * @return array<string, mixed>
+     */
+    private function worker(string $scope, int $actor, array $command): array
+    {
+        [$status, $output, $error] = $this->run_($scope, $actor, $command);
+        self::assertSame(0, $status, $error . $output);
+        self::assertSame('', $error);
+        $answer = json_decode($output, true, 32, JSON_THROW_ON_ERROR);
+        self::assertSame(['ok', $actor], [$answer['status'], $answer['actor']]);
+        self::assertStringNotContainsString($this->credential, $output);
+
+        return $answer;
+    }
+
+    /**
+     * @param array<string, mixed> $command
+     * @return array{int, string, string}
+     */
+    private function run_(string $scope, int $actor, array $command): array
+    {
+        $environment = ['KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn, 'KADUPUL_REPORT_TEST_SCHEMA' => $this->schema, 'KADUPUL_REPORT_MAIL_SPOOL' => $this->directory . '/mail'];
+        $seed = new Process(
+            [PHP_BINARY, dirname(__DIR__) . '/Fixtures/browser-realm-denial-session.php'],
+            null,
+            $environment,
+            json_encode(['root' => $this->directory, 'actor' => $actor, 'credential' => $this->credential, 'database' => false], JSON_THROW_ON_ERROR)
+        );
+        $seed->mustRun();
+        $session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        $page = $scope === 'admin' ? 'reports_admin.php' : 'reports_user.php';
+        $packet = ['actor' => $actor, 'credential' => $this->credential, 'session_id' => $session, 'session_path' => $this->directory . '/sessions',
+            'page_path' => '/fixture/' . $page, 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],
+            'cookies' => ['BrowserRealmDenialFixture' => $session], 'query' => []]
+            + $command + ['reports' => [], 'kind' => '', 'term' => '', 'filters' => []];
+        $child = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', $this->directory . '/bin/legacy-report-' . $scope . '.php'], null, $environment, json_encode($packet, JSON_THROW_ON_ERROR), 60);
+        $child->run();
+
+        return [(int) $child->getExitCode(), $child->getOutput(), $child->getErrorOutput()];
+    }
+}
