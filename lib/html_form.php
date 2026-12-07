@@ -229,10 +229,21 @@ function draw_edit_control($field_name, &$field_array)
 
             break;
         case 'textbox_password':
+            $secret_value   = $field_array['value'];
+            $secret_default = ((isset($field_array['default'])) ? $field_array['default'] : '');
+
+            /* A field whose save path keeps the stored secret when left blank
+             * never sends that secret, or a rejected submission of it, back to the browser. */
+            if (!empty($field_array['keep_stored'])) {
+                $secret_value   = '';
+                $secret_default = '';
+                unset($_SESSION['sess_field_values'][$field_name], $_SESSION['sess_field_values'][$field_name . '_confirm']);
+            }
+
             form_text_box(
                 $field_name,
-                $field_array['value'],
-                ((isset($field_array['default'])) ? $field_array['default'] : ''),
+                $secret_value,
+                $secret_default,
                 $field_array['max_length'],
                 ((isset($field_array['size'])) ? $field_array['size'] : '40'),
                 'password',
@@ -244,8 +255,8 @@ function draw_edit_control($field_name, &$field_array)
 
             form_text_box(
                 $field_name . '_confirm',
-                $field_array['value'],
-                ((isset($field_array['default'])) ? $field_array['default'] : ''),
+                $secret_value,
+                $secret_default,
                 $field_array['max_length'],
                 ((isset($field_array['size'])) ? $field_array['size'] : '40'),
                 'password',

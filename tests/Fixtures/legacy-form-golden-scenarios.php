@@ -73,6 +73,10 @@ $methods = array(
     'textbox_password-stored' => array('form' => $form(array(
         'secret' => $field('textbox_password', array('value' => 'stored-secret', 'default' => '', 'max_length' => '64', 'size' => '20', 'form_id' => '1')),
     ))),
+    'textbox_password-keep-stored' => array(
+        'form' => $form(array('secret' => $field('textbox_password', array('value' => 'stored-secret', 'default' => 'default-secret', 'max_length' => '64', 'form_id' => '1', 'keep_stored' => true)))),
+        'session' => array('sess_error_fields' => array('secret' => 'secret'), 'sess_field_values' => array('secret' => 'typed', 'secret_confirm' => 'mistyped')),
+    ),
     'textbox_password-error' => array(
         'form' => $form(array('secret' => $field('textbox_password', array('value' => 'stored-secret', 'max_length' => '64', 'form_id' => '1')))),
         'session' => array('sess_error_fields' => array('secret' => 'secret', 'secret_confirm' => 'secret_confirm'), 'sess_field_values' => array('secret' => 'typed', 'secret_confirm' => 'mistyped')),

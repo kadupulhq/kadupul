@@ -808,6 +808,7 @@ $settings = array(
             'friendly_name' => __('Auth Passphrase (v3)'),
             'description' => __('Default SNMP v3 Authorization Passphrase for all new Devices.'),
             'method' => 'textbox_password',
+            'keep_stored' => true,
             'default' => '',
             'max_length' => '50',
             'size' => '40'
@@ -821,6 +822,7 @@ $settings = array(
         ),
         'snmp_priv_passphrase' => array(
             'method' => 'textbox_password',
+            'keep_stored' => true,
             'friendly_name' => __('Privacy Passphrase (v3)'),
             'description' => __('Default SNMPv3 Privacy Passphrase for all new Devices.'),
             'default' => '',
@@ -1877,6 +1879,7 @@ $settings = array(
             'friendly_name' => __('Search Password'),
             'description' => __('Password for Specific Searching binding to the LDAP directory.'),
             'method' => 'textbox_password',
+            'keep_stored' => true,
             'max_length' => '255'
         ),
         'cn_header' => array(
@@ -2007,6 +2010,7 @@ $settings = array(
             'friendly_name' => __('SMTP Password'),
             'description' => __('The password to authenticate with when sending via SMTP. (Leave blank if you do not require authentication.)'),
             'method' => 'textbox_password',
+            'keep_stored' => true,
             'max_length' => 255,
         ),
         'settings_smtp_secure' => array(
