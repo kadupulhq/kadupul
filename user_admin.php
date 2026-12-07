@@ -672,6 +672,13 @@ function form_save() {
 					user_disable($user_id);
 				}
 
+				/* an administrator saving an account as locked ends its sessions,
+				 * including one the failed-login lockout locked; the lockout
+				 * itself leaves them, so a username alone can not end them */
+				if (isset($save['locked']) && $save['locked'] == 'on' && !is_template_account($user_id)) {
+					auth_user_lock_revoke($user_id);
+				}
+
 				raise_message(1);
 			} else {
 				raise_message(2);

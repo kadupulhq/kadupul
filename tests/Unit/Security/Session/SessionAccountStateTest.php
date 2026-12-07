@@ -182,7 +182,7 @@ function account_state_profile(string $call, array $rows) : array {
 	$profile = file_get_contents($root . '/auth_profile.php');
 	$source  = '';
 
-	foreach (array('auth_session_epoch', 'auth_session_epoch_advance') as $name) {
+	foreach (array('auth_session_epoch', 'auth_session_epoch_advance', 'auth_session_epoch_bump') as $name) {
 		$source .= cacti_test_function_source($auth, $name) . "\n";
 	}
 
