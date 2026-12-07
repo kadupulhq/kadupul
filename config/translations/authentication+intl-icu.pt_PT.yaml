@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Demasiadas tentativas de início de sessão. Aguarde {count, plural, one {{number} minuto} other {{number} minutos}} e tente novamente."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Foram introduzidos demasiados códigos. Aguarde {count, plural, one {{number} minuto} other {{number} minutos}} e tente novamente."

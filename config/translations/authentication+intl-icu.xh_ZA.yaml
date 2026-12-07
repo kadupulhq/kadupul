@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Iinzame ezininzi zokungena. Linda {count, plural, one {umzuzu o-{number}} other {imizuzu emi-{number}}} uze uzame kwakhona."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Kufakwe iikhowudi ezininzi kakhulu. Linda {count, plural, one {umzuzu o-{number}} other {imizuzu emi-{number}}} uze uzame kwakhona."

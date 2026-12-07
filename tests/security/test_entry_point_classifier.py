@@ -1174,7 +1174,9 @@ def verify_sign_in_firewall_pins():
     entries = {'app.php/login': 'symfony:identity_login',
                'app.php/logout': 'symfony:identity_logout',
                'app.php/logout/confirm': 'symfony:identity_logout_confirm',
-               'app.php/account/password': 'symfony:identity_password'}
+               'app.php/account/password': 'symfony:identity_password',
+               'app.php/login/two-factor': 'symfony:identity_two_factor',
+               'app.php/account/two-factor': 'symfony:identity_account_two_factor'}
     failures = []
     count = 0
     with tempfile.TemporaryDirectory(prefix='sign-in-firewall-pins-') as directory:

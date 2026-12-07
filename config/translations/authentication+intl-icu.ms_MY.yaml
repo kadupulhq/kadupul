@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Terlalu banyak percubaan log masuk. Tunggu {count, plural, other {{number} minit}} dan cuba lagi."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Terlalu banyak kod dimasukkan. Tunggu {count, plural, other {{number} minit}} dan cuba lagi."

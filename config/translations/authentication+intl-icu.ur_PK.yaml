@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "لاگ ان کی بہت زیادہ کوششیں ہو چکی ہیں۔ {count, plural, one {{number} منٹ} other {{number} منٹ}} انتظار کریں اور دوبارہ کوشش کریں۔"
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "بہت زیادہ کوڈ درج کیے گئے۔ {count, plural, one {{number} منٹ} other {{number} منٹ}} انتظار کریں اور دوبارہ کوشش کریں۔"

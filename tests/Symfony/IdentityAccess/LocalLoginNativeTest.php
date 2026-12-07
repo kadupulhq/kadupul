@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-namespace Kadupul\Tests\Symfony\IdentityAccess;
+namespace Kadupul\Tests\IdentityAccess;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -27,94 +27,8 @@ use Symfony\Component\HttpFoundation\Response;
  * the legacy lockout, user_log and timing contracts it keeps, and the
  * session, CSRF and rate-limit behaviour it adds.
  */
-final class LocalLoginNativeTest extends TestCase
+final class LocalLoginNativeTest extends NativeFirewallTestCase
 {
-    private const array TABLES = [
-        'settings', 'settings_user', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members',
-        'user_auth_group_realm', 'user_auth_cache', 'user_log', 'user_domains', 'sessions', 'plugin_config',
-    ];
-    private const string PASSWORD = 'Correct-Horse-9';
-    private const string SAME_ORIGIN = 'same-origin';
-
-    private \PDO $admin;
-    private string $schema;
-    private Connection $database;
-    private Kernel $kernel;
-    private ContainerInterface $container;
-    private ?Response $response = null;
-    /** @var array<string, string> */
-    private array $cookies = [];
-    /** @var list<string> */
-    private array $log = [];
-
-    protected function setUp(): void
-    {
-        $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
-        if (!$dsn) {
-            self::markTestSkipped('KADUPUL_TEST_MYSQL_DSN is required for the sign-in firewall contracts.');
-        }
-        $user = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ?: (getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root');
-        $password = getenv('KADUPUL_TEST_MYSQL_ADMIN_PASSWORD') ?: (getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '');
-        $this->admin = new \PDO($dsn, $user, $password, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $this->schema = 'login_test_' . bin2hex(random_bytes(8));
-        $this->admin->exec('CREATE DATABASE `' . $this->schema . '` CHARACTER SET utf8mb4');
-        $this->admin->exec('USE `' . $this->schema . '`');
-        $schema = file_get_contents(dirname(__DIR__, 3) . '/cacti.sql');
-        self::assertIsString($schema);
-        foreach (self::TABLES as $table) {
-            self::assertSame(1, preg_match('/CREATE TABLE `?' . $table . '`?\s*\([^;]*;/s', $schema, $match), $table);
-            $this->admin->exec($match[0]);
-        }
-        preg_match_all('/(\w+)=([^;]*)/', substr($dsn, 6), $pairs, PREG_SET_ORDER);
-        $options = array_column($pairs, 2, 1);
-        $this->database = DriverManager::getConnection([
-            'driver' => 'pdo_mysql', 'host' => $options['host'] ?? '127.0.0.1', 'port' => (int) ($options['port'] ?? 3306),
-            'dbname' => $this->schema, 'user' => $user, 'password' => $password, 'charset' => 'utf8mb4',
-        ]);
-        $this->database->executeStatement("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");
-
-        $this->setting('secpass_lockfailed', '3');
-        $this->setting('secpass_unlocktime', '60');
-        $this->setting('auth_method', '1');
-        $this->addUser(1, 'admin', [8, 15]);
-
-        $this->kernel = new Kernel('test', false);
-        $this->kernel->boot();
-        $container = $this->kernel->getContainer()->get('test.service_container');
-        self::assertInstanceOf(ContainerInterface::class, $container);
-        $this->container = $container;
-        foreach (['doctrine.dbal.local_connection', 'doctrine.dbal.main_connection', 'doctrine.dbal.web_connection'] as $connection) {
-            $container->set($connection, $this->database);
-        }
-        $native = $this->createStub(DatabaseConnection::class);
-        $native->method('get')->willReturn($this->admin);
-        $container->set(DatabaseConnection::class, $native);
-        $configuration = $this->createStub(LegacyConfiguration::class);
-        $configuration->method('values')->willReturn(['url_path' => '/kadupul/', 'auth_login_timing_floor_ms' => 1000, 'session_name' => 'Cacti', 'database_sessions' => false]);
-        $container->set(LegacyConfiguration::class, $configuration);
-        $log = $this->createStub(OperatorLog::class);
-        $log->method('record')->willReturnCallback(function (string $environ, string $message): void {
-            $this->log[] = $environ . ' ' . $message;
-        });
-        $container->set(OperatorLog::class, $log);
-        $pool = $container->get('cache.login_rate_limiter');
-        self::assertInstanceOf(\Psr\Cache\CacheItemPoolInterface::class, $pool);
-        $pool->clear();
-    }
-
-    protected function tearDown(): void
-    {
-        if (isset($this->kernel)) {
-            $this->kernel->shutdown();
-        }
-        if (isset($this->database)) {
-            $this->database->close();
-        }
-        if (isset($this->admin)) {
-            $this->admin->exec('DROP DATABASE IF EXISTS `' . $this->schema . '`');
-        }
-    }
-
     public function testTheFormIsPrivateAndCarriesTheAuthenticateToken(): void
     {
         $this->request('GET', '/login');
@@ -439,8 +353,8 @@ final class LocalLoginNativeTest extends TestCase
 
     public function testACrossSitePasswordChangeIsRefused(): void
     {
-        // The token is session-bound once the shared CSRF change (#1616) lands; until
-        // then every ID is checked statelessly against same-origin evidence.
+        // The password_change token is session-bound, and a cross-site request
+        // is refused before the token is compared.
         $this->login('admin', self::PASSWORD);
 
         $this->request('POST', '/account/password', [
@@ -506,21 +420,6 @@ final class LocalLoginNativeTest extends TestCase
         ], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
     }
 
-    private function pageError(): string
-    {
-        return trim($this->xpath()->evaluate('string(//*[@role="alert"])'));
-    }
-
-    private function login(string $username, string $password, string $fetchSite = self::SAME_ORIGIN, ?string $realm = null): void
-    {
-        $this->request('POST', '/login', [
-            'login_username' => $username,
-            'login_password' => $password,
-            '_csrf_token' => 'csrf-token',
-        ] + ($realm === null ? [] : ['realm' => $realm]), [], ['HTTP_SEC_FETCH_SITE' => $fetchSite]);
-    }
-
-    /** @return array<string, string> */
     private function realmOptions(): array
     {
         $options = [];
@@ -532,99 +431,5 @@ final class LocalLoginNativeTest extends TestCase
         }
 
         return $options;
-    }
-
-    private function followedError(): string
-    {
-        $this->request('GET', '/login');
-
-        return trim($this->xpath()->evaluate('string(//*[contains(@class, "loginErrors")])'));
-    }
-
-    private function sessionId(): ?string
-    {
-        return $this->cookies['MOCKSESSID'] ?? null;
-    }
-
-    /**
-     * One request through the kernel with the cookies earlier responses set,
-     * as a browser on the same origin would send them.
-     *
-     * @param array<string, mixed> $parameters
-     * @param array<string, string> $server
-     */
-    private function request(string $method, string $uri, array $parameters = [], array $files = [], array $server = []): void
-    {
-        $request = Request::create('http://localhost' . $uri, $method, $parameters, $this->cookies, $files, $server + ['REMOTE_ADDR' => '127.0.0.1']);
-        $this->response = $this->kernel->handle($request);
-        if (getenv('LOGIN_TEST_DEBUG') && $this->response->getStatusCode() >= 400) {
-            fwrite(STDERR, $method . ' ' . $uri . ' ' . $this->response->getStatusCode() . "\n" . substr(strip_tags((string) $this->response->getContent()), 0, 1500) . "\n");
-        }
-        $this->kernel->terminate($request, $this->response);
-        foreach ($this->response->headers->getCookies() as $cookie) {
-            if ($cookie->isCleared() || $cookie->getValue() === null) {
-                unset($this->cookies[$cookie->getName()]);
-            } else {
-                $this->cookies[$cookie->getName()] = $cookie->getValue();
-            }
-        }
-    }
-
-    private function response(): Response
-    {
-        self::assertNotNull($this->response);
-
-        return $this->response;
-    }
-
-    private function xpath(): \DOMXPath
-    {
-        $document = new \DOMDocument();
-        self::assertTrue(@$document->loadHTML((string) $this->response()->getContent()));
-
-        return new \DOMXPath($document);
-    }
-
-    private function nodes(string $expression): int
-    {
-        $nodes = $this->xpath()->query($expression);
-        self::assertInstanceOf(\DOMNodeList::class, $nodes);
-
-        return $nodes->length;
-    }
-
-    /** @return list<array{0: string, 1: int, 2: int}> */
-    private function userLog(): array
-    {
-        return array_map(
-            static fn(array $row): array => [(string) $row['username'], (int) $row['user_id'], (int) $row['result']],
-            $this->database->fetchAllAssociative('SELECT username, user_id, result FROM user_log ORDER BY result, time'),
-        );
-    }
-
-    /** @return array{failed_attempts: string, locked: string} */
-    private function lockState(): array
-    {
-        $row = $this->database->fetchAssociative('SELECT failed_attempts, `locked` FROM user_auth WHERE id = 1');
-        self::assertIsArray($row);
-
-        return ['failed_attempts' => (string) $row['failed_attempts'], 'locked' => (string) $row['locked']];
-    }
-
-    /** @param list<int> $realms */
-    private function addUser(int $id, string $username, array $realms): void
-    {
-        $this->database->insert('user_auth', [
-            'id' => $id, 'username' => $username, 'realm' => 0,
-            'password' => password_hash(self::PASSWORD, PASSWORD_DEFAULT), 'enabled' => 'on', 'login_opts' => 1,
-        ]);
-        foreach ($realms as $realm) {
-            $this->database->insert('user_auth_realm', ['user_id' => $id, 'realm_id' => $realm]);
-        }
-    }
-
-    private function setting(string $name, string $value): void
-    {
-        $this->database->insert('settings', ['name' => $name, 'value' => $value]);
     }
 }

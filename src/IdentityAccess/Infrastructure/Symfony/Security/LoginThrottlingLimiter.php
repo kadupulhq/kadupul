@@ -38,6 +38,11 @@ final readonly class LoginThrottlingLimiter implements RequestRateLimiterInterfa
     #[\Override]
     public function consume(Request $request): RateLimit
     {
+        // The second factor has its own per-account limit; its passport names
+        // an account ID, not a submitted username.
+        if (self::isSecondFactor($request)) {
+            return new RateLimit(1, new \DateTimeImmutable(), true, 1);
+        }
         $decision = $this->limiter->consume($this->address($request), $this->username($request), self::LOCAL_REALM);
         if ($decision->allowed) {
             return new RateLimit(1, new \DateTimeImmutable(), true, 1);
@@ -51,6 +56,9 @@ final readonly class LoginThrottlingLimiter implements RequestRateLimiterInterfa
     #[\Override]
     public function reset(Request $request): void
     {
+        if (self::isSecondFactor($request)) {
+            return;
+        }
         $this->limiter->resetAccount($this->username($request), self::LOCAL_REALM);
     }
 
@@ -65,5 +73,10 @@ final readonly class LoginThrottlingLimiter implements RequestRateLimiterInterfa
         $username = $request->attributes->get(SecurityRequestAttributes::LAST_USERNAME);
 
         return is_string($username) ? $username : '';
+    }
+
+    private static function isSecondFactor(Request $request): bool
+    {
+        return $request->attributes->get('_route') === TwoFactor\TwoFactorAuthenticator::ROUTE;
     }
 }

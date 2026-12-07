@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Prea multe încercări de autentificare. Așteptați {count, plural, one {{number} minut} few {{number} minute} other {{number} de minute}} și încercați din nou."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Au fost introduse prea multe coduri. Așteptați {count, plural, one {{number} minut} few {{number} minute} other {{number} de minute}} și încercați din nou."

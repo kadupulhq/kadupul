@@ -41,7 +41,7 @@ use Twig\Environment;
  */
 final readonly class PasswordChangeController
 {
-    /** Stateless with same-origin evidence until the shared CSRF scheme makes it session-bound. */
+    /** Session-bound in the shared CSRF manager (CsrfTokenIds::PASSWORD_CHANGE). */
     public const string CSRF_TOKEN_ID = 'password_change';
     private const string FIREWALL = 'main';
 

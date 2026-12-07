@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Wagerageje kwinjira inshuro nyinshi. Tegereza {count, plural, one {iminota {number}} other {iminota {number}}} hanyuma ugerageze ukundi."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Handitswe kode nyinshi cyane. Tegereza {count, plural, one {iminota {number}} other {iminota {number}}} hanyuma ugerageze ukundi."

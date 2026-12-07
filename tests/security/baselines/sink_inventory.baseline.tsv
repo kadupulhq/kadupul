@@ -23,7 +23,7 @@ cmd_exec	./lib/functions.php:7821	            exec(sprintf('grep :%s: /etc/passw
 cmd_exec	./lib/functions.php:8163	 * shell_exec() callers that already assemble the command string.
 cmd_exec	./lib/functions.php:8205	    $process = proc_open($argv, $descriptors, $pipes);
 cmd_exec	./lib/functions.php:8274	 * shell_exec() and expect a string return value.
-cmd_exec	./lib/installer.php:3771	            $results = shell_exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
+cmd_exec	./lib/installer.php:3781	            $results = shell_exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./lib/installer.php:841	            $process = @proc_open(
 cmd_exec	./lib/ping.php:159	                $result = shell_exec('ping ' . cacti_escapeshellarg($this->host['hostname']));
 cmd_exec	./lib/ping.php:161	                $result = shell_exec('ping -m ' . ceil($this->timeout / 1000) . ' -n ' . $this->retries . ' ' . cacti_escapeshellarg($this->host['hostname']));
@@ -316,7 +316,7 @@ dynamic_include	./lib/html_tree.php:807		include_once($config['library_path'] . 
 dynamic_include	./lib/html_tree.php:808		include_once($config['library_path'] . '/html_utility.php');
 dynamic_include	./lib/import.php:16	    include_once($config['library_path'] . '/xml.php');
 dynamic_include	./lib/import.php:2369	    include_once($config['library_path'] . '/vdef.php');
-dynamic_include	./lib/installer.php:3917	                include_once($upgrade_file);
+dynamic_include	./lib/installer.php:3927	                include_once($upgrade_file);
 dynamic_include	./lib/mib_cache.php:42	        include_once($config['include_path'] . '/vendor/phpsnmp/mib_parser.php');
 dynamic_include	./lib/plugins.php:145	                        include_once($plugin_include);
 dynamic_include	./lib/plugins.php:469	    include_once($config['library_path'] . '/database.php');
@@ -465,7 +465,7 @@ dynamic_include	./scripts/ss_netsnmp_lmsensors.php:26		include($config['base_pat
 dynamic_include	./snmpagent_persist.php:164	            include($path_mibcache);
 dynamic_include	./spikekill.php:18	include_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./spikekill.php:19	include_once($config['base_path'] . '/lib/spikekill.php');
-dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:149	        require $path;
+dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.php:150	        require $path;
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
 fs_write	./cactid.php:82		$STDERR = fopen('/dev/null', 'wb');
 fs_write	./cactid.php:93		$STDERR = fopen('null', 'wb');
@@ -536,6 +536,7 @@ fs_write	./snmpagent_mibcachechild.php:79	        file_put_contents($path_mibcac
 fs_write	./src/AssetManagement/Infrastructure/Console/AssetCommand.php:60	                $stream = fopen('php://stdin', 'rb');
 fs_write	./src/Graphing/Domain/PaletteCsv.php:101	        $stream = fopen('php://temp', 'w+');
 fs_write	./src/Graphing/Domain/PaletteCsv.php:25	        $stream = fopen('php://temp', 'w+');
+fs_write	./src/IdentityAccess/Infrastructure/Crypto/TwoFactorKeyFile.php:166	            $handle = @fopen($temporary, 'x');
 fs_write	./src/IdentityAccess/Infrastructure/Legacy/LegacyAuditTrail.php:60	            $handle = fopen($path, 'r+b');
 fs_write	./src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php:65	                $this->files->dumpFile($path, $updated);
 fs_write	./src/Platform/Infrastructure/Legacy/InstallerColorImport.php:26	        $file = @fopen($path, 'rb');

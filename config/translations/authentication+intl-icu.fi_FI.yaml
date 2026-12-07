@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Liian monta kirjautumisyritystä. Odota {count, plural, one {{number} minuutti} other {{number} minuuttia}} ja yritä uudelleen."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Liian monta koodia annettiin. Odota {count, plural, one {{number} minuutti} other {{number} minuuttia}} ja yritä uudelleen."

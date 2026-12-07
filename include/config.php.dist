@@ -128,6 +128,18 @@ $disable_log_rotation = false;
 //$php_snmp_support = false;
 
 /**
+ * The key file that encrypts second-factor (TOTP) secrets. It must be outside
+ * the installation and every served document root, readable only by the web
+ * server account (mode 0600), and the same file on the primary and on every
+ * remote collector that serves the web interface. The installer and the
+ * upgrade create it when it is missing; without it the second factor fails
+ * closed. Rotate it with: php bin/console kadupul:security:two-factor-key rotate
+ * Default: /etc/kadupul/two-factor.key
+ */
+
+//$path_two_factor_key = '/etc/kadupul/two-factor.key';
+
+/**
  * Minimum complete local-login duration in milliseconds. Default: 1000.
  * Packagers may raise this to an integer from 1000 through 60000 for slow
  * servers or higher-cost stored hashes. Invalid values use the 1000 default.

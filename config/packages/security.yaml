@@ -40,7 +40,10 @@ security:
             user_checker: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserChecker
             custom_authenticators:
                 - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator
-            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator
+                # ADR 0015, decision 8: the only way from the restricted
+                # TwoFactorPendingToken to a full token.
+                - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorAuthenticator
+            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\SessionFirewallEntryPoint
             login_throttling:
                 limiter: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LoginThrottlingLimiter
             logout:
@@ -52,5 +55,8 @@ security:
                 invalidate_session: true
     access_control:
         - { path: ^/v1(?:/|$), roles: IS_AUTHENTICATED_FULLY }
-        - { path: ^/(?:login|logout|logout/confirm)$, roles: PUBLIC_ACCESS }
-        - { path: ^/account/password$, roles: IS_AUTHENTICATED }
+        - { path: ^/(?:login|login/two-factor|logout|logout/confirm)$, roles: PUBLIC_ACCESS }
+        # A pending second factor (TwoFactorPendingToken) passes none of these:
+        # TwoFactorPendingVoter and TwoFactorTrustResolver refuse it.
+        - { path: ^/account/password$, roles: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/account/two-factor$, roles: IS_AUTHENTICATED_FULLY }

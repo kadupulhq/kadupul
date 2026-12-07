@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "ログインの試行回数が多すぎます。{count, plural, other {{number}分}}待ってから、もう一度お試しください。"
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "入力されたコードが多すぎます。{count, plural, other {{number}分}}待ってから、もう一度お試しください。"

@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "შესვლის მცდელობები ძალიან ბევრია. დაელოდეთ {count, plural, one {{number} წუთი} other {{number} წუთი}} და სცადეთ ხელახლა."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "ძალიან ბევრი კოდი იყო შეყვანილი. დაელოდეთ {count, plural, one {{number} წუთი} other {{number} წუთი}} და სცადეთ ხელახლა."

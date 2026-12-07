@@ -965,10 +965,9 @@ writes the lockout columns or `user_log`.
 
 Before stage e enables this firewall outside the test environment:
 
-- The `password_change` CSRF ID is checked statelessly, with mandatory
-  same-origin evidence, because only the test environment configures a
-  session. It must become session-bound through the shared CSRF scheme
-  (PR #1616) before cut-over.
+- The `password_change` and `two_factor` CSRF IDs are session-bound through
+  the shared CSRF manager (`CsrfTokenIds`); the test environment uses the
+  native session storage, so a token belongs to the session that rendered it.
 - `kadupul.security.session_storage_factory` must get `use_cookies` off, a
   session name distinct from the native session's, a chosen save handler and
   the `Secure` flag behind TLS-terminating proxies.
@@ -1011,6 +1010,144 @@ Intentional differences:
 Inside the kernel the lockout ports resolve to the DBAL adapters
 (`DbalAccountLockout`, `DbalAccountLockoutFailure`); native pages keep the
 native adapters.
+
+## ADR 0015 stage b2: second factor
+
+Accounts may add a time-based one-time password (RFC 6238: HMAC-SHA1, six
+digits, 30-second steps, one step of clock skew either way). A used step and
+every earlier step are refused, so a code works once.
+
+Sign-in with a second factor:
+
+- The password step ends with a `TwoFactorPendingToken` and a 303 to
+  `/login/two-factor`. The session ID rotates at this step and again when the
+  code verifies. The pending token carries only `ROLE_TWO_FACTOR_PENDING`.
+  `TwoFactorPendingVoter` refuses every `IS_AUTHENTICATED*` attribute to it,
+  and `TwoFactorTrustResolver` reports it as neither fully authenticated nor
+  remembered, so a protected route sends it back to the code form. The token
+  expires 300 seconds after the password step; an expired step signs out and
+  starts again at `/login`. The session listener checks the account on every
+  request with `AccountUser::isEqualTo()`, so disabling or locking the account,
+  or changing its password between the steps, drops the pending token.
+- `TwoFactorAuthenticator` is the only way to a full token. It needs the
+  session-bound `two_factor` CSRF token and an action that matches the step
+  (`verify`, `enrol`, or `skip` within a grace period).
+- Five codes per account per 15 minutes (`identity_two_factor_account`,
+  sliding window, consumed on every attempt and reset on success). A limited
+  attempt answers 429 and is not counted. A wrong code counts toward
+  `secpass_lockfailed`. Reaching the lockout ends the pending step. The
+  attempt limiter uses each node's filesystem cache, like the login limiters,
+  so the limit applies separately on every web node; the lockout is shared.
+- Ten recovery codes (80 random bits each, shown as four groups of four
+  base32 characters) are shown once, stored with `password_hash()`, and each
+  signs in once. The account page regenerates them after a current code.
+
+Enrolment policy:
+
+- `kadupul:user:two-factor-policy --site|--group=ID --state=on|off
+  [--grace-days=N] [--as=USER]` requires enrolment for every account or for a
+  group's members. Turning a policy on fixes one deadline (now plus the grace
+  period, at most 365 days) for everyone in scope; turning it on again keeps
+  that deadline. The site deadline is the `two_factor_enrol_by` setting; group
+  deadlines are in `user_auth_two_factor_policy`. A group policy applies even
+  while the group is disabled. The earliest deadline that covers an account
+  wins.
+- Before the deadline an unenrolled account may choose "Not now". After it,
+  the password step leads to the enrolment page: the key and the `otpauth://`
+  URI are shown as text (no QR code). The account is signed in only after a
+  valid code, and the recovery codes are shown then.
+- While a policy covers an account, it cannot remove its second factor.
+- `kadupul:user:two-factor-reset USER_ID [--as=USER]` lets an administrator
+  reset an account. The account must enrol again at its next sign-in, with a
+  new key. Both commands need User Management (realm 1) and are audited
+  through `UserCommandAccess`. Web administration of the policy and the reset
+  is planned for the administration stage. A reset does not end existing
+  sessions, and the next sign-in can enrol with the password alone: after a
+  lost or compromised device, also reset the password, which ends the
+  account's other sessions.
+- Removing an account removes its second-factor rows, and deleting a group
+  removes its policy. Both need the 1.2.43 tables, so they fail (and roll
+  back) on a database that has not been upgraded yet.
+
+### Key file
+
+Secrets are encrypted with XChaCha20-Poly1305. A random nonce is used for
+each secret, and the account ID is bound as associated data. The key is a
+dedicated file and is never derived from `APP_SECRET`.
+
+- `$path_two_factor_key` in `include/config.php` (default
+  `/etc/kadupul/two-factor.key`) must be an absolute path. It must be outside
+  the installation and the served document root, without `.` or `..`
+  components, and readable by the web server account only. A key that its
+  group or other users can access is refused.
+- Installation and the 1.2.43 upgrade create the key on the primary when it
+  is missing, in a 0700 directory, with mode 0600. An existing key is never
+  replaced. If the key cannot be created, the upgrade still completes: the
+  installer log names the command to run, and second-factor sign-in fails
+  closed (503) until the key exists. Accounts without a second factor and
+  without a policy still sign in with the password.
+- A key created by root (a CLI upgrade or the command run as root) belongs to
+  root and the web server cannot read it, so the second factor fails closed;
+  the command and the installer log warn when this happens. Change the owner to the web server
+  account in that case.
+- Create it by hand as the web server account:
+  `php bin/console kadupul:security:two-factor-key generate`. `status` reports
+  whether it can be read.
+- Remote collectors that serve the web interface need the same file at the
+  same path. Copy it from the primary with mode 0600 after it is created and
+  after every rotation. Collectors never create a key.
+- Back up the key with the database. Secrets cannot be read without it. The
+  only recovery is an administrator reset of every enrolled account.
+
+Rotation (`kadupul:security:two-factor-key rotate`):
+
+1. The command creates `PATH.next` (0600) and re-encrypts each secret under
+   it. Each update is a compare-and-set, so a concurrent enrolment is not
+   overwritten. During the run, both keys decrypt and new secrets use the next
+   key.
+2. If the run is interrupted (or `--limit=N` stops it), the old key stays in
+   place and the run can be repeated. A repeated run keeps the same next key
+   and resumes.
+3. When no secret is left under the old key, `PATH.next` is renamed over
+   `PATH`. Copy the new file to the collectors.
+
+A request that read the key files before a rotation started and that writes a
+secret after the rotation finished would leave that secret under the removed
+key. `SodiumSecretCipher` reads the files again before each encryption, and the
+rotation checks again before removing the old key, so this window is limited
+to one in-flight write. A remote collector that writes a secret with the old
+file after the rotation completes has the same effect. If it happens, run an
+administrator reset for the account. A secret that no longer decrypts stops
+the rotation until that account is reset.
+
+### Schema 1.2.43
+
+- New tables: `user_auth_two_factor` (one row per account: secret, confirmed,
+  `must_enrol`, last used step), `user_auth_two_factor_recovery` and
+  `user_auth_two_factor_policy`.
+- They are in `cacti.sql` and `docs/audit_schema.sql`.
+  `install/upgrades/1_2_43.php` creates them with `CREATE TABLE IF NOT
+  EXISTS` and confirms the engine, collation, columns and primary key. Any
+  other shape stops the upgrade before the version is written, so a rerun
+  starts from the same place.
+- Rollback: the tables are additive. Older code ignores them, and dropping
+  them removes every enrolment.
+
+### Intentional differences
+
+- The `user_log` success row and the "authenticated" log line are still
+  written at the password step. Completing the second factor adds the AUTH
+  line "verified the second factor". A wrong code writes the legacy lockout
+  lines through `RecordLocalLoginFailure`.
+- A wrong code while enrolling, from the login step or the account page,
+  counts toward the attempt limit but not toward the lockout. Nothing is
+  protected yet at that point.
+- Regenerating recovery codes or removing the second factor from the account
+  page needs a current code.
+- A code is refused before it is checked when the lockout policy reports the
+  account locked. With `secpass_lockfailed` at 0 that check is off, so a
+  manually locked account can still spend a recovery code before the account
+  check refuses the sign-in.
 
 ## Logout presentation verification (historical source snapshot)
 

@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "登入嘗試次數過多。請等待{count, plural, other {{number} 分鐘}}後再試。"
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "輸入的代碼過多。請等待{count, plural, other {{number} 分鐘}}後再試。"

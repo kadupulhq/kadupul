@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Per daug prisijungimo bandymų. Palaukite {count, plural, one {{number} minutę} few {{number} minutes} many {{number} minutės} other {{number} minučių}} ir bandykite dar kartą."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Įvesta per daug kodų. Palaukite {count, plural, one {{number} minutę} few {{number} minutes} many {{number} minutės} other {{number} minučių}} ir bandykite dar kartą."

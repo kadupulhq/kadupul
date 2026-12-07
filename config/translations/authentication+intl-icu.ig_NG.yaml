@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Ọtụtụ mgbalị nbanye emeela. Chere {count, plural, other {nkeji {number}}} wee nwaa ọzọ."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Etinyela ọtụtụ koodu. Chere {count, plural, other {nkeji {number}}} wee nwaa ọzọ."

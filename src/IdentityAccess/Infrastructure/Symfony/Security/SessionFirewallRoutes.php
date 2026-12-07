@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\RequestMatcherInterface;
 final readonly class SessionFirewallRoutes implements RequestMatcherInterface
 {
     // Exact paths: /logout/message and other existing routes stay on their firewalls.
-    private const string PATTERN = '#\A/(?:login|logout|logout/confirm|account/password)\z#';
+    private const string PATTERN = '#\A/(?:login|login/two-factor|logout|logout/confirm|account/password|account/two-factor)\z#';
 
     public function __construct(
         #[Autowire(param: 'kadupul.security.session_firewall')]

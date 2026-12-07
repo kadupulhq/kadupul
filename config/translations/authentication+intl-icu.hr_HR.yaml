@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Previše pokušaja prijave. Pričekajte {count, plural, one {{number} minutu} few {{number} minute} other {{number} minuta}} i pokušajte ponovno."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Uneseno je previše kodova. Pričekajte {count, plural, one {{number} minutu} few {{number} minute} other {{number} minuta}} i pokušajte ponovno."

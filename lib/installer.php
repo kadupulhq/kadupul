@@ -3322,7 +3322,17 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
     /** Preserve primary initialization and its explicit failure result. */
     public function installPrimaryServer(): string
     {
-        return (string) ($this->installServer() ?: '');
+        $failure = (string) ($this->installServer() ?: '');
+        if ($failure === '') {
+            // ADR 0015: the second-factor key; without it the second factor fails closed.
+            global $path_two_factor_key;
+            $warning = \Kadupul\IdentityAccess\Infrastructure\Legacy\TwoFactorKeyProvisioning::provision($path_two_factor_key ?? null, dirname(__DIR__));
+            if ($warning !== '') {
+                log_install_always('', $warning);
+            }
+        }
+
+        return $failure;
     }
 
     /** The historical upgrade runner returns false for successful completion. */

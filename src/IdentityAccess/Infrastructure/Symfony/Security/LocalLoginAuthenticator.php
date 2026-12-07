@@ -17,10 +17,16 @@ use Kadupul\IdentityAccess\Application\Port\LocalPasswordAccount;
 use Kadupul\IdentityAccess\Application\Port\LoginActivity;
 use Kadupul\IdentityAccess\Application\Port\PasswordCredentialStore;
 use Kadupul\IdentityAccess\Application\Port\PasswordVerifier;
+use Kadupul\IdentityAccess\Application\Port\Clock;
 use Kadupul\IdentityAccess\Application\Query\IsAccountLocked;
+use Kadupul\IdentityAccess\Application\Query\SecondFactorStatus;
 use Kadupul\IdentityAccess\Domain\AuthenticationLogResult;
 use Kadupul\IdentityAccess\Domain\AuthMethod;
+use Kadupul\IdentityAccess\Domain\TwoFactor\TwoFactorRequirement;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorAuthenticator;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use Kadupul\Platform\Contract\OperatorLog;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -95,6 +101,8 @@ final class LocalLoginAuthenticator extends AbstractLoginFormAuthenticator
         private readonly LoginPage $page,
         private readonly LoginThrottlingLimiter $throttle,
         private readonly OperatorLog $log,
+        private readonly SecondFactorStatus $secondFactor,
+        private readonly Clock $clock,
     ) {}
 
     #[\Override]
@@ -208,7 +216,13 @@ final class LocalLoginAuthenticator extends AbstractLoginFormAuthenticator
             throw new CustomUserMessageAuthenticationException(self::NO_ACCESS, [self::ADMISSION => $admission->name]);
         }
 
-        $token = parent::createToken($passport, $firewallName);
+        // An enrolled account, or one a policy or a reset requires to enrol,
+        // gets the restricted token until TwoFactorAuthenticator replaces it.
+        $requirement = $this->secondFactor->requirement($account->user->id);
+        $user = $passport->getUser();
+        $token = $requirement !== TwoFactorRequirement::Optional && $user instanceof AccountUser
+            ? new TwoFactorPendingToken($user, $firewallName, $this->clock->now()->getTimestamp(), $requirement !== TwoFactorRequirement::Verify)
+            : parent::createToken($passport, $firewallName);
         if ($admission === LocalLoginAdmission::AdmittedPasswordChangeRequired) {
             $token->setAttribute(self::PASSWORD_CHANGE_REQUIRED, true);
         }
@@ -220,6 +234,13 @@ final class LocalLoginAuthenticator extends AbstractLoginFormAuthenticator
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
     {
         $user = $token->getUser();
+        if ($token instanceof TwoFactorPendingToken) {
+            if ($user instanceof AccountUser) {
+                $this->log->record('AUTH', sprintf("LOGIN: User '%s' verified the password from IP Address '%s'; the second factor is pending", $user->username, $this->address($request)));
+            }
+
+            return new RedirectResponse($this->urls->generate(TwoFactorAuthenticator::ROUTE), Response::HTTP_SEE_OTHER);
+        }
         if ($user instanceof AccountUser) {
             $this->log->record('AUTH', sprintf("LOGIN: User '%s' authenticated from IP Address '%s'", $user->username, $this->address($request)));
         }

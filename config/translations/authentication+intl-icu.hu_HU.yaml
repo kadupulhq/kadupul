@@ -2,3 +2,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 "Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Túl sok bejelentkezési kísérlet. Várjon {count, plural, one {{number} percet} other {{number} percet}}, majd próbálja újra."
+"Too many codes were entered. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Túl sok kódot adtak meg. Várjon {count, plural, one {{number} percet} other {{number} percet}}, majd próbálja újra."
