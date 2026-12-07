@@ -109,13 +109,15 @@ final readonly class CollectorEditController
     #[Route('/data-collection/collectors/timezones', name: 'collection_collector_timezones', methods: ['GET', 'HEAD'])]
     public function timezones(Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, TranslatorInterface $translator): Response
     {
-        if ($console->consoleActor() === null) {
-            return self::message('Access denied.', 401, $translator);
-        }
         try {
+            if ($console->consoleActor() === null) {
+                return self::message('Access denied.', 401, $translator);
+            }
             $access->authorize();
         } catch (CollectorAccessDenied $error) {
             return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+        } catch (\Throwable) {
+            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
         }
         $term = $request->query->all()['term'] ?? '';
         if (!is_string($term) || mb_strlen($term) > 40) {
