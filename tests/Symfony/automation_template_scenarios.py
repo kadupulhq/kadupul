@@ -7,6 +7,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request
 import json
 import re
+import time
 
 from device_edit_scenarios import Inputs
 from harness import Session
@@ -364,6 +365,20 @@ def verify_discovery_networks(harness, session, user_id, check):
         check(status == 200 and 'Can Not Restart Discovery for Discovery in Progress for Network' in body
               and 'Can Not Perform Discovery for Disabled Network' in body and '&lt;b&gt;core&lt;/b&gt;' in body,
               'Discover Now reports the running and the disabled Network without starting either: status=%d' % status)
+        # A free Network on this collector starts poller_automation.php in the background, as legacy did.
+        local = int(scalar(
+            f"INSERT INTO automation_networks (poller_id, site_id, name, subnet_range, enabled, ping_method, ping_timeout, ping_retries) "
+            f"VALUES (1, 1, '{marker} local', '192.0.2.1/32', 'on', 1, 100, 1); SELECT LAST_INSERT_ID()"))
+        created.append(local)
+        uri, fields = confirm('discover', [local])
+        fields['automation_bulk_action[debug]'] = '1'
+        status, body, _ = fetch(uri, fields)
+        check(status == 200 and "Discovery started for Network &#039;" + marker + " local&#039;." in body,
+              'Discover Now starts a free Network on this Data Collector: status=%d' % status)
+        # Let the started discovery finish before its Network is removed.
+        deadline = time.monotonic() + 90
+        while scalar(f'SELECT COUNT(*) FROM automation_processes WHERE network_id={local}') != '0' and time.monotonic() < deadline:
+            time.sleep(1)
         uri, fields = confirm('cancel', [core])
         fetch(uri, fields)
         check(state().endswith('|4000000001:cancel,4000000002:'), 'Cancel Discovery asks only the master process to stop')
