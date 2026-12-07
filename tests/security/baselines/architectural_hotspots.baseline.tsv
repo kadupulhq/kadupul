@@ -91,6 +91,7 @@ cmd_exec	./utilities.php:237	            $snmp_version = shell_exec(cacti_escape
 cmd_exec	./utilities.php:257	            exec(cacti_escapeshellcmd(read_config_option('path_spine')) . ' --version', $out_array);
 dynamic_include	./bin/legacy-audit-upgrade.php:129	                        include_once($plugin . '/setup.php');
 dynamic_include	./bin/legacy-audit-upgrade.php:131	                            include_once($plugin . '/includes/database.php');
+dynamic_include	./bin/legacy-collector-sync.php:26	require_once $config['base_path'] . '/lib/poller.php';
 dynamic_include	./bin/legacy-data-query-associate.php:21	    require_once $config['base_path'] . '/lib/' . $library . '.php';
 dynamic_include	./bin/legacy-data-query-reorder.php:19	require_once $config['base_path'] . '/lib/snmp.php';
 dynamic_include	./bin/legacy-data-query-reorder.php:20	require_once $config['base_path'] . '/lib/data_query.php';
@@ -444,7 +445,6 @@ dynamic_include	./poller_rrdcheck.php:19	require_once($config['base_path'] . '/l
 dynamic_include	./poller_rrdcheck.php:20	require_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./poller_rrdcheck.php:21	require_once($config['base_path'] . '/lib/rrdcheck.php');
 dynamic_include	./poller_spikekill.php:10	require_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./pollers.php:11	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./remote_agent.php:10	require_once($config['base_path'] . '/lib/api_data_source.php');
 dynamic_include	./remote_agent.php:11	include_once($config['base_path'] . '/lib/data_query.php');
 dynamic_include	./remote_agent.php:12	require_once($config['base_path'] . '/lib/api_graph.php');

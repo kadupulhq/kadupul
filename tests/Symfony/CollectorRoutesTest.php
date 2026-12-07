@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use Kadupul\Collection\Application\Command\SaveCollector;
 use Kadupul\Collection\Application\Port\CollectorAccess;
 use Kadupul\Collection\Application\Port\CollectorAddressResolver;
 use Kadupul\Collection\Application\Port\CollectorConnectionTester;
@@ -84,8 +83,8 @@ final class CollectorRoutesTest extends TestCase
         $resolver->method('reverse')->willReturnArgument(0);
         $resolver->method('forward')->willReturnArgument(0);
         $resolver->method('records')->willReturn([]);
-        // The resolver is inlined into SaveCollector, so the use case is rebuilt around a resolver that never touches DNS.
-        $container->set(SaveCollector::class, new SaveCollector($editor, $resolver));
+        // Names stay unresolved, so the test never touches DNS.
+        $container->set(CollectorAddressResolver::class, $resolver);
         $tester = $this->createMock(CollectorConnectionTester::class);
         $tester->method('connects')->willReturnCallback(function (array $settings, string $password): bool {
             $this->tested[] = $password;

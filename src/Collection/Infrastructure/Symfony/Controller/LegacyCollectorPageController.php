@@ -34,15 +34,16 @@ final readonly class LegacyCollectorPageController
     #[Route('/data-collection/collectors/legacy', name: 'collection_collectors_legacy', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, ConsoleAccess $console, CollectorAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+        }
         try {
-            if ($console->consoleActor() === null) {
-                return self::message('Access denied.', 401, $translator);
-            }
-            $access->authorize();
+            $actor = $access->authorize();
         } catch (CollectorAccessDenied $error) {
-            return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
-            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
         }
         $input = $request->isMethod('POST') ? $request->request->all() + $request->query->all() : $request->query->all();
         $action = $input['action'] ?? '';

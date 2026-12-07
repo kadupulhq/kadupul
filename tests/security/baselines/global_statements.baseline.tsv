@@ -118,7 +118,6 @@ lib/variables.php	1	1
 lib/vdef.php	1	2
 link.php	1	1
 logout.php	1	1
-managers.php	4	9
 package_import.php	8	11
 plugins.php	5	12
 poller.php	6	10
@@ -132,7 +131,6 @@ poller_recovery.php	2	3
 poller_reports.php	1	1
 poller_rrdcheck.php	4	11
 poller_spikekill.php	4	8
-pollers.php	3	5
 remote_agent.php	8	11
 rrdcleaner.php	4	5
 script_server.php	2	6

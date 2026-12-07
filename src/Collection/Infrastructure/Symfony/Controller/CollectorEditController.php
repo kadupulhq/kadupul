@@ -11,6 +11,7 @@ namespace Kadupul\Collection\Infrastructure\Symfony\Controller;
 
 use Kadupul\Collection\Application\Command\SaveCollector;
 use Kadupul\Collection\Application\Port\CollectorAccess;
+use Kadupul\Collection\Application\Port\CollectorAddressResolver;
 use Kadupul\Collection\Application\Port\CollectorConnectionTester;
 use Kadupul\Collection\Application\Port\CollectorEditor;
 use Kadupul\Collection\Application\Query\CollectorAccessDenied;
@@ -41,9 +42,20 @@ final readonly class CollectorEditController
     private const string DOMAIN = 'collector';
 
     #[Route('/data-collection/collectors/{id}/edit', name: 'collection_collector_edit', requirements: ['id' => '[1-9][0-9]{0,4}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function edit(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, SaveCollector $save, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function edit(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorAddressResolver $resolver, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        [$actor, $collector, $denied] = $this->load($id, $console, $access, $editor, $translator);
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (CollectorAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        }
+        [$collector, $denied] = $this->load($id, $editor, $translator);
         if ($denied !== null) {
             return $denied;
         }
@@ -52,11 +64,11 @@ final readonly class CollectorEditController
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted() && $this->valid($form, $translator)) {
             try {
-                $warnings = $save($actor, $id, self::change($form, $collector), self::field(self::data($form), 'revision'));
+                $warnings = (new SaveCollector($editor, $resolver))($actor->id, $id, self::change($form, $collector), self::field(self::data($form), 'revision'));
                 // Legacy returned to the collector after saving.
                 return new RedirectResponse($urls->generate('collection_collector_edit', ['id' => $id, 'saved' => 1] + ($warnings === [] ? [] : ['insecure' => 1])), 303, self::HEADERS);
             } catch (CollectorAccessDenied $error) {
-                return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+                return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
             } catch (CollectorRefused $error) {
                 foreach ($error->reasons as [$message, $parameters]) {
                     $form->addError(new FormError($translator->trans($message, $parameters, self::DOMAIN)));
@@ -76,7 +88,18 @@ final readonly class CollectorEditController
     #[Route('/data-collection/collectors/{id}/connection-test', name: 'collection_collector_connection_test', requirements: ['id' => '[1-9][0-9]{0,4}'], methods: ['POST'])]
     public function test(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorConnectionTester $tester, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        [, $collector, $denied] = $this->load($id, $console, $access, $editor, $translator);
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (CollectorAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        }
+        [$collector, $denied] = $this->load($id, $editor, $translator);
         if ($denied !== null) {
             return $denied;
         }
@@ -109,15 +132,16 @@ final readonly class CollectorEditController
     #[Route('/data-collection/collectors/timezones', name: 'collection_collector_timezones', methods: ['GET', 'HEAD'])]
     public function timezones(Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, TranslatorInterface $translator): Response
     {
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+        }
         try {
-            if ($console->consoleActor() === null) {
-                return self::message('Access denied.', 401, $translator);
-            }
-            $access->authorize();
+            $actor = $access->authorize();
         } catch (CollectorAccessDenied $error) {
-            return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
-            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
         }
         $term = $request->query->all()['term'] ?? '';
         if (!is_string($term) || mb_strlen($term) > 40) {
@@ -126,29 +150,23 @@ final readonly class CollectorEditController
         try {
             $names = $editor->timezones($term);
         } catch (\Throwable) {
-            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
         }
         return new JsonResponse(array_map(static fn(string $name): array => ['label' => $name, 'value' => $name], $names), 200, self::HEADERS);
     }
 
-    /** @return array{int, CollectorRecord, null}|array{null, null, Response} */
-    private function load(int $id, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, TranslatorInterface $translator): array
+    /** @return array{CollectorRecord, null}|array{null, Response} */
+    private function load(int $id, CollectorEditor $editor, TranslatorInterface $translator): array
     {
         try {
-            if ($console->consoleActor() === null) {
-                return [null, null, self::message('Access denied.', 401, $translator)];
-            }
-            $actor = $access->authorize();
             $collector = $editor->find($id);
-        } catch (CollectorAccessDenied $error) {
-            return [null, null, self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator)];
         } catch (\Throwable) {
-            return [null, null, self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator)];
+            return [null, self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator)];
         }
         if ($collector === null) {
-            return [null, null, self::message('Data Collector not found.', 404, $translator)];
+            return [null, self::message('Data Collector not found.', 404, $translator)];
         }
-        return [$actor->id, $collector, null];
+        return [$collector, null];
     }
 
     /** @return FormInterface<array<string, mixed>> */

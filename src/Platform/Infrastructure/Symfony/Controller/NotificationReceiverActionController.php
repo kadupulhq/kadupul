@@ -29,12 +29,20 @@ use Twig\Environment;
 /** Confirms, then applies, deleting, enabling or disabling the receivers selected on the list. */
 final readonly class NotificationReceiverActionController
 {
+    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     #[Route('/utilities/notification-receivers/actions/{operation}', name: 'notification_receiver_action', requirements: ['operation' => 'delete|enable|disable'], methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(string $operation, Request $request, ConsoleAccess $console, NotificationReceiverAccess $access, NotificationReceiverStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $actor = NotificationReceiverRequest::authorize($console, $access, $translator);
-        if ($actor instanceof Response) {
-            return $actor;
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (NotificationReceiverAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
         }
         try {
             $ids = NotificationReceiverRequest::ids($request->query->all()['ids'] ?? null);
@@ -44,7 +52,7 @@ final readonly class NotificationReceiverActionController
         try {
             $selected = $store->findSelection($ids);
         } catch (\Throwable) {
-            return NotificationReceiverRequest::message('Unable to load the notification receiver. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
         }
         if (count($selected) !== count($ids)) {
             return NotificationReceiverRequest::message('One or more selected notification receivers no longer exist.', 404, $translator);
@@ -68,7 +76,7 @@ final readonly class NotificationReceiverActionController
                     $store->apply($actor->id, $operation, $ids, self::revisions($ids, $form->getData()));
                     return new RedirectResponse($urls->generate('admin_notification_receivers'), 303, NotificationReceiverRequest::HEADERS);
                 } catch (NotificationReceiverAccessDenied $error) {
-                    return NotificationReceiverRequest::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+                    return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
                 } catch (\InvalidArgumentException $error) {
                     $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'no longer exist') ? 404 : 422);
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], NotificationReceiverRequest::DOMAIN)));

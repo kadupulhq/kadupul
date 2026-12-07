@@ -30,20 +30,6 @@ final class NotificationReceiverRequest
     /** The page sizes the administration lists offer; -1 is the num_rows_table default. */
     public const array ROWS = [-1, 10, 25, 50, 100, 250, 500, 1000, 5000];
 
-    public static function authorize(ConsoleAccess $console, NotificationReceiverAccess $access, TranslatorInterface $translator): Actor|Response
-    {
-        try {
-            if ($console->consoleActor() === null) {
-                return self::message('Access denied.', 401, $translator);
-            }
-            return $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\Throwable) {
-            return self::message('Unable to load the notification receiver. Reload before retrying.', 502, $translator);
-        }
-    }
-
     public static function message(string $message, int $status, TranslatorInterface $translator): Response
     {
         return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);

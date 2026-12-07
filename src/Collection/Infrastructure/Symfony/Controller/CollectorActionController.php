@@ -41,15 +41,16 @@ final readonly class CollectorActionController
     #[Route('/data-collection/collectors/actions/{operation}', name: 'collection_collector_action', requirements: ['operation' => 'delete|disable|enable|clear-statistics|sync'], methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(string $operation, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorSynchronizer $synchronizer, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+        }
         try {
-            if ($console->consoleActor() === null) {
-                return self::message('Access denied.', 401, $translator);
-            }
             $actor = $access->authorize();
         } catch (CollectorAccessDenied $error) {
-            return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\Throwable) {
-            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
         }
         // pollers.php offered Full Sync only on the Main Data Collector.
         if ($operation === 'sync' && ($configuration->values()['collector_id'] ?? null) !== 1) {
@@ -63,7 +64,7 @@ final readonly class CollectorActionController
         try {
             $selected = $editor->findSelection($ids);
         } catch (\Throwable) {
-            return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);
+            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
         }
         if (count($selected) !== count($ids)) {
             return self::message('One or more selected Data Collectors no longer exist.', 404, $translator);
@@ -92,7 +93,7 @@ final readonly class CollectorActionController
                     $editor->apply($actor->id, $operation, $ids, $revisions);
                     return new RedirectResponse($urls->generate('admin_collectors'), 303, self::HEADERS);
                 } catch (CollectorAccessDenied $error) {
-                    return self::message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+                    return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
                 } catch (\InvalidArgumentException $error) {
                     $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'no longer exist') ? 404 : 422);
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));

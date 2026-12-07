@@ -2342,9 +2342,9 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'de8c463f0d86b9513973471ad2bacfa963639e1861451d0e9f53b1eb790ac3a7',
+    'config/packages/framework.yaml' => '8d544b13a18ac60d1bdd8458000e0e19df859db449052a6b33e7366947a23290',
     'config/packages/security.yaml' => 'de6bcda8a99c6c8e5541db70b46dc328170b3e7dfe9105804f009ec85fc57a20',
-    'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
+    'config/routes.yaml' => '3ba89e411bf1997ae4d299fb560b5f79d3c67182fe8457474a2e791ba3addf62',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
@@ -2839,6 +2839,44 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
     ],
+    // The collector editor, bulk actions and legacy URLs use the reviewed
+    // Data Collector realm check; these keys precede the list page's prefix.
+    '/data-collection/collectors/actions' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+        ],
+    ],
+    '/data-collection/collectors/legacy' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+        ],
+    ],
+    '/data-collection/collectors/timezones' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+        ],
+    ],
+    '/data-collection/collectors/{id}' => [
+        'label' => 'Data Collector',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Collection\\Application\\Port\\CollectorAccess',
+        'adapter' => 'Kadupul\\Collection\\Infrastructure\\Persistence\\DbalCollectorAccess',
+        'sources' => [
+            'src/Collection/Infrastructure/Persistence/DbalCollectorAccess.php' => '6868664188f2119580c38583e37f24c06dcd90beffbb9fb9d7ec4c619d2cc296',
+        ],
+    ],
     '/data-collection/collectors' => [
         'label' => 'administration list',
         'realm' => 3,
@@ -3156,6 +3194,26 @@ const REVIEWED_FEATURE_ACCESS = [
     ],
     // The receiver editor delegates to the reviewed Utilities realm check; these
     // keys precede the list page's prefix, which uses AdministrationListAccess.
+    '/utilities/notification-receivers/actions' => [
+        'label' => 'notification receiver',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\NotificationReceiverAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalNotificationReceiverAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalNotificationReceiverAccess.php' => '5b2013e9eefbb9159906dcf43a9030dafa674da6ea964f9d9b65365ee4214ee3',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
+    '/utilities/notification-receivers/legacy' => [
+        'label' => 'notification receiver',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Platform\\Application\\Port\\NotificationReceiverAccess',
+        'adapter' => 'Kadupul\\Platform\\Infrastructure\\Persistence\\DbalNotificationReceiverAccess',
+        'sources' => [
+            'src/Platform/Infrastructure/Persistence/DbalNotificationReceiverAccess.php' => '5b2013e9eefbb9159906dcf43a9030dafa674da6ea964f9d9b65365ee4214ee3',
+            'src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php' => '6f0222557edd0c1b2f307aae6c309b7129e88c0bb0909a15999d27cdd3ebba89',
+        ],
+    ],
     '/utilities/notification-receivers/new' => [
         'label' => 'notification receiver',
         'realm' => 15,
