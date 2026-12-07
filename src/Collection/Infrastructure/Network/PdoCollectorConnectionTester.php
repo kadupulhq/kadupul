@@ -29,6 +29,10 @@ final readonly class PdoCollectorConnectionTester implements CollectorConnection
 
     public function connects(array $settings, #[\SensitiveParameter] string $password): bool
     {
+        // pdo_mysql reads localhost as its local socket; a remote collector's database is never local.
+        if (strcasecmp($settings['dbhost'], 'localhost') === 0) {
+            return false;
+        }
         $options = [\PDO::ATTR_TIMEOUT => 2, \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION];
         if ($settings['dbssl']) {
             if ($settings['dbsslca'] !== '' && is_file($settings['dbsslca'])) {
