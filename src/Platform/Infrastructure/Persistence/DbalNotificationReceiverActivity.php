@@ -66,7 +66,7 @@ final readonly class DbalNotificationReceiverActivity implements NotificationRec
             $query->andWhere('mib = :mib')->setParameter('mib', $filters['mib']);
         }
         if ($filters['filter'] !== '') {
-            $query->andWhere('(oid LIKE :search OR name LIKE :search OR mib LIKE :search)')->setParameter('search', self::like($filters['filter']));
+            $query->andWhere("(oid LIKE :search ESCAPE '!' OR name LIKE :search ESCAPE '!' OR mib LIKE :search ESCAPE '!')")->setParameter('search', self::like($filters['filter']));
         }
         $total = self::int((clone $query)->select('COUNT(*)')->fetchOne());
         $rows = $this->page($query->select('oid', 'name', 'mib', 'kind', '`max-access` AS max_access', 'description')->orderBy('oid'), $filters)->fetchAllAssociative();
@@ -124,7 +124,7 @@ final readonly class DbalNotificationReceiverActivity implements NotificationRec
             $query->andWhere('snl.severity = :severity')->setParameter('severity', $filters['severity']);
         }
         if ($filters['filter'] !== '') {
-            $query->andWhere('snl.varbinds LIKE :search')->setParameter('search', self::like($filters['filter']));
+            $query->andWhere("snl.varbinds LIKE :search ESCAPE '!'")->setParameter('search', self::like($filters['filter']));
         }
         $total = self::int((clone $query)->select('COUNT(*)')->fetchOne());
         $rows = $this->page($query->select('snl.id', 'snl.time', 'snl.severity', 'snl.notification', 'snl.varbinds', 'sc.description')
@@ -167,10 +167,10 @@ final readonly class DbalNotificationReceiverActivity implements NotificationRec
         }
     }
 
-    /** A search for the text as typed: LIKE wildcards in it match only themselves. */
+    /** A search for the text as typed: LIKE wildcards in it match only themselves. '!' escapes them on MySQL and SQLite alike. */
     private static function like(string $value): string
     {
-        return '%' . addcslashes($value, '%_\\') . '%';
+        return '%' . strtr($value, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
     }
 
     private static function int(mixed $value): int

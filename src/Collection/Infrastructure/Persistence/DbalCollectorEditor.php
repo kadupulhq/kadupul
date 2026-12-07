@@ -107,12 +107,12 @@ final readonly class DbalCollectorEditor implements CollectorEditor
             }
             $reasons = [];
             $host = (string) $change->settings['hostname'];
-            if ($this->usedElsewhere($id, 'hostname', $host, $hostname)) {
+            if ($this->usedElsewhere($id, 'hostname', $hostname)) {
                 $reasons[] = ['You have already used this hostname \'%hostname%\'. Please enter a non-duplicate hostname.', ['%hostname%' => $host]];
             }
             if ($databaseHost !== null) {
                 $dbhost = (string) $change->settings['dbhost'];
-                if ($this->usedElsewhere($id, 'dbhost', $dbhost, $databaseHost)) {
+                if ($this->usedElsewhere($id, 'dbhost', $databaseHost)) {
                     $reasons[] = ['You have already used this database hostname \'%hostname%\'. Please enter a non-duplicate database hostname.', ['%hostname%' => $dbhost]];
                 }
                 if ($dbhost === 'localhost') {
@@ -196,7 +196,7 @@ final readonly class DbalCollectorEditor implements CollectorEditor
      * one of the addresses, or one of the names or its first label. Every
      * value is bound.
      */
-    private function usedElsewhere(int $id, string $column, string $host, CollectorAddresses $candidates): bool
+    private function usedElsewhere(int $id, string $column, CollectorAddresses $candidates): bool
     {
         if ($candidates->addresses === [] && $candidates->hostnames === []) {
             return false;
@@ -220,7 +220,8 @@ final readonly class DbalCollectorEditor implements CollectorEditor
     /** poller_host_duplicate(): another collector's database host starting with this one. */
     private function databaseHostPrefixUsed(int $id, string $host): bool
     {
-        return self::int($this->database->fetchOne("SELECT COUNT(*) FROM poller WHERE dbhost LIKE ? ESCAPE '\\\\' AND id != ?", [addcslashes($host, '%_\\') . '%', $id])) > 0;
+        // '!' escapes the LIKE wildcards: a backslash literal means different things to MySQL and SQLite.
+        return self::int($this->database->fetchOne("SELECT COUNT(*) FROM poller WHERE dbhost LIKE ? ESCAPE '!' AND id != ?", [strtr($host, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%', $id])) > 0;
     }
 
     private function lock(): string
