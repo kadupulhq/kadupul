@@ -212,6 +212,25 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]));
     }
 
+    /**
+     * A native page stores the permission key it saw. Once an administrator
+     * changes the account, auth.php prints a reload marker and exits unless the
+     * caller refreshes the cached grants in place; a worker cannot reload.
+     */
+    public function testWorkersRefreshPermissionsAnAdministratorChanged(): void
+    {
+        $this->database->exec('UPDATE user_auth SET reset_perms = 2 WHERE id = 42');
+        $stale = ['sess_user_perms_key' => 1, 'sess_user_realms' => [22 => 22, 21 => 21]];
+        $events = $this->worker('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+        self::assertCount(14, $events['events']);
+        // The refreshed grants decide: the stale cached realm 21 does not admit the admin page.
+        [$status, $output] = $this->run_('admin', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
+        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
+        [$status, $output] = $this->run_('user', self::OWNER, ['operation' => 'events', 'reports' => [1]], $stale);
+        self::assertSame([1, '{"status":"failed"}'], [$status, $output]);
+    }
+
     public function testTheHandoffRefusesAnActorWithoutTheRealmOrSession(): void
     {
         $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 22');
@@ -224,11 +243,12 @@ final class ReportWorkerNativeTest extends TestCase
 
     /**
      * @param array<string, mixed> $command
+     * @param array<string, mixed> $session values a native page left in the session
      * @return array<string, mixed>
      */
-    private function worker(string $scope, int $actor, array $command): array
+    private function worker(string $scope, int $actor, array $command, array $session = []): array
     {
-        [$status, $output, $error] = $this->run_($scope, $actor, $command);
+        [$status, $output, $error] = $this->run_($scope, $actor, $command, $session);
         self::assertSame(0, $status, $error . $output);
         self::assertSame('', $error);
         $answer = json_decode($output, true, 32, JSON_THROW_ON_ERROR);
@@ -240,9 +260,10 @@ final class ReportWorkerNativeTest extends TestCase
 
     /**
      * @param array<string, mixed> $command
+     * @param array<string, mixed> $values values a native page left in the session
      * @return array{int, string, string}
      */
-    private function run_(string $scope, int $actor, array $command): array
+    private function run_(string $scope, int $actor, array $command, array $values = []): array
     {
         $environment = ['KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn, 'KADUPUL_REPORT_TEST_SCHEMA' => $this->schema, 'KADUPUL_REPORT_MAIL_SPOOL' => $this->directory . '/mail'];
         $seed = new Process(
@@ -253,6 +274,11 @@ final class ReportWorkerNativeTest extends TestCase
         );
         $seed->mustRun();
         $session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        if ($values !== []) {
+            $write = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', '-r', 'session_save_path($argv[1]); session_name("BrowserRealmDenialFixture"); session_id($argv[2]); session_start();'
+                . ' $_SESSION = json_decode($argv[3], true) + $_SESSION; session_write_close();', $this->directory . '/sessions', $session, json_encode($values, JSON_THROW_ON_ERROR)]);
+            $write->mustRun();
+        }
         $page = $scope === 'admin' ? 'reports_admin.php' : 'reports_user.php';
         $packet = ['actor' => $actor, 'credential' => $this->credential, 'session_id' => $session, 'session_path' => $this->directory . '/sessions',
             'page_path' => '/fixture/' . $page, 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],

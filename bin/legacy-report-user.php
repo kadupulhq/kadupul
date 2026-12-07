@@ -13,6 +13,10 @@ if (PHP_SAPI !== 'cli') {
 }
 
 // include/auth.php admits reports_user.php as realm 22, then every report is rechecked.
+// After an administrator changes the account, include/auth.php would print a
+// reload marker and exit; a worker cannot reload, so refresh the cached grants
+// in place, as the console home worker does. The realm check then reads them anew.
+define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'reports_user.php',
     'path' => 'page_path',
