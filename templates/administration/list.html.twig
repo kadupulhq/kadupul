@@ -17,6 +17,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
     'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
     'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
+    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')},
     'trees': {create: 'graph_tree_create', edit: 'graph_tree_edit', action: 'graph_tree_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\TreeStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 {# The order arrows move a tree past its neighbour in display order, so they show only while the list is in that order. #}
@@ -205,6 +206,17 @@ SPDX-License-Identifier: GPL-2.0-or-later
 <form method="post" action="{{ path('graph_tree_sort', {direction: 'desc'}) }}">
     <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
     <button type="submit">{{ 'Sort Trees Descending'|trans({}, 'tree') }}</button>
+</form>
+{% elseif screen.value == 'networks' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'discover'}) }}">{{ 'Discover selected now'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'cancel'}) }}">{{ 'Cancel discovery of selected'|trans({}, 'automation') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
