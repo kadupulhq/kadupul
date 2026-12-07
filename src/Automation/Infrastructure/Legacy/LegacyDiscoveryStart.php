@@ -87,7 +87,8 @@ final readonly class LegacyDiscoveryStart
         if (($network['enabled'] ?? null) !== 'on') {
             return LegacyDiscoveryLauncher::DISABLED;
         }
-        if ((int) ($this->processes)($id) > 0) {
+        $processes = ($this->processes)($id);
+        if (is_numeric($processes) && (int) $processes > 0) {
             return LegacyDiscoveryLauncher::RUNNING;
         }
         $poller = is_numeric($network['poller_id'] ?? null) ? (int) $network['poller_id'] : 0;
