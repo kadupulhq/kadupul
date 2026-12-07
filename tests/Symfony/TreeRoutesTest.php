@@ -156,7 +156,10 @@ final class TreeRoutesTest extends TestCase
         $this->failure = new TreeAccessDenied(false);
         self::assertSame(403, $this->post('/graphing/trees/2/lock', ['graph_tree_lock' => ['_token' => 'csrf-token']])->getStatusCode());
         self::assertSame(403, $this->post('/graphing/trees/actions/publish?ids[]=2', ['graph_tree_action' => self::action([2])])->getStatusCode());
+        self::assertSame(403, $this->post('/graphing/trees/2/edit', ['graph_tree' => self::FIELDS])->getStatusCode());
+        self::assertSame(403, $this->post('/graphing/trees/2/move/up', ['graph_tree_order' => ['_token' => 'csrf-token', 'sequence' => '2']])->getStatusCode());
         self::assertSame([], $this->writes);
+        self::assertSame([], $this->resorted, 'a refused save sorts nothing');
     }
 
     public function testTheEditorShowsTheLockStateAndEscapesStoredText(): void
@@ -302,6 +305,7 @@ final class TreeRoutesTest extends TestCase
             'another selection' => ['selection' => '[2,3]'] + self::action([2]),
             'missing token' => array_diff_key(self::action([2]), ['_token' => true]),
             'malformed revisions' => ['revisions' => '{'] + self::action([2]),
+            'a revision that is not text' => ['revisions' => '{"2":2}'] + self::action([2]),
             'extra field' => ['extra' => '1'] + self::action([2]),
         ] as $name => $fields) {
             self::assertSame(422, $this->post('/graphing/trees/actions/publish?ids[]=2', ['graph_tree_action' => $fields])->getStatusCode(), $name);

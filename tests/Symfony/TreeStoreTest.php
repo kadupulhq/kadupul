@@ -17,6 +17,7 @@ use Kadupul\Graphing\Domain\Tree\TreeBulkOperation;
 use Kadupul\Graphing\Domain\Tree\TreeRevision;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalTreeAccess;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalTreeStore;
+use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
@@ -171,6 +172,8 @@ final class TreeStoreTest extends TestCase
         $this->database->executeStatement('UPDATE graph_tree SET user_id = 0 WHERE id = 3');
         self::assertFalse($this->store->canManage(self::OWNER, $this->store->find(3) ?? self::fail()));
         self::assertTrue($this->store->canManage(self::ADMIN, $this->store->find(3) ?? self::fail()));
+        // No account ID owns it either: without a signed-in account the ownerless tree must not count as owned.
+        self::assertFalse($this->store->canManage(0, $this->store->find(3) ?? self::fail()));
         $this->expectDenied(fn() => $this->store->apply(self::OWNER, TreeBulkOperation::Unlock, [3], [3 => (string) $this->store->find(3)?->revision]));
         self::assertSame(1, (int) $this->database->fetchOne('SELECT locked FROM graph_tree WHERE id = 3'));
         // A tree the account's tree permissions exclude is refused for every write, owner or not.
@@ -254,6 +257,83 @@ final class TreeStoreTest extends TestCase
         self::assertSame(2, $this->database->fetchOne("SELECT COUNT(*) FROM settings WHERE name IN ('time_last_change_tree', 'time_last_change_branch')"));
     }
 
+    public function testAWriteTheDatabaseDidNotConfirmIsRolledBack(): void
+    {
+        // SQLite's RAISE(IGNORE) skips the row and reports it unchanged, as a write lost to a concurrent session would be.
+        $trees = $this->database->fetchAllAssociative('SELECT * FROM graph_tree ORDER BY id');
+        $items = $this->database->fetchAllAssociative('SELECT * FROM graph_tree_items ORDER BY id');
+        $this->database->executeStatement('CREATE TRIGGER skip_insert BEFORE INSERT ON graph_tree BEGIN SELECT RAISE(IGNORE); END');
+        // The last insert on this connection was a tree item, so the driver still reports its ID.
+        self::assertSame('3', (string) $this->database->lastInsertId());
+        self::assertSame('Tree creation was not confirmed.', self::failure(fn() => $this->store->save(self::OWNER, null, 'Routers', 2, false, null)));
+        $this->database->executeStatement('CREATE TRIGGER skip_delete BEFORE DELETE ON graph_tree WHEN OLD.id = 3 BEGIN SELECT RAISE(IGNORE); END');
+        $revisions = array_map(static fn($tree): string => $tree->revision, $this->store->findMany([2, 3]));
+        self::assertSame('Tree delete was not confirmed.', self::failure(fn() => $this->store->apply(self::OWNER, TreeBulkOperation::Delete, [2, 3], [2 => $revisions[2], 3 => $revisions[3]])));
+        // Tree 2 and its items were deleted before tree 3's delete was lost; the rollback restores them.
+        self::assertSame($trees, $this->database->fetchAllAssociative('SELECT * FROM graph_tree ORDER BY id'));
+        self::assertSame($items, $this->database->fetchAllAssociative('SELECT * FROM graph_tree_items ORDER BY id'));
+        self::assertSame(0, $this->database->fetchOne('SELECT COUNT(*) FROM settings'));
+        self::assertFalse($this->database->isTransactionActive());
+    }
+
+    public function testTreeAccessChecksTheSessionAndTheTreesRealmBeforeReadingAndAgainInsideAWrite(): void
+    {
+        foreach ([
+            "CREATE TABLE user_auth_x (id INTEGER PRIMARY KEY, username TEXT NOT NULL DEFAULT '', enabled TEXT DEFAULT 'on', locked TEXT DEFAULT '', must_change_password TEXT DEFAULT '')",
+            'CREATE TABLE user_auth_group (id INTEGER PRIMARY KEY, enabled TEXT)',
+            'CREATE TABLE user_auth_group_members (group_id INT, user_id INT)',
+            'CREATE TABLE user_auth_group_realm (group_id INT, realm_id INT)',
+        ] as $statement) {
+            $this->database->executeStatement($statement);
+        }
+        $this->database->executeStatement('DROP TABLE user_auth');
+        $this->database->executeStatement('ALTER TABLE user_auth_x RENAME TO user_auth');
+        // Account 7 holds the console (8) and Trees (4) realms; account 9 only Trees.
+        $this->database->executeStatement("INSERT INTO user_auth (id, username) VALUES (7, 'owner'), (9, 'other')");
+        $this->database->executeStatement('INSERT INTO user_auth_realm VALUES (8, 7)');
+        $signedIn = null;
+        $console = $this->createMock(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturnCallback(static function () use (&$signedIn): ?Actor {
+            return $signedIn;
+        });
+        $access = new DbalTreeAccess($console, $this->database);
+        $denied = static function (\Closure $check): ?bool {
+            try {
+                $check();
+            } catch (TreeAccessDenied $error) {
+                return $error->unauthenticated;
+            }
+            return null;
+        };
+
+        self::assertTrue($denied(fn() => $access->authorize()), 'no session is unauthenticated');
+        $signedIn = new Actor(9, 'other');
+        $this->database->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 9');
+        self::assertFalse($denied(fn() => $access->authorize()), 'a session without the Trees realm is refused');
+        $this->database->executeStatement('INSERT INTO user_auth_realm VALUES (4, 9)');
+        self::assertSame($signedIn, $access->authorize());
+
+        // A write rechecks inside its transaction: the same session, still signed in, with the console realm too.
+        try {
+            $access->assertCurrent(9);
+            self::fail('A write check ran outside a transaction.');
+        } catch (\LogicException) {
+        }
+        $this->database->beginTransaction();
+        try {
+            self::assertFalse($denied(fn() => $access->assertCurrent(9)), 'the Trees realm alone does not allow a write');
+            $signedIn = new Actor(7, 'owner');
+            self::assertNull($denied(fn() => $access->assertCurrent(7)));
+            // Account 9 may write trees too, but the form was opened by another session.
+            $this->database->executeStatement('INSERT INTO user_auth_realm VALUES (8, 9)');
+            self::assertFalse($denied(fn() => $access->assertCurrent(9)), 'a form opened by another account is refused');
+            $signedIn = null;
+            self::assertTrue($denied(fn() => $access->assertCurrent(7)), 'a session that ended is unauthenticated');
+        } finally {
+            $this->database->rollBack();
+        }
+    }
+
     public function testMovingSwapsNeighboursAndRefusesAStaleOrEdgePosition(): void
     {
         $this->store->move(self::OWNER, 3, -1, 3);
@@ -332,6 +412,20 @@ final class TreeStoreTest extends TestCase
     private function order(): array
     {
         return array_map('intval', $this->database->fetchFirstColumn('SELECT id FROM graph_tree ORDER BY sequence, id'));
+    }
+
+    /** The message of the runtime failure a write reports; a write that succeeds fails the test. */
+    private static function failure(\Closure $write): string
+    {
+        try {
+            $write();
+        } catch (\RuntimeException $error) {
+            if (!$error instanceof \PHPUnit\Framework\Exception) {
+                return $error->getMessage();
+            }
+            throw $error;
+        }
+        self::fail('An unconfirmed write was reported as done.');
     }
 
     private function expectDenied(\Closure $write): void

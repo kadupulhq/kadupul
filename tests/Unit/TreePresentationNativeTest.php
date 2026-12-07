@@ -44,6 +44,7 @@ test('tree presentation retains persisted ordering selections and edit controls'
             libxml_use_internal_errors($prior);
         }
         $xpath = new \DOMXPath($document);
+        expect($result['status'])->toBe($expected['status'] ?? 200);
         if (isset($expected['response'])) {
             expect($result['html'])->toBe($expected['response']);
         } elseif (isset($expected['confirm'])) {
@@ -71,7 +72,8 @@ test('tree presentation retains persisted ordering selections and edit controls'
         foreach ($expected['attributes'] ?? [] as $selector => $count) expect($xpath->query($selector)->length)->toBe($count);
         foreach ($expected['text'] ?? [] as $text) expect($document->textContent)->toContain($text);
         expect(count($result['tree_queries']))->toBeLessThanOrEqual(15);
-        if (isset($expected['id']) && $expected['id'] > 0) {
+        // The item editor page and the device search count devices through the shared row cache.
+        if ((isset($expected['id']) && $expected['id'] > 0) || isset($expected['device_total'])) {
             expect($result['row_cache'])->toHaveCount(1);
             $cache = $result['row_cache'][0];
             expect((int) $cache['user_id'])->toBe(1)->and($cache['class'])->toBe('device');
@@ -128,5 +130,38 @@ test('tree presentation retains persisted ordering selections and edit controls'
         $lookup['graph_tree_items'][0]['sort_children_type'] = $value;
         $cases['actual branch sort lookup ' . $type] = [['request' => ['action' => 'get_branch_sort', 'nodeid' => 'tbranch:21'], 'rows' => $lookup], ['response' => $type]];
     }
+    $cases['missing host grouping lookup'][1]['status'] = 403;
+    // Forms and links for what moved to Symfony expire without writing; the list and a new tree redirect there.
+    foreach (['actions', 'lock', 'unlock', 'sortasc', 'tree_up', 'ajax_dnd'] as $action) {
+        $cases['moved ' . $action . ' request'] = [['request' => ['action' => $action, 'id' => 7], 'post' => [], 'rows' => $rows],
+            ['status' => 409, 'response' => 'This Tree form has expired. Open the tree again and use its current form.']];
+    }
+    $cases['new tree editor'] = [['request' => ['action' => 'edit'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['deleted tree editor'] = [['request' => ['action' => 'edit', 'id' => 99], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['tree list bookmark'] = [['request' => ['filter' => 'alpha', 'rows' => '50', 'page' => '2'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['cleared tree list bookmark'] = [['request' => ['clear' => 'true', 'filter' => 'alpha'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    // The item editor's own requests check the tree they name.
+    $roots = $branches;
+    foreach ($roots['graph_tree_items'] as &$item) $item += ['parent' => 0, 'position' => 1];
+    unset($item);
+    $cases['item request in a permitted tree'] = [['request' => ['action' => 'get_node', 'tree_id' => 7, 'id' => '#'], 'rows' => $roots],
+        ['response' => "\t\t\t<ul>\n\t\t\t\t<li class='jstree-closed' id='tbranch:21'>Branch &amp; alpha</li>\n\t\t\t</ul>\n"]];
+    $cases['item request without a tree'] = [['request' => ['action' => 'rename_node', 'tree_id' => 0, 'id' => 'tbranch:21', 'text' => 'x'], 'post' => [], 'rows' => $branches], ['status' => 403, 'response' => 'Permission Denied']];
+    $cases['sort request naming no branch'] = [['request' => ['action' => 'get_branch_sort', 'nodeid' => 'thost:5'], 'rows' => $branches], ['status' => 403, 'response' => 'Permission Denied']];
+    // The item editor's search boxes: a site limits both name matches, and the ID lists select only what they name.
+    $inventory = $rows + ['sites' => [['id' => 1, 'name' => 'North'], ['id' => 2, 'name' => 'South']],
+        'host' => [['id' => 31, 'site_id' => 1, 'hostname' => 'a.example', 'description' => 'core-a'],
+            ['id' => 32, 'site_id' => 2, 'hostname' => 'core-b.example', 'description' => 'edge'],
+            ['id' => 33, 'site_id' => 1, 'hostname' => 'c.example', 'description' => 'access']],
+        'graph_local' => [['id' => 41, 'host_id' => 31], ['id' => 42, 'host_id' => 32], ['id' => 43, 'host_id' => 33]],
+        'graph_templates_graph' => [['id' => 51, 'local_graph_id' => 41, 'title_cache' => 'Traffic core-a'],
+            ['id' => 52, 'local_graph_id' => 42, 'title_cache' => 'Traffic edge'], ['id' => 53, 'local_graph_id' => 43, 'title_cache' => 'Traffic access']]];
+    $settings = ['autocomplete_rows' => '30'];
+    $cases['device search within a site'] = [['request' => ['action' => 'hosts', 'filter' => 'core', 'site_id' => '1'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='thost:31' data-jstree='{ \"type\" : \"device\"}'>core-a (a.example)</li></ul>\n", 'device_total' => 1]];
+    $cases['graph search within a site'] = [['request' => ['action' => 'graphs', 'site_id' => '1'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='tgraph:43' data-jstree='{ \"type\": \"graph\" }'>Traffic access</li></ul><ul><li id='tgraph:41' data-jstree='{ \"type\": \"graph\" }'>Traffic core-a</li></ul>"]];
+    $cases['graph search for devices'] = [['request' => ['action' => 'graphs', 'host_id' => '32,33'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='tgraph:43' data-jstree='{ \"type\": \"graph\" }'>Traffic access</li></ul><ul><li id='tgraph:42' data-jstree='{ \"type\": \"graph\" }'>Traffic edge</li></ul>"]];
     return $cases;
 });

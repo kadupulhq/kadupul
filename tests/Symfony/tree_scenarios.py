@@ -56,6 +56,14 @@ def verify_trees(harness, session, user_id, check):
             check(fetch(path, client=anonymous)[0] == 401, 'tree anonymous refusal: ' + path)
         check(fetch(BASE + '/1/lock', {'graph_tree_lock[_token]': 'x'}, client=anonymous)[0] == 401, 'tree anonymous lock refused')
 
+        # Old tree.php links reach Symfony: the list keeps a bookmark's filters unless it clears them, and a new tree opens the new form.
+        for legacy, expected in (('/tree.php?filter=alpha&rows=50&page=2&header=false', BASE + '?filter=alpha&rows=50&page=2'),
+                                 ('/tree.php?clear=true&filter=alpha', BASE), ('/tree.php?action=edit', BASE + '/new')):
+            status, body, url = fetch(legacy)
+            moved = urlsplit(url)
+            check(status == 200 and moved.path + ('?' + moved.query if moved.query else '') == expected,
+                  'legacy tree link forwards to Symfony: ' + legacy + ('' if status == 200 else failure(status, url, body)) + ' -> ' + url)
+
         # An untouched creation form is a validation error, not a tree.
         before = scalar('SELECT COUNT(*) FROM graph_tree')
         fields = form(BASE + '/new', 'graph_tree')

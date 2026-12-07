@@ -95,7 +95,7 @@ final readonly class DbalTreeStore implements TreeStore
                 $last = $this->database->fetchOne('SELECT MAX(sequence) FROM graph_tree' . $this->forUpdate());
                 // A new tree is not published until someone publishes it, as the legacy form saved it. The column is
                 // char(2): legacy wrote 'off', which only a non-strict session truncated; readers test for 'on'.
-                $this->database->insert('graph_tree', [
+                $inserted = $this->database->insert('graph_tree', [
                     'name' => $name,
                     'sort_type' => $sorting->value,
                     'enabled' => '',
@@ -105,8 +105,9 @@ final readonly class DbalTreeStore implements TreeStore
                     'modified_by' => $actorId,
                     'last_modified' => $now,
                 ]);
+                // A driver can report a stale ID for an insert that wrote nothing, so the row count must confirm it too.
                 $created = (int) $this->database->lastInsertId();
-                if ($created < 1) {
+                if ((int) $inserted !== 1 || $created < 1) {
                     throw new \RuntimeException('Tree creation was not confirmed.');
                 }
                 $this->touch(['time_last_change_tree']);
