@@ -46,7 +46,7 @@ function symfony_integration_required_paths(string $handler, array $legacyCaller
         'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php',
         'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php',
         ($handler === 'database' ? 'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' : 'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php'),
-        'about.php', 'src/Platform/Infrastructure/Symfony/Controller/AboutController.php',
+        'about.php', 'csp_report.php', 'src/Platform/Infrastructure/Symfony/Controller/AboutController.php',
         'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php',
         'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php',
         'src/IdentityAccess/Application/Port/LocalCredentials.php',

@@ -179,6 +179,49 @@ final class CspReportRouteTest extends TestCase
         self::assertLessThan(400, $counters->sweeps);
     }
 
+    public function testAFailedCounterSweepStillGetsTheUniformReply(): void
+    {
+        $counters = new class implements PruneableInterface {
+            public int $attempts = 0;
+
+            public function prune(): bool
+            {
+                ++$this->attempts;
+                throw new \RuntimeException('the counter directory is read-only');
+            }
+        };
+        $limiter = self::createStub(RateLimiterFactoryInterface::class);
+        $limiter->method('create')->willThrowException(new \RuntimeException('not needed'));
+        $request = Request::create('/csp-report', 'POST', server: ['CONTENT_TYPE' => 'application/csp-report', 'REMOTE_ADDR' => self::address()], content: self::REPORT);
+        $controller = new CspReportController();
+        // One report in twenty sweeps; 400 reports miss every sweep with probability 0.95^400.
+        for ($i = 0; $i < 400; $i++) {
+            $response = $controller($request, new ErrorLogCspViolationLog(), $limiter, $counters);
+            self::assertSame(204, $response->getStatusCode());
+            self::assertSame('', $response->getContent());
+        }
+        self::assertGreaterThan(0, $counters->attempts);
+    }
+
+    public function testTheShippedEntryPointForwardsToTheRoute(): void
+    {
+        $previous = [$_SERVER, $_GET, $_POST];
+        $_SERVER = array_replace($_SERVER, ['REQUEST_METHOD' => 'GET', 'REQUEST_URI' => '/csp_report.php', 'SCRIPT_NAME' => '/csp_report.php', 'SCRIPT_FILENAME' => dirname(__DIR__, 3) . '/csp_report.php', 'APP_ENV' => 'test', 'APP_DEBUG' => '0']);
+        $_GET = [];
+        $_POST = [];
+        ob_start();
+        try {
+            include dirname(__DIR__, 3) . '/csp_report.php';
+            $body = ob_get_clean();
+        } finally {
+            [$_SERVER, $_GET, $_POST] = $previous;
+        }
+
+        self::assertSame('', $body);
+        self::assertSame(405, http_response_code());
+        http_response_code(200);
+    }
+
     public function testCookiesDoNotMakeTheLocaleSubscriberReadTheDatabase(): void
     {
         $database = $this->createMock(DatabaseConnection::class);
