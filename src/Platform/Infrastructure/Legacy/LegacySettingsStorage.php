@@ -241,7 +241,7 @@ final readonly class LegacySettingsStorage
         // The helper counts every call, retried or not, and clears
         // db_affected_rows() before it runs the statement.
         $GLOBALS['database_total_queries'] = ($GLOBALS['database_total_queries'] ?? 0) + 1;
-        $GLOBALS['affected_rows'][spl_object_hash($pdo)] = 0;
+        $GLOBALS['affected_rows'][spl_object_id($pdo)] = 0;
 
         return $loud ? new LegacyDatabaseCall() : new LegacyDatabaseCall(static function (): void {});
     }
@@ -253,6 +253,6 @@ final readonly class LegacySettingsStorage
      */
     private static function selected(\PDO $pdo, int $rows): void
     {
-        $GLOBALS['affected_rows'][spl_object_hash($pdo)] = $rows;
+        $GLOBALS['affected_rows'][spl_object_id($pdo)] = $rows;
     }
 }
