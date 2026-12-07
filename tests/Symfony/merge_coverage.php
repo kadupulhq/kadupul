@@ -80,7 +80,7 @@ function symfony_integration_required_paths(string $handler, array $legacyCaller
         'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php',
         'vdef.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
-        'automation_graph_rules.php', 'automation_networks.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
+        'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefActionController.php',
