@@ -247,11 +247,12 @@ jobs:
           python() { mise exec python@3.12.12 -- python "$@"; }
           ratchet tests/security/check_sql_baseline.py python \
             --parameters "$RUNNER_TEMP/phpstan-parameters.json" --php "$PHP"
+          ratchet tests/security/raw_output_inventory.py python --check
 
       - name: Check the guardrail checkers
         run: |
           set -euo pipefail
-          for test in test_check_sql_baseline; do
+          for test in test_check_sql_baseline test_raw_output_inventory; do
             mise exec python@3.12.12 -- python "tests/security/$test.py"
           done
 
