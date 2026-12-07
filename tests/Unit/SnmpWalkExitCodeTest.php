@@ -23,6 +23,7 @@ function walk(string $output, int $exit, string $version = '2', string $authProt
         require $root . '/include/global_constants.php';
         require $root . '/tests/Helpers/PhpSource.php';
         $source = file_get_contents($root . '/lib/functions.php');
+        require_once $root . '/src/Platform/Contract/NetworkAddress.php';
         foreach (array('cacti_format_ipv6_colon', 'cacti_escapeshellarg', 'cacti_sizeof', 'is_hex_string', 'is_ipaddress', 'is_mac_address') as $function) {
             eval(test_php_function_source($source, $function)); // nosemgrep: php.lang.security.eval-use.eval-use
         }

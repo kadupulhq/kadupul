@@ -41,6 +41,7 @@
       <file>Unit/Security/ImportPreviewOutputTest.php</file>
       <file>Unit/Security/ImportDataSourceItemValidationTest.php</file>
       <file>Unit/Security/FormOutputEncodingTest.php</file>
+      <file>Unit/Security/IpAddressZoneTest.php</file>
       <file>Unit/Security/GraphsNewFilterInputTest.php</file>
       <file>Unit/Security/ImportPreviewDifferenceNamesTest.php</file>
       <file>Unit/Security/TitleAndExportOutputTest.php</file>
@@ -204,6 +205,7 @@
       <file>Unit/Security/Misc/RemoteCollectorAddressTest.php</file>
       <file>Unit/Security/Shell/DataInputQuotedPlaceholderTest.php</file>
       <file>Unit/Security/Shell/Win32CmdArgumentTest.php</file>
+      <file>Unit/Security/Shell/SnmpOptionTerminatorTest.php</file>
       <file>Unit/SanitizeUriPositionTest.php</file>
       <file>Unit/RedirectGraphActionTest.php</file>
       <file>Unit/PhpStatementSourceTest.php</file>

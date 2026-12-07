@@ -736,26 +736,17 @@ class Net_Ping
 
     public function is_ipaddress($ip_address = '')
     {
-        /* Strip IPv6 Scope ID (Zone Index) for validation, as
-           filter_var rejects valid link-local addresses like fe80::1%eth0 */
-        $clean_ip = $ip_address;
-        if (strpos($clean_ip, '%') !== false) {
-            $parts = explode('%', $clean_ip, 2);
-            $clean_ip = $parts[0];
-        }
-
-        /* check for ipv4/v6 */
-        if (function_exists('filter_var')) {
-            if (filter_var($clean_ip, FILTER_VALIDATE_IP) !== false) {
-                return true;
-            } else {
-                return false;
-            }
-        } elseif (@inet_pton($clean_ip) !== false) {
-            return true;
-        } else {
+        if (!is_scalar($ip_address) && $ip_address !== null) {
             return false;
         }
+
+        if (!class_exists(\Kadupul\Platform\Contract\NetworkAddress::class)) {
+            require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyComponentAutoloader.php';
+            \Kadupul\Platform\Infrastructure\Legacy\LegacyComponentAutoloader::register(dirname(__DIR__));
+        }
+
+        /* the address reaches the ping command and sockets whole */
+        return \Kadupul\Platform\Contract\NetworkAddress::tryIp((string) $ip_address) !== null;
     }
 
     public function strip_ip_address($ip_address)
