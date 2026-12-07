@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Reporting\Application\Port;
 
+use Kadupul\Reporting\Domain\ReportChanged;
 use Kadupul\Reporting\Domain\ReportOperation;
 
 /**
@@ -17,7 +18,7 @@ use Kadupul\Reporting\Domain\ReportOperation;
  */
 interface ReportStore
 {
-    /** @return array<string, mixed>|null the reports row */
+    /** @return array<string, mixed>|null the reports row, with its 'revision' */
     public function find(int $id): ?array;
 
     /**
@@ -35,17 +36,19 @@ interface ReportStore
     public function names(array $ids): array;
 
     /**
-     * Inserts a report owned by $ownerId, or updates $id keeping its owner.
+     * Inserts a report owned by $ownerId, or updates $id keeping its owner
+     * when it still has the revision the form was opened with.
      *
      * @param array<string, int|string> $fields reports columns
      * @throws \InvalidArgumentException when $id names no report
+     * @throws ReportChanged when $revision is no longer current
      */
-    public function save(?int $id, int $ownerId, array $fields): int;
+    public function save(?int $id, int $ownerId, array $fields, string $revision = ''): int;
 
     /** @return list<array<string, mixed>> the report's items in sequence order */
     public function items(int $reportId): array;
 
-    /** @return array<string, mixed>|null the item, only when it belongs to $reportId */
+    /** @return array<string, mixed>|null the item, with its 'revision', only when it belongs to $reportId */
     public function item(int $reportId, int $itemId): ?array;
 
     /**
@@ -54,8 +57,9 @@ interface ReportStore
      *
      * @param array<string, int|string> $fields reports_items columns
      * @throws \InvalidArgumentException when $itemId is not an item of $reportId
+     * @throws ReportChanged when the item's $revision is no longer current
      */
-    public function saveItem(int $reportId, ?int $itemId, array $fields): int;
+    public function saveItem(int $reportId, ?int $itemId, array $fields, string $revision = ''): int;
 
     /** Swaps the item with its neighbour; false when it is not an item of the report. */
     public function moveItem(int $reportId, int $itemId, bool $up): bool;

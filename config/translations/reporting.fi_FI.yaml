@@ -157,6 +157,7 @@
 "Take Ownership": "Ota omistajuus"
 "Text": "Teksti"
 "The form was not submitted. Reload before retrying.": "Lomaketta ei lähetetty. Lataa sivu uudelleen ennen uutta yritystä."
+"The report changed since you opened this form. Reload before saving.": "Raportti on muuttunut lomakkeen avaamisen jälkeen. Lataa uudelleen ennen tallentamista."
 "The send outcome is uncertain. Check the log before sending again.": "Lähetyksen lopputulos on epävarma. Tarkista loki ennen kuin lähetät uudelleen."
 "This Day": "Tämä päivä"
 "This Month": "Tämä kuukausi"

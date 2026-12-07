@@ -157,6 +157,7 @@
 "Take Ownership": "所有権を得る"
 "Text": "テキスト"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "このフォームを開いた後にレポートが変更されました。保存する前に再読み込みしてください。"
 "The send outcome is uncertain. Check the log before sending again.": "送信結果が不明です。再送信する前にログを確認してください。"
 "This Day": "日"
 "This Month": "今月"

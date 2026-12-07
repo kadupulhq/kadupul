@@ -12,10 +12,12 @@ namespace Kadupul\Reporting\Infrastructure\Symfony\Controller;
 use Kadupul\Reporting\Application\Command\SaveReportItem;
 use Kadupul\Reporting\Application\Port\ReportEngine;
 use Kadupul\Reporting\Application\Port\ReportStore;
+use Kadupul\Reporting\Domain\ReportChanged;
 use Kadupul\Reporting\Domain\ReportChoices;
 use Kadupul\Reporting\Domain\ReportScope;
 use Kadupul\Reporting\Infrastructure\Symfony\Form\ReportItemType;
 use Kadupul\Reporting\Infrastructure\Symfony\ReportGate;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -25,6 +27,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 /** A report's items: edit, move, remove, and the permission-filtered pickers. */
@@ -32,7 +35,7 @@ final readonly class ReportItemController
 {
     #[Route('/reports/{scope}/{id}/items/new', name: 'reporting_report_item_create', requirements: ['scope' => 'admin|user', 'id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
     #[Route('/reports/{scope}/{id}/items/{item}', name: 'reporting_report_item_edit', requirements: ['scope' => 'admin|user', 'id' => '[1-9][0-9]{0,9}', 'item' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function edit(ReportScope $scope, int $id, Request $request, ReportGate $gate, ReportStore $store, ReportEngine $engine, SaveReportItem $save, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, ?int $item = null): Response
+    public function edit(ReportScope $scope, int $id, Request $request, ReportGate $gate, ReportStore $store, ReportEngine $engine, SaveReportItem $save, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator, ?int $item = null): Response
     {
         $actor = $gate->admit($scope);
         if ($actor instanceof Response) {
@@ -54,17 +57,33 @@ final readonly class ReportItemController
             'site_id' => -1, 'host_template_id' => -1, 'host_id' => -1, 'graph_template_id' => -1, 'local_graph_id' => 0,
             // A new item starts with the report's default alignment and font size.
             'timespan' => 7, 'align' => isset(ReportChoices::ALIGNMENTS[self::int($report, 'alignment')]) ? self::int($report, 'alignment') : 1, 'item_text' => '',
-            'font_size' => in_array(self::int($report, 'font_size'), ReportChoices::FONT_SIZES, true) ? self::int($report, 'font_size') : 10,
+            'font_size' => in_array(self::int($report, 'font_size'), ReportChoices::FONT_SIZES, true) ? self::int($report, 'font_size') : 10, 'revision' => '',
         ] : self::initial($row);
         // A tree chosen on the page reloads it with that tree's branches.
         $query = $request->query->all();
-        $tree = is_string($query['tree_id'] ?? null) && preg_match('/\A[0-9]{1,10}\z/', $query['tree_id']) === 1 ? (int) $query['tree_id'] : $initial['tree_id'];
+        $chosenTree = null;
+        if (isset($query['tree_id'])) {
+            if (!is_string($query['tree_id']) || preg_match('/\A[0-9]{1,10}\z/', $query['tree_id']) !== 1) {
+                return $gate->refuse(400, 'Invalid report selection.');
+            }
+            $chosenTree = (int) $query['tree_id'];
+        }
+        $stored = $initial;
+        $tree = $chosenTree ?? $initial['tree_id'];
         try {
             $choices = $engine->itemChoices($scope, $actor->id, $tree, ['host_id' => $initial['host_id'], 'graph_template_id' => $initial['graph_template_id'], 'local_graph_id' => $initial['local_graph_id']]);
         } catch (\Throwable) {
             return $gate->refuse(502, 'Unable to load the report. Reload before retrying.');
         }
+        // Only a tree the actor may see can be chosen; the stored one stays selectable below.
+        if ($chosenTree !== null && $chosenTree !== $stored['tree_id'] && !isset($choices['trees'][$chosenTree])) {
+            return $gate->refuse(400, 'Invalid report selection.');
+        }
         $initial['tree_id'] = $choices['tree_id'];
+        $keepBranch = $initial['tree_id'] === $stored['tree_id'] && $stored['branch_id'] > 0;
+        if ($keepBranch && !isset($choices['branches'][$stored['branch_id']])) {
+            $choices['branches'][$stored['branch_id']] = '#' . $stored['branch_id'];
+        }
         if (!isset($choices['branches'][$initial['branch_id']])) {
             $initial['branch_id'] = 0;
         }
@@ -80,17 +99,41 @@ final readonly class ReportItemController
         }
         $form = $forms->create(ReportItemType::class, $initial, [
             'trees' => $choices['trees'], 'branches' => $choices['branches'], 'sites' => $choices['sites'], 'device_templates' => $choices['device_templates'],
-            'action' => $item === null ? $urls->generate('reporting_report_item_create', ['scope' => $scope->value, 'id' => $id]) : $urls->generate('reporting_report_item_edit', ['scope' => $scope->value, 'id' => $id, 'item' => $item]),
+            // The chosen tree travels with the form, so its branches are the ones validated.
+            'action' => $item === null
+                ? $urls->generate('reporting_report_item_create', ['scope' => $scope->value, 'id' => $id] + ($chosenTree === null ? [] : ['tree_id' => $chosenTree]))
+                : $urls->generate('reporting_report_item_edit', ['scope' => $scope->value, 'id' => $id, 'item' => $item] + ($chosenTree === null ? [] : ['tree_id' => $chosenTree])),
         ]);
         $form->handleRequest($request);
         if ($request->isMethod('POST') && !$form->isSubmitted()) {
             return $gate->refuse(400, 'The form was not submitted. Reload before retrying.');
         }
+        $data = null;
+        $rejected = [];
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var array{item_type: int, tree_id: int, branch_id: int, tree_cascade: bool, graph_name_regexp: string, site_id: int, host_template_id: int, host_id: int, graph_template_id: int, local_graph_id: int, timespan: int, item_text: string, align: int, font_size: int, revision: string} $data */
+            $data = $form->getData();
+            // Every new id must be one the actor could pick; an unchanged stored id is kept as legacy kept it.
+            $ids = [];
+            foreach (['tree_id', 'branch_id', 'site_id', 'host_template_id', 'host_id', 'graph_template_id', 'local_graph_id'] as $field) {
+                if ($data[$field] > 0 && ($row === null || $data[$field] !== $stored[$field])) {
+                    $ids[$field] = $data[$field];
+                }
+            }
             try {
-                /** @var array{item_type: int, tree_id: int, branch_id: int, tree_cascade: bool, graph_name_regexp: string, site_id: int, host_template_id: int, host_id: int, graph_template_id: int, local_graph_id: int, timespan: int, item_text: string, align: int, font_size: int} $data */
-                $data = $form->getData();
+                $rejected = $ids === [] ? [] : $engine->rejectedItemFields($scope, $actor->id, $ids);
+            } catch (\Throwable) {
+                return $gate->refuse(502, 'Unable to load the report. Reload before retrying.');
+            }
+            foreach ($rejected as $field) {
+                $form->get($field)->addError(new FormError($translator->trans('Access denied.', [], 'reporting')));
+            }
+        }
+        if ($data !== null && $rejected === []) {
+            try {
                 $saved = $save($id, $item, $data);
+            } catch (ReportChanged) {
+                return $gate->refuse(409, 'The report changed since you opened this form. Reload before saving.');
             } catch (\InvalidArgumentException) {
                 return $gate->refuse(404, 'Report item not found.');
             } catch (\Throwable) {
@@ -162,7 +205,7 @@ final readonly class ReportItemController
 
     /**
      * @param array<string, mixed> $row
-     * @return array{item_type: int, tree_id: int, branch_id: int, tree_cascade: bool, graph_name_regexp: string, site_id: int, host_template_id: int, host_id: int, graph_template_id: int, local_graph_id: int, timespan: int, item_text: string, align: int, font_size: int}
+     * @return array{item_type: int, tree_id: int, branch_id: int, tree_cascade: bool, graph_name_regexp: string, site_id: int, host_template_id: int, host_id: int, graph_template_id: int, local_graph_id: int, timespan: int, item_text: string, align: int, font_size: int, revision: string}
      */
     private static function initial(array $row): array
     {
@@ -179,6 +222,7 @@ final readonly class ReportItemController
             'item_text' => is_scalar($row['item_text'] ?? null) ? (string) $row['item_text'] : '',
             'align' => $choice('align', array_keys(ReportChoices::ALIGNMENTS), 1),
             'font_size' => $choice('font_size', ReportChoices::FONT_SIZES, 10),
+            'revision' => is_string($row['revision'] ?? null) ? $row['revision'] : '',
         ];
     }
 

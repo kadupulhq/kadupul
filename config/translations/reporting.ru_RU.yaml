@@ -157,6 +157,7 @@
 "Take Ownership": "Стать владельцем"
 "Text": "Текст"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "Отчет изменился после открытия этой формы. Перезагрузите страницу перед сохранением."
 "The send outcome is uncertain. Check the log before sending again.": "Результат отправки неизвестен. Проверьте журнал перед повторной отправкой."
 "This Day": "Этот день"
 "This Month": "Этот месяц"

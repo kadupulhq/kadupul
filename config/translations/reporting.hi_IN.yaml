@@ -157,6 +157,7 @@
 "Take Ownership": "स्वामित्व लेने"
 "Text": "टेक्स्ट"
 "The form was not submitted. Reload before retrying.": "फ़ॉर्म सबमिट नहीं हुआ था। पुनः प्रयास करने से पहले रीलोड करें।"
+"The report changed since you opened this form. Reload before saving.": "आपके यह फ़ॉर्म खोलने के बाद रिपोर्ट बदल गई है। सहेजने से पहले रीलोड करें।"
 "The send outcome is uncertain. Check the log before sending again.": "भेजने का परिणाम अनिश्चित है। दोबारा भेजने से पहले लॉग देखें।"
 "This Day": "यह दिन"
 "This Month": "यह महीना"

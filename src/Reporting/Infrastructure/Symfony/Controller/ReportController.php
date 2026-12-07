@@ -15,6 +15,7 @@ use Kadupul\Reporting\Application\Command\SaveReport;
 use Kadupul\Reporting\Application\Port\ReportEngine;
 use Kadupul\Reporting\Application\Port\ReportSettings;
 use Kadupul\Reporting\Application\Port\ReportStore;
+use Kadupul\Reporting\Domain\ReportChanged;
 use Kadupul\Reporting\Domain\ReportChoices;
 use Kadupul\Reporting\Domain\ReportOperation;
 use Kadupul\Reporting\Domain\ReportScope;
@@ -84,7 +85,7 @@ final readonly class ReportController
             'font_size' => 16, 'alignment' => 1, 'graph_linked' => false, 'graph_columns' => 1, 'graph_width' => 300, 'graph_height' => 125,
             'thumbnails' => false, 'mailtime' => date('Y-m-d H:i', intdiv($now, $interval) * $interval), 'intrvl' => 1, 'count' => 1,
             'subject' => $translator->trans('Kadupul Report', [], 'reporting'), 'from_name' => $defaults['from_name'], 'from_email' => $defaults['from_email'],
-            'email' => '', 'bcc' => '', 'attachment_type' => $defaults['attachment_type'],
+            'email' => '', 'bcc' => '', 'attachment_type' => $defaults['attachment_type'], 'revision' => '',
         ];
         return $this->details($scope, null, null, $actor->id, $initial, $request, $gate, $settings, $save, $forms, $twig, $urls, $translator);
     }
@@ -210,9 +211,11 @@ final readonly class ReportController
         }
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                /** @var array{name: string, enabled: bool, cformat: bool, format_file: string, font_size: int, alignment: int, graph_linked: bool, graph_columns: int, graph_width: int, graph_height: int, thumbnails: bool, mailtime: string, intrvl: int, count: int, subject: string, from_name: string, from_email: string, email: string, bcc: string, attachment_type: int} $data */
+                /** @var array{name: string, enabled: bool, cformat: bool, format_file: string, font_size: int, alignment: int, graph_linked: bool, graph_columns: int, graph_width: int, graph_height: int, thumbnails: bool, mailtime: string, intrvl: int, count: int, subject: string, from_name: string, from_email: string, email: string, bcc: string, attachment_type: int, revision: string} $data */
                 $data = $form->getData();
                 $saved = $save($id, $ownerId, $data, time());
+            } catch (ReportChanged) {
+                return $gate->refuse(409, 'The report changed since you opened this form. Reload before saving.');
             } catch (\InvalidArgumentException) {
                 return $gate->refuse(404, 'Report not found.');
             } catch (\Throwable) {
@@ -247,7 +250,7 @@ final readonly class ReportController
             'thumbnails' => $text('thumbnails') === 'on', 'mailtime' => date('Y-m-d H:i', $int('mailtime')),
             'intrvl' => isset(ReportChoices::INTERVALS[$int('intrvl')]) ? $int('intrvl') : 1, 'count' => $int('count'),
             'subject' => $text('subject'), 'from_name' => $text('from_name'), 'from_email' => $text('from_email'),
-            'email' => $text('email'), 'bcc' => $text('bcc'), 'attachment_type' => $int('attachment_type'),
+            'email' => $text('email'), 'bcc' => $text('bcc'), 'attachment_type' => $int('attachment_type'), 'revision' => $text('revision'),
         ];
     }
 

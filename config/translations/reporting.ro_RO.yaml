@@ -157,6 +157,7 @@
 "Take Ownership": "Preluare proprietate"
 "Text": "Text"
 "The form was not submitted. Reload before retrying.": "Formularul nu a fost trimis. Reîncărcați înainte de a reîncerca."
+"The report changed since you opened this form. Reload before saving.": "Raportul s-a modificat de când ați deschis acest formular. Reîncărcați înainte de a salva."
 "The send outcome is uncertain. Check the log before sending again.": "Rezultatul trimiterii este incert. Verificați jurnalul înainte de a trimite din nou."
 "This Day": "Această zi"
 "This Month": "Această lună"

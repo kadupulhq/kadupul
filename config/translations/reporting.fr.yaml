@@ -157,6 +157,7 @@
 "Take Ownership": "Prendre possession"
 "Text": "Texte"
 "The form was not submitted. Reload before retrying.": "Le formulaire n’a pas été soumis. Rechargez avant de réessayer."
+"The report changed since you opened this form. Reload before saving.": "Le rapport a changé depuis l’ouverture de ce formulaire. Rechargez avant d’enregistrer."
 "The send outcome is uncertain. Check the log before sending again.": "L’issue de l’envoi est incertaine. Consultez le journal avant de renvoyer."
 "This Day": "Ce jour"
 "This Month": "Ce mois"

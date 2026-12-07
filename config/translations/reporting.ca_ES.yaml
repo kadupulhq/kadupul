@@ -157,6 +157,7 @@
 "Take Ownership": "Pren la propietat"
 "Text": "Text"
 "The form was not submitted. Reload before retrying.": "El formulari no s'ha enviat. Torneu a carregar abans de tornar-ho a provar."
+"The report changed since you opened this form. Reload before saving.": "L'informe ha canviat des que heu obert aquest formulari. Torneu a carregar abans de desar."
 "The send outcome is uncertain. Check the log before sending again.": "El resultat de l'enviament és incert. Consulteu el registre abans de tornar a enviar."
 "This Day": "Aquest dia"
 "This Month": "Aquest mes"

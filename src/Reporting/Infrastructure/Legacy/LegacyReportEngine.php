@@ -78,6 +78,20 @@ final readonly class LegacyReportEngine implements ReportEngine
     }
 
     #[\Override]
+    public function rejectedItemFields(ReportScope $scope, int $actorId, array $ids): array
+    {
+        $rejected = $this->run($scope, $actorId, 'check', [], filters: $ids)['rejected'] ?? null;
+        $checked = [];
+        foreach (is_array($rejected) && array_is_list($rejected) ? $rejected : [null] as $field) {
+            if (!is_string($field) || !array_key_exists($field, $ids)) {
+                throw new \RuntimeException('The permission check is unavailable.');
+            }
+            $checked[] = $field;
+        }
+        return $checked;
+    }
+
+    #[\Override]
     public function options(ReportScope $scope, int $actorId, string $kind, string $term, array $filters): array
     {
         $options = $this->run($scope, $actorId, 'options', [], $kind, $term, $filters)['options'] ?? null;

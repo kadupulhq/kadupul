@@ -157,6 +157,7 @@
 "Take Ownership": "گرفتن مالکیت"
 "Text": "متن"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "گزارش پس از باز کردن این فرم تغییر کرده است. پیش از ذخیره، دوباره بارگیری کنید."
 "The send outcome is uncertain. Check the log before sending again.": "نتیجه ارسال نامشخص است. پیش از ارسال دوباره، گزارش رویدادها را بررسی کنید."
 "This Day": "امروز"
 "This Month": "این ماه"

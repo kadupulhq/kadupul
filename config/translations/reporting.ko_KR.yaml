@@ -157,6 +157,7 @@
 "Take Ownership": "소유권 가져 오기"
 "Text": "텍스트"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "이 양식을 연 후 보고서가 변경되었습니다. 저장하기 전에 새로 고치십시오."
 "The send outcome is uncertain. Check the log before sending again.": "전송 결과가 불확실합니다. 다시 보내기 전에 로그를 확인하십시오."
 "This Day": "이 날"
 "This Month": "이번 달"

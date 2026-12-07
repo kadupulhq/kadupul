@@ -157,6 +157,7 @@
 "Take Ownership": "ألحصول على الملكية"
 "Text": "نص"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "تغيّر التقرير منذ أن فتحت هذا النموذج. أعد التحميل قبل الحفظ."
 "The send outcome is uncertain. Check the log before sending again.": "نتيجة الإرسال غير مؤكدة. راجع السجل قبل الإرسال مرة أخرى."
 "This Day": "This Day"
 "This Month": "هذا الشهر"

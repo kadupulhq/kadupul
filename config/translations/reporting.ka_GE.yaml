@@ -157,6 +157,7 @@
 "Take Ownership": "მფლობელობის აღება"
 "Text": "ტექსტი"
 "The form was not submitted. Reload before retrying.": "ფორმა არ გაიგზავნა. ხელახლა ცდამდე თავიდან ჩატვირთეთ გვერდი."
+"The report changed since you opened this form. Reload before saving.": "ანგარიში შეიცვალა ამ ფორმის გახსნის შემდეგ. შენახვამდე გადატვირთეთ."
 "The send outcome is uncertain. Check the log before sending again.": "გაგზავნის შედეგი გაურკვეველია. ხელახლა გაგზავნამდე შეამოწმეთ ჟურნალი."
 "This Day": "ეს დღე"
 "This Month": "ეს თვე"

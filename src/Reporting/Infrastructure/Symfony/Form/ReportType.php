@@ -13,6 +13,7 @@ use Kadupul\Reporting\Domain\ReportChoices;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -51,6 +52,7 @@ final class ReportType extends AbstractType
             ->add('from_email', TextType::class, $text('From Email Address', 255))
             ->add('email', TextareaType::class, $text('To Email Address(es)', 255, true) + ['attr' => ['maxlength' => 255, 'rows' => 5, 'cols' => 60]])
             ->add('bcc', TextareaType::class, $text('BCC Address(es)', 255) + ['attr' => ['maxlength' => 255, 'rows' => 5, 'cols' => 60]])
+            ->add('revision', HiddenType::class, ['required' => false, 'empty_data' => '', 'constraints' => [new Assert\Regex('/\A([0-9a-f]{64})?\z/')]])
             ->add('attachment_type', ChoiceType::class, ['label' => 'Image attach type'] + LabelledChoices::options([], $options['attachment_types']));
     }
 

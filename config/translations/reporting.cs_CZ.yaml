@@ -157,6 +157,7 @@
 "Take Ownership": "Převzít vlastnictví"
 "Text": "Text"
 "The form was not submitted. Reload before retrying.": "Formulář nebyl odeslán. Před dalším pokusem stránku znovu načtěte."
+"The report changed since you opened this form. Reload before saving.": "Report se od otevření tohoto formuláře změnil. Před uložením stránku znovu načtěte."
 "The send outcome is uncertain. Check the log before sending again.": "Výsledek odeslání je nejistý. Před opětovným odesláním zkontrolujte protokol."
 "This Day": "Tento den"
 "This Month": "Tento měsíc"

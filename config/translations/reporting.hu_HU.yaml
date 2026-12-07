@@ -157,6 +157,7 @@
 "Take Ownership": "Tulajdonjog átvétele"
 "Text": "Szöveg"
 "The form was not submitted. Reload before retrying.": "Az űrlap nem lett beküldve. Újrapróbálkozás előtt töltse újra az oldalt."
+"The report changed since you opened this form. Reload before saving.": "A jelentés megváltozott az űrlap megnyitása óta. Mentés előtt töltse újra az oldalt."
 "The send outcome is uncertain. Check the log before sending again.": "A küldés eredménye bizonytalan. Az újbóli küldés előtt ellenőrizze a naplót."
 "This Day": "Ez a nap"
 "This Month": "Ez a hónap"

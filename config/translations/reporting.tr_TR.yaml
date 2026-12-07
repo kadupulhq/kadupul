@@ -157,6 +157,7 @@
 "Take Ownership": "Sahipliğini almak"
 "Text": "Metin"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "Bu formu açtığınızdan beri rapor değişti. Kaydetmeden önce sayfayı yenileyin."
 "The send outcome is uncertain. Check the log before sending again.": "Gönderme sonucu belirsiz. Yeniden göndermeden önce günlüğü kontrol edin."
 "This Day": "This Day"
 "This Month": "Bu Ay"

@@ -157,6 +157,7 @@
 "Take Ownership": "รับสิทธิ์ความเป็นเจ้าของ"
 "Text": "ข้อความ"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "รายงานมีการเปลี่ยนแปลงหลังจากที่คุณเปิดแบบฟอร์มนี้ โปรดโหลดใหม่ก่อนบันทึก"
 "The send outcome is uncertain. Check the log before sending again.": "ไม่แน่ชัดว่าการส่งสำเร็จหรือไม่ โปรดตรวจสอบบันทึกก่อนส่งอีกครั้ง"
 "This Day": "วันนี้"
 "This Month": "เดือนนี้"

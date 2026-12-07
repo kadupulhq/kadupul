@@ -157,6 +157,7 @@
 "Take Ownership": "মালিকানা গ্রহণ করুন"
 "Text": "টেক্সট"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "আপনি এই ফর্ম খোলার পর রিপোর্টটি পরিবর্তিত হয়েছে। সংরক্ষণের আগে রিলোড করুন।"
 "The send outcome is uncertain. Check the log before sending again.": "পাঠানোর ফলাফল অনিশ্চিত। আবার পাঠানোর আগে লগ দেখুন।"
 "This Day": "আজকের দিন"
 "This Month": "এই মাস"

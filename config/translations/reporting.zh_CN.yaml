@@ -157,6 +157,7 @@
 "Take Ownership": "取得所有权"
 "Text": "文本"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "自您打开此表单后，报告已被更改。请重新加载后再保存。"
 "The send outcome is uncertain. Check the log before sending again.": "发送结果不确定。再次发送前请检查日志。"
 "This Day": "今天"
 "This Month": "本月"

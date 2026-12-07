@@ -157,6 +157,7 @@
 "Take Ownership": "Preuzmi vlasništvo"
 "Text": "Tekst"
 "The form was not submitted. Reload before retrying.": "Obrazac nije poslan. Ponovno učitajte stranicu prije novog pokušaja."
+"The report changed since you opened this form. Reload before saving.": "Izvještaj je promijenjen otkako ste otvorili ovaj obrazac. Ponovo učitajte prije spremanja."
 "The send outcome is uncertain. Check the log before sending again.": "Ishod slanja nije siguran. Provjerite zapisnik prije ponovnog slanja."
 "This Day": "Ovaj dan"
 "This Month": "Ovaj mjesec"

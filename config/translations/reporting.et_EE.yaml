@@ -157,6 +157,7 @@
 "Take Ownership": "Võta omandusõigus"
 "Text": "Tekst"
 "The form was not submitted. Reload before retrying.": "Vormi ei esitatud. Enne uuesti proovimist laadi uuesti."
+"The report changed since you opened this form. Reload before saving.": "Aruanne on pärast selle vormi avamist muutunud. Laadige enne salvestamist uuesti."
 "The send outcome is uncertain. Check the log before sending again.": "Saatmise tulemus on ebaselge. Enne uuesti saatmist vaadake logi."
 "This Day": "See päev"
 "This Month": "See kuu"

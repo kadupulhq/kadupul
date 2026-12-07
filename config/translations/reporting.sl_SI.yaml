@@ -157,6 +157,7 @@
 "Take Ownership": "Prevzemi lastništvo"
 "Text": "Besedilo"
 "The form was not submitted. Reload before retrying.": "Obrazec ni bil oddan. Pred ponovnim poskusom znova naložite stran."
+"The report changed since you opened this form. Reload before saving.": "Poročilo se je spremenilo, odkar ste odprli ta obrazec. Pred shranjevanjem ponovno naložite."
 "The send outcome is uncertain. Check the log before sending again.": "Izid pošiljanja ni zanesljiv. Pred ponovnim pošiljanjem preverite dnevnik."
 "This Day": "Ta dan"
 "This Month": "Ta mesec"

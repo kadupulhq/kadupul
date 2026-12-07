@@ -32,6 +32,15 @@ interface ReportEngine
     public function send(ReportScope $scope, int $actorId, array $reportIds): array;
 
     /**
+     * The item fields whose ids the actor may not choose, checked with the
+     * same permission rules as the pickers; -1 and 0 are always accepted.
+     *
+     * @param array<'tree_id'|'branch_id'|'site_id'|'host_template_id'|'host_id'|'graph_template_id'|'local_graph_id', int> $ids
+     * @return list<string>
+     */
+    public function rejectedItemFields(ReportScope $scope, int $actorId, array $ids): array;
+
+    /**
      * The trees, sites and device templates the item form offers, the
      * branches of $treeId, and the names of the item's device, graph template
      * and graph.

@@ -157,6 +157,7 @@
 "Take Ownership": "Kļūt par īpašnieku"
 "Text": "Teksts"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "Atskaite ir mainījusies kopš šīs veidlapas atvēršanas. Pirms saglabāšanas pārlādējiet."
 "The send outcome is uncertain. Check the log before sending again.": "Nosūtīšanas iznākums nav skaidrs. Pirms atkārtotas nosūtīšanas pārbaudiet žurnālu."
 "This Day": "Šajā dienā"
 "This Month": "Šajā mēnesī"

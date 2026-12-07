@@ -157,6 +157,7 @@
 "Take Ownership": "Вземете собственост"
 "Text": "Текст"
 "The form was not submitted. Reload before retrying.": "The form was not submitted. Reload before retrying."
+"The report changed since you opened this form. Reload before saving.": "Отчетът е променен, откакто отворихте този формуляр. Презаредете, преди да запишете."
 "The send outcome is uncertain. Check the log before sending again.": "Резултатът от изпращането е несигурен. Проверете журнала, преди да изпратите отново."
 "This Day": "This Day"
 "This Month": "Този месец"

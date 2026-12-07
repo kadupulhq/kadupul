@@ -13,6 +13,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\Reporting\Application\Port\ReportStore;
+use Kadupul\Reporting\Domain\ReportChanged;
 use Kadupul\Reporting\Domain\ReportOperation;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -35,7 +36,7 @@ final readonly class DbalReportStore implements ReportStore
     public function find(int $id): ?array
     {
         $row = $this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?', [$id]);
-        return $row === false ? null : $row;
+        return $row === false ? null : $row + ['revision' => self::revision($row)];
     }
 
     #[\Override]
@@ -65,9 +66,9 @@ final readonly class DbalReportStore implements ReportStore
     }
 
     #[\Override]
-    public function save(?int $id, int $ownerId, array $fields): int
+    public function save(?int $id, int $ownerId, array $fields, string $revision = ''): int
     {
-        return $this->database->transactional(function () use ($id, $ownerId, $fields): int {
+        return $this->database->transactional(function () use ($id, $ownerId, $fields, $revision): int {
             if ($id === null) {
                 $this->database->insert('reports', ['user_id' => $ownerId] + $fields);
                 $created = (int) $this->database->lastInsertId();
@@ -76,8 +77,12 @@ final readonly class DbalReportStore implements ReportStore
                 }
                 return $created;
             }
-            if ($this->database->fetchOne('SELECT id FROM reports WHERE id = ?' . $this->lock(), [$id]) === false) {
+            $current = $this->database->fetchAssociative('SELECT * FROM reports WHERE id = ?' . $this->lock(), [$id]);
+            if ($current === false) {
                 throw new \InvalidArgumentException('Report not found.');
+            }
+            if (!hash_equals(self::revision($current), $revision)) {
+                throw new ReportChanged('The report changed since you opened this form. Reload before saving.');
             }
             $this->database->update('reports', $fields, ['id' => $id]);
             return $id;
@@ -105,14 +110,14 @@ final readonly class DbalReportStore implements ReportStore
     public function item(int $reportId, int $itemId): ?array
     {
         $row = $this->database->fetchAssociative('SELECT * FROM reports_items WHERE id = ? AND report_id = ?', [$itemId, $reportId]);
-        return $row === false ? null : $row;
+        return $row === false ? null : $row + ['revision' => self::revision($row)];
     }
 
     #[\Override]
-    public function saveItem(int $reportId, ?int $itemId, array $fields): int
+    public function saveItem(int $reportId, ?int $itemId, array $fields, string $revision = ''): int
     {
         $fields = array_intersect_key($fields, array_flip(self::ITEM_COLUMNS));
-        return $this->database->transactional(function () use ($reportId, $itemId, $fields): int {
+        return $this->database->transactional(function () use ($reportId, $itemId, $fields, $revision): int {
             if ($this->database->fetchOne('SELECT id FROM reports WHERE id = ?' . $this->lock(), [$reportId]) === false) {
                 throw new \InvalidArgumentException('Report not found.');
             }
@@ -124,8 +129,12 @@ final readonly class DbalReportStore implements ReportStore
                     throw new \RuntimeException('Report item creation was not confirmed.');
                 }
             } else {
-                if ($this->database->fetchOne('SELECT id FROM reports_items WHERE id = ? AND report_id = ?' . $this->lock(), [$itemId, $reportId]) === false) {
+                $current = $this->database->fetchAssociative('SELECT * FROM reports_items WHERE id = ? AND report_id = ?' . $this->lock(), [$itemId, $reportId]);
+                if ($current === false) {
                     throw new \InvalidArgumentException('Report item not found.');
+                }
+                if (!hash_equals(self::revision($current), $revision)) {
+                    throw new ReportChanged('The report changed since you opened this form. Reload before saving.');
                 }
                 $this->database->update('reports_items', $fields, ['id' => $itemId, 'report_id' => $reportId]);
             }
@@ -219,6 +228,18 @@ final readonly class DbalReportStore implements ReportStore
         foreach ($this->database->fetchFirstColumn('SELECT id FROM reports_items WHERE report_id = ? ORDER BY sequence, id', [$reportId]) as $id) {
             $this->database->update('reports_items', ['sequence' => $sequence++], ['id' => self::int($id)]);
         }
+    }
+
+    /**
+     * A digest of the stored row. Values are compared as text, so MySQL and
+     * SQLite drivers that return numbers differently give the same revision.
+     *
+     * @param array<string, mixed> $row
+     */
+    private static function revision(array $row): string
+    {
+        ksort($row);
+        return hash('sha256', json_encode(array_map(static fn(mixed $value): ?string => is_scalar($value) ? (string) $value : null, $row), JSON_THROW_ON_ERROR));
     }
 
     private function lock(): string

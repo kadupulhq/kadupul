@@ -157,6 +157,7 @@
 "Take Ownership": "Overta eierskap"
 "Text": "Tekst"
 "The form was not submitted. Reload before retrying.": "Skjemaet ble ikke sendt inn. Last inn på nytt før du prøver igjen."
+"The report changed since you opened this form. Reload before saving.": "Rapporten er endret siden du åpnet dette skjemaet. Last inn på nytt før du lagrer."
 "The send outcome is uncertain. Check the log before sending again.": "Resultatet av sendingen er usikkert. Sjekk loggen før du sender på nytt."
 "This Day": "Denne dagen"
 "This Month": "Denne måneden"

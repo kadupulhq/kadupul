@@ -45,6 +45,7 @@ final class ReportItemType extends AbstractType
             ->add('timespan', ChoiceType::class, ['label' => 'Graph Timespan'] + LabelledChoices::options([], ReportChoices::TIMESPANS))
             ->add('align', ChoiceType::class, ['label' => 'Alignment'] + LabelledChoices::options([], ReportChoices::ALIGNMENTS))
             ->add('item_text', TextType::class, ['label' => 'Fixed Text', 'required' => false, 'empty_data' => '', 'trim' => false, 'attr' => ['maxlength' => 255], 'constraints' => [new Assert\Length(max: 255)]])
+            ->add('revision', HiddenType::class, ['required' => false, 'empty_data' => '', 'constraints' => [new Assert\Regex('/\A([0-9a-f]{64})?\z/')]])
             ->add('font_size', ChoiceType::class, ['label' => 'Font Size'] + LabelledChoices::numbers(ReportChoices::FONT_SIZES));
         foreach (['host_id', 'graph_template_id', 'local_graph_id'] as $field) {
             // A hidden id must be a whole number; anything else is a validation error, never a cast.

@@ -20,7 +20,7 @@ final readonly class SaveReport
     public function __construct(private ReportStore $store, private ReportSettings $settings) {}
 
     /**
-     * @param array{name: string, enabled: bool, cformat: bool, format_file: string, font_size: int, alignment: int, graph_linked: bool, graph_columns: int, graph_width: int, graph_height: int, thumbnails: bool, mailtime: string, intrvl: int, count: int, subject: string, from_name: string, from_email: string, email: string, bcc: string, attachment_type: int} $data
+     * @param array{name: string, enabled: bool, cformat: bool, format_file: string, font_size: int, alignment: int, graph_linked: bool, graph_columns: int, graph_width: int, graph_height: int, thumbnails: bool, mailtime: string, intrvl: int, count: int, subject: string, from_name: string, from_email: string, email: string, bcc: string, attachment_type: int, revision?: string} $data
      * @return array{id: int, moved: bool} moved when the send time was moved to tomorrow
      */
     public function __invoke(?int $id, int $ownerId, array $data, int $now): array
@@ -51,6 +51,6 @@ final readonly class SaveReport
             'attachment_type' => in_array($data['attachment_type'], ReportChoices::KNOWN_ATTACHMENT_TYPES, true) ? $data['attachment_type'] : ReportChoices::ATTACH_INLINE_PNG,
             'lastsent' => 0,
         ];
-        return ['id' => $this->store->save($id, $ownerId, $fields), 'moved' => $mailtime->movedToTomorrow];
+        return ['id' => $this->store->save($id, $ownerId, $fields, $data['revision'] ?? ''), 'moved' => $mailtime->movedToTomorrow];
     }
 }

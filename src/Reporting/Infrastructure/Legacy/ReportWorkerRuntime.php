@@ -18,9 +18,9 @@ namespace Kadupul\Reporting\Infrastructure\Legacy;
  */
 final class ReportWorkerRuntime
 {
-    public const array OPERATIONS = ['preview', 'events', 'send', 'choices', 'options'];
+    public const array OPERATIONS = ['preview', 'events', 'send', 'choices', 'options', 'check'];
     public const array OPTION_KINDS = ['hosts', 'graph-templates', 'graphs', 'branches'];
-    public const array FILTERS = ['site_id', 'host_id', 'host_template_id', 'graph_template_id', 'tree_id', 'local_graph_id'];
+    public const array FILTERS = ['site_id', 'host_id', 'host_template_id', 'graph_template_id', 'tree_id', 'branch_id', 'local_graph_id'];
 
     /**
      * True when the command keys and values have the shapes run() accepts.
@@ -45,7 +45,8 @@ final class ReportWorkerRuntime
             'preview', 'events' => count($reports) === 1,
             'send' => $reports !== [],
             'choices' => $reports === [] && array_diff(array_keys($filters), ['tree_id', 'host_id', 'graph_template_id', 'local_graph_id']) === [],
-            'options' => $reports === [] && $command['kind'] !== '',
+            'options' => $reports === [] && $command['kind'] !== '' && !isset($filters['branch_id']),
+            'check' => $reports === [],
         };
     }
 
@@ -59,7 +60,8 @@ final class ReportWorkerRuntime
             'preview' => $this->preview($command['reports'][0], $actorId),
             'events' => $this->events($command['reports'][0], $actorId),
             'send' => ['results' => array_map(fn(int $id): array => $this->send($id, $actorId), $command['reports'])],
-            'choices' => $this->choices($command['filters']),
+            'choices' => $this->choices($command['filters'], $actorId),
+            'check' => ['rejected' => $this->check($command['filters'], $actorId)],
             default => ['options' => $this->options($command['kind'], $command['term'], $command['filters'])],
         };
     }
@@ -139,7 +141,7 @@ final class ReportWorkerRuntime
      * @param array<string, int> $selected
      * @return array<string, mixed>
      */
-    private function choices(array $selected): array
+    private function choices(array $selected, int $actorId): array
     {
         $trees = self::pairs(get_allowed_trees(), 'id', 'name');
         $treeId = $selected['tree_id'] ?? 0;
@@ -147,16 +149,72 @@ final class ReportWorkerRuntime
         if ($treeId <= 0 && $trees !== []) {
             $treeId = array_key_first($trees);
         }
-        $branches = $treeId > 0 ? self::pairs(get_allowed_branches('gt.id=' . $treeId), 'id', 'name') : [];
-        $sites = self::pairs(db_fetch_assoc('SELECT id, name FROM sites ORDER BY name'), 'id', 'name');
-        $templates = self::pairs(db_fetch_assoc('SELECT DISTINCT ht.id, ht.name FROM host_template AS ht INNER JOIN host AS h ON h.host_template_id = ht.id ORDER BY ht.name'), 'id', 'name');
+        // Only an allowed tree lists its branches; get_allowed_branches() filters them again.
+        $branches = isset($trees[$treeId]) ? self::pairs(get_allowed_branches('gt.id=' . $treeId), 'id', 'name') : [];
         $labels = [];
+        $allowed = [
+            'host_id' => static fn(int $id): bool => is_device_allowed($id, $actorId),
+            'graph_template_id' => static fn(int $id): bool => is_graph_template_allowed($id, $actorId),
+            'local_graph_id' => static fn(int $id): bool => is_graph_allowed($id, $actorId),
+        ];
         foreach (['host_id' => 'SELECT description FROM host WHERE id = ?', 'graph_template_id' => 'SELECT name FROM graph_templates WHERE id = ?', 'local_graph_id' => 'SELECT title_cache FROM graph_templates_graph WHERE local_graph_id = ?'] as $key => $sql) {
             $id = $selected[$key] ?? 0;
-            $label = $id > 0 ? db_fetch_cell_prepared($sql, [$id]) : null;
-            $labels[$key] = $id === -1 && $key !== 'local_graph_id' ? 'Any' : ($id <= 0 ? 'None' : (is_scalar($label) ? (string) $label : ''));
+            if ($id === -1 && $key !== 'local_graph_id') {
+                $labels[$key] = 'Any';
+            } elseif ($id <= 0) {
+                $labels[$key] = 'None';
+            } elseif (!$allowed[$key]($id)) {
+                // A stored object the actor may not see keeps its id and nothing else.
+                $labels[$key] = '#' . $id;
+            } else {
+                $label = db_fetch_cell_prepared($sql, [$id]);
+                $labels[$key] = is_scalar($label) ? (string) $label : '';
+            }
         }
-        return ['tree_id' => $treeId, 'trees' => $trees, 'branches' => $branches, 'sites' => $sites, 'device_templates' => $templates, 'labels' => $labels];
+        return ['tree_id' => $treeId, 'trees' => $trees, 'branches' => $branches, 'sites' => self::sites(), 'device_templates' => self::deviceTemplates(), 'labels' => $labels];
+    }
+
+    /**
+     * The submitted item fields the actor may not choose: the same sets the
+     * pickers offer. -1 (Any) and 0 (None) are always accepted.
+     *
+     * @param array<string, int> $ids
+     * @return list<string>
+     */
+    private function check(array $ids, int $actorId): array
+    {
+        $trees = self::pairs(get_allowed_trees(), 'id', 'name');
+        $rejected = [];
+        foreach ($ids as $field => $id) {
+            if ($id <= 0) {
+                continue;
+            }
+            $allowed = match ($field) {
+                'tree_id' => isset($trees[$id]),
+                'branch_id' => isset($trees[$ids['tree_id'] ?? 0]) && isset(self::pairs(get_allowed_branches('gt.id=' . ($ids['tree_id'] ?? 0)), 'id', 'name')[$id]),
+                'site_id' => isset(self::sites()[$id]),
+                'host_template_id' => isset(self::deviceTemplates()[$id]),
+                'host_id' => is_device_allowed($id, $actorId),
+                'graph_template_id' => is_graph_template_allowed($id, $actorId),
+                default => is_graph_allowed($id, $actorId),
+            };
+            if (!$allowed) {
+                $rejected[] = $field;
+            }
+        }
+        return $rejected;
+    }
+
+    /** @return array<int, string> every site, as the legacy item form listed them */
+    private static function sites(): array
+    {
+        return self::pairs(db_fetch_assoc('SELECT id, name FROM sites ORDER BY name'), 'id', 'name');
+    }
+
+    /** @return array<int, string> templates of enabled, undeleted devices, as the legacy item form listed them */
+    private static function deviceTemplates(): array
+    {
+        return self::pairs(db_fetch_assoc("SELECT DISTINCT ht.id, ht.name FROM host_template AS ht INNER JOIN host AS h ON h.host_template_id = ht.id WHERE h.deleted = '' AND h.disabled = '' ORDER BY ht.name"), 'id', 'name');
     }
 
     /**
