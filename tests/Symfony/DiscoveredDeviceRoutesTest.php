@@ -238,6 +238,14 @@ final class DiscoveredDeviceRoutesTest extends TestCase
             . "\"edge,gw\",10.0.0.7,\"'=HYPERLINK(\"\"x\"\")\",N/A,'@ops,\"Line \"\"one\"\"\",Linux,\"1 days 1 hours\",Up,Down\n"
             . "\"Not Detected\",10.0.0.8,N/A,N/A,N/A,N/A,N/A,N/A,Down,Up\n", $csv);
         self::assertSame(['export', ['edge']], $this->calls[0]);
+        $head = $this->kernel->handle(Request::create(self::EXPORT . '?filter=edge', 'HEAD'));
+        self::assertSame(200, $head->getStatusCode());
+        foreach (['Content-Type', 'Content-Disposition', 'Cache-Control'] as $header) {
+            self::assertSame($response->headers->get($header), $head->headers->get($header), $header);
+        }
+        ob_start();
+        $head->sendContent();
+        self::assertSame('', ob_get_clean());
         self::assertSame(['1 days 0 hours'], array_slice(DiscoveredDeviceResultsController::row(['sysUptime' => 8640000] + $this->rows[1], ['not_detected' => '', 'up' => '', 'down' => '']), 7, 1));
 
         foreach (['?filter[]=x', '?network=3', '?filter=' . str_repeat('x', 256)] as $query) {

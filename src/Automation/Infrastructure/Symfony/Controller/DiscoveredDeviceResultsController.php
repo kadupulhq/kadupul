@@ -78,7 +78,7 @@ final readonly class DiscoveredDeviceResultsController
             'up' => $translator->trans('Up', [], 'automation'),
             'down' => $translator->trans('Down', [], 'automation'),
         ];
-        $response = new StreamedResponse(static function () use ($rows, $labels): void {
+        return new StreamedResponse(static function () use ($rows, $labels): void {
             $out = fopen('php://output', 'wb');
             if ($out === false) {
                 return;
@@ -89,7 +89,6 @@ final readonly class DiscoveredDeviceResultsController
             }
             fclose($out);
         }, 200, self::HEADERS + ['Content-Type' => 'application/csv', 'Content-Disposition' => 'attachment; filename=discovery_results.csv']);
-        return $request->isMethod('HEAD') ? new Response('', 200, $response->headers->all()) : $response;
     }
 
     #[Route('/automation/discovered-devices/purge', name: 'automation_discovered_device_purge', methods: ['GET', 'HEAD', 'POST'])]
