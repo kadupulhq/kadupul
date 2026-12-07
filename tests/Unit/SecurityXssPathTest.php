@@ -11,14 +11,13 @@
  * GHSA-6233: Stored XSS in report tree titles (lib/reports.php)
  * GHSA-fwh3: Reflected XSS via rfilter in aggregate_graphs.php
  * GHSA-vp35: Path traversal in package import file write (lib/import.php)
- * GHSA-pr9x: Path traversal in package_import.php read
+ * GHSA-pr9x: covered by tests/Unit/Security/TemplateExchangeDiffPathTest.php
  * GHSA-mjvw: Path traversal via format_file in reports
  */
 
 $reportsPath         = __DIR__ . '/../../lib/reports.php';
 $aggregateGraphsPath = __DIR__ . '/../../aggregate_graphs.php';
 $importPath          = __DIR__ . '/../../lib/import.php';
-$packageImportPath   = __DIR__ . '/../../package_import.php';
 $htmlReportsPath     = __DIR__ . '/../../lib/html_reports.php';
 
 // ---------------------------------------------------------------------------
@@ -115,19 +114,6 @@ test('GHSA-vp35: contract — import file paths are validated with validate_rela
 
 	// The fix must validate the path before writing.
 	expect($contents)->toContain('validate_relative_path_within');
-});
-
-// ---------------------------------------------------------------------------
-// GHSA-pr9x: Path traversal in package_import.php read
-// ---------------------------------------------------------------------------
-
-test('GHSA-pr9x: package_import.php validates filename with validate_relative_path_within', function () use ($packageImportPath) {
-	$contents = file_get_contents($packageImportPath);
-
-	// The fix validates the filename before reading.
-	expect($contents)->toContain('validate_relative_path_within($filename, CACTI_PATH_BASE)');
-	// The old unvalidated file_get_contents must use the validated path.
-	expect($contents)->toContain('file_get_contents($validated_path)');
 });
 
 // ---------------------------------------------------------------------------

@@ -372,9 +372,6 @@ $pages = array(
             'lastsent' => '0', 'enabled' => 'on',
         ))),
     )),
-    'package_import' => $page('package_import.php', array()),
-    'templates_export' => $page('templates_export.php', array()),
-    'templates_import' => $page('templates_import.php', array()),
     'user_admin-user_edit' => $page('user_admin.php', array('action' => 'user_edit')),
     'user_admin-user_edit-existing' => $page('user_admin.php', array('action' => 'user_edit', 'id' => '1')),
     // The save failed: the fields it flagged come back highlighted, holding

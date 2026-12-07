@@ -232,13 +232,13 @@ test('the option applies only to the files selected for import', function () {
         ->and(file_get_contents($this->base . '/scripts/ss_packaged.php'))->toBe('tree');
 });
 
-test('the installer asks for existing files to be kept and the page and CLI do not', function () {
+test('the installer asks for existing files to be kept and the web worker and CLI do not', function () {
     $root = dirname(__DIR__, 2);
 
     expect(file_get_contents($root . '/lib/installer.php'))
         ->toContain("import_package(\$path . \$package, \$this->profile, false, false, false, false, true, array(), array(), \$info['class'], true)");
 
-    foreach (array('/package_import.php', '/cli/import_package.php') as $caller) {
+    foreach (array('/bin/legacy-template-exchange.php', '/cli/import_package.php') as $caller) {
         expect(preg_match_all('/import_package\(([^;]*)\);/', file_get_contents($root . $caller), $calls))->toBeGreaterThan(0);
 
         foreach ($calls[1] as $arguments) {

@@ -54,6 +54,13 @@ function api_plugin_hook_function($name, &$params)
 {
     $params['prepend'] .= '<custom>';
 }
+// The package readers delegate to the verifier classes; load only those.
+spl_autoload_register(static function ($class) {
+    $prefix = 'Kadupul\\Platform\\Infrastructure\\Package\\';
+    if (strpos($class, $prefix) === 0) {
+        require dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Package/' . substr($class, strlen($prefix)) . '.php';
+    }
+});
 require dirname(__DIR__, 2) . '/lib/import.php';
 $mode = $argv[1];
 if ($mode === 'xml') {

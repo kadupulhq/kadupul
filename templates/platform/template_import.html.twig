@@ -1,0 +1,109 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'template_exchange' %}
+{% set heading = kind == 'package' ? 'Package Import' : 'Import Template' %}
+{% set status_labels = {new: 'New', updated: 'Updated', unchanged: 'Unchanged', damaged: 'Damaged'} %}
+{% set status_classes = {new: 'newObject', updated: 'updateObject', unchanged: 'deviceUp', damaged: 'deviceDown'} %}
+{% set file_labels = {differences: 'Differences', identical: 'Unchanged', 'not writable': 'Not Writable', writable: 'Writable', new: 'New'} %}
+{% macro options(form) %}
+    <fieldset>
+        <legend>{{ 'Data Source Overrides'|trans({}, 'template_exchange') }}</legend>
+        {{ form_row(form.data_source_profile) }}
+    </fieldset>
+    <fieldset>
+        <legend>{{ 'Graph/Data Template Overrides'|trans({}, 'template_exchange') }}</legend>
+        {{ form_row(form.remove_orphans) }}
+        {{ form_row(form.replace_svalues) }}
+        {{ form_row(form.image_format) }}
+        {{ form_row(form.graph_height) }}
+        {{ form_row(form.graph_width) }}
+    </fieldset>
+{% endmacro %}
+{% block title %}{{ heading|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ heading|trans }}</h1>
+    {% if imported %}<p role="status">{{ (kind == 'package' ? 'The Package Imported Successfully.' : 'The Template Import Succeeded.')|trans }}</p>{% endif %}
+    {% if written is not empty %}
+    <table class="cactiTable">
+        <caption>{{ 'Package file results'|trans }}</caption>
+        <thead><tr class="tableHeader"><th scope="col">{{ 'Filename'|trans }}</th><th scope="col">{{ 'Status'|trans }}</th></tr></thead>
+        <tbody>{% for name, state in written %}<tr><td>{{ name }}</td><td>{{ state }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+    {% if preview is null %}
+    {{ form_start(upload) }}
+        {{ form_errors(upload) }}
+        {{ form_row(upload.import_file) }}
+        {{ _self.options(upload.options) }}
+        <button type="submit">{{ 'Preview Import'|trans }}</button>
+    {{ form_end(upload) }}
+    {% else %}
+    {{ form_start(confirm) }}
+        {{ form_errors(confirm) }}
+        {% if preview.package %}
+        <table class="cactiTable">
+            <caption>{{ 'Package Details'|trans }}</caption>
+            <thead><tr class="tableHeader">
+                {% for label in ['Package', 'Author', 'Homepage', 'Email', 'Device class', 'Version', 'Copyright'] %}<th scope="col">{{ label|trans }}</th>{% endfor %}
+            </tr></thead>
+            <tbody><tr>
+                <td>{{ preview.package.name }}</td><td>{{ preview.package.author }}</td><td>{{ preview.package.homepage }}</td><td>{{ preview.package.email }}</td>
+                <td>{{ preview.package.class is empty ? 'Unknown'|trans : preview.package.class }}</td><td>{{ preview.package.version }}</td><td>{{ preview.package.copyright }}</td>
+            </tr></tbody>
+        </table>
+        {% endif %}
+        {% if preview.files is not empty %}
+        <table class="cactiTable">
+            <caption>{{ (kind == 'package' ? 'Import Package Filenames [ None selected imports all, Check to import selectively ]' : 'Import Files [ If Files are missing, locate and install before using ]')|trans }}</caption>
+            <thead><tr class="tableHeader"><th scope="col">{{ 'Import'|trans }}</th><th scope="col">{{ 'Filename'|trans }}</th><th scope="col">{{ 'Status'|trans }}</th></tr></thead>
+            <tbody>
+            {% for file in preview.files %}
+            <tr>
+                <td><input type="checkbox" name="files[]" value="{{ file.name }}" id="file_{{ loop.index }}" aria-label="{{ 'Import %name%'|trans({'%name%': file.name}) }}"></td>
+                <td><label for="file_{{ loop.index }}">{{ file.name }}</label></td>
+                <td>{% for state in file.statuses %}{% if not loop.first %}, {% endif %}{% if state == 'differences' %}{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- path() of a fixed route; the router URL-encodes the token and file name. #}<a href="{{ path('platform_package_diff', {token: token, file: file.name}) }}" target="_blank" rel="noopener">{{ 'Differences'|trans }}</a>{% else %}{{ (file_labels[state] ?? 'Unknown')|trans }}{% endif %}{% endfor %}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+        {% if preview.templates is not empty %}
+        <table class="cactiTable">
+            <caption>{{ (kind == 'package' ? 'Import Package Templates [ None selected imports all, Check to import selectively ]' : 'Import Templates [ None selected imports all, Check to import selectively ]')|trans }}</caption>
+            <thead><tr class="tableHeader">
+                <th scope="col">{{ 'Import'|trans }}</th><th scope="col">{{ 'Template Type'|trans }}</th><th scope="col">{{ 'Template Name'|trans }}</th><th scope="col">{{ 'Status'|trans }}</th><th scope="col">{{ 'Dependencies'|trans }}</th><th scope="col">{{ 'Changes/Differences'|trans }}</th>
+            </tr></thead>
+            <tbody>
+            {% for template in preview.templates %}
+            <tr>
+                <td><input type="checkbox" name="selection[]" value="{{ template.hash }}" id="template_{{ loop.index }}"{% if template.status != 'unchanged' %} checked{% endif %} aria-label="{{ 'Import %name%'|trans({'%name%': template.name}) }}"></td>
+                <td>{{ template.type }}</td>
+                <td><label for="template_{{ loop.index }}">{{ template.name }}</label></td>
+                <td><span class="{{ status_classes[template.status] }}">{{ status_labels[template.status]|trans }}</span></td>
+                <td>{% if template.met + template.unmet == 0 %}{{ 'None'|trans }}{% else %}{% if template.met > 0 %}{{ 'Met: %number%'|trans({'%number%': template.met}) }}{% endif %}{% if template.met > 0 and template.unmet > 0 %}, {% endif %}{% if template.unmet > 0 %}{{ 'Unmet: %number%'|trans({'%number%': template.unmet}) }}{% endif %}{% endif %}</td>
+                <td>
+                    {% if template.status == 'damaged' %}{{ 'Some CDEF Items will not import due to an export error! Contact Template provider for an updated export.'|trans }}
+                    {% elseif template.differences is empty and template.orphans is empty %}{{ 'None'|trans }}
+                    {% else %}
+                        {% if template.differences is not empty %}<p>{{ 'Differences'|trans }}</p><ul>{% for line in template.differences %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+                        {% if template.orphans is not empty %}<p>{{ 'Orphans'|trans }}</p><ul>{% for line in template.orphans %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+        {{ _self.options(confirm.options) }}
+        {{ form_widget(confirm.token) }}
+        <button type="submit">{{ 'Import'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- path() of a fixed route without parameters. #}
+        <a href="{{ path(kind == 'package' ? 'platform_package_import' : 'platform_template_import') }}">{{ 'Cancel'|trans }}</a>
+    {{ form_end(confirm) }}
+    {% endif %}
+</main>
+{% endblock %}

@@ -5,10 +5,14 @@
 
 test('every package XML parse site explicitly denies network access', function () {
     $parser = (new PhpParser\ParserFactory())->createForNewestSupportedVersion();
-    $nodes = $parser->parse(file_get_contents(dirname(__DIR__, 2) . '/lib/import.php'));
-    $calls = (new PhpParser\NodeFinder())->find($nodes, static function ($node) {
-        return $node instanceof PhpParser\Node\Expr\FuncCall && $node->name instanceof PhpParser\Node\Name && strtolower($node->name->toString()) === 'simplexml_load_string';
-    });
+    $calls = array();
+    // lib/import.php reads packages through the verifier, which parses them only after the signature verifies.
+    foreach (array('/lib/import.php', '/src/Platform/Infrastructure/Package/VerifiedPackage.php') as $file) {
+        $nodes = $parser->parse(file_get_contents(dirname(__DIR__, 2) . $file));
+        $calls = array_merge($calls, (new PhpParser\NodeFinder())->find($nodes, static function ($node) {
+            return $node instanceof PhpParser\Node\Expr\FuncCall && $node->name instanceof PhpParser\Node\Name && strtolower($node->name->toString()) === 'simplexml_load_string';
+        }));
+    }
     expect($calls)->not->toBeEmpty();
     foreach ($calls as $call) {
         expect($call->args)->toHaveCount(3)
@@ -17,7 +21,8 @@ test('every package XML parse site explicitly denies network access', function (
     }
 });
 
-test('production gzip package parser handles valid malformed and external DTD documents without network access', function ($xml, $expected, $fatal) {
+// Signed DOCTYPE and malformed packages are covered by tests/Symfony/PackageVerifierTest.php.
+test('production package details refuse unsigned valid malformed and external DTD documents without parsing or network access', function ($xml) {
     $listener = stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
     expect($listener)->not->toBeFalse();
     $address = stream_socket_get_name($listener, false);
@@ -29,13 +34,9 @@ test('production gzip package parser handles valid malformed and external DTD do
         $report = packageXmlNativeRun('xml', $this->getTestResultObject()->getCodeCoverage(), $dir, $dir . '/package.xml.gz');
         $read = array($listener);
         $write = $except = null;
-        expect($report['result']['name'] ?? null)->toBe($expected)
-            ->and(stream_select($read, $write, $except, 0))->toBe(0);
-        if ($fatal) {
-            expect($report['logs'])->toContain('FATAL: Unable to parse package XML structure.');
-        } else {
-            expect($report['logs'])->toBe(array());
-        }
+        expect($report['result'])->toBe(array())
+            ->and(stream_select($read, $write, $except, 0))->toBe(0)
+            ->and($report['logs'])->toContain('FATAL: The package signature line is missing, repeated or malformed.');
     } finally {
         fclose($listener);
         foreach (glob($dir . '/*') as $file) {
@@ -43,9 +44,9 @@ test('production gzip package parser handles valid malformed and external DTD do
         } rmdir($dir);
     }
 })->with(array(
-    array('<package><info><name>Fixture</name></info></package>', 'Fixture', false),
-    array('<package><info>', null, true),
-    array('<!DOCTYPE package SYSTEM "http://LISTENER/external.dtd"><package><info><name>Fixture</name></info></package>', 'Fixture', false)
+    '<package><info><name>Fixture</name></info></package>',
+    '<package><info>',
+    '<!DOCTYPE package SYSTEM "http://LISTENER/external.dtd"><package><info><name>Fixture</name></info></package>',
 ));
 
 test('production friendly-name lookup preserves each table column type label and escaping', function () {
