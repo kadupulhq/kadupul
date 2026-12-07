@@ -94,7 +94,8 @@ final readonly class LegacyUtilitiesController
             if (strlen($action) > 255 || preg_match('/[\x00-\x1f\x7f]/', $action) === 1) {
                 throw new \InvalidArgumentException('Invalid System Utilities request.');
             }
-            // A plugin that claims the action prints the page; otherwise the menu, as before.
+            // A plugin that claims the action prints the page. As before, an action
+            // no plugin claims leaves an empty page rather than the menu.
             $page = $utilities->page($action);
         } catch (RrdCheckAccessDenied $error) {
             return new Response($translator->trans('Access denied.', [], 'diagnostics'), $error->unauthenticated ? 401 : 403, $headers);

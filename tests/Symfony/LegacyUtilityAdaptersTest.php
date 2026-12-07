@@ -50,6 +50,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
         yield 'relative' => ['plugins/demo/tool.php?x=1', ['/monitoring/plugins/demo/tool.php?x=1', true]];
         yield 'legacy page' => ['utilities.php?action=demo', ['/monitoring/utilities.php?action=demo', true]];
         yield 'root relative' => ['/monitoring/clog.php', ['/monitoring/clog.php', true]];
+        yield 'root relative outside the installation' => ['/other/tool.php', ['/other/tool.php', false]];
+        yield 'prefix that is not a directory' => ['/monitoring2/tool.php', ['/monitoring2/tool.php', false]];
         yield 'https' => ['https://example.test/x', ['https://example.test/x', false]];
         yield 'http upper' => ['HTTP://example.test', ['HTTP://example.test', false]];
         foreach (['', 'javascript:alert(1)', 'JavaScript:x', 'data:text/html,x', 'vbscript:x', '//example.test/x', '/\\example.test', "plugins/x\n.php", 'plugins/x .php', "\tjavascript:x", 'https:///x', 'http:example.test', "x\x7f"] as $link) {
@@ -81,6 +83,9 @@ final class LegacyUtilityAdaptersTest extends TestCase
         self::assertNull($entries[2]->operation);
         self::assertSame(['https://example.test/x', false], [$entries[3]->href, $entries[3]->local]);
         self::assertNull($entries[4]->href);
+        // utilities.php refuses every POST, so a plugin POST entry aimed at it renders as text.
+        self::assertSame(['/monitoring/utilities.php?action=demo', false], [$entries[5]->href, $entries[5]->local]);
+        self::assertSame(['/monitoring/utilities.php?action=demo', true], [$entries[6]->href, $entries[6]->local]);
         self::assertFalse($page->hasPluginMarkup());
         self::assertSame(self::POLICY, $page->policies);
     }
@@ -203,6 +208,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
                 $entry('Plugin', 'plugins/demo/app.php/utilities/maintenance/poller-cache', true),
                 $entry('Remote', 'https://example.test/x', true),
                 $entry('Script', 'javascript:alert(1)', false),
+                $entry('Legacy POST', 'utilities.php?action=demo', true),
+                $entry('Legacy GET', 'utilities.php?action=demo', false),
             ]]],
             'messages' => [['text' => 'Purged.', 'error' => false]],
             'csrf' => ['name' => '__csrf_magic', 'token' => 'sid:abc,123'],

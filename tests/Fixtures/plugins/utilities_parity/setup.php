@@ -49,6 +49,7 @@ function utilities_parity_array()
     $utilities[__('Parity <Tools>')] = [
         __('Parity Post') => ['link' => 'plugins/utilities_parity/tool.php', 'post' => true, 'description' => __('Posts to the plugin.')],
         __('Parity Remote') => ['link' => 'https://parity.example.invalid/run', 'post' => true, 'description' => __('Posts elsewhere.')],
+        __('Parity Legacy Post') => ['link' => 'utilities.php?action=parity_page', 'post' => true, 'description' => __('Posts to the legacy page.')],
         __('Parity Script') => ['link' => 'javascript:alert(1)', 'description' => __('Has no destination.')],
         __('Parity Online') => ['link' => 'plugins/utilities_parity/online.php', 'mode' => 'online', 'description' => __('Online only.')],
     ];

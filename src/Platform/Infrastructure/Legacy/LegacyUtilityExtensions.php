@@ -107,8 +107,8 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
      * The page a link in the menu leads to: a path below the installation
      * root for a relative link, a root-relative path, or an http(s) URL.
      * Anything else, such as another scheme or a network-path reference, has
-     * no destination. The second value says whether the link stays on this
-     * installation, which decides whether a POST form may carry its token.
+     * no destination. The second value says whether the link stays below the
+     * installation path, which decides whether a POST form may carry its token.
      *
      * @return array{?string, bool}
      */
@@ -120,8 +120,12 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
         if (preg_match('~\A[a-z][a-z0-9+.-]*:~i', $link) === 1) {
             return preg_match('~\Ahttps?://[^/?#]~i', $link) === 1 ? [$link, false] : [null, false];
         }
+        if (!str_starts_with($link, '/')) {
+            return [$base . '/' . $link, true];
+        }
 
-        return [str_starts_with($link, '/') ? $link : $base . '/' . $link, true];
+        // Another application on this host shares the origin but not the installation.
+        return [$link, str_starts_with($link, $base . '/')];
     }
 
     /**
@@ -145,6 +149,11 @@ final readonly class LegacyUtilityExtensions implements UtilityExtensions
         [$href, $local] = self::destination($entry['link'], $base);
         // Only the maintenance links the worker wrote resolve to a Symfony form.
         $operation = $entry['post'] ? UtilityOperation::fromLink($entry['link']) : null;
+        // The legacy route refuses every POST with 409, so a plugin's POST entry
+        // aimed at utilities.php would be a button that always fails: show its title only.
+        if ($entry['post'] && $operation === null && $href !== null && parse_url($href, PHP_URL_PATH) === $base . '/utilities.php') {
+            $local = false;
+        }
 
         return new UtilityMenuEntry(
             self::text($entry['title'] ?? null),

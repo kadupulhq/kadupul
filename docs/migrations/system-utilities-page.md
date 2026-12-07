@@ -31,7 +31,7 @@ remembered-filter flags are not carried.
 | `view_logfile`, `clear_logfile`, `purge_logfile` | `clog.php`, which shows the log and confirms a purge before its own POST |
 | `clear_poller_cache`, `rebuild_resource_cache`, `purge_data_source_statistics`, `rebuild_snmpagent_cache`, `clear_user_log`, `view_snmpagent_events&purge` | The menu; nothing runs |
 | `ajax_hosts`, `ajax_hosts_noany` | The same device suggestions, from `get_allowed_ajax_hosts()` |
-| anything else | The `utilities_action` plugin hook, then the menu |
+| anything else | The `utilities_action` plugin hook. An action no plugin claims gives an empty page, as `utilities.php` did |
 
 The six maintenance actions are ported. Each runs only from a POST to
 `/utilities/maintenance/{operation}` whose `utility_maintenance` form token is
@@ -79,8 +79,10 @@ page with plugin output keeps the operator's legacy Content Security Policy and
 a `<base>` at the installation root; the menu alone keeps the Symfony policy.
 Menu entries from `utilities_array` render as escaped text. Links resolve below
 the installation root, or to an `http(s)` URL; other schemes and
-network-path references get no link. A plugin's POST entry gets the legacy token
-only when its link stays on this installation.
+network-path references get no link. A plugin's POST entry gets a form with the
+legacy token only when its link stays below the installation path. A POST entry
+aimed at `utilities.php` itself shows its title without a form, because the
+legacy route refuses every POST.
 
 ## Intentional differences
 
@@ -94,6 +96,14 @@ only when its link stays on this installation.
   probes and tuning recommendations of the legacy summary.
 - Device suggestions answer `application/json` instead of `text/html`; the
   JSON is unchanged.
+- A plugin menu entry that posted to `utilities.php` is shown as text: the POST
+  would answer 409.
+- A query parameter with an array value answers 400 before any plugin action
+  runs.
+- Session messages on the menu render as escaped text instead of through
+  `displayMessages`.
+- `view_tech` without a `tab` opens the summary instead of the last tab
+  remembered in the session.
 - Rebuild Poller Cache runs under a one-hour worker limit instead of an
   unlimited request.
 - Offline and recovery collectors no longer serve System Utilities locally; the

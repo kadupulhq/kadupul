@@ -109,10 +109,12 @@ def verify_utilities(harness, session, user_id, check):
               'System Utilities realm revocation refuses the menu, links and maintenance')
         harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 15)')
 
+        newest_login = harness.sql(f'SELECT MAX(time) FROM user_log WHERE user_id={user_id} AND result=1').strip()
         status, _, url = fetch(maintenance + 'user-log', form('user-log'))
         check(status == 200 and urlsplit(url).path == '/app.php/utilities/login-history', 'System Utilities user log clear redirects to the login history')
         check(count('user_log', "username='utilities-orphan'") == 0
-              and count('user_log', f"user_id={user_id} AND result=1 AND time < '2002-01-01'") <= 1
+              and count('user_log', f"user_id={user_id} AND result=1") == 1
+              and harness.sql(f'SELECT time FROM user_log WHERE user_id={user_id} AND result=1').strip() == newest_login
               and count('user_log', f"user_id={user_id} AND result=0") == 0,
               'System Utilities user log clear keeps only the latest login per account, as before')
 
@@ -132,8 +134,16 @@ def verify_utilities(harness, session, user_id, check):
         status, body, url = fetch(maintenance + 'resource-cache', form('resource-cache'))
         check(status == 200 and urlsplit(url).path == menu and count('settings', "name LIKE 'md5dirsum%'") == 0 and count('poller_resource_cache') == 0,
               'System Utilities resource cache rebuild clears the cache and its checksums')
-        status, _, url = fetch(maintenance + 'poller-cache', form('poller-cache'))
-        check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache', 'System Utilities poller cache rebuild completes and opens the cache view')
+        # The rebuild must restore the cache of every data source from data_local, not just answer.
+        cached = ("SELECT COALESCE(GROUP_CONCAT(CONCAT(local_data_id, ':', rrd_name, ':', action) ORDER BY local_data_id, rrd_name, action), '') "
+                  'FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
+        before = harness.sql(cached).strip()
+        check(count('data_local') == 0 or before != '', 'the poller cache fixture has data sources to rebuild')
+        rebuild_fields = form('poller-cache')
+        harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
+        status, _, url = fetch(maintenance + 'poller-cache', rebuild_fields)
+        check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and harness.sql(cached).strip() == before,
+              'System Utilities poller cache rebuild restores every data source item and opens the cache view')
     finally:
         harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 15)')
         harness.sql("DELETE FROM user_log WHERE username IN ('utilities-probe', 'utilities-orphan') OR time < '2002-01-01'")
@@ -169,6 +179,8 @@ def verify_utilities_plugin_hooks(harness, session, check):
         check('/plugins/utilities_parity/tool.php' in local and '__csrf_magic' in local['/plugins/utilities_parity/tool.php'],
               'a local plugin POST entry posts with the legacy token')
         check(not any('parity.example.invalid' in action for action in forms.forms), 'a remote plugin POST entry gets no form or token')
+        check(not any(urlsplit(action).path.endswith('/utilities.php') for action in forms.forms) and 'Parity Legacy Post' in body,
+              'a plugin POST entry aimed at utilities.php, which refuses POST, shows as text without a form')
         check('javascript:' not in body, 'a plugin link without an http(s) or local destination gets no link')
         check('/plugins/utilities_parity/online.php' in body, 'online-mode plugin entries show on the online main collector')
         check(bool(headers.get('Content-Security-Policy')), 'plugin markup is served under the legacy content security policy')
