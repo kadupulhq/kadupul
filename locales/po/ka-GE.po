@@ -16,12 +16,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -75,19 +75,18 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი აგრეგატული გრაფიკ(ებ)ის წასაშლელად."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "გაუქმება"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "გაგრძელება"
 
@@ -104,9 +103,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "იმისათვის, რომ ქვემოთ მოცემული აგრეგატული გრაფიკები შაბლონზე დაფუძნებულ აგრეგატად გადაიყვანოთ, ისინი მხოლოდ ერთ გრაფიკის შაბლონს უნდა იყენებდნენ.  დააჭირეთ „უკან დაბრუნებას“ და შემდეგ აირჩიეთ მხოლოდ ისეთი აგრეგატული გრაფიკები, რომლებიც ერთსა და იმავე გრაფიკის შაბლონს იყენებენ."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php managers.php
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "უკან დაბრუნება"
@@ -309,10 +308,10 @@ msgid "Matching Graphs"
 msgstr "შესაბამისი გრაფიკები"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -327,12 +326,12 @@ msgid "Graphs"
 msgstr "გრაფიკები"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
@@ -341,10 +340,10 @@ msgid "Part of Aggregate"
 msgstr "აგრეგატის ნაწილი"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
 msgid "Go"
@@ -360,9 +359,9 @@ msgid "Set/Refresh Filters"
 msgstr "ფილტრების დაყენება/განახლება"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -920,11 +919,10 @@ msgstr "მუშაობის ხანგრძლივობა"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
+#: package_import.php plugins.php pollers.php templates_import.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "სტატუსი"
 
@@ -968,9 +966,9 @@ msgstr "გასუფთავება"
 msgid "Purge Discovered Devices"
 msgstr "აღმოჩენილი მოწყობილობების გასუფთავება"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
+#: user_admin.php utilities.php
 msgid "N/A"
 msgstr "არ არის ხელმისაწვდომი"
 
@@ -1045,191 +1043,82 @@ msgstr "მოწყობილობის არჩევის კრიტ�
 msgid "Graph Creation Criteria"
 msgstr "გრაფიკის შექმნის კრიტერიუმები"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "გამორთვა"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Enable"
 msgstr "ჩართვა"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "აღმოჩენა ახლავე"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "აღმოჩენის გაუქმება"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "ქსელის აღმოჩენის დიაპაზონის ეს ფორმა ვადაგასულია. ხელახლა გახსენით ქსელი და გამოიყენეთ მისი მიმდინარე ფორმა."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "ქსელ „%s“-ისთვის მიმდინარე აღმოჩენის ხელახლა გაშვება შეუძლებელია"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "გამორთული ქსელ „%s“-ისთვის აღმოჩენის შესრულება შეუძლებელია"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი ქსელ(ებ)ის წასაშლელად."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი ქსელ(ებ)ის ჩასართავად."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი ქსელ(ებ)ის გამოსართავად."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი ქსელ(ებ)ის აღმოსაჩენად."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "აღმოჩენის გაშვება გამართვის რეჟიმში"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "დააჭირეთ „გაგრძელებას“ მიმდინარე ქსელის აღმოჩენ(ებ)ის გასაუქმებლად."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "ქსელის ფილტრები"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "ქსელები"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "ხელით"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "ყოველდღიურად"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "ყოველკვირეულად"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "ყოველთვიურად"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "ყოველთვიურად დღეს"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "ქსელის სახელი"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "მონაცემთა შემგროვებელი"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "განრიგი"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "სულ IP-ები"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "ამ ქსელის აღმოჩენის მიმდინარე სტატუსი"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "მოლოდინში/მიმდინარე/დასრულებული"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "პროგრესი"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "ჩართული/SNMP ჰოსტები"
-
-#: automation_networks.php pollers.php
+#: pollers.php
 msgid "Threads"
 msgstr "ნაკადები"
 
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "ბოლო გაშვების დრო"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "შემდეგი დაწყება"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "ბოლოს დაწყებული"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "გამორთულია"
 
-#: automation_networks.php data_debug.php pollers.php utilities.php
+#: data_debug.php pollers.php utilities.php
 msgid "Running"
 msgstr "მიმდინარეობს"
 
-#: automation_networks.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr "უქმია"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "არასდროს"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "ქსელები ვერ მოიძებნა"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php pollers.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
 msgid "Refresh"
 msgstr "განახლება"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d წამი"
 
-#: automation_networks.php include/global_settings.php pollers.php
+#: include/global_settings.php pollers.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d წუთი"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php pollers.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d წუთი"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "გაფილტრულის გასუფთავება"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
