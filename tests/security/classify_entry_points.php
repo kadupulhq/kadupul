@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => 'd79a3097f2f05471a80e562e3e27c2f06b2837a52700c835ccf36861911389df',
     'bin/legacy-installer.php' => 'b03baf05027f35662531c1f08721352bfcd81247c560496fbed633672d8680bf',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => 'd79a3097f2f05471a80e562e3e27c2f06b2837a52700c835ccf36861911389df',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -332,7 +332,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => '441e248c750fb0aade8791c3359addf72c7974fd1f10d14db7a9b3319aa403b4',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '20a937028f23c90d9b4d128f793111becd6ffafac82531096684882eaf3263e9',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => 'd79a3097f2f05471a80e562e3e27c2f06b2837a52700c835ccf36861911389df',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2342,9 +2342,9 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'de8c463f0d86b9513973471ad2bacfa963639e1861451d0e9f53b1eb790ac3a7',
+    'config/packages/framework.yaml' => '58c67357626ce29172df1096b8b34912e71853a2b9d62f2d80dc44cf20a0dba6',
     'config/packages/security.yaml' => 'de6bcda8a99c6c8e5541db70b46dc328170b3e7dfe9105804f009ec85fc57a20',
-    'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
+    'config/routes.yaml' => '7064a6340cb7915c9dfdef98c66d206c9f11f47b09770a46958359d14778f6b3',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
@@ -2352,10 +2352,64 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => 'd56812c0eeb9166a01d072fd36faf02a15f14794cd1abab33f2953b840c67a70',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '4e3deec38ab456d9ea9846088650c5a3ff93b15f583608b97eaf7dcb0638aa68',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '550bdf73cc2feb88b1341a7b3c7ea882570f3c17887e0d66ee2b6dfaafa6a052',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '772d8b7a73e0abd9664cd7a5fd8fc50f7112f448379069d2670bdb98f5610639',
 ];
+
+// Report routes admit through ReportGate::admit(): AuthenticatedAccess, then
+// the Security realm voter for realm 21 (admin scope) or 22 (user scope); each
+// report is then checked by the resource voter. The gate, voters and their
+// adapters are pinned together with the native session firewall, and every
+// action must open with the exact admission statements checked below.
+const REPORT_GATE_CLASS = 'Kadupul\\Reporting\\Infrastructure\\Symfony\\ReportGate';
+const REPORT_GATE_ROUTES = [
+    'reporting_reports_admin', 'reporting_reports_user', 'reporting_report_create', 'reporting_report_edit', 'reporting_report_preview',
+    'reporting_report_send', 'reporting_report_item_create', 'reporting_report_item_edit', 'reporting_report_item_operation',
+    'reporting_report_options', 'reporting_report_action', 'reporting_reports_legacy',
+];
+const REPORT_GATE_SOURCES = [
+    'src/Reporting/Infrastructure/Symfony/ReportGate.php' => '90b5dffd053c384f76dd7b828aac2f17a76c96d0227e5288eac027888d832d8d',
+    'src/Reporting/Domain/ReportScope.php' => '8937c8d24a2a38a3b5cec61e314ed5bbb219196e7ba3dee270ac4d836e5967b3',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => 'a254a9fc42de6fe3ac6695c9870c159a49170b20cb45c511048236e83dc5b700',
+    'src/IdentityAccess/Infrastructure/Persistence/DbalRealmAccessChecker.php' => 'ca890ee51dbfc884eecbb2d63b3af3401653abcecf0d0422ca812c6aeb45b230',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => '405b9c79a9e7db5c0071ed65b0881a8a12b73eb13fe56a6521edd50997d26a69',
+    'src/IdentityAccess/Domain/AuthRealm.php' => 'b7990690fb8252e06df82d2bd733343501ab3eeec592c256c222fa0913ca1f95',
+];
+
+function report_gate_reviewed(string $root): bool
+{
+    foreach (REPORT_GATE_SOURCES + NATIVE_SESSION_FIREWALL_SOURCES as $relative => $hash) {
+        if (!is_file($root . '/' . $relative) || hash_file('sha256', $root . '/' . $relative) !== $hash) {
+            return false;
+        }
+    }
+    return glob($root . '/config/services_*.yaml') === [];
+}
+
+/** The action opens with $actor = $gate->admit($scope); if ($actor instanceof Response) { return $actor; }. */
+function report_gate_admits(Stmt\ClassMethod $method): bool
+{
+    $gate = false;
+    foreach ($method->params as $param) {
+        if ($param->var instanceof Expr\Variable && $param->var->name === 'gate') {
+            $gate = type_name($param->type) === REPORT_GATE_CLASS;
+        }
+    }
+    [$first, $second] = array_pad($method->stmts ?? [], 2, null);
+    $call = $first instanceof Stmt\Expression && $first->expr instanceof Expr\Assign && is_variable($first->expr->var, 'actor') ? $first->expr->expr : null;
+    $admits = $call instanceof Expr\MethodCall && is_variable($call->var, 'gate') && $call->name instanceof Node\Identifier
+        && $call->name->toString() === 'admit' && count($call->args) === 1 && $call->args[0] instanceof Node\Arg
+        && !$call->args[0]->unpack && $call->args[0]->name === null && is_variable($call->args[0]->value, 'scope');
+    $returns = $second instanceof Stmt\If_ && $second->elseifs === [] && $second->else === null
+        && $second->cond instanceof Expr\Instanceof_ && is_variable($second->cond->expr, 'actor')
+        && $second->cond->class instanceof Name && $second->cond->class->toString() === 'Symfony\\Component\\HttpFoundation\\Response'
+        && count($second->stmts) === 1 && $second->stmts[0] instanceof Stmt\Return_ && $second->stmts[0]->expr !== null
+        && is_variable($second->stmts[0]->expr, 'actor');
+
+    return $gate && $admits && $returns;
+}
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
@@ -2365,7 +2419,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
-    'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
+    'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'a7f7a96445ef2c9eabe5f274a34e6f817a8bf811ea3834ed0d47144085d9e387',
     'templates/platform/logout_message.html.twig' => 'f710aad05e2c4ec4aa73aa50d4c09556f0987389067d6d7c54f70fe23cec8b04',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
@@ -3586,6 +3640,15 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:asset_register' : 'unknown',
                                 $valid ? $route['detail'] . '; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at ' . $review
                                     : 'asset authentication handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if (in_array($route['name'], REPORT_GATE_ROUTES, true)) {
+                            $valid = str_starts_with($path, 'src/Reporting/Infrastructure/Symfony/Controller/')
+                                && str_starts_with($name, 'Kadupul\\Reporting\\Infrastructure\\Symfony\\Controller\\')
+                                && str_starts_with($route['path'], '/reports/') && report_gate_admits($method) && report_gate_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security native session; AuthenticatedAccess + realm 21 (admin) or 22 (user) by scope; per-report resource voter'
+                                    : 'report gate admission changed or is incomplete'];
                             continue;
                         }
                         if ($route['name'] === 'platform_installer') {

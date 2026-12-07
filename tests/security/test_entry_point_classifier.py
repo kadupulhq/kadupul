@@ -1227,6 +1227,59 @@ def verify_asset_authentication_pins():
     return failures, count
 
 
+def verify_report_gate_pins():
+    """Report routes are admitted only through the pinned gate and its exact opening statements."""
+    project = Path(__file__).resolve().parents[2]
+    classifier = inventory.CLASSIFIER.read_text()
+    paths = []
+    for name in ('REPORT_GATE_SOURCES', 'NATIVE_SESSION_FIREWALL_SOURCES'):
+        block = re.search(r'const ' + name + r' = \[(.*?)\n\];', classifier, re.S)
+        if block is None:
+            return [name + ' source pins are missing'], 1
+        paths.extend(re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1]))
+    controllers = sorted(str(path.relative_to(project)) for path in (project / 'src/Reporting/Infrastructure/Symfony/Controller').glob('*.php'))
+    paths = sorted(set(paths + controllers))
+    failures = []
+    count = 0
+    with tempfile.TemporaryDirectory(prefix='report-gate-pins-') as directory:
+        root = tree(directory)
+        for path in paths:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(project / path, root / path)
+        rows = run(root, [])
+        count += 1
+        entries = {path: row for path, row in rows.items() if path.startswith('app.php/reports/')}
+        if len(entries) != 12 or any(not row[0].startswith('symfony:reporting_') for row in entries.values()):
+            failures.append('reviewed report gate was not admitted: ' + repr(entries))
+        pinned = [path for path in paths if path not in controllers]
+        for path in pinned:
+            original = (root / path).read_bytes()
+            (root / path).write_bytes(original + b'\n# Unreviewed authorization change.\n')
+            count += 1
+            try:
+                if any(run(root, []).get(entry, ('missing',))[0] != 'unknown' for entry in entries):
+                    failures.append('changed report gate source retained admission: ' + path)
+            except SystemExit:
+                pass  # Other pinned adapters may reject the whole tree.
+            finally:
+                (root / path).write_bytes(original)
+        controller = root / 'src/Reporting/Infrastructure/Symfony/Controller/ReportController.php'
+        original = controller.read_text()
+        for label, needle, replacement in (
+            ('gate call removed', '$actor = $gate->admit($scope);', '$actor = $gate->administers() ? null : null;'),
+            ('refusal not returned', 'if ($actor instanceof Response) {\n            return $actor;', 'if ($actor instanceof Response) {\n            $actor = null;'),
+        ):
+            if needle not in original:
+                failures.append('report controller fixture no longer contains: ' + label)
+                continue
+            controller.write_text(original.replace(needle, replacement, 1))
+            count += 1
+            if run(root, []).get('app.php/reports/admin', ('missing',))[0] != 'unknown':
+                failures.append('report route without the gate retained admission: ' + label)
+            controller.write_text(original)
+    return failures, count
+
+
 def main():
     failures = verify_inventory_pipeline()
     count = 4
@@ -1242,6 +1295,9 @@ def main():
     asset_failures, asset_count = verify_asset_authentication_pins()
     failures.extend(asset_failures)
     count += asset_count
+    report_failures, report_count = verify_report_gate_pins()
+    failures.extend(report_failures)
+    count += report_count
     # Real reviewed Data Input routes must pin private/application callees too.
     # Mutate owned copies of the actual source; unchanged action/adapter bytes
     # must not leave the realm annotation identical after removing enforcement.
