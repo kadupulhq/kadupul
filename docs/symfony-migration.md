@@ -3270,6 +3270,17 @@ current-account, realm and device permissions. Maintenance actions, detailed
 legacy diagnostics and plugin entries keep their existing paths. The slice does
 not retire `utilities.php` or claim a reduction in its global statements.
 
+### RRD Cleaner and spike removal
+
+The [RRD Cleaner and spike removal slice](migrations/rrd-cleaner-spike-removal.md)
+turns `rrdcleaner.php` and `spikekill.php` into forwarding shims. The RRD Cleaner
+list, filters and preferences are Twig views. Queueing files and rescanning are
+confirmed POSTs with CSRF; the legacy GET actions only open those confirmations.
+Spike removal is a POST-only route that the graph page's existing request reaches.
+`RealmVoter` and the new `KADUPUL_VIEW_GRAPH` attribute of `ResourceAccessVoter`
+decide access behind the native session firewall. Removal of queued files stays
+with `poller_maintenance.php`. LTS is unchanged.
+
 ### SNMP notification receiver editor
 
 The General tab of an SNMP notification receiver (`managers.php?action=edit`)
