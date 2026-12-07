@@ -18,7 +18,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
     'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
     'collectors': {edit: 'collection_collector_edit', action: 'collection_collector_action', limit: constant('Kadupul\\Collection\\Application\\Port\\CollectorEditor::MAX_SELECTION')},
-    'notification-receivers': {create: 'notification_receiver_create', edit: 'notification_receiver_edit', action: 'notification_receiver_action', limit: constant('Kadupul\\Platform\\Application\\Port\\NotificationReceiverStore::MAX_SELECTION')}
+    'notification-receivers': {create: 'notification_receiver_create', edit: 'notification_receiver_edit', action: 'notification_receiver_action', limit: constant('Kadupul\\Platform\\Application\\Port\\NotificationReceiverStore::MAX_SELECTION')},
+    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 <h1>{{ screen.title|trans }}</h1>
 {% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
@@ -189,6 +190,17 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'tree_rule') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'tree_rule') }}</button>
+</form>
+{% elseif screen.value == 'networks' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'discover'}) }}">{{ 'Discover selected now'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'cancel'}) }}">{{ 'Cancel discovery of selected'|trans({}, 'automation') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>

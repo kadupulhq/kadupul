@@ -89,13 +89,13 @@ final readonly class LegacyDatabaseCall
         global $affected_rows;
         $pdo = LegacyDatabaseConnection::select($db_conn);
         if ($pdo !== null) {
-            $affected_rows[spl_object_hash($pdo)] = 0;
+            $affected_rows[spl_object_id($pdo)] = 0;
         }
         $count = $this->run('Exec', $operation, $log, $pdo ?? $db_conn, $failed);
         if ($failed) {
             return false;
         }
-        $affected_rows[spl_object_hash($pdo)] = (int) $count;
+        $affected_rows[spl_object_id($pdo)] = (int) $count;
 
         return true;
     }

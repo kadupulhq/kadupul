@@ -16,12 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Odstrániť"
 
@@ -75,17 +74,17 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce agregované grafy."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php plugins.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušiť"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Continue"
 msgstr "Pokračovať"
@@ -103,10 +102,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "Aby bolo možné nižšie uvedené agregované grafy migrovať na agregát založený na šablóne, musia používať iba jednu šablónu grafu.  Stlačte „Späť“ a potom vyberte iba agregované grafy, ktoré používajú rovnakú šablónu grafu."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php
-#: templates/platform/permission_denied.html.twig
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Späť"
 
@@ -308,10 +306,10 @@ msgid "Matching Graphs"
 msgstr "Zodpovedajúce grafy"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -326,10 +324,10 @@ msgid "Graphs"
 msgstr "Grafy"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -340,10 +338,10 @@ msgid "Part of Aggregate"
 msgstr "Súčasť agregátu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Spustiť"
@@ -357,9 +355,9 @@ msgid "Set/Refresh Filters"
 msgstr "Nastaviť/obnoviť filtre"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
@@ -912,10 +910,10 @@ msgstr "Doba prevádzky"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php package_import.php plugins.php
-#: templates_import.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+#: package_import.php plugins.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stav"
 
@@ -959,9 +957,9 @@ msgstr "Vyčistiť"
 msgid "Purge Discovered Devices"
 msgstr "Vyčistiť objavené zariadenia"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php user_admin.php
+#: utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1035,189 +1033,75 @@ msgstr "Kritériá výberu zariadení"
 msgid "Graph Creation Criteria"
 msgstr "Kritériá vytvorenia grafov"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: plugins.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php plugins.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Zakázať"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php plugins.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Povoliť"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Objaviť teraz"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Zrušiť objavovanie"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Tento formulár rozsahu objavovania siete vypršal. Otvorte sieť znova a použite jej aktuálny formulár."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Objavovanie nie je možné reštartovať, kým prebieha objavovanie pre sieť „%s“"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Objavovanie nie je možné spustiť pre zakázanú sieť „%s“"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Kliknutím na „Pokračovať“ odstránite nasledujúce siete."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Kliknutím na „Pokračovať“ povolíte nasledujúce siete."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Kliknutím na „Pokračovať“ zakážete nasledujúce siete."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Kliknutím na „Pokračovať“ spustíte objavovanie nasledujúcich sietí."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Spustiť objavovanie v režime ladenia"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Kliknutím na „Pokračovať“ zrušíte prebiehajúce objavovanie sietí."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Filtre sietí"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "Siete"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "Manuálne"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "Denne"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "Týždenne"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "Mesačne"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Mesačne v daný deň"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Názov siete"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Zberač dát"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Plán"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Celkový počet IP"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Aktuálny stav objavovania tejto siete"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "Čakajúce/Bežiace/Hotové"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Priebeh"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Funkčné/SNMP zariadenia"
-
-#: automation_networks.php
-msgid "Threads"
-msgstr "Vlákna"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Posledná doba behu"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Ďalší štart"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Naposledy spustené"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Zakázané"
 
-#: automation_networks.php data_debug.php utilities.php
+#: data_debug.php utilities.php
 msgid "Running"
 msgstr "Beží"
 
-#: automation_networks.php utilities.php
+#: utilities.php
 msgid "Idle"
 msgstr "Nečinné"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "Nikdy"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Nenašli sa žiadne siete"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Obnoviť"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d s"
 
-#: automation_networks.php include/global_settings.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minúta"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d min."
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Vymazať filtrované"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"

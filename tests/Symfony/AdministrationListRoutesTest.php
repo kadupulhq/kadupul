@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::NotificationReceivers, ListScreen::Collectors, ListScreen::Networks], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -137,9 +137,9 @@ final class AdministrationListRoutesTest extends TestCase
                 continue;
             }
             if ($native) {
-                // SNMP Option Sets have no PHP forms left to open.
-                self::assertContains('/automation/snmp-options/new', $links);
-                self::assertContains('/automation/snmp-options/7/edit', $links);
+                // SNMP Option Sets and Networks have no PHP forms left to open.
+                self::assertContains('/automation/' . $screen->value . '/new', $links);
+                self::assertContains('/automation/' . $screen->value . '/7/edit', $links);
                 self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
@@ -217,7 +217,25 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertSame(1, $rulesPath->query('//a[@href="/monitor/app.php/automation/' . $screen . '/new"]')->length);
         }
 
-        $other = (string) $this->get(ListScreen::Networks)->getContent();
+        $networks = new \DOMDocument();
+        self::assertTrue(@$networks->loadHTML((string) $this->kernel->handle(Request::create('/monitor/app.php/automation/networks?rows=5000', server: $server))->getContent()));
+        $networksPath = new \DOMXPath($networks);
+        $form = $networksPath->query('//form[.//table[@id="administration-list"]]')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $form);
+        self::assertSame(['get', '/monitor/app.php/automation/networks/actions/delete'], [strtolower($form->getAttribute('method')), $form->getAttribute('action')]);
+        $buttons = $networksPath->query('.//button[@type="submit"]', $form);
+        self::assertSame(
+            ['Delete selected', 'Disable selected', 'Enable selected', 'Discover selected now', 'Cancel discovery of selected'],
+            array_map(static fn(\DOMNode $button): string => trim((string) $button->textContent), iterator_to_array($buttons))
+        );
+        self::assertSame(
+            ['', '/monitor/app.php/automation/networks/actions/disable', '/monitor/app.php/automation/networks/actions/enable', '/monitor/app.php/automation/networks/actions/discover', '/monitor/app.php/automation/networks/actions/cancel'],
+            array_map(static fn(\DOMElement $button): string => $button->getAttribute('formaction'), iterator_to_array($buttons))
+        );
+        self::assertSame(5000, $networksPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
+        self::assertSame(1, $networksPath->query('//a[@href="/monitor/app.php/automation/networks/new"]')->length);
+
+        $other = (string) $this->get(ListScreen::DataQueries)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
@@ -280,7 +298,11 @@ final class AdministrationListRoutesTest extends TestCase
             $response = $this->kernel->handle($request);
             self::assertSame(200, $response->getStatusCode());
             self::assertSame('fr', $request->getLocale());
-            if (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
+            if ($screen === ListScreen::Networks) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
+                self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
+                self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
@@ -328,7 +350,8 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::Networks, '?rows=10')->getContent()));
         $xpath = new \DOMXPath($dom);
         $columns = array_keys(ListScreen::Networks->columns());
-        $cells = array_map(static fn(\DOMNode $cell): string => trim($cell->textContent), iterator_to_array($xpath->query('//table[@id="administration-list"]/tbody/tr[1]/td')));
+        // The first cell holds the row's selection checkbox.
+        $cells = array_map(static fn(\DOMNode $cell): string => trim($cell->textContent), iterator_to_array($xpath->query('//table[@id="administration-list"]/tbody/tr[1]/td[not(.//input[@type="checkbox"])]')));
         $row = array_combine($columns, $cells);
         self::assertSame('65,536', $row['total_ips']);
         self::assertSame('1,234', $row['up_hosts']);

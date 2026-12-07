@@ -16,12 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
 
-#: aggregate_graphs.php aggregate_templates.php automation_networks.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ștergere"
 
@@ -75,17 +74,17 @@ msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr "Faceți clic pe „Continuare” pentru a șterge graficele agregat următoare."
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: plugins.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: lib/html.php lib/html_form.php lib/html_reports.php plugins.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php tree.php user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_reports.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Continue"
 msgstr "Continuare"
@@ -103,10 +102,9 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr "Pentru a migra graficele agregat de mai jos la un agregat bazat pe șablon, acestea trebuie să utilizeze un singur șablon de grafic.  Apăsați „Revenire”, apoi selectați doar graficele agregat care utilizează același șablon de grafic."
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_networks.php automation_tree_rules.php
-#: data_queries.php graphs.php include/auth.php lib/api_aggregate.php
-#: lib/html_form.php lib/html_reports.php
-#: templates/platform/permission_denied.html.twig
+#: automation_graph_rules.php automation_tree_rules.php data_queries.php
+#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: lib/html_reports.php templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Revenire"
 
@@ -308,10 +306,10 @@ msgid "Matching Graphs"
 msgstr "Grafice potrivite"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -326,10 +324,10 @@ msgid "Graphs"
 msgstr "Grafice"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php plugins.php rrdcleaner.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -340,10 +338,10 @@ msgid "Part of Aggregate"
 msgstr "Parte a agregatului"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php tree.php user_admin.php
 msgid "Go"
 msgstr "Start"
@@ -357,9 +355,9 @@ msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: automation_networks.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
 msgid "Clear"
@@ -912,10 +910,10 @@ msgstr "Timp de funcționare"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php package_import.php plugins.php
-#: templates_import.php user_admin.php user_group_admin.php utilities.php
+#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: lib/api_automation.php lib/html_reports.php lib/installer.php
+#: package_import.php plugins.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stare"
 
@@ -959,9 +957,9 @@ msgstr "Epurare"
 msgid "Purge Discovered Devices"
 msgstr "Epurare dispozitive descoperite"
 
-#: automation_devices.php automation_networks.php data_debug.php
-#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php user_admin.php utilities.php
+#: automation_devices.php data_debug.php lib/functions.php lib/html.php
+#: lib/html_reports.php lib/spikekill.php plugins.php user_admin.php
+#: utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1035,189 +1033,75 @@ msgstr "Criterii de selecție a dispozitivelor"
 msgid "Graph Creation Criteria"
 msgstr "Criterii de creare a graficelor"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: plugins.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php plugins.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Dezactivare"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php plugins.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enable"
 msgstr "Activare"
 
-#: automation_networks.php
-msgid "Discover Now"
-msgstr "Descoperire acum"
-
-#: automation_networks.php
-msgid "Cancel Discovery"
-msgstr "Anulare descoperire"
-
-#: automation_networks.php
-msgid "This Network Discovery Range form has expired. Open the network again and use its current form."
-msgstr "Acest formular de interval de rețea pentru descoperire a expirat. Deschideți din nou rețeaua și utilizați formularul curent."
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Restart Discovery for Discovery in Progress for Network '%s'"
-msgstr "Nu se poate reporni descoperirea pentru descoperirea în curs a rețelei „%s”"
-
-#: automation_networks.php
-#, php-format
-msgid "Can Not Perform Discovery for Disabled Network '%s'"
-msgstr "Nu se poate efectua descoperirea pentru rețeaua dezactivată „%s”"
-
-#: automation_networks.php
-msgid "Click 'Continue' to delete the following Network(s)."
-msgstr "Faceți clic pe „Continuare” pentru a șterge rețelele următoare."
-
-#: automation_networks.php
-msgid "Click 'Continue' to enable the following Network(s)."
-msgstr "Faceți clic pe „Continuare” pentru a activa rețelele următoare."
-
-#: automation_networks.php
-msgid "Click 'Continue' to disable the following Network(s)."
-msgstr "Faceți clic pe „Continuare” pentru a dezactiva rețelele următoare."
-
-#: automation_networks.php
-msgid "Click 'Continue' to discover the following Network(s)."
-msgstr "Faceți clic pe „Continuare” pentru a descoperi rețelele următoare."
-
-#: automation_networks.php
-msgid "Run discover in debug mode"
-msgstr "Rulare descoperire în modul de depanare"
-
-#: automation_networks.php
-msgid "Click 'Continue' to cancel ongoing Network Discovery(s)."
-msgstr "Faceți clic pe „Continuare” pentru a anula descoperirile de rețea în curs."
-
-#: automation_networks.php
-msgid "Network Filters"
-msgstr "Filtre de rețea"
-
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Networks"
 msgstr "Rețele"
 
-#: automation_networks.php tree.php
+#: tree.php
 msgid "Manual"
 msgstr "Manual"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 msgid "Daily"
 msgstr "Zilnic"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Weekly"
 msgstr "Săptămânal"
 
-#: automation_networks.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Monthly"
 msgstr "Lunar"
 
-#: automation_networks.php
-msgid "Monthly on Day"
-msgstr "Lunar, în ziua"
-
-#: automation_networks.php
-msgid "Network Name"
-msgstr "Nume rețea"
-
-#: automation_networks.php
-msgid "Data Collector"
-msgstr "Colector de date"
-
-#: automation_networks.php
-msgid "Schedule"
-msgstr "Program"
-
-#: automation_networks.php
-msgid "Total IPs"
-msgstr "Total IP-uri"
-
-#: automation_networks.php
-msgid "The Current Status of this Network's Discovery"
-msgstr "Starea curentă a descoperirii acestei rețele"
-
-#: automation_networks.php
-msgid "Pending/Running/Done"
-msgstr "În așteptare/În curs/Finalizat"
-
-#: automation_networks.php
-msgid "Progress"
-msgstr "Progres"
-
-#: automation_networks.php
-msgid "Up/SNMP Hosts"
-msgstr "Gazde active/SNMP"
-
-#: automation_networks.php
-msgid "Threads"
-msgstr "Fire de execuție"
-
-#: automation_networks.php
-msgid "Last Runtime"
-msgstr "Ultima durată de rulare"
-
-#: automation_networks.php
-msgid "Next Start"
-msgstr "Următoarea pornire"
-
-#: automation_networks.php
-msgid "Last Started"
-msgstr "Ultima pornire"
-
-#: automation_networks.php data_debug.php data_sources.php data_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_reports.php lib/html_utility.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Dezactivat"
 
-#: automation_networks.php data_debug.php utilities.php
+#: data_debug.php utilities.php
 msgid "Running"
 msgstr "În execuție"
 
-#: automation_networks.php utilities.php
+#: utilities.php
 msgid "Idle"
 msgstr "Inactiv"
 
-#: automation_networks.php include/global_arrays.php
-#: include/global_settings.php lib/html_reports.php user_admin.php
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
 msgid "Never"
 msgstr "Niciodată"
 
-#: automation_networks.php
-msgid "No Networks Found"
-msgstr "Nu a fost găsită nicio rețea"
-
-#: automation_networks.php data_debug.php lib/clog_webapi.php
-#: lib/html_graph.php lib/html_tree.php utilities.php
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Reîmprospătare"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Seconds"
 msgstr "%d secunde"
 
-#: automation_networks.php include/global_settings.php
+#: include/global_settings.php
 #, php-format
 msgid "%d Minute"
 msgstr "%d minut"
 
-#: automation_networks.php data_sources.php include/global_arrays.php
-#: include/global_settings.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Minutes"
 msgstr "%d minute"
-
-#: automation_networks.php
-msgid "Clear Filtered"
-msgstr "Golire filtrate"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
