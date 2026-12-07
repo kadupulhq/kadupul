@@ -32,6 +32,7 @@ Cacti CHANGELOG
 -issue: The signed NetSNMP_Device and Synology_NAS packages still carry the previous disk counter scripts, and this branch can not re-sign them; importing either package again, or an installer run that does, writes those copies over scripts/ss_net_snmp_disk_io.php and scripts/ss_net_snmp_disk_bytes.php, so restore the scripts from this release afterwards
 -security: Import a template, package or color file only when PHP reports a complete upload it received in that request
 -security: Mask credential columns in the statement logged when saving a device or other row with credentials fails
+-security: Settings pages no longer render saved passwords, and a password whose confirmation differs is not kept for the redisplay
 
 1.2.32
 -issue: Retain the previous poller cache on failed reads or transactional replacement and report rebuild failures; tables that are not InnoDB keep the 1.2.31 non-transactional writes
