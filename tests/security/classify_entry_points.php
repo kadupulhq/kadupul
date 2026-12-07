@@ -2369,7 +2369,7 @@ const REPORT_GATE_ROUTES = [
     'reporting_report_options', 'reporting_report_action', 'reporting_reports_legacy',
 ];
 const REPORT_GATE_SOURCES = [
-    'src/Reporting/Infrastructure/Symfony/ReportGate.php' => '90b5dffd053c384f76dd7b828aac2f17a76c96d0227e5288eac027888d832d8d',
+    'src/Reporting/Infrastructure/Symfony/ReportGate.php' => 'aed331f053b2fda489a98244cc547eb38c8d9bb78ddb29ee6218c4c6f05636ae',
     'src/Reporting/Domain/ReportScope.php' => '8937c8d24a2a38a3b5cec61e314ed5bbb219196e7ba3dee270ac4d836e5967b3',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => 'a254a9fc42de6fe3ac6695c9870c159a49170b20cb45c511048236e83dc5b700',
