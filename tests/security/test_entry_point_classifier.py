@@ -1159,6 +1159,49 @@ def verify_native_session_firewall_pins():
     return failures, count
 
 
+def verify_sign_in_firewall_pins():
+    project = Path(__file__).resolve().parents[2]
+    classifier = inventory.CLASSIFIER.read_text()
+    paths = []
+    for name in ('SIGN_IN_FIREWALL_SOURCES', 'NATIVE_SESSION_FIREWALL_SOURCES', 'ABOUT_AUTHENTICATION_SOURCES'):
+        block = re.search(r'const ' + name + r' = \[(.*?)\n\];', classifier, re.S)
+        if block is None:
+            return [name + ' source pins are missing'], 1
+        paths.extend(re.findall(r"'([^']+)' => '[a-f0-9]{64}'", block[1]))
+    signed = re.search(r'const SIGN_IN_FIREWALL_SOURCES = \[(.*?)\n\];', classifier, re.S)
+    own = re.findall(r"'([^']+)' => '[a-f0-9]{64}'", signed[1])
+    paths = sorted(set(paths))
+    entries = {'app.php/login': 'symfony:identity_login',
+               'app.php/logout': 'symfony:identity_logout',
+               'app.php/logout/confirm': 'symfony:identity_logout_confirm',
+               'app.php/account/password': 'symfony:identity_password'}
+    failures = []
+    count = 0
+    with tempfile.TemporaryDirectory(prefix='sign-in-firewall-pins-') as directory:
+        root = tree(directory)
+        for path in paths:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(project / path, root / path)
+        rows = run(root, [])
+        count += 1
+        if any(rows.get(path, ('missing',))[0] != gate for path, gate in entries.items()):
+            failures.append('reviewed sign-in firewall was not admitted: ' + repr({p: rows.get(p) for p in entries}))
+        # Each pinned source of the sign-in firewall itself withdraws admission.
+        for path in own:
+            original = (root / path).read_bytes()
+            (root / path).write_bytes(original + b'\n# Unreviewed authentication change.\n')
+            count += 1
+            try:
+                rows = run(root, [])
+                if any(rows.get(entry, ('missing',))[0] != 'unknown' for entry in entries):
+                    failures.append('changed sign-in firewall source retained admission: ' + path)
+            except SystemExit:
+                pass
+            finally:
+                (root / path).write_bytes(original)
+    return failures, count
+
+
 def verify_logout_presentation_pins():
     project = Path(__file__).resolve().parents[2]
     classifier = inventory.CLASSIFIER.read_text()
@@ -1237,6 +1280,9 @@ def main():
     firewall_failures, firewall_count = verify_native_session_firewall_pins()
     failures.extend(firewall_failures)
     count += firewall_count
+    sign_in_failures, sign_in_count = verify_sign_in_firewall_pins()
+    failures.extend(sign_in_failures)
+    count += sign_in_count
     asset_failures, asset_count = verify_asset_authentication_pins()
     failures.extend(asset_failures)
     count += asset_count

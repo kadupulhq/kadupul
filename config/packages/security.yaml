@@ -30,5 +30,27 @@ security:
             stateless: true
             custom_authenticators:
                 - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
+        # ADR 0015 stage b: sign-in, logout, password change and the second
+        # factor on a session firewall. It matches nothing until
+        # kadupul.security.session_firewall is true, which only the test
+        # environment sets before stage e1 covers every page with it.
+        main:
+            request_matcher: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\SessionFirewallRoutes
+            provider: kadupul_accounts
+            user_checker: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserChecker
+            custom_authenticators:
+                - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator
+            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LocalLoginAuthenticator
+            login_throttling:
+                limiter: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LoginThrottlingLimiter
+            logout:
+                path: identity_logout
+                target: identity_login
+                enable_csrf: true
+                csrf_parameter: _csrf_token
+                csrf_token_id: logout
+                invalidate_session: true
     access_control:
         - { path: ^/v1(?:/|$), roles: IS_AUTHENTICATED_FULLY }
+        - { path: ^/(?:login|logout|logout/confirm)$, roles: PUBLIC_ACCESS }
+        - { path: ^/account/password$, roles: IS_AUTHENTICATED }

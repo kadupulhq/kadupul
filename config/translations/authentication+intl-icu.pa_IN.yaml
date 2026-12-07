@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "ਲੌਗਇਨ ਦੀਆਂ ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋਈਆਂ। {count, plural, one {{number} ਮਿੰਟ} other {{number} ਮਿੰਟ}} ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"

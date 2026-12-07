@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Too many login attempts. Wait {count, plural, one {{number} minute} other {{number} minutes}} and try again.": "Isku-dayo gelitaan badan ayaa la sameeyay. Sug {count, plural, one {{number} daqiiqo} other {{number} daqiiqo}} kadibna mar kale isku day."

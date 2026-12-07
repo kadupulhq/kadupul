@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Infrastructure\Symfony;
 
+use Kadupul\Platform\Contract\InstallationPaths;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Symfony\Component\Asset\Context\ContextInterface;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFunction;
 
@@ -21,7 +23,8 @@ use Twig\Attribute\AsTwigFunction;
  * installation root, but /public/index.php gives <root>/public. Legacy pages,
  * include/ files and link.php always live below url_path.
  */
-final class InstallationContext implements ContextInterface
+#[AsAlias(InstallationPaths::class)]
+final class InstallationContext implements ContextInterface, InstallationPaths
 {
     private ?string $basePath = null;
 
@@ -40,6 +43,7 @@ final class InstallationContext implements ContextInterface
 
     /** URL of a page or file given relative to the installation root, such as "host.php". */
     #[AsTwigFunction('installation_path')]
+    #[\Override]
     public function path(string $relativePath): string
     {
         return $this->getBasePath() . '/' . ltrim($relativePath, '/');
