@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Δεν ήταν δυνατή η φόρτωση της σελίδας. Φορτώστε ξανά πριν δοκιμάσετε πάλι."
 "Page is not defined.  Therefore, it cannot be displayed.": "Η σελίδα δεν έχει οριστεί. Επομένως, δεν μπορεί να εμφανιστεί."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Ο εξωτερικός σύνδεσμος με ID '%id%' και τίτλο '%title%' επιχείρησε να εισαγάγει μη έγκυρο URL και αποκλείστηκε!"
+"The file '%file%' does not exist!!": "Το αρχείο '%file%' δεν υπάρχει!!"

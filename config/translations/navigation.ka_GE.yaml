@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "გვერდის ჩატვირთვა ვერ მოხერხდა. ხელახლა ცდამდე გადატვირთეთ."
 "Page is not defined.  Therefore, it cannot be displayed.": "გვერდი განსაზღვრული არ არის.  ამიტომ მისი ჩვენება შეუძლებელია."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "გარე ბმულმა ID '%id%' სათაურით '%title%' სცადა არასწორი URL-ის ინექცია და დაიბლოკა!"
+"The file '%file%' does not exist!!": "ფაილი '%file%' არ არსებობს!!"

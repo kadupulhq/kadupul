@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Nepavyko įkelti puslapio. Prieš bandydami dar kartą įkelkite iš naujo."
 "Page is not defined.  Therefore, it cannot be displayed.": "Puslapis neapibrėžtas.  Todėl jo parodyti negalima."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Išorinė nuoroda, ID „%id%“, pavadinimu „%title%“, bandė įterpti neteisingą URL ir buvo užblokuota!"
+"The file '%file%' does not exist!!": "Failas '%file%' neegzistuoja!!"

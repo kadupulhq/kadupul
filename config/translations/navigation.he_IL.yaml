@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "לא ניתן היה לטעון את הדף. טענו מחדש לפני ניסיון נוסף."
 "Page is not defined.  Therefore, it cannot be displayed.": "הדף אינו מוגדר. לכן לא ניתן להציג אותו."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "מזהה קישור חיצוני '%id%' עם הכותרת '%title%' ניסה להזריק URL לא חוקי ונחסם!"
+"The file '%file%' does not exist!!": "הקובץ '%file%' אינו קיים!!"

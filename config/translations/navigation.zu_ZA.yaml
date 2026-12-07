@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Ikhasi alikwazanga ukulayishwa. Layisha kabusha ngaphambi kokuzama futhi."
 "Page is not defined.  Therefore, it cannot be displayed.": "Ikhasi alichaziwe. Ngakho-ke, alikwazi ukuboniswa."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "I-ID Yesixhumanisi Sangaphandle '%id%' enesihloko esithi '%title%' izame ukufaka i-URL engavumelekile futhi yavinjelwa!"
+"The file '%file%' does not exist!!": "Ifayela '%file%' alikho!!"

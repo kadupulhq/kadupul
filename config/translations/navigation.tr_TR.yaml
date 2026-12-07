@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Sayfa yüklenemedi. Yeniden denemeden önce sayfayı yenileyin."
 "Page is not defined.  Therefore, it cannot be displayed.": "Sayfa tanımlanmamış. Bu nedenle görüntülenemez."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "'%id%' ID'li ve '%title%' Başlıklı Harici Bağlantı geçersiz bir URL enjekte etmeye çalıştı ve engellendi!"
+"The file '%file%' does not exist!!": "'%file%' dosyası mevcut değil!!"

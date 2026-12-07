@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Страницата не можа да се зареди. Презаредете, преди да опитате отново."
 "Page is not defined.  Therefore, it cannot be displayed.": "Страницата не е дефинирана. Следователно не може да се покаже."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Външна връзка с ID '%id%' и заглавие '%title%' се опита да инжектира невалиден URL и беше блокирана!"
+"The file '%file%' does not exist!!": "Файлът '%file%' не съществува!!"

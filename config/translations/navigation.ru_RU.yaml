@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Не удалось загрузить страницу. Перезагрузите её перед повторной попыткой."
 "Page is not defined.  Therefore, it cannot be displayed.": "Страница не определена. Поэтому это не может быть отображено."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Внешняя ссылка с ID '%id%' и заголовком '%title%' попыталась внедрить недопустимый URL и была заблокирована!"
+"The file '%file%' does not exist!!": "Файл '%file%' не существует!!"

@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Stránku nebolo možné načítať. Pred ďalším pokusom ju znova načítajte."
 "Page is not defined.  Therefore, it cannot be displayed.": "Stránka nie je definovaná.  Preto ju nie je možné zobraziť."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externý odkaz ID '%id%' s názvom '%title%' sa pokúsil vložiť neplatnú URL a bol zablokovaný!"
+"The file '%file%' does not exist!!": "Súbor '%file%' neexistuje!!"

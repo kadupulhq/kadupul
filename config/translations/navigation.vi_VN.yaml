@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "Không thể tải trang. Hãy tải lại trước khi thử lại."
 "Page is not defined.  Therefore, it cannot be displayed.": "Trang không được xác định. Do đó, nó không thể được hiển thị."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Liên kết ngoài ID '%id%' với Tiêu đề '%title%' đã cố chèn một URL không hợp lệ và bị chặn!"
+"The file '%file%' does not exist!!": "Tệp '%file%' không tồn tại!!"

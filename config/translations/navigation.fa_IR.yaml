@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "صفحه بارگذاری نشد. پیش از تلاش دوباره، آن را دوباره بارگذاری کنید."
 "Page is not defined.  Therefore, it cannot be displayed.": "صفحه تعریف نشده است. بنابراین امکان نمایش آن وجود ندارد."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "پیوند خارجی با شناسه «%id%» و عنوان «%title%» تلاش کرد یک URL نامعتبر تزریق کند و مسدود شد!"
+"The file '%file%' does not exist!!": "فایل '%file%' وجود ندارد!!"

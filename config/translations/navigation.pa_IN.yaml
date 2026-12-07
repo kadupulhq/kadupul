@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੀਲੋਡ ਕਰੋ।"
 "Page is not defined.  Therefore, it cannot be displayed.": "ਪੰਨਾ ਪਰਿਭਾਸ਼ਿਤ ਨਹੀਂ ਹੈ।  ਇਸ ਲਈ, ਇਸਨੂੰ ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।"
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ਸਿਰਲੇਖ '%id%' ਵਾਲੇ ਬਾਹਰੀ ਲਿੰਕ ID '%title%' ਨੇ ਅਵੈਧ URL ਪਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਅਤੇ ਇਸ ਨੂੰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ!"
+"The file '%file%' does not exist!!": "ਫ਼ਾਈਲ '%file%' ਮੌਜੂਦ ਨਹੀਂ ਹੈ!!"

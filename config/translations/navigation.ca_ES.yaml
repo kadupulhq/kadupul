@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "No s'ha pogut carregar la pàgina. Torneu-la a carregar abans de tornar-ho a provar."
 "Page is not defined.  Therefore, it cannot be displayed.": "La pàgina no està definida.  Per tant, no es pot mostrar."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "L'enllaç extern amb ID «%id%» i títol «%title%» ha intentat injectar un URL no vàlid i s'ha bloquejat!"
+"The file '%file%' does not exist!!": "El fitxer '%file%' no existeix!!"

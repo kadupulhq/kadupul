@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಮರುಲೋಡ್ ಮಾಡಿ."
 "Page is not defined.  Therefore, it cannot be displayed.": "ಪುಟವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿಲ್ಲ.  ಆದ್ದರಿಂದ ಅದನ್ನು ಪ್ರದರ್ಶಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "ಬಾಹ್ಯ ಲಿಂಕ್ ID '%id%' ಶೀರ್ಷಿಕೆ '%title%' ಅಮಾನ್ಯ URL ಅನ್ನು ಸೇರಿಸಲು ಪ್ರಯತ್ನಿಸಿದೆ ಮತ್ತು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ!"
+"The file '%file%' does not exist!!": "'%file%' ಫೈಲ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ!!"

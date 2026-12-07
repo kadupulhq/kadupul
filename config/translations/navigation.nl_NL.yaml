@@ -82,3 +82,4 @@
 "The page could not be loaded. Reload before retrying.": "De pagina kon niet worden geladen. Laad opnieuw voordat u het opnieuw probeert."
 "Page is not defined.  Therefore, it cannot be displayed.": "Pagina is niet gedefinieerd. Daarom kan het niet worden weergegeven."
 "External Link ID '%id%' with Title '%title%' attempted to inject an invalid URL and was blocked!": "Externe link-ID '%id%' met titel '%title%' probeerde een ongeldige URL te injecteren en is geblokkeerd!"
+"The file '%file%' does not exist!!": "Het bestand '%file%' bestaat niet!!"
