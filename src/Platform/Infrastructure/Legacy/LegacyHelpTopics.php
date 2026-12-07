@@ -32,16 +32,34 @@ final readonly class LegacyHelpTopics implements HelpTopics
 
     public function all(): array
     {
-        require_once __DIR__ . '/../../../../lib/documentation.php';
-        $local = $this->database->get()->query("SELECT value FROM settings WHERE name = 'local_documentation'")->fetchColumn() === 'on';
+        $local = $this->localOnly();
         $topics = [];
         foreach (self::TOPICS as $label => $page) {
-            $url = $local
-                ? (is_file($this->platform->basePath . '/docs/' . $page) ? $this->configuration->urlPath() . '/docs/' . $page : null)
-                : \cacti_documentation_url($page);
-            $topics[] = new HelpTopic($label, $url);
+            $topics[] = new HelpTopic($label, $this->url($page, $local));
         }
 
         return $topics;
+    }
+
+    public function locate(string $page): ?string
+    {
+        return $this->url($page, $this->localOnly());
+    }
+
+    private function localOnly(): bool
+    {
+        return $this->database->get()->query("SELECT value FROM settings WHERE name = 'local_documentation'")->fetchColumn() === 'on';
+    }
+
+    private function url(string $page, bool $local): ?string
+    {
+        if ($local) {
+            // A base name only, so the docs directory is the only one read.
+            return $page !== '' && $page === basename($page) && is_file($this->platform->basePath . '/docs/' . $page)
+                ? $this->configuration->urlPath() . '/docs/' . $page : null;
+        }
+        require_once __DIR__ . '/../../../../lib/documentation.php';
+
+        return \cacti_documentation_url($page);
     }
 }

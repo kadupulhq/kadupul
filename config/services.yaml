@@ -207,6 +207,10 @@ services:
         alias: Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyBrowserSession
 
     Kadupul\Platform\Application\Query\ViewHelp: ~
+    Kadupul\Platform\Application\Query\LocateHelpPage: ~
+    Kadupul\Platform\Application\Command\ReportPageError: ~
+    Kadupul\Platform\Application\Query\ViewLog: ~
+    Kadupul\Platform\Application\Command\PurgeLog: ~
     Kadupul\Platform\Application\Port\HelpTopics:
         alias: Kadupul\Platform\Infrastructure\Legacy\LegacyHelpTopics
 
@@ -688,6 +692,7 @@ services:
     Kadupul\Navigation\Application\Command\SaveLink: ~
     Kadupul\Navigation\Application\Command\ChangeLinks: ~
     Kadupul\Navigation\Application\Query\ListLinks: ~
+    Kadupul\Navigation\Application\Query\ViewExternalLink: ~
     Kadupul\Navigation\Application\Query\ViewManagementCatalog:
         arguments:
             $catalogs: !tagged_iterator kadupul.management_catalog
