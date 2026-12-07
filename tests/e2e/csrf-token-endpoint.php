@@ -48,9 +48,28 @@ if ($method === 'GET' && !isset($_GET['probe'])) {
         kadupul_csrf_reset();
     }
     $token = kadupul_csrf_token();
-    $self = 'http://' . htmlspecialchars((string) $_SERVER['HTTP_HOST'], ENT_QUOTES);
+    // The test server's own origin, so that a foreign <base> cannot move the scripts.
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    $self = preg_match('/\A127\.0\.0\.1:\d{1,5}\z/', $host) === 1 ? 'http://' . $host : 'http://127.0.0.1:9088';
     $attribute = 'nonce="' . htmlspecialchars($nonce, ENT_QUOTES) . '"';
-    $base = isset($_GET['base']) ? '<base href="' . htmlspecialchars((string) $_GET['base'], ENT_QUOTES) . '">' : '';
+    // Fixed markup only: the page never reflects request input.
+    $endpoint = '/tests/e2e/csrf-token-endpoint.php';
+    $foreign = 'https://other.example';
+    $cases = [
+        'save' => '<form id="save" method="post" action="' . $endpoint . '"><input name="action" value="save"><button>Save</button></form>',
+        'auto' => '<form id="auto" method="post" action="' . $endpoint . '"><input name="action" value="auto"></form>',
+        'formaction' => '<form id="local" method="post" action="' . $endpoint . '"><input name="action" value="save">'
+            . '<button id="away" formaction="' . $foreign . '/collect">Away</button><button id="stay">Stay</button></form>'
+            . '<form id="remote" method="post" action="' . $foreign . '/collect"><input name="action" value="save">'
+            . '<button id="back" formaction="' . $endpoint . '">Back</button><button id="out">Out</button></form>'
+            . '<button id="asget" form="local" formmethod="get">As GET</button>',
+        'relative-foreign' => '<form id="relative" method="post" action="collect"><input name="action" value="save"><button>Go</button></form>',
+        'relative-local' => '<form id="relative" method="post" action="csrf-token-endpoint.php"><input name="action" value="save"><button>Go</button></form>',
+    ];
+    $bases = ['foreign' => $foreign . '/', 'local' => $self . '/tests/e2e/'];
+    $markup = $cases[(string) ($_GET['case'] ?? '')] ?? '';
+    $base = isset($bases[(string) ($_GET['base'] ?? '')]) ? '<base href="' . $bases[(string) $_GET['base']] . '">' : '';
+    // nosemgrep: php.lang.security.injection.printed-request.printed-request -- request values only select fixed markup above
     print '<!DOCTYPE html><html><head>' . $base
         . "<meta name='csrf-token' content='" . htmlspecialchars($token, ENT_QUOTES) . "'>"
         . '<script ' . $attribute . '>var csrfToken=' . json_encode($token, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';var csrfMagicToken=csrfToken;'
@@ -60,13 +79,15 @@ if ($method === 'GET' && !isset($_GET['probe'])) {
         . '<script ' . $attribute . ' src="' . $self . '/include/js/jquery.js"></script>'
         // pace.js replaces window.XMLHttpRequest after include/csrf.js, as on every page.
         . '<script ' . $attribute . ' src="' . $self . '/include/js/pace.js"></script>'
-        . '</head><body><div id="main">' . ($_GET['markup'] ?? '') . '</div></body></html>';
+        . '</head><body><div id="main">' . $markup . '</div></body></html>';
     exit;
 }
 
-// Report the decision; a token in the query string must never count.
+// Report the decision as JSON; a token in the query string must never count.
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+// nosemgrep: php.lang.security.injection.printed-request.printed-request -- a JSON body, not HTML, served only by the test server
 print json_encode([
     'method' => $method,
     'valid' => kadupul_csrf_request_is_valid(),

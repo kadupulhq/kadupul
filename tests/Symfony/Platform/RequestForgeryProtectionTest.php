@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\Platform;
 
+use Kadupul\IdentityAccess\Infrastructure\Legacy\NativeAuthenticationTransitionSession;
 use Kadupul\Kernel;
 use Kadupul\Platform\Application\Port\RequestForgeryProtection;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyRequestForgeryGuard;
@@ -208,6 +209,28 @@ final class RequestForgeryProtectionTest extends TestCase
             self::assertNotContains($id, $stateless);
         }
         self::assertSame(array_values(array_unique($stateless)), $stateless);
+    }
+
+    /**
+     * Remember-me, Basic and guest sign-ins change the session ID through the
+     * transition session, not cacti_session_regenerate(); a token issued to
+     * the anonymous session must not survive either path.
+     */
+    #[RunInSeparateProcess]
+    public function testASignInSessionIdChangeExpiresTheEarlierPageToken(): void
+    {
+        require_once dirname(__DIR__, 3) . '/include/csrf.php';
+        require_once dirname(__DIR__, 3) . '/lib/functions.php';
+
+        $before = kadupul_csrf_token();
+        self::assertTrue(self::admits([], [CsrfTokenIds::FIELD => $before]));
+        self::assertTrue((new NativeAuthenticationTransitionSession())->regenerate());
+        self::assertFalse(self::admits([], [CsrfTokenIds::FIELD => $before]));
+        self::assertTrue(self::admits([], [CsrfTokenIds::FIELD => kadupul_csrf_token()]));
+
+        $before = kadupul_csrf_token();
+        cacti_session_regenerate();
+        self::assertFalse(self::admits([], [CsrfTokenIds::FIELD => $before]));
     }
 
     #[RunInSeparateProcess]

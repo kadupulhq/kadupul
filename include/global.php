@@ -556,6 +556,9 @@ include_once($config['include_path'] . '/csrf.php');
 include_once($config['include_path'] . '/request_profile.php');
 kadupul_register_request_profile();
 
+/* Refuse an unsafe web request without a valid CSRF token before any page code or session write. */
+kadupul_csrf_enforce();
+
 if ($config['is_web']) {
     /* raise a message and perform a page refresh if we've changed modes */
     if ($config['poller_id'] > 1) {
@@ -598,9 +601,6 @@ if ($config['is_web']) {
     if (isset_request_var('newtheme')) {
         unset($_SESSION['selected_theme']);
     }
-
-    /* Refuse an unsafe method without a valid CSRF token before any page code. */
-    kadupul_csrf_enforce();
 
     if (isset_request_var('csrf_timeout')) {
         raise_message('csrf_ptimeout');

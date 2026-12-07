@@ -45,8 +45,15 @@ Rules:
   `<meta name="csrf-token">` and the `csrfToken` script variable, both from
   `html_common_header()` and `include/global_session.php`. `include/csrf.js`
   adds it to every same-origin POST form and as the `X-CSRF-Token` header on
-  same-origin unsafe XHR and `fetch` requests. A Twig page that is not a
-  Symfony Form prints it with `{{ csrf_token('kadupul_page') }}`.
+  same-origin unsafe XHR and `fetch` requests. A Twig page rendered inside a
+  legacy page, where the legacy session is already open, may print it with
+  `{{ csrf_token('kadupul_page') }}`. Inside the Symfony kernel no native
+  session is open, and the token storage would start one with PHP's defaults
+  rather than the legacy cookie settings, so kernel pages use Symfony Forms or
+  a stateless token ID instead.
+- The token changes whenever a sign-in changes the session ID, through either
+  `cacti_session_regenerate()` or the authentication transition session used
+  by remember-me, Basic and guest sign-ins.
 - Login is the only legacy submission that is not session-bound: with database
   sessions an anonymous session is never stored, so it uses `authenticate`. Its
   value is Symfony's stateless marker and it is valid only with same-origin
@@ -54,9 +61,8 @@ Rules:
 - `password_change` and `two_factor` are session-bound because a session always
   exists at those steps. The authentication forms must not add other IDs; add a
   new one to `CsrfTokenIds` and this table first.
-- The session-bound token changes whenever the session ID is regenerated for a
-  login (`cacti_session_regenerate()`), and ends with the session. It has no
-  separate time limit.
+- The session-bound token ends with the session. It has no separate time
+  limit.
 - `__csrf_magic` is accepted as a deprecated alias of `_csrf_token` for
   third-party plugins, and `csrfMagicToken` stays defined as an alias of
   `csrfToken`. Both carry the Symfony token.

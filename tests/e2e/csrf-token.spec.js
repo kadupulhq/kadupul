@@ -14,6 +14,7 @@ const origin = 'http://127.0.0.1:9088';
 const endpoint = '/tests/e2e/csrf-token-endpoint.php';
 const foreign = 'https://other.example';
 
+// Each case names fixed markup in csrf-token-endpoint.php.
 async function open(page, markup = '', query = {}) {
   const foreignRequests = [];
   await page.route(`${foreign}/**`, route => {
@@ -21,7 +22,7 @@ async function open(page, markup = '', query = {}) {
     foreignRequests.push({ url: request.url(), method: request.method(), body: request.postData(), headers: request.headers() });
     return route.fulfill({ contentType: 'text/html', body: '<p>foreign</p>', headers: { 'Access-Control-Allow-Origin': origin } });
   });
-  const params = new URLSearchParams({ markup, ...query });
+  const params = new URLSearchParams({ case: markup, ...query });
   await page.goto(`${endpoint}?${params}`);
   const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
   expect(token).toBeTruthy();
@@ -40,7 +41,7 @@ async function decision(page) {
 }
 
 test('a same-origin POST form submits the page token and the server accepts it', async ({ page }) => {
-  const { token } = await open(page, `<form id="save" method="post" action="${endpoint}"><input name="action" value="save"><button>Save</button></form>`);
+  const { token } = await open(page, 'save');
   await page.locator('#save button').click();
   await page.waitForURL(url => url.pathname === endpoint);
   const result = await decision(page);
@@ -88,18 +89,7 @@ test('jQuery and fetch requests carry the header only for unsafe same-origin cal
 });
 
 test('a submitter formaction decides the destination in both directions', async ({ page }) => {
-  const markup = `
-    <form id="local" method="post" action="${endpoint}">
-      <input name="action" value="save">
-      <button id="away" formaction="${foreign}/collect">Away</button>
-      <button id="stay">Stay</button>
-    </form>
-    <form id="remote" method="post" action="${foreign}/collect">
-      <input name="action" value="save">
-      <button id="back" formaction="${endpoint}">Back</button>
-      <button id="out">Out</button>
-    </form>
-    <button id="asget" form="local" formmethod="get">As GET</button>`;
+  const markup = 'formaction';
   let { token, foreignRequests } = await open(page, markup, { csp: 'off' });
   await page.locator('#away').click();
   await page.waitForURL(`${foreign}/collect`);
@@ -125,8 +115,8 @@ test('a submitter formaction decides the destination in both directions', async 
 });
 
 test('a <base> pointing elsewhere moves relative targets off-origin, and the token stays home', async ({ page }) => {
-  const markup = `<form id="relative" method="post" action="collect"><input name="action" value="save"><button>Go</button></form>`;
-  const { token, foreignRequests } = await open(page, markup, { base: `${foreign}/`, csp: 'off' });
+  const markup = 'relative-foreign';
+  const { token, foreignRequests } = await open(page, markup, { base: 'foreign', csp: 'off' });
   const xhr = await page.evaluate(async () => new Promise(resolve => {
     const request = new XMLHttpRequest();
     request.open('POST', 'collect');
@@ -145,8 +135,8 @@ test('a <base> pointing elsewhere moves relative targets off-origin, and the tok
 });
 
 test('a same-origin <base> keeps relative targets local and tokened', async ({ page }) => {
-  const markup = `<form id="relative" method="post" action="csrf-token-endpoint.php"><input name="action" value="save"><button>Go</button></form>`;
-  const { token } = await open(page, markup, { base: `${origin}/tests/e2e/` });
+  const markup = 'relative-local';
+  const { token } = await open(page, markup, { base: 'local' });
   await page.locator('#relative button').click();
   await page.waitForURL(url => url.pathname === endpoint);
   expect(await decision(page)).toMatchObject({ valid: true, field: token });
@@ -181,8 +171,8 @@ test('content replaced by AJAX and a second copy of the script keep one working 
 });
 
 test('under the shipped CSP a foreign <base> is ignored, so relative targets stay local and keep the token', async ({ page }) => {
-  const markup = `<form id="relative" method="post" action="csrf-token-endpoint.php"><input name="action" value="save"><button>Go</button></form>`;
-  const { token, foreignRequests } = await open(page, markup, { base: `${foreign}/` });
+  const markup = 'relative-local';
+  const { token, foreignRequests } = await open(page, markup, { base: 'foreign' });
   expect(await page.evaluate(() => document.baseURI)).toBe(`${origin}${endpoint.replace(/[^/]*$/, '')}` + 'csrf-token-endpoint.php?' + new URL(page.url()).search.slice(1));
   await page.locator('#relative button').click();
   await page.waitForURL(url => url.pathname === endpoint);
@@ -192,7 +182,7 @@ test('under the shipped CSP a foreign <base> is ignored, so relative targets sta
 });
 
 test('a programmatic submit() is protected and causes no CSP violation', async ({ page }) => {
-  const { token } = await open(page, `<form id="auto" method="post" action="${endpoint}"><input name="action" value="auto"></form>`);
+  const { token } = await open(page, 'auto');
   expect(await page.evaluate(() => window.violations)).toEqual([]);
   await page.evaluate(() => document.getElementById('auto').submit());
   await page.waitForURL(url => url.pathname === endpoint);
