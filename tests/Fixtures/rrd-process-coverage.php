@@ -314,6 +314,10 @@ if (defined('SPIKE_CSRF_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/spikekill.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/html_utility.php');
 }
+if (defined('DEBUG_FILE_NATIVE_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
+    $coverageFilter->includeFile($coverageRoot . '/lib/utility.php');
+}
 if (defined('LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/user_domains.php');
 }
