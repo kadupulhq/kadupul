@@ -17,6 +17,11 @@ final readonly class RrdCleanerFilters
     // Seconds. Zero lists files modified in the last week; any other value
     // lists files last modified at least that long ago, as rrdcleaner.php did.
     public const array AGES = [0, 604800, 1209600, 1814400, 2628000, 5256000, 10512000, 15768000, 31536000];
+    // A page never shows more files than one confirmation accepts, so every
+    // listed file can be selected at once. Larger rows values, from older
+    // links, saved filters or the default page size, still parse and are
+    // shown as this many.
+    public const int MAX_ROWS = 100;
 
     private function __construct(
         public string $filter,
@@ -51,7 +56,7 @@ final readonly class RrdCleanerFilters
             || !in_array($age, self::AGES, true) || $rows < 1) {
             throw new \InvalidArgumentException('Invalid RRD Cleaner filters.');
         }
-        return new self($filter, $page, $rows, $rowsText, $sort, $direction, $age);
+        return new self($filter, $page, min($rows, self::MAX_ROWS), $rowsText, $sort, $direction, $age);
     }
 
     /** @return array<string, string> */

@@ -50,6 +50,7 @@ final class RrdCleanerRoutesTest extends TestCase
     private array $writes = [];
     /** @var list<RrdFileRecord>|null */
     private ?array $scan = null;
+    private bool $listingStarted = false;
 
     protected function setUp(): void
     {
@@ -102,12 +103,21 @@ final class RrdCleanerRoutesTest extends TestCase
         $store->method('queue')->willReturnCallback(fn(int $actor, RrdCleanupAction $action, array $ids): int => $record('queue', $actor, $action, $ids));
         $store->method('queueAll')->willReturnCallback(fn(int $actor, RrdCleanupAction $action): int => $record('queueAll', $actor, $action, null));
         $store->method('replaceScan')->willReturnCallback(function (int $actor, iterable $files) use ($record): int {
-            $this->scan = is_array($files) ? $files : iterator_to_array($files, false);
+            // The listing reaches the store unread, so it streams into the store's batches.
+            self::assertInstanceOf(\Generator::class, $files);
+            self::assertFalse($this->listingStarted, 'The listing was read before the store opened its transaction');
+            $this->scan = iterator_to_array($files, false);
             return $record('replaceScan', $actor, null, $this->scan);
         });
         $container->set(RrdCleanerStore::class, $store);
         $inventory = $this->createMock(RrdFileInventory::class);
-        $inventory->method('files')->willReturnCallback(static fn(): \Generator => yield new RrdFileRecord('orphan.rrd', 10, 1700000000));
+        $inventory->method('files')->willReturnCallback(function (): \Generator {
+            $this->listingStarted = false;
+            return (function (): \Generator {
+                $this->listingStarted = true;
+                yield new RrdFileRecord('orphan.rrd', 10, 1700000000);
+            })();
+        });
         $container->set(RrdFileInventory::class, $inventory);
         $this->preferences = $this->createMock(RrdCleanerPreferences::class);
         $this->preferences->method('save')->willReturnCallback(function (int $actor, array $filters): void {

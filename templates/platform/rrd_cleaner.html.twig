@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 <option value="{{ value }}"{% if filters.age == value %} selected{% endif %}>{{ label|trans({}, 'rrd_cleaner') }}</option>
             {% endfor %}
         </select>
-        {{ list.rows_per_page('rrd-cleaner-rows', 'RRDfiles', {'-1': 'Default', '10': '10', '15': '15', '20': '20', '25': '25', '30': '30', '40': '40', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '2000': '2000', '5000': '5000'}, filters.rows, 'rrd_cleaner', defaultRows) }}
+        {{ list.rows_per_page('rrd-cleaner-rows', 'RRDfiles', {'-1': 'Default', '10': '10', '15': '15', '20': '20', '25': '25', '30': '30', '40': '40', '50': '50', '100': '100'}, filters.rows, 'rrd_cleaner', defaultRows) }}
         <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
         <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
         <button type="submit">{{ 'Go'|trans({}, 'rrd_cleaner') }}</button>

@@ -11,6 +11,7 @@ namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Domain\SpikeRemovalRequest;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerFile;
+use Kadupul\Platform\Application\Port\RrdCleanerStore;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerFilters;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanerPage;
 use Kadupul\Platform\Domain\RrdCleaner\RrdCleanupAction;
@@ -29,6 +30,11 @@ final class RrdCleanerDomainTest extends TestCase
         $filters = RrdCleanerFilters::fromQuery($query, 30);
         self::assertSame(array_replace($query, ['sort_direction' => 'DESC']), $filters->query());
         self::assertSame($filters->query(), RrdCleanerFilters::fromQuery($filters->query(), 30)->query());
+        // A page holds no more files than one confirmation accepts; the parameter itself is kept.
+        self::assertSame(RrdCleanerStore::MAX_SELECTION, $filters->rows);
+        self::assertSame(100, RrdCleanerFilters::fromQuery([], 5000)->rows);
+        self::assertSame(100, RrdCleanerFilters::fromQuery(['rows' => '100'], 30)->rows);
+        self::assertSame(99, RrdCleanerFilters::fromQuery(['rows' => '99'], 30)->rows);
     }
 
     /** @return iterable<string, array{array<string, mixed>}> */

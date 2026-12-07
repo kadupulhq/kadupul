@@ -48,9 +48,11 @@ final readonly class RrdCleanerRescanController
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], 'rrd_cleaner')));
             } elseif ($form->isValid()) {
                 try {
-                    // The whole listing is read before the write transaction opens, so no lock waits on the scan.
-                    $files = $inventory->files();
-                    $scanned = $store->replaceScan($actor, is_array($files) ? $files : iterator_to_array($files, false));
+                    // The listing streams into the store's 400-row inserts, as rrdcleaner.php's
+                    // did, so memory does not grow with the RRA directory. The scan runs inside
+                    // the store's transaction: a listing that fails part way rolls back and
+                    // leaves the previous list and queue in place.
+                    $scanned = $store->replaceScan($actor, $inventory->files());
                     return new RedirectResponse($urls->generate('platform_rrd_cleaner', ['clear' => '1', 'scanned' => $scanned]), 303, RrdCleanerGate::HEADERS);
                 } catch (\Throwable) {
                     $status = 502;

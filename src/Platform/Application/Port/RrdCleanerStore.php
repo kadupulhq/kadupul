@@ -23,7 +23,7 @@ use Kadupul\Platform\Domain\RrdCleaner\RrdFileRecord;
 interface RrdCleanerStore
 {
     /** The largest selection one confirmation accepts. */
-    public const int MAX_SELECTION = 100;
+    public const int MAX_SELECTION = RrdCleanerFilters::MAX_ROWS;
 
     public function defaultRows(): int;
 
