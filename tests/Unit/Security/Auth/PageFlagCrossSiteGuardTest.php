@@ -9,10 +9,10 @@ require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
  * Some pages change data because of a request variable other than 'action',
  * which the central guard in include/global.php can not see: the RRD Cleaner
  * rescan, the SNMP notification receiver log purge, the Data Debug check purge,
- * the SNMP Agent notification log purge and the Kadupul log purge.
+ * and the SNMP Agent notification log purge.
  */
 
-function page_flag_guard_run(string $page, string $method, string $query, array $headers = array(), string $token = 'missing', array $real = array()): string
+function page_flag_guard_run(string $page, string $method, string $query, array $headers = array(), string $token = 'missing'): string
 {
     $root = dirname(__DIR__, 4);
     $dir = sys_get_temp_dir() . '/page-flag-guard-' . bin2hex(random_bytes(8));
@@ -20,12 +20,9 @@ function page_flag_guard_run(string $page, string $method, string $query, array 
     mkdir($dir . '/lib', 0700);
     // Empty libraries the pages include by relative path, so the stubs below
     // stand in for the application and nothing reaches a database.
-    $libraries = array_diff(array('functions', 'rrd', 'dsdebug', 'api_data_source', 'boost', 'clog_webapi', 'poller', 'utility'), $real);
+    $libraries = array('functions', 'rrd', 'dsdebug', 'api_data_source', 'boost', 'clog_webapi', 'poller', 'utility');
     foreach ($libraries as $library) {
         file_put_contents($dir . '/lib/' . $library . '.php', '<?php');
-    }
-    foreach ($real as $library) {
-        file_put_contents($dir . '/lib/' . $library . '.php', '<?php require getenv(\'PAGE_FLAG_ROOT\') . \'/lib/' . $library . '.php\';');
     }
     // A log file the log viewer may purge, so a test can see whether it did.
     file_put_contents($dir . '/cacti.log', 'ORIGINAL');
@@ -52,12 +49,9 @@ function check_changed($request, $session) {}
 function get_current_page() { return 'page.php'; }
 function sanitize_sql_column($column) { return $column; }
 function set_page_refresh($refresh) {}
-function clog_admin() { return true; }
-function clog_authorized() { return true; }
 function kill_session_var($name) {}
 function cacti_log(...$args) {}
 function get_username($id) { return 'admin'; }
-function general_header() { echo 'DISPATCHED:clog'; exit; }
 function top_header() { echo 'DISPATCHED:' . get_request_var('action'); exit; }
 $config += array('library_path' => getcwd() . '/lib', 'rra_path' => getcwd(), 'base_path' => getcwd(), 'url_path' => '/');
 session_id('page-flag-guard-test');
@@ -84,7 +78,7 @@ PHP;
         'PAGE_FLAG_TOKEN' => $token,
     ) + getenv();
 
-    $registration = child_coverage_registration(__FILE__, 'page-flag-guard:' . $page, array($page, $method, $query, $headers, $token, $real, hash('sha256', $auth)), array('page-status-log-readback'), array($page, 'lib/html_utility.php'), array($page, 'include/global_constants.php'));
+    $registration = child_coverage_registration(__FILE__, 'page-flag-guard:' . $page, array($page, $method, $query, $headers, $token, hash('sha256', $auth)), array('page-status-log-readback'), array($page, 'lib/html_utility.php'), array($page, 'include/global_constants.php'));
     $registration['collectorPrelude'] = 'define("PAGE_FLAG_TEST_COVERAGE_SOURCE",' . var_export($root . '/' . $page, true) . ');';
     try {
         $process = proc_open(
@@ -108,7 +102,7 @@ PHP;
         return $stdout . (file_get_contents($dir . '/cacti.log') === 'ORIGINAL' ? '' : 'LOG:CHANGED');
     } finally {
         unlink($dir . '/include/auth.php');
-        foreach (array_merge($libraries, $real) as $library) {
+        foreach ($libraries as $library) {
             unlink($dir . '/lib/' . $library . '.php');
         }
         unlink($dir . '/cacti.log');
@@ -206,20 +200,5 @@ test('viewing the SNMP Agent notification log without a purge is unchanged', fun
         ->toBe('DISPATCHED:view_snmpagent_eventsSTATUS:200');
 });
 
-
-test('the log file purge needs a POST with a valid token', function (string $page, string $method, string $token, array $headers, string $expected) {
-    expect(page_flag_guard_run($page, $method, 'purge_continue=1&header=false&filename=cacti.log', $headers, $token, array('clog_webapi')))
-        ->toBe($expected);
-})->with(array('clog.php', 'clog_user.php'))->with(array(
-    'cross-site GET' => array('GET', 'missing', array('HTTP_SEC_FETCH_SITE' => 'cross-site'), 'STATUS:405'),
-    'same-origin GET' => array('GET', 'missing', array('HTTP_SEC_FETCH_SITE' => 'same-origin'), 'STATUS:405'),
-    'GET without headers' => array('GET', 'missing', array(), 'STATUS:405'),
-    'PUT' => array('PUT', 'missing', array(), 'STATUS:405'),
-    'POST without a token' => array('POST', 'missing', array(), 'STATUS:403'),
-    'POST with a valid token' => array('POST', 'valid', array(), 'DISPATCHED:clogSTATUS:200LOG:CHANGED'),
-));
-
-test('viewing the log file and its purge prompt is unchanged', function (string $query) {
-    expect(page_flag_guard_run('clog.php', 'GET', $query, array('HTTP_SEC_FETCH_SITE' => 'cross-site'), 'missing', array('clog_webapi')))
-        ->toBe('DISPATCHED:clogSTATUS:200');
-})->with(array('filename=cacti.log', 'purge=1&filename=cacti.log'));
+// clog.php and clog_user.php now forward to Symfony; tests/Symfony/LogRoutesTest.php
+// covers the purge's POST and CSRF requirement and the legacy entry's refusals.
