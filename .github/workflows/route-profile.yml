@@ -1,6 +1,6 @@
 # Compares each legacy URL with its Symfony route on median wall time (more
 # than 10% and 2 ms slower fails) and query count (no increase), per docs/enterprise-readiness.md. The
-# seeded tests/tools/route-pairs.json lists the 16 forwarding shims against
+# seeded tests/tools/route-pairs.json lists the 18 forwarding shims against
 # their direct app.php route; those shims already serve Symfony, so the pairs
 # measure forwarding overhead and exercise the tool end to end. Real
 # migrated-route pairs are added as each batch ships.
