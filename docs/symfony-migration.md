@@ -3386,3 +3386,15 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+### Template export, template import and package import
+
+The [template exchange slice](migrations/template-exchange.md) turns
+`templates_export.php`, `templates_import.php` and `package_import.php` into
+forwarding shims. The pages are Twig forms behind the native session firewall;
+`RealmVoter` decides realm 16 or 17 before any read. Export and import are
+POSTs with CSRF. An import is staged per account, previewed and then confirmed.
+A package's signature is checked against the built-in keys before it is staged
+or parsed. The legacy worker `bin/legacy-template-exchange.php` rechecks the
+account and runs the existing `lib/import.php` and `lib/export.php` code. LTS is
+unchanged.
