@@ -50,9 +50,9 @@ try {
         // The tree editor saved a new sorting type; sort the branches the way tree.php did after its save.
         $saved = db_fetch_cell_prepared('SELECT id FROM graph_tree WHERE id = ?', [$command['tree_id']]);
         if ($saved !== false && (int) $saved > 0) {
-            api_tree_sort_recursive(0, (int) $saved);
-            // db_error() is null until a query fails, then the last failure's message.
-            $saved = (string) db_error() === '' ? $saved : false;
+            // db_error() is never cleared and the retry paths do not always set it, so
+            // let any SQL failure during the sort throw to the catch below instead.
+            \Kadupul\Platform\Infrastructure\Legacy\LegacyDatabaseFailureScope::run(static fn() => api_tree_sort_recursive(0, (int) $saved));
         }
     } elseif ($command['kind'] === 'tree') {
         // Zero means create a new tree rather than save over an existing one.
