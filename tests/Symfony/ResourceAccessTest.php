@@ -7,6 +7,7 @@
 
 namespace Kadupul\Tests;
 
+use Kadupul\IdentityAccess\Contract\ManagementVisibility;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyResourceAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use PHPUnit\Framework\TestCase;
@@ -42,5 +43,25 @@ final class ResourceAccessTest extends TestCase
         $pdo->exec("UPDATE user_auth_group SET enabled='on'; DELETE FROM user_auth_group_realm WHERE realm_id = 21");
         self::assertFalse($access->canManageTree(42, 99), 'Group-only realm 1 must not grant administrator access');
         self::assertFalse($access->canManageReport(42, 99), 'Group-only realm 1 must not grant administrator access');
+    }
+
+    public function testGraphVisibilityUsesTheSharedManagementProjection(): void
+    {
+        $pdo = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+        $pdo->exec('CREATE TABLE graph_local (id INT, owner INT); INSERT INTO graph_local VALUES (5, 42), (6, 7)');
+        $db = $this->createMock(DatabaseConnection::class);
+        $db->method('get')->willReturn($pdo);
+        $visibility = $this->createMock(ManagementVisibility::class);
+        $visibility->method('forActor')->willReturnCallback(static fn(int $actor): array => $actor === 404
+            ? throw new \RuntimeException('Management actor is unavailable.')
+            : ['graphs' => 'SELECT id FROM graph_local WHERE owner = ' . $actor, 'devices' => 'SELECT 0']);
+        $access = new LegacyResourceAccess($db, $visibility);
+        self::assertTrue($access->canViewGraph(42, 5));
+        self::assertFalse($access->canViewGraph(42, 6));
+        self::assertTrue($access->canViewGraph(7, 6));
+        self::assertFalse($access->canViewGraph(404, 5), 'An unknown account fails closed');
+        self::assertFalse($access->canViewGraph(0, 5));
+        self::assertFalse($access->canViewGraph(42, 0));
+        self::assertFalse((new LegacyResourceAccess($db))->canViewGraph(42, 5), 'Without a visibility policy nothing is visible');
     }
 }
