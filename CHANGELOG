@@ -2,6 +2,7 @@ Cacti CHANGELOG
 -issue: Preserve existing UNIQUE constraints when rebuilding plugin table indexes listed under regular keys; reject duplicate-producing changes without dropping the original index
 
 1.2.33 (unreleased)
+-security: Group a caller's filter before the permission terms in the shared get_allowed_* lookups, and keep only the fields the new-graph form offers when saving graphs
 -security: Bind the collector addresses in the Data Collector duplicate-hostname check instead of quoting them into the query
 -issue: Keep a graph rule's Device Selection Criteria when a tree rule with the same id changes its leaf type to Device
 -issue: Preserve failed reindex work, atomically replace host caches and local mappings, repair poller publication on retry, and honor configured index types
