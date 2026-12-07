@@ -640,7 +640,7 @@ function performStep(installStep, suppressRefresh, forceReload) {
 	}
 
 	installData = prepareInstallData(installStep);
-	installJson = JSON.parse('{"data":'+installData+', "__csrf_magic":"'+csrfMagicToken+'"}');
+	installJson = JSON.parse('{"data":'+installData+', "_csrf_token":"'+csrfToken+'"}');
 	url = 'step_json.php'; //?data=' + installData;
 
 	$.post(url, installJson)
@@ -769,7 +769,7 @@ function performTestConnection() {
 		$('#buttonTest').after('<label id="labelTest" class="installTestLabel"></label>');
 	}
 
-	installJson = JSON.parse('{"data":{"step":"' + STEP_TEST_REMOTE + '"}, "__csrf_magic":"'+csrfMagicToken+'"}');
+	installJson = JSON.parse('{"data":{"step":"' + STEP_TEST_REMOTE + '"}, "_csrf_token":"'+csrfToken+'"}');
 	url = 'step_json.php'; //?data=' + installData;
 
 	$.post(url, installJson)

@@ -57,10 +57,11 @@ final class ConsoleExtensionRuntime
             \kill_session_var('sess_field_values');
             \debug_log_clear();
         });
-        $fragments = $this->protectForms([
+        // include/csrf.js, loaded by the head, adds the token to plugin forms.
+        $fragments = [
             'head' => $head, ...$chrome, 'before' => $before, 'after' => $after,
             'bottom' => $bottom,
-        ]);
+        ];
 
         foreach (array_keys($chrome) as $part) {
             $chrome[$part] = $fragments[$part];
@@ -76,46 +77,6 @@ final class ConsoleExtensionRuntime
             'policies' => \CactiSecureHeaders::contentSecurityPolicies(),
             'nonce' => \CactiSecureHeaders::getNonce(),
         ] + $fragments;
-    }
-
-    /**
-     * Run the existing origin-aware CSRF rewriter once across the complete
-     * extension document, including its base URL and forms spanning fragments.
-     * The Twig-owned console body has no forms. Random boundaries let us retain
-     * the rewritten head and footer scripts without parsing/rebuilding plugin HTML.
-     *
-     * @param array<string, string> $fragments
-     * @return array<string, string>
-     */
-    private function protectForms(array $fragments): array
-    {
-        if (!empty($GLOBALS['csrf']['disable']) || empty($GLOBALS['csrf']['rewrite'])) {
-            return $fragments;
-        }
-        $boundary = bin2hex(random_bytes(24));
-        $start = static fn(string $part): string => '<!--' . $boundary . ':' . $part . ':start-->';
-        $end = static fn(string $part): string => '<!--' . $boundary . ':' . $part . ':end-->';
-        $document = '<html>' . $start('head') . '<head>' . $fragments['head'] . '</head>' . $end('head') . '<body>';
-        foreach ($fragments as $part => $html) {
-            if ($part !== 'head' && $part !== 'bottom') {
-                $document .= $start($part) . $html . $end($part);
-            }
-        }
-        $document .= $start('bottom') . $fragments['bottom'] . '</body>' . $end('bottom') . '</html>';
-        $document = \csrf_ob_handler($document, PHP_OUTPUT_HANDLER_FINAL);
-        foreach (array_keys($fragments) as $part) {
-            $from = strpos($document, $start($part));
-            $to = strpos($document, $end($part));
-            if ($from === false || $to === false || $to < $from) {
-                throw new \RuntimeException('Console CSRF rewriting could not be confirmed.');
-            }
-            $from += strlen($start($part));
-            $fragments[$part] = substr($document, $from, $to - $from);
-        }
-        $fragments['head'] = substr($fragments['head'], strlen('<head>'), -strlen('</head>'));
-        $fragments['bottom'] = substr($fragments['bottom'], 0, -strlen('</body>'));
-
-        return $fragments;
     }
 
     private function output(\Closure $render): string

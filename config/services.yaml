@@ -37,6 +37,13 @@ services:
         bind:
             string $projectDir: '%kernel.project_dir%'
 
+    # One CSRF token manager for Symfony Forms, the authentication forms and
+    # legacy pages; CsrfTokenManagerConfiguration (registered by the Kernel) adds
+    # its native-session storage. See docs/migrations/csrf-symfony.md.
+    Kadupul\Platform\Application\Port\RequestForgeryProtection:
+        alias: Kadupul\Platform\Infrastructure\Symfony\Csrf\SymfonyRequestForgeryProtection
+        public: true
+
     Kadupul\Platform\Application\Installer\InstallerWorkflow:
         public: true
     Kadupul\Platform\Application\Installer\VerifyInstallationOperation:

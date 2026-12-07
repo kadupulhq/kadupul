@@ -6,273 +6,128 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-/**
- * Whether a posted token string has the shape csrf-magic issues.
- *
- * csrf-magic adds the time after a token's first comma to the expiry without
- * checking it is a number, and PHP 8 throws a TypeError for a string there,
- * so a time that is not all digits is refused before csrf-magic reads it.
+use Kadupul\Platform\Infrastructure\Legacy\LegacyRequestForgeryGuard;
+
+/*
+ * Cross-site request forgery protection for legacy pages, through Symfony's CSRF
+ * token manager. docs/migrations/csrf-symfony.md describes the token IDs.
  */
-function csrf_token_is_well_formed($tokens)
+
+/**
+ * The session-bound token that a legacy page renders once for its forms and
+ * same-origin AJAX requests.
+ */
+function kadupul_csrf_token(): string
 {
-    if (!is_string($tokens)) {
-        return false;
-    }
-
-    foreach (explode(';', $tokens) as $token) {
-        $value = explode(':', $token, 2)[1] ?? $token;
-
-        if (strpos($value, ',') === false) {
-            continue;
-        }
-
-        if (!ctype_digit(explode(',', $value, 2)[1]) || !ctype_digit(explode(',', $token, 2)[1])) {
-            return false;
-        }
-    }
-
-    return true;
+    return LegacyRequestForgeryGuard::protection()->pageToken();
 }
 
-// Kadupul submits one serialized token string, never PHP parameter arrays.
-// Reject malformed input before csrf-magic iterates nested attacker input.
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && array_key_exists('__csrf_magic', $_POST) && !csrf_token_is_well_formed($_POST['__csrf_magic'])) {
-    http_response_code(403);
-    exit;
+/**
+ * The login form's token. It is checked with the browser's same-origin
+ * evidence because an anonymous database session is never stored.
+ */
+function kadupul_csrf_login_token(): string
+{
+    return LegacyRequestForgeryGuard::protection()->loginToken();
 }
 
-require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');
+/** Whether this request may reach page code; see LegacyRequestForgeryGuard::admits(). */
+function kadupul_csrf_request_is_valid(): bool
+{
+    return LegacyRequestForgeryGuard::admits($_SERVER, $_POST, !empty($_SESSION['sess_user_id']), LegacyRequestForgeryGuard::protection());
+}
 
-/* cross site request forgery library */
-function csrf_startup()
+/** Issue a new page token, for example when the session ID changes at login. */
+function kadupul_csrf_reset(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        LegacyRequestForgeryGuard::protection()->resetPageToken();
+    }
+}
+
+/**
+ * Refuse a request with an unsafe method and no valid token before any page
+ * code runs, then make sure the session holds a page token while it is still
+ * open, because some pages close the session before they render.
+ */
+function kadupul_csrf_enforce(): void
 {
     global $config;
 
-    if ($config['is_web']) {
-        /* If you need to debug CSRF, uncomment the following line */
-        //csrf_conf('log_file', dirname(read_config_option('path_cactilog')) . '/csrf.log');
-
-        // Handing csrf-magic the secret keeps it from generating one and
-        // writing it to include/vendor/csrf/csrf-secret.php, under the
-        // document root, where a server without the include/ deny serves it.
-        $secret = cacti_csrf_load_secret();
-
-        if (!cacti_csrf_secret_is_valid($secret)) {
-            http_response_code(500);
-            die('ERROR: The configured external Kadupul CSRF secret is unavailable or invalid.');
-        }
-
-        csrf_conf('secret', $secret);
-
-        // An ip: token is tied to no session, so another client behind the
-        // same address could replay it; every page carries a sid: token.
-        csrf_conf('allow-ip', false);
-        csrf_conf('rewrite-js', $config['url_path'] . 'include/vendor/csrf/csrf-magic.js');
-        csrf_conf('callback', 'csrf_error_callback');
-        csrf_conf('expires', 7200);
-    } else {
-        csrf_conf('disable', true);
-    }
-}
-
-/**
- * Return the CSRF secret: the packager-managed file named by
- * $path_csrf_secret when it is usable, otherwise the one stored in the
- * database, created on first use.
- *
- * During an install or upgrade the database may not hold settings yet, so a
- * per-session secret bridges the installer's own pages.
- */
-function cacti_csrf_load_secret()
-{
-    global $config;
-
-    $secret = '';
-    $external = !empty($config['path_csrf_secret']);
-
-    if ($external) {
-        $secret = cacti_csrf_read_external_secret($config['path_csrf_secret']);
+    if (empty($config['is_web'])) {
+        return;
     }
 
-    if (!cacti_csrf_secret_is_valid($secret) && !cacti_csrf_install_pending()) {
-        $secret = read_config_option('csrf_secret', true);
-
-        // An anonymous visitor has no stored session, so a per-session secret
-        // would differ between the login form and its POST. Store one instead.
-        if (!cacti_csrf_secret_is_valid($secret)) {
-            $candidate = bin2hex(random_bytes(32));
-            db_execute_prepared('INSERT IGNORE INTO settings (name, value) VALUES (?, ?)', array('csrf_secret', $candidate));
-            // Repair an invalid existing row only if it has not changed since
-            // our read. Never overwrite another request's valid winning key.
-            db_execute_prepared('UPDATE settings SET value = ? WHERE name = ? AND value = ?', array($candidate, 'csrf_secret', $secret));
-            $secret = read_config_option('csrf_secret', true);
-        }
-
-        // The session flag is lost the same way, so a settings marker also
-        // limits the warning to one an hour.
-        if ($external && empty($_SESSION['cacti_csrf_external_secret_warned']) && (int) read_config_option('csrf_external_secret_warned', true) < time() - 3600) {
-            cacti_log('WARNING: The configured external CSRF secret is unavailable, invalid or under the document root, using ' . (cacti_csrf_secret_is_valid($secret) ? 'the database secret' : 'the session bootstrap secret') . ' instead', false, 'SYSTEM');
-            $_SESSION['cacti_csrf_external_secret_warned'] = true;
-            set_config_option('csrf_external_secret_warned', time());
-        }
+    if (!kadupul_csrf_request_is_valid()) {
+        csrf_error_callback();
     }
 
-    if (!cacti_csrf_secret_is_valid($secret)) {
-        if (empty($_SESSION['cacti_bootstrap_csrf_secret'])) {
-            $_SESSION['cacti_bootstrap_csrf_secret'] = bin2hex(random_bytes(32));
-        }
-
-        $secret = $_SESSION['cacti_bootstrap_csrf_secret'];
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        kadupul_csrf_token();
     }
-
-    return $secret;
-}
-
-function cacti_csrf_install_pending()
-{
-    global $config;
-
-    return defined('IN_CACTI_INSTALL')
-        || (defined('CACTI_VERSION') && isset($config['cacti_db_version']) && $config['cacti_db_version'] !== CACTI_VERSION);
-}
-
-function cacti_csrf_secret_is_valid($secret)
-{
-    return is_string($secret) && strlen($secret) >= 32 && strlen($secret) <= 4096;
-}
-
-/**
- * Read a packager-managed CSRF secret from outside the document root.
- */
-function cacti_csrf_read_external_secret($path)
-{
-    $path = cacti_csrf_external_secret_path($path);
-
-    if (!cacti_csrf_external_path_is_safe($path) || !is_file($path)) {
-        return '';
-    }
-
-    $secret = @file_get_contents($path, false, null, 0, 4097);
-
-    if (!is_string($secret)) {
-        return '';
-    }
-
-    $secret = cacti_csrf_parse_secret_contents($secret);
-
-    return cacti_csrf_secret_is_valid($secret) ? $secret : '';
-}
-
-/**
- * Accept a raw secret, as the installer writes it, and the PHP wrapper older
- * refresh_csrf.php versions wrote.
- */
-function cacti_csrf_parse_secret_contents($secret)
-{
-    $secret = trim($secret);
-
-    if (preg_match('/^<\?php\s+\$secret\s*=\s*[\'"]([a-f0-9]{32,})[\'"]\s*;?\s*$/i', $secret, $matches)) {
-        return $matches[1];
-    }
-
-    // Never use an unparsable PHP wrapper as the secret itself.
-    if (strpos($secret, '<?') === 0) {
-        return '';
-    }
-
-    return $secret;
-}
-
-/**
- * Resolve $path_csrf_secret, which may name a directory as the installer
- * has always allowed.
- */
-function cacti_csrf_external_secret_path($path)
-{
-    if (!is_string($path) || $path === '') {
-        return $path;
-    }
-
-    if (is_dir($path)) {
-        $directory = realpath($path);
-        $filename = 'csrf-secret.php';
-    } else {
-        $directory = realpath(dirname($path));
-        $filename = basename($path);
-    }
-
-    return $directory === false ? $path : $directory . DIRECTORY_SEPARATOR . $filename;
-}
-
-/**
- * Whether an external secret resolves to an existing directory outside the
- * document root.
- */
-function cacti_csrf_external_path_is_safe($path)
-{
-    global $config;
-
-    $path = cacti_csrf_external_secret_path($path);
-
-    if (!is_string($path) || $path === '') {
-        return false;
-    }
-
-    $roots = array($config['base_path']);
-    if (!empty($config['path_csrf_web_root'])) {
-        $roots[] = $config['path_csrf_web_root'];
-    } elseif (empty($_SERVER['DOCUMENT_ROOT'])) {
-        return false;
-    }
-    if (!empty($_SERVER['DOCUMENT_ROOT'])) {
-        $roots[] = $_SERVER['DOCUMENT_ROOT'];
-    }
-
-    $secret_dir = realpath(dirname($path));
-    $secret_path = (file_exists($path) || is_link($path)) ? realpath($path) : null;
-    if ($secret_dir === false || $secret_path === false) {
-        return false;
-    }
-
-    $secret_prefix = rtrim(str_replace('\\', '/', $secret_dir), '/') . '/';
-    foreach ($roots as $root) {
-        $served_root = realpath($root);
-        if ($served_root === false) {
-            return false;
-        }
-
-        $served_prefix = rtrim(str_replace('\\', '/', $served_root), '/') . '/';
-        if (stripos($secret_prefix, $served_prefix) === 0
-            || ($secret_path !== null && stripos(str_replace('\\', '/', $secret_path), $served_prefix) === 0)) {
-            return false;
-        }
-    }
-
-    return true;
 }
 
 function csrf_error_callback(): never
 {
     // Move the visitor to a new session identifier and discard the stored
     // session under the old one. The session data carries over.
-    session_regenerate_id(true);
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+    }
+
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+
     if (defined('KADUPUL_INSTALLER_WEB') && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest') {
-        while (ob_get_level() > 0) {
-            ob_end_clean();
-        }
         http_response_code(403);
         header('Content-Type: application/json');
         header('Cache-Control: private, no-store');
-        print json_encode(['error' => 'csrf_expired', 'token' => csrf_get_tokens()], JSON_THROW_ON_ERROR);
+        print json_encode(['error' => 'csrf_expired', 'token' => kadupul_csrf_token()], JSON_THROW_ON_ERROR);
         exit;
     }
+
     raise_message('csrf_timeout');
-    ob_end_clean();
-    header('Location: ' . validate_redirect_url($_SERVER['REQUEST_URI']));
-    $redirect = validate_redirect_url($_SERVER['REQUEST_URI']);
+    $redirect = validate_redirect_url($_SERVER['REQUEST_URI'] ?? '');
     $path = parse_url($redirect, PHP_URL_PATH);
-    csrf_log(__FUNCTION__, 'Timeout, redirecting to ' . (is_string($path) ? $path : 'index.php'));
+    cacti_log('CSRF: Refused a request without a valid token, redirecting to ' . (is_string($path) ? $path : 'index.php'), false, 'AUTH', POLLER_VERBOSITY_DEBUG);
+    header('Location: ' . $redirect);
     exit;
+}
+
+/*
+ * Deprecated csrf-magic functions, kept so that third-party plugins written for
+ * csrf-magic keep working. They carry the Symfony page token.
+ */
+
+/** @deprecated Use kadupul_csrf_token(). */
+function csrf_get_tokens(): string
+{
+    return kadupul_csrf_token();
+}
+
+/** @deprecated Kadupul checks every unsafe request before page code runs. */
+function csrf_check($fatal = true): bool
+{
+    $valid = kadupul_csrf_request_is_valid();
+
+    if (!$valid && $fatal) {
+        csrf_error_callback();
+    }
+
+    return $valid;
+}
+
+/** @deprecated csrf-magic configuration has no effect. */
+function csrf_conf($key, $value): void {}
+
+/** @deprecated csrf-magic start-up has no effect. */
+function csrf_startup(): void {}
+
+/** @deprecated Pages are no longer rewritten; the buffer is returned unchanged. */
+function csrf_ob_handler($buffer, $flags = null)
+{
+    return $buffer;
 }
 
 /**
@@ -439,5 +294,3 @@ function csrf_strip_host_port($host)
 
     return preg_replace('/:\d+$/', '', $host);
 }
-
-include_once($config['include_path'] . '/vendor/csrf/csrf-magic.php');

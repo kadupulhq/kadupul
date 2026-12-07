@@ -41,9 +41,6 @@ final class InstallationPhase
         if ($progress >= 5) {
             return 'Applying database upgrades';
         }
-        if ($progress >= 2) {
-            return 'Preparing CSRF protection';
-        }
         return 'Waiting for the installation worker';
     }
 }

@@ -16,9 +16,9 @@ final class NativeInstallerFunctions
     private const array FUNCTIONS = ['read_config_option', 'auth_session_check_eligibility', 'is_realm_allowed',
         'cacti_version_compare', 'install_file_paths', 'install_setup_get_templates',
         'get_installed_locales', 'install_setup_get_tables', 'db_fetch_cell_prepared',
-        'exec_background', 'csrf_get_tokens', 'csrf_check', '__', 'clean_up_lines',
+        'exec_background', 'kadupul_csrf_token', 'kadupul_csrf_request_is_valid', '__', 'clean_up_lines',
         'db_connect_real', 'db_close', 'db_execute', 'db_fetch_assoc', 'replicate_out', 'sql_save',
-        'log_install_always', 'log_install_medium', 'csrf_get_secret', 'cacti_csrf_external_path_is_safe',
+        'log_install_always', 'log_install_medium',
         'db_install_reset_error', 'db_install_add_cache', 'db_error', 'db_fetch_assoc_prepared', 'db_table_exists', 'db_column_exists',
         'db_add_column', 'db_index_matches', 'db_index_exists', 'db_remove_column', 'cacti_log', 'db_fetch_cell', 'db_execute_prepared', 'set_config_option', 'get_cacti_base_tables', 'db_fetch_row_prepared', 'config_value_exists', 'log_install_debug', 'log_install_high', 'get_installed_rrdtool_version'];
 

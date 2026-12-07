@@ -27,7 +27,7 @@ findings, request re-review, and verify latest-head CI before an authorized merg
 - Start with `include('./include/auth.php');` to enforce auth/session/CSRF.
 - Flow pattern: `set_default_action(); switch (get_request_var('action')) { ... }` with helpers like `top_header()` and `bottom_footer()` for layout (see `host_templates.php`).
 - Request/validation: use `get_request_var/get_filter_request_var/get_nfilter_request_var`, `form_input_validate(...)`, and utilities like `sanitize_unserialize_selected_items(...)`. Don’t read `$_REQUEST` directly.
-- CSRF: AJAX posts include `__csrf_magic: csrfMagicToken` (see usages in `host_templates.php`, `data_queries.php`).
+- CSRF: `include/csrf.js` adds the page token (`csrfToken`) to same-origin POST forms and as the `X-CSRF-Token` header on same-origin unsafe AJAX; see `docs/migrations/csrf-symfony.md`.
 - i18n: wrap UI strings with `__('...')`.
 
 ## CLI and daemon workflows

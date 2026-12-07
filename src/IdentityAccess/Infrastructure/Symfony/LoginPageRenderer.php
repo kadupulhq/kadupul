@@ -29,9 +29,10 @@ final readonly class LoginPageRenderer
         return $this->template->renderBlock('begin', ['locale' => $locale]);
     }
 
-    public function formStart(string $heading, string $target): string
+    /** @param string $token the stateless login CSRF token (docs/migrations/csrf-symfony.md) */
+    public function formStart(string $heading, string $target, string $token): string
     {
-        return $this->template->renderBlock('form_start', ['heading' => $heading, 'target' => $target]);
+        return $this->template->renderBlock('form_start', ['heading' => $heading, 'target' => $target, 'token' => $token]);
     }
 
     public function credentials(string $instructions, string $usernameLabel, string $passwordLabel, Markup $username): string

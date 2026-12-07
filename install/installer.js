@@ -46,7 +46,7 @@ if (installer) {
                 // Only this explicit pre-dispatch rejection permits one retry.
                 // A timeout or an unknown outcome must be reconciled via status.
                 if (response.status === 403 && data.error === 'csrf_expired' && typeof data.token === 'string') {
-                    document.querySelectorAll('input[name="__csrf_magic"]').forEach((input) => { input.value = data.token; });
+                    document.querySelectorAll('input[name="_csrf_token"]').forEach((input) => { input.value = data.token; });
                     response = await send();
                     data = await response.json();
                 }

@@ -23,9 +23,9 @@ try {
 }
 $logoutConfirmed = $logoutRequest->isMethod('POST');
 if ($logoutConfirmed) {
-    // The native bootstrap checks CSRF too. Retain an explicit mutation guard
+    // The native bootstrap checks CSRF too. Keep an explicit mutation guard
     // here so a customized bootstrap cannot accidentally authorize a bare POST.
-    if (csrf_check(false) !== true) {
+    if (!kadupul_csrf_request_is_valid()) {
         http_response_code(403);
         return;
     }
@@ -112,7 +112,7 @@ if (!$logoutEnded || in_array($logoutAction, ['timeout', 'disabled', 'remote'], 
                 // carrying a CSRF token from the untrusted Host request header.
                 'target' => \Kadupul\Platform\Infrastructure\Symfony\LegacyLogoutPage::confirmationTarget($config['url_path']),
                 'action' => $logoutAction,
-                'token' => csrf_get_tokens(),
+                'token' => kadupul_csrf_token(),
                 'label' => __('Logout'),
             ],
         ),
