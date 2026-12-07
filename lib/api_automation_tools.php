@@ -187,18 +187,21 @@ function getSNMPFields($hostId, $snmp_query_id = '') {
 function getSNMPValues($hostId, $field, $snmp_query_id = '') {
 	$values   = array();
 
+	$params = array($hostId, $field);
+
 	if ($snmp_query_id != '') {
-		$sql_where = " AND snmp_query_id=$snmp_query_id";
+		$sql_where = ' AND snmp_query_id = ?';
+		$params[]  = $snmp_query_id;
 	} else {
 		$sql_where = '';
 	}
 
-	$tmpArray = db_fetch_assoc('SELECT field_value
+	$tmpArray = db_fetch_assoc_prepared("SELECT field_value
 		FROM host_snmp_cache
-		WHERE host_id=' . $hostId . "
-		AND field_name='" . $field . "'
+		WHERE host_id = ?
+		AND field_name = ?
 		$sql_where
-		ORDER BY field_value");
+		ORDER BY field_value", $params);
 
 	if ($tmpArray !== false && cacti_sizeof($tmpArray)) {
 		foreach ($tmpArray as $v) {
