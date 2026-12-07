@@ -17,7 +17,7 @@ final class NativeSessionPersistenceTest extends TestCase
 {
     public static function fixtures(): iterable
     {
-        yield 'lifecycle and actual facade' => ['session-store-native.php', 60];
+        yield 'lifecycle and actual facade' => ['session-store-native.php', 64];
         yield 'transaction failures and storage guards' => ['session-store-fault-native.php', 73];
         yield 'bounded SQL and native cache capacity' => ['session-store-budget-native.php', 10];
         yield 'concurrent table metadata and GC rollback' => ['session-store-metadata-lock-native.php', 17];
