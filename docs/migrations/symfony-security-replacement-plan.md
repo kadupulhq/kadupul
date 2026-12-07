@@ -114,4 +114,22 @@ The maintainer decided the four open points on 2026-12-07; ADR 0015 decisions 8,
 - Plugin event subscriber classes from enabled plugins.
 - Legacy pages in a worker.
 
+The maintainer settled the remaining second-factor and plugin points on
+2026-12-07; ADR 0015 decisions 8 and 13 record them:
+- 5 wrong codes per account in 15 minutes; wrong codes count toward the account
+  lockout. The half-signed-in step expires after 5 minutes.
+- 10 hashed one-time recovery codes, regenerated on demand. An administrator
+  can reset a user's second factor, and the user enrols again at the next login.
+- The grace period runs from when the policy is turned on, with one deadline
+  for everyone in scope, stored with the policy.
+- A dedicated key file in the existing secret-key location, generated at
+  install and upgrade and never derived from `APP_SECRET`. A resumable CLI
+  command rotates it and keeps the old key until re-encryption finishes.
+- Plugin subscriber discovery fails closed when the enabled-plugin list cannot
+  be read. Enabling or disabling a plugin clears the local container cache;
+  remote collectors rebuild when sync shows a changed plugin list.
+
+Stage b is published in two parts: b1 (local sign-in, logout and password
+change) and b2 (second factor and plugin events).
+
 CSRF for these forms comes from the separate Symfony CSRF replacement.

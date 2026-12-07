@@ -105,11 +105,22 @@ at upgrade and a breaking plugin API change.
    restricted token that is not fully authenticated and grants nothing except the
    verification route; the verification authenticator issues the full token and
    migrates the session ID. Code attempts are rate limited.
-   - Per-user TOTP secrets, encrypted at rest with a key from the existing secret
-     store and key material; key rotation is documented with the feature.
-   - One-time recovery codes, stored hashed.
-   - A site setting and a per-group policy can require enrolment, with a grace
-     period before the requirement is enforced.
+   - At most 5 wrong codes per account in 15 minutes. Wrong codes also count
+     toward the account lockout (`secpass_lockfailed`), like wrong passwords.
+   - The half-signed-in step (password verified, no code yet) expires after 5
+     minutes; the account then starts again from the password.
+   - Per-user TOTP secrets, encrypted at rest with a dedicated key file. The
+     installer and the upgrade generate it in the existing secret-key location;
+     it is never derived from `APP_SECRET`. A CLI command rotates the key: it
+     re-encrypts every secret, keeps the old key until it has finished, and can
+     be resumed after an interruption. The procedure is documented with the
+     feature.
+   - 10 one-time recovery codes, stored hashed, regenerated on demand.
+   - An administrator can reset a user's second factor; the user enrols again
+     at the next login.
+   - A site setting and a per-group policy can require enrolment. The grace
+     period runs from when the administrator turns the policy on, with one
+     deadline for everyone in scope; the deadline is stored with the policy.
    - Enrolment shows the `otpauth://` URI and the key as text. No QR code library
      is added.
    - The secrets, recovery codes and policy need a schema addition, registered in
@@ -153,8 +164,11 @@ at upgrade and a breaking plugin API change.
     `LoginSuccessEvent`, `LoginFailureEvent` and `LogoutEvent`, plus custom events
     where Symfony has none. Plugins subscribe by shipping classes that implement
     `EventSubscriberInterface` in a known directory. Subscribers are discovered
-    only in enabled plugins and registered when the container is built, and
-    enabling or disabling a plugin invalidates the container cache. Plugins remain
+    only in enabled plugins and registered when the container is built.
+    Discovery fails closed: if the enabled-plugin list cannot be read during a
+    container build, the build fails, and plugins are never dropped silently.
+    Enabling or disabling a plugin clears the local container cache; a remote
+    collector rebuilds when it sees the plugin list change during sync. Plugins remain
     trusted in-process code; this is not a sandbox. The mapping is in the plan; the stage that removes the
     hooks adds it to `docs/upgrading-authentication.md`, `VERSIONING.md` and the
     changelog. This is a breaking plugin API change.
