@@ -223,7 +223,11 @@ def sample(entry, detail, ids):
         if name in requirements:
             return requirements[name].split('|')[0]
         raise ValueError('Missing concrete route fixture: ' + entry + ' {' + name + '}')
-    return re.sub(r'\{(\w+)(?:<[^>]+>)?\}', value, entry)
+    url = re.sub(r'\{(\w+)(?:<[^>]+>)?\}', value, entry)
+    # Some GET confirmations need a selection to render; a fixture may bind
+    # a fixed query to one route template (pairs, so oids[] stays a list).
+    query = parameters.get('query', {}).get(entry)
+    return url + '?' + urllib.parse.urlencode(query) if query else url
 
 
 def route_fixtures(rig, rows, ids):
@@ -286,6 +290,16 @@ def route_fixtures(rig, rows, ids):
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}
+        forwarding = 'app.php/utilities/notification-receivers/{id}/notifications/{operation}'
+        if any(entry == forwarding for entry, _, _ in rows):
+            # The forward/stop confirmation needs a real cached notification.
+            # Fresh installs may have none; add one under the net-snmp test arc.
+            oid = rig.sql("SELECT MIN(oid) FROM snmpagent_cache WHERE kind = 'Notification'").strip()
+            if oid == 'NULL' or oid == '':
+                oid = rig.sql("INSERT INTO snmpagent_cache (oid,name,mib,kind) VALUES ('1.3.6.1.4.1.8072.9999.9999.1','entrySweepNotification','ENTRY-SWEEP-MIB','Notification'); SELECT oid FROM snmpagent_cache WHERE oid = '1.3.6.1.4.1.8072.9999.9999.1'").strip()
+            if len(oid) > 50 or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', oid):
+                raise RuntimeError('Missing concrete notification oid')
+            ids['utilities/notification-receivers']['query'] = {forwarding: [('oids[]', oid)]}
     if present('data-collection/collectors/'):
         # Fresh installs always have the main collector; reuse it rather than
         # seeding a remote one the sweep could try to reach.
