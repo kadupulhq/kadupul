@@ -462,10 +462,14 @@ final readonly class DbalDataQueryTemplateStore implements DataQueryTemplateStor
         return $id;
     }
 
-    /** As update_replication_crc() did, so remote collectors notice the change. */
+    /**
+     * As update_replication_crc() did, so remote collectors notice the change.
+     * Collectors only compare the value, so 40 random hex characters, the
+     * length of the legacy ripemd160 digest, serve the same purpose.
+     */
     private function touchReplication(): void
     {
-        $this->database->executeStatement('REPLACE INTO settings (name, value) VALUES (?, ?)', ['poller_replicate_snmp_query_crc', hash('ripemd160', bin2hex(random_bytes(16)))]);
+        $this->database->executeStatement('REPLACE INTO settings (name, value) VALUES (?, ?)', ['poller_replicate_snmp_query_crc', bin2hex(random_bytes(20))]);
     }
 
     private function updateLock(): string

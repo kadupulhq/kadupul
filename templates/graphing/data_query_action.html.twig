@@ -15,4 +15,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% set used_message = t('Data Queries that are in use cannot be Deleted. In use is defined as being referenced by a Graph.', {}, 'data_query') %}
 {% set cancel_url = path('admin_data_queries') %}
 {% block extra_fields %}{% if form.name_format is defined %}{{ form_row(form.name_format) }}{% endif %}{% endblock %}
-{% block items %}{% for query in queries %}<li>{{ query.name }}{% if query.graphs > 0 and operation == 'delete' %} ({{ 'Graphs Using: %count%'|trans({'%count%': query.graphs}, 'data_query') }}){% endif %}</li>{% endfor %}{% endblock %}
+{% set item_names = queries|map(query => query.graphs > 0 and operation == 'delete'
+    ? query.name ~ ' (' ~ 'Graphs Using: %count%'|trans({'%count%': query.graphs}, 'data_query') ~ ')'
+    : query.name) %}
