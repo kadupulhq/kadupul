@@ -353,7 +353,7 @@ function update_policies(): never
         raise_message(2);
     }
 
-    header('Location: user_group_admin.php?action=edit&header=false&tab=' . get_nfilter_request_var('tab') . '&id=' . get_filter_request_var('id'));
+    header('Location: user_group_admin.php?action=edit&header=false&tab=' . rawurlencode((string) get_nfilter_request_var('tab')) . '&id=' . get_filter_request_var('id'));
     exit;
 }
 
@@ -653,7 +653,7 @@ function form_save()
     }
 
     /* redirect to the appropriate page */
-    header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . get_nfilter_request_var('id'));
+    header('Location: user_group_admin.php?action=edit&header=false&tab=general&id=' . get_filter_request_var('id'));
 }
 
 /* --------------------------
@@ -2062,7 +2062,7 @@ function user_group()
 		" . get_order_string() . "
 		LIMIT " . ($rows * (get_request_var('page') - 1)) . ',' . $rows, $params);
 
-    $nav = html_nav_bar('user_group_admin.php?filter=' . get_request_var('filter'), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 8, __('Groups'), 'page', 'main');
+    $nav = html_nav_bar('user_group_admin.php?filter=' . rawurlencode((string) get_request_var('filter')), MAX_DISPLAY_PAGES, get_request_var('page'), $rows, $total_rows, 8, __('Groups'), 'page', 'main');
 
     form_start('user_group_admin.php', 'chk');
 
