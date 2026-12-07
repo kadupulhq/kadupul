@@ -16,6 +16,8 @@ use Kadupul\IdentityAccess\Contract\AuthenticatedAccess;
 use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\IdentityAccess\Contract\ResourceAccess;
 use Kadupul\Kernel;
+use Kadupul\Platform\Contract\BrowserWorkerMode;
+use Kadupul\Platform\Contract\BrowserWorkerRunner;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder;
@@ -23,10 +25,12 @@ use Kadupul\Reporting\Application\Port\ReportEngine;
 use Kadupul\Reporting\Application\Port\ReportSettings;
 use Kadupul\Reporting\Application\Port\ReportStore;
 use Kadupul\Reporting\Domain\ReportScope;
+use Kadupul\Reporting\Infrastructure\Legacy\LegacyReportEngine;
 use Kadupul\Reporting\Infrastructure\Persistence\DbalReportManagementCatalog;
 use Kadupul\Reporting\Infrastructure\Persistence\DbalReportStore;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -51,6 +55,8 @@ final class ReportRoutesTest extends TestCase
     private array $rejected = [];
     /** @var array<int, list<string>>|null item fields the actor may not see; null leaves every item visible */
     private ?array $hidden = null;
+    /** @var list<array{string, string, BrowserWorkerMode}> worker runs the real engine made: request method, operation, mode */
+    private array $workers = [];
     /** Calls to the report ownership check, each a set of realm queries in production. */
     private int $manageChecks = 0;
     private int $own;
@@ -121,7 +127,7 @@ final class ReportRoutesTest extends TestCase
             $this->engineCalls[] = ['options', [$kind, $term, $filters]];
             return [['id' => 4, 'label' => 'core <1>']];
         });
-        $container->set(ReportEngine::class, $engine);
+        $container->set(ReportEngine::class, $this->name() === 'testTheRealEngineRunsTheItemSaveWithinTheWorkerContract' ? $this->realEngine($container->get('request_stack')) : $engine);
         // Theme and locale settings come from an empty settings table.
         $pdo = new \PDO('sqlite::memory:');
         $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
@@ -368,6 +374,22 @@ final class ReportRoutesTest extends TestCase
         self::assertSame(303, $copied->getStatusCode());
     }
 
+    /**
+     * The item form runs the real engine against a runner that holds the
+     * BrowserWorkerRunner contract: read mode only on GET/HEAD, mutation mode
+     * only on POST. Saving an item re-reads its choices and checks its ids
+     * while handling the POST, which a stubbed engine never exercised.
+     */
+    public function testTheRealEngineRunsTheItemSaveWithinTheWorkerContract(): void
+    {
+        $base = '/reports/user/' . $this->own . '/items/';
+        self::assertSame(200, $this->get($base . 'new')->getStatusCode());
+        $saved = $this->post($base . 'new', ['report_item' => $this->item(['item_type' => '3', 'branch_id' => '6'])]);
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        self::assertSame([['GET', 'choices', BrowserWorkerMode::Read], ['POST', 'choices', BrowserWorkerMode::Mutation], ['POST', 'check', BrowserWorkerMode::Mutation]], $this->workers);
+        self::assertSame('6', (string) $this->database->fetchOne('SELECT branch_id FROM reports_items WHERE report_id = ? ORDER BY id DESC', [$this->own]));
+    }
+
     public function testItemOperationsNeedPostAndTheToken(): void
     {
         $first = ReportSchema::item($this->database, $this->own, 1);
@@ -481,6 +503,28 @@ final class ReportRoutesTest extends TestCase
      * @param array<string, string> $fields
      * @return array<string, string>
      */
+    /** The real engine over a runner double that holds the BrowserWorkerRunner method contract. */
+    private function realEngine(RequestStack $requests): ReportEngine
+    {
+        $runner = $this->createStub(BrowserWorkerRunner::class);
+        $runner->method('run')->willReturnCallback(function (string $script, array $entry, int $actor, float $timeout, bool $forward, BrowserWorkerMode $mode) use ($requests): array {
+            $method = $requests->getCurrentRequest()?->getMethod();
+            if (!($mode === BrowserWorkerMode::Mutation ? $method === 'POST' : in_array($method, ['GET', 'HEAD'], true))) {
+                throw new \RuntimeException('Console compatibility requires the admitted native session.');
+            }
+            $this->workers[] = [(string) $method, (string) $entry['operation'], $mode];
+            return match ($entry['operation']) {
+                'choices' => ['tree_id' => 5, 'trees' => [5 => 'Allowed tree'], 'branches' => [6 => 'Allowed branch'], 'sites' => [], 'device_templates' => [],
+                    'labels' => ['host_id' => 'Any', 'graph_template_id' => 'Any', 'local_graph_id' => 'None']],
+                'check' => ['rejected' => []],
+                default => throw new \LogicException('Unexpected worker operation.'),
+            };
+        });
+        $configuration = $this->createStub(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['url_path' => '/']);
+        return new LegacyReportEngine($runner, $configuration, $requests);
+    }
+
     private function item(array $fields): array
     {
         return $fields + ['item_type' => '5', 'tree_id' => '5', 'branch_id' => '0', 'graph_name_regexp' => '', 'site_id' => '-1', 'host_template_id' => '-1',

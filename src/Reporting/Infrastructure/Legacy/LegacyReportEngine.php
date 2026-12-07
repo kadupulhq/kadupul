@@ -15,12 +15,13 @@ use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Reporting\Application\Port\ReportEngine;
 use Kadupul\Reporting\Domain\ReportScope;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /** Runs lib/reports.php in bin/legacy-report-{admin,user}.php as the signed-in user. */
 #[AsAlias(ReportEngine::class)]
 final readonly class LegacyReportEngine implements ReportEngine
 {
-    public function __construct(private BrowserWorkerRunner $runner, private LegacyConfiguration $configuration) {}
+    public function __construct(private BrowserWorkerRunner $runner, private LegacyConfiguration $configuration, private RequestStack $requests) {}
 
     #[\Override]
     public function preview(ReportScope $scope, int $actorId, int $reportId): string
@@ -137,6 +138,13 @@ final readonly class LegacyReportEngine implements ReportEngine
         }
         $entry = ['page_path' => rtrim($path, '/') . '/' . $scope->legacyScript(), 'operation' => $operation, 'reports' => $reports, 'kind' => $kind, 'term' => $term, 'filters' => $filters];
         $script = $scope === ReportScope::Admin ? 'legacy-report-admin.php' : 'legacy-report-user.php';
+        // The item save re-reads its permission-filtered choices and checks
+        // the submitted ids while handling its POST. The runner admits only a
+        // POST in mutation mode, so the read-only operations run in the mode
+        // that matches the request; they write nothing in either.
+        if ($mode === BrowserWorkerMode::Read && $this->requests->getCurrentRequest()?->isMethod('POST') === true) {
+            $mode = BrowserWorkerMode::Mutation;
+        }
         return $this->runner->run($script, $entry, $actorId, $operation === 'send' ? 300 : 60, false, $mode);
     }
 
