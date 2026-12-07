@@ -21,6 +21,10 @@ $consoleHandoff = [
     'valid' => static fn(array $command): bool => is_string($command['operation'] ?? null),
     'realm' => 22,
     'run' => static function (array $command): array {
+        // lib/html_reports.php runs at global scope on the native page: it reads
+        // global_arrays.php values and defines globals its functions use.
+        global $alignment, $attach_types, $reports_interval, $formats, $fields_reports_edit;
+
         require_once dirname(__DIR__) . '/lib/reports.php';
         require_once dirname(__DIR__) . '/lib/html_reports.php';
 

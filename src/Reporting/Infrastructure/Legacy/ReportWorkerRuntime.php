@@ -90,7 +90,7 @@ final class ReportWorkerRuntime
         if (!$this->allowed($reportId, $actorId)) {
             return ['outcome' => 'denied'];
         }
-        $report = db_fetch_row_prepared('SELECT intrvl, count, offset, mailtime FROM reports WHERE id = ?', [$reportId]);
+        $report = db_fetch_row_prepared('SELECT intrvl, `count`, `offset`, mailtime FROM reports WHERE id = ?', [$reportId]);
         $int = static fn(string $key): int => is_array($report) && is_numeric($report[$key] ?? null) ? (int) $report[$key] : 0;
         $interval = self::number(read_config_option('poller_interval'));
         $interval = $interval > 0 ? $interval : 300;
@@ -119,6 +119,8 @@ final class ReportWorkerRuntime
             return ['report' => $reportId, 'sent' => false, 'message' => 'not-owner'];
         }
         self::forgetMessage();
+        // generate_report() raises a mail failure only for a request naming the report, as Send Report's did.
+        set_request_var('id', (string) $reportId);
         $level = ob_get_level();
         ob_start();
         try {
