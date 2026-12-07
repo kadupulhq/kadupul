@@ -2402,7 +2402,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul-ის პოლერი ჯერ არ გაშვებულა."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "წვდომა უარყოფილია"
 
@@ -15749,10 +15749,6 @@ msgid "Trees [edit: %s]"
 msgstr "ხეები [რედაქტირება: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "ხეები [ახალი]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "ხის რედაქტირება"
 
@@ -15765,8 +15761,8 @@ msgid "Add Root Branch"
 msgstr "ძირეული ტოტის დამატება"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "ხის რედაქტირების დასრულება"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "ხის ეს ფორმა ვადაგასულია. ხელახლა გახსენით ხე და გამოიყენეთ მისი მიმდინარე ფორმა."
 
 #: tree.php
 #, php-format

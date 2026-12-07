@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul రియల్-టైమ్ గ్రాఫింగ్"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "అనుమతి నిరాకరించబడింది"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "సవరించిన వారు"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "ట్రీ సవరణను ముగించు"
-
-#: tree.php
 msgid "Inherit"
 msgstr "వారసత్వంగా పొందు"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "ఈ ట్రీలోని మొత్తం వ్యక్తిగత గ్రాఫ్‌ల సంఖ్య."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "ఈ ట్రీ ఫారమ్ గడువు ముగిసింది. ట్రీని మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "ఈ ట్రీ %s నాడు %s ద్వారా సవరణ కోసం లాక్ చేయబడింది."
@@ -16633,10 +16633,6 @@ msgstr "ట్రీ పేరు"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ట్రీలు [సవరణ: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ట్రీలు [కొత్తది]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEFలు [కొత్తది]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ఉపయోగంలో ఉన్న VDEFలను తొలగించలేరు. ఉపయోగంలో ఉండటం అంటే గ్రాఫ్ లేదా గ్రాఫ్ టెంప్లేట్ ద్వారా సూచించబడటం."
-
-

@@ -10,7 +10,7 @@ msgstr ""
 "#-#-#-#-#  cacti.pot (Kadupul 1.2.41)  #-#-#-#-#\n"
 "Project-Id-Version: Kadupul 1.2.41\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2409,7 +2409,7 @@ msgstr ""
 msgid "The Kadupul Poller has not run yet."
 msgstr ""
 
-#: graph_realtime.php include/auth.php lib/functions.php
+#: graph_realtime.php include/auth.php lib/functions.php tree.php
 #: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr ""
@@ -15675,6 +15675,10 @@ msgid "Un-Lock"
 msgstr ""
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
+
+#: tree.php
 msgctxt "ordering of tree items"
 msgid "inherit"
 msgstr ""
@@ -15757,15 +15761,7 @@ msgid "Trees [edit: %s]"
 msgstr ""
 
 #: tree.php
-msgid "Trees [new]"
-msgstr ""
-
-#: tree.php
 msgid "Edit Tree"
-msgstr ""
-
-#: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
 msgstr ""
 
 #: tree.php
@@ -15773,7 +15769,7 @@ msgid "Add Root Branch"
 msgstr ""
 
 #: tree.php
-msgid "Finish Editing Tree"
+msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
 msgstr ""
 
 #: tree.php

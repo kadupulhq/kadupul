@@ -2402,7 +2402,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "A Kadupul poller még nem futott."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Hozzáférés megtagadva"
 
@@ -15749,10 +15749,6 @@ msgid "Trees [edit: %s]"
 msgstr "Fák [szerkesztés: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Fák [új]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Fa szerkesztése"
 
@@ -15765,8 +15761,8 @@ msgid "Add Root Branch"
 msgstr "Gyökérág hozzáadása"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Fa szerkesztésének befejezése"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Ez a fa-űrlap lejárt. Nyissa meg újra a fát, és használja annak aktuális űrlapját."
 
 #: tree.php
 #, php-format

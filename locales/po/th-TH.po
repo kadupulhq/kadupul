@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -2694,7 +2694,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "การสร้างกราฟแบบเรียลไทม์ของ Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "ปฏิเสธสิทธิ์การเข้าถึง"
 
@@ -16468,10 +16468,6 @@ msgid "Edited By"
 msgstr "แก้ไขโดย"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "เสร็จสิ้นการแก้ไข Tree"
-
-#: tree.php
 msgid "Inherit"
 msgstr "สืบทอด"
 
@@ -16562,6 +16558,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "จำนวนกราฟแต่ละรายการทั้งหมดใน Tree นี้"
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "ฟอร์ม Tree นี้หมดอายุแล้ว เปิด Tree อีกครั้งและใช้ฟอร์มปัจจุบัน"
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Tree นี้ถูกล็อกสำหรับการแก้ไขเมื่อ %s โดย %s"
@@ -16590,10 +16590,6 @@ msgstr "ชื่อ Tree"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Tree [แก้ไข: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Tree [ใหม่]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18252,4 +18248,3 @@ msgstr "VDEF [ใหม่]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ไม่สามารถลบ VDEF ที่กำลังใช้งานอยู่ได้ 'กำลังใช้งานอยู่' หมายถึงถูกอ้างอิงโดยกราฟหรือเทมเพลตกราฟ"
-

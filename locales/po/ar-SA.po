@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2024-05-25 11:07-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2800,7 +2800,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "الرسم البياني الفوري ل Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "تم رفض الإذن"
 
@@ -16679,10 +16679,6 @@ msgid "Edited By"
 msgstr "آخر تعديل"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "الانتهاء من تحرير شجرة"
-
-#: tree.php
 msgid "Inherit"
 msgstr "وراثة"
 
@@ -16778,6 +16774,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "إجمالي عدد الرسوم البيانية الفردية في هذه الشجرة."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "انتهت صلاحية نموذج الشجرة هذا. افتح الشجرة مرة أخرى واستخدم نموذجها الحالي."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "تم قفل هذه الشجرة للتحرير على %s بواسطة %s."
@@ -16806,10 +16806,6 @@ msgstr "اسم الشجرة"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "الأشجار [عدل: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "الأشجار [جديد]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18563,5 +18559,3 @@ msgstr "VDEFs [جديد]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "لا يمكن حذف VDEFs قيد الاستخدام. يتم تعريف الاستخدام على أنه يتم الرجوع إليه من خلال الرسم البياني أو قالب الرسم البياني."
-
-

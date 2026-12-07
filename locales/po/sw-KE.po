@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Uchoraji Grafu wa Wakati Halisi wa Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Ruhusa Imekataliwa"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "Imehaririwa Na"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Maliza Kuhariri Mti"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Rithi"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Jumla ya idadi ya Grafu binafsi katika Mti huu."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Fomu hii ya Mti muda wake umeisha. Fungua mti tena na utumie fomu yake ya sasa."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Mti huu umefungwa kwa ajili ya Kuhariri tarehe %s na %s."
@@ -16633,10 +16633,6 @@ msgstr "Jina la Mti"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Miti [hariri: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Miti [mpya]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEFs [mpya]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF zinazotumika haziwezi Kufutwa. Inatumika inafafanuliwa kama kurejelewa na Grafu au Kiolezo cha Grafu."
-
-

@@ -2385,7 +2385,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Poller Kadupul belum dijalankan."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Kebenaran Dinafikan"
 
@@ -15712,10 +15712,6 @@ msgid "Trees [edit: %s]"
 msgstr "Pokok [sunting: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Pokok [baharu]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Sunting Pokok"
 
@@ -15728,8 +15724,8 @@ msgid "Add Root Branch"
 msgstr "Tambah Cabang Akar"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Selesai Menyunting Pokok"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Borang Pokok ini telah tamat tempoh. Buka semula pokok dan gunakan borang semasanya."
 
 #: tree.php
 #, php-format

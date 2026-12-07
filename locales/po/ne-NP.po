@@ -2402,7 +2402,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul पोलर अझै चलेको छैन।"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "अनुमति अस्वीकृत"
 
@@ -15749,10 +15749,6 @@ msgid "Trees [edit: %s]"
 msgstr "ट्रीहरू [सम्पादन: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "ट्रीहरू [नयाँ]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "ट्री सम्पादन गर्नुहोस्"
 
@@ -15765,8 +15761,8 @@ msgid "Add Root Branch"
 msgstr "रुट ब्रान्च थप्नुहोस्"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "ट्री सम्पादन समाप्त गर्नुहोस्"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "यो ट्री फारमको म्याद सकिएको छ। ट्री फेरि खोल्नुहोस् र यसको हालको फारम प्रयोग गर्नुहोस्।"
 
 #: tree.php
 #, php-format

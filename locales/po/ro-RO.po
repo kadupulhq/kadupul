@@ -2419,7 +2419,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Poller-ul Kadupul nu a rulat încă."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Permisiune refuzată"
 
@@ -15786,10 +15786,6 @@ msgid "Trees [edit: %s]"
 msgstr "Arbori [editare: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Arbori [nou]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Editare arbore"
 
@@ -15802,8 +15798,8 @@ msgid "Add Root Branch"
 msgstr "Adăugare ramură rădăcină"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Finalizare editare arbore"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Acest formular de arbore a expirat. Deschideți din nou arborele și utilizați formularul curent."
 
 #: tree.php
 #, php-format

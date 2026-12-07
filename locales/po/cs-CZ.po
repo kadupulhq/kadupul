@@ -2419,7 +2419,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Poller Kadupul dosud nebyl spuštěn."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Přístup odepřen"
 
@@ -15786,10 +15786,6 @@ msgid "Trees [edit: %s]"
 msgstr "Stromy [úprava: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Stromy [nový]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Upravit strom"
 
@@ -15802,8 +15798,8 @@ msgid "Add Root Branch"
 msgstr "Přidat kořenovou větev"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Dokončit úpravu stromu"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Platnost tohoto formuláře stromu vypršela. Otevřete strom znovu a použijte jeho aktuální formulář."
 
 #: tree.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Chinese Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2024-06-23 04:09+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2695,7 +2695,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul 实时画图"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "没有权限"
 
@@ -16469,10 +16469,6 @@ msgid "Edited By"
 msgstr "编辑者"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "完成编辑树"
-
-#: tree.php
 msgid "Inherit"
 msgstr "继承"
 
@@ -16563,6 +16559,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "此树中单个图的总数."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "此树表单已过期。请重新打开树并使用其当前表单。"
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "此树已于 %s 由 %s 锁定以进行编辑。"
@@ -16591,10 +16591,6 @@ msgstr "树名"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "树 [编辑: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "树[新建]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18253,5 +18249,3 @@ msgstr "VDEFs[新建]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "正在由图形或图形模板引用的VDEF 不能被删除."
-
-

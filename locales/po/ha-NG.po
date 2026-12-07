@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hausa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hausa\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Zana Jadawali na Lokaci Guda na Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "An Hana Izini"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "Wanda Ya Gyara"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Kammala Gyaran Bishiya"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Gado"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Jimillar adadin Jadawalai ɗai-ɗai a cikin wannan Bishiya."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Wannan fom ɗin Bishiya ya ƙare. Sake buɗe bishiyar kuma yi amfani da fom ɗinta na yanzu."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "An kulle wannan bishiya don Gyarawa a ranar %s ta hannun %s."
@@ -16633,10 +16633,6 @@ msgstr "Sunan Bishiya"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Bishiyoyi [gyara: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Bishiyoyi [sabo]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEFs [sabo]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Ba za a iya Share VDEFs da ake amfani da su ba. Ana nufin amfani da su lokacin da Jadawali ko Samfurin Jadawali ya yi nuni zuwa gare su."
-
-

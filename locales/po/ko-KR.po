@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2024-04-20 19:06-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2695,7 +2695,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul 실시간 그래프"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "사용 권한이 거부되었습니다"
 
@@ -16469,10 +16469,6 @@ msgid "Edited By"
 msgstr "편집자"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "편집 트리 마침"
-
-#: tree.php
 msgid "Inherit"
 msgstr "상속"
 
@@ -16563,6 +16559,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "이 트리에있는 개별 그래프의 총 수입니다."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "이 트리 양식이 만료되었습니다. 트리를 다시 열고 현재 양식을 사용하세요."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "이 트리는 %s에 %s에 의해 편집 잠금되었습니다."
@@ -16591,10 +16591,6 @@ msgstr "트리 이름"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "나무 [편집 : %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "나무 [신제품]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18253,5 +18249,3 @@ msgstr "VDEFs [신규]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "사용중인 VDEF는 h 제할 수 없습니다. 사용중은 그래프 또는 그래프 템플릿에 의해 참조되는 것으로 정의됩니다."
-
-

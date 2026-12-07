@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-01-16 03:18+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2695,7 +2695,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul 即時繪圖"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "權限遭拒"
 
@@ -16469,10 +16469,6 @@ msgid "Edited By"
 msgstr "編輯者"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "完成編輯樹狀目錄"
-
-#: tree.php
 msgid "Inherit"
 msgstr "繼承"
 
@@ -16563,6 +16559,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "此樹狀目錄中的個別圖表總數。"
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "此樹狀目錄表單已過期。請重新開啟樹狀目錄並使用其目前的表單。"
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "此樹狀目錄已於 %s 由 %s 鎖定為編輯狀態。"
@@ -16591,10 +16591,6 @@ msgstr "樹狀目錄名稱"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "樹狀目錄 [編輯：%s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "樹狀目錄 [新增]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18253,5 +18249,3 @@ msgstr "VDEF [新增]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "無法刪除使用中的 VDEF。使用中是指正在被圖表或圖表範本參照。"
-
-

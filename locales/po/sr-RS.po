@@ -2419,7 +2419,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul прикупљач још није покренут."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Приступ одбијен"
 
@@ -15786,10 +15786,6 @@ msgid "Trees [edit: %s]"
 msgstr "Стабла [измена: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Стабла [ново]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Измени стабло"
 
@@ -15802,8 +15798,8 @@ msgid "Add Root Branch"
 msgstr "Додај коренску грану"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Заврши измену стабла"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Овај образац стабла је истекао. Поново отворите стабло и користите његов тренутни образац."
 
 #: tree.php
 #, php-format

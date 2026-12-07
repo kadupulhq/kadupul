@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Kinyarwanda Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Kinyarwanda\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Gukora ibishushanyo mu gihe nyacyo kwa Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Uburenganzira bwanzwe"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "Cyahinduwe na"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Rangiza guhindura igiti"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Komora"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Umubare wose w'ibishushanyo byihariye muri iki giti."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Iyi fomu y'Igiti yarangiranye igihe. Ongera ufungure igiti ukoreshe ifomu yacyo y'ubu."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Iki giti cyafungiwe guhindurwa ku wa %s na %s."
@@ -16633,10 +16633,6 @@ msgstr "Izina ry'igiti"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Ibiti [hindura: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Ibiti [gishya]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "Za VDEF [nshya]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Za VDEF zirimo gukoreshwa ntizishobora gusibwa. Gukoreshwa bisobanura ko zishingiweho n'Igishushanyo cyangwa Inyandikorugero y'igishushanyo."
-
-

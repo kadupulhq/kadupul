@@ -69,11 +69,17 @@ function db_execute_prepared(...$args) { handler_reached(); }
 function db_fetch_cell(...$args) { handler_reached(); }
 function db_fetch_cell_prepared(...$args) {
     if ($GLOBALS['argv'][2] === 'data_sources.php' && $GLOBALS['argv'][5] === 'data_edit') return 1;
+    // The tree item editor checks that its tree exists before the header.
+    if ($GLOBALS['argv'][2] === 'tree.php' && $GLOBALS['argv'][5] === 'edit') return 1;
     handler_reached();
 }
 function db_fetch_row(...$args) { handler_reached(); }
-// The real check reads the user's tree permissions from the database.
-function is_tree_allowed(...$args) { handler_reached(); }
+// The real check reads the user's tree permissions from the database. The item
+// editor page asks before its header; an item action's first read is its handler.
+function is_tree_allowed(...$args) {
+    if ($GLOBALS['argv'][2] === 'tree.php' && $GLOBALS['argv'][5] === 'edit') return true;
+    handler_reached();
+}
 function db_fetch_row_prepared($sql, ...$args) {
     // The graph item GET now authorizes persisted ownership before its header.
     // Preserve the read-editor assertion by admitting those two actual guards;
@@ -190,10 +196,6 @@ function itemActionCases()
         array('host_templates.php', 'item_remove_gt', array()),
         array('host_templates.php', 'item_add_dq', array()),
         array('host_templates.php', 'item_remove_dq', array()),
-        array('tree.php', 'tree_up', array()),
-        array('tree.php', 'tree_down', array()),
-        array('tree.php', 'sortasc', array()),
-        array('tree.php', 'sortdesc', array()),
         array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
         array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
         array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
@@ -201,9 +203,6 @@ function itemActionCases()
         array('tree.php', 'rename_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'text' => 'Renamed')),
         array('tree.php', 'set_host_sort', array('nodeid' => 'tbranch:1', 'type' => 'hsgt')),
         array('tree.php', 'set_branch_sort', array('nodeid' => 'tbranch:1', 'type' => '1')),
-        array('tree.php', 'lock', array()),
-        array('tree.php', 'unlock', array()),
-        array('tree.php', 'ajax_dnd', array('tree_ids' => array('line1', 'line2'))),
         array('graphs_new.php', 'query_reload', array('host_id' => '1')),
         array('automation_graph_rules.php', 'remove', array()),
         array('automation_tree_rules.php', 'remove', array()),
@@ -227,6 +226,15 @@ test('item actions refuse a GET or an untokened POST before the handler runs', f
             ->toBe('STATUS:' . $status, "$method with a $token token");
     }
 })->with(itemActionCases());
+
+// The tree list order, sorting and editing lock moved to Symfony; a valid legacy post is refused without writing.
+test('moved tree actions answer 409 from a tokened POST without running a handler', function ($action) {
+    expect(runItemActionRequest($this, 'tree.php', 'POST', 'valid', $action, array()))
+        ->toBe('This Tree form has expired. Open the tree again and use its current form.STATUS:409');
+    if ($action !== 'save') {
+        expect(runItemActionRequest($this, 'tree.php', 'POST', 'forged', $action, array()))->toBe('STATUS:403');
+    }
+})->with(array('tree_up', 'tree_down', 'sortasc', 'sortdesc', 'lock', 'unlock', 'ajax_dnd', 'save', 'actions'));
 
 test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER') {
     expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:200');

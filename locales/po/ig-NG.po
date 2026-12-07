@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Igbo Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Igbo\n"
@@ -2694,7 +2694,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Eserese Oge Ezigbo Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Ajụrụ Ikike"
 
@@ -16468,10 +16468,6 @@ msgid "Edited By"
 msgstr "Onye Deziri Ya"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Mechaa Ndezi Osisi"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Keta"
 
@@ -16562,6 +16558,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Ngụkọta ọnụọgụ Eserese n'otu n'otu n'ime Osisi a."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Fọm Osisi a ekubiela. Meghee osisi ahụ ọzọ ma jiri fọm ya dị ugbu a."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Onye kpọchiri osisi a maka Ndezi na %s bụ %s."
@@ -16590,10 +16590,6 @@ msgstr "Aha Osisi"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Osisi [dezie: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Osisi [ọhụrụ]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18252,5 +18248,3 @@ msgstr "VDEFs [ọhụrụ]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Enweghị ike Ihichapụ VDEFs ndị a na-eji eme ihe. A na-akọwa n'ọrụ dịka nke Eserese ma ọ bụ Atụmatụ Eserese na-ezo aka na ya."
-
-

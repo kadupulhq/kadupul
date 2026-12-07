@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Indonesian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Indonesian\n"
@@ -2694,7 +2694,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Pembuatan Grafik Real-time Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Izin Ditolak"
 
@@ -16468,10 +16468,6 @@ msgid "Edited By"
 msgstr "Diedit Oleh"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Selesai Mengedit Pohon"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Warisi"
 
@@ -16562,6 +16558,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Jumlah total Grafik individu di Pohon ini."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Formulir Pohon ini telah kedaluwarsa. Buka kembali pohon dan gunakan formulirnya yang terbaru."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Pohon ini telah dikunci untuk Pengeditan pada %s oleh %s."
@@ -16590,10 +16590,6 @@ msgstr "Nama Pohon"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Pohon [edit: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Pohon [baru]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18252,5 +18248,3 @@ msgstr "VDEF [baru]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF yang sedang digunakan tidak dapat Dihapus. Sedang digunakan berarti dirujuk oleh Grafik atau Templat Grafik."
-
-

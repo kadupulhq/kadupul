@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2716,7 +2716,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Graphing σε πραγματικό χρόνο"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Δεν επιτρέπεται η πρόσβαση"
 
@@ -16511,10 +16511,6 @@ msgid "Edited By"
 msgstr "Επεξεργάστηκε από"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Ολοκλήρωση δέντρου επεξεργασίας"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Κληρονομώ"
 
@@ -16606,6 +16602,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Ο συνολικός αριθμός των μεμονωμένων γραφημάτων σε αυτό το δέντρο."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Αυτή η φόρμα δέντρου έχει λήξει. Ανοίξτε ξανά το δέντρο και χρησιμοποιήστε την τρέχουσα φόρμα του."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Αυτό το δέντρο έχει κλειδωθεί για επεξεργασία στις %s από %s."
@@ -16634,10 +16634,6 @@ msgstr "Όνομα δέντρου"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Δέντρα [επεξεργασία: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Δέντρα [νέο]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18315,5 +18311,3 @@ msgstr "VDEF [νέο]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Τα χρησιμοποιούμενα VDEF δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από ένα γράφημα ή ένα πρότυπο γραφήματος."
-
-

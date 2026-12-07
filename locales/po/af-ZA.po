@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Afrikaans Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Afrikaans\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul intydse grafieke"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Toestemming geweier"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "Gewysig deur"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Voltooi boomredigering"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Erf"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Die totale aantal individuele Grafieke in hierdie Boom."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Hierdie Boom-vorm het verval. Maak die boom weer oop en gebruik sy huidige vorm."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Hierdie boom is op %s deur %s vir Redigering gesluit."
@@ -16633,10 +16633,6 @@ msgstr "Boomnaam"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Bome [wysig: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Bome [nuut]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEFs [nuut]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs wat gebruik word, kan nie geskrap word nie. In gebruik word gedefinieer as verwys deur 'n Grafiek of 'n Grafieksjabloon."
-
-

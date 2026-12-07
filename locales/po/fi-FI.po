@@ -2402,7 +2402,7 @@ msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupulin pollaaja ei ole vielä ajettu."
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Käyttö estetty"
 
@@ -15749,10 +15749,6 @@ msgid "Trees [edit: %s]"
 msgstr "Puut [muokkaa: %s]"
 
 #: tree.php
-msgid "Trees [new]"
-msgstr "Puut [uusi]"
-
-#: tree.php
 msgid "Edit Tree"
 msgstr "Muokkaa puuta"
 
@@ -15765,8 +15761,8 @@ msgid "Add Root Branch"
 msgstr "Lisää juurihaara"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Lopeta puun muokkaus"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Tämä puun lomake on vanhentunut. Avaa puu uudelleen ja käytä sen nykyistä lomaketta."
 
 #: tree.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2023-03-07 13:33+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2695,7 +2695,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Vẽ đồ thị theo thời gian thực của Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Quyền bị từ chối"
 
@@ -16469,10 +16469,6 @@ msgid "Edited By"
 msgstr "Sửa bởi"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Hoàn thành cây chỉnh sửa"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Thừa kế"
 
@@ -16563,6 +16559,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Tổng số đồ thị riêng lẻ trong Cây này."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Biểu mẫu Cây này đã hết hạn. Hãy mở lại cây và sử dụng biểu mẫu hiện tại của nó."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Cây này đã bị khóa chỉnh sửa vào %s bởi %s."
@@ -16591,10 +16591,6 @@ msgstr "Tên cây"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Cây [sửa: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Cây [mới]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18253,5 +18249,3 @@ msgstr "VDEFs [mới]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs đang sử dụng không thể bị xóa. Đang sử dụng được định nghĩa là được tham chiếu bởi Biểu đồ hoặc Mẫu biểu đồ."
-
-

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Bengali Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Bengali\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul রিয়েল-টাইম গ্রাফিং"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "অনুমতি প্রত্যাখ্যাত"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "সম্পাদনাকারী"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "ট্রি সম্পাদনা শেষ করুন"
-
-#: tree.php
 msgid "Inherit"
 msgstr "উত্তরাধিকারসূত্রে প্রাপ্ত (Inherit)"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "এই ট্রি-তে মোট স্বতন্ত্র গ্রাফের সংখ্যা।"
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "এই ট্রি ফর্মটির মেয়াদ শেষ হয়ে গেছে। ট্রিটি আবার খুলুন এবং এর বর্তমান ফর্মটি ব্যবহার করুন।"
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "এই ট্রি-টি %s তারিখে %s দ্বারা সম্পাদনার জন্য লক করা হয়েছে।"
@@ -16633,10 +16633,6 @@ msgstr "ট্রি-র নাম"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ট্রি-সমূহ [সম্পাদনা: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ট্রি-সমূহ [নতুন]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEF সমূহ [নতুন]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ব্যবহৃত হচ্ছে এমন VDEFs মুছে ফেলা যাবে না। ব্যবহৃত হচ্ছে বলতে কোনো গ্রাফ বা গ্রাফ টেমপ্লেট দ্বারা নির্দেশিত থাকাকে বোঝায়।"
-
-

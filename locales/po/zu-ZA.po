@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Zulu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Zulu\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Ukugrafa Kwesikhathi Sangempela Kwe-Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Imvume Inqatshiwe"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "Kuhlelwe Ngu"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Qeda Ukuhlela Isihlahla"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Zuza njengefa"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Inani eliphelele Lamagrafu ngamanye kulesi Sihlahla."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Leli fomu Lesihlahla liphelelwe yisikhathi. Vula isihlahla futhi bese usebenzisa ifomu laso lamanje."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Lesi sihlahla sikhiyelwe Ukuhlela ngo-%s ngu-%s."
@@ -16633,10 +16633,6 @@ msgstr "Igama Lesihlahla"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Izihlahla [hlela: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Izihlahla [ezintsha]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "Ama-VDEF [amasha]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Ama-VDEF asetshenziswayo awakwazi ukususwa. Okusetshenziswayo kuchazwa njengokubhekiselwa yiGrafu noma Isifanekiso Segrafu."
-
-

@@ -290,6 +290,11 @@ def automation_templates(fixture):
     verify_automation_templates(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def trees(fixture):
+    from tree_scenarios import verify_trees
+    verify_trees(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def session_cookie(session):
     cookies = next(handler.cookiejar for handler in session.opener.handlers if hasattr(handler, 'cookiejar'))
     return next(cookie.value for cookie in cookies if cookie.name == 'Cacti')
@@ -379,7 +384,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, rrdcheck, cdefs, automation_templates,
+    color_templates, vdefs, rrdcheck, cdefs, automation_templates, trees,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -446,7 +451,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'rrdcheck', 'cdefs', 'automation_templates', 'account_lifecycle'),
+     'color_templates', 'vdefs', 'rrdcheck', 'cdefs', 'automation_templates', 'trees', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Tamil Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Tamil\n"
@@ -2715,7 +2715,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul நிகழ்நேர வரைபடமாக்கல்"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "அனுமதி மறுக்கப்பட்டது"
 
@@ -16510,10 +16510,6 @@ msgid "Edited By"
 msgstr "திருத்தியவர்"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "மரத்தைத் திருத்துவதை முடி"
-
-#: tree.php
 msgid "Inherit"
 msgstr "மரபுரிமை (Inherit)"
 
@@ -16605,6 +16601,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "இந்த மரத்தில் உள்ள தனிப்பட்ட வரைபடங்களின் மொத்த எண்ணிக்கை."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "இந்த மரம் படிவம் காலாவதியாகிவிட்டது. மரத்தை மீண்டும் திறந்து அதன் தற்போதைய படிவத்தைப் பயன்படுத்தவும்."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "இந்த மரம் %s அன்று %s-ஆல் திருத்துவதற்காகப் பூட்டப்பட்டுள்ளது."
@@ -16633,10 +16633,6 @@ msgstr "மரம் பெயர்"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "மரங்கள் [திருத்து: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "மரங்கள் [புதியது]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18314,5 +18310,3 @@ msgstr "VDEF-கள் [புதியது]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "பயன்பாட்டில் உள்ள VDEF-களை நீக்க முடியாது. பயன்பாட்டில் என்பது ஒரு வரைபடம் அல்லது வரைபட வார்ப்புருவால் குறிப்பிடப்படுவது என வரையறுக்கப்படுகிறது."
-
-

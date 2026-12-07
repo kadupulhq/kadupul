@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-06 19:36-0800\n"
 "PO-Revision-Date: 2026-03-16 13:18+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2713,7 +2713,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Realtidsgrafering"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Åtkomst nekad"
 
@@ -16508,10 +16508,6 @@ msgid "Edited By"
 msgstr "Redigerad av"
 
 #: tree.php
-msgid "Finish Editing Tree"
-msgstr "Avsluta redigering av träd"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Ärv"
 
@@ -16603,6 +16599,10 @@ msgid "The total number of individual Graphs in this Tree."
 msgstr "Det totala antalet enskilda grafer i detta träd."
 
 #: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr "Detta trädformulär har upphört att gälla. Öppna trädet igen och använd dess aktuella formulär."
+
+#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Detta träd har blivit låst för redigering den %s av %s."
@@ -16631,10 +16631,6 @@ msgstr "Trädets namn"
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Träd [redigera: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Träd [ny]"
 
 #: tree.php
 msgctxt "dropdown action"
@@ -18312,5 +18308,3 @@ msgstr "VDEF:er [ny]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF:er som är i bruk kan inte raderas. Används definieras som att den refereras av en Graph eller en Graph Template."
-
-

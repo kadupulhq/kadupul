@@ -34,6 +34,8 @@ try {
             && $count($command['tree_id'] ?? null, 1) && $count($command['item_type'] ?? null, 1) && $count($command['parent_id'] ?? null, 0)
             && is_string($command['title'] ?? null) && $count($command['graph_id'] ?? null, 0) && $count($command['host_id'] ?? null, 0)
             && $count($command['site_id'] ?? null, 0) && $count($command["grouping_type"] ?? null, 0) && $count($command['sort_type'] ?? null, 0);
+    } elseif ($valid && ($command['kind'] ?? null) === 'resort') {
+        $valid = array_diff(array_keys($command), ['database', 'kind', 'tree_id']) === [] && $count($command['tree_id'] ?? null, 1);
     } else {
         $valid = false;
     }
@@ -44,7 +46,14 @@ try {
     if ($command['database'] === 'main' && (int) ($config['poller_id'] ?? 1) > 1) {
         db_switch_remote_to_main();
     }
-    if ($command['kind'] === 'tree') {
+    if ($command['kind'] === 'resort') {
+        // The tree editor saved a new sorting type; sort the branches the way tree.php did after its save.
+        $saved = db_fetch_cell_prepared('SELECT id FROM graph_tree WHERE id = ?', [$command['tree_id']]);
+        if ($saved !== false && (int) $saved > 0) {
+            api_tree_sort_recursive(0, (int) $saved);
+            $saved = db_error() === '' ? $saved : false;
+        }
+    } elseif ($command['kind'] === 'tree') {
         // Zero means create a new tree rather than save over an existing one.
         $saved = sql_save(['id' => 0, 'name' => $command['name'], 'sort_type' => $command['sort_type']], 'graph_tree');
         if ($saved) {

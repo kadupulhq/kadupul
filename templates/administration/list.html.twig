@@ -16,8 +16,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {% set native = {
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
     'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
-    'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')}
+    'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
+    'trees': {create: 'graph_tree_create', edit: 'graph_tree_edit', action: 'graph_tree_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\TreeStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
+{# The order arrows move a tree past its neighbour in display order, so they show only while the list is in that order. #}
+{% set tree_order = screen.value == 'trees' and filters.sort_column == 'sequence' and filters.sort_direction == 'ASC' %}
 <h1>{{ screen.title|trans }}</h1>
 {% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
@@ -75,15 +78,15 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# The selection is a GET form: each button opens its confirmation page, which carries the CSRF token and writes. #}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
 <form method="get" action="{{ path(native.action, {operation: 'delete'}) }}" aria-describedby="administration-list-selection">
-<p id="administration-list-selection">{% if screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
+<p id="administration-list-selection">{% if screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% elseif screen.value == 'trees' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
 {% endif %}
 <table class="cactiTable" id="administration-list">
     <caption>{{ screen.title|trans }}</caption>
-    <thead><tr>{% if screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}</tr></thead>
+    <thead><tr>{% if screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif screen.value == 'trees' %}<th scope="col">{{ 'Select'|trans({}, 'tree') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}{% if tree_order %}<th scope="col">{{ 'Order'|trans({}, 'tree') }}</th>{% endif %}</tr></thead>
     <tbody>
     {% for record in records %}
         <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
-        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
+        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif screen.value == 'trees' %}{{ lists.selection_cell(record.id, record.name, 'tree') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
         {% for column, label in screen.columns %}
             {% set value = record[column] %}
             <td>{% if column == 'name' and screen.editable %}
@@ -147,8 +150,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
             {% elseif screen.value == 'networks' and column == 'last_runtime' %}{{ value|round(2) }}
             {% else %}{{ value }}{% endif %}</td>
         {% endfor %}
+        {% if tree_order %}<td>
+            {# Each arrow submits its own POST form, emitted after the table because forms cannot nest. #}
+            {% if not (loop.first and filters.page == 1) %}<button type="submit" form="tree-move-{{ record.id }}-up" aria-label="{{ 'Move %name% up'|trans({'%name%': record.name}, 'tree') }}">{{ 'Up'|trans({}, 'tree') }}</button>{% endif %}
+            {% if not (loop.last and not hasNext) %}<button type="submit" form="tree-move-{{ record.id }}-down" aria-label="{{ 'Move %name% down'|trans({'%name%': record.name}, 'tree') }}">{{ 'Down'|trans({}, 'tree') }}</button>{% endif %}
+        </td>{% endif %}
         </tr>
-    {% else %}<tr><td colspan="{{ screen.columns|length + (native ? 1 : 0) }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}
+    {% else %}<tr><td colspan="{{ screen.columns|length + (native ? 1 : 0) + (tree_order ? 1 : 0) }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}
     </tbody>
 </table>
 {% if screen.value == 'graph-rules' %}
@@ -168,6 +176,35 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <button type="submit" formaction="{{ path(native.action, {operation: 'enable'}) }}">{{ 'Enable selected'|trans({}, 'tree_rule') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'tree_rule') }}</button>
+</form>
+{% elseif screen.value == 'trees' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'publish'}) }}">{{ 'Publish selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'unpublish'}) }}">{{ 'Un-publish selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'unlock'}) }}">{{ 'Un-lock selected'|trans({}, 'tree') }}</button>
+</form>
+{% set order_token = csrf_token('graph_tree_order') %}
+{% for record in tree_order ? records : [] %}
+    {% for direction in ['up', 'down'] %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with the numeric tree ID and a fixed direction. #}
+    <form id="tree-move-{{ record.id }}-{{ direction }}" method="post" action="{{ path('graph_tree_move', {id: record.id, direction: direction}) }}" hidden>
+        <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+        <input type="hidden" name="graph_tree_order[sequence]" value="{{ record.sequence }}">
+    </form>
+    {% endfor %}
+{% endfor %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route and a fixed direction. #}
+<form method="post" action="{{ path('graph_tree_sort', {direction: 'asc'}) }}">
+    <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+    <button type="submit">{{ 'Sort Trees Ascending'|trans({}, 'tree') }}</button>
+</form>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route and a fixed direction. #}
+<form method="post" action="{{ path('graph_tree_sort', {direction: 'desc'}) }}">
+    <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+    <button type="submit">{{ 'Sort Trees Descending'|trans({}, 'tree') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
