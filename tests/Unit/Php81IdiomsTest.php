@@ -36,7 +36,7 @@ function fclose($handle) { return true; }
 HARNESS);
 
 $root = dirname(__DIR__, 2);
-foreach (['validate_is_regex' => 'lib/html_utility.php', 'automation_get_dns_from_ip' => 'lib/api_automation.php'] as $function => $file) {
+foreach (['validate_is_regex' => 'lib/html_utility.php', 'dns_transaction_id' => 'lib/functions.php', 'automation_get_dns_from_ip' => 'lib/api_automation.php'] as $function => $file) {
     eval('namespace KadupulPhp81Tests; ' . test_php_function_source(file_get_contents($root . '/' . $file), $function));
 }
 foreach ([['Ping', 'lib/ping.php', 'set_ping_error_handler', 'ping_error_handler'], ['Ldap', 'lib/ldap.php', 'setLdapHandler', 'errorHandler']] as [$class, $file, $register, $handler]) {
