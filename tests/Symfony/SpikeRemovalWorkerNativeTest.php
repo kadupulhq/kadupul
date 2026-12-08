@@ -114,10 +114,65 @@ final class SpikeRemovalWorkerNativeTest extends TestCase
         self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
     }
 
+    public function testGraphItemsWithoutADataSourceAreSkipped(): void
+    {
+        // A COMMENT or HRULE item has no data source; it joins to no RRD file.
+        $this->database->exec('INSERT INTO graph_templates_item (local_graph_id, task_item_id) VALUES (100, 0), (100, 999)');
+        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => true, 'avgnan' => '', 'outlier_start' => '', 'outlier_end' => '']);
+
+        self::assertSame('ok', $result['status']);
+        self::assertStringContainsString($this->directory . '/rra/inside.rrd', $result['results']);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidCommands(): iterable
+    {
+        $valid = ['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => ''];
+        yield 'unknown key' => [$valid + ['path' => '/etc/passwd']];
+        yield 'actor as text' => [['actor' => '42'] + $valid];
+        yield 'graph zero' => [['graph' => 0] + $valid];
+        yield 'unknown method' => [['method' => 'erase'] + $valid];
+        yield 'dry run as text' => [['dryrun' => 'false'] + $valid];
+        yield 'window as number' => [['outlier_start' => 1700000300] + $valid];
+    }
+
+    /** @param array<string, mixed> $command */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidCommands')]
+    public function testAnInvalidCommandChangesNoFile(array $command): void
+    {
+        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+        $result = $this->runWorker($command);
+
+        self::assertSame(['status' => 'failed', 'results' => ''], $result);
+        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
+        self::assertSame([], array_values(array_diff(scandir($this->directory . '/backup'), ['.', '..'])));
+        self::assertStringContainsString('ERROR: Spike removal worker failed: RuntimeException', (string) file_get_contents($this->directory . '/log/cacti.log'));
+    }
+
+    public function testAnUnreadableDataSourceListChangesNoFile(): void
+    {
+        $before = hash_file('sha256', $this->directory . '/rra/inside.rrd');
+        $this->database->exec('RENAME TABLE data_template_rrd TO data_template_rrd_hidden');
+        $result = $this->runWorker(['actor' => 42, 'graph' => 100, 'method' => 'stddev', 'dryrun' => false, 'avgnan' => 'avg', 'outlier_start' => '', 'outlier_end' => '']);
+
+        self::assertSame(['status' => 'failed', 'results' => ''], $result);
+        self::assertSame($before, hash_file('sha256', $this->directory . '/rra/inside.rrd'));
+        self::assertStringContainsString('ERROR: Spike removal worker failed: RuntimeException', (string) file_get_contents($this->directory . '/log/cacti.log'));
+    }
+
+    public function testAWebRequestIsRefusedBeforeTheWorkerReadsInputOrLoadsCacti(): void
+    {
+        [$head, $body] = explode("\r\n\r\n", $this->requestWorkerOverHttp('legacy-spike-removal.php'), 2);
+
+        self::assertStringStartsWith('HTTP/1.0 404 Not Found', $head);
+        self::assertSame('', $body);
+        self::assertFileDoesNotExist($this->directory . '/log/cacti.log');
+    }
+
     /** @return array{status: string, results: string} */
     private function runWorker(array $command): array
     {
-        $process = $this->runLegacyScript('legacy-spike-removal.php', json_encode($command, JSON_THROW_ON_ERROR));
+        $process = $this->runMeasuredWorker('legacy-spike-removal.php', json_encode($command, JSON_THROW_ON_ERROR));
         $lines = preg_grep('/^KADUPUL_SPIKE_REMOVAL_RESULT=/', explode("\n", $process->getOutput()));
         self::assertCount(1, $lines, $process->getOutput() . $process->getErrorOutput());
         $result = json_decode(substr((string) reset($lines), strlen('KADUPUL_SPIKE_REMOVAL_RESULT=')), true, 4, JSON_THROW_ON_ERROR);

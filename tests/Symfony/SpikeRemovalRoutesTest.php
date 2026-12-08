@@ -38,6 +38,8 @@ final class SpikeRemovalRoutesTest extends TestCase
     /** @var list<int> */
     private array $graphs = [5];
     private ?\Throwable $failure = null;
+    /** The account the realm and graph checks admit. */
+    private int $admitted = 42;
     /** @var list<array{int, SpikeRemovalRequest}> */
     private array $removed = [];
 
@@ -64,10 +66,10 @@ final class SpikeRemovalRoutesTest extends TestCase
         $account->method('authenticatedActor')->willReturnCallback(fn(): ?Actor => $this->actor);
         $container->set(AuthenticatedAccess::class, $account);
         $realms = $this->createMock(RealmAccessChecker::class);
-        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => $actor === 42 && in_array($realm, $this->realms, true));
+        $realms->method('hasRealm')->willReturnCallback(fn(int $actor, int $realm): bool => $actor === $this->admitted && in_array($realm, $this->realms, true));
         $container->set(RealmAccessChecker::class, $realms);
         $resources = $this->createMock(ResourceAccess::class);
-        $resources->method('canViewGraph')->willReturnCallback(fn(int $actor, int $graph): bool => $actor === 42 && in_array($graph, $this->graphs, true));
+        $resources->method('canViewGraph')->willReturnCallback(fn(int $actor, int $graph): bool => $actor === $this->admitted && in_array($graph, $this->graphs, true));
         $container->set(ResourceAccess::class, $resources);
         $remover = $this->createMock(SpikeRemover::class);
         $remover->method('remove')->willReturnCallback(function (int $actor, SpikeRemovalRequest $request): string {
@@ -139,6 +141,17 @@ final class SpikeRemovalRoutesTest extends TestCase
         $this->failure = new SpikeRemovalNotStarted();
         $response = $this->post('/graphing/spike-removal/legacy?local_graph_id=5');
         self::assertSame([503, 'Spike removal did not run. Check the PHP binary path setting.'], [$response->getStatusCode(), $response->getContent()]);
+    }
+
+    public function testAnIdentityThatIsNoAccountNeverReachesTheWorker(): void
+    {
+        // Even if every check admitted it, a session identity that is not a
+        // positive account ID is not handed to the worker as the actor.
+        $this->actor = new Actor(0, 'ghost');
+        $this->admitted = 0;
+        $response = $this->post('/graphing/spike-removal/legacy?local_graph_id=5&method=fill&dryrun=true');
+        self::assertSame([502, 'Spike removal outcome is unknown. Check the graph before retrying.'], [$response->getStatusCode(), $response->getContent()]);
+        self::assertSame([], $this->removed);
     }
 
     public function testTheSessionLanguageTranslatesRefusals(): void

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use PHPUnit\Runner\CodeCoverage;
 use Symfony\Component\Process\Process;
 
 /**
@@ -21,6 +22,8 @@ trait NativeLegacyInstallation
     private ?\PDO $database = null;
     private string $schema = '';
     private string $directory = '';
+    private static ?bool $childPcovLoaded = null;
+    private static bool $coverageRejectionsVerified = false;
 
     /** Skips the test unless KADUPUL_TEST_MYSQL_DSN names a server. */
     private function installLegacy(string $prefix, array $workers): void
@@ -96,6 +99,120 @@ trait NativeLegacyInstallation
         $process->run();
 
         return $process;
+    }
+
+    /**
+     * Runs a worker RrdCleanerWorkerCoverageRegistration names. When this
+     * PHPUnit run collects coverage, the worker copy is measured, and its
+     * report is admitted only with the evidence that binds it to this run.
+     */
+    private function runMeasuredWorker(string $script, string $stdin): Process
+    {
+        $worker = 'bin/' . $script;
+        $scenario = hash('sha256', json_encode([$worker, $stdin], JSON_THROW_ON_ERROR));
+        [$options, $environment] = $this->workerCoverageOptions($worker, $scenario);
+        $process = new Process([PHP_BINARY, ...$options, $this->directory . '/' . $worker], $this->directory, $environment, $stdin, 120);
+        $process->run();
+        $this->admitWorkerCoverage($worker, $scenario, $process->getErrorOutput());
+
+        return $process;
+    }
+
+    /**
+     * Requests a worker through PHP's built-in web server, as a browser
+     * would reach it if the web server served bin/, and returns the raw
+     * HTTP response. The worker must answer before it reads input or loads Cacti.
+     */
+    private function requestWorkerOverHttp(string $script): string
+    {
+        $worker = 'bin/' . $script;
+        $scenario = hash('sha256', 'cli-server ' . $worker);
+        $socket = stream_socket_server('tcp://127.0.0.1:0', $error, $message);
+        self::assertIsResource($socket, $message);
+        $address = stream_socket_get_name($socket, false);
+        self::assertIsString($address);
+        fclose($socket);
+        [$options, $environment] = $this->workerCoverageOptions($worker, $scenario);
+        $server = new Process([PHP_BINARY, ...$options, '-S', $address, '-t', $this->directory], $this->directory, $environment);
+        $server->start();
+        $response = false;
+        try {
+            $deadline = microtime(true) + 30;
+            do {
+                $connection = @stream_socket_client('tcp://' . $address, $error, $message, 0.1);
+                if (is_resource($connection)) {
+                    stream_set_timeout($connection, 10);
+                    fwrite($connection, 'GET /' . $worker . " HTTP/1.0\r\nHost: localhost\r\n\r\n");
+                    $response = stream_get_contents($connection);
+                    fclose($connection);
+                    break;
+                }
+                usleep(10000);
+            } while ($server->isRunning() && microtime(true) < $deadline);
+        } finally {
+            $server->stop();
+        }
+        self::assertIsString($response, $server->getErrorOutput());
+        self::assertStringContainsString("\r\n\r\n", $response, $server->getErrorOutput());
+        $this->admitWorkerCoverage($worker, $scenario, $server->getErrorOutput());
+
+        return $response;
+    }
+
+    /** @return array{list<string>, array<string, string>} */
+    private function workerCoverageOptions(string $worker, string $scenario): array
+    {
+        if (!CodeCoverage::instance()->isActive()) {
+            return [['-d', 'auto_prepend_file='], []];
+        }
+        if (!is_dir($this->directory . '/coverage')) {
+            self::assertTrue(mkdir($this->directory . '/coverage', 0700));
+        }
+        $options = ['-d', 'extension=pcov.so', '-d', 'pcov.enabled=1', '-d', 'pcov.directory=/',
+            '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'auto_prepend_file=' . dirname(__DIR__) . '/Fixtures/rrd-cleaner-worker-coverage.php'];
+        if (self::$childPcovLoaded === null) {
+            $probe = new Process([PHP_BINARY, '-r', 'exit(extension_loaded("pcov") ? 0 : 1);'], timeout: 5);
+            $probe->run();
+            self::assertContains($probe->getExitCode(), [0, 1]);
+            self::$childPcovLoaded = $probe->isSuccessful();
+        }
+        if (self::$childPcovLoaded) {
+            array_splice($options, 0, 2);
+        }
+
+        return [$options, ['KADUPUL_RRD_WORKER_COVERAGE_FIXTURE' => $this->directory, 'KADUPUL_RRD_WORKER_COVERAGE_WORKER' => $worker,
+            'KADUPUL_RRD_WORKER_COVERAGE_SCENARIO' => $scenario]];
+    }
+
+    private function admitWorkerCoverage(string $worker, string $scenario, string $errors): void
+    {
+        if (!CodeCoverage::instance()->isActive()) {
+            return;
+        }
+        require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
+        require_once __DIR__ . '/RrdCleanerWorkerCoverageRegistration.php';
+        $root = dirname(__DIR__, 2);
+        $reports = glob($this->directory . '/coverage/*.coverage');
+        self::assertIsArray($reports);
+        self::assertCount(1, $reports, $errors);
+        $r = RrdCleanerWorkerCoverageRegistration::class;
+        $coverage = \NativeChildCoverageEvidence::load($reports[0], $root, $r::PRODUCER, $scenario, $r::SOURCES, $r::MARKERS, [$worker]);
+        if (!self::$coverageRejectionsVerified) {
+            self::assertSame(count($r::SOURCES) + count($r::MARKERS) + 10, \NativeChildCoverageEvidence::verifyRejections(
+                $reports[0],
+                $root,
+                $r::PRODUCER,
+                $scenario,
+                $r::SOURCES,
+                $r::MARKERS,
+                [$worker],
+                $worker
+            ));
+            self::$coverageRejectionsVerified = true;
+        }
+        CodeCoverage::instance()->codeCoverage()->merge($coverage);
+        self::assertTrue(unlink($reports[0] . '.json'));
+        self::assertTrue(unlink($reports[0]));
     }
 
     private function uninstallLegacy(array $extraDirectories = []): void

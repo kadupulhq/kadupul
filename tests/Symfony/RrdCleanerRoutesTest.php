@@ -40,6 +40,8 @@ final class RrdCleanerRoutesTest extends TestCase
     private array $realms = [8, 15];
     private bool $supported = true;
     private bool $writeFails = false;
+    private bool $readFails = false;
+    private bool $supportEndsBeforeWrite = false;
     /** @var array<int, RrdCleanerFile> */
     private array $files;
     /** @var list<RrdCleanerFilters> */
@@ -84,17 +86,22 @@ final class RrdCleanerRoutesTest extends TestCase
         $store = $this->createMock(RrdCleanerStore::class);
         $store->method('defaultRows')->willReturn(30);
         $store->method('cleanupSupported')->willReturnCallback(fn(): bool => $this->supported);
-        $store->method('countUnused')->willReturn(2);
+        $store->method('countUnused')->willReturnCallback(fn(): int => $this->readFails ? throw new \RuntimeException('server has gone away') : 2);
         $store->method('list')->willReturnCallback(function (RrdCleanerFilters $filters): RrdCleanerPage {
+            if ($this->readFails) {
+                throw new \RuntimeException('server has gone away');
+            }
             $this->listed[] = $filters;
             return new RrdCleanerPage(array_values($this->files), 60, 3 * 1024 * 1024, '2026-10-07 11:00:00', $filters);
         });
-        $store->method('findUnused')->willReturnCallback(fn(array $ids): array => array_intersect_key($this->files, array_flip($ids)));
+        $store->method('findUnused')->willReturnCallback(fn(array $ids): array => $this->readFails
+            ? throw new \RuntimeException('server has gone away')
+            : array_intersect_key($this->files, array_flip($ids)));
         $record = function (string $operation, int $actor, mixed $action, mixed $subject): int {
             if ($this->writeFails) {
                 throw new \RuntimeException('lock wait timeout');
             }
-            if (!$this->supported) {
+            if (!$this->supported || $this->supportEndsBeforeWrite) {
                 throw new RrdCleanupUnsupported();
             }
             $this->writes[] = [$operation, $actor, $action, $subject];
@@ -267,6 +274,27 @@ final class RrdCleanerRoutesTest extends TestCase
         self::assertStringContainsString('unavailable on Windows', (string) $response->getContent());
         self::assertStringNotContainsString('>Continue<', (string) $response->getContent());
         self::assertSame([], $this->writes);
+    }
+
+    public function testCleanupThatStopsBeingSupportedBeforeTheWriteQueuesNothing(): void
+    {
+        // The store rechecks support inside its write, after the confirmation was offered.
+        $this->supportEndsBeforeWrite = true;
+        $response = $this->post('/utilities/rrd-cleaner/actions/archive?ids[]=7', ['selection' => '[7]', '_token' => 'csrf-token']);
+        self::assertSame(409, $response->getStatusCode());
+        self::assertStringContainsString(RrdCleanupUnsupported::MESSAGE, (string) $response->getContent());
+        self::assertSame([], $this->writes);
+    }
+
+    public function testReadFailuresAreReportedWithoutTheirDetail(): void
+    {
+        $this->readFails = true;
+        foreach (['/utilities/rrd-cleaner', '/utilities/rrd-cleaner/actions/delete?ids[]=7', '/utilities/rrd-cleaner/actions/archive?all=1'] as $path) {
+            $response = $this->get($path);
+            self::assertSame([502, 'Unable to load the RRD Cleaner. Reload before retrying.'], [$response->getStatusCode(), $response->getContent()], $path);
+        }
+        self::assertSame(502, $this->post('/utilities/rrd-cleaner/actions/delete?ids[]=7', ['selection' => '[7]', '_token' => 'csrf-token'])->getStatusCode());
+        self::assertSame([[], [], []], [$this->listed, $this->saved, $this->writes]);
     }
 
     public function testInvalidSelectionsAreRejectedBeforeReading(): void

@@ -285,6 +285,7 @@ def main():
         'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php',
         'src/Platform/Infrastructure/Legacy/InstallationProductVersion.php',
         'vdef.php',
+        'rrdcleaner.php', 'spikekill.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
         'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',

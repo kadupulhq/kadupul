@@ -55,6 +55,8 @@ final readonly class DbalRrdCleanerStore implements RrdCleanerStore
         private RrdCheckAccess $access,
         private AuditTrail $audit,
         private LegacyConfiguration $configuration,
+        // PHP_OS_FAMILY of the web server; a parameter so both policies can be tested.
+        private string $osFamily = PHP_OS_FAMILY,
     ) {}
 
     public function defaultRows(): int
@@ -68,7 +70,7 @@ final readonly class DbalRrdCleanerStore implements RrdCleanerStore
         // rrd_maintenance_cleanup_supported(): Windows has no validated
         // exclusive lease for local files, so only proxy storage qualifies,
         // and config.php can force local storage regardless of the setting.
-        return PHP_OS_FAMILY !== 'Windows'
+        return $this->osFamily !== 'Windows'
             || ((bool) $this->setting('storage_location') && ($this->configuration->values()['force_storage_location_local'] ?? false) !== true);
     }
 

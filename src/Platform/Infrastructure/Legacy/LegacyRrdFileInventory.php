@@ -96,10 +96,9 @@ final readonly class LegacyRrdFileInventory implements RrdFileInventory
                 new \RecursiveDirectoryIterator($prefix, \FilesystemIterator::SKIP_DOTS),
                 \RecursiveIteratorIterator::SELF_FIRST,
             );
+            // The directory iterator's default CURRENT_AS_FILEINFO mode yields SplFileInfo.
+            /** @var \SplFileInfo $file */
             foreach ($iterator as $file) {
-                if (!$file instanceof \SplFileInfo) {
-                    continue;
-                }
                 $path = $file->getPathname();
                 if (!str_ends_with($path, 'rrd') || !$file->isFile() || ($archive !== null && str_contains($path, $archive))) {
                     continue;
