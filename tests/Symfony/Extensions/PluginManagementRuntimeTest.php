@@ -103,6 +103,7 @@ final class PluginManagementRuntimeTest extends TestCase
         $this->plugin('badinfo', info: "garbage\n");
         $this->plugin('spare', info: "name = spare\n");
         $this->plugin('blankname', info: "name =\n");
+        $this->plugin('unreadable', info: "garbage\n");
         $GLOBALS['plugin_fixture']['rows'] = [
             ['id' => '1', 'directory' => 'gone', 'name' => 'Gone', 'status' => '1', 'author' => 'A', 'webpage' => '', 'version' => '1.0'],
             ['id' => '2', 'directory' => 'noinfo', 'name' => 'No Info', 'status' => '1', 'author' => 'A', 'webpage' => '', 'version' => '1.0'],
@@ -135,6 +136,7 @@ final class PluginManagementRuntimeTest extends TestCase
         self::assertSame([-5, 1, 'online_view:1 remote_collect:1', 'Badinfo', ''], [$rows['badinfo']['status'], $rows['badinfo']['remote_status'], $rows['badinfo']['capabilities'], $rows['badinfo']['infoname'], $rows['badinfo']['requires']], 'An INFO file that does not parse reads as missing.');
         self::assertSame([5, 0, null], [$rows['spare']['id'], $rows['spare']['status'], $rows['spare']['install_blocker']]);
         self::assertArrayNotHasKey('unrecorded', $rows, 'A collector-only record is not listed.');
+        self::assertArrayNotHasKey('unreadable', $rows, 'An unrecorded directory whose INFO does not parse is not listed.');
         self::assertContains(['plugin_load_info_defaults', 'noinfo'], $GLOBALS['plugin_fixture']['calls']);
         self::assertNotContains(['plugin_load_info_defaults', 'badinfo'], $GLOBALS['plugin_fixture']['calls']);
     }

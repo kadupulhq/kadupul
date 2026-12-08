@@ -94,6 +94,12 @@ final class PluginManagementRuntime
                     $info = \plugin_load_info_defaults($infoFile, false);
                     $info = is_array($info) ? $info : throw new \RuntimeException(self::UNEXPECTED);
                 }
+                // plugins.php inserted an unrecorded directory with its INFO
+                // fields; an INFO without them put NULLs into NOT NULL columns,
+                // which failed under the strict session mode, so it was not listed.
+                if (!isset($rows[$file]) && !isset($info['status'])) {
+                    continue;
+                }
                 $found[$file] = true;
                 $name = self::text($info['name'] ?? null);
                 $infoname = $name === strtolower($name) ? ucfirst($name) : $name;
