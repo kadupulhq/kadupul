@@ -20,6 +20,7 @@ require_once __DIR__ . '/../lib/poller.php';
 require_once __DIR__ . '/../lib/template.php';
 require_once __DIR__ . '/../lib/utility.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
+require_once __DIR__ . '/worker-io.php';
 $status = 'failed';
 $result = [];
 $command = [];
@@ -291,8 +292,9 @@ try {
         $db->rollBack();
     }
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    // A committed change stays reported as saved, never as fully confirmed.
+    $status = $committed ? 'partial' : 'failed';
 }
 echo 'KADUPUL_DATA_INPUT_RESULT=' . json_encode(['actor' => $command['actor'] ?? 0, 'action' => $command['action'] ?? '', 'request_id' => $command['id'] ?? 0, 'nonce' => $command['nonce'] ?? '', 'status' => $status, 'result' => $result], JSON_THROW_ON_ERROR) . "\n";
 exit(in_array($status, ['ok', 'partial'], true) ? 0 : 1);

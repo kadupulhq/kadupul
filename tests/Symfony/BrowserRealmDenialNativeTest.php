@@ -15,7 +15,7 @@ use Symfony\Component\Process\Process;
 
 final class BrowserRealmDenialNativeTest extends TestCase
 {
-    private const array WORKERS = ['legacy-console-handoff.php'];
+    private const array WORKERS = ['legacy-console-handoff.php', 'worker-io.php'];
     private ?\PDO $database = null;
     private string $schema = '';
     private string $directory = '';
