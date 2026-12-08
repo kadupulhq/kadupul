@@ -72,9 +72,19 @@ Rules:
 `include/global.php` calls `kadupul_csrf_enforce()` after the session starts
 and before any page code runs. Every request whose method is not GET, HEAD,
 OPTIONS or TRACE needs a valid token. A token in the query string is ignored.
-A failure keeps the existing behavior: the session ID is regenerated, a
-`csrf_timeout` message is raised and the browser is redirected to the same
-URL; the installer's JSON requests get a 403 with a fresh token instead.
+On a failure the session ID is regenerated and a `csrf_timeout` message is
+raised. The response then depends on the caller:
+
+- The installer's JSON requests get a 403 with a fresh token.
+- A signed-in session, or any `XMLHttpRequest`, is redirected (302) to the
+  same URL, after `validate_redirect_url()` has kept it on the same host.
+- A browser request with nobody signed in is redirected (303) to
+  `login.php` under the configured `url_path`, where the page's own login
+  gate would have shown the login form. The target is fixed: no return URL
+  and none of the posted data is carried. With guest access enabled, a
+  visitor on a guest page lands on the login form instead of the guest page;
+  a visitor with only a remembered login is signed back in and lands on
+  `index.php`.
 
 ## Plugin compatibility
 
