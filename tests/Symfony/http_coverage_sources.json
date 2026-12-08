@@ -112,6 +112,7 @@
     "tests/Symfony/script_server_scenarios.py",
     "tests/Symfony/local_authentication_scenarios.py",
     "tests/Symfony/session_bridge.py",
+    "tests/Symfony/settings_scenarios.py",
     "tests/Symfony/site_assignment_probe.php",
     "tests/Symfony/site_authorization_probe.php",
     "tests/Symfony/site_catalog_scenarios.py",

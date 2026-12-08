@@ -283,6 +283,11 @@ def rrdcheck(fixture):
     verify_rrdcheck(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def settings(fixture):
+    from settings_scenarios import verify_settings
+    verify_settings(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def cdefs(fixture):
     from cdef_scenarios import verify_cdefs
     verify_cdefs(fixture.harness, fixture.session, fixture.user_id, check)
@@ -438,7 +443,7 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, rrdcheck, cdefs, automation_templates,
+    color_templates, vdefs, rrdcheck, settings, cdefs, automation_templates,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -480,6 +485,7 @@ LASTING_STATE = {
     'data_source_profile_deletion': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},9)',
     'site_edit': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'links': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
+    'settings': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
     'site_create': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'site_lifecycle': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     # Default SNMP credentials stay at the creation fixture's values.
@@ -505,7 +511,7 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'rrdcheck', 'cdefs', 'automation_templates', 'account_lifecycle'),
+     'color_templates', 'vdefs', 'rrdcheck', 'settings', 'cdefs', 'automation_templates', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )
