@@ -430,6 +430,65 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
 }
 
 /**
+ * graph_template_validate_graph_params - validates the graph configuration of a graph template
+ *   as the editor posted it, in the order graph_templates.php always checked it, and returns the
+ *   graph_templates_graph columns to save. A template may leave a field to the graph (its t_
+ *   checkbox), which is then allowed to be empty where the field is required. Failures are raised
+ *   through form_input_validate(), so the caller asks is_error_message() before saving.
+ *
+ * @return array the t_ flag and the value of every field the editor offers, keyed by column
+ */
+function graph_template_validate_graph_params()
+{
+    $number  = '^[0-9]+$';
+    $limit   = '^(-?([0-9]+(\.[0-9]*)?|[0-9]*\.[0-9]+)([eE][+\-]?[0-9]+)?)|U$';
+    $signed  = '^-?[0-9]+$';
+    $pair    = '^-?([0-9]+(\.[0-9]*)?|\.[0-9]+):-?([0-9]+(\.[0-9]*)?|\.[0-9]+)$';
+    /* column => array(pattern that a value must match, whether an empty value is refused unless the template leaves it to the graph) */
+    $fields = array(
+        'image_format_id'       => array($number, false),
+        'title'                 => array('', true),
+        'height'                => array($number, true),
+        'width'                 => array($number, true),
+        'upper_limit'           => array($limit, false),
+        'lower_limit'           => array($limit, false),
+        'vertical_label'        => array('', false),
+        'slope_mode'            => array('', false),
+        'auto_scale'            => array('', false),
+        'auto_scale_opts'       => array('', false),
+        'auto_scale_log'        => array('', false),
+        'scale_log_units'       => array('', false),
+        'auto_scale_rigid'      => array('', false),
+        'auto_padding'          => array('', false),
+        'base_value'            => array($number, true),
+        'unit_value'            => array('', false),
+        'unit_exponent_value'   => array($signed, false),
+        'alt_y_grid'            => array('', false),
+        'right_axis'            => array($pair, false),
+        'right_axis_label'      => array('', false),
+        'right_axis_format'     => array($number, false),
+        'no_gridfit'            => array('', false),
+        'unit_length'           => array($number, false),
+        'tab_width'             => array('^[0-9]*$', false),
+        'dynamic_labels'        => array('', false),
+        'force_rules_legend'    => array('', false),
+        'legend_position'       => array('', false),
+        'legend_direction'      => array('', false),
+        'right_axis_formatter'  => array('', false),
+        'left_axis_formatter'   => array('', false)
+    );
+
+    $save = array();
+
+    foreach ($fields as $column => $rule) {
+        $save['t_' . $column] = form_input_validate(get_nfilter_request_var('t_' . $column), 't_' . $column, '', true, 3);
+        $save[$column]        = form_input_validate(get_nfilter_request_var($column), $column, $rule[0], !$rule[1] || isset_request_var('t_' . $column), 3);
+    }
+
+    return $save;
+}
+
+/**
  * push_out_graph - pushes out templated graph template fields to all matching children
  *
  *  @param $graph_template_graph_id - the id of the graph template to push out values for

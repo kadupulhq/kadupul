@@ -3614,6 +3614,90 @@ Deletable column are the native list's own.
 
 Rollback: revert restores the old page; the aggregate templates it wrote stay valid.
 
+### Graph template editor worker
+
+`bin/legacy-graph-template-editor.php` reads and changes the graph templates of
+`graph_templates.php` on the primary database. Nothing in the application calls
+it yet; the editor page, the list and its bulk actions and the shim follow in
+the next changes. Every action runs in one transaction that rechecks the actor's
+console (8) and Graph Templates (10) realms under shared locks, answers a framed
+result line and exits 0 only for `ok`; a secondary collector refuses it.
+
+- `find` returns, in one snapshot, the template (none for a new one), the id of
+  its own `graph_templates_graph` row, its revision (the template row and that
+  row), the number of graphs that use it, the graph configuration fields, the
+  template's graph items with the names the old list resolved (graph type,
+  consolidation function, data source, GPRINT, CDEF, VDEF, color) and its graph
+  item inputs. The fields are the `$struct_graph` definitions (30 of them: label,
+  description, kind, options, column width, the range of an integer column and
+  default) with the template's value and whether it lets a graph override the
+  field (`t_` flag), so the page keeps no copy. A new template starts from the
+  definitions' defaults.
+- `save` is `form_save()` of the old page: the template row, its graph row and
+  then `push_out_graph()`. The page's validation moved into
+  `graph_template_validate_graph_params()` in `lib/template.php`, which the old
+  page and the worker both call, so the rules of the 30 fields have one
+  implementation and the characterization suite
+  (`GraphTemplateWriterDatabaseTest`) still passes unchanged. The push-out is the
+  library function, run in the same transaction: a failure rolls the save back. An
+  unchanged title is pushed out without rebuilding the title caches, and a save
+  that changes nothing still pushes the template out, as the page did.
+- `select` reads the templates of a bulk confirmation with a revision of each
+  (its columns and the number of graphs that use it).
+- `delete` runs the statements of the page's Delete branch in its order (the
+  template, its data query graphs and their rows, its inputs, its template items,
+  its device template links, and the detaching of its graphs and graph items) and
+  reads each table back.
+- `duplicate` runs `api_duplicate_graph()` for each template and reads back that
+  the copy has the new name, the `multiple` flag (the library does not copy
+  `test_source`, as before), the same number of items and inputs and one graph row.
+- `resize` (the page's Change Settings) runs the page's statement, which resizes
+  the template's own row and every graph row of the template.
+- `sync` runs `retemplate_graphs()` for each template, fully or, for Quick Sync,
+  only for graphs whose item count differs, and returns the repairs of each
+  template so the page can word its message.
+
+The bulk actions compare the revision of every selected template under
+`FOR UPDATE` and the number of graphs under a shared lock; any difference is a
+409, a template that no longer exists a 404, and nothing is written. A selection
+is 1 to 100 distinct templates.
+
+Intentional differences from the old page, each pinned by a test:
+
+- A posted `graph_template_graph_id` that is not the template's own
+  `graph_templates_graph` row is refused (invalid, field `graph_template_graph_id`);
+  a new template must post 0. The old page wrote whatever row it was given, so a
+  save of one template could overwrite the graph parameters of another. Row ids
+  the client supplies are not trusted anywhere in the worker: a selection is
+  checked against the stored templates and their revisions.
+- A selection that names a template that no longer exists is refused whole (404);
+  the old page ignored it. A posted id that is not a number is no longer read as
+  a new template; the request is malformed.
+- The first refusal stops the save before any write: a form that leaves out
+  any of the 30 fields (the old page saved a missing field as empty), a value
+  longer than its column (read from `information_schema`), a whole number beyond
+  the integer column that stores it, a choice the installation does not offer (a
+  value the template already stores is kept) and a field the form does not have.
+  The old page left the database to truncate or reject them.
+- The whole operation is one transaction. The old page ran each statement on its
+  own, so a failure in the middle of a delete, a duplicate or a sync left a
+  partial result. A delete, duplicate, resize or sync of many graphs holds its locks until
+  it finishes; the gateway allows an hour for them and for a save.
+- Each template of a sync reports its own repairs. The old page kept the count
+  left by the template before, so a template could show the repairs of another.
+- Change Settings refuses a width or height below one pixel or beyond the
+  `mediumint` column, and an image format the installation does not offer.
+- A template name is trimmed and must be 1 to 255 characters on one line.
+
+The shared pieces: `bin/worker-graph-parameters.php` holds the reads of the
+`$struct_graph` definitions that this worker and the aggregate template worker
+use (the field list with the range of each integer column), and
+`LegacyTemplateWorker` runs a worker process, verifies its framing and answers
+for both gateways. Each attempt is audited as `graph-template.save`,
+`graph-template.delete`, `graph-template.duplicate`, `graph-template.resize` or
+`graph-template.sync`, per template for the bulk actions, refusals included. The
+worker reaches no remote collector, so there is no partial outcome.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,
