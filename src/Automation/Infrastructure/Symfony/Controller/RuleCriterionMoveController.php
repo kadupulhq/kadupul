@@ -9,24 +9,38 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony\Controller;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\RuleCriteriaStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Infrastructure\Symfony\Form\RuleCriterionConfirmType;
 use Kadupul\Automation\Infrastructure\Symfony\RuleCriteriaGate;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** Moves one criterion up or down its list. */
 final class RuleCriterionMoveController
 {
     #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/move/{direction}', name: 'automation_graph_rule_criterion_move', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device', 'item' => '[1-9][0-9]{0,9}', 'direction' => 'up|down'], methods: ['POST'])]
-    public function __invoke(int $id, string $kind, int $item, string $direction, Request $request, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, UrlGeneratorInterface $urls): Response
+    public function __invoke(int $id, string $kind, int $item, string $direction, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $context = $gate->enter($kind, $id);
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), 401, RuleCriteriaGate::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), $error->unauthenticated ? 401 : 403, RuleCriteriaGate::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the rule. Reload before retrying.', [], RuleCriteriaGate::DOMAIN), 502, RuleCriteriaGate::HEADERS);
+        }
+        $context = $gate->open($actor, $kind, $id);
         if ($context instanceof Response) {
             return $context;
         }

@@ -51,10 +51,23 @@ shared match table keeps graph rules (`rule_type` 1) and tree rules (3) apart, a
 move swaps the criterion with its neighbour. No plugin hook fires on either path. The redirect after a
 save, move or removal returns to the rule's criteria, as legacy returned to the rule.
 
+## Old graph rule actions
+
+`automation_graph_rules.php` no longer writes Device Selection criteria, so only one
+path writes them. An old Device Selection form posted again, and an old move or
+removal naming `rule_type=1`, answer 409 with `Cache-Control: private, no-store` and
+write nothing; an old Device Selection item link redirects to the Symfony editor
+(`app.php/automation/graph-rules/{id}/criteria/device/{item}/edit` or `.../new`). The
+legacy detail page links to the criteria page instead of listing the Device Selection
+table. Graph Creation criteria are still written by the legacy page.
+
 ## Intentional differences
 
 - A right bracket is stored without field, operator or pattern. Legacy stored what was
   posted; only the page's script blanked the inputs.
+- A stored field that is no longer offered still displays (labelled "Unknown") and an
+  unchanged re-submit is accepted; only a change to a new value the page did not offer
+  is refused, as is putting the stored value on another criterion.
 - Only the offered host template and host columns are accepted. Legacy also accepted
   columns of `graph_local` and `graph_templates_graph` and the `gl.` prefix.
 - Text with control characters or over 255 characters is refused (422); legacy let
@@ -69,7 +82,7 @@ save, move or removal returns to the rule's criteria, as legacy returned to the 
   it when the request named another rule.
 - Moves and deletes are POST with a Symfony CSRF token and the shown order digest
   or revision; a stale one is 409.
-- A move numbers the whole list from 1 in its new order. Legacy swapped two sequence
+- A move numbers the whole list from 1 in its new order, settling ties by ID (the order the list shows, and the one the database returns for equal sequences). Legacy swapped two sequence
   numbers, which moved nothing when two criteria shared a number.
 - The field drop-down labels show the Doctrine type (`string(100)`) instead of the
   MySQL column type (`varchar(100)`).

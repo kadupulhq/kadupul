@@ -9,17 +9,21 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony\Controller;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\RuleCriteriaStore;
+use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
 use Kadupul\Automation\Domain\RuleOperation;
 use Kadupul\Automation\Domain\RuleOperator;
 use Kadupul\Automation\Infrastructure\Symfony\Form\RuleCriterionConfirmType;
 use Kadupul\Automation\Infrastructure\Symfony\RuleCriteriaContext;
 use Kadupul\Automation\Infrastructure\Symfony\RuleCriteriaGate;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 /**
@@ -34,9 +38,20 @@ final class RuleCriteriaController
     private const array NATIVE = [RuleCriteriaKind::DeviceMatch];
 
     #[Route('/automation/graph-rules/{id}/criteria', name: 'automation_graph_rule_criteria', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
-    public function graph(int $id, Request $request, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig): Response
+    public function graph(int $id, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, TranslatorInterface $translator): Response
     {
-        $context = $gate->enter(RuleCriteriaKind::DeviceMatch->value, $id);
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), 401, RuleCriteriaGate::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), $error->unauthenticated ? 401 : 403, RuleCriteriaGate::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the rule. Reload before retrying.', [], RuleCriteriaGate::DOMAIN), 502, RuleCriteriaGate::HEADERS);
+        }
+        $context = $gate->open($actor, RuleCriteriaKind::DeviceMatch->value, $id);
         if ($context instanceof Response) {
             return $context;
         }

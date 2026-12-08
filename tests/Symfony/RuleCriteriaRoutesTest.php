@@ -280,6 +280,22 @@ final class RuleCriteriaRoutesTest extends TestCase
         self::assertCount(2, $this->writes);
     }
 
+    public function testAStoredFieldThatIsNoLongerOfferedSurvivesAnUnchangedSaveButNotAChange(): void
+    {
+        $form = ['operation' => '0', 'field' => 'h.removed_column', 'operator' => '0', 'pattern' => '', 'revision' => self::REVISION, '_token' => 'csrf-token'];
+        // Re-saving the stored value as shown is accepted.
+        $saved = $this->post(self::BASE . '/device/12/edit', ['rule_criterion' => $form]);
+        self::assertSame(303, $saved->getStatusCode());
+        self::assertSame('h.removed_column', $this->writes[0][1][4]->field());
+        // Changing it to another value the page did not offer is refused, and so is the stored value on another criterion.
+        self::assertSame(422, $this->post(self::BASE . '/device/12/edit', ['rule_criterion' => ['field' => 'h.other_removed'] + $form])->getStatusCode());
+        self::assertSame(422, $this->post(self::BASE . '/device/11/edit', ['rule_criterion' => $form])->getStatusCode());
+        self::assertSame(422, $this->post(self::BASE . '/device/new', ['rule_criterion' => ['revision' => ''] + $form])->getStatusCode());
+        // Changing it to an offered value is accepted.
+        self::assertSame(303, $this->post(self::BASE . '/device/12/edit', ['rule_criterion' => ['field' => 'ht.name'] + $form])->getStatusCode());
+        self::assertCount(2, $this->writes);
+    }
+
     public function testASaveTheStoreRefusesReportsTheReasonWithoutLosingTheForm(): void
     {
         $form = ['operation' => '1', 'field' => 'h.hostname', 'operator' => '1', 'pattern' => 'edge', 'revision' => self::REVISION, '_token' => 'csrf-token'];
@@ -326,6 +342,7 @@ final class RuleCriteriaRoutesTest extends TestCase
     {
         self::assertSame(405, $this->get(self::BASE . '/device/11/move/down')->getStatusCode());
         self::assertSame(404, $this->post(self::BASE . '/device/11/move/left', [])->getStatusCode());
+        self::assertSame(404, $this->post('/automation/graph-rules/9/criteria/device/11/move/down', ['automation_rule_criterion_order_device_11' => ['revision' => self::ORDER, '_token' => 'csrf-token']])->getStatusCode());
         self::assertSame(404, $this->post(self::BASE . '/graph/21/move/down', [])->getStatusCode());
         self::assertSame(422, $this->post(self::BASE . '/device/11/move/down', ['automation_rule_criterion_order_device_11' => ['revision' => self::ORDER]])->getStatusCode());
         // A form built for another item cannot move this one.

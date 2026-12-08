@@ -304,6 +304,18 @@ final class RuleCriteriaStoreTest extends TestCase
         self::assertSame([1, 3, 2], array_map(static fn($item): int => $item->id, $this->store->criteria(RuleCriteriaKind::GraphCreation, 1)->items));
     }
 
+    public function testACompleteTieIsSettledByIdSoTheListMatchesWhatTheEvaluationReads(): void
+    {
+        $this->database->executeStatement('UPDATE automation_graph_rule_items SET sequence = 1 WHERE rule_id = 1');
+        $listed = array_map(static fn($item): int => $item->id, $this->store->criteria(RuleCriteriaKind::GraphCreation, 1)->items);
+        self::assertSame([1, 2, 3], $listed);
+
+        $this->store->move(7, RuleCriteriaKind::GraphCreation, 1, 3, -1, $this->store->criteria(RuleCriteriaKind::GraphCreation, 1)->order);
+
+        self::assertSame([1, 3, 2], array_map(static fn($item): int => $item->id, $this->store->criteria(RuleCriteriaKind::GraphCreation, 1)->items));
+        self::assertSame([1 => 1, 2 => 3, 3 => 2, 4 => 1], $this->sequences('automation_graph_rule_items'));
+    }
+
     public function testMovesPastTheEndsOrOfForeignAndMissingCriteriaAreRefused(): void
     {
         $before = $this->snapshot();

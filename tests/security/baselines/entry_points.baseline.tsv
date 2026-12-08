@@ -21,6 +21,11 @@ app.php/automation/discovered-devices	symfony:admin_discovered_devices	methods=G
 app.php/automation/graph-rules	symfony:admin_graph_rules	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/actions/{operation}	symfony:automation_graph_rule_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|enable|disable; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/new	symfony:automation_graph_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria	symfony:automation_graph_rule_criteria	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/new	symfony:automation_graph_rule_criterion_create	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/delete	symfony:automation_graph_rule_criterion_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/edit	symfony:automation_graph_rule_criterion_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/move/{direction}	symfony:automation_graph_rule_criterion_move	methods=POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9},direction=up|down; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/{id}/edit	symfony:automation_graph_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks	symfony:admin_networks	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks/actions/{operation}	symfony:automation_network_action	methods=GET|HEAD|POST requirements=operation=delete|enable|disable|discover|cancel; ConsoleAccess realm 8 + realm 23

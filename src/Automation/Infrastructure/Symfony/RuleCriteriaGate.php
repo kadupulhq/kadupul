@@ -9,39 +9,33 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony;
 
-use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\RuleCriteriaStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Domain\RuleCriteriaKind;
-use Kadupul\IdentityAccess\Contract\ConsoleAccess;
+use Kadupul\IdentityAccess\Contract\Actor;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * What every criteria screen does before it reads or writes anything: tell an
- * anonymous request from a refused one, check the Automation realm, and find
- * the rule. Each screen then answers the Response this returns instead of
- * continuing when a step stops.
+ * What every criteria screen shares once its action has authenticated and
+ * authorized the account (the checks stay in each action, where the entry-point
+ * classifier reads them): finding the rule, and the answers a stopped request
+ * gets.
  */
 final readonly class RuleCriteriaGate
 {
     public const array HEADERS = ['Cache-Control' => 'private, no-store'];
     public const string DOMAIN = 'automation_rule';
 
-    public function __construct(private ConsoleAccess $console, private AutomationTemplateAccess $access, private RuleCriteriaStore $store, private TranslatorInterface $translator) {}
+    public function __construct(private RuleCriteriaStore $store, private TranslatorInterface $translator) {}
 
-    public function enter(string $kind, int $ruleId): RuleCriteriaContext|Response
+    /** Finds the rule for an actor the screen already authenticated and authorized. */
+    public function open(Actor $actor, string $kind, int $ruleId): RuleCriteriaContext|Response
     {
-        if ($this->console->consoleActor() === null) {
-            return $this->message('Access denied.', 401);
-        }
         try {
-            $actor = $this->access->authorize();
             $kind = RuleCriteriaKind::from($kind);
             $rule = $this->store->rule($kind, $ruleId);
-        } catch (AutomationTemplateAccessDenied $error) {
-            return $this->denied($error);
         } catch (\Throwable) {
             return $this->message('Unable to load the rule. Reload before retrying.', 502);
         }

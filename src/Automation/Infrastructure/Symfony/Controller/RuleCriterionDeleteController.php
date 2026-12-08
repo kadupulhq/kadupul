@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Symfony\Controller;
 
+use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\RuleCriteriaStore;
 use Kadupul\Automation\Application\Query\AutomationTemplateAccessDenied;
 use Kadupul\Automation\Infrastructure\Symfony\Form\RuleCriterionConfirmType;
 use Kadupul\Automation\Infrastructure\Symfony\RuleCriteriaGate;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -27,9 +29,20 @@ use Twig\Environment;
 final class RuleCriterionDeleteController
 {
     #[Route('/automation/graph-rules/{id}/criteria/{kind}/{item}/delete', name: 'automation_graph_rule_criterion_delete', requirements: ['id' => '[1-9][0-9]{0,9}', 'kind' => 'device', 'item' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD', 'POST'])]
-    public function __invoke(int $id, string $kind, int $item, Request $request, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function __invoke(int $id, string $kind, int $item, Request $request, ConsoleAccess $console, AutomationTemplateAccess $access, RuleCriteriaGate $gate, RuleCriteriaStore $store, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
-        $context = $gate->enter($kind, $id);
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), 401, RuleCriteriaGate::HEADERS);
+        }
+        try {
+            $actor = $access->authorize();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($translator->trans('Access denied.', [], RuleCriteriaGate::DOMAIN), $error->unauthenticated ? 401 : 403, RuleCriteriaGate::HEADERS);
+        } catch (\Throwable) {
+            return new Response($translator->trans('Unable to load the rule. Reload before retrying.', [], RuleCriteriaGate::DOMAIN), 502, RuleCriteriaGate::HEADERS);
+        }
+        $context = $gate->open($actor, $kind, $id);
         if ($context instanceof Response) {
             return $context;
         }
