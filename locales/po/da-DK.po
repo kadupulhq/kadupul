@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Danish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Danish\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "Tilknyt aggregat"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Annuller"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Klik på 'Fortsæt' for at placere følgende aggregatgraf(er) under trægrenen."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Fortsæt"
 
@@ -2407,7 +2407,7 @@ msgstr "Denne værdi er deaktiveret, fordi den er afledt fra enheden og er skriv
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Denne værdi er deaktiveret, fordi den enten afledes fra enheden eller er et særligt dataforespørgselsobjekt, der holder styr på vigtige dataforespørgselstilknytninger."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Titelformat:"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "Markér dette afkrydsningsfelt, hvis du vil give brugeren lov til at tilsidesætte værdien til højre under oprettelse af graf."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Klik på 'Fortsæt' for at slette følgende grafskabelon(er).  Alle grafer tilknyttet skabelonerne bliver til individuelle grafer."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Klik på 'Fortsæt' for at duplikere følgende grafskabelon(er). Du kan valgfrit ændre titelformatet for de nye grafskabeloner."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Klik på 'Fortsæt' for at udføre en fuld synkronisering mellem dine grafer og de valgte grafskabeloner. Hvis du blot har en situation, hvor grafelementerne ikke matcher grafskabelonen, så prøv først indstillingen Hurtig synkronisering af grafer, da den tager meget kortere tid.  Denne funktion er vigtig, hvis du har grafer, der findes i flere versioner af en grafskabelon, og som du ønsker at gøre ens i udseende."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Klik på 'Fortsæt' for at udføre en hurtig synkronisering af dine grafer for følgende grafskabelon(er). Brug denne indstilling, hvis dine grafer har grafelementer, der ikke matcher din grafskabelon.  Hvis denne indstilling ikke virker, så brug indstillingen Fuld synkronisering af grafer, som tager længere tid at fuldføre."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Klik på 'Fortsæt' for at ændre størrelsen på følgende grafskabelon(er) og graf(er) til højden og bredden nedenfor.  Standardværdierne nedenfor vedligeholdes i Indstillinger."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Slet grafskabelon(er)"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Dupliker grafskabelon(er)"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Fuld synkronisering af grafer"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Grafhøjde"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "Grafskabeloner"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Grafskabeloner, der er i brug, kan ikke slettes.  I brug betyder, at de refereres af en graf."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Grafbredde"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "Har grafer"
@@ -2615,24 +2579,6 @@ msgstr "Ingen input"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Hurtig synkronisering af grafer"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Tilpas størrelse på valgte grafskabeloner"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Synkronisering af grafskabelonen '%s' resulterede i %s reparationer!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Synkronisering af grafskabelonen '%s' resulterede ikke i nogen reparationer."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Synkroniser grafer med grafskabelon(er)"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "Grafkolonner"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Grafhøjde"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Graf linket"
 
@@ -11915,6 +11865,10 @@ msgstr "Graftræ"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Graftræets gren"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Grafbredde"
 
 #: lib/html_reports.php
 #, php-format

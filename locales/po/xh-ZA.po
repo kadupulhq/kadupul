@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Xhosa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Xhosa\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "Nxulumanisa neDibaniso"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Rhoxisa"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Cofa u-'Qhubeka' ukubeka ezi Grafu zeDibaniso zilandelayo phantsi kweSebe loMthi."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -2407,7 +2407,7 @@ msgstr "Eli xabiso likhubaziwe ngenxa yokuba livela kwiSixhobo kwaye lelokufunda
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Eli xabiso likhubaziwe ngenxa yokuba ixabiso lalo livela kwiSixhobo okanye kwinto ekhethekileyo yoMbuzo weDatha egcina umkhondo wonxibelelwano olubalulekileyo loMbuzo weDatha."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Ifomathi yesihloko:"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "Phawula eli bhokisi lokuhlola ukuba ufuna ukuvumela umsebenzisi ukuba agqithise ixabiso elisekunene ngexesha lokuyilwa kweGrafu."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Cofa u-'Qhubeka' ukucima ezi Zakhelo zeGrafu zilandelayo. Naziphi na iiGrafu ezinxulumene neZakhelo ziya kuba ziiGrafu ezizimeleyo."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Cofa u-'Qhubeka' ukuphinda-phinda ezi Zakhelo zeGrafu zilandelayo. Unokutshintsha ngokuzikhethela ifomathi yesihloko yeeZakhelo zeGrafu ezintsha."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Cofa u-'Qhubeka' ukwenza uNgqamaniso oluPheleleyo phakathi kweeGrafu zakho kunye neeZakhelo zeGrafu ezikhethiweyo. Ukuba unemeko apho iZinto zeGrafu zingahambelani neSakhelo seGrafu, zama ukhetho lwe-Quick Sync Graphs kuqala kuba luya kuthatha ixesha elincinci kakhulu. Lo msebenzi ubalulekile ukuba uneeGrafu ezikhoyo ezineenguqulelo ezininzi zeSakhelo seGrafu kwaye ufuna ukuzenza zonke zifane ngenkangeleko."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Cofa u-'Qhubeka' ukwenza uNgqamaniso oluKhawulezayo lweeGrafu zakho kwezi Zakhelo zeGrafu zilandelayo. Sebenzisa olu khetho ukuba iiGrafu zakho zineeZinto zeGrafu ezingahambelani neSakhelo sakho seGrafu. Ukuba olu khetho alusebenzi, sebenzisa ukhetho lwe-Full Sync Graphs, oluya kuthatha ixesha elide ukugqiba."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Cofa u-'Qhubeka' ukutshintsha ubungakanani bezi Zakhelo zeGrafu kunye neeGrafu zilandelayo ziye kuBude noBubanzi obungezantsi. Okusisiseko okungezantsi kugcinwa kwiiSetingi."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Cima iiZakhelo zeGrafu"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Phinda-phinda iiZakhelo zeGrafu"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Ungqamaniso oluPheleleyo lweeGrafu"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Ubude beGrafu"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "Iithempleyithi zeGrafu"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Iithempleyithi zeGrafu ezisetyenziswayo azinakucinywa. Ukusetyenziswa kuchazwa njengokukhankanywa yiGrafu."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Ububanzi beGrafu"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "IneeGrafu"
@@ -2615,24 +2579,6 @@ msgstr "Akukho Magalele"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Ungqamaniso oluKhawulezayo lweeGrafu"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Tshintsha uBungakanani beeThempleyithi zeGrafu eziKhethiweyo"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Ungqamaniso lwetempleyithi yegrafu '%s' lukhokelele kulungiso olu-%s!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Ungqamaniso lwetempleyithi yegrafu '%s' alukhokelelanga kulungiso."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Ngqamanisa iigrafu kwitempleyithi yegrafu"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "Iikholamu zeGrafu"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Ubude beGrafu"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Igrafu iDityanisiwe"
 
@@ -11915,6 +11865,10 @@ msgstr "UMthi weGrafu"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "ISebe loMthi weGrafu"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Ububanzi beGrafu"
 
 #: lib/html_reports.php
 #, php-format

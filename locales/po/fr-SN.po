@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul French (Africa) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: French (Africa)\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "Associer avec l'agrégat"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Cliquez sur 'Continuer' pour placer le(s) graphique(s) agrégé(s) suivant(s) dans l'arborescence."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continuer"
 
@@ -2407,7 +2407,7 @@ msgstr "Cette valeur est désactivée car elle est dérivée du périphérique e
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Cette valeur est désactivée car elle est dérivée de l'appareil ou de l'objet Data Query spécial qui assure le suivi des associations de données critiques Data Query."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format du titre :"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "Cochez cette case si vous souhaitez permettre à l'utilisateur de remplacer la valeur à droite pendant la création du graphique."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Cliquez sur'Continuer' pour supprimer le(s) modèle(s) de graphique suivant(s).  Tout graphique associé au(x) modèle(s) deviendra(ont) graphique(s) individuel(s)."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Cliquez sur'Continuer' pour dupliquer le(s) modèle(s) de graphique suivant(s). Vous pouvez facultativement changer le format du titre pour le(s) nouveau(x) modèle(s) de graphique."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Cliquez sur'Continuer' pour synchroniser vos graphiques avec le(s) modèle(s) de graphique suivant(s). Cette fonction est importante si vous avez des graphiques qui existent avec plusieurs versions d'un modèle de graphique et que vous souhaitez les rendre tous communs en apparence."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Cliquez sur'Continuer' pour synchroniser vos graphiques avec le(s) modèle(s) de graphique suivant(s). Cette fonction est importante si vous avez des graphiques qui existent avec plusieurs versions d'un modèle de graphique et que vous souhaitez les rendre tous communs en apparence."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Cliquez sur'Continuer' pour redimensionner le(s) modèle(s) et graphique(s) suivant(s) à la hauteur et à la largeur ci-dessous.  Les valeurs par défaut ci-dessous sont gérées dans Paramètres."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Supprimer le(s) modèle(s) de graphique"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Modèle(s) de graphique(s) en double"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Graphiques de synchronisation"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Hauteur du Graphique"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "Modèles de graphique"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Les modèles graphiques en cours d'utilisation ne peuvent pas être supprimés.  En cours d'utilisation est défini comme étant référencé par un graphique."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Largeur du graphique"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "A des graphiques"
@@ -2615,24 +2579,6 @@ msgstr "Pas d'entrées"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Graphiques de synchronisation"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Redimensionner le(s) modèle(s) du(des) graphique(s) sélectionné(s)"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "La synchronisation du modèle de graphique '%s' a entraîné %s réparations !"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "La synchronisation du modèle de graphique '%s' n'a entraîné aucune réparation."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Synchroniser les graphiques avec le(s) modèle(s) graphique(s)"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "Colonnes du graphique"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Hauteur du Graphique"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Graphique lié"
 
@@ -11915,6 +11865,10 @@ msgstr "Arbre"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Branche de l'arbre"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Largeur du graphique"
 
 #: lib/html_reports.php
 #, php-format

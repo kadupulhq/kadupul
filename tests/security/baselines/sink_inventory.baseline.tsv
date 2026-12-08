@@ -680,8 +680,6 @@ header_redirect	./data_templates.php:625	    header('Location: data_templates.ph
 header_redirect	./docs/index.php:17		header("Location: https://kadupul.org/");
 header_redirect	./formats/index.php:7	header("Location:../index.php");
 header_redirect	./graph.php:61	    header('Location: permission_denied.php');
-header_redirect	./graph_templates.php:220	        header('Location: graph_templates.php?header=false');
-header_redirect	./graph_templates.php:313	        header('Location: graph_templates.php?header=false');
 header_redirect	./graph_templates.php:46	        header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_request_var('graph_template_id'));
 header_redirect	./graph_templates_items.php:251	            header('Location: graph_templates_items.php?header=false&action=item_edit&graph_template_item_id=' . (empty($graph_template_item_id) ? get_nfilter_request_var('graph_template_item_id') : $graph_template_item_id) . '&id=' . get_nfilter_request_var('graph_template_id'));
 header_redirect	./graph_templates_items.php:254	            header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_nfilter_request_var('graph_template_id'));

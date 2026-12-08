@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Nepali Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Nepali\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "एकत्रित ग्राफसँग सम्बद्ध गर्नुहोस्"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "रद्द गर्नुहोस्"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "निम्न एकत्रित ग्राफ(हरू)लाई ट्री शाखाअन्तर्गत राख्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्।"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "जारी राख्नुहोस्"
 
@@ -2407,7 +2407,7 @@ msgstr "यो मान अक्षम गरिएको छ किनभन�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "यो मान अक्षम गरिएको छ किनभने यसको मान उपकरणबाट लिइएको छ वा महत्त्वपूर्ण डेटा क्वेरी सम्बन्धहरू ट्र्याक गर्ने विशेष डेटा क्वेरी वस्तुबाट लिइएको छ।"
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "शीर्षक ढाँचा:"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "ग्राफ सिर्जना गर्दा प्रयोगकर्तालाई दायाँतिरको मान ओभरराइड गर्न अनुमति दिन चाहनुहुन्छ भने यो चेकबक्स जाँच गर्नुहोस्।"
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "निम्न ग्राफ टेम्प्लेट(हरू) मेटाउन 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्।  टेम्प्लेट(हरू)सँग सम्बद्ध कुनै पनि ग्राफ(हरू) व्यक्तिगत ग्राफ(हरू) बन्नेछन्।"
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "निम्न ग्राफ टेम्प्लेट(हरू)को नक्कल गर्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्। तपाईं नयाँ ग्राफ टेम्प्लेट(हरू)को शीर्षक ढाँचा ऐच्छिक रूपमा परिवर्तन गर्न सक्नुहुन्छ।"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "तपाईंका ग्राफहरू र छनोट गरिएका ग्राफ टेम्प्लेट(हरू) बीच पूर्ण सिङ्क्रोनाइजेसन गर्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्। यदि ग्राफ वस्तुहरू ग्राफ टेम्प्लेटसँग मेल खाँदैनन् भने मात्र, पहिले ग्राफहरूको छिटो सिङ्क विकल्प प्रयास गर्नुहोस् किनकि यसले धेरै कम समय लिन्छ।  तपाईंसँग ग्राफ टेम्प्लेटका धेरै संस्करणहरूसहित ग्राफहरू छन् र ती सबैलाई उस्तै देखिने बनाउन चाहनुहुन्छ भने यो कार्य महत्त्वपूर्ण छ।"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "निम्न ग्राफ टेम्प्लेट(हरू)का लागि तपाईंका ग्राफहरूको छिटो सिङ्क्रोनाइजेसन गर्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्। तपाईंका ग्राफहरूमा ग्राफ टेम्प्लेटसँग मेल नखाने ग्राफ वस्तुहरू छन् भने यो विकल्प प्रयोग गर्नुहोस्।  यो विकल्पले काम गरेन भने, ग्राफहरूको पूर्ण सिङ्क विकल्प प्रयोग गर्नुहोस्, जसलाई पूरा हुन बढी समय लाग्छ।"
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "निम्न ग्राफ टेम्प्लेट(हरू) र ग्राफ(हरू)लाई तलको उचाइ र चौडाइमा आकार परिवर्तन गर्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्।  तलका पूर्वनिर्धारितहरू सेटिङहरूमा राखिएका छन्।"
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "ग्राफ टेम्प्लेट(हरू) मेटाउनुहोस्"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "ग्राफ टेम्प्लेट(हरू)को नक्कल गर्नुहोस्"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "ग्राफहरूको पूर्ण सिङ्क"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "ग्राफको उचाइ"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "ग्राफ टेम्प्लेटहरू"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "प्रयोगमा रहेका ग्राफ टेम्प्लेटहरू मेटाउन सकिँदैन।  प्रयोगमा भन्नाले ग्राफले सन्दर्भ गरेको भन्ने बुझिन्छ।"
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "ग्राफको चौडाइ"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "ग्राफहरू छन्"
@@ -2615,24 +2579,6 @@ msgstr "कुनै इनपुट छैन"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "ग्राफहरूको छिटो सिङ्क"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "चयन गरिएका ग्राफ टेम्प्लेट(हरू)को आकार परिवर्तन गर्नुहोस्"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "ग्राफ टेम्प्लेट '%s' को सिङ्कले %s मर्मत गर्‍यो!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "ग्राफ टेम्प्लेट '%s' को सिङ्कमा कुनै मर्मत भएन।"
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "ग्राफहरूलाई ग्राफ टेम्प्लेट(हरू)सँग सिङ्क्रोनाइज गर्नुहोस्"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "ग्राफ स्तम्भहरू"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "ग्राफको उचाइ"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "ग्राफ लिङ्क गरिएको"
 
@@ -11915,6 +11865,10 @@ msgstr "ग्राफ ट्री"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "ग्राफ ट्री शाखा"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "ग्राफको चौडाइ"
 
 #: lib/html_reports.php
 #, php-format

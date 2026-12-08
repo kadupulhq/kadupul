@@ -169,189 +169,23 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         self::assertSame([], $run['hooks']);
     }
 
-    public function testBulkDeleteRemovesTheTemplateWithItsChildrenAndDetachesItsGraphs(): void
-    {
-        $before = $this->snapshot();
-        $run = $this->page('form_actions', ['drp_action' => '1', 'selected_items' => serialize([1])]);
-        $tables = $run['tables'];
-
-        self::assertSame(['2'], array_column($tables['graph_templates'], 'id'));
-        // The template's own rows go; the graphs stay and become individual graphs.
-        self::assertSame(['2', '10', '11', '12'], array_column($tables['graph_templates_graph'], 'id'));
-        foreach (['10', '11'] as $graph) {
-            $row = $this->row($tables, 'graph_templates_graph', $graph);
-            self::assertSame(['0', '0'], [$row['graph_template_id'], $row['local_graph_template_graph_id']], 'graph ' . $graph);
-            self::assertSame(array_diff_key($this->row($before, 'graph_templates_graph', $graph), ['graph_template_id' => 1, 'local_graph_template_graph_id' => 1]), array_diff_key($row, ['graph_template_id' => 1, 'local_graph_template_graph_id' => 1]));
-        }
-        self::assertSame(['7', '11', '12', '21', '22', '31'], array_column($tables['graph_templates_item'], 'id'));
-        foreach (['11', '12', '21', '22'] as $item) {
-            $row = $this->row($tables, 'graph_templates_item', $item);
-            self::assertSame(['0', '0'], [$row['graph_template_id'], $row['local_graph_template_item_id']], 'item ' . $item);
-        }
-        self::assertSame(['0', '0', '2'], array_column($tables['graph_local'], 'graph_template_id'));
-        self::assertSame(['2'], array_column($tables['graph_template_input'], 'id'));
-        self::assertSame([['2', '7']], array_map(static fn(array $row): array => array_values($row), $tables['graph_template_input_defs']));
-        self::assertSame(['2'], array_column($tables['snmp_query_graph'], 'id'));
-        self::assertSame(['2'], array_column($tables['snmp_query_graph_rrd'], 'snmp_query_graph_id'));
-        self::assertSame(['2'], array_column($tables['snmp_query_graph_rrd_sv'], 'snmp_query_graph_id'));
-        self::assertSame(['2'], array_column($tables['snmp_query_graph_sv'], 'snmp_query_graph_id'));
-        self::assertSame([['1', '2']], array_map(static fn(array $row): array => array_values($row), $tables['host_template_graph']));
-        // The other template and its graph are untouched.
-        self::assertSame($this->row($before, 'graph_templates_graph', '12'), $this->row($tables, 'graph_templates_graph', '12'));
-        self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
-    }
-
-    public function testAnUnreadableOrUnknownSelectionOrActionChangesNothing(): void
-    {
-        $before = $this->snapshot();
-        foreach ([['drp_action' => '1', 'selected_items' => 'not serialized'], ['drp_action' => '1', 'selected_items' => serialize([[1]])], ['drp_action' => '1', 'selected_items' => serialize(['x'])],
-            ['drp_action' => '1', 'selected_items' => ''], ['drp_action' => '1', 'selected_items' => serialize([])], ['drp_action' => '1', 'selected_items' => serialize([99])],
-            ['drp_action' => '9', 'selected_items' => serialize([1])]] as $post) {
-            $run = $this->page('form_actions', $post);
-
-            self::assertSame($before, $run['tables'], json_encode($post));
-            self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects'], json_encode($post));
-        }
-    }
-
-    public function testBulkDeleteOfSeveralTemplatesRemovesEachOne(): void
-    {
-        $run = $this->page('form_actions', ['drp_action' => '1', 'selected_items' => serialize([1, 2])]);
-
-        self::assertSame([], $run['tables']['graph_templates']);
-        self::assertSame(['10', '11', '12'], array_column($run['tables']['graph_templates_graph'], 'id'));
-        self::assertSame(['0', '0', '0'], array_column($run['tables']['graph_local'], 'graph_template_id'));
-        self::assertSame([], $run['tables']['host_template_graph']);
-        self::assertSame([], $run['tables']['graph_template_input']);
-    }
-
-    public function testBulkDuplicateCopiesTheTemplateItsItemsAndInputs(): void
-    {
-        $before = $this->snapshot();
-        $run = $this->page('form_actions', ['drp_action' => '2', 'selected_items' => serialize([1]), 'title_format' => '<template_title> (1)']);
-        $tables = $run['tables'];
-
-        self::assertSame('Traffic (1)', $this->row($tables, 'graph_templates', '3')['name']);
-        self::assertNotSame($this->row($tables, 'graph_templates', '1')['hash'], $this->row($tables, 'graph_templates', '3')['hash']);
-        $copy = $this->row($tables, 'graph_templates_graph', '13');
-        $original = $this->row($tables, 'graph_templates_graph', '1');
-        self::assertSame(['0', '3'], [$copy['local_graph_id'], $copy['graph_template_id']]);
-        self::assertSame(array_diff_key($original, ['id' => 1, 'graph_template_id' => 1, 'title_cache' => 1]), array_diff_key($copy, ['id' => 1, 'graph_template_id' => 1, 'title_cache' => 1]));
-        // Both items are copied in sequence and the item input is copied with its definitions pointing at the copies.
-        $items = array_values(array_filter($tables['graph_templates_item'], static fn(array $row): bool => $row['graph_template_id'] === '3'));
-        self::assertSame([['In', '1'], ['Out', '2']], array_map(static fn(array $row): array => [$row['text_format'], $row['sequence']], $items));
-        $input = array_values(array_filter($tables['graph_template_input'], static fn(array $row): bool => $row['graph_template_id'] === '3'));
-        self::assertSame(['Color', 'color_id'], [$input[0]['name'], $input[0]['column_name']]);
-        self::assertSame(array_column($items, 'id'), array_column(array_filter($tables['graph_template_input_defs'], static fn(array $row): bool => $row['graph_template_input_id'] === $input[0]['id']), 'graph_template_item_id'));
-        // The data query graphs of the template are copied under the new name, with their rrd and substitution rows.
-        self::assertSame(['Traffic (1)'], array_column(array_filter($tables['snmp_query_graph'], static fn(array $row): bool => $row['graph_template_id'] === '3'), 'name'));
-        self::assertSame(1, count(array_filter($tables['snmp_query_graph_rrd'], static fn(array $row): bool => $row['snmp_query_graph_id'] === '3')));
-        self::assertSame(['a'], array_column(array_filter($tables['snmp_query_graph_rrd_sv'], static fn(array $row): bool => $row['snmp_query_graph_id'] === '3'), 'text'));
-        self::assertSame(['a'], array_column(array_filter($tables['snmp_query_graph_sv'], static fn(array $row): bool => $row['snmp_query_graph_id'] === '3'), 'text'));
-        // Items and inputs get hashes of their own.
-        foreach ([...$items, ...$input] as $copied) {
-            self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $copied['hash']);
-        }
-        // The original, its graphs and its device template link stay as they were.
-        foreach (['graph_local', 'host_template_graph'] as $table) {
-            self::assertSame($before[$table], $tables[$table], $table);
-        }
-        self::assertSame($this->row($before, 'graph_templates_graph', '10'), $this->row($tables, 'graph_templates_graph', '10'));
-        self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
-    }
-
-    public function testBulkDuplicateOfSeveralTemplatesKeepsTheirFlagsAndTheTitleFormat(): void
-    {
-        $run = $this->page('form_actions', ['drp_action' => '2', 'selected_items' => serialize([1, 2]), 'title_format' => 'Copy of <template_title>']);
-
-        self::assertSame(['Copy of Traffic', 'Copy of Errors'], array_column(array_slice($run['tables']['graph_templates'], 2), 'name'));
-        self::assertSame(['', 'on'], array_column(array_slice($run['tables']['graph_templates'], 2), 'multiple'));
-    }
-
-    public function testBulkResizeRewritesTheTemplateRowAndEveryGraphRowOfTheTemplate(): void
-    {
-        $run = $this->page('form_actions', ['drp_action' => '3', 'selected_items' => serialize([1]), 'graph_width' => '640', 'graph_height' => '200', 'image_format_id' => '3']);
-
-        // The template's own row is resized with its graphs; another template's rows are not.
-        foreach (['1', '10', '11'] as $row) {
-            $graph = $this->row($run['tables'], 'graph_templates_graph', $row);
-            self::assertSame(['640', '200', '3'], [$graph['width'], $graph['height'], $graph['image_format_id']], 'row ' . $row);
-        }
-        foreach (['2', '12'] as $row) {
-            self::assertSame($this->row($this->seeded, 'graph_templates_graph', $row), $this->row($run['tables'], 'graph_templates_graph', $row), 'row ' . $row);
-        }
-        self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
-    }
-
-    public function testBulkSyncRebuildsTheGraphsFromTheTemplate(): void
-    {
-        $run = $this->page('form_actions', ['drp_action' => '4', 'selected_items' => serialize([1])]);
-
-        // Fields the template does not leave to the graph are reset to the template's values, the others stay.
-        foreach (['10', '11'] as $graph) {
-            $row = $this->row($run['tables'], 'graph_templates_graph', $graph);
-            self::assertSame(['Traffic', '120', '500', 'own'], [$row['title'], $row['height'], $row['width'], $row['vertical_label']], 'graph ' . $graph);
-        }
-        // The graph items keep their data source and their template link.
-        self::assertSame(['101', '102', '201', '202'], array_column(array_filter($run['tables']['graph_templates_item'], static fn(array $row): bool => $row['local_graph_id'] === '10' || $row['local_graph_id'] === '11'), 'task_item_id'));
-        self::assertSame(['gt_repair1'], array_keys($run['messages']));
-        self::assertSame(1, $run['messages']['gt_repair1']['level']);
-        self::assertStringContainsString('Resulted in no Repairs', $run['messages']['gt_repair1']['message']);
-        self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
-    }
-
-    public function testQuickSyncRepairsOnlyGraphsWhoseItemCountDiffers(): void
-    {
-        // Graph 13 carries an item no template item stands behind, so it has three items against the template's two.
-        $this->admin->exec("INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (13, 1, 0, 0, '')");
-        $this->admin->exec("INSERT INTO graph_templates_graph (id, local_graph_template_graph_id, local_graph_id, graph_template_id, title, title_cache) VALUES (13, 1, 13, 1, 'Short', 'Short')");
-        $this->admin->exec("INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, color_id, alpha, graph_type_id, consolidation_function_id, text_format, sequence) VALUES
-            (41, '', 13, 1, 5, 101, 1, 'FF', 4, 1, 'In', 1), (42, '', 13, 1, 9, 102, 2, 'FF', 4, 1, 'Out', 2), (43, '', 13, 1, 99, 103, 3, 'FF', 4, 1, 'Stray', 3)");
-        $before = $this->snapshot();
-        $run = $this->page('form_actions', ['drp_action' => '5', 'selected_items' => serialize([1])]);
-
-        self::assertSame(['41', '42'], array_column(array_filter($run['tables']['graph_templates_item'], static fn(array $row): bool => $row['local_graph_id'] === '13'), 'id'));
-        // Graphs with the template's item count are not touched.
-        foreach (['10', '11'] as $graph) {
-            self::assertSame($this->row($before, 'graph_templates_graph', $graph), $this->row($run['tables'], 'graph_templates_graph', $graph));
-        }
-        self::assertSame(['gt_repair1'], array_keys($run['messages']));
-        // One stray item was removed, so the message is the warning with the count.
-        self::assertSame(2, $run['messages']['gt_repair1']['level']);
-        self::assertStringContainsString('Resulted in 1 Repairs!', $run['messages']['gt_repair1']['message']);
-        self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
-    }
-
-    public function testQuickSyncOfSeveralTemplatesReportsEachTemplateByItsId(): void
-    {
-        $run = $this->page('form_actions', ['drp_action' => '5', 'selected_items' => serialize([1, 2])]);
-
-        self::assertSame(['gt_repair1', 'gt_repair2'], array_keys($run['messages']));
-        self::assertSame(["Sync of Graph Template &#039;Traffic&#039; Resulted in no Repairs.", "Sync of Graph Template &#039;Errors&#039; Resulted in no Repairs."], array_column($run['messages'], 'message'));
-    }
-
-    public function testFullSyncAddsAnItemTheGraphLacks(): void
-    {
-        $this->admin->exec('DELETE FROM graph_templates_item WHERE id = 22');
-        $run = $this->page('form_actions', ['drp_action' => '4', 'selected_items' => serialize([1])]);
-
-        // Graph 11 gets its second item back from the template, in the template's sequence, and keeps its first item.
-        $items = array_values(array_filter($run['tables']['graph_templates_item'], static fn(array $row): bool => $row['local_graph_id'] === '11'));
-        self::assertSame([['21', '5', '1'], ['', '9', '2']], array_map(static fn(array $row): array => [$row['id'] === '21' ? '21' : '', $row['local_graph_template_item_id'], $row['sequence']], $items));
-    }
-
     /**
-     * @param array<string, list<array<string, string>>> $tables
-     * @return array<string, string>
+     * The bulk actions run at /templates/graphs/actions/{operation} through the worker, which checks revisions and the
+     * in-use rule this form cannot carry, so the old form answers 409 for every action and writes nothing. What each
+     * action writes is proved through the worker by GraphTemplateEditorWorkerNativeTest on this same seed.
      */
-    private function row(array $tables, string $table, string $id): array
+    public function testTheOldBulkFormIsRefusedBeforeAnyWrite(): void
     {
-        foreach ($tables[$table] as $row) {
-            if ($row['id'] === $id) {
-                return $row;
-            }
+        foreach (['1', '2', '3', '4', '5', '9'] as $action) {
+            $run = $this->page('form_actions', ['drp_action' => $action, 'selected_items' => serialize([1, 2]), 'title_format' => '<template_title> (1)', 'graph_width' => '640', 'graph_height' => '200', 'image_format_id' => '3']);
+
+            self::assertSame($this->seeded, $run['tables'], $action);
+            self::assertSame(409, $run['status'], $action);
+            self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $run['output'], $action);
+            self::assertSame(['Cache-Control: private, no-store'], $run['redirects'], $action);
+            self::assertSame([], $run['messages'], $action);
+            self::assertSame([], $run['hooks'], $action);
         }
-        self::fail($table . ' has no row ' . $id);
     }
 
     /** @return array<string, list<array<string, string>>> */

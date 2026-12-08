@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2024-04-20 18:23-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -126,10 +126,10 @@ msgid "Associate with Aggregate"
 msgstr "Свържете се със съвкупността"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -183,9 +183,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Кликнете върху „Напред“, за да поставите следната графика (и) под клона на дървото."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Продължи"
 
@@ -2405,7 +2405,7 @@ msgstr "Тази стойност е деактивирана, тъй като �
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Тази стойност е деактивирана поради това, че стойността е извлечена от устройството или специален обект Data Query, който следи асоциациите на критични данни към Data Query."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Формат на заглавието:"
 
@@ -2520,40 +2520,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "Поставете отметка в това квадратче, ако искате да позволите на потребителя да замени стойността отдясно по време на създаването на графика."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Кликнете върху „Напред“, за да изтриете следните шаблони за графики. Всяка графика (и), асоциирана (и) с Шаблон (и), ще стане индивидуална (и) графика (и)."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Кликнете върху „Напред“, за да дублирате следния шаблон (и) на графиката. По желание можете да промените формата на заглавието за новия (те) шаблон (и) на графиката."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Кликнете върху „Напред“, за да синхронизирате графиките си със следния шаблон (и) на графиката. Тази функция е важна, ако имате графики, които съществуват с множество версии на графичен шаблон и желаете да ги направите общи за външния вид."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Кликнете върху „Напред“, за да синхронизирате графиките си със следния шаблон (и) на графиката. Тази функция е важна, ако имате графики, които съществуват с множество версии на графичен шаблон и желаете да ги направите общи за външния вид."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Кликнете върху „Напред“, за да преоразмерите следните шаблони и графики на графиките и графика до височината и ширината по-долу. Настройките по-долу се поддържат в Настройки."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Изтриване на шаблона (ите) на графиката"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Дублирани шаблони на графики"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Графики за синхронизиране"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Височина на графиката"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2590,10 +2558,6 @@ msgstr "Шаблони за графики"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Графичните шаблони, които се използват, не могат да бъдат изтрити. В употреба се дефинира като посочена от графика."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Ширина на графиката"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "Има графики"
@@ -2613,24 +2577,6 @@ msgstr "Няма входни данни"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Графики за синхронизиране"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Преоразмеряване на избраните шаблони на графиките"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Синхронизирането на графичния шаблон „%s“ даде резултат от ремонт на %s!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Синхронизирането на графичен шаблон „%s“ не доведе до никакви ремонти."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Синхронизиране на графиките с графичните шаблони"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11895,6 +11841,10 @@ msgid "Graph Columns"
 msgstr "Графични колони"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Височина на графиката"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Графиката е свързана"
 
@@ -11913,6 +11863,10 @@ msgstr "Дърво на графиките"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Клон на дървото на графиките"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Ширина на графиката"
 
 #: lib/html_reports.php
 #, php-format

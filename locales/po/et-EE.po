@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Estonian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Estonian\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "Seosta koondgraafikuga"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Loobu"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Järgmiste koondgraafikute paigutamiseks puuharu alla klõpsa nuppu 'Jätka'."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Jätka"
 
@@ -2407,7 +2407,7 @@ msgstr "See väärtus on keelatud, kuna see tuletatakse seadmelt ja on kirjutusk
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "See väärtus on keelatud, kuna see tuletatakse kas seadmelt või erilisest andmepäringu objektist, mis peab arvet andmepäringu kriitiliste seoste üle."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Pealkirja vorming:"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "Märgi see ruut, kui soovid lubada kasutajal paremal oleva väärtuse graafiku loomisel üle kirjutada."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Järgmiste graafikumallide kustutamiseks klõpsa nuppu 'Jätka'.  Kõigist mallidega seotud graafikutest saavad eraldiseisvad graafikud."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Järgmiste graafikumallide dubleerimiseks klõpsa nuppu 'Jätka'. Soovi korral saad uute graafikumallide pealkirja vormingut muuta."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Täieliku sünkroonimise tegemiseks oma graafikute ja valitud graafikumallide vahel klõpsa nuppu 'Jätka'. Kui graafiku kirjed lihtsalt ei ühti graafikumalliga, proovi esmalt valikut Kiire graafikute sünkroonimine, kuna see võtab palju vähem aega.  See funktsioon on oluline, kui sul on graafikuid, mis eksisteerivad graafikumalli mitme versiooniga, ja soovid, et nende välimus oleks ühtne."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Järgmiste graafikumallide graafikute kiire sünkroonimise tegemiseks klõpsa nuppu 'Jätka'. Kasuta seda valikut, kui sinu graafikutel on graafiku kirjeid, mis ei ühti sinu graafikumalliga.  Kui see valik ei tööta, kasuta valikut Täielik graafikute sünkroonimine, mis võtab rohkem aega."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Järgmiste graafikumallide ja graafikute suuruse muutmiseks allolevale kõrgusele ja laiusele klõpsa nuppu 'Jätka'.  Allolevad vaikeväärtused hoitakse seadetes."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Kustuta graafikumallid"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Dubleeri graafikumallid"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Täielik graafikute sünkroonimine"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Graafiku kõrgus"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "Graafikumallid"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Kasutusel olevaid graafikumalle ei saa kustutada.  Kasutusel olemine tähendab, et neile viitab graafik."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Graafiku laius"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "On graafikuid"
@@ -2615,24 +2579,6 @@ msgstr "Sisendeid pole"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Kiire graafikute sünkroonimine"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Muuda valitud graafikumallide suurust"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Graafikumalli '%s' sünkroonimine tegi %s parandust!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Graafikumalli '%s' sünkroonimine ei teinud parandusi."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sünkrooni graafikud graafikumallidega"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "Graafiku veerud"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Graafiku kõrgus"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Graafik lingitud"
 
@@ -11915,6 +11865,10 @@ msgstr "Graafikupuu"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Graafikupuu haru"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Graafiku laius"
 
 #: lib/html_reports.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Filipino Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-08 10:20-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Filipino\n"
@@ -128,10 +128,10 @@ msgid "Associate with Aggregate"
 msgstr "I-ugnay sa Aggregate"
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "I-click ang 'Magpatuloy' para ilagay ang sumusunod na Aggregate Graph sa ilalim ng Tree Branch."
 
 #: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -2407,7 +2407,7 @@ msgstr "Naka-disable ang halagang ito dahil nagmumula ito sa Device at read only
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Naka-disable ang halagang ito dahil nagmumula ito sa Device o sa isang espesyal na Data Query object na sumusubaybay sa mahahalagang Data Query association."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format ng Pamagat:"
 
@@ -2522,40 +2522,8 @@ msgid "Check this checkbox if you wish to allow the user to override the value o
 msgstr "I-check ang checkbox na ito kung nais mong payagan ang user na i-override ang halaga sa kanan habang ginagawa ang Graph."
 
 #: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "I-click ang 'Magpatuloy' para burahin ang sumusunod na Graph Template.  Ang anumang Graph na nauugnay sa Template ay magiging indibidwal na Graph."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "I-click ang 'Magpatuloy' para i-duplicate ang sumusunod na Graph Template. Maaari mong opsyonal na baguhin ang format ng pamagat para sa bagong Graph Template."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "I-click ang 'Magpatuloy' para magsagawa ng Full Synchronization sa pagitan ng iyong mga Graph at ng napiling Graph Template. Kung ang sitwasyon lang ay hindi tugma ang mga Graph Item sa Graph Template, subukan muna ang opsyong Quick Sync ng mga Graph dahil mas mabilis ito.  Mahalaga ang function na ito kung may mga Graph kang umiiral na may maraming bersyon ng Graph Template at nais mong gawing magkapareho ang hitsura ng lahat."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "I-click ang 'Magpatuloy' para magsagawa ng Quick Synchronization ng iyong mga Graph para sa sumusunod na Graph Template. Gamitin ang opsyong ito kung may mga Graph Item ang iyong mga Graph na hindi tugma sa iyong Graph Template.  Kung hindi gumana ang opsyong ito, gamitin ang opsyong Full Sync ng mga Graph, na mas matagal bago matapos."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "I-click ang 'Magpatuloy' para baguhin ang laki ng sumusunod na Graph Template at Graph ayon sa Height at Width sa ibaba.  Ang mga default sa ibaba ay pinapanatili sa Settings."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Burahin ang mga Graph Template"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "I-duplicate ang mga Graph Template"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Full Sync ng mga Graph"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Taas ng Graph"
 
 #: graph_templates.php include/global_arrays.php
 msgid "Graph Item Inputs"
@@ -2592,10 +2560,6 @@ msgstr "Mga Graph Template"
 msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
 msgstr "Hindi maaaring Burahin ang mga Graph Template na ginagamit.  Ang ginagamit ay tumutukoy sa nire-reference ng isang Graph."
 
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Lapad ng Graph"
-
 #: graph_templates.php
 msgid "Has Graphs"
 msgstr "May mga Graph"
@@ -2615,24 +2579,6 @@ msgstr "Walang Input"
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Quick Sync ng mga Graph"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Baguhin ang Laki ng Napiling Graph Template"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Nagresulta sa %s Pag-aayos ang Sync ng Graph Template na '%s'!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Walang Pag-aayos na Naging Resulta ng Sync ng Graph Template na '%s'."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "I-synchronize ang mga Graph sa Graph Template"
 
 #: graph_templates.php
 msgid "The default image format for the resulting Graphs."
@@ -11897,6 +11843,10 @@ msgid "Graph Columns"
 msgstr "Mga Column ng Graph"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Taas ng Graph"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Naka-link na Graph"
 
@@ -11915,6 +11865,10 @@ msgstr "Tree ng Graph"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Branch ng Graph Tree"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Lapad ng Graph"
 
 #: lib/html_reports.php
 #, php-format
