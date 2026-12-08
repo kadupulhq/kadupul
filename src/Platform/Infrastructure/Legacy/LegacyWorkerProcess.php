@@ -11,6 +11,7 @@ namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
+use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 
 /**
@@ -45,7 +46,7 @@ final readonly class LegacyWorkerProcess implements LegacyWorkerRunner
         if (preg_match('/^legacy-[a-z-]+\.php$/D', $script) !== 1) {
             throw new \InvalidArgumentException('Not a legacy worker: ' . $script);
         }
-        $process = new Process([$this->php, $this->projectDir . '/bin/' . $script], $this->projectDir, null, json_encode($command, JSON_THROW_ON_ERROR), $timeout);
+        $process = new Process([$this->interpreter(), $this->projectDir . '/bin/' . $script], $this->projectDir, null, json_encode($command, JSON_THROW_ON_ERROR), $timeout);
         $pending = '';
         $callback = $progress === null ? null : static function (string $type, string $chunk) use ($progress, $marker, &$pending): void {
             if ($type === Process::ERR) {
@@ -77,5 +78,11 @@ final readonly class LegacyWorkerProcess implements LegacyWorkerRunner
         }
 
         return ['output' => $output, 'errors' => $process->getErrorOutput(), 'ok' => $ok, 'result' => $result];
+    }
+
+    /** PHP_BINARY is empty under Apache's module SAPI, so the interpreter is then looked up like the CLI one. */
+    private function interpreter(): string
+    {
+        return $this->php !== '' ? $this->php : ((new PhpExecutableFinder())->find(false) ?: 'php');
     }
 }
