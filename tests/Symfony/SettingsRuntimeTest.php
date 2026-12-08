@@ -133,6 +133,62 @@ final class SettingsRuntimeTest extends TestCase
         self::assertSame('invalid', $this->runtime()->save($settings, 'fixture', ['fixture_color' => '4'], $this->paths(), self::noTemplates())['status']);
     }
 
+    public function testQueryFileAndRadioChoicesComeFromTheirDeclarations(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-settings-files-' . bin2hex(random_bytes(6));
+        self::assertTrue(mkdir($directory, 0700));
+        foreach (['b.xml', 'a.xml', 'skip.xml'] as $file) {
+            self::assertNotFalse(file_put_contents($directory . '/' . $file, 'x'));
+        }
+        try {
+            $settings = ['fixture' => [
+                'fixture_host' => ['method' => 'drop_sql', 'sql' => 'SELECT id, description AS name FROM host', 'none_value' => 'None'],
+                'fixture_hosts' => ['method' => 'drop_multi', 'sql' => 'SELECT id FROM host WHERE selected = 1', 'array' => ['9' => 'router', '10' => 'switch']],
+                'fixture_file' => ['method' => 'drop_files', 'directory' => $directory, 'exclusions' => ['skip.xml'], 'none_value' => 'None'],
+                'fixture_missing' => ['method' => 'drop_files', 'directory' => $directory . '/absent'],
+                'fixture_mode' => ['method' => 'radio', 'default' => 'b', 'items' => [
+                    ['radio_value' => 'a', 'radio_caption' => 'Alpha <i>first</i>'], 'not a radio', ['radio_value' => 'b', 'radio_caption' => 'Beta'],
+                ]],
+            ]];
+            $fields = $this->runtime()->page($settings, ['fixture' => 'Fixture'], 'fixture', self::noTemplates())->fields;
+
+            self::assertSame([['value' => '0', 'label' => 'None'], ['value' => '9', 'label' => 'router']], $fields[0]->options);
+            // drop_multi takes its selection from the query, as draw_edit_control() did.
+            self::assertSame(['9'], $fields[1]->value);
+            self::assertSame([['value' => '0', 'label' => 'None'], ['value' => 'a.xml', 'label' => 'a.xml'], ['value' => 'b.xml', 'label' => 'b.xml']], $fields[2]->options);
+            self::assertSame([], $fields[3]->options);
+            self::assertSame('radio', $fields[4]->kind());
+            self::assertSame([['value' => 'a', 'label' => 'Alpha first'], ['value' => 'b', 'label' => 'Beta']], $fields[4]->options);
+            self::assertSame('b', $fields[4]->value);
+
+            $saved = $this->runtime()->save($settings, 'fixture', ['fixture_host' => '9', 'fixture_file' => 'a.xml', 'fixture_mode' => 'a'], $this->paths(), self::noTemplates());
+            self::assertSame('saved', $saved['status']);
+            self::assertSame(['fixture_host' => '9', 'fixture_hosts' => '', 'fixture_file' => 'a.xml', 'fixture_mode' => 'a'], array_column($this->saved[0]->writes, 'value', 'name'));
+            foreach (['fixture_file' => 'skip.xml', 'fixture_mode' => 'c'] as $name => $value) {
+                $refused = $this->runtime()->save($settings, 'fixture', [$name => $value], $this->paths(), self::noTemplates());
+                self::assertSame(['invalid', [$name]], [$refused['status'], $refused['invalid']], $name);
+            }
+            self::assertCount(1, $this->saved);
+        } finally {
+            foreach (['b.xml', 'a.xml', 'skip.xml'] as $file) {
+                unlink($directory . '/' . $file);
+            }
+            rmdir($directory);
+        }
+    }
+
+    public function testDeclarationsThatCannotBeDrawnStopThePage(): void
+    {
+        try {
+            SettingsRuntime::chooseTab([], 'general', null);
+            self::fail('A page without tabs was chosen.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('No settings tabs are defined.', $error->getMessage());
+        }
+        $this->expectExceptionMessage('Invalid settings declaration.');
+        $this->runtime()->page(['fixture' => 'not a declaration list'], ['fixture' => 'Fixture'], 'fixture', self::noTemplates());
+    }
+
     public function testCollectorRulesApplyToThePathAndBoostTabs(): void
     {
         $settings = ['path' => [

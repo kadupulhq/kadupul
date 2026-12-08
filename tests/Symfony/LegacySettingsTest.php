@@ -89,6 +89,27 @@ final class LegacySettingsTest extends TestCase
         self::assertSame('mail', $report->page->tab);
     }
 
+    public function testAMalformedWorkerAnswerIsRefusedInsteadOfRendered(): void
+    {
+        $page = self::page('mail');
+        $page['fields'][0]['secret'] = 'yes';
+        foreach ([
+            'read without a page' => [['status' => 'ok'], fn() => $this->settings()->page(7, null), 'invalid page'],
+            'read with a malformed field' => [['page' => $page], fn() => $this->settings()->page(7, 'mail'), 'invalid page'],
+            'report that is not a list' => [['lines' => ['a' => 'x'], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
+            'report line that is not text' => [['lines' => [1], 'page' => self::page('mail')], fn() => $this->settings()->sendTestEmail(7), 'invalid report'],
+            'report without its page' => [['lines' => ['Checking Configuration...']], fn() => $this->settings()->sendTestEmail(7), 'invalid page'],
+        ] as $case => [$answer, $call, $message]) {
+            $this->answer = $answer;
+            try {
+                $call();
+                self::fail('Accepted: ' . $case);
+            } catch (\RuntimeException $error) {
+                self::assertSame('The settings worker returned an ' . $message . '.', $error->getMessage(), $case);
+            }
+        }
+    }
+
     private function settings(): LegacySettings
     {
         $runner = new class ($this) implements BrowserWorkerRunner {

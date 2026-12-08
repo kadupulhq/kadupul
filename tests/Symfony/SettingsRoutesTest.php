@@ -42,6 +42,7 @@ final class SettingsRoutesTest extends TestCase
     /** @var list<array{int, string, array<string, string|list<string>>}> */
     private array $saves = [];
     private int $mails = 0;
+    private ?\Throwable $mailFailure = null;
     private ?SettingsSaveResult $result = null;
     private ?\Throwable $saveFailure = null;
 
@@ -213,6 +214,37 @@ final class SettingsRoutesTest extends TestCase
         self::assertStringContainsString('<input type="checkbox" id="setting-enable_feature" name="enable_feature" value="on">', $page);
     }
 
+    public function testARefusedSaveRedisplaysGroupBoxesAndMarksTheRadioGroup(): void
+    {
+        $this->result = new SettingsSaveResult('invalid', [['level' => 'error', 'text' => 'Save Failed due to field input errors (Check red fields).']], ['fixture_mode'], false);
+        // Up was stored on; the refused submission cleared it and checked Down.
+        $response = $this->post('/settings/fixture', ['fixture_event_down' => 'on', 'fixture_mode' => 'c', '_token' => 'csrf-token']);
+        $page = (string) $response->getContent();
+
+        self::assertSame(422, $response->getStatusCode());
+        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on">', $page);
+        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_down" name="fixture_event_down" value="on" checked>', $page);
+        // The radio role has no invalid state; the group carries it instead.
+        self::assertStringContainsString('<fieldset role="radiogroup" aria-invalid="true">', $page);
+        self::assertSame(0, preg_match('/type="radio"[^>]*aria-invalid/', $page));
+
+        $this->result = null;
+        $saved = (string) $this->post('/settings/fixture', ['fixture_mode' => 'b', '_token' => 'csrf-token'])->getContent();
+        // After a save the boxes show the stored values the worker read back.
+        self::assertStringContainsString('<input type="checkbox" id="setting-fixture_event_up" name="fixture_event_up" value="on" checked>', $saved);
+        self::assertStringContainsString('<fieldset role="radiogroup">', $saved);
+    }
+
+    public function testAFailedTestEmailIsNotReportedAsSent(): void
+    {
+        $this->mailFailure = new \RuntimeException('worker failed');
+        $response = $this->post('/settings/mail/test-email', ['_token' => 'csrf-token']);
+
+        self::assertSame(502, $response->getStatusCode());
+        self::assertSame('Test email outcome is uncertain. Check the log before retrying.', $response->getContent());
+        self::assertSame(1, $this->mails);
+    }
+
     public function testWorkerFailuresAreNotReportedAsSaved(): void
     {
         $this->saveFailure = new \RuntimeException('worker failed');
@@ -325,6 +357,9 @@ final class SettingsRoutesTest extends TestCase
     public function sendMail(): SettingsTestEmail
     {
         ++$this->mails;
+        if ($this->mailFailure !== null) {
+            throw $this->mailFailure;
+        }
 
         return new SettingsTestEmail(['Checking Configuration...', 'Sending <b>Message</b>'], self::page('mail'));
     }
@@ -346,6 +381,10 @@ final class SettingsRoutesTest extends TestCase
             new SettingsField('fixture_list', 'drop_multi', 'Plugin list', '', ['x'], 'x', [['value' => 'x', 'label' => 'X'], ['value' => 'y', 'label' => 'Y']]),
             new SettingsField('boost_redirect', 'checkbox', 'Boost redirect', '', 'on', '', locked: true),
             new SettingsField('upload_row', 'file', 'Upload', '', 'kept', 'kept'),
+            new SettingsField('fixture_events', 'checkbox_group', 'Events', '', null, '', items: [
+                ['name' => 'fixture_event_up', 'label' => 'Up', 'value' => 'on'], ['name' => 'fixture_event_down', 'label' => 'Down', 'value' => ''],
+            ]),
+            new SettingsField('fixture_mode', 'radio', 'Mode', '', 'a', 'a', [['value' => 'a', 'label' => 'A'], ['value' => 'b', 'label' => 'B']]),
         ], ['title' => 'Kadupul Settings (General)', 'save' => 'Save', 'test_email' => 'Send a Test Email', 'test_email_results' => 'Test Email Results',
             'local_paths' => 'NOTE: local'], false);
     }
