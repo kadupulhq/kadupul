@@ -439,7 +439,13 @@ INSERT INTO graph_templates_graph VALUES(100,'Fixture graph',500,120);");
         $result = cacti_authorize_resource($scenario['user'] ?? 42, $scenario['resource'], $scenario['type']);
         break;
     case 'revoked-account':
-        $db->exec("CREATE TABLE user_auth_cache(user_id INTEGER,token TEXT); INSERT INTO user_auth_cache VALUES(42,'target'),(43,'foreign'); UPDATE user_auth SET reset_perms=5 WHERE id=42");
+        $db->exec("CREATE TABLE user_auth_cache(user_id INTEGER,token TEXT); INSERT INTO user_auth_cache VALUES(42,'target'),(43,'foreign')");
+        if (!empty($scenario['deleted'])) {
+            // The removed account's row and session both held the default epoch 0.
+            $db->exec('DELETE FROM user_auth WHERE id=42');
+        } else {
+            $db->exec('UPDATE user_auth SET reset_perms=5 WHERE id=42');
+        }
         if (!empty($scenario['disabled'])) {
             $db->exec("UPDATE user_auth SET enabled='' WHERE id=42");
         }
