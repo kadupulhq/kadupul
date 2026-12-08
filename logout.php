@@ -115,6 +115,7 @@ if (!$logoutEnded || in_array($logoutAction, ['timeout', 'disabled', 'remote'], 
                 'token' => kadupul_csrf_token(),
                 'label' => __('Logout'),
             ],
+            CACTI_LOCALE,
         ),
     );
 } else {

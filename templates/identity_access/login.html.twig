@@ -23,7 +23,7 @@
 {% block credentials %}
             <div class='loginTitle'><p>{{ instructions }}</p></div>
             <div class='cactiLogin'>
-                <table class='cactiLoginTable'>
+                <table class='cactiLoginTable' role='presentation'>
                     <tr>
                         <td><label for='login_username'>{{ usernameLabel }}</label></td>
                         <td><input type='text' class='ui-state-default ui-corner-all' id='login_username' name='login_username' value='{{ username }}' placeholder='{{ usernameLabel }}'></td>
@@ -46,8 +46,8 @@
 {% block remember %}
                     <tr>
                         <td colspan='2'>
-                            <input style='vertical-align:-3px;' type='checkbox' id='remember_me' name='remember_me'{% if checked %} checked{% endif %}>
-                            <label for='remember_me'>{{ label }}</label>
+                            <label for='remember_me'><input style='vertical-align:-3px;' type='checkbox' id='remember_me' name='remember_me'{% if checked %} checked{% endif %}>
+                            {{ label }}</label>
                         </td>
                     </tr>
 {% endblock %}
