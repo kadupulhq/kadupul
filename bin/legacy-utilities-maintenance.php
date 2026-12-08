@@ -8,10 +8,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// worker-io.php refuses a non-CLI request before anything else runs.
+require_once __DIR__ . '/worker-io.php';
 
 // The System Utilities maintenance actions, moved from utilities.php with
 // their bodies unchanged. Started by LegacyUtilityMaintenance for a POST whose

@@ -10,10 +10,8 @@ declare(strict_types=1);
 
 use Kadupul\Platform\Infrastructure\Legacy\UtilityFragments;
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// worker-io.php refuses a non-CLI request before anything else runs.
+require_once __DIR__ . '/worker-io.php';
 
 // The System Utilities parts that plugins still shape. utilities.php ran
 // these hooks; the menu definition below is its utilities() function, with
