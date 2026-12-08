@@ -52,7 +52,8 @@ final class GraphTemplateEditorGatewayTest extends TestCase
         $command = $this->command($directory);
         self::assertSame([9, 'find', 3, []], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
         $new = $gateway->find(9, 0);
-        self::assertSame([null, '', 0], [$new['template'], $new['revision'], $new['graph_template_graph_id']]);
+        self::assertSame([null, '', 0, ''], [$new['template'], $new['revision'], $new['graph_template_graph_id'], $new['items_revision']]);
+        self::assertSame(self::REVISION, $form['items_revision']);
     }
 
     #[DataProvider('unverifiableForms')]
@@ -84,6 +85,9 @@ final class GraphTemplateEditorGatewayTest extends TestCase
         yield 'item without an id' => ['find_item', 3];
         yield 'input without a name' => ['find_input', 3];
         yield 'new template with a graph row' => ['find_new_row', 0];
+        yield 'items revision missing' => ['find_items_revision', 3];
+        yield 'items revision of another shape' => ['find_items_revision_shape', 3];
+        yield 'items revision of a new template' => ['find_new_items_revision', 0];
     }
 
     public function testATemplateWithoutItsGraphRowIsOpenedSoThatASaveCanCreateIt(): void
@@ -163,6 +167,50 @@ final class GraphTemplateEditorGatewayTest extends TestCase
         [$gateway] = $this->gateway('not_found_blank');
         $this->expectExceptionObject(new GraphTemplateNotFound('Graph template not found.'));
         $gateway->find(9, 3);
+    }
+
+    /** @return iterable<string, array{string, string}> the gateway method of each item action, and the action the worker is sent */
+    public static function itemActions(): iterable
+    {
+        yield 'up' => ['moveItemUp', 'item_move_up'];
+        yield 'down' => ['moveItemDown', 'item_move_down'];
+        yield 'remove' => ['removeItem', 'item_remove'];
+    }
+
+    #[DataProvider('itemActions')]
+    public function testAnItemActionSendsItsItemAndRevisionAndIsAuditedWithBothIds(string $method, string $action): void
+    {
+        [$gateway, $audit, $directory] = $this->gateway('ok');
+        $gateway->$method(9, 3, 11, self::REVISION);
+        $command = $this->command($directory);
+        self::assertSame([9, $action, 3, ['item' => 11, 'revision' => self::REVISION]], [$command['actor'], $command['action'], $command['id'], $command['payload']]);
+        self::assertSame([['graph-template.' . str_replace('_', '-', $action), '3:11', AuditEvent::SUCCEEDED]], array_map(static fn(AuditEvent $event): array => [$event->action, $event->targetId, $event->outcome], $audit->events));
+    }
+
+    #[DataProvider('itemActions')]
+    public function testARefusedItemActionIsAuditedAndNotConfirmed(string $method, string $action): void
+    {
+        foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'not_found' => [GraphTemplateNotFound::class, AuditEvent::FAILED],
+            'invalid' => [GraphTemplateRejected::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED],
+            // An answer for another item, or none, cannot confirm this one.
+            'item_other' => [\RuntimeException::class, AuditEvent::FAILED], 'item_missing' => [\RuntimeException::class, AuditEvent::FAILED], 'nonce' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
+            [$gateway, $audit] = $this->gateway($mode);
+            try {
+                $gateway->$method(9, 3, 11, self::REVISION);
+                self::fail('A refused item action was confirmed: ' . $action . ' ' . $mode);
+            } catch (\Throwable $error) {
+                self::assertInstanceOf($exception, $error, $action . ' ' . $mode);
+            }
+            self::assertSame([$outcome], array_map(static fn(AuditEvent $event): string => $event->outcome, $audit->events), $action . ' ' . $mode);
+        }
+    }
+
+    public function testAnAuditFailureDoesNotChangeAConfirmedItemAction(): void
+    {
+        [$gateway, $audit] = $this->gateway('ok');
+        $audit->failing = true;
+        $gateway->removeItem(9, 3, 11, self::REVISION);
+        self::assertSame([], $audit->events);
     }
 
     public function testAnAuditFailureDoesNotChangeAConfirmedSave(): void
@@ -322,7 +370,9 @@ $rev = str_repeat('c', 64);
 $id = $c['id'];
 $ids = array_keys($c['payload']['revisions'] ?? array_flip($c['payload']['ids'] ?? []));
 $result = ['template' => $id > 0 ? ['id' => $id, 'name' => 'Edge', 'multiple' => false, 'test_source' => true] : null, 'graph_template_graph_id' => $id > 0 ? 4 : 0, 'revision' => $id > 0 ? $rev : '',
-    'graphs' => $id > 0 ? 2 : 0, 'fields' => [['name' => 'height']], 'items' => [['id' => 5]], 'inputs' => [['id' => 1, 'name' => 'Color']]];
+    'graphs' => $id > 0 ? 2 : 0, 'fields' => [['name' => 'height']], 'items' => [['id' => 5]], 'inputs' => [['id' => 1, 'name' => 'Color']],
+    'items_revision' => $id > 0 ? $rev : ''];
+if (in_array($c['action'], ['item_move_up', 'item_move_down', 'item_remove'], true)) { $result = ['item' => $mode === 'item_other' ? $c['payload']['item'] + 1 : ($mode === 'item_missing' ? null : $c['payload']['item'])]; }
 if ($c['action'] === 'save') { $result = ['id' => $mode === 'new' ? 7 : $id, 'graphs' => $mode === 'new' ? 0 : 2]; }
 if ($c['action'] === 'select') { $result = ['templates' => array_map(fn($i) => ['id' => (int) $i, 'name' => 'Template ' . $i, 'graphs' => 3, 'revision' => $rev], $c['payload']['ids'])]; }
 if ($c['action'] === 'delete' || $c['action'] === 'resize') { $result = []; }
@@ -347,6 +397,9 @@ switch ($mode) {
   case 'find_item': $result['items'] = [['sequence' => 1]]; break;
   case 'find_input': $result['inputs'] = [['id' => 1]]; break;
   case 'find_new_row': $result['graph_template_graph_id'] = 4; break;
+  case 'find_items_revision': unset($result['items_revision']); break;
+  case 'find_items_revision_shape': $result['items_revision'] = 'XYZ'; break;
+  case 'find_new_items_revision': $result['items_revision'] = $rev; break;
   case 'row_zero': $result['graph_template_graph_id'] = 0; break;
   case 'save_id': $result['id'] = 0; break;
   case 'save_other_id': $result['id'] = 4; break;

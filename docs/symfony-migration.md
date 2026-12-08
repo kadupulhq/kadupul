@@ -3828,6 +3828,50 @@ Intentional differences from the old list:
 - The sync result lists the repairs of each template; the old page reported the
   last count it had seen for every template.
 
+### Graph template items: move and remove
+
+The items table of the graph template editor moves and removes items through two
+Symfony routes and the graph template worker; `graph_templates_items.php` keeps only
+the item editor (`item_edit` and its save). `POST /templates/graphs/{id}/items/move`
+takes the Move Up or Move Down button of one row (one form beside the editor's own,
+joined to the buttons by the HTML `form` attribute, because a form cannot sit inside
+the editor's form), and `GET|HEAD|POST /templates/graphs/{id}/items/{item}/remove`
+confirms and then removes. Both are CSRF protected; the session, the console realm and
+the Graph Templates realm are checked, and the form, the item id and the revision are
+validated, before any worker starts. A move needs no worker read: the editor's own read
+carries the `items_revision`, the digest of every column of every item of the template.
+
+The worker (`item_move_up`, `item_move_down`, `item_remove`) locks the template row, the
+graphs that use it (shared) and its items, compares the revision, requires the item to
+be one of the template's own, then runs what the old page ran: `get_graph_group()`,
+`get_graph_parent()`, `move_graph_group()`, `move_item_up()`/`move_item_down()` and
+`resequence_graphs_simple()` for a move, and the page's four statements for a removal
+(the item, its copies in the graphs, an input that named it alone, its definitions).
+It reads back that no item was lost and every graph's copy has the sequence of the
+template's item, or that nothing of the removed item remains, before it commits. The
+characterization of the old behavior is in `GraphTemplateWriterDatabaseTest`'s history
+(eight moves at the group, boundary and legend-line cases, and the removal with its
+inputs), and `GraphTemplateEditorWorkerNativeTest` asserts the same sequences and rows
+through the worker. The old `item_moveup`, `item_movedown` and `item_remove` actions now
+answer 409 and write nothing, so the worker is the only writer.
+
+Intentional differences from the old page:
+
+- An item that is not one of the template named is refused (404). The old page removed
+  whatever item it was given: with another template's id it deleted the item and its
+  definitions but removed no input, leaving an input without definitions.
+- The items of the template must be unchanged since the editor was read (409); the old
+  page moved whatever its link named, so a stale page could swap the wrong groups.
+- The buttons are POST with a CSRF token and appear for an item that can move: the first
+  item has no Move Up and the last no Move Down (both did nothing before).
+- The remaining items keep their sequence after a removal, as before; no gap is closed.
+
+Not verified here: a concurrent graph created while a move runs. The shared lock on the
+template's graphs is the control; no test starts two workers at once.
+
+Rollback: revert restores the old page's moves and removal; rows written by either path
+stay valid. The old actions and the worker do not both write at any commit.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,

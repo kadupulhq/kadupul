@@ -30,7 +30,7 @@ interface GraphTemplateEditorGateway
      * fields are the legacy definitions, with the template's values.
      *
      * @param int $id the template, or 0 for a new one
-     * @return array<mixed> `template` (null for a new one), `graph_template_graph_id`, `revision`, `graphs`, `fields`, `items` and `inputs`
+     * @return array<mixed> `template` (null for a new one), `graph_template_graph_id`, `revision`, `graphs`, `fields`, `items`, `inputs` and `items_revision`
      * @throws \Kadupul\Graphing\Domain\GraphTemplateNotFound
      */
     public function find(int $actorId, int $id): array;
@@ -91,4 +91,31 @@ interface GraphTemplateEditorGateway
      * @throws \Kadupul\Graphing\Domain\GraphTemplateNotFound
      */
     public function sync(int $actorId, GraphTemplateSelection $selection, bool $quick): array;
+
+    /**
+     * Moves an item of the template one place up, with the legend lines that follow it when it starts a group, as the old
+     * page did, and carries the sequence to the graphs that use the template. An item that cannot move stays where it is.
+     *
+     * @param string $revision the `items_revision` the editor was built from
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateNotFound when the template or the item no longer exists, or the item is not one of the template
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateConflict when the items of the template changed since the editor was built
+     */
+    public function moveItemUp(int $actorId, int $templateId, int $itemId, string $revision): void;
+
+    /**
+     * Moves an item of the template one place down; see moveItemUp().
+     *
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateNotFound
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateConflict
+     */
+    public function moveItemDown(int $actorId, int $templateId, int $itemId, string $revision): void;
+
+    /**
+     * Removes an item of the template, its copies in the graphs that use it, the graph item inputs that name it alone
+     * and its input definitions. The remaining items keep their sequence.
+     *
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateNotFound
+     * @throws \Kadupul\Graphing\Domain\GraphTemplateConflict
+     */
+    public function removeItem(int $actorId, int $templateId, int $itemId, string $revision): void;
 }

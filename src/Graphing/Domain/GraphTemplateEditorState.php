@@ -22,6 +22,7 @@ final readonly class GraphTemplateEditorState
      * @param list<GraphParameterField> $fields
      * @param list<array{id: int, type: string, consolidation: string, data_source: ?string, text_format: string, hard_return: bool, color: ?string}> $items
      * @param list<array{id: int, name: string}> $inputs
+     * @param string $itemsRevision the revision of the template's items that a move or removal must carry; empty for a new template
      */
     public function __construct(
         public ?array $template,
@@ -31,6 +32,7 @@ final readonly class GraphTemplateEditorState
         public array $fields,
         public array $items,
         public array $inputs,
+        public string $itemsRevision,
     ) {}
 
     /**
@@ -41,7 +43,7 @@ final readonly class GraphTemplateEditorState
     {
         $template = $data['template'] ?? null;
         if (!is_int($data['graph_template_graph_id'] ?? null) || !is_string($data['revision'] ?? null) || !is_int($data['graphs'] ?? null)
-            || !is_array($data['fields'] ?? null) || !is_array($data['items'] ?? null) || !is_array($data['inputs'] ?? null)
+            || !is_array($data['fields'] ?? null) || !is_array($data['items'] ?? null) || !is_array($data['inputs'] ?? null) || !is_string($data['items_revision'] ?? null)
             || ($template !== null && (!is_array($template) || !is_int($template['id'] ?? null) || !is_string($template['name'] ?? null)
                 || !is_bool($template['multiple'] ?? null) || !is_bool($template['test_source'] ?? null)))) {
             throw self::malformed();
@@ -56,6 +58,7 @@ final readonly class GraphTemplateEditorState
             array_map(self::item(...), array_values($data['items'])),
             array_map(static fn(mixed $input): array => is_array($input) && is_int($input['id'] ?? null) && is_string($input['name'] ?? null)
                 ? ['id' => $input['id'], 'name' => $input['name']] : throw self::malformed(), array_values($data['inputs'])),
+            $data['items_revision'],
         );
     }
 

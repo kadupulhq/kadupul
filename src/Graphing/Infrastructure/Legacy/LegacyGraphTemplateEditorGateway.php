@@ -147,6 +147,43 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
         return $templates;
     }
 
+    #[\Override]
+    public function moveItemUp(int $actorId, int $templateId, int $itemId, string $revision): void
+    {
+        $this->changeItem($actorId, 'item_move_up', $templateId, $itemId, $revision);
+    }
+
+    #[\Override]
+    public function moveItemDown(int $actorId, int $templateId, int $itemId, string $revision): void
+    {
+        $this->changeItem($actorId, 'item_move_down', $templateId, $itemId, $revision);
+    }
+
+    #[\Override]
+    public function removeItem(int $actorId, int $templateId, int $itemId, string $revision): void
+    {
+        $this->changeItem($actorId, 'item_remove', $templateId, $itemId, $revision);
+    }
+
+    /** Runs a move or removal of one item and audits it, whatever the outcome. */
+    private function changeItem(int $actorId, string $action, int $templateId, int $itemId, string $revision): void
+    {
+        $nonce = bin2hex(random_bytes(16));
+        $outcome = [AuditEvent::ALLOWED, AuditEvent::FAILED];
+        try {
+            $result = $this->run($actorId, $action, $templateId, ['item' => $itemId, 'revision' => $revision], $nonce, self::LONG_TIMEOUT);
+            if (($result['item'] ?? null) !== $itemId) {
+                throw new \RuntimeException('Item outcome is unknown. Reload before retrying.');
+            }
+            $outcome[1] = AuditEvent::SUCCEEDED;
+        } catch (GraphTemplateAccessDenied $error) {
+            $outcome = [AuditEvent::DENIED, AuditEvent::DENIED];
+            throw $error;
+        } finally {
+            $this->record($nonce, $actorId, 'graph-template.' . str_replace('_', '-', $action), $templateId . ':' . $itemId, ...$outcome);
+        }
+    }
+
     /**
      * Runs a change of a selection and audits it for every template in it, whatever the outcome.
      *
@@ -184,6 +221,7 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
         $templateMatches = $id === 0 ? $template === null : is_array($template) && ($template['id'] ?? null) === $id && is_string($template['name'] ?? null)
             && is_bool($template['multiple'] ?? null) && is_bool($template['test_source'] ?? null);
         $rowId = $result['graph_template_graph_id'] ?? null;
+        $itemsRevision = $result['items_revision'] ?? null;
         // Each entry is what the page parses: a field has a name, an item and an input an id, and an input a name.
         foreach (['fields' => 'name', 'items' => 'id', 'inputs' => 'id'] as $list => $key) {
             if (!is_array($result[$list] ?? null) || !array_is_list($result[$list])) {
@@ -197,7 +235,8 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
         }
 
         return $templateMatches && is_int($rowId) && $rowId >= 0 && ($id > 0 || $rowId === 0) && is_string($revision) && preg_match($id > 0 ? '/\A[a-f0-9]{64}\z/D' : '/\A\z/D', $revision) === 1
-            && is_int($result['graphs'] ?? null) && $result['graphs'] >= 0 && $result['fields'] !== [];
+            && is_int($result['graphs'] ?? null) && $result['graphs'] >= 0 && $result['fields'] !== []
+            && is_string($itemsRevision) && preg_match($id > 0 ? '/\A[a-f0-9]{64}\z/D' : '/\A\z/D', $itemsRevision) === 1;
     }
 
     private function record(string $nonce, int $actorId, string $action, string $target, string $decision, string $outcome): void

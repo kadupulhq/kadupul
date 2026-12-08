@@ -100,12 +100,15 @@ final readonly class GraphTemplateEditController
             }
         }
         // Read without InputBag::get(), which throws on arrays.
-        $saved = $request->query->all()['saved'] ?? null;
+        $query = $request->query->all();
+        $saved = $query['saved'] ?? null;
+        $notice = $query['item'] ?? null;
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_template_edit.html.twig', [
             'state' => $state,
             'form' => $form->createView(),
             'saved' => $saved === '1',
+            'item_notice' => in_array($notice, ['moved', 'removed'], true) ? $notice : null,
         ]), $status, self::HEADERS);
     }
 

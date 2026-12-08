@@ -30,7 +30,7 @@ final class GraphTemplateEditorStateTest extends TestCase
         self::assertSame(['', false, false, '0', ''], [$data['name'], $data['multiple'], $data['test_source'], $data['graph_template_graph_id'], $data['revision']]);
         self::assertSame(['override' => false, 'value' => '150'], $data['parameters']['height']);
         self::assertSame(['override' => false, 'value' => true], $data['parameters']['slope_mode']);
-        self::assertSame([[], [], 0], [$state->items, $state->inputs, $state->graphs]);
+        self::assertSame([[], [], 0, ''], [$state->items, $state->inputs, $state->graphs, $state->itemsRevision]);
     }
 
     public function testAnExistingTemplateIsShownAsStored(): void
@@ -42,6 +42,7 @@ final class GraphTemplateEditorStateTest extends TestCase
         self::assertSame(['override' => false, 'value' => '600'], $data['parameters']['width']);
         self::assertSame(['Edge <t>', true], [$data['parameters']['title']['value'], $data['parameters']['auto_scale_opts']['override']]);
         self::assertSame([2, 2, 1], [count($state->items), $state->graphs, count($state->inputs)]);
+        self::assertSame(GraphTemplateSnapshot::ITEMS_REVISION, $state->itemsRevision);
         self::assertSame(['id' => 3, 'name' => 'Edge <i>', 'multiple' => true, 'test_source' => false], $state->template);
         self::assertSame(['id' => 7, 'name' => 'Input <one>'], $state->inputs[0]);
         self::assertSame(['Traffic <b> (traffic_in)', '00FF00', true, false], [$state->items[1]['data_source'], $state->items[1]['color'], $state->items[1]['hard_return'], $state->items[0]['hard_return']]);
@@ -56,6 +57,8 @@ final class GraphTemplateEditorStateTest extends TestCase
     {
         yield 'no revision' => [static fn(array $s): array => array_diff_key($s, ['revision' => 1])];
         yield 'revision not text' => [static fn(array $s): array => ['revision' => 5] + $s];
+        yield 'no items revision' => [static fn(array $s): array => array_diff_key($s, ['items_revision' => 1])];
+        yield 'items revision not text' => [static fn(array $s): array => ['items_revision' => 5] + $s];
         yield 'no row id' => [static fn(array $s): array => array_diff_key($s, ['graph_template_graph_id' => 1])];
         yield 'graphs not a number' => [static fn(array $s): array => ['graphs' => '2'] + $s];
         yield 'template not a list' => [static fn(array $s): array => ['template' => 'x'] + $s];

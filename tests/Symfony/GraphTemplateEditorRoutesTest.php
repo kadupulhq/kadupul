@@ -155,6 +155,40 @@ final class GraphTemplateEditorRoutesTest extends TestCase
         self::assertSame('', (string) $this->kernel->handle(Request::create('/templates/graphs/3/edit', 'HEAD'))->getContent());
     }
 
+    public function testTheItemsTableOffersMovesAndRemovalThroughAFormOutsideTheEditor(): void
+    {
+        $page = (string) $this->get('/templates/graphs/3/edit')->getContent();
+        // The buttons sit in the table, which is inside the editor's form, so they belong to a form of their own by its id.
+        foreach (['<form id="graph-template-item-move" method="post" action="/templates/graphs/3/items/move">',
+            'name="graph_template_item_move[revision]" value="' . GraphTemplateSnapshot::ITEMS_REVISION . '"', 'name="graph_template_item_move[_token]"',
+            'form="graph-template-item-move" name="graph_template_item_move[moveDown]" value="11" aria-label="Move Item # 1 down"',
+            'form="graph-template-item-move" name="graph_template_item_move[moveUp]" value="12" aria-label="Move Item # 2 up"',
+            'href="/templates/graphs/3/items/11/remove" aria-label="Remove Item # 1"', 'href="/templates/graphs/3/items/12/remove" aria-label="Remove Item # 2"'] as $text) {
+            self::assertStringContainsString($text, $page, $text);
+        }
+        // The first item cannot move up and the last cannot move down: the old page did nothing for either.
+        foreach (['moveUp]" value="11"', 'moveDown]" value="12"'] as $absent) {
+            self::assertStringNotContainsString($absent, $page, $absent);
+        }
+        // The move form is not nested in the editor's own form, which would make browsers drop it.
+        self::assertSame(2, substr_count($page, '<form '));
+        self::assertLessThan(strpos($page, '<form id="graph-template-item-move"'), strrpos(substr($page, 0, (int) strpos($page, '<form id="graph-template-item-move"')), '</form>'));
+        // A template without items has nothing to move, and a new template has no items at all.
+        $this->tweak = static fn(array $snapshot): array => ['items' => []] + $snapshot;
+        self::assertStringNotContainsString('graph-template-item-move', (string) $this->get('/templates/graphs/3/edit')->getContent());
+        $this->tweak = null;
+        self::assertStringNotContainsString('graph-template-item-move', (string) $this->get('/templates/graphs/new')->getContent());
+    }
+
+    public function testTheOutcomeOfAMoveOrRemovalIsShownOnceAndOnlyForTheKnownOnes(): void
+    {
+        self::assertStringContainsString('<output>Graph Template item moved.</output>', (string) $this->get('/templates/graphs/3/edit?item=moved')->getContent());
+        self::assertStringContainsString('<output>Graph Template item removed.</output>', (string) $this->get('/templates/graphs/3/edit?item=removed')->getContent());
+        foreach (['/templates/graphs/3/edit?item=gone', '/templates/graphs/3/edit?item[]=moved', '/templates/graphs/3/edit'] as $uri) {
+            self::assertStringNotContainsString('<output>', (string) $this->get($uri)->getContent(), $uri);
+        }
+    }
+
     public function testAValueTheInstallationNoLongerOffersStaysSelectable(): void
     {
         // A stored template can hold a choice that the installation no longer lists; the worker accepts it back.

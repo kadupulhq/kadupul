@@ -87,6 +87,21 @@ final class GraphTemplateEditingTest extends TestCase
 
                 return [];
             }
+
+            public function moveItemUp(int $actorId, int $templateId, int $itemId, string $revision): void
+            {
+                $this->calls[] = "up $actorId $templateId $itemId $revision";
+            }
+
+            public function moveItemDown(int $actorId, int $templateId, int $itemId, string $revision): void
+            {
+                $this->calls[] = "down $actorId $templateId $itemId $revision";
+            }
+
+            public function removeItem(int $actorId, int $templateId, int $itemId, string $revision): void
+            {
+                $this->calls[] = "remove $actorId $templateId $itemId $revision";
+            }
         };
         $use(new GraphTemplateEditing($access, $gateway));
 
@@ -104,6 +119,9 @@ final class GraphTemplateEditingTest extends TestCase
         yield 'duplicate' => [static fn(GraphTemplateEditing $editing): mixed => $editing->duplicate($selection(), 'F'), 'duplicate 9 F'];
         yield 'resize' => [static fn(GraphTemplateEditing $editing): mixed => $editing->resize($selection(), new GraphTemplateResize(640, 200, 1)), 'resize 9 640'];
         yield 'quick sync' => [static fn(GraphTemplateEditing $editing): mixed => $editing->sync($selection(), true), 'sync 9 quick'];
+        yield 'move an item up' => [static fn(GraphTemplateEditing $editing): mixed => $editing->moveItemUp(3, 11, 'rev'), 'up 9 3 11 rev'];
+        yield 'move an item down' => [static fn(GraphTemplateEditing $editing): mixed => $editing->moveItemDown(3, 11, 'rev'), 'down 9 3 11 rev'];
+        yield 'remove an item' => [static fn(GraphTemplateEditing $editing): mixed => $editing->removeItem(3, 11, 'rev'), 'remove 9 3 11 rev'];
         yield 'full sync' => [static fn(GraphTemplateEditing $editing): mixed => $editing->sync($selection(), false), 'sync 9 full'];
     }
 

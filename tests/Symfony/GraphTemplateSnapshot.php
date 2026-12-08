@@ -12,6 +12,9 @@ namespace Kadupul\Tests;
 /** Answers with the shape of GraphTemplateEditorGateway::find(), and the form that edits it. */
 final class GraphTemplateSnapshot
 {
+    /** The revision of the items of template 3, as the editor reads it. */
+    public const string ITEMS_REVISION = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+
     /**
      * A few fields of each method; template 3 is the existing one, 0 a new one.
      *
@@ -37,7 +40,8 @@ final class GraphTemplateSnapshot
         $result = ['template' => $existing ? ['id' => 3, 'name' => 'Edge <i>', 'multiple' => true, 'test_source' => false] : null,
             'graph_template_graph_id' => $existing ? 31 : 0, 'revision' => $existing ? $revision : '', 'graphs' => $existing ? 2 : 0,
             'fields' => $malformed ? [['name' => 'height']] : $fields,
-            'items' => $existing ? [$item(11), $item(12)] : [], 'inputs' => $existing ? [['id' => 7, 'name' => 'Input <one>']] : []];
+            'items' => $existing ? [$item(11), $item(12)] : [], 'inputs' => $existing ? [['id' => 7, 'name' => 'Input <one>']] : [],
+            'items_revision' => $existing ? self::ITEMS_REVISION : ''];
 
         return $tweak === null ? $result : $tweak($result);
     }

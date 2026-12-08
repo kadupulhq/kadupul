@@ -66,4 +66,19 @@ final readonly class GraphTemplateEditing
     {
         return $this->gateway->sync($this->access->authorize()->id, $selection, $quick);
     }
+
+    public function moveItemUp(int $templateId, int $itemId, string $revision): void
+    {
+        $this->gateway->moveItemUp($this->access->authorize()->id, $templateId, $itemId, $revision);
+    }
+
+    public function moveItemDown(int $templateId, int $itemId, string $revision): void
+    {
+        $this->gateway->moveItemDown($this->access->authorize()->id, $templateId, $itemId, $revision);
+    }
+
+    public function removeItem(int $templateId, int $itemId, string $revision): void
+    {
+        $this->gateway->removeItem($this->access->authorize()->id, $templateId, $itemId, $revision);
+    }
 }
