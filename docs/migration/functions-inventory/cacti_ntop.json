@@ -3,8 +3,8 @@
     "name": "cacti_ntop",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8027,
-        "end_line": 8040,
+        "start_line": 8028,
+        "end_line": 8041,
         "line_count": 14,
         "signature": {
             "parameters": [

@@ -3,8 +3,8 @@
     "name": "cacti_version_compare",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7398,
-        "end_line": 7438,
+        "start_line": 7399,
+        "end_line": 7439,
         "line_count": 41,
         "signature": {
             "parameters": [

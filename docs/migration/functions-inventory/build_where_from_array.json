@@ -3,8 +3,8 @@
     "name": "build_where_from_array",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4009,
-        "end_line": 4032,
+        "start_line": 4010,
+        "end_line": 4033,
         "line_count": 24,
         "signature": {
             "parameters": [

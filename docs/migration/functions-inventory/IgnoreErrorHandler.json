@@ -3,8 +3,8 @@
     "name": "IgnoreErrorHandler",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6669,
-        "end_line": 6708,
+        "start_line": 6670,
+        "end_line": 6709,
         "line_count": 40,
         "signature": {
             "parameters": [

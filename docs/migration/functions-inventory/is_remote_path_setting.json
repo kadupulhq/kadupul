@@ -3,8 +3,8 @@
     "name": "is_remote_path_setting",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 635,
-        "end_line": 644,
+        "start_line": 636,
+        "end_line": 645,
         "line_count": 10,
         "signature": {
             "parameters": [

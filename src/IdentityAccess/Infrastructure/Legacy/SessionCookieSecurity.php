@@ -34,6 +34,7 @@ final class SessionCookieSecurity
     {
         $https = $server['HTTPS'] ?? '';
 
-        return self::isSecure(!empty($https) && $https !== 'off');
+        // The cast matches the legacy !empty() test for a value that is set: "", "0" and null are not HTTPS.
+        return self::isSecure((bool) $https && $https !== 'off');
     }
 }

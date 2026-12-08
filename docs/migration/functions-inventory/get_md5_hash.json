@@ -3,8 +3,8 @@
     "name": "get_md5_hash",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7570,
-        "end_line": 7592,
+        "start_line": 7571,
+        "end_line": 7593,
         "line_count": 23,
         "signature": {
             "parameters": [

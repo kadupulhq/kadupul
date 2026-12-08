@@ -3,8 +3,8 @@
     "name": "get_validated_theme",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7745,
-        "end_line": 7756,
+        "start_line": 7746,
+        "end_line": 7757,
         "line_count": 12,
         "signature": {
             "parameters": [

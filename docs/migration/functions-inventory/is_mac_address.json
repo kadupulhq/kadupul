@@ -3,8 +3,8 @@
     "name": "is_mac_address",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2231,
-        "end_line": 2242,
+        "start_line": 2232,
+        "end_line": 2243,
         "line_count": 12,
         "signature": {
             "parameters": [

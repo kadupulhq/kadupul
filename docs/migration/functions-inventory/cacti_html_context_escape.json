@@ -3,8 +3,8 @@
     "name": "cacti_html_context_escape",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9126,
-        "end_line": 9170,
+        "start_line": 9111,
+        "end_line": 9155,
         "line_count": 45,
         "signature": {
             "parameters": [

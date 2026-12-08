@@ -3,9 +3,9 @@
     "name": "cacti_cookie_logout",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8456,
-        "end_line": 8490,
-        "line_count": 35,
+        "start_line": 8453,
+        "end_line": 8483,
+        "line_count": 31,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
         "fan_out": {"core": 5, "core_outside_functions_php": 4, "tests": 7, "plugins": 0},

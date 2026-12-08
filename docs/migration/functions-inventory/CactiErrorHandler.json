@@ -3,8 +3,8 @@
     "name": "CactiErrorHandler",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6710,
-        "end_line": 6783,
+        "start_line": 6711,
+        "end_line": 6784,
         "line_count": 74,
         "signature": {
             "parameters": [

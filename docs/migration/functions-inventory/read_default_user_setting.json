@@ -3,8 +3,8 @@
     "name": "read_default_user_setting",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 520,
-        "end_line": 535,
+        "start_line": 521,
+        "end_line": 536,
         "line_count": 16,
         "signature": {
             "parameters": [

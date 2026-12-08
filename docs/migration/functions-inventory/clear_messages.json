@@ -3,8 +3,8 @@
     "name": "clear_messages",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1411,
-        "end_line": 1430,
+        "start_line": 1412,
+        "end_line": 1431,
         "line_count": 20,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,

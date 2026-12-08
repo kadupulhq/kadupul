@@ -3,8 +3,8 @@
     "name": "raise_message",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1286,
-        "end_line": 1331,
+        "start_line": 1287,
+        "end_line": 1332,
         "line_count": 46,
         "signature": {
             "parameters": [

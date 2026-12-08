@@ -3,8 +3,8 @@
     "name": "padleft",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6649,
-        "end_line": 6658,
+        "start_line": 6650,
+        "end_line": 6659,
         "line_count": 10,
         "signature": {
             "parameters": [

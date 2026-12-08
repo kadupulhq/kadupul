@@ -3,8 +3,8 @@
     "name": "move_item_up",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4176,
-        "end_line": 4207,
+        "start_line": 4177,
+        "end_line": 4208,
         "line_count": 32,
         "signature": {
             "parameters": [

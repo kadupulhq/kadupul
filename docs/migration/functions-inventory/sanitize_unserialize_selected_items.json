@@ -3,8 +3,8 @@
     "name": "sanitize_unserialize_selected_items",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5315,
-        "end_line": 5343,
+        "start_line": 5316,
+        "end_line": 5344,
         "line_count": 29,
         "signature": {
             "parameters": [

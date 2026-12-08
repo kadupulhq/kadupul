@@ -3,8 +3,8 @@
     "name": "cacti_count",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8295,
-        "end_line": 8298,
+        "start_line": 8296,
+        "end_line": 8299,
         "line_count": 4,
         "signature": {
             "parameters": [

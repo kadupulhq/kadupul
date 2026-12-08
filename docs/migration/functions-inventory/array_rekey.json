@@ -3,8 +3,8 @@
     "name": "array_rekey",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1481,
-        "end_line": 1500,
+        "start_line": 1482,
+        "end_line": 1501,
         "line_count": 20,
         "signature": {
             "parameters": [

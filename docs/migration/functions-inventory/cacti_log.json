@@ -3,8 +3,8 @@
     "name": "cacti_log",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1573,
-        "end_line": 1710,
+        "start_line": 1574,
+        "end_line": 1711,
         "line_count": 138,
         "signature": {
             "parameters": [

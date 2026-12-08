@@ -3,8 +3,8 @@
     "name": "cacti_validate_theme",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9048,
-        "end_line": 9097,
+        "start_line": 9033,
+        "end_line": 9082,
         "line_count": 50,
         "signature": {
             "parameters": [

@@ -3,8 +3,8 @@
     "name": "get_cacti_cli_version",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 7388,
-        "end_line": 7393,
+        "start_line": 7389,
+        "end_line": 7394,
         "line_count": 6,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,
