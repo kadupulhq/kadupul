@@ -23,12 +23,17 @@ if (!function_exists(__NAMESPACE__ . '\cacti_debug_file_append')) {
 }
 
 beforeEach(function () {
+    $this->savedConfig = $GLOBALS['config'] ?? null;
     $this->root = sys_get_temp_dir() . '/debug-file-' . bin2hex(random_bytes(8));
     mkdir($this->root . '/log', 0700, true);
 });
 
 afterEach(function () {
-    unset($GLOBALS['config']);
+    if ($this->savedConfig === null) {
+        unset($GLOBALS['config']);
+    } else {
+        $GLOBALS['config'] = $this->savedConfig;
+    }
     // Plain globs: GLOB_BRACE is not available on every libc (musl).
     foreach (array($this->root . '/log', $this->root . '/custom') as $directory) {
         foreach (array_merge(glob($directory . '/*') ?: array(), glob($directory . '/.*') ?: array()) as $path) {
