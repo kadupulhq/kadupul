@@ -18,6 +18,8 @@ final readonly class GraphTemplateResize
     public const int SIZE_MAX = 8388607;
     /** graph_templates_graph.image_format_id is a tinyint unsigned. */
     public const int FORMAT_MAX = 255;
+    /** The image formats the installation offers ($image_types of include/global_arrays.php); the worker checks the choice against the live list. */
+    public const array IMAGE_FORMATS = [1 => 'PNG', 3 => 'SVG'];
 
     /** @throws GraphTemplateRejected when a value is outside what the columns hold */
     public function __construct(public int $width, public int $height, public int $imageFormat)
@@ -30,6 +32,26 @@ final readonly class GraphTemplateResize
         if ($imageFormat < 0 || $imageFormat > self::FORMAT_MAX) {
             throw new GraphTemplateRejected('Choose one of the offered values.', [], 'image_format_id');
         }
+    }
+
+    /**
+     * The values of the Change Settings form, which posts text.
+     *
+     * @throws GraphTemplateRejected naming the field whose value is not a whole number or is outside its column
+     */
+    public static function fromForm(string $width, string $height, string $imageFormat): self
+    {
+        $numbers = [];
+        foreach (['graph_width' => $width, 'graph_height' => $height, 'image_format_id' => $imageFormat] as $field => $value) {
+            if (preg_match('/\A(?:0|[1-9][0-9]{0,9})\z/D', $value) !== 1) {
+                throw $field === 'image_format_id'
+                    ? new GraphTemplateRejected('Choose one of the offered values.', [], $field)
+                    : new GraphTemplateRejected('Enter a whole number from %min% to %max%.', ['%min%' => '1', '%max%' => (string) self::SIZE_MAX], $field);
+            }
+            $numbers[] = (int) $value;
+        }
+
+        return new self(...$numbers);
     }
 
     /** @param array<mixed> $data */

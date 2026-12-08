@@ -162,6 +162,21 @@ final class GraphTemplateEditTest extends TestCase
         }
     }
 
+    public function testTheChangeSettingsFormPostsTextThatIsReadAsWholeNumbersOrRefusedOnItsField(): void
+    {
+        self::assertSame(['width' => 800, 'height' => 250, 'image_format' => 1], GraphTemplateResize::fromForm('800', '250', '1')->toArray());
+        self::assertSame(0, GraphTemplateResize::fromForm('1', '1', '0')->imageFormat);
+        foreach ([['', '1', '1', 'graph_width'], ['1', '1.5', '1', 'graph_height'], ['1', '1', '1e1', 'image_format_id'], ['01', '1', '1', 'graph_width'], ['1', '-1', '1', 'graph_height'], ['99999999999', '1', '1', 'graph_width'],
+            ['0', '1', '1', 'graph_width'], ['8388608', '1', '1', 'graph_width'], ['1', '1', '256', 'image_format_id'], ['1', '1', ' 1', 'image_format_id']] as [$width, $height, $format, $field]) {
+            try {
+                GraphTemplateResize::fromForm($width, $height, $format);
+                self::fail('A value that is not a whole number in range was accepted.');
+            } catch (GraphTemplateRejected $error) {
+                self::assertSame($field, $error->field, $width . '/' . $height . '/' . $format);
+            }
+        }
+    }
+
     public function testAResizeHoldsASizeAndFormatTheColumnsStore(): void
     {
         $resize = GraphTemplateResize::fromArray(['width' => 640, 'height' => 200, 'image_format' => 3]);

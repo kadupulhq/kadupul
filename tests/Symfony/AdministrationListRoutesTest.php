@@ -24,6 +24,7 @@ use Kadupul\Navigation\Contract\AdministrationCatalog;
 use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -132,11 +133,10 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
-            // The device templates' usage switch is a checkbox of the filter form.
-            // The usage switch is a checkbox of the filter form on the two template lists that have one.
-            self::assertSame(($native ? 10 : 0) + (in_array($screen, [ListScreen::DeviceTemplates, ListScreen::AggregateTemplates], true) ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
+            // The usage switch is a checkbox of the filter form on the three template lists that have one.
+            self::assertSame(($native ? 10 : 0) + (in_array($screen, [ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::GraphTemplates], true) ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
             self::assertStringContainsString('filter=Router', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
             self::assertSame(0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
@@ -162,12 +162,16 @@ final class AdministrationListRoutesTest extends TestCase
                 continue;
             }
             if ($screen === ListScreen::GraphTemplates) {
-                // The editor is a Symfony route; the bulk actions and advanced filters still open graph_templates.php until they move.
+                // The editor and every bulk action are Symfony routes; graph_templates.php is not linked.
                 self::assertContains('/templates/graphs/new', $links);
                 self::assertContains('/templates/graphs/7/edit', $links);
-                self::assertNotContains('/monitor/graph_templates.php?' . http_build_query($screen->editQuery()), $links);
-                self::assertNotContains('/monitor/graph_templates.php?' . http_build_query($screen->editQuery(7)), $links);
-                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+                self::assertStringNotContainsString('graph_templates.php', $html);
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                foreach (['delete', 'duplicate', 'resize', 'sync', 'quick-sync'] as $operation) {
+                    self::assertStringContainsString('/templates/graphs/actions/' . $operation, $html, $operation);
+                }
+                self::assertStringContainsString('Select up to 100 rows at a time.', $html);
+                self::assertStringNotContainsString('Changes use the existing administration forms.', $html);
                 continue;
             }
             if ($screen === ListScreen::AggregateTemplates) {
@@ -350,11 +354,12 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(1, $this->defaultHasReads);
     }
 
-    public function testAggregateTemplatesKeepTheHasGraphsSwitchAndRememberIt(): void
+    #[DataProvider('hasGraphsScreens')]
+    public function testTemplateListsKeepTheHasGraphsSwitchAndRememberIt(ListScreen $screen, string $path): void
     {
-        $checked = function (string $query): int {
+        $checked = function (string $query) use ($screen): int {
             $dom = new \DOMDocument();
-            @$dom->loadHTML((string) $this->get(ListScreen::AggregateTemplates, $query)->getContent());
+            @$dom->loadHTML((string) $this->get($screen, $query)->getContent());
 
             return (new \DOMXPath($dom))->query('//input[@id="has_graphs"][@type="checkbox"][@checked]')->length;
         };
@@ -364,22 +369,29 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(1, $checked(''));
         self::assertSame(['has_graphs' => 'true'], $this->lastFilters?->extra);
         $dom = new \DOMDocument();
-        @$dom->loadHTML((string) $this->get(ListScreen::AggregateTemplates, '?has_graphs=false')->getContent());
+        @$dom->loadHTML((string) $this->get($screen, '?has_graphs=false')->getContent());
         $xpath = new \DOMXPath($dom);
         self::assertSame(1, $xpath->query('//form[@class="filterTable"]//input[@type="hidden"][@name="has_graphs"][@value="false"]')->length);
         self::assertSame('Has Graphs', trim($xpath->query('//label[@for="has_graphs"]')->item(0)?->textContent ?? ''));
-        self::assertSame('/templates/aggregates?clear=1', $xpath->query('//form[@class="filterTable"]/a')->item(0)?->getAttribute('href'));
+        self::assertSame($path . '?clear=1', $xpath->query('//form[@class="filterTable"]/a')->item(0)?->getAttribute('href'));
         // Paging and sorting keep it, and it is remembered per user like the device template filters.
         self::assertStringContainsString('has_graphs=false', (string) $xpath->query('//th/a')->item(0)?->getAttribute('href'));
-        self::assertSame([['aggregate-templates', ['filter' => '', 'rows' => '-1', 'page' => '1', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'has_graphs' => 'false']]], $this->preferenceSaves);
+        self::assertSame([[$screen->value, ['filter' => '', 'rows' => '-1', 'page' => '1', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'has_graphs' => 'false']]], $this->preferenceSaves);
         $this->defaultHas = false;
-        $this->get(ListScreen::AggregateTemplates);
+        $this->get($screen);
         self::assertSame('false', $this->lastFilters?->extra['has_graphs']);
         foreach (['has_graphs=1', 'has_graphs=TRUE', 'has_graphs[]=true', 'has_hosts=true'] as $query) {
-            self::assertSame(400, $this->get(ListScreen::AggregateTemplates, '?' . $query)->getStatusCode(), $query);
+            self::assertSame(400, $this->get($screen, '?' . $query)->getStatusCode(), $query);
         }
-        // The device template list and the aggregate list remember separately.
+        // The lists remember separately.
         self::assertArrayNotHasKey('device-templates', $this->remembered);
+    }
+
+    /** @return iterable<string, array{ListScreen, string}> */
+    public static function hasGraphsScreens(): iterable
+    {
+        yield 'aggregate templates' => [ListScreen::AggregateTemplates, '/templates/aggregates'];
+        yield 'graph templates' => [ListScreen::GraphTemplates, '/templates/graphs'];
     }
 
     public function testAVisitWithoutParametersRestoresTheRememberedDeviceTemplateFilters(): void
@@ -518,7 +530,8 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertStringContainsString('action="/monitor/app.php/templates/devices"', $html);
     }
 
-    public function testTheAggregateHasGraphsSwitchRendersBelowASubdirectoryInFrench(): void
+    #[DataProvider('hasGraphsScreens')]
+    public function testTheHasGraphsSwitchRendersBelowASubdirectoryInFrench(ListScreen $screen, string $path): void
     {
         $container = $this->kernel->getContainer()->get('test.service_container');
         $preference = $this->createStub(LocalePreference::class);
@@ -529,13 +542,13 @@ final class AdministrationListRoutesTest extends TestCase
         $database = $this->createStub(DatabaseConnection::class);
         $database->method('get')->willReturn($pdo);
         $container->set(DatabaseConnection::class, $database);
-        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/var/www/monitor/app.php', 'REQUEST_URI' => '/monitor/app.php/templates/aggregates?has_graphs=true'];
-        $response = $this->kernel->handle(Request::create('/monitor/app.php/templates/aggregates?has_graphs=true', cookies: ['Cacti' => 'fixture'], server: $server));
+        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/var/www/monitor/app.php', 'REQUEST_URI' => '/monitor/app.php' . $path . '?has_graphs=true'];
+        $response = $this->kernel->handle(Request::create('/monitor/app.php' . $path . '?has_graphs=true', cookies: ['Cacti' => 'fixture'], server: $server));
         self::assertSame(200, $response->getStatusCode());
         $html = (string) $response->getContent();
         self::assertStringContainsString('A des graphiques', $html);
-        self::assertStringContainsString('action="/monitor/app.php/templates/aggregates"', $html);
-        self::assertStringContainsString('href="/monitor/app.php/templates/aggregates?clear=1"', $html);
+        self::assertStringContainsString('action="/monitor/app.php' . $path . '"', $html);
+        self::assertStringContainsString('href="/monitor/app.php' . $path . '?clear=1"', $html);
     }
 
     public function testAuthorizationPrecedesParsingAndCatalogAccess(): void
@@ -598,7 +611,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
-            } elseif ($screen === ListScreen::AggregateTemplates) {
+            } elseif ($screen === ListScreen::AggregateTemplates || $screen === ListScreen::GraphTemplates) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Supprimer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());

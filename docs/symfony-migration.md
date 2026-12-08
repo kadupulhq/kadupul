@@ -3703,8 +3703,7 @@ worker reaches no remote collector, so there is no partial outcome.
 
 The editor of `graph_templates.php` is served by Symfony and Twig at
 `/templates/graphs/new` and `/templates/graphs/{id}/edit`. The list's Create link
-and its template names open these routes; the list's other links and its bulk
-actions still open `graph_templates.php`. The old page keeps drawing its editor for
+and its template names open these routes; the list's bulk actions are in the section below. The old page keeps drawing its editor for
 an old bookmark until the shim slice that follows, but its save answers 409 and
 writes nothing, as the aggregate template page's does; the statements it ran
 are removed, and `bin/legacy-graph-template-editor.php` is the only writer.
@@ -3781,6 +3780,44 @@ that action to the new editor, so this change and the shim should merge together
 back to back, as the aggregate template editor and its shim do.
 
 Rollback: revert restores the PHP editor; rows written by either path stay valid.
+
+
+### Graph template list and bulk actions
+
+The graph template list at `/templates/graphs` now has the old page's Has Graphs
+switch (the old `has_graphs` parameter, starting from the `default_has` setting
+until a choice is made) and remembers each user's filters like the aggregate and
+device template lists: a bare visit restores them, named parameters override and
+are saved, and `?clear=1` forgets them. Its selection form opens one confirmation
+page per action at `/templates/graphs/actions/{operation}` (`delete`, `duplicate`,
+`resize`, `sync`, `quick-sync`); the old `graph_templates.php` form values 1 to 5
+map to these in the shim slice that follows. One confirmation and one worker call
+cover the whole selection of up to 100 templates, so a page costs one worker read
+and a write costs one more. Every change is the worker action of the editor slice,
+which calls `api_duplicate_graph()` and `retemplate_graphs()`; this slice adds no
+writer.
+
+The selection and its revisions (the template's columns and its graph count) are
+posted back with the CSRF token and checked against the URL's ids before any
+write, so a confirmation opened before a graph was created from a template is a
+409. Change Settings defaults come from the `default_graph_width`,
+`default_graph_height` and `default_image_format` settings, read by the page; a
+width or height that is not a whole number in its column is refused on its field
+before the worker. The syncs answer with a page that lists the repairs of each
+template (the old page raised one message per template).
+
+Intentional differences from the old list:
+
+- The old list left a template that a graph uses unselectable (a disabled
+  checkbox), so such a template could not be deleted, duplicated, resized or
+  synced. Delete keeps that rule: a selection with a template in use is refused
+  with the old tip's text and writes nothing, enforced on the POST too. Duplicate,
+  Change Settings and the two syncs accept it, because the last three are only
+  useful for a template that graphs use.
+- A selection of more than 100 templates, a repeated id and a malformed id are
+  refused (400) before any read; the old form serialized whatever was posted.
+- The sync result lists the repairs of each template; the old page reported the
+  last count it had seen for every template.
 
 ### Data query settings
 
