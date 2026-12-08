@@ -1896,10 +1896,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool grafiko sintaksė"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "Jūsų prašomas grafikas neegzistuoja."
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Šis grafikas neturi išsaugotų duomenų, kuriuos būtų galima didinti."
 
@@ -1910,10 +1906,6 @@ msgstr "Priemonių rodinys"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "Grafiko peržiūra"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul apklausiklis dar nebuvo paleistas."
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1944,6 +1936,10 @@ msgstr "Vaizdų talpyklos katalogas neegzistuoja.  Pirmiausia sukurkite jį ir n
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Vaizdų talpyklos kataloge negalima rašyti.  Nustatykite leidimus ir bandykite atidaryti kitą realiojo laiko grafiką."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul apklausiklis dar nebuvo paleistas."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14422,6 +14418,10 @@ msgstr "pavyzdys -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "pavyzdys 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "Jūsų prašomas grafikas neegzistuoja."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

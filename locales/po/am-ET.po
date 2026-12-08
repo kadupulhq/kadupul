@@ -1879,10 +1879,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "የRRDtool ግራፍ አገባብ"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "የጠየቁት ግራፍ የለም።"
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "ይህ ግራፍ ለማጉላት ምንም የተቀመጠ ውሂብ የለውም።"
 
@@ -1893,10 +1889,6 @@ msgstr "የመገልገያ እይታ"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "ግራፍ በመመልከት ላይ"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "የKadupul ሰብሳቢ እስካሁን አልሄደም።"
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1927,6 +1919,10 @@ msgstr "የምስል መሸጎጫ ማውጫው የለም። እባክዎ መጀ�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "የምስል መሸጎጫ ማውጫው ሊጻፍበት አይችልም። እባክዎ ፈቃዶችን ያዘጋጁ እና ሌላ የእውነተኛ ጊዜ ግራፍ ለመክፈት ይሞክሩ።"
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "የKadupul ሰብሳቢ እስካሁን አልሄደም።"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14401,6 +14397,10 @@ msgstr "ምሳሌ -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ምሳሌ 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "የጠየቁት ግራፍ የለም።"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

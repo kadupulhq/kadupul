@@ -1863,10 +1863,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool 그래프 구문"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "요청한 그래프가 존재하지 않습니다."
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "이 그래프에는 확대할 저장된 데이터가 없습니다."
 
@@ -1877,10 +1873,6 @@ msgstr "유틸리티보기"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "그래프보기"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller는 아직 운영되지 않았습니다."
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1911,6 +1903,10 @@ msgstr "이미지 캐시 디렉토리가 존재하지 않습니다. 먼저 그�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "이미지 캐시 디렉토리에 쓸 수 없습니다. 권한을 설정하고 다른 실시간 그래프를 열어보십시오."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller는 아직 운영되지 않았습니다."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14381,6 +14377,10 @@ msgstr "보기 -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "보기 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "요청한 그래프가 존재하지 않습니다."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

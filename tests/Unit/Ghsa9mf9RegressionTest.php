@@ -14,16 +14,8 @@
  * assertion targets a pattern introduced by the fix commit.
  */
 
-test('graph_image.php contains the 9mf9 fix', function () {
-    $src = file_get_contents(__DIR__ . '/../../graph_image.php');
-    expect($src)->not->toBeFalse();
-    // Fix-specific assertion anchors below:
-    expect($src)->toMatch('/rawurlencode\(\(string\)\s*\$variable\)/');
-    expect($src)->toMatch('/rawurlencode\(\(string\)\s*\$value\)/');
-});
-
-test('graph_json.php contains the 9mf9 fix', function () {
-    $src = file_get_contents(__DIR__ . '/../../graph_json.php');
+test('the shared graph image and JSON transport encodes the option names and values', function () {
+    $src = file_get_contents(__DIR__ . '/../../lib/graph_media.php');
     expect($src)->not->toBeFalse();
     // Fix-specific assertion anchors below:
     expect($src)->toMatch('/rawurlencode\(\(string\)\s*\$variable\)/');

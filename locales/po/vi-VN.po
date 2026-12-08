@@ -1863,10 +1863,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "Cú pháp đồ thị RRDtool"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "Đồ thị bạn yêu cầu không tồn tại."
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Đồ thị này không có dữ liệu lưu trữ để thu phóng."
 
@@ -1877,10 +1873,6 @@ msgstr "Chế độ xem tiện ích"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "Xem biểu đồ"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller chưa chạy."
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1911,6 +1903,10 @@ msgstr "Thư mục bộ nhớ cache hình ảnh không tồn tại. Trước ti�
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Thư mục bộ nhớ cache hình ảnh là không thể ghi. Vui lòng đặt quyền và sau đó thử mở một biểu đồ thời gian thực khác."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller chưa chạy."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14381,6 +14377,10 @@ msgstr "ví dụ -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ví dụ 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "Đồ thị bạn yêu cầu không tồn tại."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

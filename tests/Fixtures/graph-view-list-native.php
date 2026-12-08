@@ -24,6 +24,8 @@ foreach (array('include/auth.php', 'include/global_session.php', 'lib/html_tree.
 }
 $controller = $directory . '/graph_view.php';
 copy($root . '/graph_view.php', $controller);
+require_once $root . '/include/vendor/autoload.php';
+file_put_contents($directory . '/lib/graph_display.php', '<?php require ' . var_export($root . '/lib/graph_display.php', true) . ';');
 if (isset($argv[3])) {
     define('RRD_TEST_COVERAGE_DIRECTORY', $argv[3]);
     define('RRD_TEST_CLI_COVERAGE_COPY', $controller);
@@ -38,7 +40,7 @@ require $root . '/lib/html_validate.php';
 require $root . '/lib/html_form.php';
 require $root . '/lib/headers_secure.php';
 $_SERVER['SCRIPT_NAME'] = '/graph_view.php';
-$_SERVER['REQUEST_URI'] = '/graph_view.php?action=list&page=1';
+$_SERVER['REQUEST_URI'] = $scenario['uri'] ?? '/graph_view.php?action=list&page=1';
 $_SESSION = array_merge(array('sess_user_id' => 1), $scenario['session'] ?? array());
 $_GET = $_POST = $_REQUEST = array_merge(array('action' => 'list', 'header' => 'false'), $scenario['request']);
 $_CACTI_REQUEST = array();
@@ -59,6 +61,9 @@ $db->exec("CREATE TABLE reports(id INTEGER,user_id INTEGER,name TEXT);
     INSERT INTO host VALUES(1,2,'Lab','Device','example.test');
     INSERT INTO graph_local VALUES(7,3);
     INSERT INTO graph_tree_items VALUES(1,0,4,0,0,0,'Root'),(2,1,4,1,2,7,'Child');");
+foreach ($scenario['settings'] ?? [] as $key => $value) {
+    $db->prepare('INSERT INTO settings_user(user_id,name,value) VALUES(1,?,?)')->execute([$key, $value]);
+}
 function __($text, ...$arguments)
 {
     return $arguments ? vsprintf($text, $arguments) : $text;
@@ -134,7 +139,7 @@ function db_fetch_row_prepared($sql, $params)
 function html_validate_tree_vars() {}
 function db_table_exists($table)
 {
-    return false;
+    return $table === 'settings_user';
 }
 function grow_right_pane_tree($treeId, $leafId, $hostGroupData)
 {

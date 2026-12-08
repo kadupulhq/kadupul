@@ -1,0 +1,37 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+<tr class="even noprint"><td class="noprint">
+    <table class="filterTable"><tr class="noprint">
+        <td><label for="rfilter">{{ labels.search }}</label></td>
+        <td><input type="text" class="ui-state-default ui-corner-all" id="rfilter" size="55" value="{{ filter }}"></td>
+        {{ widgets.host }}
+        <td><span>
+            <input type="submit" class="ui-button ui-corner-all ui-widget" id="refresh" value="{{ labels.go }}" title="{{ labels.refresh }}">
+            <input type="button" class="ui-button ui-corner-all ui-widget" id="clear" value="{{ labels.clear }}" title="{{ labels.clearFilters }}">
+            <input type="button" class="ui-button ui-corner-all ui-widget" id="viewgr" value="{{ labels.view }}" title="{{ labels.viewGraphs }}">
+            {% if hasReports %}<input type="button" class="ui-button ui-corner-all ui-widget" id="addreport" value="{{ labels.report }}" title="{{ labels.addReport }}">{% endif %}
+        </span></td>
+    </tr></table>
+    <table class="filterTable"><tr>
+        {{ widgets.site }}{{ widgets.location }}
+        <td><label for="graph_template_id">{{ labels.template }}</label></td>
+        <td><select id="graph_template_id" multiple style="opacity:0.1;overflow:hidden;height:0px">
+            <option value="-1"{% if selected == ['-1'] %} selected{% endif %}>{{ labels.all }}</option>
+            <option value="0"{% if selected == ['0'] %} selected{% endif %}>{{ labels.none }}</option>
+            {% for template in templates %}<option value="{{ template.id }}"{% if template.id in selected %} selected{% endif %}>{{ template.name }}</option>{% endfor %}
+        </select></td>
+        <td><label for="rows">{{ labels.graphs }}</label></td>
+        <td><select id="rows">
+            <option value="-1"{% if rows == -1 %} selected{% endif %}>{{ labels.default }}</option>
+            {% for number, text in itemRows %}<option value="{{ number }}"{% if rows == number %} selected{% endif %}>{{ text }}</option>{% endfor %}
+        </select></td>
+    </tr></table>
+    <input type="hidden" id="style" value="selective">
+    <input type="hidden" id="action" value="list">
+    <input type="hidden" id="graph_add" value="">
+    <input type="hidden" id="graph_remove" value="">
+    <input type="hidden" id="graph_list" value="{{ graphList }}">
+</td></tr>

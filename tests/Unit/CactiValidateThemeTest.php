@@ -66,4 +66,4 @@ test('configured fallback must also be a shipped theme', function (string $confi
 test('graph entry points retain production theme validation', function (string $file) {
     $source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
     expect($source)->toBeString()->toContain("cacti_validate_theme(get_request_var('graph_theme'))");
-})->with(['graph_image.php', 'graph_json.php', 'remote_agent.php']);
+})->with(['lib/graph_media.php', 'remote_agent.php']);
