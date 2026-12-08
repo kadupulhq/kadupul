@@ -2081,6 +2081,12 @@ function get_allowed_graphs($sql_where = '', $sql_order = 'gtg.title_cache', $sq
         $sql_limit = '';
     }
 
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
+    }
+
     if ($sql_order != '') {
         $sql_order = "ORDER BY $sql_order";
     }
@@ -2202,6 +2208,12 @@ function get_allowed_aggregate_graphs($sql_where = '', $sql_order = 'gtg.title_c
         $sql_limit = "LIMIT $sql_limit";
     } else {
         $sql_limit = '';
+    }
+
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
     }
 
     if ($sql_order != '') {
@@ -2520,6 +2532,12 @@ function get_allowed_graph_templates($sql_where = '', $sql_order = 'gt.name', $s
         $sql_limit = "LIMIT $sql_limit";
     } else {
         $sql_limit = '';
+    }
+
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
     }
 
     if ($sql_order != '') {
@@ -3228,7 +3246,7 @@ function get_allowed_trees($edit = false, $return_sql = false, $sql_where = '', 
         }
     } else {
         if ($sql_where != '') {
-            $sql_where = "WHERE enabled='on' AND $sql_where";
+            $sql_where = "WHERE enabled='on' AND ($sql_where)";
         } else {
             $sql_where = "WHERE enabled='on'";
         }
@@ -3315,7 +3333,7 @@ function get_allowed_branches($sql_where = '', $sql_order = 'name', $sql_limit =
 			INNER JOIN host AS h
 			ON gti.host_id = h.id
 			WHERE gti.host_id > 0
-			AND $sql_where", false);
+			AND ($sql_where)", false);
 
         if (cacti_sizeof($tree_hosts)) {
             $tree_hosts = array_rekey($tree_hosts, 'id', 'description');
@@ -3381,7 +3399,7 @@ function get_allowed_branches($sql_where = '', $sql_order = 'name', $sql_limit =
         $total_rows = get_total_row_data($user_id, $sql, array(), 'branch');
     } else {
         if ($sql_where != '') {
-            $sql_where = "WHERE gt.enabled='on' AND h.disabled='' AND ((h.id > 0 AND h.deleted = '') OR h.id IS NULL) AND $sql_where";
+            $sql_where = "WHERE gt.enabled='on' AND h.disabled='' AND ((h.id > 0 AND h.deleted = '') OR h.id IS NULL) AND ($sql_where)";
         } else {
             $sql_where = "WHERE gt.enabled='on' AND h.disabled='on' AND ((h.id > 0 AND h.deleted = '') OR h.id IS NULL)";
         }
@@ -3466,6 +3484,12 @@ function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_l
         $sql_limit = "LIMIT $sql_limit";
     } else {
         $sql_limit = '';
+    }
+
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
     }
 
     if ($sql_order != '') {
@@ -3639,6 +3663,12 @@ function get_allowed_sites($sql_where = '', $sql_order = 'name', $sql_limit = ''
         $sql_limit = '';
     }
 
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
+    }
+
     if ($sql_order != '') {
         $sql_order = "ORDER BY $sql_order";
     }
@@ -3727,6 +3757,12 @@ function get_allowed_site_devices($site_id, $sql_where = '', $sql_order = 'descr
         $sql_limit = "LIMIT $sql_limit";
     } else {
         $sql_limit = '';
+    }
+
+    // Group the caller's terms so a top-level OR in them cannot bypass the
+    // visibility and permission terms appended below.
+    if ($sql_where != '') {
+        $sql_where = '(' . $sql_where . ')';
     }
 
     if ($sql_order != '') {
@@ -4107,8 +4143,8 @@ function get_allowed_ajax_graph_items($include_none = true, $sql_where = '')
     $term = get_filter_request_var('term', FILTER_CALLBACK, array('options' => 'sanitize_search_string'));
     if ($term != '') {
         $sql_where .= ($sql_where != '' ? ' AND ' : '') .
-            'name_cache LIKE ' . db_qstr("%$term%") .
-            ' OR data_source_name LIKE ' . db_qstr("%$term%");
+            '(name_cache LIKE ' . db_qstr("%$term%") .
+            ' OR data_source_name LIKE ' . db_qstr("%$term%") . ')';
     }
 
     if (get_request_var('term') == '') {
