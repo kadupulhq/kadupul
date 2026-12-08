@@ -107,7 +107,7 @@ function cacti_log(...$args) {}
 register_shutdown_function(function () { echo implode(':', $GLOBALS['events'] ?? array()) . ':STATUS:' . (http_response_code() ?: 200); });
 require $argv[1] . '/include/vendor/autoload.php';
 require $argv[1] . '/include/csrf.php';
-// Refused before dispatch: the visitor is sent back to the page with a timeout message.
+// Refused before dispatch: with nobody signed in, the visitor is sent to the login entry with a timeout message.
 kadupul_csrf_enforce();
 echo 'UNEXPECTED_DISPATCH';
 PHP;
@@ -117,7 +117,7 @@ PHP;
         $stderr = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0)->and($stderr)->toBe('')->and($stdout)->toBe('csrf_timeout:STATUS:302');
+        expect(proc_close($process))->toBe(0)->and($stderr)->toBe('')->and($stdout)->toBe('csrf_timeout:STATUS:303');
         if ($coverage !== null) {
             $reports = glob($dir . '/*.coverage');
             expect($reports)->toHaveCount(1);
