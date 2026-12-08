@@ -7411,10 +7411,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Một tài khoản sẽ tự động được mở khóa sau nhiều phút. Ngay cả khi nhập đúng mật khẩu, tài khoản sẽ không mở khóa cho đến khi đạt được giới hạn thời gian này. Tối đa 1440 phút (1 ngày)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Bất kỳ chuỗi nào phù hợp với biểu thức chính này sẽ bị loại khỏi màn hình người dùng. <strong>Ví dụ: nếu bạn muốn loại trừ tất cả các dòng nhật ký bao gồm các từ 'Quản trị viên' hoặc 'Đăng nhập', bạn sẽ nhập '(Quản trị viên | | Đăng nhập)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Bất kỳ giá trị nào có nhiều độ lệch chuẩn trên trung bình sẽ bị loại trừ. Một số tốt sẽ phụ thuộc vào loại dữ liệu sẽ được vận hành trên. Chúng tôi đề xuất một số không thấp hơn 5 Độ lệch chuẩn."
 
@@ -8825,6 +8821,10 @@ msgstr "Lịch trình lập chỉ mục lại tất cả thiết bị"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "Phương pháp lập chỉ mục lại cho truy vấn dữ liệu"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10452,12 +10452,8 @@ msgstr " - Quản trị viên chưa được lọc"
 msgid " - Admin view"
 msgstr " - Chế độ xem của quản trị viên"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12412,6 +12408,10 @@ msgstr "Lỗi UTF-8!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Lỗi bù UTF-8 xấu!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

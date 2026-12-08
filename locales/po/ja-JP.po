@@ -7408,10 +7408,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "この数分後にアカウントのロックが自動的に解除されます。正しいパスワードを入力しても、この制限時間が経過するまでアカウントはロック解除されません。最長1440分（1日）"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "この正規表現に一致するすべての文字列はユーザー表示から除外されます。 <strong>たとえば、「Admin」または「Login」という単語を含むすべてのログ行を除外する場合は、「（Admin || Login）」と入力します。</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "平均を超えるこの多くの標準偏差である値はすべて除外されます。適切な数は、操作するデータの種類によって異なります。 5標準偏差以上の数値をお勧めします。"
 
@@ -8822,6 +8818,10 @@ msgstr "再索引方法"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "データクエリのインデックス再作成方法"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10449,12 +10449,8 @@ msgstr " - 管理者フィルタなし"
 msgid " - Admin view"
 msgstr " - 管理者ビュー"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12409,6 +12405,10 @@ msgstr "不正なUTF-8エラーです！"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "不正なUTF-8オフセットエラーです！"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

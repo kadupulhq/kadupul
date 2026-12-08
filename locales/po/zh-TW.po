@@ -7411,10 +7411,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "帳號將在此分鐘數後自動解鎖。即使輸入正確密碼，在達到此時間限制前帳號仍不會解鎖。上限為 1440 分鐘（1 天）"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "任何符合此正規表示式的字串將從使用者顯示中排除。<strong>例如，若您想排除包含 'Admin' 或 'Login' 字詞的所有日誌行，請輸入 '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "任何高於平均值達此標準差倍數的數值將被排除。合適的數值取決於所處理的資料類型。我們建議不低於 5 個標準差。"
 
@@ -8825,6 +8821,10 @@ msgstr "重新索引所有裝置排程"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "資料查詢的重新建立索引方法"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10452,12 +10452,8 @@ msgstr " - 管理員未篩選"
 msgid " - Admin view"
 msgstr " - 管理員檢視"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12412,6 +12408,10 @@ msgstr "無效的 UTF-8 錯誤！"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "無效的 UTF-8 位移錯誤！"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

@@ -7474,10 +7474,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Счет будет автоматически разблокирован через много минут.  Даже если введен правильный пароль, разблокировка аккаунта не будет произведена до тех пор, пока не будет выполнен этот лимит времени.  Максимум 1440 минут (1 день)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Любые строки, соответствующие этому правилу, будут исключены из отображения пользователя.  <strong>Например, если вы хотите исключить все строки журнала, содержащие слова 'Admin' или 'Login', вы должны ввести '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Любое значение, содержащее столько стандартных отклонений выше среднего, будет исключено.  Хорошее число будет зависеть от типа данных, с которыми необходимо работать.  Мы рекомендуем число не менее 5 стандартных отклонений."
 
@@ -8890,6 +8886,10 @@ msgstr "Расписание переиндексации всех устрой�
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "Метод реиндексации для запросов данных"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10517,12 +10517,8 @@ msgstr " - Администратор Нефильтрованный"
 msgid " - Admin view"
 msgstr " - Вид администратора"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12477,6 +12473,10 @@ msgstr "Плохая ошибка UTF-8!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Плохая ошибка смещения UTF-8!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

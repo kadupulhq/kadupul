@@ -8002,8 +8002,8 @@ msgid "Exclusion Regex"
 msgstr "Išimčių reguliarioji išraiška"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Visos eilutės, atitinkančios šią reguliariąją išraišką, bus pašalintos iš naudotojui rodomo turinio.  <strong>Pavyzdžiui, jei norite pašalinti visas žurnalo eilutes, kuriose yra žodžiai „Admin“ arba „Login“, įveskite „(Admin || Login)“</strong>"
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10145,12 +10145,8 @@ msgstr "%s KB"
 msgid "%s Bytes"
 msgstr "%s B"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12142,6 +12138,10 @@ msgstr "Neteisingas UTF-8 kodavimas!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Neteisinga UTF-8 poslinkio klaida!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

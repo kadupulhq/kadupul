@@ -7515,10 +7515,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "سيتم فتح قفل الحساب تلقائياً بعد مرور هذا العدد من الدقائق. وحتى إذا تم إدخال كلمة السر الصحيحة، فلن يُفتح القفل قبل انقضاء هذه المدة الزمنية. الحد الأقصى هو 1440 دقيقة (يوم واحد)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "سيتم استبعاد أي سلاسل نصية تطابق هذا التعبير النمطي من عرض المستخدم.  <strong>على سبيل المثال، إذا كنت تريد استبعاد جميع أسطر السجل التي تتضمن الكلمتين 'Admin' أو 'Login' فيمكنك كتابة '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "سيتم استبعاد أي قيمة تتجاوز المتوسط بهذا العدد من الانحرافات المعيارية. يعتمد الرقم المناسب على نوع المعطيات المراد معالجتها. نوصي بعدد لا يقل عن 5 انحرافات معيارية."
 
@@ -8929,6 +8925,10 @@ msgstr "جدول إعادة فهرسة جميع الأجهزة"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "طريقة إعادة الفهرسة لاستعلامات المعطيات"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10556,12 +10556,8 @@ msgstr " - عرض المسؤول بدون تصفية"
 msgid " - Admin view"
 msgstr " - عرض المسؤول"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12516,6 +12512,10 @@ msgstr "خطأ ترميز UTF-8 غير صالح!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "خطأ إزاحة UTF-8 غير صالحة!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

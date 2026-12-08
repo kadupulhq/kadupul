@@ -8002,8 +8002,8 @@ msgid "Exclusion Regex"
 msgstr "Regulární výraz pro vyloučení"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Všechny řetězce odpovídající tomuto regulárnímu výrazu budou ze zobrazení uživatele vyloučeny.  <strong>Například pokud chcete vyloučit všechny řádky protokolu obsahující slova 'Admin' nebo 'Login', zadejte '(Admin || Login)'</strong>"
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10145,12 +10145,8 @@ msgstr "%s kB"
 msgid "%s Bytes"
 msgstr "%s B"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12142,6 +12138,10 @@ msgstr "Chyba UTF-8!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Chyba posunu UTF-8!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

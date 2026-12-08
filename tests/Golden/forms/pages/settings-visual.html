@@ -135,7 +135,7 @@
         </div>
       </div>
       <div class="spacer formHeader collapsible" id="row_clog_header"><div class="formHeaderText">Log Viewer Settings<div class="formTooltip"></div><div class="formHeaderAnchor"><i class="fa fa-angle-double-up"></i></div></div></div>
-      <div class="formRow even" id="row_clog_exclude"><div class="formColumnLeft"><div class="formFieldName">Exclusion Regex<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Any strings that match this regex will be excluded from the user display. <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong></span></div></div></div></div><div class="formColumnRight"><div class="formData">
+      <div class="formRow even" id="row_clog_exclude"><div class="formColumnLeft"><div class="formFieldName">Exclusion Regex<div class="formTooltip"><div class="cactiTooltipHint fa fa-question-circle"><span style="display:none;">Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong></span></div></div></div></div><div class="formColumnRight"><div class="formData">
         <textarea aria-multiline="true" class=" ui-state-default ui-corner-all" cols="80" id="clog_exclude" name="clog_exclude" rows="4"></textarea>
         </div>
         </div>

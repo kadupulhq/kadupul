@@ -7474,10 +7474,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "חשבון ישוחרר מנעילה באופן אוטומטי לאחר מספר דקות זה. גם אם הוזנה הסיסמה הנכונה, נעילת החשבון לא תוסר עד שיעבור פרק זמן זה. מקסימום 1440 דקות (יום אחד)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "כל מחרוזות התואמות את הביטוי הרגולרי הזה לא ייכללו בתצוגת המשתמש. <strong>לדוגמה, אם ברצונך לא לכלול את כל שורות היומן הכוללות את המילים 'מנהל' או 'התחברות', עליך להקליד '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "כל ערך שהוא זה סטיות תקן רבות מעל הממוצע לא ייכללו. מספר טוב יהיה תלוי בסוג הנתונים להיות מופעל על. אנו ממליצים על מספר לא קטן מ -5 סטיות תקן."
 
@@ -8888,6 +8884,10 @@ msgstr "שיטת אינדקס מחדש"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "שיטת אינדקס מחדש לשאילתות נתונים"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10515,12 +10515,8 @@ msgstr " - ללא סינון (מנהל)"
 msgid " - Admin view"
 msgstr " - תצוגת מנהל מערכת"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12475,6 +12471,10 @@ msgstr "שגיאת UTF-8 רעה!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "שגיאת היסט לקויה של UTF-8!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

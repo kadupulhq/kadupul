@@ -7411,10 +7411,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "몇 분이 지나면 계정의 잠금이 자동으로 해제됩니다. 올바른 암호를 입력하더라도이 기한이 만료 될 때까지 계정은 잠금 해제되지 않습니다. 최대 1440 분 (1 일)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "이 정규 표현식과 일치하는 문자열은 사용자 디스플레이에서 제외됩니다. <strong>예를 들어 '관리'또는 '로그인'이라는 단어가 포함 된 모든 로그 행을 제외하려면 '(관리자 || 로그인)'을 입력하십시오.</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "평균보다 이 표준 편차 수만큼 높은 값은 모두 제외됩니다. 적절한 수치는 처리할 데이터 유형에 따라 달라집니다. 5 표준 편차 이상의 값을 권장합니다."
 
@@ -8825,6 +8821,10 @@ msgstr "색인 다시 생성 방법"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "데이터 쿼리의 인덱스 다시 작성 방법"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10452,12 +10452,8 @@ msgstr " - 관리되지 않은 필터"
 msgid " - Admin view"
 msgstr " - 관리자보기"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12412,6 +12408,10 @@ msgstr "잘못된 UTF-8 오류!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "잘못된 UTF-8 오프셋 오류!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

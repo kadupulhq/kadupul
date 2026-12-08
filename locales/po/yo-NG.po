@@ -7410,10 +7410,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "Àkọọ́lẹ̀ yóò ṣí sílẹ̀ lọ́nà aládàáṣe lẹ́yìn iye ìṣẹ́jú yìí. Kódà bí a bá tẹ ọ̀rọ̀ aṣínà tó tọ́, àkọọ́lẹ̀ kò ní ṣí sílẹ̀ títí ààlà àkókò yìí yóò fi pé. Tó pọ̀ jùlọ ni ìṣẹ́jú 1440 (Ọjọ́ 1)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Okùn ọ̀rọ̀ èyíkéyìí tí ó bá regex yìí mu ni a óò yọ kúrò nínú ìfihàn olùlò. <strong>Fún àpẹẹrẹ, tí o bá fẹ́ yọ gbogbo àwọn ìlà àkọsílẹ̀ tó ní àwọn ọ̀rọ̀ 'Admin' tàbí 'Login' kúrò, o máa tẹ '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Iye èyíkéyìí tí ó jẹ́ iye ìyàtọ̀ déédé yìí lókè ìpín-àárín ni a óò yọ kúrò. Nọ́ńbà tó dára yóò sinmi lórí irú dátà tí a ń ṣiṣẹ́ lé lórí. A gbani níyànjú nọ́ńbà tí kò kéré sí Ìyàtọ̀ Déédé 5."
 
@@ -8824,6 +8820,10 @@ msgstr "Ìṣètò Àkókò Àtún-àtọ́ka Gbogbo Ẹ̀rọ"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "Ọ̀nà Àtún-àtọ́ka fún Àwọn Ìbéèrè Dátà"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10451,12 +10451,8 @@ msgstr " - Olùṣàkóso Láìsí Àlẹ̀mọ́"
 msgid " - Admin view"
 msgstr " - Ìwòye Olùṣàkóso"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12411,6 +12407,10 @@ msgstr "Àṣìṣe UTF-8 búburú!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Àṣìṣe ìṣípòpadà UTF-8 búburú!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"

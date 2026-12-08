@@ -7410,10 +7410,6 @@ msgid "An account will automatically be unlocked after this many minutes.  Even 
 msgstr "A ga-akpọghe akaụntụ na-akpaghị aka mgbe nkeji ole a gasịrị. Ọ bụrụgodị na etinyere okwuntụghe ziri ezi, akaụntụ ahụ agaghị emeghe ruo mgbe oge a zuru. Kachasị nkeji 1440 (Ụbọchị 1)"
 
 #: include/global_settings.php
-msgid "Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words 'Admin' or 'Login' you would type '(Admin || Login)'</strong>"
-msgstr "Eriri ọ bụla dakọtara na regex a ga-ewepụ na ngosi onye ọrụ. <strong>Dịka ọmụmaatụ, ọ bụrụ na ịchọrọ iwepụ ahịrị ndekọ niile nwere okwu 'Admin' ma ọ bụ 'Login' ị ga-ede '(Admin || Login)'</strong>"
-
-#: include/global_settings.php
 msgid "Any value that is this many standard deviations above the average will be excluded.  A good number will be dependent on the type of data to be operated on.  We recommend a number no lower than 5 Standard Deviations."
 msgstr "Ọnụọgụ ọ bụla karịrị nkezi site na ndịiche ọkọlọtọ ole a ga-ewepụ. Ọnụọgụ dị mma ga-adabere n'ụdị data a ga-arụ ọrụ na ya. Anyị na-akwado ọnụọgụ na-adịghị ala karịa Ndịiche Ọkọlọtọ 5."
 
@@ -8824,6 +8820,10 @@ msgstr "Nhazi Oge Re-Index Ngwaọrụ Niile"
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "Ụzọ Re-index maka Ajụjụ Data"
+
+#: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10451,12 +10451,8 @@ msgstr " - Nchịkwa Enweghị Nzacha"
 msgid " - Admin view"
 msgstr " - Nlele Nchịkwa"
 
-#: lib/clog_webapi.php
+#: lib/html_utility.php
 msgid "The expression is not valid."
-msgstr ""
-
-#: lib/clog_webapi.php
-msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
 msgstr ""
 
 #: lib/clog_webapi.php utilities.php
@@ -12411,6 +12407,10 @@ msgstr "Njehie UTF-8 ọjọọ!"
 #: lib/html_utility.php
 msgid "Bad UTF-8 offset error!"
 msgstr "Njehie offset UTF-8 ọjọọ!"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
 
 #: lib/html_utility.php
 msgid "Down (Thold)"
