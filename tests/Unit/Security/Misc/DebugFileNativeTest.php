@@ -129,10 +129,18 @@ test('the debug option logs a missing MySQL driver to the log directory', functi
         $this->markTestSkipped('A developer debug log already exists in the log directory.');
     }
 
-    /* without php.ini, a PHP that loads pdo_mysql as a shared extension has no MySQL driver */
+    /* Without php.ini, a PHP that loads pdo_mysql as a shared extension has no
+     * MySQL driver. Every other shared extension this run has loaded, such as
+     * tokenizer for the coverage report, is loaded again in load order. */
     $command = array(PHP_BINARY, '-n');
-    if (extension_loaded('pcov')) {
-        array_push($command, '-d', 'extension=pcov');
+    $builtIn = shell_exec(escapeshellarg(PHP_BINARY) . ' -n -r ' . escapeshellarg('echo strtolower(implode(" ", get_loaded_extensions()));'));
+    $builtIn = explode(' ', trim((string) $builtIn));
+    $directory = ini_get('extension_dir');
+    foreach (get_loaded_extensions() as $extension) {
+        $name = strtolower($extension);
+        if (!in_array($name, array_merge($builtIn, array('mysqlnd', 'mysqli', 'pdo_mysql')), true) && is_file($directory . '/' . $name . '.' . PHP_SHLIB_SUFFIX)) {
+            array_push($command, '-d', 'extension=' . $name);
+        }
     }
     $probe = proc_open(array_merge($command, array('-r', 'echo defined("PDO::MYSQL_ATTR_FOUND_ROWS") ? "built-in" : "missing";')), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
     $driver = stream_get_contents($pipes[1]);
