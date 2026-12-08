@@ -526,18 +526,10 @@ msgstr "Nepavyko iš naujo sugeneruoti agregato grafiko. Šablono nustatymai jau
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Nepavyko patvirtinti agregato šablono nustatymų. Prieš bandydami dar kartą peržiūrėkite grafiko nustatymus."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos agregato grafikų šablonus."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Ištrinamas"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Ištrinti spalvų šablonus"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18133,3 +18125,7 @@ msgstr "VDEF [nauji]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Naudojamų VDEF ištrinti negalima. Naudojama reiškia, kad į jį daroma nuoroda grafike arba grafiko šablone."
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""

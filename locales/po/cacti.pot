@@ -492,14 +492,6 @@ msgid "Aggregate graph regeneration failed. Template settings may already have b
 msgstr ""
 
 #: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr ""
-
-#: aggregate_templates.php
 #, php-format
 msgid "Aggregate Template [edit: %s]"
 msgstr ""
@@ -18078,4 +18070,8 @@ msgstr ""
 
 #: sites.php
 msgid "example 38.889488"
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
 msgstr ""

@@ -526,18 +526,10 @@ msgstr "La régénération du graphique agrégé a échoué. Les paramètres du 
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Les paramètres du modèle agrégé n’ont pas pu être confirmés. Vérifiez les paramètres du graphique avant de réessayer."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Cliquez sur 'Continuer' pour supprimer le(s) modèle(s) de graphique agrégé(s) suivant(s)."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Effaçable"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Supprimer le(s) modèle(s) de couleur"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18071,3 +18063,7 @@ msgstr "VDEFs[new] (nouveau)"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Les VDEF en cours d'utilisation ne peuvent pas être supprimés. En cours d'utilisation est défini comme étant référencé par un graphique ou un modèle de graphique."
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr "Ce formulaire de modèle d'agrégat a expiré. Ouvrez à nouveau les modèles d'agrégat et utilisez Supprimer la sélection."

@@ -526,18 +526,10 @@ msgstr "એગ્રીગેટ ગ્રાફનું પુનર્નિ�
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "એગ્રીગેટ ટેમ્પ્લેટ સેટિંગ્સની પુષ્ટિ થઈ શકી નથી. ફરી પ્રયાસ કરતા પહેલાં ગ્રાફ સેટિંગ્સની સમીક્ષા કરો."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "નીચેના એગ્રીગેટ ગ્રાફ ટેમ્પ્લેટ કાઢી નાખવા માટે 'ચાલુ રાખો' પર ક્લિક કરો."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "કાઢી શકાય તેવું"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "કલર ટેમ્પ્લેટ કાઢી નાખો"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18071,3 +18063,7 @@ msgstr "VDEFs [નવું]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ઉપયોગમાં રહેલા VDEFs કાઢી શકાતા નથી. ઉપયોગમાં હોવું એટલે ગ્રાફ અથવા ગ્રાફ ટેમ્પ્લેટ દ્વારા સંદર્ભિત હોવું."
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""

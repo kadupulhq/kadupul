@@ -526,18 +526,10 @@ msgstr "فشلت إعادة إنشاء الرسم البياني المجمّع.
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "تعذر تأكيد إعدادات القالب المجمّع. راجع إعدادات الرسم البياني قبل إعادة المحاولة."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "انقر على 'متابعة' لحذف قالب (قوالب) الرسم البياني المجمع التالي."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "قابل للحذف"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "حذف قالب (قوالب) الألوان"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18319,3 +18311,7 @@ msgstr "VDEFs [جديد]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "لا يمكن حذف عناصر VDEF قيد الاستخدام. ويُقصد بقيد الاستخدام أن يكون هناك رسم بياني أو قالب رسم بياني يشير إليها."
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""

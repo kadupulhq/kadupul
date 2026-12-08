@@ -3400,10 +3400,9 @@ Rollback does not undo a delete, duplicate or sync that was already made.
 The aggregate template list at `/templates/aggregates` has a checkbox column and a
 Delete selected button that opens one confirmation page,
 `/templates/aggregates/actions/delete?ids[]=...`, for the whole selection (1 to 100
-templates). `aggregate_templates.php` is unchanged in this slice: it still serves
-the editor, its own Delete form and the list link "Bulk actions and advanced
-filters" is replaced by the native button, while Create and the template names
-still open the PHP editor until its slice ships. The confirmation names each
+templates). `aggregate_templates.php` still serves the editor, the list link "Bulk
+actions and advanced filters" is replaced by the native button, and Create and the
+template names still open the PHP editor until its slice ships. The confirmation names each
 template with the number of aggregate graphs that use it, carries a CSRF token, the
 selection and one revision per template, and posts to the same URL. GET never
 writes.
@@ -3418,7 +3417,7 @@ so a template renamed, or an aggregate graph created from or detached from it,
 after the page was shown answers 409 and nothing is written. A template that no
 longer exists answers 404.
 
-The worker runs the statements of `aggregate_form_actions()` in their order: the
+The worker runs the statements the Delete branch of `aggregate_form_actions()` ran, in their order: the
 template row, its `aggregate_graph_templates_item` rows, its
 `aggregate_graph_templates_graph` row, then the aggregate graphs that used it are
 detached (`aggregate_template_id = 0, template_propogation = ''`), not deleted. It
@@ -3432,12 +3431,13 @@ aggregate graph created from a template by a concurrent request after the check
 can commit after the delete, leaving a graph that names a deleted template; the
 legacy page had the same gap and the table has no foreign key.
 
-Both write paths exist until the shim slice: the old list and its Delete form in
-`aggregate_templates.php` stay reachable (the console menu still opens that
-script), and they delete without a revision check or locks, as before. The next
-slices make `aggregate_templates.php` a `LegacyPageForwarder` shim, after which
-only the Symfony routes write. A form posted to the old URL during that deploy
-gets 409.
+Only the worker deletes aggregate templates. While the old page and the Symfony
+routes coexist, the Delete form of `aggregate_templates.php` (its confirmation and
+its confirmed submission, `drp_action=1`) answers 409 and writes nothing, as the
+device template legacy route does for a replayed form: it cannot check a revision or lock the rows. Its
+statements and the confirmation markup are removed from the page. Any other
+`drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
+`aggregate_templates.php` a `LegacyPageForwarder` shim.
 
 ### Data query settings
 

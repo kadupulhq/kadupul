@@ -527,18 +527,10 @@ msgstr "彙總圖表重新產生失敗。範本設定可能已儲存；請在重
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "無法確認彙總範本設定。請在重試前檢閱圖表設定。"
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "單擊“繼續”以刪除以下聚合圖表模板。"
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "可刪除"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "刪除顏色模板"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18010,3 +18002,7 @@ msgstr "VDEF [新增]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "無法刪除使用中的 VDEF。使用中是指正在被圖表或圖表範本參照。"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""

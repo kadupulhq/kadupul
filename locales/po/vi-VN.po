@@ -527,18 +527,10 @@ msgstr "Tạo lại đồ thị tổng hợp thất bại. Các cài đặt mẫ
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Không thể xác nhận cài đặt mẫu tổng hợp. Hãy xem lại cài đặt đồ thị trước khi thử lại."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Mẫu biểu đồ tổng hợp sau."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Xóa"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Xóa (các) mẫu màu"
 
 #: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
@@ -18010,3 +18002,7 @@ msgstr "VDEFs [mới]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEFs đang sử dụng không thể bị xóa. Đang sử dụng được định nghĩa là được tham chiếu bởi Biểu đồ hoặc Mẫu biểu đồ."
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
