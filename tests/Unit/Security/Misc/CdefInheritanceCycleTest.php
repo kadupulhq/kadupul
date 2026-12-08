@@ -62,6 +62,12 @@ function db_fetch_assoc($sql)
         throw new \RuntimeException('inheritance search did not stop');
     }
 
+    /* the clauses the answer below relies on */
+    foreach (array('type = 5', 'ORDER BY parent_id, sequence') as $clause) {
+        if (!str_contains($sql, $clause)) {
+            throw new \RuntimeException('The inherited CDEF search lost: ' . $clause);
+        }
+    }
     preg_match('/IN\(([^)]*)\)/', $sql, $match);
     $rows = array();
     $ids  = array_map('intval', explode(',', str_replace("'", '', $match[1])));
@@ -214,6 +220,11 @@ function db_fetch_assoc_prepared($sql, $params = array()) {
 function db_fetch_assoc($sql) {
     if (++$GLOBALS['cic_queries'] > 20) {
         throw new RuntimeException('inheritance search did not stop');
+    }
+    foreach (array('type = 5', 'ORDER BY parent_id, sequence') as $clause) {
+        if (!str_contains($sql, $clause)) {
+            throw new RuntimeException('The inherited CDEF search lost: ' . $clause);
+        }
     }
     preg_match('/IN\(([^)]*)\)/', $sql, $match);
     $rows = array();
