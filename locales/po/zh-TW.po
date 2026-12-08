@@ -15124,6 +15124,10 @@ msgid "The package download or validation failed"
 msgstr "套件下載或驗證失敗"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "無法建立暫存套件檔案。"
 
@@ -16264,6 +16268,18 @@ msgstr "請參閱 cacti.log 以取得更多資訊，並檢查 XML 檔案的語�
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "由於匯出錯誤，部分 CDEF 項目將無法匯入！請聯絡範本提供者以取得更新的匯出檔。"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

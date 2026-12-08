@@ -15124,6 +15124,10 @@ msgid "The package download or validation failed"
 msgstr "软件包下载或验证失败"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "无法创建临时包文件。"
 
@@ -16264,6 +16268,18 @@ msgstr "有关详细信息，请参阅cacti.log，并查看 XML 文件的语法�
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "由于导出错误，某些CDEF项目将无法导入！请与模板提供商联系以获取更新的导出。"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

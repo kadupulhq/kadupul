@@ -209,7 +209,7 @@ function run_page($base, array $files, $mode = '', $target = '')
         PHP;
 
     $root   = dirname(__DIR__, 2);
-    $result = run_child($base, extract_functions($root . '/package_import.php', array('package_import_normalize_selected_file', 'form_save')) . extract_functions($root . '/lib/html_utility.php', array('cacti_uploaded_file_path')) . 'form_save();', $prologue, $files, $mode, $target);
+    $result = run_child($base, extract_functions($root . '/package_import.php', array('package_import_normalize_selected_file', 'form_save')) . extract_functions($root . '/lib/html_utility.php', array('cacti_uploaded_file_path', 'cacti_upload_failed')) . 'form_save();', $prologue, $files, $mode, $target);
 
     $result['page']   = json_decode((string) @file_get_contents($result['dir'] . '/page.json'), true);
     $result['upload'] = file_exists($result['dir'] . '/upload.xml');
@@ -352,7 +352,7 @@ test('the page imports nothing from an upload PHP reports as failed or did not r
     }
 
     expect($result['page']['header'] ?? null)->toBe('Location: package_import.php')
-        ->and($result['page']['messages'] ?? null)->toBeNull()
+        ->and($result['page']['messages'] ?? null)->toBe(array(array('import_fail', 'The package file was not uploaded completely. Select the file and try again.')))
         ->and($result['page']['session'])->toBeFalse();
 
     foreach (array_keys($this->files) as $name) {

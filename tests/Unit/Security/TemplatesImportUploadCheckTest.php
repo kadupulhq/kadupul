@@ -24,12 +24,15 @@ function run_templates_import(int $error, bool $uploaded): array
     file_put_contents($dir . '/upload.xml', '<cacti></cacti>');
 
     $page   = \test_php_function_source(file_get_contents($root . '/templates_import.php'), 'form_save');
-    $helper = \test_php_function_source(file_get_contents($root . '/lib/html_utility.php'), 'cacti_uploaded_file_path');
+    $helper = \test_php_function_source(file_get_contents($root . '/lib/html_utility.php'), 'cacti_uploaded_file_path') . \test_php_function_source(file_get_contents($root . '/lib/html_utility.php'), 'cacti_upload_failed');
 
     $stubs = <<<'PHP'
         function isset_request_var($name) { return $name === 'save_component_import'; }
         // reached only once the upload is accepted; the import itself is covered elsewhere
         function get_filter_request_var($name) { $GLOBALS['events'][] = 'accepted'; exit; }
+        const MESSAGE_LEVEL_ERROR = 3;
+        function __($text) { return $text; }
+        function raise_message($id, $text, $level) { $GLOBALS['events'][] = 'message:' . $text; }
         function header($value) { $GLOBALS['events'][] = 'header:' . $value; }
         function is_uploaded_file($path) { return getenv('UPLOADED') === '1'; }
         PHP;
@@ -68,9 +71,10 @@ test('a complete upload is accepted', function () {
     expect(run_templates_import(UPLOAD_ERR_OK, true))->toBe(array('accepted'));
 });
 
-test('an upload PHP reports as failed or did not receive is not imported', function (int $error, bool $uploaded) {
-    expect(run_templates_import($error, $uploaded))->toBe(array('header:Location: templates_import.php'));
+test('an upload PHP reports as failed or did not receive is not imported', function (int $error, bool $uploaded, string $message) {
+    expect(run_templates_import($error, $uploaded))->toBe(array('message:' . $message, 'header:Location: templates_import.php'));
 })->with(array(
-    'partial upload' => array(UPLOAD_ERR_PARTIAL, true),
-    'not an upload' => array(UPLOAD_ERR_OK, false),
+    'partial upload' => array(UPLOAD_ERR_PARTIAL, true, 'The template file was not uploaded completely. Select the file and try again.'),
+    'not an upload' => array(UPLOAD_ERR_OK, false, 'The template file was not uploaded completely. Select the file and try again.'),
+    'no file chosen' => array(UPLOAD_ERR_NO_FILE, false, 'Select a template file to import.'),
 ));

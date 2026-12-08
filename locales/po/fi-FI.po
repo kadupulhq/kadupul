@@ -14543,6 +14543,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Käyttääksesi tätä lisäosaa sinun on ensin suoritettava lisäosan hakemistossa oleva <b><i class=\"deviceUp\">genkey.php</i></b>-skripti.  Kun se on valmis, sinulla on julkinen ja yksityinen avain pakettiesi allekirjoittamiseen."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Väliaikaisen pakettitiedoston luominen ei onnistunut."
 
@@ -15474,6 +15478,18 @@ msgstr "Tallenna tiedosto paikallisesti"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Käytettävissä olevat mallit [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

@@ -14563,6 +14563,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Да бисте користили овај додатак, прво морате покренути скрипту <b><i class=\"deviceUp\">genkey.php</i></b> у директоријуму додатка.  Када то завршите, имаћете јавни и приватни кључ који се користе за потписивање ваших пакета."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Није могуће креирати привремену датотеку пакета."
 
@@ -15503,6 +15507,18 @@ msgstr "Сачувај датотеку локално"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Доступни шаблони [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

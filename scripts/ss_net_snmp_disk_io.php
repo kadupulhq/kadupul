@@ -46,6 +46,21 @@ function ss_net_snmp_disk_io($host_id_or_hostname = '') {
 	$found    = false;
 
 	/* Without a private state directory every run reports no previous sample. */
+	if ($tmpdir === null) {
+		$store->reportRefusal(
+			'ss_net_snmp_disk_io',
+			static function ($message) {
+				cacti_log($message, false, 'POLLER');
+			},
+			static function () {
+				return (int) read_config_option('state_refusal_logged_ss_net_snmp_disk_io', true);
+			},
+			static function ($when) {
+				set_config_option('state_refusal_logged_ss_net_snmp_disk_io', (string) $when);
+			}
+		);
+	}
+
 	$state = $tmpdir !== null ? $store->read("$tmpdir/$tmpfile") : null;
 
 	if ($state !== null) {

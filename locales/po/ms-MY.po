@@ -14523,6 +14523,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Untuk menggunakan Pemalam ini, anda mesti menjalankan skrip <b><i class=\"deviceUp\">genkey.php</i></b> dalam direktori pemalam terlebih dahulu.  Setelah selesai, anda akan mempunyai kunci awam dan persendirian yang digunakan untuk menandatangani pakej anda."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Tidak dapat mencipta fail pakej sementara."
 
@@ -15445,6 +15449,18 @@ msgstr "Simpan Fail Secara Setempat"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Templat Tersedia [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."
