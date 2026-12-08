@@ -47,7 +47,6 @@ final class GraphDisplayController
         if ($action === 'view' || $action === 'zoom') {
             $graph = graph_detail_row();
             if ($graph === []) {
-                raise_message('graph_not_found', __('The Graph you requested does not exist.'), MESSAGE_LEVEL_ERROR);
                 return $this->backToGraphs($request);
             }
         }

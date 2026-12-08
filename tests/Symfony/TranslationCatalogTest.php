@@ -640,8 +640,15 @@ final class TranslationCatalogTest extends TestCase
             if (str_contains($script, 'preferredRealm = storage.get(') && str_contains($script, 'preferredRealm = null;') && str_contains($script, "preferredRealm = $('#realm option:selected').val();")) {
                 continue;
             }
-            preg_match_all('/(["\'])((?:(?!\1)[^\\\\]|\\\\.)*?[A-Za-z]+ [A-Za-z]+(?:(?!\1)[^\\\\]|\\\\.)*?)\1/', $script, $strings);
+            // Consume each string, including single-word strings, before inspecting its
+            // contents. Otherwise a closing quote can match the opening quote of
+            // the next string and the intervening JavaScript is mistaken for prose.
+            $script = (string) preg_replace('/\{\{.*?\}\}|\{%.*?%\}/s', "\x00", $script);
+            preg_match_all('/(["\'])((?:(?!\1)[^\\\\\r\n]|\\\\.)*)\1/', $script, $strings);
             foreach ($strings[2] as $string) {
+                if (preg_match('/[A-Za-z]+ [A-Za-z]+/', $string) !== 1) {
+                    continue;
+                }
                 if (trim($script) !== '' && preg_match('/\A\s*alert\s*\(\s*(["\'])' . preg_quote($string, '/') . '\1\s*\)\s*;?\s*\z/', $script) === 1) {
                     $found[] = self::visible($string);
                     continue;
@@ -676,6 +683,8 @@ final class TranslationCatalogTest extends TestCase
         self::assertSame(['Search'], self::literalText('<input title="Search" value="{{ x }}">'));
         self::assertSame(['Go'], self::literalText('<input type="submit" value="Go">'));
         self::assertSame(['Close dialog'], self::literalText("<script>alert('Close dialog');</script>"));
+        self::assertSame([], self::literalText("<script>select('#a'); if (x > 0) { return select('#b'); }</script>"));
+        self::assertSame(['Graph is unavailable.'], self::literalText("<script>select('#a'); show('Graph is unavailable.'); select('#b');</script>"));
         self::assertSame([], self::literalText('<option value="ASC">{{ x }}</option><script>var a = "x";</script>'));
     }
 }
