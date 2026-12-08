@@ -2,28 +2,33 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Authenticated-only About page parity against real HTTP and MariaDB."""
 import base64
+from http.client import HTTPConnection, HTTPSConnection
 import time
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+from urllib.request import Request
 
 
 def verify_csp_report(base, check):
     # Browsers send reports without a logged-in session. Exercise the physical
     # forwarder in both measured session-handler runs.
-    url = base + '/csp_report.php'
+    fixture = urlsplit(base)
+    connection_type = {'http': HTTPConnection, 'https': HTTPSConnection}[fixture.scheme]
+    path = fixture.path.rstrip('/') + '/csp_report.php'
+    connection = connection_type(fixture.hostname, fixture.port, timeout=15)
     try:
-        response = urlopen(url, timeout=15)
-    except HTTPError as error:
-        response = error
-    with response:
+        connection.request('GET', path)
+        response = connection.getresponse()
         check(response.status == 405 and response.headers.get('Allow') == 'POST' and response.read() == b'',
               'The legacy CSP report entry rejects GET and allows POST')
 
-    report = b'{"csp-report":{"violated-directive":"script-src","blocked-uri":"inline"}}'
-    request = Request(url, data=report, headers={'Content-Type': 'application/csp-report'})
-    with urlopen(request, timeout=15) as response:
+        report = b'{"csp-report":{"violated-directive":"script-src","blocked-uri":"inline"}}'
+        connection.request('POST', path, body=report, headers={'Content-Type': 'application/csp-report'})
+        response = connection.getresponse()
         check(response.status == 204 and response.read() == b'',
               'The legacy CSP report entry accepts an anonymous browser report')
+    finally:
+        connection.close()
 
 
 def verify_about(harness, session, user_id, check):
