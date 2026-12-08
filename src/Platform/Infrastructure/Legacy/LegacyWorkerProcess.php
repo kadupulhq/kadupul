@@ -83,6 +83,8 @@ final readonly class LegacyWorkerProcess implements LegacyWorkerRunner
     /** PHP_BINARY is empty under Apache's module SAPI, so the interpreter is then looked up like the CLI one. */
     private function interpreter(): string
     {
-        return $this->php !== '' ? $this->php : ((new PhpExecutableFinder())->find(false) ?: 'php');
+        $found = (new PhpExecutableFinder())->find(false);
+
+        return $this->php !== '' ? $this->php : ($found === false ? 'php' : $found);
     }
 }
