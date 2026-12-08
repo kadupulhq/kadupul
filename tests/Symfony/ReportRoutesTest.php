@@ -61,6 +61,10 @@ final class ReportRoutesTest extends TestCase
     private int $manageChecks = 0;
     private int $own;
     private int $foreign;
+    /** @var list<string> engine and settings methods that fail as an unavailable worker or database would */
+    private array $failing = [];
+    /** @var array<string, \Closure> store methods that run this first: a concurrent change or a failure */
+    private array $storeFaults = [];
 
     protected function setUp(): void
     {
@@ -86,44 +90,63 @@ final class ReportRoutesTest extends TestCase
             return in_array(21, $this->realms, true) || (in_array(22, $this->realms, true) && $actor === $owner);
         });
         $container->set(ResourceAccess::class, $resources);
-        $container->set(ReportStore::class, new DbalReportStore($this->database));
+        // The real store; a fault runs first only where a test injects one.
+        $real = new DbalReportStore($this->database);
+        $store = $this->createStub(ReportStore::class);
+        foreach ((new \ReflectionClass(ReportStore::class))->getMethods() as $method) {
+            $name = $method->getName();
+            $store->method($name)->willReturnCallback(function (mixed ...$arguments) use ($real, $name): mixed {
+                if (isset($this->storeFaults[$name])) {
+                    ($this->storeFaults[$name])(...$arguments);
+                }
+                return $real->{$name}(...$arguments);
+            });
+        }
+        $container->set(ReportStore::class, $store);
         $container->set(DbalReportManagementCatalog::class, new DbalReportManagementCatalog($this->database));
 
         $settings = $this->createStub(ReportSettings::class);
         $settings->method('pollerInterval')->willReturn(300);
-        $settings->method('defaults')->willReturn(['from_name' => 'Ops', 'from_email' => 'ops@example.test', 'attachment_type' => 1]);
-        $settings->method('formatFiles')->willReturn(['default.format' => 'Default']);
+        $settings->method('defaults')->willReturnCallback(fn(): array => $this->available('defaults', ['from_name' => 'Ops', 'from_email' => 'ops@example.test', 'attachment_type' => 1]));
+        $settings->method('formatFiles')->willReturnCallback(fn(): array => $this->available('formatFiles', ['default.format' => 'Default']));
         $settings->method('attachmentTypes')->willReturn([1 => 'Inline PNG Image', 3 => 'Attached PNG Image']);
         $container->set(ReportSettings::class, $settings);
 
         $engine = $this->createStub(ReportEngine::class);
         $engine->method('preview')->willReturnCallback(function (ReportScope $scope, int $actor, int $id): string {
+            $this->available('preview');
             $this->engineCalls[] = ['preview', [$scope, $actor, $id]];
             return '<html><body><script>alert(1)</script>Preview</body></html>';
         });
         $engine->method('events')->willReturnCallback(function (ReportScope $scope, int $actor, int $id): array {
+            $this->available('events');
             $this->engineCalls[] = ['events', [$scope, $actor, $id]];
             return ['2026-12-07 08:00:00 - Monday'];
         });
         $engine->method('send')->willReturnCallback(function (ReportScope $scope, int $actor, array $ids): array {
+            $this->available('send');
             $this->engineCalls[] = ['send', [$scope, $actor, $ids]];
             return array_map(static fn(int $id): array => ['report' => $id, 'sent' => $id === 1, 'message' => $id === 1 ? "Report 'Mine <b>' Sent Successfully" : 'not-owner'], $ids);
         });
         $engine->method('itemChoices')->willReturnCallback(function (ReportScope $scope, int $actor, int $tree, array $selected): array {
+            $this->available('itemChoices');
             $this->engineCalls[] = ['itemChoices', [$tree, $selected]];
             return ['tree_id' => $tree > 0 ? $tree : 5, 'trees' => [5 => 'Allowed tree'], 'branches' => $tree === 5 || $tree === 0 ? [6 => 'Allowed branch'] : [],
                 'sites' => [2 => 'Site'], 'device_templates' => [3 => 'Template'],
                 'labels' => ['host_id' => $selected['host_id'] === 40 ? '#40' : 'Any', 'graph_template_id' => 'Any', 'local_graph_id' => 'None']];
         });
         $engine->method('rejectedItemFields')->willReturnCallback(function (ReportScope $scope, int $actor, array $ids): array {
+            $this->available('rejectedItemFields');
             $this->engineCalls[] = ['rejectedItemFields', $ids];
             return array_values(array_intersect($this->rejected, array_keys($ids)));
         });
         $engine->method('hiddenItemFields')->willReturnCallback(function (ReportScope $scope, int $actor, int $report): array {
+            $this->available('hiddenItemFields');
             $this->engineCalls[] = ['hiddenItemFields', $report];
             return $this->hidden ?? array_fill_keys(array_map(intval(...), $this->database->fetchFirstColumn('SELECT id FROM reports_items WHERE report_id = ?', [$report])), []);
         });
         $engine->method('options')->willReturnCallback(function (ReportScope $scope, int $actor, string $kind, string $term, array $filters): array {
+            $this->available('options');
             $this->engineCalls[] = ['options', [$kind, $term, $filters]];
             return [['id' => 4, 'label' => 'core <1>']];
         });
@@ -444,7 +467,12 @@ final class ReportRoutesTest extends TestCase
         $tab = (string) $this->get('/reports/user/1?tab=preview')->getContent();
         self::assertStringContainsString('sandbox="allow-same-origin"', $tab);
         self::assertStringNotContainsString('alert(1)', $tab);
-        self::assertStringContainsString('2026-12-07 08:00:00 - Monday', (string) $this->get('/reports/user/1?tab=events')->getContent());
+        $events = \Dom\HTMLDocument::createFromString((string) $this->get('/reports/user/1?tab=events')->getContent(), LIBXML_NOERROR);
+        $table = $events->querySelector('#report-edit table');
+        self::assertNotNull($table);
+        // A one-column table still names its column for assistive technology.
+        self::assertSame(['Next Timestamp for Sending Mail Report'], array_map(static fn(\Dom\Element $th): string => $th->textContent, iterator_to_array($table->querySelectorAll('thead th[scope="col"]'))));
+        self::assertSame(['2026-12-07 08:00:00 - Monday'], array_map(static fn(\Dom\Element $td): string => $td->textContent, iterator_to_array($table->querySelectorAll('tbody td'))));
     }
 
     public function testLegacyEntryPointsRedirectWithoutChangingAnything(): void
@@ -529,6 +557,161 @@ final class ReportRoutesTest extends TestCase
         self::assertStringContainsString('Mine &lt;b&gt;', $html);
         $denied = $this->kernel->handle(Request::create('/reports/user/' . $this->foreign, cookies: ['Cacti' => 'fixture']));
         self::assertSame('Accès refusé.', $denied->getContent());
+    }
+
+    public function testAMalformedListQueryIs400AndAnUnreadableListIs502(): void
+    {
+        foreach (['/reports/user?rows=7', '/reports/user?other=1', '/reports/user?filter[]=x'] as $path) {
+            self::assertSame([400, 'Invalid report selection.'], [$this->get($path)->getStatusCode(), $this->get($path)->getContent()], $path);
+        }
+        // A finished bulk action reports back through done=, which is not a filter.
+        self::assertSame(200, $this->get('/reports/user?done=disable&rows=10')->getStatusCode());
+        // The owner names come from user_auth, which nothing else here reads.
+        $this->database->executeStatement('DROP TABLE user_auth');
+        $unreadable = $this->get('/reports/user');
+        self::assertSame([502, 'Unable to load this list. Reload before retrying.'], [$unreadable->getStatusCode(), $unreadable->getContent()]);
+    }
+
+    public function testAnUnavailableWorkerOrSettingIsA502AndNothingIsWritten(): void
+    {
+        $base = '/reports/user/' . $this->own;
+        $item = ReportSchema::item($this->database, $this->own, 1);
+        $before = $this->snapshot();
+        $load = 'Unable to load the report. Reload before retrying.';
+        $this->failing = ['defaults'];
+        self::assertSame([502, $load], $this->outcome($this->get('/reports/user/new')));
+        $this->failing = ['formatFiles'];
+        self::assertSame([502, $load], $this->outcome($this->get('/reports/user/new')));
+        self::assertSame([502, $load], $this->outcome($this->get($base)));
+        self::assertSame([502, $load], $this->outcome($this->post($base, ['report' => $this->details('Renamed', $this->revision($this->own))])));
+
+        $this->failing = ['hiddenItemFields', 'events', 'preview', 'itemChoices'];
+        foreach ([$base . '?tab=items', $base . '?tab=events', $base . '/preview', $base . '/items/new', $base . '/items/' . $item] as $path) {
+            self::assertSame([502, $load], $this->outcome($this->get($path)), $path);
+        }
+        self::assertSame([502, $load], $this->outcome($this->post($base . '/items/' . $item, ['report_item' => $this->item(['revision' => $this->itemRevision($item)])])));
+        $this->failing = ['options'];
+        self::assertSame([502, 'Unable to load this list. Reload before retrying.'], $this->outcome($this->get('/reports/user/options/hosts?term=co')));
+        $this->failing = ['send'];
+        self::assertSame([502, 'The send outcome is uncertain. Check the log before sending again.'], $this->outcome($this->post($base . '/send', ['report_action' => ['selection' => (string) $this->own, '_token' => 'csrf-token']])));
+        // The item save re-reads its choices, then checks the ids it would store.
+        $this->failing = ['rejectedItemFields'];
+        self::assertSame([502, $load], $this->outcome($this->post($base . '/items/new', ['report_item' => $this->item(['host_id' => '41'])])));
+        self::assertSame(['itemChoices', [0, ['host_id' => -1, 'graph_template_id' => -1, 'local_graph_id' => 0]]], end($this->engineCalls));
+        self::assertSame($before, $this->snapshot());
+    }
+
+    public function testStoredChoicesTheInstallationNoLongerOffersStaySelected(): void
+    {
+        $path = '/reports/user/' . $this->own;
+        $this->database->update('reports', ['format_file' => 'retired.format', 'attachment_type' => 13], ['id' => $this->own]);
+        $page = (string) $this->get($path)->getContent();
+        self::assertStringContainsString('<option value="retired.format" selected="selected">retired.format</option>', $page);
+        self::assertStringContainsString('<option value="13" selected="selected">13</option>', $page);
+        $saved = $this->post($path, ['report' => ['format_file' => 'retired.format', 'attachment_type' => '13'] + $this->details('Kept', $this->revision($this->own))]);
+        self::assertSame(303, $saved->getStatusCode(), (string) $saved->getContent());
+        self::assertSame(['retired.format', '13'], [$this->column($this->own, 'format_file'), $this->column($this->own, 'attachment_type')]);
+
+        $item = ReportSchema::item($this->database, $this->own, 1, ['item_type' => 5, 'site_id' => 9, 'host_template_id' => 8]);
+        $page = (string) $this->get($path . '/items/' . $item)->getContent();
+        self::assertStringContainsString('<option value="9" selected="selected">#9</option>', $page);
+        self::assertStringContainsString('<option value="8" selected="selected">#8</option>', $page);
+        $kept = $this->post($path . '/items/' . $item, ['report_item' => $this->item(['site_id' => '9', 'host_template_id' => '8', 'revision' => $this->itemRevision($item)])]);
+        self::assertSame(303, $kept->getStatusCode(), (string) $kept->getContent());
+        self::assertSame(['9', '8'], array_map('strval', array_values((array) $this->database->fetchAssociative('SELECT site_id, host_template_id FROM reports_items WHERE id = ?', [$item]))));
+    }
+
+    public function testAFailedOrLostSaveIsNeverReportedAsDone(): void
+    {
+        $path = '/reports/user/' . $this->own;
+        $first = ReportSchema::item($this->database, $this->own, 1);
+        $second = ReportSchema::item($this->database, $this->own, 2);
+        $uncertain = [502, 'Save outcome is uncertain. Reload before retrying.'];
+        $before = $this->snapshot();
+        $this->database->executeStatement("CREATE TRIGGER refuse_report_write BEFORE UPDATE ON reports BEGIN SELECT RAISE(ABORT, 'disk full'); END");
+        $this->database->executeStatement("CREATE TRIGGER refuse_item_insert BEFORE INSERT ON reports_items BEGIN SELECT RAISE(ABORT, 'disk full'); END");
+        $this->database->executeStatement("CREATE TRIGGER refuse_item_update BEFORE UPDATE ON reports_items BEGIN SELECT RAISE(ABORT, 'disk full'); END");
+        self::assertSame($uncertain, $this->outcome($this->post($path, ['report' => $this->details('Renamed', $this->revision($this->own))])));
+        self::assertSame($uncertain, $this->outcome($this->post('/reports/user/action/disable', ['report_action' => ['selection' => (string) $this->own, '_token' => 'csrf-token']])));
+        self::assertSame($uncertain, $this->outcome($this->post($path . '/items/new', ['report_item' => $this->item([])])));
+        self::assertSame($uncertain, $this->outcome($this->post($path . '/items/' . $second . '/up', ['_token' => 'csrf-token'])));
+        self::assertSame($before, $this->snapshot());
+        foreach (['refuse_report_write', 'refuse_item_insert', 'refuse_item_update'] as $trigger) {
+            $this->database->executeStatement('DROP TRIGGER ' . $trigger);
+        }
+
+        // Deleted by someone else after this request loaded it.
+        $this->storeFaults['saveItem'] = fn(int $report, ?int $item): int => $this->database->delete('reports_items', ['id' => $item]);
+        self::assertSame([404, 'Report item not found.'], $this->outcome($this->post($path . '/items/' . $first, ['report_item' => $this->item(['revision' => $this->itemRevision($first)])])));
+        $this->storeFaults['save'] = fn(?int $id): int => $this->database->delete('reports', ['id' => $id]);
+        self::assertSame([404, 'Report not found.'], $this->outcome($this->post($path, ['report' => $this->details('Renamed', $this->revision($this->own))])));
+        self::assertSame([[], [$second]], [$this->database->fetchAllAssociative('SELECT id FROM reports WHERE id = ?', [$this->own]), $this->items()]);
+
+        // An item of a report the actor may not manage is refused before any change.
+        $foreign = ReportSchema::item($this->database, $this->foreign, 1);
+        self::assertSame([403, 'Access denied.'], $this->outcome($this->post('/reports/user/' . $this->foreign . '/items/' . $foreign . '/remove', ['_token' => 'csrf-token'])));
+        self::assertSame((string) $foreign, (string) $this->database->fetchOne('SELECT id FROM reports_items WHERE id = ?', [$foreign]));
+    }
+
+    public function testADuplicateRefusedForItsNameStillNeedsTheNamesItShows(): void
+    {
+        $this->storeFaults['names'] = static fn(): never => throw new \RuntimeException('The database is unavailable.');
+        $before = $this->snapshot();
+        $refused = $this->post('/reports/user/action/duplicate', ['report_action' => ['selection' => (string) $this->own, 'name_format' => '<name>' . str_repeat('x', 100), '_token' => 'csrf-token']]);
+        self::assertSame([502, 'Unable to load this list. Reload before retrying.'], $this->outcome($refused));
+        self::assertSame($before, $this->snapshot());
+    }
+
+    public function testABulkConfirmationListsOnlyValidManageableReports(): void
+    {
+        $action = '/reports/user/action/delete';
+        // The list submits its chosen action as a field; the confirmation is that action's page.
+        $chosen = $this->get($action . '?operation=disable&ids[]=' . $this->own);
+        self::assertSame([302, '/reports/user/action/disable?ids%5B0%5D=' . $this->own], [$chosen->getStatusCode(), $chosen->headers->get('Location')]);
+        foreach (['?ids[]=0', '?ids[]=1x', '?ids[]=' . $this->own . '&ids[]=-1', '', '?ids=1', '?ids[a]=1'] as $query) {
+            self::assertSame([400, 'Invalid report selection.'], $this->outcome($this->get($action . $query)), $query);
+        }
+        // A report that does not exist is dropped, as legacy dropped it.
+        $page = (string) $this->get($action . '?ids[]=' . $this->own . '&ids[]=999')->getContent();
+        self::assertStringContainsString('value="' . $this->own . '"', $page);
+        self::assertStringNotContainsString('999', $page);
+        self::assertSame([403, 'Access denied.'], $this->outcome($this->get($action . '?ids[]=999')));
+        $this->storeFaults['owners'] = static fn(): never => throw new \RuntimeException('The database is unavailable.');
+        self::assertSame([502, 'Unable to load this list. Reload before retrying.'], $this->outcome($this->get($action . '?ids[]=' . $this->own)));
+    }
+
+    public function testDetailsTakeOnlyTheirOwnPostAndItemsTheirOwnForm(): void
+    {
+        $before = $this->snapshot();
+        foreach (['items', 'preview', 'events'] as $tab) {
+            self::assertSame([405, 'Invalid report selection.'], $this->outcome($this->post('/reports/user/' . $this->own . '?tab=' . $tab, ['report' => $this->details('X', $this->revision($this->own))])), $tab);
+        }
+        self::assertSame([400, 'The form was not submitted. Reload before retrying.'], $this->outcome($this->post('/reports/user/' . $this->own . '/items/new', ['other' => []])));
+        foreach (['action=item_edit&id=&item_id=', 'action=item_edit&id=1&item_id=x', 'action=item_edit&id=1&item_id[]=1'] as $query) {
+            self::assertSame([400, 'Open Reports and use its current forms.'], $this->outcome($this->get('/reports/user/legacy?' . $query)), $query);
+        }
+        self::assertSame($before, $this->snapshot());
+    }
+
+    /**
+     * Throws as an unavailable worker or database would when the test made $method fail.
+     *
+     * @template T
+     * @param T $answer
+     * @return T
+     */
+    private function available(string $method, mixed $answer = null): mixed
+    {
+        if (in_array($method, $this->failing, true)) {
+            throw new \RuntimeException($method . ' is unavailable.');
+        }
+        return $answer;
+    }
+
+    /** @return array{int, string} */
+    private function outcome(Response $response): array
+    {
+        return [$response->getStatusCode(), (string) $response->getContent()];
     }
 
     /** @return array<string, string> */

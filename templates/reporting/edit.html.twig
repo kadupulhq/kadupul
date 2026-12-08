@@ -64,6 +64,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% elseif tab == 'events' %}
     <table class="cactiTable">
         <caption>{{ heading }}</caption>
+        <thead><tr><th scope="col">{{ 'Next Timestamp for Sending Mail Report'|trans }}</th></tr></thead>
         <tbody>{% for event in events %}<tr class="{{ loop.index is odd ? 'odd' : 'even' }}"><td>{{ event }}</td></tr>{% endfor %}</tbody>
     </table>
 {% else %}

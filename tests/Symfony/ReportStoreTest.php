@@ -151,6 +151,25 @@ class ReportStoreTest extends TestCase
         $this->store->apply(ReportOperation::Send, [$kept], 3, '');
     }
 
+    public function testAReportThatIsGoneChangesNothing(): void
+    {
+        $daily = ReportSchema::report($this->database, 7, 'Daily');
+        ReportSchema::item($this->database, $daily, 1, ['item_text' => 'one']);
+        $missing = $daily + 100;
+        self::assertSame([], $this->store->owners([]));
+        self::assertSame([], $this->store->owners([$missing]));
+        try {
+            $this->store->saveItem($missing, null, ['item_text' => 'orphan']);
+            self::fail('An item was added to a missing report.');
+        } catch (\InvalidArgumentException) {
+        }
+        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports_items WHERE report_id = ?', [$missing]));
+        // A report deleted since the selection was made is skipped; the rest are copied.
+        $this->store->apply(ReportOperation::Duplicate, [$missing, $daily], 3, '<name> (copy)');
+        self::assertSame(['Daily', 'Daily (copy)'], $this->database->fetchFirstColumn('SELECT name FROM reports ORDER BY id'));
+        self::assertSame(2, (int) $this->database->fetchOne('SELECT COUNT(*) FROM reports_items'));
+    }
+
     public function testItemsCarryTheNamesTheItemsTabShows(): void
     {
         $report = ReportSchema::report($this->database, 7, 'Daily');

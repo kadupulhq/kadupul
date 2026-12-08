@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Reporting\Domain;
 
-/** The list page's bulk actions, with the legacy drp_action numbers. */
+/** The list page's bulk actions. */
 enum ReportOperation: string
 {
     case Send = 'send';
@@ -18,14 +18,6 @@ enum ReportOperation: string
     case Disable = 'disable';
     case Delete = 'delete';
     case Own = 'own';
-
-    public static function fromLegacy(int $action): ?self
-    {
-        return match ($action) {
-            1 => self::Send, 2 => self::Duplicate, 3 => self::Enable, 4 => self::Disable, 99 => self::Delete, 100 => self::Own,
-            default => null,
-        };
-    }
 
     public function label(): string
     {

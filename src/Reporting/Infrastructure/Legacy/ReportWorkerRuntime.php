@@ -271,7 +271,9 @@ final class ReportWorkerRuntime
     {
         if ($kind === 'branches') {
             $tree = $filters['tree_id'] ?? 0;
-            $branches = self::pairs(get_allowed_branches($tree > 0 ? 'gt.id=' . $tree : ''), 'id', 'name');
+            // Without a tree, every allowed tree's branches. get_allowed_branches('')
+            // builds invalid SQL under per-device permissions, so name all trees.
+            $branches = self::pairs(get_allowed_branches($tree > 0 ? 'gt.id=' . $tree : 'gt.id > 0'), 'id', 'name');
             return array_map(static fn(int $id, string $name): array => ['id' => $id, 'label' => $name], array_keys($branches), $branches);
         }
         // The legacy AJAX actions: every filter is an integer, and only positive ones narrow the list.

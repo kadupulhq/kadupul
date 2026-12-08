@@ -9,15 +9,16 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
+use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 
 /** The cacti.sql report tables and the tables their item labels join, in SQLite. */
 final class ReportSchema
 {
-    public static function connection(): Connection
+    public static function connection(?Configuration $configuration = null): Connection
     {
-        $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true], $configuration);
         foreach ([
             "CREATE TABLE reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INT NOT NULL DEFAULT 0, name TEXT NOT NULL DEFAULT '',
                 cformat TEXT NOT NULL DEFAULT '', format_file TEXT NOT NULL DEFAULT '', font_size INT NOT NULL DEFAULT 0, alignment INT NOT NULL DEFAULT 0,

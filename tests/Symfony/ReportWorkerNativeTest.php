@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Runner\CodeCoverage;
 use Symfony\Component\Process\Process;
 
 /**
@@ -24,6 +25,8 @@ final class ReportWorkerNativeTest extends TestCase
     private const int OWNER = 42;
     private const int OTHER = 43;
 
+    private static ?bool $childPcovLoaded = null;
+    private static bool $coverageRejectionsVerified = false;
     private ?\PDO $database = null;
     private string $schema = '';
     private string $directory = '';
@@ -210,6 +213,62 @@ final class ReportWorkerNativeTest extends TestCase
         self::assertSame([], $hidden[$ids[7]]);
         self::assertCount(9, $hidden);
         self::assertSame(['status' => 'ok', 'actor' => self::OWNER, 'outcome' => 'denied'], $this->worker('user', self::OWNER, ['operation' => 'hidden', 'reports' => [2]]));
+
+        // Sites and the templates of enabled devices are the item form's lists; graph templates follow the actor's permissions.
+        $this->database->exec("INSERT INTO sites (id, name) VALUES (3, 'Main site')");
+        $this->database->exec("INSERT INTO host_template (id, hash, name) VALUES (4, 'b0000000000000000000000000000004', 'Linux'), (5, 'b0000000000000000000000000000005', 'Retired')");
+        $this->database->exec('UPDATE host SET host_template_id = 4 WHERE id = 10');
+        $this->database->exec("INSERT INTO host (id, description, hostname, host_template_id, deleted, disabled) VALUES (12, 'disabled host', '192.0.2.12', 5, '', 'on')");
+        $listed = $this->worker('user', self::OWNER, ['operation' => 'choices', 'filters' => ['tree_id' => 5]]);
+        self::assertSame([[3 => 'Main site'], [4 => 'Linux']], [$listed['sites'], $listed['device_templates']]);
+        self::assertSame([], $check(['site_id' => 3, 'host_template_id' => 4, 'graph_template_id' => 21]));
+        self::assertSame(['site_id', 'host_template_id', 'graph_template_id'], $check(['site_id' => 9, 'host_template_id' => 5, 'graph_template_id' => 20]));
+    }
+
+    public function testOptionsListOnlyWhatTheActorMaySee(): void
+    {
+        $this->database->exec("INSERT INTO graph_templates (id, hash, name) VALUES (20, 'a0000000000000000000000000000020', 'Closed template'), (21, 'a0000000000000000000000000000021', 'Open template')");
+        $this->database->exec('INSERT INTO graph_local (id, graph_template_id, host_id) VALUES (30, 20, 10), (31, 21, 10), (32, 21, 11)');
+        $this->database->exec("INSERT INTO graph_templates_graph (local_graph_id, graph_template_id, title, title_cache) VALUES (30, 20, 'Closed graph', 'Closed graph'), (31, 21, 'Open <graph>', 'Open <graph>'), (32, 21, 'Secret graph', 'Secret graph')");
+        // Template 20 is denied; graphs are default-deny with 31 as the exception.
+        $this->database->exec('INSERT INTO user_auth_perms (user_id, item_id, type) VALUES (42, 20, 4), (42, 31, 1)');
+        $this->database->exec("UPDATE host SET site_id = 3 WHERE id = 10");
+        $options = fn(string $kind, string $term = '', array $filters = []): array => $this->worker('user', self::OWNER, ['operation' => 'options', 'kind' => $kind, 'term' => $term, 'filters' => $filters])['options'];
+        $any = [['id' => -1, 'label' => 'Any'], ['id' => 0, 'label' => 'None']];
+        self::assertSame([...$any, ['id' => 10, 'label' => 'visible host']], $options('hosts'));
+        self::assertSame([['id' => 10, 'label' => 'visible host']], $options('hosts', 'visible'));
+        // Only positive filters narrow the list.
+        self::assertSame($any, $options('hosts', '', ['site_id' => 4, 'host_template_id' => -1]));
+        self::assertSame([...$any, ['id' => 10, 'label' => 'visible host']], $options('hosts', '', ['site_id' => 3]));
+        // The helpers HTML-escape labels for jQuery UI; the page gets the plain text.
+        self::assertSame([['id' => 31, 'label' => 'Open <graph>']], $options('graphs'));
+        self::assertSame([['id' => 31, 'label' => 'Open <graph>']], $options('graphs', '', ['host_id' => 10, 'graph_template_id' => 21]));
+        self::assertSame([], $options('graphs', '', ['host_id' => 10, 'graph_template_id' => 20]));
+        self::assertSame([...$any, ['id' => 21, 'label' => 'Open template']], $options('graph-templates'));
+        self::assertSame($any, $options('graph-templates', '', ['host_id' => 11]));
+        self::assertSame([['id' => 7, 'label' => 'Branch: Open branch']], $options('branches', '', ['tree_id' => 5]));
+        self::assertSame([], $options('branches', '', ['tree_id' => 6]));
+        // Without a tree, every allowed tree's branches, as legacy listed them. Under
+        // per-device permissions get_allowed_branches('') builds invalid SQL.
+        self::assertSame([['id' => 7, 'label' => 'Branch: Open branch']], $options('branches'));
+    }
+
+    public function testACommandOutsideTheRuntimeContractIsRefusedAfterAuthorization(): void
+    {
+        // The same actor and session pass the handoff on both pages, so a refusal below is the runtime's.
+        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 21)');
+        foreach (['user', 'admin'] as $scope) {
+            self::assertCount(14, $this->worker($scope, self::OWNER, ['operation' => 'events', 'reports' => [1]])['events'], $scope);
+        }
+        foreach ([['operation' => 'send', 'reports' => [0]], ['operation' => 'preview', 'reports' => [1, 3]], ['operation' => 'options', 'kind' => 'trees'],
+            ['operation' => 'options', 'kind' => 'hosts', 'filters' => ['branch_id' => 7]], ['operation' => 'choices', 'filters' => ['site_id' => 1]]] as $command) {
+            foreach (['user', 'admin'] as $scope) {
+                [$status, $output] = $this->run_($scope, self::OWNER, $command);
+                self::assertSame([1, '{"status":"failed"}'], [$status, $output], $scope . ' ' . json_encode($command));
+            }
+        }
+        self::assertSame([], glob($this->directory . '/mail/*.eml'));
+        self::assertSame('0', (string) $this->database->query('SELECT lastsent FROM reports WHERE id = 1')->fetchColumn());
     }
 
     /**
@@ -284,9 +343,61 @@ final class ReportWorkerNativeTest extends TestCase
             'page_path' => '/fixture/' . $page, 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],
             'cookies' => ['BrowserRealmDenialFixture' => $session], 'query' => []]
             + $command + ['reports' => [], 'kind' => '', 'term' => '', 'filters' => []];
-        $child = new Process([PHP_BINARY, '-d', 'auto_prepend_file=', $this->directory . '/bin/legacy-report-' . $scope . '.php'], null, $environment, json_encode($packet, JSON_THROW_ON_ERROR), 60);
+        $worker = 'bin/legacy-report-' . $scope . '.php';
+        $options = ['-d', 'auto_prepend_file='];
+        $scenario = hash('sha256', json_encode([$worker, $packet], JSON_THROW_ON_ERROR));
+        $measured = CodeCoverage::instance()->isActive();
+        if ($measured) {
+            if (!is_dir($this->directory . '/coverage')) {
+                self::assertTrue(mkdir($this->directory . '/coverage', 0700));
+            }
+            $options = ['-d', 'extension=pcov.so', '-d', 'pcov.enabled=1', '-d', 'pcov.directory=/',
+                '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'auto_prepend_file=' . dirname(__DIR__) . '/Fixtures/report-worker-coverage.php'];
+            if (self::$childPcovLoaded === null) {
+                $probe = new Process([PHP_BINARY, '-r', 'exit(extension_loaded("pcov") ? 0 : 1);'], timeout: 5);
+                $probe->run();
+                self::assertContains($probe->getExitCode(), [0, 1]);
+                self::$childPcovLoaded = $probe->isSuccessful();
+            }
+            if (self::$childPcovLoaded) {
+                array_splice($options, 0, 2);
+            }
+            $environment += ['KADUPUL_REPORT_COVERAGE_FIXTURE' => $this->directory, 'KADUPUL_REPORT_COVERAGE_SCENARIO' => $scenario];
+        }
+        $child = new Process([PHP_BINARY, ...$options, $this->directory . '/' . $worker], null, $environment, json_encode($packet, JSON_THROW_ON_ERROR), 60);
         $child->run();
+        if ($measured) {
+            $this->importCoverage($worker, $scenario);
+        }
 
         return [(int) $child->getExitCode(), $child->getOutput(), $child->getErrorOutput()];
+    }
+
+    private function importCoverage(string $worker, string $scenario): void
+    {
+        require_once dirname(__DIR__) . '/Helpers/NativeChildCoverageEvidence.php';
+        require_once __DIR__ . '/ReportWorkerCoverageRegistration.php';
+        $root = dirname(__DIR__, 2);
+        $reports = glob($this->directory . '/coverage/*.coverage');
+        self::assertIsArray($reports);
+        self::assertCount(1, $reports);
+        $r = ReportWorkerCoverageRegistration::class;
+        $coverage = \NativeChildCoverageEvidence::load($reports[0], $root, $r::PRODUCER, $scenario, $r::SOURCES, $r::MARKERS, [$worker]);
+        if (!self::$coverageRejectionsVerified) {
+            self::assertSame(count($r::SOURCES) + count($r::MARKERS) + 10, \NativeChildCoverageEvidence::verifyRejections(
+                $reports[0],
+                $root,
+                $r::PRODUCER,
+                $scenario,
+                $r::SOURCES,
+                $r::MARKERS,
+                [$worker],
+                'include/auth.php'
+            ));
+            self::$coverageRejectionsVerified = true;
+        }
+        CodeCoverage::instance()->codeCoverage()->merge($coverage);
+        self::assertTrue(unlink($reports[0] . '.json'));
+        self::assertTrue(unlink($reports[0]));
     }
 }

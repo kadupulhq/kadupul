@@ -7,10 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// Nothing reads input or loads Cacti before bin/legacy-console-handoff.php,
+// which answers a non-CLI request with 404 first.
 
 // include/auth.php admits reports_admin.php as realm 21, then every report is rechecked.
 // After an administrator changes the account, include/auth.php would print a
