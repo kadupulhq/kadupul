@@ -48,6 +48,10 @@
     "symfony": "app.php/graphing/gprint-presets/legacy"
   },
   {
+    "legacy": "graph_templates.php",
+    "symfony": "app.php/templates/graphs/legacy"
+  },
+  {
     "legacy": "host.php",
     "symfony": "app.php/inventory/devices/legacy"
   },

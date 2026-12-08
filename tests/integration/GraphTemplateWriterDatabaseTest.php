@@ -13,22 +13,10 @@ $applicationLoader->register(false);
 use PHPUnit\Framework\TestCase;
 
 /**
- * What graph_templates.php writes today, run as the page's own functions
- * (form_actions(), and form_save(), which now refuses) with the real lib/template.php (push_out_graph()
- * and retemplate_graphs()), lib/api_graph.php (api_duplicate_graph()) and
- * lib/variables.php (the title cache), so every push-out and cascade is the
- * shipped implementation. Tables come from cacti.sql on a disposable schema. The
- * Symfony editor and its worker must reproduce these rows, messages and redirects.
- *
- * Observed quirks recorded on purpose: the resize action rewrites the template's
- * own row and every graph row of the template, not only the template; the title
- * push-out skips the title cache when the posted title equals the stored one; a
- * template field flag (t_*) that is set keeps the graphs' own value; a duplicated template
- * keeps the title of the original graph row; the sync message of a template is keyed by
- * the template id; deleting a template detaches its graph items without touching their
- * other columns; and a posted graph_template_graph_id is written as given, whatever
- * template it belongs to (the last of these, and the push-out of a save, are now the
- * worker's: see GraphTemplateEditorWorkerNativeTest).
+ * The old graph item move and remove actions of graph_templates_items.php, run as the page's own function with the
+ * real lib sources on a disposable schema made from cacti.sql, refuse every request and write nothing: the graph
+ * template worker is the only writer (see GraphTemplateEditorWorkerNativeTest, which characterizes what the old
+ * page wrote). graph_templates.php itself is a forwarder (GraphTemplateLegacyRoutesTest).
  */
 final class GraphTemplateWriterDatabaseTest extends TestCase
 {
@@ -141,53 +129,6 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         }
     }
 
-    /** @return iterable<string, array{array<string, string>}> */
-    public static function editorForms(): iterable
-    {
-        yield 'a valid save of a template' => [['save_component_template' => '1', 'graph_template_id' => '1', 'graph_template_graph_id' => '1', 'name' => 'Renamed', 'title' => 'Renamed', 'height' => '240']];
-        yield 'a new template' => [['save_component_template' => '1', 'graph_template_id' => '0', 'graph_template_graph_id' => '0', 'name' => 'Fresh', 'title' => 'Fresh']];
-        yield 'a post without the editor marker' => [['graph_template_id' => '1']];
-    }
-
-    /**
-     * The editor saves through /templates/graphs/{id}/edit and its worker, which checks a revision this form cannot
-     * carry, so the old form answers 409 and writes nothing. What a save writes is proved through the worker by
-     * GraphTemplateEditorWorkerNativeTest on this same seed.
-     *
-     * @param array<string, string> $post
-     */
-    #[PHPUnit\Framework\Attributes\DataProvider('editorForms')]
-    public function testTheOldEditorFormIsRefusedBeforeAnyWrite(array $post): void
-    {
-        $run = $this->page('form_save', $post);
-
-        self::assertSame($this->seeded, $run['tables']);
-        self::assertSame(409, $run['status']);
-        self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $run['output']);
-        self::assertSame(['Cache-Control: private, no-store'], $run['redirects']);
-        self::assertSame([], $run['messages']);
-        self::assertSame([], $run['hooks']);
-    }
-
-    /**
-     * The bulk actions run at /templates/graphs/actions/{operation} through the worker, which checks revisions and the
-     * in-use rule this form cannot carry, so the old form answers 409 for every action and writes nothing. What each
-     * action writes is proved through the worker by GraphTemplateEditorWorkerNativeTest on this same seed.
-     */
-    public function testTheOldBulkFormIsRefusedBeforeAnyWrite(): void
-    {
-        foreach (['1', '2', '3', '4', '5', '9'] as $action) {
-            $run = $this->page('form_actions', ['drp_action' => $action, 'selected_items' => serialize([1, 2]), 'title_format' => '<template_title> (1)', 'graph_width' => '640', 'graph_height' => '200', 'image_format_id' => '3']);
-
-            self::assertSame($this->seeded, $run['tables'], $action);
-            self::assertSame(409, $run['status'], $action);
-            self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $run['output'], $action);
-            self::assertSame(['Cache-Control: private, no-store'], $run['redirects'], $action);
-            self::assertSame([], $run['messages'], $action);
-            self::assertSame([], $run['hooks'], $action);
-        }
-    }
-
     /**
      * Graph template 4 ("Items") holds an area with its legend line (40, 41), a line with its legend line (42, 43)
      * and a comment (44), in that order; graph 20 uses it with a copy of each item. Input 3 names item 40 alone, and
@@ -249,7 +190,7 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
      * @param list<string> $functions the functions of $script to cut out
      * @return array{output: string, status: int, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int|string, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
      */
-    private function page(string $entry, array $post, string $script = 'graph_templates.php', array $functions = ['form_save', 'form_actions']): array
+    private function page(string $entry, array $post, string $script, array $functions): array
     {
         $scenario = [
             'entry' => $entry,

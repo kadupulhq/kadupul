@@ -15,7 +15,6 @@ $files = array(
 	'gprint_presets.php',
 	'color_templates.php',
 	'color_templates_items.php',
-	'graph_templates.php',
 	'data_input.php',
 	'vdef.php',
 	'rrdcleaner.php',

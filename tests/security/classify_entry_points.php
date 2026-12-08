@@ -2984,6 +2984,7 @@ const REVIEWED_FEATURE_ACCESS = [
     // The graph template editor checks the Graph Templates realm itself, before the worker that reads
     // or writes starts; these keys precede the list page's prefix, which uses AdministrationListAccess.
     '/templates/graphs/actions' => GRAPH_TEMPLATE_EDITOR_ACCESS,
+    '/templates/graphs/legacy' => GRAPH_TEMPLATE_EDITOR_ACCESS,
     '/templates/graphs/new' => GRAPH_TEMPLATE_EDITOR_ACCESS,
     '/templates/graphs/{id}' => GRAPH_TEMPLATE_EDITOR_ACCESS,
     // The device template editor checks the Device Templates realm itself, before the

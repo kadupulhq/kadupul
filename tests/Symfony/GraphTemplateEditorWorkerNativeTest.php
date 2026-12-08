@@ -22,7 +22,7 @@ use Symfony\Component\Yaml\Yaml;
 /**
  * Runs the unchanged bin/legacy-graph-template-editor.php, with the real include/global.php
  * bootstrap and lib/ code, against a schema loaded from cacti.sql. Every behavior that
- * tests/integration/GraphTemplateWriterDatabaseTest characterizes in graph_templates.php and
+ * the old graph_templates.php (characterized before it became a forwarder) wrote, and
  * that the worker keeps is asserted here again, on the same seed, through the worker.
  */
 final class GraphTemplateEditorWorkerNativeTest extends TestCase

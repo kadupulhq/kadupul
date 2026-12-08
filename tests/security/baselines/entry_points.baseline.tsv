@@ -220,6 +220,7 @@ app.php/templates/devices/{id}/{kind}/{item}/remove	symfony:device_template_unli
 app.php/templates/graphs	symfony:admin_graph_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/actions/sync-result	symfony:graph_template_sync_result	methods=GET|HEAD; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/actions/{operation}	symfony:graph_template_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|resize|sync|quick-sync; ConsoleAccess realm 8 + realm 10
+app.php/templates/graphs/legacy	symfony:graph_template_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/new	symfony:graph_template_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/{id}/edit	symfony:graph_template_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/{id}/items/move	symfony:graph_template_item_move	methods=POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
@@ -281,7 +282,7 @@ graph.php	guest-or-realm:7	include/auth.php; guest_account
 graph_image.php	guest-or-realm:7	include/auth.php; guest_account, auth_text
 graph_json.php	guest-or-realm:7	include/auth.php; guest_account, auth_json
 graph_realtime.php	realm:25	guest identity from include/auth.php; own realm 25 check for every caller; reviewed at 034482f85976
-graph_templates.php	realm:10	include/auth.php
+graph_templates.php	symfony:forward	forwards to app.php/templates/graphs/legacy
 graph_templates_inputs.php	symfony:forward	forwards to app.php/graphing/graph-templates/inputs/legacy
 graph_templates_items.php	realm:10	include/auth.php
 graph_view.php	guest-or-realm:7	include/auth.php; guest_account

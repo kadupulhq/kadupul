@@ -3872,6 +3872,33 @@ template's graphs is the control; no test starts two workers at once.
 Rollback: revert restores the old page's moves and removal; rows written by either path
 stay valid. The old actions and the worker do not both write at any commit.
 
+### graph_templates.php shim
+
+`graph_templates.php` is now a `LegacyPageForwarder` shim for `app.php/templates/graphs/legacy`,
+like `aggregate_templates.php`. Old links and bookmarks forward with a 302 to the Symfony routes and
+carry only the parameters they name, each validated by the route it lands on:
+
+- the list (no action, or `list`) goes to `/templates/graphs` with `filter`, `rows`, `page`,
+  `sort_column`, `sort_direction` and `has_graphs`; the old `gt.id` and `image_format_id` sort names
+  become `id` and `image_format`, `clear=true|1` becomes `clear=1`, and `header` and every other
+  parameter are dropped;
+- `action=template_edit` with an id goes to `/templates/graphs/{id}/edit`, and without one (or `0`) to
+  `/templates/graphs/new`;
+- `action=input_edit` and `action=input_remove` go to the graph item input shim
+  (`graphing/graph-templates/inputs/legacy`) with only `action`, `graph_template_id` and `id`.
+
+A posted form answers 409 and every other action in the URL (`save`, `actions`, an unknown name) 405,
+before any worker could start; a missing session or realm answers 401 or 403 first, and an unreachable
+database 503. The old list, its Delete, Duplicate, Change Settings and Sync dropdown, the old editor, its
+graph item list with the Move and Remove links, and the old input pages are gone with the page's code.
+`graph_templates_items.php` is not forwarded: its item editor is still the legacy page, its move and
+remove actions answer 409 (they moved to the editor page), and its saves return to
+`graph_templates.php?action=template_edit`, which this shim forwards.
+
+This slice and the item move and remove slice before it merge back to back: between them the old item
+list's buttons answer 409. Rollback is a revert of the shim; the old actions it restores would write
+through the PHP paths again, so revert it together with the item slice.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,
