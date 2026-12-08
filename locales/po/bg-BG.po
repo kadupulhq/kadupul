@@ -15145,6 +15145,10 @@ msgid "The package download or validation failed"
 msgstr "Неуспешно изтегляне или валидиране на пакета"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Неуспешно създаване на временен пакетен файл."
 
@@ -16298,6 +16302,18 @@ msgstr "Вижте cacti.log за повече информация и прег�
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Някои елементи на CDEF няма да бъдат импортирани поради грешка при експортиране! Свържете се с доставчика на шаблони за актуализиран експорт."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

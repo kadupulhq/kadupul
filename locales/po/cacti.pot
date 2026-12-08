@@ -14551,6 +14551,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr ""
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr ""
 
@@ -15481,6 +15485,18 @@ msgstr ""
 #: templates_export.php
 #, php-format
 msgid "Available Templates [%s]"
+msgstr ""
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
 msgstr ""
 
 #: templates_import.php

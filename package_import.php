@@ -99,6 +99,14 @@ function form_save()
 
         $uploaded = cacti_uploaded_file_path('import_file');
 
+        if ($uploaded === false && cacti_upload_failed('import_file')) {
+            /* A file was sent but did not arrive whole: do not import an earlier package from the session. */
+            unset($_SESSION['sess_import_package']);
+            raise_message('import_fail', __('The package file was not uploaded completely. Select the file and try again.'), MESSAGE_LEVEL_ERROR);
+            header('Location: package_import.php');
+            exit;
+        }
+
         if ($uploaded !== false) {
             /* file upload */
             $xmlfile = $uploaded;

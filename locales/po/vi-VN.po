@@ -15124,6 +15124,10 @@ msgid "The package download or validation failed"
 msgstr "Tải xuống hoặc xác thực gói thất bại"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Không thể tạo tệp gói tạm thời."
 
@@ -16264,6 +16268,18 @@ msgstr "Xem cacti.log để biết thêm thông tin và kiểm tra tệp XML đ�
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Một số Mục CDEF sẽ không được nhập do lỗi xuất! Hãy liên hệ với nhà cung cấp Mẫu để lấy bản xuất đã cập nhật."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

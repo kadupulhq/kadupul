@@ -15147,6 +15147,10 @@ msgid "The package download or validation failed"
 msgstr "Upakuaji au uthibitishaji wa kifurushi umeshindikana"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Imeshindwa kuunda faili ya muda ya kifurushi."
 
@@ -16300,6 +16304,18 @@ msgstr "Tazama cacti.log kwa maelezo zaidi, na ukague faili ya XML kwa sintaksia
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Baadhi ya Vipengee vya CDEF havitaletwa kutokana na hitilafu ya kuhamisha! Wasiliana na mtoa Kiolezo kwa uhamishaji uliosasishwa."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

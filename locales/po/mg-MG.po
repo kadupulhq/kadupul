@@ -15147,6 +15147,10 @@ msgid "The package download or validation failed"
 msgstr "Tsy nahomby ny fampidinana na ny fanamarinana ny fonosana"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Tsy afaka namorona ny rakitra fonosana vonjimaika."
 
@@ -16300,6 +16304,18 @@ msgstr "Jereo ny cacti.log raha mila fanazavana fanampiny, ary diniho ny rakitra
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Ny singa CDEF sasany dia tsy ho tafiditra noho ny hadisoana tamin'ny fanondranana! Mifandraisa amin'ny mpanome ny Lasitra mba hahazoana fanondranana vaovao."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

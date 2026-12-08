@@ -14543,6 +14543,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Selle pistikprogrammi kasutamiseks pead esmalt käivitama pistikprogrammi kataloogis skripti <b><i class=\"deviceUp\">genkey.php</i></b>.  Kui see on tehtud, on sul avalik ja privaatne võti, mida kasutatakse sinu pakettide allkirjastamiseks."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Ajutist paketifaili ei saanud luua."
 
@@ -15474,6 +15478,18 @@ msgstr "Salvesta fail lokaalselt"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Saadaolevad mallid [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

@@ -73,6 +73,64 @@ final class PrivateStateStoreTest extends TestCase
         self::assertSame($store->read($this->root . '/absent'), null);
     }
 
+    public function testEveryRefusalNamesItsReason(): void
+    {
+        $store = new PrivateStateStore('Linux', $this->root . '/missing', null);
+        self::assertNull($store->directory('state'));
+        self::assertStringContainsString('no usable temporary directory', (string) $store->refusalReason());
+
+        $store = new PrivateStateStore('Windows', $this->root, null);
+        self::assertNull($store->directory('state'));
+        self::assertStringContainsString('LOCALAPPDATA', (string) $store->refusalReason());
+
+        $store = new PrivateStateStore('Linux', $this->root, null, static fn(string $directory): false => false);
+        self::assertNull($store->directory('state'));
+        self::assertStringContainsString('could not be determined', (string) $store->refusalReason());
+
+        $open = $this->root . '/open';
+        mkdir($open);
+        chmod($open, 0777);
+        $store = new PrivateStateStore('Linux', $open, null);
+        self::assertNull($store->directory('state'));
+        self::assertStringContainsString('can be changed by other accounts', (string) $store->refusalReason());
+
+        $shared = $this->posix();
+        $path   = $this->root . '/state-' . posix_geteuid();
+        mkdir($path);
+        chmod($path, 0777);
+        self::assertNull($shared->directory('state'));
+        self::assertStringContainsString('accessible to other accounts', (string) $shared->refusalReason());
+
+        chmod($path, 0700);
+        self::assertSame($path, $shared->directory('state'));
+        self::assertNull($shared->refusalReason());
+    }
+
+    public function testRefusalIsReportedOncePerIntervalAndNeverWithoutOne(): void
+    {
+        $logged = array();
+        $last   = 0;
+        $report = static function (PrivateStateStore $store, int $now) use (&$logged, &$last): bool {
+            return $store->reportRefusal('script', static function (string $message) use (&$logged): void {
+                $logged[] = $message;
+            }, static fn(): int => $last, static function (int $when) use (&$last): void {
+                $last = $when;
+            }, 3600, $now);
+        };
+
+        $working = $this->posix();
+        $working->directory('state');
+        self::assertFalse($report($working, 10000));
+
+        $refused = new PrivateStateStore('Linux', $this->root . '/missing', null);
+        $refused->directory('state');
+        self::assertTrue($report($refused, 10000));
+        self::assertFalse($report($refused, 10100));
+        self::assertTrue($report($refused, 13700));
+        self::assertCount(2, $logged);
+        self::assertStringStartsWith('WARNING: script keeps no previous sample', $logged[0]);
+    }
+
     public function testPosixDirectoryOthersCanAccessIsRefusedNotRepaired(): void
     {
         $path = $this->root . '/kadupul-net-snmp-devio-' . posix_geteuid();

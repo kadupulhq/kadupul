@@ -14563,6 +14563,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Norėdami naudoti šį papildinį, pirmiausia papildinio kataloge turite paleisti scenarijų <b><i class=\"deviceUp\">genkey.php</i></b>.  Tai atlikę turėsite viešąjį ir privatųjį raktus, naudojamus paketams pasirašyti."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Nepavyko sukurti laikinojo paketo failo."
 
@@ -15503,6 +15507,18 @@ msgstr "Įrašyti failą vietoje"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Galimi šablonai [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

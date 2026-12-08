@@ -15123,6 +15123,10 @@ msgid "The package download or validation failed"
 msgstr "Ìgbàsílẹ̀ tàbí ìfìdí múlẹ̀ ìdìpọ̀ kùnà"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Kò ṣeé ṣe láti ṣẹ̀dá fáìlì ìdìpọ̀ ìgbà díẹ̀."
 
@@ -16263,6 +16267,18 @@ msgstr "Wo cacti.log fún àlàyé sí i, kí o sì ṣàyẹ̀wò fáìlì XML 
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Àwọn Ohun CDEF Kan kò ní gbé wọlé nítorí àṣìṣe ìgbéjáde! Kàn sí olùpèsè Àdàkọ fún ìgbéjáde tuntun."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

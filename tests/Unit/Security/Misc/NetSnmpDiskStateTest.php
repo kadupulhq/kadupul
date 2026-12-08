@@ -69,6 +69,21 @@ function cacti_snmp_walk($hostname, $community, $oid, ...$rest)
     return array(array('oid' => $oid . '.1', 'value' => $GLOBALS['nds_counter']));
 }
 
+function cacti_log($message, $output = false, $environ = 'CMDPHP')
+{
+    $GLOBALS['nds_log'][] = $message;
+}
+
+function read_config_option($name, $force = false)
+{
+    return $GLOBALS['nds_settings'][$name] ?? null;
+}
+
+function set_config_option($name, $value)
+{
+    $GLOBALS['nds_settings'][$name] = $value;
+}
+
 function nds_state_dir(string $name): string
 {
     return realpath($GLOBALS['nds_root']) . '/' . $name . '-' . \posix_geteuid();
@@ -77,6 +92,8 @@ function nds_state_dir(string $name): string
 beforeEach(function () {
     $GLOBALS['nds_root'] = \sys_get_temp_dir() . '/net-snmp-disk-' . bin2hex(random_bytes(8));
     mkdir($GLOBALS['nds_root'], 0700);
+    $GLOBALS['nds_log']      = array();
+    $GLOBALS['nds_settings'] = array();
     $this->savedEnviron = $GLOBALS['environ'] ?? null;
     $GLOBALS['environ'] = 'cmd';
 });
@@ -139,6 +156,36 @@ test('without a private state directory the scripts report no previous sample an
     expect(ss_net_snmp_disk_io(7))->toBe('reads:0 writes:0')
         ->and(ss_net_snmp_disk_io(7))->toBe('reads:0 writes:0')
         ->and(array_values(array_diff(scandir($GLOBALS['nds_root']), array('.', '..'))))->toBe(array());
+});
+
+test('a refused state directory is logged with its reason, once an hour, by each disk script', function (string $function, string $name) {
+    chmod($GLOBALS['nds_root'], 0777);
+    $GLOBALS['nds_uptime']  = 1000;
+    $GLOBALS['nds_counter'] = 100;
+
+    $function(7);
+    $function(7);
+
+    expect($GLOBALS['nds_log'])->toHaveCount(1)
+        ->and($GLOBALS['nds_log'][0])->toStartWith('WARNING: ' . $name . ' keeps no previous sample')
+        ->and($GLOBALS['nds_log'][0])->toContain('can be changed by other accounts');
+
+    /* a report older than the interval is repeated */
+    $GLOBALS['nds_settings']['state_refusal_logged_' . $name] = (string) (time() - 7200);
+    $function(7);
+
+    expect($GLOBALS['nds_log'])->toHaveCount(2);
+})->with(array(
+    'io' => array(__NAMESPACE__ . '\\ss_net_snmp_disk_io', 'ss_net_snmp_disk_io'),
+    'bytes' => array(__NAMESPACE__ . '\\ss_net_snmp_disk_bytes', 'ss_net_snmp_disk_bytes'),
+));
+
+test('a working state directory logs nothing', function () {
+    $GLOBALS['nds_uptime']  = 1000;
+    $GLOBALS['nds_counter'] = 100;
+    ss_net_snmp_disk_io(7);
+
+    expect($GLOBALS['nds_log'])->toBe(array());
 });
 
 /*

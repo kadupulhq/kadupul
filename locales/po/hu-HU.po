@@ -14543,6 +14543,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "A bővítmény használatához először futtatnia kell a <b><i class=\"deviceUp\">genkey.php</i></b> szkriptet a bővítmény könyvtárában.  Ennek befejezése után lesz egy nyilvános és egy privát kulcsa a csomagok aláírásához."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Az ideiglenes csomagfájl nem hozható létre."
 
@@ -15474,6 +15478,18 @@ msgstr "Fájl mentése helyben"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Elérhető sablonok [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

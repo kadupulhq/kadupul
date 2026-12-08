@@ -351,6 +351,26 @@ function cacti_uploaded_file_path($field)
     return $file['tmp_name'];
 }
 
+/**
+ * cacti_upload_failed - whether a file was submitted in this request but did
+ *   not arrive whole, so a caller does not fall back to older state. A field
+ *   with no file chosen is not a failure.
+ *
+ * @param string $field The form field name
+ *
+ * @return bool
+ */
+function cacti_upload_failed($field)
+{
+    $file = $_FILES[$field] ?? null;
+
+    if (!is_array($file) || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
+        return false;
+    }
+
+    return cacti_uploaded_file_path($field) === false;
+}
+
 /* Also protect mutations dispatched by flags, mode, or method rather than action. */
 function cacti_require_post_request()
 {

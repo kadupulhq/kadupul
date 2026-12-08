@@ -15148,6 +15148,10 @@ msgid "The package download or validation failed"
 msgstr "Il download o la convalida del pacchetto non sono riusciti"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Impossibile creare il file di pacchetto temporaneo."
 
@@ -16301,6 +16305,18 @@ msgstr "Consultare il cacti.log per ulteriori informazioni e rivedere il file XM
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Alcuni articoli CDEF non verranno importati a causa di un errore di esportazione! Contatta il fornitore del modello per un'esportazione aggiornata."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."
