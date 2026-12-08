@@ -152,10 +152,12 @@ final readonly class ViewPluginList
     private static function actions(PluginRecord $record, PluginCatalog $catalog): array
     {
         $required = in_array($record->status, [1, 4], true) ? $record->requiredBy(...$catalog->records) : null;
+        // A collector offers to enable locally a remote plugin that is active on the main but installed and inactive here.
+        $remoteEnable = $catalog->collector && $record->collectsRemotely() && $record->remoteStatus === 4 ? [PluginAction::RemoteEnable] : [];
 
         return match ($record->status) {
             0 => $record->installBlocker === null ? [PluginAction::Install] : [],
-            1 => [...($required === null ? [PluginAction::Uninstall] : []), PluginAction::Disable],
+            1 => [...($required === null ? [PluginAction::Uninstall] : []), PluginAction::Disable, ...$remoteEnable],
             2 => [PluginAction::Uninstall],
             4 => [...($required === null ? [PluginAction::Uninstall] : []), PluginAction::Enable],
             default => [],

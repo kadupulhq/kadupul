@@ -190,6 +190,35 @@ final class PluginListTest extends TestCase
     }
 
     /**
+     * A collector offers "Enable Plugin Locally" only for a remote-capable
+     * plugin that is active on the main and installed but inactive locally.
+     *
+     * @return array<string, array{bool, ?string, int, int, bool}>
+     */
+    public static function remoteEnableCases(): array
+    {
+        return [
+            'collect capability' => [true, 'remote_collect:1', 1, 4, true],
+            'poller capability' => [true, 'remote_poller:1', 1, 4, true],
+            'no capability' => [true, 'other:1', 1, 4, false],
+            'capabilities not reported' => [true, null, 1, 4, false],
+            'active locally already' => [true, 'remote_collect:1', 1, 1, false],
+            'plugin disabled on the main' => [true, 'remote_collect:1', 4, 4, false],
+            'main collector' => [false, 'remote_collect:1', 1, 4, false],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('remoteEnableCases')]
+    public function testCollectorOffersLocalEnableOnlyForRemoteCapablePlugins(bool $collector, ?string $capabilities, int $status, int $remoteStatus, bool $offered): void
+    {
+        $catalog = new PluginCatalog([
+            new PluginRecord(1, 'fixture', 'Fixture', 'Fixture', $status, $remoteStatus, $capabilities, 'A', '', '1.0', '', null, null, true, true),
+        ], $collector, [], 25, []);
+        $actions = self::byDirectory(ViewPluginList::page($catalog)->rows)['fixture']->actions;
+        self::assertSame($offered, in_array(PluginAction::RemoteEnable, $actions, true));
+    }
+
+    /**
      * @param list<PluginRecord> $records
      * @param array<string, string> $filters
      */

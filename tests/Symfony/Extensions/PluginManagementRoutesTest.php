@@ -46,6 +46,8 @@ final class PluginManagementRoutesTest extends TestCase
     /** @var list<int> */
     private array $realms = [8, 101];
     private ?\Throwable $failure = null;
+    /** Overrides the worker catalog, such as one read on a remote collector. */
+    private ?PluginCatalog $catalog = null;
     private PluginActionResult $result;
     /** @var list<PluginListFilters> */
     private array $listed = [];
@@ -95,6 +97,9 @@ final class PluginManagementRoutesTest extends TestCase
                 throw $this->failure;
             }
             $this->listed[] = $filters;
+            if ($this->catalog !== null) {
+                return $this->catalog;
+            }
 
             return new PluginCatalog([
                 self::record(1, 'alpha', 'Alpha <b>tools</b>', 1, author: 'Ann <script>', webpage: 'javascript:alert(1)'),
@@ -155,6 +160,16 @@ final class PluginManagementRoutesTest extends TestCase
         self::assertStringContainsString('action="/plugins/movedown"', $html);
         self::assertSame(['filter' => 'a', 'sort_column' => 'id'], $this->listed[0]->values);
         self::assertStringNotContainsString('<script', (string) preg_replace('/<script[^>]*src=[^>]*><\/script>/', '', $html));
+    }
+
+    public function testCollectorListOffersLocalEnableAsAPostForm(): void
+    {
+        $this->catalog = new PluginCatalog([
+            new PluginRecord(1, 'thold', 'Thold', 'Thresholds', 1, 4, 'remote_collect:1', 'Author', '', '1.0', '', null, null, true, true),
+        ], true, [], 25, ['sort_column' => 'id', 'sort_direction' => 'ASC', 'rows' => '-1', 'page' => '1', 'filter' => '', 'state' => '-99']);
+        $html = (string) $this->get('/plugins')->getContent();
+        self::assertSame(1, substr_count($html, 'action="/plugins/remote_enable"'));
+        self::assertStringContainsString('Enable Plugin Locally', $html);
     }
 
     public function testListTranslatesThroughTheLocale(): void

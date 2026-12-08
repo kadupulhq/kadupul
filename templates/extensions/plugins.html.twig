@@ -55,7 +55,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                             <form method="post" action="{{ path('extensions_plugin_action', {action: action.value}) }}" class="pluginAction">
                                 <input type="hidden" name="_token" value="{{ csrf_token('extensions_plugin_action') }}">
                                 <input type="hidden" name="plugin" value="{{ plugin }}">
-                                <button type="submit" class="pi{{ action.value }}">{{ {install: 'Install Plugin', enable: 'Enable Plugin', disable: 'Disable Plugin'}[action.value]|trans }}</button>
+                                <button type="submit" class="pi{{ action.value }}">{{ {install: 'Install Plugin', enable: 'Enable Plugin', disable: 'Disable Plugin', remote_enable: 'Enable Plugin Locally'}[action.value]|trans }}</button>
                             </form>
                         {% endif %}
                     {% endfor %}
