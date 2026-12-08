@@ -23,6 +23,8 @@ app.php/automation/graph-rules/actions/{operation}	symfony:automation_graph_rule
 app.php/automation/graph-rules/new	symfony:automation_graph_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/{id}/edit	symfony:automation_graph_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks	symfony:admin_networks	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
+app.php/automation/networks/actions/{operation}	symfony:automation_network_action	methods=GET|HEAD|POST requirements=operation=delete|enable|disable|discover|cancel; ConsoleAccess realm 8 + realm 23
+app.php/automation/networks/legacy	symfony:automation_networks_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks/new	symfony:automation_network_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks/{id}/edit	symfony:automation_network_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/automation/snmp-options	symfony:admin_snmp_options	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
@@ -231,7 +233,7 @@ auth_login.php	anonymous-allowed	login handler; include/auth.php includes it aft
 auth_profile.php	realm:20	include/auth.php; guest_account withdrawn from anonymous and guest callers
 automation_devices.php	realm:23	include/auth.php
 automation_graph_rules.php	realm:23	include/auth.php
-automation_networks.php	realm:23	include/auth.php
+automation_networks.php	symfony:forward	forwards to app.php/automation/networks/legacy
 automation_snmp.php	symfony:forward	forwards to app.php/automation/snmp-options/legacy
 automation_templates.php	symfony:forward	forwards to app.php/automation/templates/legacy
 automation_tree_rules.php	realm:23	include/auth.php
