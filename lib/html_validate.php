@@ -41,7 +41,7 @@ function die_html_input_error($variable = '', $value = '', $message = ''): never
     }
 
     if (isset_request_var('json')) {
-        cacti_debug_backtrace('Validation Error' . ($variable != '' ? ', Variable:' . html_escape($variable) : '') . ($value != '' ? ', Value:' . html_escape($value) : '') . ', Source: ' . get_client_addr() . ', Request: ' . json_encode($_REQUEST), false);
+        cacti_debug_backtrace('Validation Error' . ($variable != '' ? ', Variable:' . html_escape($variable) : '') . ($value != '' ? ', Value:' . html_escape(cacti_redact_value($variable, $value)) : '') . ', Source: ' . get_client_addr() . ', Request: ' . json_encode(cacti_redact_sensitive($_REQUEST), JSON_INVALID_UTF8_SUBSTITUTE), false);
         print json_encode(
             array(
                 'status' => '500',
@@ -50,7 +50,7 @@ function die_html_input_error($variable = '', $value = '', $message = ''): never
             )
         );
     } else {
-        cacti_debug_backtrace('Validation Error' . ($variable != '' ? ', Variable:' . html_escape($variable) : '') . ($value != '' ? ', Value:' . html_escape($value) : '') . ', Source: ' . get_client_addr() . ', Request: ' . json_encode($_REQUEST), true);
+        cacti_debug_backtrace('Validation Error' . ($variable != '' ? ', Variable:' . html_escape($variable) : '') . ($value != '' ? ', Value:' . html_escape(cacti_redact_value($variable, $value)) : '') . ', Source: ' . get_client_addr() . ', Request: ' . json_encode(cacti_redact_sensitive($_REQUEST), JSON_INVALID_UTF8_SUBSTITUTE), true);
 
         print "<table style='width:100%;text-align:center;'><tr><td>$message</td></tr></table>";
         bottom_footer();

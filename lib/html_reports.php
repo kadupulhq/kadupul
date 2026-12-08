@@ -2270,7 +2270,7 @@ function reports_get_branch_select($tree_id)
 {
     $sql_where = '';
     if ($tree_id > 0) {
-        $sql_where .= ($sql_where != '' ? ' AND ' : '') . 'gt.id=' . $tree_id;
+        $sql_where .= ($sql_where != '' ? ' AND ' : '') . 'gt.id=' . (int) $tree_id;
     }
 
     $branches = array_rekey(
