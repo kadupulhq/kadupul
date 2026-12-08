@@ -438,6 +438,185 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame('denied', $this->worker(11, 'select', ['ids' => [1]])[1]['status']);
     }
 
+    /**
+     * Graph template 4 ("Items") holds an area with its legend line (40, 41), a line with its legend line (42, 43) and a
+     * comment (44), in that order; graph 20 uses it with a copy of each item. Input 3 names item 40 alone, and input 4
+     * names items 40 and 42. The same seed as the old page's characterization in GraphTemplateWriterDatabaseTest.
+     */
+    private function seedItems(): void
+    {
+        $this->db->exec("INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (4, '99999999999999999999999999999999', 'Items', '', '');
+            INSERT INTO graph_templates_graph (id, local_graph_template_graph_id, local_graph_id, graph_template_id, title) VALUES (4, 0, 0, 4, 'Items'), (20, 4, 20, 4, 'Items');
+            INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (20, 4, 0, 0, '');
+            INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, color_id, alpha, graph_type_id, consolidation_function_id, text_format, hard_return, sequence) VALUES
+                (40, '', 0, 4, 0, 0, 1, 'FF', 7, 1, 'Area', '', 1), (41, '', 0, 4, 0, 0, 1, 'FF', 9, 1, 'Current', '', 2),
+                (42, '', 0, 4, 0, 0, 2, 'FF', 4, 1, 'Line', '', 3), (43, '', 0, 4, 0, 0, 2, 'FF', 9, 1, 'Average', 'on', 4), (44, '', 0, 4, 0, 0, 0, 'FF', 1, 1, 'Note', '', 5),
+                (140, '', 20, 4, 40, 0, 1, 'FF', 7, 1, 'Area', '', 1), (141, '', 20, 4, 41, 0, 1, 'FF', 9, 1, 'Current', '', 2),
+                (142, '', 20, 4, 42, 0, 2, 'FF', 4, 1, 'Line', '', 3), (143, '', 20, 4, 43, 0, 2, 'FF', 9, 1, 'Average', 'on', 4), (144, '', 20, 4, 44, 0, 0, 'FF', 1, 1, 'Note', '', 5);
+            INSERT INTO graph_template_input (id, hash, graph_template_id, name, description, column_name) VALUES (3, '12121212121212121212121212121212', 4, 'Area color', '', 'color_id'), (4, '34343434343434343434343434343434', 4, 'Colors', '', 'color_id');
+            INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (3, 40), (4, 40), (4, 42)");
+        $this->seeded = $this->state();
+    }
+
+    /** The revision of a template's items, as the editor reads it. */
+    private function itemsRevision(int $template): string
+    {
+        $answer = $this->worker(9, 'find', [], '1', $template)[1];
+        self::assertSame('ok', $answer['status'], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertMatchesRegularExpression('/\A[a-f0-9]{64}\z/', $answer['result']['items_revision']);
+
+        return $answer['result']['items_revision'];
+    }
+
+    /** @return array{int, array<string, mixed>} */
+    private function item(string $action, mixed $item, ?string $revision = null, int $template = 4, int $actor = 9): array
+    {
+        return $this->worker($actor, $action, ['item' => $item, 'revision' => $revision ?? $this->itemsRevision($template)], '1', $template);
+    }
+
+    /** @return array<string, string> the sequence of every item of template 4, by id */
+    private function sequences(): array
+    {
+        return array_column($this->db->query('SELECT id, sequence FROM graph_templates_item WHERE graph_template_id = 4 ORDER BY id')->fetchAll(\PDO::FETCH_ASSOC), 'sequence', 'id');
+    }
+
+    /** @return iterable<string, array{string, string, array<int, string>}> the cases GraphTemplateWriterDatabaseTest::itemMoves() characterizes in the old page */
+    public static function itemMoves(): iterable
+    {
+        $swapped = ['40' => '3', '41' => '4', '42' => '1', '43' => '2', '44' => '5', '140' => '3', '141' => '4', '142' => '1', '143' => '2', '144' => '5'];
+        $unchanged = ['40' => '1', '41' => '2', '42' => '3', '43' => '4', '44' => '5', '140' => '1', '141' => '2', '142' => '3', '143' => '4', '144' => '5'];
+        yield 'a group down past the next group' => ['item_move_down', '40', $swapped];
+        yield 'a group up past the previous group' => ['item_move_up', '42', $swapped];
+        yield 'the first group up' => ['item_move_up', '40', $unchanged];
+        yield 'the last group down' => ['item_move_down', '42', $unchanged];
+        yield 'a legend line up' => ['item_move_up', '41', ['40' => '2', '41' => '1', '42' => '3', '43' => '4', '44' => '5', '140' => '2', '141' => '1', '142' => '3', '143' => '4', '144' => '5']];
+        yield 'a comment up' => ['item_move_up', '44', ['40' => '1', '41' => '2', '42' => '3', '43' => '5', '44' => '4', '140' => '1', '141' => '2', '142' => '3', '143' => '5', '144' => '4']];
+        yield 'the last item down' => ['item_move_down', '44', $unchanged];
+        yield 'the first item up' => ['item_move_up', '40', $unchanged];
+    }
+
+    /** @param array<int, string> $expected */
+    #[DataProvider('itemMoves')]
+    public function testAnItemMoveDoesWhatTheOldPageDidAndCarriesTheSequenceToEveryGraph(string $action, string $item, array $expected): void
+    {
+        $this->seedItems();
+        [$status, $answer] = $this->item($action, (int) $item);
+        self::assertSame([0, 'ok', ['item' => (int) $item]], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        self::assertEquals($expected, $this->sequences());
+        // Nothing but the sequence column of this template's items changes.
+        $strip = static fn(array $tables): array => array_map(static fn(array $rows): array => array_map(static fn(array $row): array => array_diff_key($row, ['sequence' => true]), $rows), $tables);
+        self::assertSame($strip($this->seeded), $strip($this->state()));
+    }
+
+    public function testAnItemRemoveDoesWhatTheOldPageDidAndLeavesTheOtherSequencesAlone(): void
+    {
+        $this->seedItems();
+        [$status, $answer] = $this->item('item_remove', 40);
+        self::assertSame([0, 'ok', ['item' => 40]], [$status, $answer['status'], $answer['result']], json_encode($answer, JSON_THROW_ON_ERROR));
+        $tables = $this->state();
+        // The item and its copy in graph 20 are gone; the others keep their sequence, so the gap stays.
+        self::assertEquals(['41' => '2', '42' => '3', '43' => '4', '44' => '5', '141' => '2', '142' => '3', '143' => '4', '144' => '5'], $this->sequences());
+        // Input 3 named item 40 alone and goes; input 4 names item 42 as well and stays, without 40.
+        self::assertSame(['1', '2', '4'], array_column($tables['graph_template_input'], 'id'));
+        self::assertSame([['1', '5'], ['1', '9'], ['2', '7'], ['4', '42']], array_map(static fn(array $row): array => [$row['graph_template_input_id'], $row['graph_template_item_id']], $tables['graph_template_input_defs']));
+        foreach (['graph_templates', 'graph_templates_graph', 'graph_local', 'snmp_query_graph', 'host_template_graph'] as $table) {
+            self::assertSame($this->seeded[$table], $tables[$table], $table);
+        }
+        // The editor's next read shows the template without the item, under a new revision.
+        $items = $this->worker(9, 'find', [], '1', 4)[1]['result']['items'];
+        self::assertSame([41, 42, 43, 44], array_column($items, 'id'));
+    }
+
+    public function testAnItemOfAnotherTemplateIsRefusedWhoseverRevisionIsGiven(): void
+    {
+        // The old page removed the item it was given whatever template it was told: with the id of template 1 it deleted
+        // item 40's rows and definitions but removed no input.
+        $this->seedItems();
+        foreach (['item_move_up', 'item_move_down', 'item_remove'] as $action) {
+            self::assertSame([1, 'not_found'], $this->outcome($this->item($action, 40, null, 1)), $action);
+            // An item that exists nowhere is the same refusal.
+            self::assertSame([1, 'not_found'], $this->outcome($this->item($action, 4000, null, 4)), $action);
+            // So is a copy in a graph, which is not an item of the template.
+            self::assertSame([1, 'not_found'], $this->outcome($this->item($action, 140, null, 4)), $action);
+        }
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    public function testAnItemActionOnAStaleRevisionWritesNothing(): void
+    {
+        $this->seedItems();
+        $revision = $this->itemsRevision(4);
+        // Another writer moved an item, or edited one, or added one, after the editor read the template.
+        $changes = [
+            ['UPDATE graph_templates_item SET sequence = 9 WHERE id = 44', 'UPDATE graph_templates_item SET sequence = 5 WHERE id = 44'],
+            ["UPDATE graph_templates_item SET text_format = 'Changed' WHERE id = 41", "UPDATE graph_templates_item SET text_format = 'Current' WHERE id = 41"],
+            ["INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, graph_type_id, sequence) VALUES (45, '', 0, 4, 0, 9, 6)", 'DELETE FROM graph_templates_item WHERE id = 45'],
+        ];
+        foreach ($changes as [$change, $undo]) {
+            $this->db->exec($change);
+            $changed = $this->state();
+            foreach (['item_move_up', 'item_move_down', 'item_remove'] as $action) {
+                self::assertSame([1, 'conflict'], $this->outcome($this->item($action, 40, $revision)), $action . ': ' . $change);
+                self::assertSame($changed, $this->state(), $action . ': ' . $change);
+            }
+            $this->db->exec($undo);
+        }
+        // Undone, the editor's revision is valid again.
+        self::assertSame($this->seeded, $this->state());
+        self::assertSame([0, 'ok'], $this->outcome($this->item('item_move_down', 40, $revision)));
+    }
+
+    public function testAnItemActionRefusesAMalformedCommandAnAbsentTemplateAndAnActorWithoutBothRealms(): void
+    {
+        $this->seedItems();
+        $revision = $this->itemsRevision(4);
+        foreach (['item_move_up', 'item_move_down', 'item_remove'] as $action) {
+            foreach ([0, -1, '40', 40.5, null, 4294967296] as $item) {
+                self::assertSame([1, 'invalid'], $this->outcome($this->item($action, $item, $revision)), $action . ' ' . json_encode($item));
+            }
+            foreach ([null, '', 'ABCDEF', str_repeat('A', 64), str_repeat('a', 63), str_repeat('a', 64) . "\n", 7] as $bad) {
+                self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, $action, ['item' => 40, 'revision' => $bad], '1', 4)), $action . ' ' . json_encode($bad));
+            }
+            // A payload without the item, a template of no id, and a template that does not exist.
+            self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, $action, ['revision' => $revision], '1', 4)), $action);
+            self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, $action, ['item' => 40, 'revision' => $revision], '1', 0)), $action);
+            self::assertSame([1, 'not_found'], $this->outcome($this->worker(9, $action, ['item' => 40, 'revision' => $revision], '1', 99)), $action);
+            // The console realm and the Graph Templates realm are both rechecked.
+            self::assertSame([1, 'denied'], $this->outcome($this->item($action, 40, $revision, 4, 10)), $action);
+            self::assertSame([1, 'denied'], $this->outcome($this->item($action, 40, $revision, 4, 11)), $action);
+            self::assertSame([1, 'denied'], $this->outcome($this->item($action, 40, $revision, 4, 99)), $action);
+        }
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    public function testAFailureWhileMovingOrRemovingAnItemLeavesEverythingInPlace(): void
+    {
+        $this->seedItems();
+        // A write that fails after earlier ones: the item moves, then the sequence of a graph's copy is refused.
+        $this->db->exec("CREATE TRIGGER fail_copy BEFORE UPDATE ON graph_templates_item FOR EACH ROW BEGIN IF NEW.local_graph_id = 20 AND NEW.sequence <> OLD.sequence THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'; END IF; END");
+        self::assertSame([1, 'failed'], $this->outcome($this->item('item_move_down', 40)));
+        self::assertSame($this->seeded, $this->state());
+        $this->db->exec('DROP TRIGGER fail_copy');
+        // A removal that fails after the item and its copies are gone.
+        $this->db->exec("CREATE TRIGGER fail_defs BEFORE DELETE ON graph_template_input_defs FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+        self::assertSame([1, 'failed'], $this->outcome($this->item('item_remove', 40)));
+        self::assertSame($this->seeded, $this->state());
+    }
+
+    public function testAMoveOrRemovalThatTheDatabaseDidNotKeepIsNotCommitted(): void
+    {
+        $this->seedItems();
+        // A trigger that keeps the old sequence of a graph's copy stands for any coercion the read-back must catch.
+        $this->db->exec("CREATE TRIGGER keep_copy BEFORE UPDATE ON graph_templates_item FOR EACH ROW BEGIN IF NEW.local_graph_id = 20 THEN SET NEW.sequence = OLD.sequence; END IF; END");
+        self::assertSame([1, 'failed'], $this->outcome($this->item('item_move_down', 40)));
+        self::assertSame($this->seeded, $this->state());
+        $this->db->exec('DROP TRIGGER keep_copy');
+        // A definition that comes back after the item's rows were removed.
+        $this->db->exec('CREATE TRIGGER revive AFTER DELETE ON graph_templates_item FOR EACH ROW INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (4, OLD.id)');
+        self::assertSame([1, 'failed'], $this->outcome($this->item('item_remove', 40)));
+        self::assertSame($this->seeded, $this->state());
+    }
+
     /** Detaches the graphs of templates, with the statements the old Delete ran, so that the templates are unused when the selection is built. */
     private function detachGraphsOf(string $ids): void
     {

@@ -51,6 +51,16 @@ if (PHP_SAPI !== 'cli') {
 //   had seen, so one template could show the repairs of another.
 // - A size below one pixel is refused by Change Settings, and so is a value an installed
 //   column cannot hold.
+//
+// The graph template items of graph_templates_items.php (item_moveup, item_movedown and item_remove, now
+// item_move_up, item_move_down and item_remove here) run the library functions the page called (get_graph_group(),
+// get_graph_parent(), move_graph_group(), move_item_up(), move_item_down() and resequence_graphs_simple()) in the
+// page's order, and the page's removal statements, in its order. Their differences from the page:
+// - The item must belong to the template named, and a template whose items changed since the editor was read is
+//   refused as stale. The page trusted the ids it was given: with another template's id it removed the item and
+//   its definitions but found no input of that template to remove.
+// - The items of the template are locked under the template's row, and the graphs that use it under a shared lock,
+//   so that no graph is created between the move or removal and its propagation to the graphs' own items.
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
 ob_start();
@@ -64,6 +74,7 @@ foreach (['api_graph', 'api_data_source', 'api_tree', 'html_tree', 'poller', 'te
 }
 
 const GRAPH_TEMPLATE_MARKER = 'KADUPUL_GRAPH_TEMPLATE_RESULT';
+const GRAPH_TEMPLATE_ITEM_ACTIONS = ['item_move_up', 'item_move_down', 'item_remove'];
 
 /** @return array<string, string>|null the graph_templates columns a revision covers */
 function graphTemplateWorkerTemplate(PDO $db, int $id, bool $lock): ?array
@@ -156,6 +167,89 @@ function graphTemplateWorkerInputs(PDO $db, int $id): array
     return array_map(static fn(array $input): array => ['id' => (int) $input['id'], 'name' => (string) $input['name']], $query->fetchAll(PDO::FETCH_ASSOC));
 }
 
+/**
+ * The items of a template and the revision of them: every column of every item, so that a move, an edit or a removal by
+ * any writer makes an open editor stale.
+ *
+ * @return array{string, list<int>} the revision and the item ids in id order
+ */
+function graphTemplateWorkerItemsRevision(PDO $db, int $id, bool $lock): array
+{
+    $query = $db->prepare('SELECT * FROM graph_templates_item WHERE graph_template_id = ? AND local_graph_id = 0 ORDER BY id' . ($lock ? ' FOR UPDATE' : ''));
+    $query->execute([$id]);
+    $rows = [];
+    foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        ksort($row);
+        $rows[] = array_map(static fn(mixed $value): ?string => $value === null ? null : (string) $value, $row);
+    }
+
+    return [hash('sha256', json_encode($rows, JSON_THROW_ON_ERROR)), array_map(static fn(array $row): int => (int) $row['id'], $rows)];
+}
+
+/** The sequence of each item of the template and of every graph's copy of it, by item id. */
+function graphTemplateWorkerSequences(PDO $db, int $id): array
+{
+    $query = $db->prepare('SELECT id, sequence, local_graph_id, local_graph_template_item_id FROM graph_templates_item WHERE graph_template_id = ?');
+    $query->execute([$id]);
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/**
+ * Moves one item of a template with the page's own steps: the item with its legend lines when it starts a group,
+ * otherwise the item alone, and then the sequence of every graph's copy follows the template.
+ */
+function graphTemplateWorkerMoveItem(PDO $db, int $template, int $item, string $direction, array $types): void
+{
+    $group = get_graph_group($item);
+    $next = get_graph_parent($item, $direction);
+    $type = $db->prepare('SELECT graph_type_id FROM graph_templates_item WHERE id = ?');
+    $type->execute([$item]);
+    $name = (string) ($types[$type->fetchColumn()] ?? '');
+    if (!empty($next) && isset($group[$item])) {
+        move_graph_group($item, $group, $next, $direction);
+    } elseif (preg_match('/(AREA|STACK|LINE)/', $name) !== 1) {
+        $move = $direction === 'next' ? 'move_item_down' : 'move_item_up';
+        $move('graph_templates_item', $item, ['graph_template_id' => $template, 'local_graph_id' => 0]);
+    }
+    resequence_graphs_simple($template);
+}
+
+/**
+ * Removes one item of a template with the page's statements, in its order: the item, its copies in every graph, each
+ * input that names it alone, and the definitions that name it.
+ *
+ * @return list<int> the inputs that were removed
+ */
+function graphTemplateWorkerRemoveItem(PDO $db, int $template, int $item): array
+{
+    $run = static function (string $sql, array $parameters) use ($db): void {
+        $write = $db->prepare($sql);
+        $write->execute($parameters);
+    };
+    $column = static function (string $sql, array $parameters) use ($db): array {
+        $read = $db->prepare($sql);
+        $read->execute($parameters);
+
+        return array_map('intval', $read->fetchAll(PDO::FETCH_COLUMN));
+    };
+    // Locked, so that no definition is added to an input between this read and the delete that removes the input.
+    $inputs = $column('SELECT id FROM graph_template_input WHERE graph_template_id = ? FOR UPDATE', [$template]);
+    $run('DELETE FROM graph_templates_item WHERE id = ?', [$item]);
+    $run('DELETE FROM graph_templates_item WHERE local_graph_template_item_id = ?', [$item]);
+    $named = $inputs === [] ? [] : $column('SELECT graph_template_input_id FROM graph_template_input_defs WHERE graph_template_item_id = ? AND graph_template_input_id IN (' . implode(',', array_fill(0, count($inputs), '?')) . ') GROUP BY graph_template_input_id', [$item, ...$inputs]);
+    $removed = [];
+    foreach ($named as $input) {
+        if (count($column('SELECT graph_template_input_id FROM graph_template_input_defs WHERE graph_template_input_id = ?', [$input])) === 1) {
+            $run('DELETE FROM graph_template_input WHERE id = ?', [$input]);
+            $removed[] = $input;
+        }
+    }
+    $run('DELETE FROM graph_template_input_defs WHERE graph_template_item_id = ?', [$item]);
+
+    return $removed;
+}
+
 /** The number of rows of a table that match a condition on the selected ids; a delete reads each back as zero. */
 function graphTemplateWorkerCount(PDO $db, string $table, string $condition, array $ids): int
 {
@@ -242,9 +336,10 @@ try {
         || !is_int($command['actor'] ?? null) || $command['actor'] < 1
         || !is_int($command['id'] ?? null) || $command['id'] < 0 || $command['id'] > GraphTemplateSelection::ID_MAX
         || !is_string($command['nonce'] ?? null) || preg_match('/\A[a-f0-9]{32}\z/', $command['nonce']) !== 1
-        || !in_array($command['action'] ?? null, ['find', 'save', 'select', 'delete', 'duplicate', 'resize', 'sync'], true) || !is_array($command['payload'] ?? null)
-        // A selection has no single template id; the nonce binds the answer to this call.
-        || ($command['id'] !== 0 && !in_array($command['action'], ['find', 'save'], true))) {
+        || !in_array($command['action'] ?? null, ['find', 'save', 'select', 'delete', 'duplicate', 'resize', 'sync', ...GRAPH_TEMPLATE_ITEM_ACTIONS], true) || !is_array($command['payload'] ?? null)
+        // A selection has no single template id; the nonce binds the answer to this call. An item action names its template.
+        || ($command['id'] !== 0 && !in_array($command['action'], ['find', 'save', ...GRAPH_TEMPLATE_ITEM_ACTIONS], true))
+        || ($command['id'] === 0 && in_array($command['action'], GRAPH_TEMPLATE_ITEM_ACTIONS, true))) {
         throw new InvalidArgumentException('Invalid command.');
     }
     $db = $database_sessions["$database_hostname:$database_port:$database_default"] ?? null;
@@ -279,7 +374,8 @@ try {
             'graph_template_graph_id' => (int) ($graph['id'] ?? 0), 'revision' => $row === null ? '' : GraphTemplateEdit::revision($row, $graph),
             'graphs' => $row === null ? 0 : graphTemplateWorkerGraphs($db, $id, false), 'fields' => $fields,
             'items' => $row === null ? [] : graphTemplateWorkerItems($db, $id, $graph_item_types, $consolidation_functions),
-            'inputs' => $row === null ? [] : graphTemplateWorkerInputs($db, $id)];
+            'inputs' => $row === null ? [] : graphTemplateWorkerInputs($db, $id),
+            'items_revision' => $row === null ? '' : graphTemplateWorkerItemsRevision($db, $id, false)[0]];
         // Nothing was written; end the snapshot without a commit.
         $db->rollBack();
         $status = 'ok';
@@ -368,6 +464,51 @@ try {
         $mismatch && throw new RuntimeException('Save was not confirmed.');
         $db->commit() || throw new RuntimeException('Commit was not confirmed.');
         $result = ['id' => $saved, 'graphs' => $graphs];
+        $status = 'ok';
+    } elseif (in_array($command['action'], GRAPH_TEMPLATE_ITEM_ACTIONS, true)) {
+        $item = $payload['item'] ?? null;
+        // What an action needs from its own payload is checked before any lock or write.
+        if (!is_int($item) || $item < 1 || $item > GraphTemplateEdit::ROW_ID_MAX || !is_string($payload['revision'] ?? null) || preg_match('/\A[a-f0-9]{64}\z/', $payload['revision']) !== 1) {
+            throw new GraphTemplateRejected('Invalid command.');
+        }
+        if (graphTemplateWorkerTemplate($db, $id, true) === null) {
+            throw new GraphTemplateNotFound('Graph template not found.');
+        }
+        // A shared lock on the graphs of the template keeps new graphs, whose items would be copied from these, out until the commit.
+        graphTemplateWorkerGraphs($db, $id, true);
+        [$current, $ids] = graphTemplateWorkerItemsRevision($db, $id, true);
+        if (!hash_equals($current, $payload['revision'])) {
+            throw new GraphTemplateConflict();
+        }
+        if (!in_array($item, $ids, true)) {
+            throw new GraphTemplateNotFound('Graph template item not found.');
+        }
+        if ($command['action'] === 'item_remove') {
+            $removed = graphTemplateWorkerRemoveItem($db, $id, $item);
+            // Read back: nothing of the item, its copies or its definitions is left, and an input it named alone is gone.
+            $left = graphTemplateWorkerCount($db, 'graph_templates_item', 'id = ? OR local_graph_template_item_id = ?', [$item, $item])
+                + graphTemplateWorkerCount($db, 'graph_template_input_defs', 'graph_template_item_id = ?', [$item]);
+            foreach ($removed as $input) {
+                $left += graphTemplateWorkerCount($db, 'graph_template_input', 'id = ?', [$input]);
+            }
+            $left === 0 || throw new RuntimeException('Remove was not confirmed.');
+        } else {
+            graphTemplateWorkerMoveItem($db, $id, $item, $command['action'] === 'item_move_down' ? 'next' : 'previous', $graph_item_types);
+            // Read back: no item was lost, and every graph's copy of an item has the sequence the template gave it.
+            $rows = graphTemplateWorkerSequences($db, $id);
+            $parents = [];
+            foreach ($rows as $row) {
+                (int) $row['local_graph_id'] === 0 and $parents[(int) $row['id']] = (string) $row['sequence'];
+            }
+            ksort($parents);
+            $ids === array_keys($parents) || throw new RuntimeException('Move was not confirmed.');
+            foreach ($rows as $row) {
+                $parent = (int) $row['local_graph_template_item_id'];
+                (int) $row['local_graph_id'] === 0 || $parent === 0 || ($parents[$parent] ?? null) === (string) $row['sequence'] || throw new RuntimeException('Move was not confirmed.');
+            }
+        }
+        $db->commit() || throw new RuntimeException('Commit was not confirmed.');
+        $result = ['item' => $item];
         $status = 'ok';
     } elseif ($command['action'] === 'select') {
         $ids = GraphTemplateSelection::validateIds(is_array($payload['ids'] ?? null) ? $payload['ids'] : []);
