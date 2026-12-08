@@ -363,9 +363,10 @@ function create_complete_graph_from_template($template, $host, $query, &$values)
     db_execute_prepared('INSERT INTO data_local(host_id) VALUES(?)', [$host]);
     return ['local_graph_id' => $id,'local_data_id' => [(int) $GLOBALS['db']->lastInsertId()]];
 }
-function html_host_filter($id, ...$args)
+// The shipped function writes its markup and returns nothing, so callers do not print it.
+function html_host_filter($id, ...$args): void
 {
-    return '<input name="host_id" value="' . html_escape($id) . '">';
+    echo '<input name="host_id" value="' . html_escape($id) . '">';
 }
 function die_html_input_error(...$args)
 {
