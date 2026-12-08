@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-test('graph template bulk handlers require scalar POST actions and CSRF tokens', function ($method, $shape, $token, $status, $bulk) {
+test('graph template bulk handlers require scalar POST actions and CSRF tokens, then refuse the old form', function ($method, $shape, $token, $status, $bulk) {
     $root = dirname(__DIR__, 4);
     $dir = sys_get_temp_dir() . '/graph-template-csrf-' . bin2hex(random_bytes(8));
     mkdir($dir . '/include', 0700, true);
@@ -29,10 +29,9 @@ require $root . '/lib/html_utility.php';
 require $root . '/include/global_constants.php';
 $config = array('url_path' => '/');
 function __($value) { return $value; }
+function html_escape($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function read_config_option($name) { return ''; }
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
-// Observe entry into the real bulk handler without executing database mutations.
-function sanitize_unserialize_selected_items($value) { echo 'BULK:' . get_request_var('drp_action'); exit; }
 session_id('graph-template-csrf-test-session');
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[2];
@@ -56,7 +55,7 @@ PHP;
             throw new RuntimeException($stderr . $stdout);
         }
         expect($stderr)->toBe('')
-            ->and($stdout)->toBe(($status === 200 ? 'BULK:' . $bulk : '') . 'STATUS:' . $status);
+            ->and($stdout)->toBe(($status === 409 ? 'This Graph Template form has expired. Open Graph Templates again and use the editor.' : '') . 'STATUS:' . $status);
         if ($coverage !== null) {
             foreach (glob($dir . '/*.coverage') as $file) {
                 $coverage->merge(unserialize(file_get_contents($file)));
@@ -80,5 +79,6 @@ PHP;
     array('POST', 'scalar', 'missing', 403),
     array('POST', 'scalar', 'forged', 403),
     array('POST', 'scalar', 'query', 403),
-    array('POST', 'scalar', 'valid', 200),
+    // A valid post reaches the bulk handler, which no longer writes: the Symfony page does.
+    array('POST', 'scalar', 'valid', 409),
 ))->with(array('1', '2', '3', '4', '5'));
