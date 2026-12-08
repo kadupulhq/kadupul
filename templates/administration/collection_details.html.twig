@@ -2,42 +2,7 @@
 SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 SPDX-License-Identifier: GPL-3.0-or-later
 #}
-{% extends 'base.html.twig' %}
-{% import '_list.html.twig' as lists %}
+{% extends 'administration/details_page.html.twig' %}
 {% trans_default_domain 'management' %}
-{% block title %}{{ screen.title|trans }} - Kadupul{% endblock %}
-{% block body %}
-<main id="collection-details">
-<h1>{{ screen.title|trans }}: {{ parentName is same as('') ? 'Unnamed'|trans : parentName }} ({{ parentId }})</h1>
-{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and URL-encoded action and validated template identity. #}
-<p><a href="{{ installation_path(screen.parentScreen.legacyScript) }}?{{ screen.parentScreen.editQuery(parentId)|url_encode }}">{{ 'Editing, actions and advanced filters'|trans }}</a></p>
-<p>{{ 'Stored collection and rule references only. Reindex arguments are excluded and automation matches are not evaluated.'|trans }}</p>
-{% set parameters = filters|merge({id: parentId}) %}
-{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned route and validated numeric identity. #}
-<form method="get" action="{{ path(screen.route, {id: parentId}) }}" class="filterTable" aria-label="{{ 'List filters'|trans }}">
-    <label for="collection-filter">{{ 'Search'|trans }}</label><input id="collection-filter" name="filter" value="{{ filters.filter }}" maxlength="255">
-    {{ lists.rows_per_page('collection-rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'management', defaultRows) }}
-    <input type="hidden" name="sort_column" value="{{ filters.sort_column }}"><input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
-    <button type="submit">{{ 'Go'|trans }}</button>
-    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned route and validated numeric identity. #}
-    <a href="{{ path(screen.route, {id: parentId}) }}">{{ 'Clear'|trans }}</a>
-</form>
-<table class="cactiTable">
-<caption>{{ screen.title|trans }}</caption>
-<thead><tr>{% for column, label in screen.columns %}{{ lists.sort_header(screen.route, parameters|merge({page: 1}), column, label, 'management') }}{% endfor %}</tr></thead>
-<tbody>
-{% for record in records %}
-<tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
-{% for column, label in screen.columns %}
-{% set value = record[column] %}
-<td>{% if column in ['resolved', 'device_found', 'query_found', 'branch_found', 'mapping_found', 'graph_found'] %}{{ (value == 1 ? 'Yes' : 'No')|trans }}
-{% elseif value is null or value is same as('') %}{{ (column == 'name' ? 'Unnamed' : 'None')|trans }}
-{% else %}{{ value }}{% endif %}</td>
-{% endfor %}
-</tr>
-{% else %}<tr><td colspan="{{ screen.columns|length }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}
-</tbody>
-</table>
-{{ lists.pagination(screen.route, parameters, filters.page, filters.page > 1, hasNext, 'List pages', 'Page %page%', {'%page%': filters.page}, 'management') }}
-</main>
-{% endblock %}
+{% set page = {main: 'collection-details', prefix: 'collection', yes_no: ['resolved', 'device_found', 'query_found', 'branch_found', 'mapping_found', 'graph_found']} %}
+{% block note %}<p>{{ 'Stored collection and rule references only. Reindex arguments are excluded and automation matches are not evaluated.'|trans }}</p>{% endblock %}

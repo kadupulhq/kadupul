@@ -13,13 +13,10 @@ use Kadupul\Navigation\Application\Query\ViewUsageDetails;
 use Kadupul\Navigation\Application\Port\UsageDetailsAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Contract\UsageView;
-use Kadupul\Navigation\Application\Query\AdministrationListDenied;
-use Kadupul\Navigation\Contract\Management\CatalogParentNotFound;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Environment;
 
 final readonly class UsageDetailsController
 {
@@ -33,25 +30,19 @@ final readonly class UsageDetailsController
     #[Route('/usage/tree-items/{id}', name: 'usage_tree_items', defaults: ['screen' => 'tree-items'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
     #[Route('/usage/collector-devices/{id}', name: 'usage_collector_devices', defaults: ['screen' => 'collector-devices'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
     #[Route('/usage/network-discoveries/{id}', name: 'usage_network_discoveries', defaults: ['screen' => 'network-discoveries'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
-    public function __invoke(UsageView $screen, string $id, Request $request, ConsoleAccess $console, UsageDetailsAccess $access, ViewUsageDetails $view, Environment $twig, TranslatorInterface $translator): Response
+    public function __invoke(UsageView $screen, string $id, Request $request, ConsoleAccess $console, UsageDetailsAccess $access, ViewUsageDetails $view, DetailsResponse $respond, TranslatorInterface $translator): Response
     {
-        $headers = ['Cache-Control' => 'private, no-store'];
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'management'), 401, $headers);
+            return new Response($translator->trans('Access denied.', [], 'management'), 401, DetailsResponse::HEADERS);
         }
         try {
             $access->authorize($screen);
             $result = $view($screen, $request->query->all(), $id);
-        } catch (AdministrationListDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'management'), $error->unauthenticated ? 401 : 403, $headers);
-        } catch (CatalogParentNotFound) {
-            return new Response($translator->trans('Parent record not found.', [], 'management'), 404, $headers);
-        } catch (\InvalidArgumentException) {
-            return new Response($translator->trans('Invalid list filters.', [], 'management'), 400, $headers);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load this list. Reload before retrying.', [], 'management'), 502, $headers);
+        } catch (\Throwable $error) {
+            return $respond->failure($error);
         }
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('administration/usage_details.html.twig', $result), 200, $headers);
+
+        return $respond->page($request, 'administration/usage_details.html.twig', $result);
     }
 }

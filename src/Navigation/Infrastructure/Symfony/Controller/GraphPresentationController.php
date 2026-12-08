@@ -13,13 +13,10 @@ use Kadupul\Navigation\Application\Query\ViewGraphPresentation;
 use Kadupul\Navigation\Application\Port\GraphPresentationAccess;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Contract\GraphPresentationView;
-use Kadupul\Navigation\Application\Query\AdministrationListDenied;
-use Kadupul\Navigation\Contract\Management\CatalogParentNotFound;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Environment;
 
 final readonly class GraphPresentationController
 {
@@ -33,25 +30,19 @@ final readonly class GraphPresentationController
     #[Route('/graph-presentation/aggregate-axes/{id}', name: 'presentation_aggregate_axes', defaults: ['screen' => 'aggregate-axes'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
     #[Route('/graph-presentation/aggregate-legend/{id}', name: 'presentation_aggregate_legend', defaults: ['screen' => 'aggregate-legend'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
     #[Route('/graph-presentation/aggregate-units/{id}', name: 'presentation_aggregate_units', defaults: ['screen' => 'aggregate-units'], requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
-    public function __invoke(GraphPresentationView $screen, string $id, Request $request, ConsoleAccess $console, GraphPresentationAccess $access, ViewGraphPresentation $view, Environment $twig, TranslatorInterface $translator): Response
+    public function __invoke(GraphPresentationView $screen, string $id, Request $request, ConsoleAccess $console, GraphPresentationAccess $access, ViewGraphPresentation $view, DetailsResponse $respond, TranslatorInterface $translator): Response
     {
-        $headers = ['Cache-Control' => 'private, no-store'];
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'management'), 401, $headers);
+            return new Response($translator->trans('Access denied.', [], 'management'), 401, DetailsResponse::HEADERS);
         }
         try {
             $access->authorize($screen);
             $result = $view($screen, $request->query->all(), $id);
-        } catch (AdministrationListDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'management'), $error->unauthenticated ? 401 : 403, $headers);
-        } catch (CatalogParentNotFound) {
-            return new Response($translator->trans('Parent record not found.', [], 'management'), 404, $headers);
-        } catch (\InvalidArgumentException) {
-            return new Response($translator->trans('Invalid list filters.', [], 'management'), 400, $headers);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load this list. Reload before retrying.', [], 'management'), 502, $headers);
+        } catch (\Throwable $error) {
+            return $respond->failure($error);
         }
-        return new Response($request->isMethod('HEAD') ? '' : $twig->render('administration/graph_presentation.html.twig', $result), 200, $headers);
+
+        return $respond->page($request, 'administration/graph_presentation.html.twig', $result);
     }
 }
