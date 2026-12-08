@@ -161,6 +161,15 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringContainsString('Select up to 100 rows at a time.', $html);
                 continue;
             }
+            if ($screen === ListScreen::GraphTemplates) {
+                // The editor is a Symfony route; the bulk actions and advanced filters still open graph_templates.php until they move.
+                self::assertContains('/templates/graphs/new', $links);
+                self::assertContains('/templates/graphs/7/edit', $links);
+                self::assertNotContains('/monitor/graph_templates.php?' . http_build_query($screen->editQuery()), $links);
+                self::assertNotContains('/monitor/graph_templates.php?' . http_build_query($screen->editQuery(7)), $links);
+                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+                continue;
+            }
             if ($screen === ListScreen::AggregateTemplates) {
                 // The editor and Delete are Symfony routes; aggregate_templates.php is not linked.
                 self::assertContains('/templates/aggregates/new', $links);

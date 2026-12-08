@@ -61,7 +61,7 @@ final class AggregateTemplateEditType extends AbstractType
             }
         }
         $builder
-            ->add('parameters', AggregateTemplateParametersType::class, ['fields' => $state->fields, 'label' => false])
+            ->add('parameters', GraphParametersType::class, ['fields' => $state->fields, 'label' => false])
             ->add('items', AggregateTemplateItemsType::class, ['items' => $state->items, 'color_templates' => $state->colorTemplates, 'label' => false])
             ->add('revision', HiddenType::class, ['required' => false]);
     }

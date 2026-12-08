@@ -14,25 +14,31 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * One graph configuration field: a box that overrides the graph template's
- * value and the value. A value is read only for a row whose box is ticked, so
- * an inherited value that is not one of the choices never fails the form.
+ * One graph configuration field: a box and the value. In an aggregate template
+ * the box overrides the graph template's value, so a value is read only for a row
+ * whose box is ticked and an inherited value that is not one of the choices never
+ * fails the form. In a graph template (inherit = false) every value is the
+ * template's own and is always read; the box lets a graph override it.
  *
  * @extends AbstractType<array{override: bool, value: mixed}>
  */
-final class AggregateTemplateParameterType extends AbstractType
+final class GraphParameterType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator) {}
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         /** @var GraphParameterField $field the option is required and typed by configureOptions() */
         $field = $options['field'];
-        $builder->add('override', CheckboxType::class, ['label' => 'Override this Value', 'required' => false]);
+        $builder->add('override', CheckboxType::class, ['label' => $options['override_label'], 'required' => false]);
         $common = ['label' => $field->label, 'help' => $field->description !== '' ? $field->description : null, 'required' => false];
         if ($field->method === 'checkbox') {
             $builder->add('value', CheckboxType::class, $common);
@@ -51,6 +57,25 @@ final class AggregateTemplateParameterType extends AbstractType
         } else {
             $builder->add('value', TextType::class, $common + ['trim' => false, 'empty_data' => '', 'attr' => $field->maxLength === null ? [] : ['maxlength' => $field->maxLength]]);
         }
+        if ($options['inherit'] !== true) {
+            if ($field->method !== 'checkbox') {
+                // Every value is the template's own, so a row or a value the post lacks is a form that was cut short, not an empty value.
+                $lost = false;
+                $builder->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event) use (&$lost, $field): void {
+                    $data = $event->getData();
+                    // A radio group with nothing checked posts no value, which is how a stored empty value is shown.
+                    $lost = !is_array($data) || ($field->method !== 'radio' && !array_key_exists('value', $data));
+                });
+                $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) use (&$lost): void {
+                    if ($lost) {
+                        $domain = $event->getForm()->getRoot()->getConfig()->getOption('translation_domain');
+                        $event->getForm()->get('value')->addError(new FormError($this->translator->trans('Enter a value.', [], is_string($domain) ? $domain : null)));
+                    }
+                });
+            }
+
+            return;
+        }
         $builder->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event) use ($field): void {
             $data = $event->getData();
             if (!is_array($data) || !isset($data['override']) || $data['override'] === '' || $data['override'] === false) {
@@ -63,13 +88,15 @@ final class AggregateTemplateParameterType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['translation_domain' => 'aggregate_template', 'allow_extra_fields' => false]);
         $resolver->setRequired('field');
+        $resolver->setDefaults(['allow_extra_fields' => false, 'inherit' => true, 'override_label' => 'Override this Value']);
         $resolver->setAllowedTypes('field', GraphParameterField::class);
+        $resolver->setAllowedTypes('inherit', 'bool');
+        $resolver->setAllowedTypes('override_label', 'string');
     }
 
     public function getBlockPrefix(): string
     {
-        return 'aggregate_template_parameter';
+        return 'graph_parameter';
     }
 }

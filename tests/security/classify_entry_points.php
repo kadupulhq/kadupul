@@ -2464,6 +2464,18 @@ const AGGREGATE_TEMPLATE_EDITOR_ACCESS = [
     ],
 ];
 
+/** The reviewed grant of every graph template editor route: the Graph Templates realm, checked before a worker starts. */
+const GRAPH_TEMPLATE_EDITOR_ACCESS = [
+    'label' => 'graph template',
+    'realm' => 10,
+    'contract' => 'Kadupul\\Graphing\\Application\\Port\\GraphTemplateAccess',
+    'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalGraphTemplateAccess',
+    'sources' => [
+        'src/Graphing/Infrastructure/Persistence/DbalGraphTemplateAccess.php' => '614989103804b901195b1c4f82e2364cbf6208abf25e6e1755a84cb39984d13b',
+        'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+    ],
+];
+
 const REVIEWED_FEATURE_ACCESS = [
     '/management/graph-items' => [
         'label' => 'management catalog',
@@ -2969,6 +2981,10 @@ const REVIEWED_FEATURE_ACCESS = [
     '/templates/aggregates/legacy' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     '/templates/aggregates/new' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     '/templates/aggregates/{id}' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
+    // The graph template editor checks the Graph Templates realm itself, before the worker that reads
+    // or writes starts; these keys precede the list page's prefix, which uses AdministrationListAccess.
+    '/templates/graphs/new' => GRAPH_TEMPLATE_EDITOR_ACCESS,
+    '/templates/graphs/{id}' => GRAPH_TEMPLATE_EDITOR_ACCESS,
     // The device template editor checks the Device Templates realm itself, before the
     // worker that reads or writes starts; these keys precede the list page's prefix,
     // which uses AdministrationListAccess.

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul German Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 01:08-0800\n"
+"POT-Creation-Date: 2026-12-08 03:28-0800\n"
 "PO-Revision-Date: 2024-05-25 15:08+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2664,6 +2664,10 @@ msgstr "Die Anzahl der Diagramme, die diese Grafikvorlage verwenden."
 #: graph_templates.php
 msgid "The vertical label for the resulting Graphs."
 msgstr "Die vertikale Bezeichnung für die resultierenden Diagramme."
+
+#: graph_templates.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates.php graph_xport.php
 msgid "Vertical Label"

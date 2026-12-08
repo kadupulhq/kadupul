@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * What graph_templates.php writes today, run as the page's own functions
- * (form_save() and form_actions()) with the real lib/template.php (push_out_graph()
+ * (form_actions(), and form_save(), which now refuses) with the real lib/template.php (push_out_graph()
  * and retemplate_graphs()), lib/api_graph.php (api_duplicate_graph()) and
  * lib/variables.php (the title cache), so every push-out and cascade is the
  * shipped implementation. Tables come from cacti.sql on a disposable schema. The
@@ -27,7 +27,8 @@ use PHPUnit\Framework\TestCase;
  * keeps the title of the original graph row; the sync message of a template is keyed by
  * the template id; deleting a template detaches its graph items without touching their
  * other columns; and a posted graph_template_graph_id is written as given, whatever
- * template it belongs to.
+ * template it belongs to (the last of these, and the push-out of a save, are now the
+ * worker's: see GraphTemplateEditorWorkerNativeTest).
  */
 final class GraphTemplateWriterDatabaseTest extends TestCase
 {
@@ -140,133 +141,32 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         }
     }
 
-    /** @return array<string, string> a valid editor post for graph template 1 */
-    private function post(array $override = []): array
+    /** @return iterable<string, array{array<string, string>}> */
+    public static function editorForms(): iterable
     {
-        return array_merge([
-            'save_component_template' => '1', 'graph_template_id' => '1', 'graph_template_graph_id' => '1', 'name' => 'Traffic',
-            'title' => 'Traffic', 'image_format_id' => '1', 'height' => '120', 'width' => '500', 'base_value' => '1000',
-            'upper_limit' => '100', 'lower_limit' => '0', 'vertical_label' => 'bits', 'unit_exponent_value' => '', 'auto_scale_opts' => '1',
-        ], $override);
-    }
-
-    public function testAPostWithoutTheEditorMarkerOnlyReturnsToTheEditor(): void
-    {
-        $before = $this->snapshot();
-        $post = $this->post();
-        unset($post['save_component_template']);
-        $run = $this->page('form_save', $post);
-
-        self::assertSame($before, $run['tables']);
-        self::assertSame(['Location: graph_templates.php?header=false&action=template_edit&id=1'], $run['redirects']);
-        self::assertSame([], $run['messages']);
+        yield 'a valid save of a template' => [['save_component_template' => '1', 'graph_template_id' => '1', 'graph_template_graph_id' => '1', 'name' => 'Renamed', 'title' => 'Renamed', 'height' => '240']];
+        yield 'a new template' => [['save_component_template' => '1', 'graph_template_id' => '0', 'graph_template_graph_id' => '0', 'name' => 'Fresh', 'title' => 'Fresh']];
+        yield 'a post without the editor marker' => [['graph_template_id' => '1']];
     }
 
     /**
-     * @return iterable<string, array{array<string, string>, string}>
+     * The editor saves through /templates/graphs/{id}/edit and its worker, which checks a revision this form cannot
+     * carry, so the old form answers 409 and writes nothing. What a save writes is proved through the worker by
+     * GraphTemplateEditorWorkerNativeTest on this same seed.
+     *
+     * @param array<string, string> $post
      */
-    public static function refusedForms(): iterable
+    #[PHPUnit\Framework\Attributes\DataProvider('editorForms')]
+    public function testTheOldEditorFormIsRefusedBeforeAnyWrite(array $post): void
     {
-        yield 'empty name' => [['name' => ''], 'name'];
-        yield 'image format not a number' => [['image_format_id' => 'png'], 'image_format_id'];
-        yield 'empty title that is not templated' => [['title' => ''], 'title'];
-        yield 'height not a number' => [['height' => 'tall'], 'height'];
-        yield 'width negative' => [['width' => '-5'], 'width'];
-        yield 'upper limit not a number' => [['upper_limit' => 'high'], 'upper_limit'];
-        yield 'lower limit not a number' => [['lower_limit' => 'low'], 'lower_limit'];
-        yield 'base value not a number' => [['base_value' => 'k'], 'base_value'];
-        yield 'unit exponent not an integer' => [['unit_exponent_value' => '1.5'], 'unit_exponent_value'];
-        yield 'right axis not a pair' => [['right_axis' => '5'], 'right_axis'];
-        yield 'right axis format not a number' => [['right_axis_format' => 'x'], 'right_axis_format'];
-        yield 'unit length not a number' => [['unit_length' => 'x'], 'unit_length'];
-        yield 'tab width not a number' => [['tab_width' => 'x'], 'tab_width'];
-    }
+        $run = $this->page('form_save', $post);
 
-    /** @param array<string, string> $override */
-    #[PHPUnit\Framework\Attributes\DataProvider('refusedForms')]
-    public function testARefusedFormWritesNothingAndReturnsToTheEditor(array $override, string $field): void
-    {
-        $before = $this->snapshot();
-        $run = $this->page('form_save', $this->post($override));
-
-        self::assertSame($before, $run['tables']);
-        self::assertSame(['Location: graph_templates.php?header=false&action=template_edit&id=1'], $run['redirects']);
-        self::assertArrayHasKey($field, $run['errors']);
-    }
-
-
-    public function testSaveStoresANewTemplateAndItsGraphParameters(): void
-    {
-        $before = $this->snapshot();
-        $run = $this->page('form_save', $this->post(['graph_template_id' => '0', 'graph_template_graph_id' => '0', 'name' => 'Fresh', 'title' => 'Fresh title', 'multiple' => 'on']));
-
-        $template = $this->row($run['tables'], 'graph_templates', '3');
-        self::assertSame(['Fresh', 'on', ''], [$template['name'], $template['multiple'], $template['test_source']]);
-        self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $template['hash']);
-        $graph = $this->row($run['tables'], 'graph_templates_graph', '13');
-        self::assertSame(['0', '0', '3', 'Fresh title', '120', '500', '100', '1000'], [$graph['local_graph_id'], $graph['local_graph_template_graph_id'], $graph['graph_template_id'], $graph['title'], $graph['height'], $graph['width'], $graph['upper_limit'], $graph['base_value']]);
-        // Nothing else changes: a template without graphs has nothing to push out.
-        foreach (['graph_templates', 'graph_templates_graph'] as $table) {
-            self::assertSame($before[$table], array_slice($run['tables'][$table], 0, count($before[$table])), $table);
-        }
-        foreach (array_diff(array_keys(self::DUMP), ['graph_templates', 'graph_templates_graph']) as $table) {
-            self::assertSame($before[$table], $run['tables'][$table], $table);
-        }
-        self::assertSame(['Location: graph_templates.php?header=false&action=template_edit&id=3'], $run['redirects']);
-        self::assertSame([1], array_keys($run['messages']));
-    }
-
-    public function testANonNumericTemplateIdIsTreatedAsANewTemplate(): void
-    {
-        $run = $this->page('form_save', $this->post(['graph_template_id' => 'abc', 'graph_template_graph_id' => '0', 'name' => 'Odd']));
-
-        self::assertSame(['1', 'Traffic'], [$this->row($run['tables'], 'graph_templates', '1')['id'], $this->row($run['tables'], 'graph_templates', '1')['name']]);
-        self::assertSame('Odd', $this->row($run['tables'], 'graph_templates', '3')['name']);
-        self::assertSame(['Location: graph_templates.php?header=false&action=template_edit&id=3'], $run['redirects']);
-    }
-
-    public function testSaveWritesTheTemplateAndPushesItsUntemplatedFieldsToTheGraphs(): void
-    {
-        $run = $this->page('form_save', $this->post(['name' => 'Traffic 2', 'title' => 'Traffic 2', 'height' => '240', 'upper_limit' => '200', 't_width' => 'on', 'width' => '700', 'vertical_label' => 'fresh']));
-
-        self::assertSame('Traffic 2', $this->row($run['tables'], 'graph_templates', '1')['name']);
-        $template = $this->row($run['tables'], 'graph_templates_graph', '1');
-        self::assertSame(['Traffic 2', '240', '200', 'on', '700', '', 'fresh'], [$template['title'], $template['height'], $template['upper_limit'], $template['t_width'], $template['width'], $template['t_vertical_label'], $template['vertical_label']]);
-        // The fields the template does not leave to the graph reach every graph of the template, and the title cache follows the title.
-        foreach (['10', '11'] as $graph) {
-            $row = $this->row($run['tables'], 'graph_templates_graph', $graph);
-            self::assertSame(['Traffic 2', 'Traffic 2', '240', '200', 'fresh'], [$row['title'], $row['title_cache'], $row['height'], $row['upper_limit'], $row['vertical_label']], 'graph ' . $graph);
-            // A field the template leaves to the graph keeps the graph's own value.
-            self::assertSame('400', $row['width'], 'graph ' . $graph);
-        }
-        // Another template's graph is not touched.
-        self::assertSame($this->row($this->seeded, 'graph_templates_graph', '12'), $this->row($run['tables'], 'graph_templates_graph', '12'));
-        self::assertSame($this->row($this->seeded, 'graph_templates', '2'), $this->row($run['tables'], 'graph_templates', '2'));
-        self::assertSame(['Location: graph_templates.php?header=false&action=template_edit&id=1'], $run['redirects']);
-        self::assertSame([1], array_keys($run['messages']));
-    }
-
-    public function testAnUnchangedTitleIsPushedButDoesNotRebuildTheTitleCaches(): void
-    {
-        $run = $this->page('form_save', $this->post(['height' => '240']));
-
-        foreach (['10', '11'] as $graph) {
-            $row = $this->row($run['tables'], 'graph_templates_graph', $graph);
-            $was = $this->row($this->seeded, 'graph_templates_graph', $graph);
-            // The title column is pushed out, the cache is not rebuilt, and the other fields follow the template.
-            self::assertSame(['Traffic', $was['title_cache'], '240', '500'], [$row['title'], $row['title_cache'], $row['height'], $row['width']], 'graph ' . $graph);
-        }
-    }
-
-    public function testSaveWithoutAnyGraphOfTheTemplateWritesOnlyTheTemplate(): void
-    {
-        $this->admin->exec('DELETE FROM graph_local WHERE graph_template_id = 2');
-        $run = $this->page('form_save', $this->post(['graph_template_id' => '2', 'graph_template_graph_id' => '2', 'name' => 'Errors 2', 'title' => 'Errors 2']));
-
-        self::assertSame('Errors 2', $this->row($run['tables'], 'graph_templates', '2')['name']);
-        self::assertSame('Errors 2', $this->row($run['tables'], 'graph_templates_graph', '2')['title']);
-        // Without a graph in graph_local the push-out stops: graph 12 keeps its title.
-        self::assertSame('Err', $this->row($run['tables'], 'graph_templates_graph', '12')['title']);
+        self::assertSame($this->seeded, $run['tables']);
+        self::assertSame(409, $run['status']);
+        self::assertSame('This Graph Template form has expired. Open Graph Templates again and use the editor.', $run['output']);
+        self::assertSame(['Cache-Control: private, no-store'], $run['redirects']);
+        self::assertSame([], $run['messages']);
+        self::assertSame([], $run['hooks']);
     }
 
     public function testBulkDeleteRemovesTheTemplateWithItsChildrenAndDetachesItsGraphs(): void
@@ -422,31 +322,6 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         self::assertSame(['Location: graph_templates.php?header=false'], $run['redirects']);
     }
 
-    public function testASaveWithAnUntemplatedTitleKeepsEveryGraphTitleAndAcceptsAnEmptyOne(): void
-    {
-        $run = $this->page('form_save', $this->post(['t_title' => 'on', 'title' => '', 'upper_limit' => '', 'lower_limit' => 'U']));
-
-        $template = $this->row($run['tables'], 'graph_templates_graph', '1');
-        self::assertSame(['on', '', '', 'U'], [$template['t_title'], $template['title'], $template['upper_limit'], $template['lower_limit']]);
-        // The graphs keep their titles and caches; the other templated fields still reach them.
-        foreach (['10', '11'] as $graph) {
-            $row = $this->row($run['tables'], 'graph_templates_graph', $graph);
-            $was = $this->row($this->seeded, 'graph_templates_graph', $graph);
-            self::assertSame([$was['title'], $was['title_cache'], 'U'], [$row['title'], $row['title_cache'], $row['lower_limit']], 'graph ' . $graph);
-        }
-        self::assertSame([1], array_keys($run['messages']));
-    }
-
-    public function testAPostedGraphTemplateGraphIdIsWrittenWhateverTemplateItBelongsTo(): void
-    {
-        // The page takes graph_template_graph_id from the post: the parameters of template 2 are overwritten by a save of template 1.
-        $run = $this->page('form_save', $this->post(['graph_template_graph_id' => '2', 'title' => 'Hijacked']));
-
-        $row = $this->row($run['tables'], 'graph_templates_graph', '2');
-        self::assertSame(['Hijacked', '1'], [$row['title'], $row['graph_template_id']]);
-        self::assertSame($this->row($this->seeded, 'graph_templates_graph', '1')['title'], $this->row($run['tables'], 'graph_templates_graph', '1')['title']);
-    }
-
     public function testQuickSyncOfSeveralTemplatesReportsEachTemplateByItsId(): void
     {
         $run = $this->page('form_actions', ['drp_action' => '5', 'selected_items' => serialize([1, 2])]);
@@ -495,7 +370,7 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
 
     /**
      * @param array<string, string> $post
-     * @return array{output: string, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int|string, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
+     * @return array{output: string, status: int, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int|string, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
      */
     private function page(string $entry, array $post): array
     {

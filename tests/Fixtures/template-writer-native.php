@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 // Runs the real writer functions of a template page against a disposable
 // database made from cacti.sql, and prints what they did as JSON: the
-// redirects they issued, the messages they raised, the plugin hooks they fired
+// redirects they issued, the status they set, the messages they raised, the plugin hooks they fired
 // and the calls they handed to other legacy API functions.
 //
 // The page's functions are cut out of the root script with test_php_function_source()
@@ -26,12 +26,21 @@ namespace TemplateWriterFixture {
         public static array $hooks = [];
         /** @var list<array{string, list<mixed>}> */
         public static array $calls = [];
+        /** The status the page set, or 200 when it set none. */
+        public static int $status = 200;
         public static bool $finished = false;
     }
 
     function header(string $line, bool $replace = true, int $code = 0): void
     {
         Trace::$redirects[] = $line;
+    }
+
+    function http_response_code(int $code = 0): int|bool
+    {
+        $code === 0 || Trace::$status = $code;
+
+        return Trace::$status;
     }
 
     function api_plugin_hook(string $name, mixed $parameter = ''): mixed
@@ -203,6 +212,7 @@ namespace {
         }
         echo json_encode([
             'output' => $printed,
+            'status' => \TemplateWriterFixture\Trace::$status,
             'redirects' => \TemplateWriterFixture\Trace::$redirects,
             'hooks' => \TemplateWriterFixture\Trace::$hooks,
             'calls' => \TemplateWriterFixture\Trace::$calls,

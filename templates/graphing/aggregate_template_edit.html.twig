@@ -62,17 +62,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 </table>
             {% endif %}
         </section>
-        <section aria-labelledby="aggregate-graph-configuration">
-            <h2 id="aggregate-graph-configuration">{{ 'Graph Configuration'|trans }}</h2>
-            {{ form_errors(form.parameters) }}
-            {% for field in state.fields %}
-                {% set row = form.parameters[field.name] %}
-                <div>
-                    {{ form_row(row.value) }}
-                    {{ form_row(row.override, {attr: {'aria-label': 'Override %field%'|trans({'%field%': field.label|trans})}}) }}
-                </div>
-            {% endfor %}
-        </section>
+        {% include 'graphing/_graph_parameters.html.twig' with {domain: 'aggregate_template', fields: state.fields, form: form.parameters, id: 'aggregate-graph-configuration',
+            heading: 'Graph Configuration'|trans, override_aria: 'Override %field%'|trans} only %}
         {{ form_widget(form.revision) }}
         <button type="submit">{{ 'Save'|trans }}</button>
     {{ form_end(form) }}

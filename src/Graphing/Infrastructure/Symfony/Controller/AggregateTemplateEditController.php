@@ -23,7 +23,6 @@ use Kadupul\Graphing\Infrastructure\Symfony\Form\AggregateTemplateGraphTemplateT
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,6 +44,7 @@ final readonly class AggregateTemplateEditController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'aggregate_template';
+    private const string UNAVAILABLE = 'Unable to load the Aggregate Template. Reload before retrying.';
     private const string NOT_FOUND = 'Aggregate Template not found.';
     private const string STALE = 'The Aggregate Template changed since you opened this page. Reload before retrying.';
 
@@ -81,7 +81,7 @@ final readonly class AggregateTemplateEditController
     {
         $form = $forms->create(AggregateTemplateGraphTemplateType::class, null, ['graph_templates' => $state->graphTemplates, 'action' => $urls->generate('aggregate_template_create')]);
         $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid() && !self::hasExtraData($form) && is_array($data = $form->getData()) && is_int($data['graph_template_id'] ?? null)) {
+        if ($form->isSubmitted() && $form->isValid() && !TemplateEditorForm::hasExtraData($form) && is_array($data = $form->getData()) && is_int($data['graph_template_id'] ?? null)) {
             return new RedirectResponse($urls->generate('aggregate_template_create_for', ['graphTemplateId' => $data['graph_template_id']]), 303, self::HEADERS);
         }
 
@@ -98,7 +98,7 @@ final readonly class AggregateTemplateEditController
         $form->handleRequest($request);
         $status = $request->isMethod('POST') ? 422 : 200;
         if ($form->isSubmitted()) {
-            if (self::hasExtraData($form)) {
+            if (TemplateEditorForm::hasExtraData($form)) {
                 $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
             }
             if ($form->isValid()) {
@@ -112,7 +112,7 @@ final readonly class AggregateTemplateEditController
                 } catch (AggregateTemplateAccessDenied $error) {
                     return $this->text('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
                 } catch (AggregateTemplateRejected $error) {
-                    $this->target($form, $error->field)->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
+                    TemplateEditorForm::target($form, $error->field)->addError(new FormError($translator->trans($error->getMessage(), $error->parameters, self::DOMAIN)));
                 } catch (AggregateTemplateConflict) {
                     $status = 409;
                     $form->addError(new FormError($translator->trans(self::STALE, [], self::DOMAIN)));
@@ -164,38 +164,7 @@ final readonly class AggregateTemplateEditController
     /** A worker that did not answer, or a main database a collector cannot reach: the caller may retry. */
     private function unavailable(TranslatorInterface $translator): Response
     {
-        return new Response($translator->trans('Unable to load the Aggregate Template. Reload before retrying.', [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
-    }
-
-    /**
-     * The form control a refusal concerns: a template setting, a graph configuration value, or the form itself.
-     *
-     * @param FormInterface<*> $form
-     * @return FormInterface<*>
-     */
-    private function target(FormInterface $form, ?string $field): FormInterface
-    {
-        if ($field !== null && $form->has($field)) {
-            return $form->get($field);
-        }
-
-        return $field !== null && $form->get('parameters')->has($field) ? $form->get('parameters')->get($field)->get('value') : $form;
-    }
-
-    /**
-     * Whether the request carries a field the form did not offer, at any depth.
-     *
-     * @param FormInterface<*> $form
-     */
-    private static function hasExtraData(FormInterface $form): bool
-    {
-        foreach ($form->all() as $child) {
-            if (self::hasExtraData($child)) {
-                return true;
-            }
-        }
-
-        return $form->getExtraData() !== [];
+        return new Response($translator->trans(self::UNAVAILABLE, [], self::DOMAIN), 503, self::HEADERS + ['Retry-After' => '30']);
     }
 
     private function text(string $message, int $status, TranslatorInterface $translator): Response

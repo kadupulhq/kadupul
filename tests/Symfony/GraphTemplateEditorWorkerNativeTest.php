@@ -11,11 +11,13 @@ namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
+use Kadupul\Graphing\Domain\GraphTemplateEditorState;
 use Kadupul\Graphing\Domain\GraphTemplateSelection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Runs the unchanged bin/legacy-graph-template-editor.php, with the real include/global.php
@@ -277,19 +279,35 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
     public function testWhatThePageBuildsFromARealFindIsWhatTheWorkerSaves(): void
     {
         [, $answer] = $this->worker(9, 'find', [], '1', 1);
-        $result = $answer['result'];
-        $parameters = [];
-        foreach ($result['fields'] as $field) {
-            $parameters[$field['name']] = ['value' => $field['value'], 'override' => $field['override']];
-        }
-        $settings = ['name' => $result['template']['name'], 'multiple' => $result['template']['multiple'], 'test_source' => $result['template']['test_source'],
-            'graph_template_graph_id' => $result['graph_template_graph_id'], 'parameters' => $parameters];
-        $edit = GraphTemplateEdit::fromArray($settings);
-        $saved = $this->worker(9, 'save', ['settings' => $edit->toArray(), 'revision' => $result['revision']], '1', 1);
+        // The page's own state reads the answer, shows it as a form and turns the unchanged form into the edit it posts.
+        $state = GraphTemplateEditorState::fromArray($answer['result']);
+        $data = $state->formData();
+        $data['parameters']['height'] = ['override' => true, 'value' => '240'];
+        $saved = $this->worker(9, 'save', ['settings' => $state->edit($data)->toArray(), 'revision' => $state->revision], '1', 1);
         self::assertSame([0, 'ok', ['id' => 1, 'graphs' => 2]], [$saved[0], $saved[1]['status'], $saved[1]['result']], json_encode($saved[1], JSON_THROW_ON_ERROR));
-        // The editor opened again shows what it saved.
+        self::assertSame(['on', '240'], array_values($this->db->query('SELECT t_height, height FROM graph_templates_graph WHERE id = 1')->fetch(\PDO::FETCH_ASSOC)));
+        // The editor opened again shows what it saved, and the unchanged form of that is the same edit.
         [, $again] = $this->worker(9, 'find', [], '1', 1);
-        self::assertSame($result['fields'], $again['result']['fields']);
+        $reopened = GraphTemplateEditorState::fromArray($again['result']);
+        self::assertSame(['override' => true, 'value' => '240'], $reopened->formData()['parameters']['height']);
+        self::assertSame($state->edit($data)->toArray(), $reopened->edit($reopened->formData())->toArray());
+    }
+
+    public function testFindGivesThePageNothingTheCatalogLacks(): void
+    {
+        // Every text the page translates is in the English catalog, so no installation shows an untranslated key by mistake.
+        $catalog = Yaml::parseFile(dirname(__DIR__, 2) . '/config/translations/graph_template.en.yaml');
+        $texts = [];
+        foreach ([0, 1] as $id) {
+            [, $answer] = $this->worker(9, 'find', [], '1', $id);
+            foreach (GraphTemplateEditorState::fromArray($answer['result'])->fields as $field) {
+                // A list drawn from the database holds installation data, which is shown as it is.
+                $texts = [...$texts, $field->label, $field->description, ...($field->method === 'drop_sql' ? [] : array_column($field->options ?? [], 'label'))];
+                $field->none === null || $texts[] = $field->none;
+            }
+        }
+        $missing = array_values(array_filter(array_unique($texts), static fn(string $text): bool => $text !== '' && !array_key_exists($text, $catalog)));
+        self::assertSame([], $missing);
     }
 
     public function testASaveRefusesAGraphTemplateGraphIdThatIsNotTheTemplatesOwnRow(): void

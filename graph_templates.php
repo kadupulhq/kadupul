@@ -74,69 +74,12 @@ switch (get_request_var('action')) {
 
 function form_save()
 {
-    // sanitize ids
-    if (isset_request_var('graph_template_id') && !is_numeric(get_nfilter_request_var('graph_template_id'))) {
-        $graph_template_id = 0;
-    } else {
-        $graph_template_id = get_filter_request_var('graph_template_id');
-    }
-
-    if (isset_request_var('save_component_template')) {
-        /* ================= input validation ================= */
-        get_filter_request_var('graph_template_graph_id');
-        /* ==================================================== */
-
-        $push_title = true;
-        if ($graph_template_id > 0) {
-            $prev_title = db_fetch_cell_prepared(
-                'SELECT title
-				FROM graph_templates_graph
-				WHERE graph_template_id = ?
-				AND local_graph_id = 0',
-                array($graph_template_id)
-            );
-
-            if ($prev_title == get_nfilter_request_var('title')) {
-                $push_title = false;
-            }
-        }
-
-        $save1['id']          = $graph_template_id;
-        $save1['hash']        = get_hash_graph_template($graph_template_id);
-        $save1['name']        = form_input_validate(get_nfilter_request_var('name'), 'name', '', false, 3);
-        $save1['multiple']    = isset_request_var('multiple') ? 'on' : '';
-        $save1['test_source'] = isset_request_var('test_source') ? 'on' : '';
-
-        $save2['id']                     = get_nfilter_request_var('graph_template_graph_id');
-        $save2['local_graph_template_graph_id'] = 0;
-        $save2['local_graph_id']         = 0;
-        $save2 += graph_template_validate_graph_params();
-
-        if (!is_error_message()) {
-            $graph_template_id = sql_save($save1, 'graph_templates');
-
-            if ($graph_template_id) {
-                raise_message(1);
-            } else {
-                raise_message(2);
-            }
-        }
-
-        if (!is_error_message()) {
-            $save2['graph_template_id'] = $graph_template_id;
-            $graph_template_graph_id = sql_save($save2, 'graph_templates_graph');
-
-            if ($graph_template_graph_id) {
-                raise_message(1);
-
-                push_out_graph($graph_template_graph_id, $push_title);
-            } else {
-                raise_message(2);
-            }
-        }
-    }
-
-    header('Location: graph_templates.php?header=false&action=template_edit&id=' . (empty($graph_template_id) ? get_nfilter_request_var('graph_template_id') : $graph_template_id));
+    // Saving moved to /templates/graphs/new and /templates/graphs/{id}/edit, which save through
+    // bin/legacy-graph-template-editor.php. While both pages coexist, an old form must not save:
+    // the Symfony page checks a revision this one cannot.
+    http_response_code(409);
+    header('Cache-Control: private, no-store');
+    print html_escape(__('This Graph Template form has expired. Open Graph Templates again and use the editor.'));
 }
 
 /* ------------------------
