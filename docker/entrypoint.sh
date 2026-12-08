@@ -4,6 +4,18 @@ set -eu
 
 APP_DIR=/var/www/html
 
+# Session cookies carry the Secure flag by default (see docker/php.ini). A stack
+# that serves the interface over plain HTTP, such as a local trial, opts out
+# with KADUPUL_INSECURE_HTTP=1. The ini value is derived here and never read
+# from the caller's environment, so a stray KADUPUL_SESSION_COOKIE_SECURE
+# cannot weaken the default.
+if [ "${KADUPUL_INSECURE_HTTP:-0}" = 1 ]; then
+	KADUPUL_SESSION_COOKIE_SECURE=0
+else
+	KADUPUL_SESSION_COOKIE_SECURE=1
+fi
+export KADUPUL_SESSION_COOKIE_SECURE
+
 wait_for_database() {
 	# The poller and the interface both fail confusingly against a database that
 	# is not up yet. Fail slowly and clearly instead.

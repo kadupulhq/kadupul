@@ -4,6 +4,23 @@ Kadupul sets its full HTTP security-header set in one place: `lib/headers_secure
 `include/global.php` calls `CactiSecureHeaders::emitHeaders()` once per request,
 early in the pipeline, so every authenticated page gets the same policy.
 
+## Session cookie in the container image
+
+The container image sets `session.cookie_secure = 1`, so a browser sends the
+session cookie only over HTTPS. The image terminates no TLS itself; put it
+behind a web server or proxy that serves HTTPS and passes the request scheme to
+PHP-FPM.
+
+A stack that serves the interface over plain HTTP, for example a local trial,
+must opt out by setting `KADUPUL_INSECURE_HTTP=1` in the container's
+environment. The entrypoint then starts PHP with `session.cookie_secure = 0`.
+Any other value, or no value, keeps the cookie Secure. Do not use the opt-out
+on a stack that reaches users over a network: the session cookie would travel
+in clear text.
+
+The application's own session code is unchanged: it still marks a session
+cookie Secure whenever the request itself arrived over HTTPS.
+
 ## Forced HTTPS redirects
 
 When `force_https` is enabled, HTTP requests redirect to HTTPS using a validated
