@@ -199,7 +199,7 @@ function graph_detail_model(array $graph, array $archives, array $archive, strin
         $aggregate = $zoom ? '' : aggregate_build_children_url($graphId, $start, $end, $id);
         $rows[] = [
             'id' => $id, 'name' => $rra['name'], 'start' => (int) $start, 'end' => (int) $end,
-            'csv_url' => $baseUrl . 'graph_xport.php?' . http_build_query(['local_graph_id' => $graphId, 'rra_id' => $id,
+            'csv_query' => http_build_query(['local_graph_id' => $graphId, 'rra_id' => $id,
                 'view_type' => $viewType, 'graph_start' => $start, 'graph_end' => $end]),
             'aggregate_link' => new \Twig\Markup((string) $aggregate, 'UTF-8'),
             'plugin_buttons' => $utilities ? graph_detail_hook(static fn() => api_plugin_hook('graph_buttons', [
