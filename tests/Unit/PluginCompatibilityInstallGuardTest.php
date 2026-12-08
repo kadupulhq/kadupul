@@ -42,7 +42,7 @@ test('production web plugin install rejects incompatibility before setup and acc
     expect($result['headers'][0])->toContain('302')->and($result['setup'])->toBe($compatible)->and($result['install_defined'])->toBe($compatible);
     if (!$compatible) {
         expect($result['headers'])->toContain('Location: plugins.php?header=false')
-            ->and($result['messages']['dependency_check'])->toContain('Requires: Kadupul >= 99.0.0')
+            ->and($result['messages']['dependency_check'])->toContain('Requires: Kadupul &gt;= 99.0.0 <br><br>')
             ->and($result['writes'])->toBe(array())
             ->and($result['installed'])->toBe(array());
     } else {
