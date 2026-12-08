@@ -1347,6 +1347,59 @@ function validate_is_regex($regex): bool|string
     return $errors[$error] ?? $error_message;
 }
 
+/**
+ * Why a regular expression can not be used, or null when it can.
+ *
+ * validate_is_regex() returns true or an error message, never false, so its
+ * result must be compared with true. It also checks the expression as a bare
+ * pattern body, so a caller that wraps the text before matching passes the
+ * wrapper too and the pair is compiled as it will be applied.
+ *
+ * @param string      $regex The expression
+ * @param string|null $open  Text put before the expression when it is matched
+ *                           with PHP, for example '/'; the empty string for an
+ *                           expression used as written; null when it is not
+ *                           matched with PHP (a SQL RLIKE) and only the
+ *                           validation applies
+ * @param string      $close Text put after the expression, for example '/i'
+ *
+ * @return string|null
+ */
+function regex_usable_error($regex, $open = null, $close = '')
+{
+    $valid = validate_is_regex($regex);
+
+    if ($valid !== true) {
+        return is_string($valid) ? $valid : __('The expression is not valid.');
+    }
+
+    if ($open === null || $regex == '') {
+        return null;
+    }
+
+    /* the compile warning is the answer here, not something to report for the request */
+    set_error_handler(static fn($severity, $message) => str_starts_with($message, 'preg_match():'));
+
+    try {
+        $compiled = preg_match($open . $regex . $close, '');
+    } finally {
+        restore_error_handler();
+    }
+
+    return $compiled === false ? __('The expression could not be compiled as it is applied.') : null;
+}
+
+/**
+ * Whether a regular expression can be used as the caller applies it. See
+ * regex_usable_error() for the parameters.
+ *
+ * @return bool
+ */
+function is_usable_regex($regex, $open = null, $close = '')
+{
+    return regex_usable_error($regex, $open, $close) === null;
+}
+
 /* load_current_session_value - finds the correct value of a variable that is being
      cached as a session variable on an HTML form
    @arg $request_var_name - the array index name for the request variable

@@ -21,10 +21,11 @@ if (!function_exists(__NAMESPACE__ . '\clog_line_is_excluded')) {
     // test-only eval of source read from this repository, not external input
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($source, 'clog_line_is_excluded')); // nosemgrep: php.lang.security.eval-use.eval-use
     // test-only eval of source read from this repository, not external input
-    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($source, 'clog_exclude_regex_error')); // nosemgrep: php.lang.security.eval-use.eval-use
     // the shipped validator, not a stand-in: it returns true or an error message, never false
     // test-only eval of source read from this repository, not external input
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'validate_is_regex')); // nosemgrep: php.lang.security.eval-use.eval-use
+    // test-only eval of source read from this repository, not external input
+    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'regex_usable_error')); // nosemgrep: php.lang.security.eval-use.eval-use
 }
 
 function __($text, ...$arguments)
@@ -63,14 +64,15 @@ test('the shipped validator reports a problem as a message, so the filter must c
 });
 
 test('an exclusion pattern that validates but can not be applied is reported', function (string $pattern, ?string $needle) {
-    $error = clog_exclude_regex_error($pattern);
+    /* the exclusion pattern is applied as written */
+    $error = regex_usable_error($pattern, '');
 
     $needle === null ? expect($error)->toBeNull() : expect($error)->toBeString()->toContain($needle);
 })->with(array(
     'delimited' => array('/SNMP community/', null),
     'delimited with an alternation' => array('/(Admin|Login)/', null),
     /* validates without delimiters, but is applied as written and does not compile */
-    'undelimited' => array('Admin|Login', 'delimiters'),
+    'undelimited' => array('Admin|Login', 'compiled'),
     'semicolon' => array('/a;b/', 'semicolon'),
     'too long' => array('/' . str_repeat('a', 60) . '/', '50 characters'),
 ));
@@ -120,6 +122,8 @@ function cacti_log($message, ...$arguments) { $GLOBALS['logged'][] = $message; }
 require_once $argv[1] . '/tests/Helpers/PhpSource.php';
 // test-only eval of source read from this repository, not external input
 eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'validate_is_regex'));
+// test-only eval of source read from this repository, not external input
+eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'regex_usable_error'));
 class CactiSecureHeaders { public static function getNonceAttribute() { return ''; } }
 $log_tail_lines = array(50 => '50 Lines');
 $page_refresh_interval = array(0 => 'Never');

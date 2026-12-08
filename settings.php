@@ -203,6 +203,14 @@ switch (get_request_var('action')) {
                 $hidden_font = $field_array['method'] == 'font' && $font_method == 1
                     && get_nfilter_request_var($field_name) === (string) read_config_option($field_name, true);
 
+                /* a field flagged 'regex' holds an expression applied as written, with its own delimiters */
+                if (!empty($field_array['regex']) && get_nfilter_request_var($field_name) != '' && !is_usable_regex(get_nfilter_request_var($field_name), '')) {
+                    $_SESSION['sess_error_fields'][$field_name] = $field_name;
+                    $_SESSION['sess_field_values'][$field_name] = get_nfilter_request_var($field_name);
+                    $errors[3] = 3;
+                    continue;
+                }
+
                 if (($field_array['method'] == 'textbox' || $field_array['method'] == 'font' || $field_array['method'] == 'drop_sql') && isset($field_array['filter']) && !$hidden_font) {
                     if (isset($field_array['options'])) {
                         $value = filter_var(get_nfilter_request_var($field_name), $field_array['filter'], $field_array['options']);

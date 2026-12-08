@@ -1906,13 +1906,13 @@ function determine_display_log_entry($message_type, $line, $filter, $matches = t
     /* match any lines that match the search string */
     if ($display === true && $filter != '') {
         if ($matches) {
-            if (validate_is_regex($filter) && preg_match('/' . $filter . '/i', $line)) {
+            if (is_usable_regex($filter, '/', '/i') && preg_match('/' . $filter . '/i', $line)) {
                 return $line;
             } elseif (stripos($line, $filter) !== false) {
                 return $line;
             }
         } else {
-            if (validate_is_regex($filter)) {
+            if (is_usable_regex($filter, '/', '/i')) {
                 if (!preg_match('/' . $filter . '/i', $line)) {
                     return $line;
                 }

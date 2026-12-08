@@ -1080,7 +1080,8 @@ $settings = array(
         ),
         'clog_exclude' => array(
             'friendly_name' => __('Exclusion Regex'),
-            'description' => __('Any strings that match this regex will be excluded from the user display.  <strong>For example, if you want to exclude all log lines that include the words \'Admin\' or \'Login\' you would type \'(Admin || Login)\'</strong>'),
+            'description' => __('Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words \'Admin\' or \'Login\', enter \'/(Admin|Login)/\'</strong>'),
+            'regex' => true,
             'method' => 'textarea',
             'textarea_rows' => '4',
             'textarea_cols' => '80',
