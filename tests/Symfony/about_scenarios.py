@@ -4,11 +4,31 @@
 import base64
 import time
 from urllib.error import HTTPError
-from urllib.request import Request
+from urllib.request import Request, urlopen
+
+
+def verify_csp_report(base, check):
+    # Browsers send reports without a logged-in session. Exercise the physical
+    # forwarder in both measured session-handler runs.
+    url = base + '/csp_report.php'
+    try:
+        response = urlopen(url, timeout=15)
+    except HTTPError as error:
+        response = error
+    with response:
+        check(response.status == 405 and response.headers.get('Allow') == 'POST' and response.read() == b'',
+              'The legacy CSP report entry rejects GET and allows POST')
+
+    report = b'{"csp-report":{"violated-directive":"script-src","blocked-uri":"inline"}}'
+    request = Request(url, data=report, headers={'Content-Type': 'application/csp-report'})
+    with urlopen(request, timeout=15) as response:
+        check(response.status == 204 and response.read() == b'',
+              'The legacy CSP report entry accepts an anonymous browser report')
 
 
 def verify_about(harness, session, user_id, check):
     from harness import Session
+    verify_csp_report(harness.base, check)
     version = harness.php('-r', 'echo trim(file_get_contents("include/cacti_version"));')
     if version["exit"] or not version["stdout"].strip():
         raise RuntimeError("About fixture could not read the actual source release")
