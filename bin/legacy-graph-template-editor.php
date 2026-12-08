@@ -44,6 +44,9 @@ if (PHP_SAPI !== 'cli') {
 // - A posted graph_template_graph_id (the graph_templates_graph row to write) that is
 //   not the template's own row is refused. The page wrote any row it was given.
 // - A selection that names a template that does not exist is refused whole.
+// - Delete refuses the whole selection when a graph uses any template in it, as the page's list did by
+//   leaving such a template unselectable; the page did not enforce it on the posted form. The graphs are
+//   counted under the lock that the revision compare holds, so a graph created meanwhile cannot slip past.
 // - A sync reports the repairs of each template; the page reported the last count it
 //   had seen, so one template could show the repairs of another.
 // - A size below one pixel is refused by Change Settings, and so is a value an installed
@@ -164,7 +167,8 @@ function graphTemplateWorkerCount(PDO $db, string $table, string $condition, arr
 
 /**
  * Deletes the selected templates and everything that hangs off them, with the statements of
- * graph_form_actions() in its order: the graphs that used a template are detached, not deleted.
+ * graph_form_actions() in its order. A template no graph uses is all that reaches it; the detach statements remain
+ * as the page ran them, for a graph row that still names a template its graph_local row no longer does.
  *
  * @param list<int> $ids
  */
@@ -404,6 +408,9 @@ try {
         }
         $in = implode(',', array_fill(0, count($ids), '?'));
         if ($command['action'] === 'delete') {
+            foreach ($rows as $found) {
+                $found['graphs'] === 0 || throw new GraphTemplateRejected('Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph.');
+            }
             graphTemplateWorkerDelete($db, $ids);
         } elseif ($command['action'] === 'duplicate') {
             $titles = [];

@@ -438,15 +438,24 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame('denied', $this->worker(11, 'select', ['ids' => [1]])[1]['status']);
     }
 
-    public function testDeleteRemovesTheTemplateWithItsChildrenAndDetachesItsGraphs(): void
+    /** Detaches the graphs of templates, with the statements the old Delete ran, so that the templates are unused when the selection is built. */
+    private function detachGraphsOf(string $ids): void
     {
+        foreach (['UPDATE graph_templates_graph SET local_graph_template_graph_id = 0, graph_template_id = 0', 'UPDATE graph_templates_item SET local_graph_template_item_id = 0, graph_template_id = 0', 'UPDATE graph_local SET graph_template_id = 0'] as $statement) {
+            $this->db->exec($statement . ' WHERE graph_template_id IN (' . $ids . ') AND ' . (str_contains($statement, 'graph_local') ? '1 = 1' : 'local_graph_id > 0'));
+        }
+    }
+
+    public function testDeleteRemovesAnUnusedTemplateWithItsChildren(): void
+    {
+        $this->detachGraphsOf('1');
         $before = $this->state();
         [$status, $answer] = $this->worker(9, 'delete', $this->bulk([1]));
         self::assertSame(0, $status, json_encode($answer, JSON_THROW_ON_ERROR));
         $tables = $this->state();
 
         self::assertSame(['2', '3'], array_column($tables['graph_templates'], 'id'));
-        // The template's own rows go; the graphs stay and become individual graphs.
+        // The template's own rows go; the graphs, already individual, stay.
         self::assertSame(['2', '3', '10', '11', '12'], array_column($tables['graph_templates_graph'], 'id'));
         foreach (['10', '11'] as $graph) {
             $row = $this->row($tables, 'graph_templates_graph', $graph);
@@ -471,8 +480,9 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($this->row($before, 'graph_templates_graph', '3'), $this->row($tables, 'graph_templates_graph', '3'));
     }
 
-    public function testDeleteOfSeveralTemplatesRemovesEachOne(): void
+    public function testDeleteOfSeveralUnusedTemplatesRemovesEachOne(): void
     {
+        $this->detachGraphsOf('1, 2');
         [$status] = $this->worker(9, 'delete', $this->bulk([1, 2, 3]));
         self::assertSame(0, $status);
         $tables = $this->state();
@@ -482,6 +492,28 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame([], $tables['host_template_graph']);
         self::assertSame([], $tables['graph_template_input']);
         self::assertSame([], $tables['snmp_query_graph']);
+    }
+
+    public function testDeleteRefusesATemplateAGraphUsesAndWritesNothing(): void
+    {
+        $before = $this->state();
+        $message = 'Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph.';
+        // A used template, a used one among unused ones and every used one: the whole selection is refused with the revisions current.
+        foreach ([[1], [3, 1], [1, 2, 3]] as $ids) {
+            [$status, $answer] = $this->worker(9, 'delete', $this->bulk($ids));
+            self::assertSame([1, 'invalid', $message], [$status, $answer['status'], $answer['result']['message'] ?? null], json_encode($ids));
+            self::assertSame($before, $this->state(), json_encode($ids));
+        }
+        // The same templates are deleted once no graph uses them: template 3 has none.
+        [$status] = $this->worker(9, 'delete', $this->bulk([3]));
+        self::assertSame(0, $status);
+        self::assertSame(['1', '2'], array_column($this->state()['graph_templates'], 'id'));
+        // A graph created after the confirmation is a stale selection, not a deleted template.
+        $counted = $this->bulk([2]);
+        $this->db->exec("UPDATE graph_local SET graph_template_id = 0 WHERE graph_template_id = 2");
+        [$status] = $this->worker(9, 'delete', $counted);
+        self::assertSame(1, $status);
+        self::assertContains('2', array_column($this->state()['graph_templates'], 'id'));
     }
 
     public function testDeleteRefusesAStaleOrUnknownOrMalformedSelectionAndWritesNothing(): void
@@ -514,9 +546,9 @@ final class GraphTemplateEditorWorkerNativeTest extends TestCase
     public function testAFailureWhileDeletingLeavesEverythingInPlace(): void
     {
         $before = $this->state();
-        // The graphs fail to detach after the template rows and children went.
-        $this->db->exec("CREATE TRIGGER fail_detach BEFORE UPDATE ON graph_local FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
-        [$status, $answer] = $this->worker(9, 'delete', $this->bulk([1, 3]));
+        // The template's graph row fails to go after the template row went.
+        $this->db->exec("CREATE TRIGGER fail_detach BEFORE DELETE ON graph_templates_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+        [$status, $answer] = $this->worker(9, 'delete', $this->bulk([3]));
         self::assertSame([1, 'failed'], [$status, $answer['status']]);
         self::assertSame($before, $this->state());
     }
