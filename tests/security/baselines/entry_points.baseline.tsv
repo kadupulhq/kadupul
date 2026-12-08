@@ -326,9 +326,9 @@ include/themes/sunrise/default/index.php	anonymous-allowed	redirect-only
 include/themes/sunrise/images/index.php	anonymous-allowed	redirect-only
 include/themes/sunrise/index.php	anonymous-allowed	redirect-only
 include/themes/sunrise/rrdtheme.php	anonymous-allowed	inert: declarations and literal assignments only
-include/top_general_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 256f6fb0f6b8; included by lib/functions.php
-include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 8fef2d9d24b3; included by lib/functions.php
-include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at c0c89d4bbbdb; included by lib/functions.php
+include/top_general_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 2853831d9e88; included by lib/functions.php
+include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 2b09324c6bf9; included by lib/functions.php
+include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at ed5e675b97b8; included by lib/functions.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
 install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 713fa22fd3768d5b46c35123b1c70bb124cc0eaeac16aebb71be1b4376120ad7
