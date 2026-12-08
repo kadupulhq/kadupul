@@ -28,8 +28,8 @@ final class GraphDataRemovalFixtureDatabase extends \Pdo\Sqlite
         }
         $query = str_replace(' FOR UPDATE', '', $query);
         $query = preg_replace('/ON DUPLICATE KEY UPDATE `?value`?\s*=\s*VALUES\(`?value`?\)/i', 'ON CONFLICT(name) DO UPDATE SET value=excluded.value', $query);
-        if (preg_match('/REPLACE INTO settings\s+SET value = \?, name=\x27([^\x27]+)\x27/s', $query, $match)) {
-            $query = "INSERT OR REPLACE INTO settings(value,name) VALUES (?, '" . $match[1] . "')";
+        if (preg_match('/REPLACE INTO settings\s+SET value = \?, name = \?/s', $query)) {
+            $query = 'INSERT OR REPLACE INTO settings(value,name) VALUES (?, ?)';
         }
         return parent::prepare($query, $options);
     }
