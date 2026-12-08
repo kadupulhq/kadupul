@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Russian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 20:33-0800\n"
 "PO-Revision-Date: 2024-12-06 19:24+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -112,8 +112,8 @@ msgstr "Все элементы"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Любой"
 
@@ -146,9 +146,9 @@ msgstr "Очистить"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
@@ -209,8 +209,8 @@ msgstr "Создать новую агрегацию из агрегаций"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Стандартно"
 
@@ -335,8 +335,8 @@ msgstr "Графики не найдены"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Нет"
 
@@ -399,17 +399,17 @@ msgstr "Вернуть"
 #: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Поиск"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Выбрать/Обновить фильтры"
 
@@ -429,7 +429,7 @@ msgstr "Размер"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Шаблон"
 
@@ -1067,83 +1067,6 @@ msgstr "Правило не найдено."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Срок действия этой формы правила графика истёк. Откройте правило заново и используйте текущую форму."
 
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d Минута"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Минут"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d секунд"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Ежедневно"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Выключен вручную"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Выключен"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Включить"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Неактивно"
-
-#: tree.php
-msgid "Manual"
-msgstr "Вручную"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "Ежемесячно"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Сети"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Никогда"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Обновить"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "В процессе"
-
-#: pollers.php
-msgid "Threads"
-msgstr "Темы"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "Еженедельно"
-
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
 msgstr "Зафиксирована попытка SQL-инъекции в автоматизации деревьев"
@@ -1473,6 +1396,13 @@ msgstr "Определяет, соответствует ли RRD-файл Ша�
 msgid "Did the poller receive valid data?"
 msgstr "Получил ли poller достоверные данные?"
 
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Выключен"
+
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
 msgstr "Существует ли файл RRD?"
@@ -1574,6 +1504,11 @@ msgstr "RRD Обновлено"
 msgid "RRDfile Owner"
 msgstr "Владелец файла RRD"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "Обновить"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "Обновить сейчас"
@@ -1606,6 +1541,10 @@ msgstr "Проверить"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "Запустить проверки для отфильтрованных Источников Данных и других сохранённых результатов"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "В процессе"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1846,7 +1785,7 @@ msgstr "Проверка Белого списка прошла успешно."
 msgid "Action"
 msgstr "Действие"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: data_queries.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "Добавить"
 
@@ -1862,7 +1801,7 @@ msgstr "Добавить предложенное название график�
 msgid "Associated Data Templates"
 msgstr "Шаблоны ассоциированных данных"
 
-#: data_queries.php host_templates.php include/global_arrays.php
+#: data_queries.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "Связанные шаблоны графиков"
 
@@ -2077,6 +2016,18 @@ msgstr "Срок действия этой формы запроса данны�
 msgid "XML Path"
 msgstr "Путь к XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d Минут"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d секунд"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(Из шаблона данных)"
@@ -2224,6 +2175,11 @@ msgstr[2] "Удалить все <strong>графики</strong>, ссылающ
 msgid "Device"
 msgstr "Устройство"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Выключен вручную"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2247,6 +2203,12 @@ msgstr "Редактировать устройство."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Редактировать граф '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Включить"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -3370,37 +3332,9 @@ msgstr "Не удалось локально открыть страницу д�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ПРЕДУПРЕЖДЕНИЕ: Страница Kadupul:%s для пользователя:%s вызвала критическую ошибку %d!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "Добавить запрос данных"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "Добавить запрос данных в шаблон устройства"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "Добавить Шаблон Графика"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "Добавить шаблон графика в шаблон устройства"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "Связанные запросы данных"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "Класс"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы удалить следующие запросы данных, которые будут удалены из шаблона устройства."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "Нажмите кнопку \"Продолжить\", чтобы удалить следующий шаблон графика, который будет отделен от шаблона устройства."
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -3415,21 +3349,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "Нажмите кнопку \"Продолжить\", чтобы скопировать следующий(ые) шаблон(ы) устройства.  Можно изменить название нового шаблона устройства (шаблонов)."
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "Имя запроса данных: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "Кнопка отправки"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "Удалить шаблон(ы) устройства"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "Удалить элемент из шаблона устройства"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3444,15 +3365,6 @@ msgid "Device Templates"
 msgstr "Шаблон Устройства"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "Шаблоны устройства [редактирование: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "Шаблоны устройства [новые]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "Используемые шаблоны устройств удалить нельзя.  Используемое определяется как ссылка на него со стороны Устройства."
 
@@ -3465,29 +3377,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "Дублировать шаблон(ы) устройства"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "Имя шаблона графика Название шаблона: %s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "Имеет устройства"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "Шаблоны устройств не найдены"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "Нет соответствующих запросов данных."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "Нет ассоциированных шаблонов графиков."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "Удалить поле ввода данных"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3512,6 +3407,10 @@ msgstr "Название этого Шаблона устройства."
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "Количество устройств, использующих данный шаблон устройства."
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -4093,6 +3992,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - уровень разработчика DEBUG"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Ежедневно"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4850,6 +4753,10 @@ msgid "Month(s), Day of Week"
 msgstr "Месяц(ы), день(ы) недели"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Ежемесячно"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Множественные LDAP/AD домены"
 
@@ -4876,6 +4783,15 @@ msgstr "Сетевой маршрутизатор"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Сетевой коммутатор"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Сети"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Никогда"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5650,6 +5566,10 @@ msgstr "Среда"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "Недель"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "Еженедельно"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7296,6 +7216,11 @@ msgstr "%d Колонки"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d Высокие/низкие образцы"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d Минута"
 
 #: include/global_settings.php
 #, php-format
@@ -15553,6 +15478,10 @@ msgstr[2] "Включить коллекторы данных"
 msgid "Full Sync"
 msgstr "Полная синхронизация"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Неактивно"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Если удаленная база данных использует SSL для подключения, установите флажок ниже."
@@ -15785,6 +15714,10 @@ msgstr "Имя пользователя для подключения к уда�
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Пароль пользователя для подключения к удаленной базе данных."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Темы"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16480,6 +16413,10 @@ msgstr "Унаследовать"
 #: tree.php
 msgid "Last Edited"
 msgstr "Последнее изменение"
+
+#: tree.php
+msgid "Manual"
+msgstr "Вручную"
 
 # Translation for this string generated by http://littlesvr.ca/ostd/
 # based on translation from "i18n"

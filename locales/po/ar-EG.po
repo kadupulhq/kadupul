@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Arabic (Egypt) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 20:33-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Arabic (Egypt)\n"
@@ -114,8 +114,8 @@ msgstr "كل العناصر"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "أي"
 
@@ -148,9 +148,9 @@ msgstr "مسح"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح الفلاتر"
 
@@ -211,8 +211,8 @@ msgstr "إنشاء تجميع جديد من التجميعات"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -337,8 +337,8 @@ msgstr "لم يتم العثور على رسوم بيانية"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "لا شيء"
 
@@ -401,17 +401,17 @@ msgstr "عودة"
 #: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "تعيين/تحديث الفلاتر"
 
@@ -431,7 +431,7 @@ msgstr "الحجم"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "قالب"
 
@@ -1069,83 +1069,6 @@ msgstr "لم يتم العثور على القاعدة."
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "انتهت صلاحية نموذج قاعدة الرسم البياني هذا. افتح القاعدة مرة أخرى واستخدم نموذجها الحالي."
 
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d دقيقة"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d دقيقة (دقائق)"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d ثوانٍ"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "يومي"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "تعطيل"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "معطل"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "تفعيل"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "خامل"
-
-#: tree.php
-msgid "Manual"
-msgstr "يدوي"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "شهري"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "الشبكات"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "أبدًا"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "تحديث"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "قيد التشغيل"
-
-#: pollers.php
-msgid "Threads"
-msgstr "خيوط المعالجة"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "أسبوعي"
-
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
 msgstr "تمت محاولة تنفيذ حقن SQL في أتمتة الشجرة"
@@ -1481,6 +1404,13 @@ msgstr "يحدد ما إذا كان ملف RRD يطابق قالب مصدر ال
 msgid "Did the poller receive valid data?"
 msgstr "هل تلقى Poller بيانات صالحة؟"
 
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "معطل"
+
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
 msgstr "هل ملف RRD موجود؟"
@@ -1582,6 +1512,11 @@ msgstr "تم تحديث RRD"
 msgid "RRDfile Owner"
 msgstr "مالك ملف RRD"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "تحديث"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "تحديث الآن"
@@ -1614,6 +1549,10 @@ msgstr "تشغيل الفحص"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "تشغيل الفحوصات على مصادر البيانات المصفّاة حاليًا والاحتفاظ بالنتائج الأخرى"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "قيد التشغيل"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1860,7 +1799,7 @@ msgstr "نجح التحقق من القائمة البيضاء."
 msgid "Action"
 msgstr "الإجراء"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: data_queries.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "إضافة"
 
@@ -1876,7 +1815,7 @@ msgstr "إضافة اسم مقترح لعنوان الرسم البياني"
 msgid "Associated Data Templates"
 msgstr "قوالب البيانات المرتبطة"
 
-#: data_queries.php host_templates.php include/global_arrays.php
+#: data_queries.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "قوالب الرسم البياني المرتبطة"
 
@@ -2103,6 +2042,18 @@ msgstr "انتهت صلاحية نموذج استعلام البيانات هذ�
 msgid "XML Path"
 msgstr "مسار XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d دقيقة (دقائق)"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d ثوانٍ"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(من قالب البيانات)"
@@ -2274,6 +2225,11 @@ msgstr[5] "حذف جميع <strong>الرسوم البيانية</strong> الت
 msgid "Device"
 msgstr "جهاز"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "تعطيل"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2300,6 +2256,12 @@ msgstr "تعديل الجهاز."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "تعديل الرسم البياني: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "تفعيل"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -3435,37 +3397,9 @@ msgstr "تعذر الوصول إلى صفحة المستند '%s' محليًا."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "تحذير: صفحة Kadupul:%s للمستخدم:%s أنتجت خطأً فادحًا %d!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "إضافة استعلام بيانات"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "إضافة استعلام بيانات إلى قالب الجهاز"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "إضافة قالب رسم بياني"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "إضافة قالب الرسم البياني إلى قالب الجهاز"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "استعلامات البيانات المرتبطة"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "الفئة"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "انقر على 'متابعة' لحذف استعلامات البيانات التالية وإلغاء ارتباطها بقالب الجهاز."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "انقر على 'متابعة' لحذف قالب الرسم البياني التالي وإلغاء ارتباطه بقالب الجهاز."
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -3480,21 +3414,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "انقر على 'متابعة' لتكرار قالب (قوالب) الجهاز التالية. يمكنك اختياريًا تغيير عنوان قالب (قوالب) الجهاز الجديدة."
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "اسم استعلام البيانات: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "زر الإرسال الافتراضي"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "حذف قالب (قوالب) الجهاز"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "حذف عنصر من قالب الجهاز"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3509,15 +3430,6 @@ msgid "Device Templates"
 msgstr "قوالب الجهاز"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "قوالب الجهاز [تعديل: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "قوالب الجهاز [جديد]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "لا يمكن حذف قوالب الأجهزة قيد الاستخدام. يُقصد بقيد الاستخدام أن القالب مشار إليه من قِبل أحد الأجهزة."
 
@@ -3530,29 +3442,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "تكرار قالب (قوالب) الجهاز"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "اسم قالب الرسم البياني: %s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "لديه أجهزة"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "لم يتم العثور على قوالب الأجهزة"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "لا توجد استعلامات بيانات مرتبطة."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "لا توجد قوالب رسوم بيانية مرتبطة."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "إزالة حقل إدخال البيانات"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3577,6 +3472,10 @@ msgstr "اسم قالب الجهاز هذا."
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "عدد الأجهزة التي تستخدم قالب الجهاز هذا."
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -4154,6 +4053,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - مستوى تصحيح المطور"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "يومي"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4899,6 +4802,10 @@ msgid "Month(s), Day of Week"
 msgstr "شهر/أشهر، يوم من الأسبوع"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "شهري"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "نطاقات LDAP/AD متعددة"
 
@@ -4925,6 +4832,15 @@ msgstr "راوتر الشبكة"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "مبدل الشبكة"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "الشبكات"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "أبدًا"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5691,6 +5607,10 @@ msgstr "الأربعاء"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "أسبوع/أسابيع"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "أسبوعي"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7337,6 +7257,11 @@ msgstr "%d أعمدة"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d عينات مرتفعة/منخفضة"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d دقيقة"
 
 #: include/global_settings.php
 #, php-format
@@ -15626,6 +15551,10 @@ msgstr[5] "تمكين مجمعات البيانات"
 msgid "Full Sync"
 msgstr "مزامنة كاملة"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "خامل"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "إذا كانت قاعدة البيانات البعيدة تستخدم SSL للاتصال، فحدد مربع الاختيار أدناه."
@@ -15858,6 +15787,10 @@ msgstr "اسم المستخدم المطلوب للاتصال بقاعدة ال�
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "كلمة مرور المستخدم المطلوبة للاتصال بقاعدة البيانات البعيدة."
+
+#: pollers.php
+msgid "Threads"
+msgstr "خيوط المعالجة"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16576,6 +16509,10 @@ msgstr "وراثة"
 #: tree.php
 msgid "Last Edited"
 msgstr "آخر تعديل"
+
+#: tree.php
+msgid "Manual"
+msgstr "يدوي"
 
 #: tree.php
 msgid "Natural"

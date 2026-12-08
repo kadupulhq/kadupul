@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-07 20:33-0800\n"
 "PO-Revision-Date: 2024-11-22 08:46+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -112,8 +112,8 @@ msgstr "すべてのアイテム"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "任意"
 
@@ -146,9 +146,9 @@ msgstr "クリア"
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
@@ -209,8 +209,8 @@ msgstr "集合体から新しい集合体を作成する"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "デフォルト"
 
@@ -335,8 +335,8 @@ msgstr "グラフが見つかりません"
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "なし"
 
@@ -399,17 +399,17 @@ msgstr "帰還"
 #: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "検索"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "フィルタの設定/更新"
 
@@ -429,7 +429,7 @@ msgstr "サイズ"
 #: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
 #: graphs.php include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "テンプレート"
 
@@ -1067,83 +1067,6 @@ msgstr "ルールが見つかりません。"
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "このグラフルールフォームは期限切れです。ルールを再度開き、現在のフォームを使用してください。"
 
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d 分"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d 分"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d 秒"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "毎日"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "無効"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "無効"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "有効"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "待機"
-
-#: tree.php
-msgid "Manual"
-msgstr "手動"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "毎月"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "ネットワーク"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "決して"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "更新"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "実行中"
-
-#: pollers.php
-msgid "Threads"
-msgstr "スレッド"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "毎週"
-
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
 msgstr "ツリー自動化で SQL インジェクションを実行しようとする試みがありました"
@@ -1469,6 +1392,13 @@ msgstr "RRDファイルがデータソーステンプレートと一致するか
 msgid "Did the poller receive valid data?"
 msgstr "ポーラーは有効なデータを受信しましたか？"
 
+#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "無効"
+
 #: data_debug.php
 msgid "Does the RRDfile Exist?"
 msgstr "RRDファイルは存在しますか？"
@@ -1570,6 +1500,11 @@ msgstr "RRDが更新されました"
 msgid "RRDfile Owner"
 msgstr "RRDファイルの所有者"
 
+#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
+#: pollers.php utilities.php
+msgid "Refresh"
+msgstr "更新"
+
 #: data_debug.php
 msgid "Refresh Now"
 msgstr "更新"
@@ -1602,6 +1537,10 @@ msgstr "実行チェック"
 #: data_debug.php
 msgid "Run checks on currently filtered Data Sources and preserve other results"
 msgstr "現在フィルタリングされているデータソースのチェックを実行し、他の結果を保持する"
+
+#: data_debug.php pollers.php utilities.php
+msgid "Running"
+msgstr "実行中"
 
 #: data_debug.php
 msgid "Second Check TimeStamp"
@@ -1838,7 +1777,7 @@ msgstr "ホワイトリストの検証に成功しました。"
 msgid "Action"
 msgstr "アクション"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: data_queries.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "追加"
 
@@ -1854,7 +1793,7 @@ msgstr "グラフタイトルを追加"
 msgid "Associated Data Templates"
 msgstr "関連データテンプレート"
 
-#: data_queries.php host_templates.php include/global_arrays.php
+#: data_queries.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "関連グラフテンプレート"
 
@@ -2061,6 +2000,18 @@ msgstr "このデータクエリフォームは期限切れです。データク
 msgid "XML Path"
 msgstr "XMLパス"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d 分"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d 秒"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "（データテンプレートから）"
@@ -2192,6 +2143,11 @@ msgstr[0] "このデータソースを参照しているすべての<strong>グ�
 msgid "Device"
 msgstr "デバイス"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "無効"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2213,6 +2169,12 @@ msgstr "デバイスを編集します。"
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "グラフの編集: '%s'。"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "有効"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -3328,37 +3290,9 @@ msgstr "ドキュメントページ '%s' にローカルで到達できません
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告: Kadupulページ:%s (ユーザー:%s) で致命的なエラー %d が発生しました！"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "データクエリを追加"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "デバイステンプレートへのデータクエリの追加"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "グラフテンプレートを追加"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "デバイステンプレートにグラフテンプレートを追加する"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "連想データ照会"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "クラシック"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "[続行]をクリックして、以下のデータクエリを削除します。"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "次のグラフテンプレートを削除するには、[続行]をクリックしてデバイステンプレートから関連付けを解除します。"
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -3373,21 +3307,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "次のデバイステンプレートを複製するには、[続行]をクリックします。必要に応じて、新しいデバイステンプレートのタイトルを変更します。"
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "データクエリ名：%s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "デフォルトの送信ボタン"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "デバイステンプレートを削除"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "デバイステンプレートからアイテムを削除"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3402,15 +3323,6 @@ msgid "Device Templates"
 msgstr "デバイステンプレート"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "デバイステンプレート[編集：%s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "デバイステンプレート [新規]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "使用中のデバイステンプレートは削除できません。使用中は、デバイスによって参照されていると定義されています。"
 
@@ -3423,29 +3335,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "重複したデバイステンプレート"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "グラフテンプレート名：%s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "デバイスがあります"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "デバイステンプレートが見つかりません"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "関連付けられたデータクエリはありません。"
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "関連付けられたグラフテンプレートはありません。"
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "データ入力フィールドを削除"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3470,6 +3365,10 @@ msgstr "このデバイステンプレートの名前。"
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "このデバイステンプレートを使用しているデバイスの数。"
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -4047,6 +3946,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - 開発者向けDEBUGレベル"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "毎日"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4792,6 +4695,10 @@ msgid "Month(s), Day of Week"
 msgstr "月、曜日"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "毎月"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "複数のLDAP / ADドメイン"
 
@@ -4818,6 +4725,15 @@ msgstr "ネットワークルーター"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "ネットワークスイッチ"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "ネットワーク"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "決して"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5584,6 +5500,10 @@ msgstr "水曜日"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "週"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "毎週"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7230,6 +7150,11 @@ msgstr "%d 列"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d高/低検体"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d 分"
 
 #: include/global_settings.php
 #, php-format
@@ -15459,6 +15384,10 @@ msgstr[0] "データコレクタを有効にする"
 msgid "Full Sync"
 msgstr "フル同期"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "待機"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "リモートデータベースが接続にSSLを使用している場合は、下のチェックボックスをオンにしてください。"
@@ -15691,6 +15620,10 @@ msgstr "リモートデータベースへの接続に使用するユーザー名
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "リモートデータベースへの接続に使用するユーザーパスワード。"
+
+#: pollers.php
+msgid "Threads"
+msgstr "スレッド"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16364,6 +16297,10 @@ msgstr "継承"
 #: tree.php
 msgid "Last Edited"
 msgstr "最後の編集"
+
+#: tree.php
+msgid "Manual"
+msgstr "手動"
 
 #: tree.php
 msgid "Natural"
