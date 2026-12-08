@@ -22,6 +22,7 @@ function logout_run(string $action, $cookie, bool $enabled = true, bool $bound =
 define('OPER_MODE_NATIVE', 0);
 define('OPER_MODE_RESKIN', 2);
 define('COPYRIGHT_YEARS_SHORT', '2004-2026');
+define('CACTI_LOCALE', 'en-US');
 $config = array('url_path' => '/kadupul/');
 $GLOBALS['events'] = array();
 $GLOBALS['cache_db'] = new \Pdo\Sqlite('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
