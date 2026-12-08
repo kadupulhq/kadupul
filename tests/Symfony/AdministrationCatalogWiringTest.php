@@ -12,6 +12,8 @@ namespace Kadupul\Tests;
 use Doctrine\DBAL\Connection;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Application\Port\AdministrationListAccess;
+use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Navigation\Application\Query\ViewAdministrationList;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +29,10 @@ final class AdministrationCatalogWiringTest extends TestCase
             $access = $this->createMock(AdministrationListAccess::class);
             $access->expects(self::exactly(count(ListScreen::cases())))->method('authorize');
             $container->set(AdministrationListAccess::class, $access);
+            // The device template list reads the signed-in user's remembered filters, found through the real preference storage.
+            $console = $this->createStub(ConsoleAccess::class);
+            $console->method('consoleActor')->willReturn(new Actor(42, 'operator'));
+            $container->set(ConsoleAccess::class, $console);
             $database = $this->createMock(Connection::class);
             // One read per list, plus the graph template choices of the device template filter.
             $database->expects(self::exactly(count(ListScreen::cases()) + 1))->method('fetchAllAssociative')->willReturn([]);

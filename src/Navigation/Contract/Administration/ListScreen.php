@@ -150,6 +150,12 @@ enum ListScreen: string
         ] : [];
     }
 
+    /** True when the list keeps the signed-in user's last filters. The old page kept them for the session; they are now kept per user. */
+    public function remembersFilters(): bool
+    {
+        return $this === self::DeviceTemplates;
+    }
+
     /** The column the list is sorted by when the request names none. */
     public function defaultSortColumn(): string
     {

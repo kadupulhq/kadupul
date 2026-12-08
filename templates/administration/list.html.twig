@@ -74,7 +74,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
     <button type="submit">{{ 'Go'|trans }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route supplied by the router. #}
-    <a href="{{ path(route) }}">{{ 'Clear'|trans }}</a>
+    <a href="{{ path(route, screen.remembersFilters ? {clear: 1} : {}) }}">{{ 'Clear'|trans }}</a>
 </form></div>
 {% set value_labels = {
     device_class: device_classes,

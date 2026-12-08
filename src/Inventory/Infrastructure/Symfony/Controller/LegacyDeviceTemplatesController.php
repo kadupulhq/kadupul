@@ -74,8 +74,12 @@ final readonly class LegacyDeviceTemplatesController
     /** @param array<mixed> $query */
     private function list(array $query, UrlGeneratorInterface $urls): Response
     {
-        // Only the parameters the Symfony list offers are carried over; the page's own header and clear flags are dropped.
-        // A filter the old link does not name stays absent, so the configured default still decides the in-use switch.
+        // Only the parameters the Symfony list offers are carried over, and only those the old link names: a filter it leaves
+        // out stays absent, so the remembered value or the configured default still decides it. The old page's clear flag becomes
+        // the list's own; its header flag is dropped.
+        if (in_array($query['clear'] ?? null, ['true', '1'], true)) {
+            return new RedirectResponse($urls->generate('admin_device_templates', ['clear' => '1']), 302, self::HEADERS);
+        }
         $filters = [];
         foreach (self::LIST_KEYS as $key) {
             if (array_key_exists($key, $query)) {
@@ -89,7 +93,7 @@ final readonly class LegacyDeviceTemplatesController
         $screen = ListScreen::DeviceTemplates;
         $parsed = ListFilters::fromColumns($screen->columns(), $filters, $screen->defaultSortColumn(), $screen->defaultSortDirection(), extras: $screen->extraFilters());
 
-        return new RedirectResponse($urls->generate('admin_device_templates', array_diff_key($parsed->query(), array_diff_key($screen->extraFilters(), $filters))), 302, self::HEADERS);
+        return new RedirectResponse($urls->generate('admin_device_templates', array_intersect_key($parsed->query(), $filters)), 302, self::HEADERS);
     }
 
     /**

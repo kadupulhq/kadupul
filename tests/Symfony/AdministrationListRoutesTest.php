@@ -15,6 +15,7 @@ use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Application\Port\AdministrationListAccess;
 use Kadupul\Navigation\Application\Port\ListPageSize;
+use Kadupul\Navigation\Application\Port\ListPreferences;
 use Kadupul\Navigation\Application\Query\AdministrationListDenied;
 use Kadupul\Navigation\Application\Query\ViewAdministrationList;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
@@ -42,6 +43,12 @@ final class AdministrationListRoutesTest extends TestCase
     private int $defaultHasReads = 0;
     private bool $defaultHas = false;
     private int $choiceReads = 0;
+    /** @var array<string, array<string, string>> remembered filters by list, as the preference table keeps them */
+    private array $remembered = [];
+    private int $preferenceLoads = 0;
+    /** @var list<array{string, array<string, string>}> */
+    private array $preferenceSaves = [];
+    private bool $preferenceFailure = false;
     /** @var array<string, array<string, string>> */
     private array $choices = [];
 
@@ -100,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             return $this->defaultHas;
         });
         $this->pageSize = $pageSize;
-        $container->set(ViewAdministrationList::class, new ViewAdministrationList([$catalog], $access, $pageSize));
+        $container->set(ViewAdministrationList::class, new ViewAdministrationList([$catalog], $access, $pageSize, $this->preferences()));
         $configuration = $this->createStub(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/monitor/']);
         $container->set(LegacyConfiguration::class, $configuration);
@@ -320,6 +327,112 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(1, $this->defaultHasReads);
     }
 
+    public function testAVisitWithoutParametersRestoresTheRememberedDeviceTemplateFilters(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'rows' => '50', 'page' => '2', 'sort_column' => 'hosts', 'sort_direction' => 'DESC', 'class' => 'router', 'graph_template' => '3', 'has_hosts' => 'true'];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates)->getContent()));
+        $xpath = new \DOMXPath($dom);
+        self::assertSame($this->remembered['device-templates'], $this->lastFilters?->query());
+        self::assertSame('Edge', $xpath->query('//input[@id="filter"]')->item(0)?->getAttribute('value'));
+        self::assertSame('router', $xpath->query('//select[@name="class"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame(1, $xpath->query('//input[@id="has_hosts"][@checked]')->length);
+        // Opening the list is not a choice: nothing is written back.
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testExplicitDeviceTemplateParametersOverrideAndAreRemembered(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'rows' => '50', 'class' => 'router', 'has_hosts' => 'true'];
+        self::assertSame(200, $this->get(ListScreen::DeviceTemplates, '?class=switch&page=3')->getStatusCode());
+        // Named values win; the ones the request leaves out keep their remembered value.
+        $expected = ['filter' => 'Edge', 'rows' => '50', 'page' => '3', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'class' => 'switch', 'graph_template' => '-1', 'has_hosts' => 'true'];
+        self::assertSame($expected, $this->lastFilters?->query());
+        self::assertSame([['device-templates', $expected]], $this->preferenceSaves);
+        // The next bare visit restores what was just chosen.
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame($expected, $this->lastFilters?->query());
+        self::assertCount(1, $this->preferenceSaves);
+    }
+
+    public function testAChangedFilterStartsAtPageOneInsteadOfTheRememberedPage(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'page' => '5', 'rows' => '50'];
+        $this->get(ListScreen::DeviceTemplates, '?filter=Core');
+        self::assertSame(['Core', '1', '50'], [$this->lastFilters?->filter, (string) $this->lastFilters?->page, (string) $this->lastFilters?->rows]);
+        self::assertSame('1', $this->remembered['device-templates']['page']);
+        // A bare visit still reopens the page the user was on.
+        $this->remembered['device-templates']['page'] = '5';
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(5, $this->lastFilters?->page);
+    }
+
+    public function testAHeadRequestReadsTheRememberedFiltersButNeverWritesThem(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge'];
+        foreach (['?filter=Core', '?clear=1'] as $query) {
+            $response = $this->kernel->handle(Request::create('/templates/devices' . $query, 'HEAD'));
+            self::assertSame(200, $response->getStatusCode(), $query);
+        }
+        self::assertSame([], $this->preferenceSaves);
+        self::assertSame(['filter' => 'Edge'], $this->remembered['device-templates']);
+    }
+
+    public function testClearForgetsTheRememberedFiltersAndStartsFromTheDefaults(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'class' => 'router', 'has_hosts' => 'true'];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?clear=1')->getContent()));
+        self::assertSame(['filter' => '', 'rows' => '-1', 'page' => '1', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'class' => '-1', 'graph_template' => '-1', 'has_hosts' => 'false'], $this->lastFilters?->query());
+        self::assertSame([['device-templates', []]], $this->preferenceSaves);
+        self::assertSame(0, $this->preferenceLoads);
+        // The Clear link of the rendered page asks for exactly that.
+        self::assertSame('/templates/devices?clear=1', (new \DOMXPath($dom))->query('//form[@class="filterTable"]/a')->item(0)?->getAttribute('href'));
+        // A later bare visit finds nothing remembered, so the configured usage default decides again.
+        $this->defaultHas = true;
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame('true', $this->lastFilters?->extra['has_hosts']);
+    }
+
+    public function testAMalformedClearFlagOrOneMixedWithFiltersIsRefusedBeforeAnyRead(): void
+    {
+        $reads = $this->reads;
+        foreach (['clear=0', 'clear=', 'clear[]=1', 'clear=1&filter=x'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame($reads, $this->reads);
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testAnInvalidExplicitFilterIsNeverRemembered(): void
+    {
+        self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?class=Router')->getStatusCode());
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testListsWithoutRememberedFiltersNeverTouchThePreferences(): void
+    {
+        foreach (ListScreen::cases() as $screen) {
+            if ($screen->remembersFilters()) {
+                continue;
+            }
+            self::assertSame(200, $this->get($screen, '?filter=x')->getStatusCode(), $screen->value);
+            self::assertSame(200, $this->get($screen, '?clear=1')->getStatusCode(), $screen->value);
+            self::assertStringNotContainsString('clear=1', (string) $this->get($screen)->getContent(), $screen->value);
+        }
+        self::assertSame([0, []], [$this->preferenceLoads, $this->preferenceSaves]);
+    }
+
+    public function testTheRememberedListCostsOneReadAndAFailedSaveIsAnUnknownOutcome(): void
+    {
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(1, $this->preferenceLoads);
+        $this->preferenceFailure = true;
+        $response = $this->get(ListScreen::DeviceTemplates, '?filter=x');
+        self::assertSame(502, $response->getStatusCode());
+        self::assertStringNotContainsString('credentials', (string) $response->getContent());
+    }
+
     public function testMalformedDeviceTemplateFiltersNeverReachTheCatalog(): void
     {
         $reads = $this->reads;
@@ -462,6 +575,25 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame('1,000', $row['pending']);
         self::assertSame('0', $row['snmp_hosts']);
         self::assertSame('12.35', $row['last_runtime']);
+    }
+
+    private function preferences(): ListPreferences
+    {
+        $preferences = $this->createStub(ListPreferences::class);
+        $preferences->method('load')->willReturnCallback(function (ListScreen $screen): ?array {
+            ++$this->preferenceLoads;
+
+            return $this->remembered[$screen->value] ?? null;
+        });
+        $preferences->method('save')->willReturnCallback(function (ListScreen $screen, array $filters): void {
+            if ($this->preferenceFailure) {
+                throw new \RuntimeException('settings table credentials must stay private');
+            }
+            $this->preferenceSaves[] = [$screen->value, $filters];
+            $this->remembered[$screen->value] = $filters;
+        });
+
+        return $preferences;
     }
 
     private function get(ListScreen $screen, string $query = ''): Response

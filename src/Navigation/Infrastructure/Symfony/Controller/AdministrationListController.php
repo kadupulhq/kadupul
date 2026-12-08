@@ -54,7 +54,14 @@ final readonly class AdministrationListController
         }
         try {
             $access->authorize($screen);
-            $result = $view($screen, $request->query->all());
+            $query = $request->query->all();
+            // "clear" forgets a remembered filter set; it is a flag, not a filter.
+            $clear = array_key_exists('clear', $query);
+            if ($clear && ($query['clear'] !== '1' || count($query) > 1)) {
+                throw new \InvalidArgumentException('Invalid list filters.');
+            }
+            unset($query['clear']);
+            $result = $view($screen, $query, $clear, !$request->isMethod('HEAD'));
         } catch (AdministrationListDenied $error) {
             return new Response($translator->trans('Access denied.', [], 'administration'), $error->unauthenticated ? 401 : 403, $headers);
         } catch (\InvalidArgumentException) {

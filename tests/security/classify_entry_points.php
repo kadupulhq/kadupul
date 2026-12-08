@@ -2426,10 +2426,10 @@ function native_session_firewall_reviewed(string $root): bool
 
 // Reviewed list admission includes the route-to-screen-to-realm mapping.
 const ADMINISTRATION_LIST_ACCESS_SOURCES = [
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => '8fa9666a3623ecd8eedccd075da1edee7fbd0dd420057bf0f22304ec41769b5a',
-    'src/Navigation/Contract/Administration/ListScreen.php' => '69327b02201299a82e91acd8ef1c05702fa7f1a8e0b5934b8c7f49cdd2491993',
-    'src/Navigation/Application/Query/ViewAdministrationList.php' => 'dfde231cc194fbb92ad560eb7c9f4dd59b2e2a4019c207a28a1f6c5c0b807e47',
-    'src/Navigation/Infrastructure/Symfony/Controller/AdministrationListController.php' => '45bf40bfd4a967769003af46b8897be1f5851924453ef5a19bda225f52263acb',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => 'c87f281e501793a7b803804a12c94083d0e78afec08ade357d78d67c6e75e4cc',
+    'src/Navigation/Application/Query/ViewAdministrationList.php' => '0ade5f27d35fbe6fe590f8fe8f32e54ccf8b489658bf02d82a31cffd4a99d177',
+    'src/Navigation/Infrastructure/Symfony/Controller/AdministrationListController.php' => '5bd595a60cba44d1c7d83f4a5a5b0ad2a5347e5ce04292602c68d74965cac331',
 ];
 
 // Reviewed management route defaults, actor/realm admission and scoped inputs.
@@ -2446,8 +2446,8 @@ const MANAGEMENT_CATALOG_ACCESS_SOURCES = [
 // needs a fresh review.
 const RELATIONSHIP_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/ParentRelationshipAccess.php' => '5f8cea5579e4b0a18842f324f54565fe2fe0e804d923db97fbde29d2e7d3449d',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => '8fa9666a3623ecd8eedccd075da1edee7fbd0dd420057bf0f22304ec41769b5a',
-    'src/Navigation/Contract/Administration/ListScreen.php' => '69327b02201299a82e91acd8ef1c05702fa7f1a8e0b5934b8c7f49cdd2491993',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => 'c87f281e501793a7b803804a12c94083d0e78afec08ade357d78d67c6e75e4cc',
     'src/Navigation/Contract/Relationships/RelationshipScreen.php' => '5763fc6bd26566b5af5697879b44768181aec5a65c23459439fd5535a377c1bd',
     'src/Navigation/Application/Query/ViewRelationships.php' => '042101dd27f1a5b623fce8ed03d13377bdaa4a52a0c63d55f572ba8ba735840f',
     'src/Navigation/Infrastructure/Symfony/Controller/RelationshipController.php' => '52fba10445f01c6127c6e9148c7cebcfb58152563171003ed102e57e98e0dfcd',

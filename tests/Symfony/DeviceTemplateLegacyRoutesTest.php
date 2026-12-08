@@ -66,17 +66,20 @@ final class DeviceTemplateLegacyRoutesTest extends TestCase
     /** @return iterable<string, array{string, string}> */
     public static function redirects(): iterable
     {
-        $list = '/templates/devices?filter=&rows=-1&page=1&sort_column=name&sort_direction=ASC';
+        // An old link names only what it carries; the rest is the user's remembered filters or the defaults.
+        $list = '/templates/devices';
         yield 'the list' => ['', $list];
         yield 'the list by name' => ['action=list', $list];
         yield 'the old page forwarded its own redirect parameter' => ['header=false', $list];
-        yield 'the clear flag is dropped' => ['clear=1', $list];
-        yield 'the old class, graph template and devices-in-use filters' => ['class=router&graph_template=3&has_hosts=true&clear=1', $list . '&class=router&graph_template=3&has_hosts=true'];
-        yield 'the old all choices and an unchecked switch' => ['class=-1&graph_template=-1&has_hosts=false&header=false', $list . '&class=-1&graph_template=-1&has_hosts=false'];
-        yield 'one old filter leaves the others to their defaults' => ['graph_template=12', $list . '&graph_template=12'];
-        yield 'the old table-prefixed class sort' => ['sort_column=ht.class&sort_direction=DESC', '/templates/devices?filter=&rows=-1&page=1&sort_column=device_class&sort_direction=DESC'];
-        yield 'the old table-prefixed id sort' => ['sort_column=ht.id', '/templates/devices?filter=&rows=-1&page=1&sort_column=id&sort_direction=ASC'];
+        yield 'the old clear flag forgets the remembered filters' => ['clear=true', $list . '?clear=1'];
+        yield 'the clear flag wins over the filters sent with it' => ['class=router&clear=1', $list . '?clear=1'];
+        yield 'the old class, graph template and devices-in-use filters' => ['class=router&graph_template=3&has_hosts=true&header=false', $list . '?class=router&graph_template=3&has_hosts=true'];
+        yield 'the old all choices and an unchecked switch' => ['class=-1&graph_template=-1&has_hosts=false&header=false', $list . '?class=-1&graph_template=-1&has_hosts=false'];
+        yield 'one old filter leaves the others to what is remembered' => ['graph_template=12', $list . '?graph_template=12'];
+        yield 'the old table-prefixed class sort' => ['sort_column=ht.class&sort_direction=DESC', $list . '?sort_column=device_class&sort_direction=DESC'];
+        yield 'the old table-prefixed id sort' => ['sort_column=ht.id', $list . '?sort_column=id'];
         yield 'filter, size, page and sort' => ['filter=Edge&rows=50&page=2&sort_column=hosts&sort_direction=DESC', '/templates/devices?filter=Edge&rows=50&page=2&sort_column=hosts&sort_direction=DESC'];
+        yield 'the default size by its old value' => ['rows=-1', $list . '?rows=-1'];
         yield 'new template' => ['action=edit', '/templates/devices/new'];
         yield 'new template by zero' => ['action=edit&id=0', '/templates/devices/new'];
         yield 'edit' => ['action=edit&id=7', '/templates/devices/7/edit'];
@@ -149,7 +152,7 @@ final class DeviceTemplateLegacyRoutesTest extends TestCase
         $response = $this->kernel->handle(Request::create('/cacti/app.php/templates/devices/legacy?action=item_remove_gt_confirm&host_template_id=7&id=5', server: $server));
         self::assertSame('/cacti/app.php/templates/devices/7/graph-templates/5/remove', $response->headers->get('Location'));
         $list = $this->kernel->handle(Request::create('/cacti/app.php/templates/devices/legacy', server: $server));
-        self::assertSame('/cacti/app.php/templates/devices?filter=&rows=-1&page=1&sort_column=name&sort_direction=ASC', $list->headers->get('Location'));
+        self::assertSame('/cacti/app.php/templates/devices', $list->headers->get('Location'));
     }
 
     public function testThePageIsOnlyAForwarder(): void
