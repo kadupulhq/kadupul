@@ -105,6 +105,9 @@ test('tree presentation retains persisted ordering selections and edit controls'
     $cases = ['existing unlocked editor' => [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $rows], ['id' => 7, 'controls' => true,
         'attributes' => ['//span[@id="lock"]' => 1, '//span[@id="unlock"]' => 0, '//input[@id="addbranch"]' => 0, '//input[@id="lock" or @id="unlock"]' => 0],
         'text' => ['To Edit this tree, you must first lock it by pressing the Edit Tree button.']]]];
+    // Opening another tree than the one last edited resets the editor's remembered selection.
+    $cases['editor after another tree'] = [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $rows, 'session' => ['sess_tree_id' => 8]], ['id' => 7, 'text' => ['var reset=true;']]];
+    $cases['existing unlocked editor'][1]['text'][] = 'var reset=false;';
     $locked = $rows;
     $locked['graph_tree'][0]['locked'] = 1;
     $locked['graph_tree'][0]['modified_by'] = 1;
