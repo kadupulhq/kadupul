@@ -44,8 +44,8 @@ function sig_handler($signo)
             cacti_log('WARNING: Kadupul Master Poller process terminated by user', true, 'POLLER', POLLER_VERBOSITY_LOW);
 
             $running_processes = db_fetch_assoc('SELECT ' . SQL_NO_CACHE . ' *
-				FROM poller_time
-				WHERE end_time=\'0000-00-00 00:00:00\'', true, $poller_db_cnn_id);
+                FROM poller_time
+                WHERE end_time=\'0000-00-00 00:00:00\'', true, $poller_db_cnn_id);
 
             if (cacti_sizeof($running_processes)) {
                 foreach ($running_processes as $process) {
@@ -134,8 +134,8 @@ if (!db_column_exists('poller', 'dbhost')) {
 
 $phostname = db_fetch_cell_prepared(
     'SELECT hostname
-	FROM poller
-	WHERE id = ?',
+    FROM poller
+    WHERE id = ?',
     array($poller_id),
     '',
     true,
@@ -146,8 +146,8 @@ $phostname = db_fetch_cell_prepared(
 if ($phostname == '' || $phostname == 'localhost' || $phostname == '127.0.0.1') {
     db_execute_prepared(
         'UPDATE poller
-		SET hostname = ?
-		WHERE id = ?',
+        SET hostname = ?
+        WHERE id = ?',
         array($hostname, $poller_id),
         true,
         $poller_db_cnn_id
@@ -156,8 +156,8 @@ if ($phostname == '' || $phostname == 'localhost' || $phostname == '127.0.0.1') 
 
 $dbhostname = db_fetch_cell_prepared(
     'SELECT dbhost
-	FROM poller
-	WHERE id = ?',
+    FROM poller
+    WHERE id = ?',
     array($poller_id),
     '',
     true,
@@ -172,8 +172,8 @@ if ($dbhostname == '' || $dbhostname == 'localhost' || $dbhostname == '127.0.0.1
 
     db_execute_prepared(
         'UPDATE poller
-		SET dbhost = ?
-		WHERE id = ?',
+        SET dbhost = ?
+        WHERE id = ?',
         array($hostname, $poller_id),
         true,
         $poller_db_cnn_id
@@ -252,8 +252,8 @@ $mibs_recorded = false;
 // get the poller data
 $poller = db_fetch_row_prepared(
     'SELECT *
-	FROM poller
-	WHERE id = ?',
+    FROM poller
+    WHERE id = ?',
     array($poller_id),
     true,
     $poller_db_cnn_id
@@ -270,9 +270,9 @@ if ($cron_interval != 60) {
 // interval, we have to force active profiles
 // greater than 1.
 $max_step = db_fetch_cell('SELECT MAX(dsp.step)
-	FROM data_source_profiles AS dsp
-	INNER JOIN data_template_data AS dtd
-	ON dtd.data_source_profile_id = dsp.id');
+    FROM data_source_profiles AS dsp
+    INNER JOIN data_template_data AS dtd
+    ON dtd.data_source_profile_id = dsp.id');
 
 // see if the user wishes to use process leveling
 $process_leveling = read_config_option('process_leveling');
@@ -291,13 +291,13 @@ if (!isset($concurrent_processes) || intval($concurrent_processes) < 1) {
 // correct for possible poller output not empty occurrences
 $ds_needing_fixes = db_fetch_assoc_prepared(
     'SELECT local_data_id,
-	MIN(rrd_next_step) AS next_step,
-	COUNT(DISTINCT rrd_next_step) AS instances
-	FROM poller_item
-	WHERE poller_id = ?
-	AND rrd_num > 1
-	GROUP BY local_data_id
-	HAVING instances > 1',
+    MIN(rrd_next_step) AS next_step,
+    COUNT(DISTINCT rrd_next_step) AS instances
+    FROM poller_item
+    WHERE poller_id = ?
+    AND rrd_num > 1
+    GROUP BY local_data_id
+    HAVING instances > 1',
     array($poller_id)
 );
 
@@ -305,8 +305,8 @@ if (cacti_sizeof($ds_needing_fixes)) {
     foreach ($ds_needing_fixes as $ds) {
         db_execute_prepared(
             'UPDATE poller_item
-			SET rrd_next_step = ?
-			WHERE local_data_id = ?',
+            SET rrd_next_step = ?
+            WHERE local_data_id = ?',
             array($ds['next_step'], $ds['local_data_id'])
         );
     }
@@ -319,8 +319,8 @@ if (cacti_sizeof($ds_needing_fixes)) {
  * agent on a host.
  */
 $total_ports = db_fetch_cell('SELECT COUNT(DISTINCT snmp_port)
-	FROM poller_item
-	WHERE snmp_port > 0');
+    FROM poller_item
+    WHERE snmp_port > 0');
 
 set_config_option('total_snmp_ports', $total_ports);
 
@@ -334,8 +334,8 @@ if ($poller_interval != $max_step) {
     $active_profiles = 2;
 } elseif ($cron_interval == $poller_interval) {
     $active_profiles = db_fetch_cell('SELECT COUNT(DISTINCT data_source_profile_id)
-		FROM data_template_data
-		WHERE local_data_id > 0');
+        FROM data_template_data
+        WHERE local_data_id > 0');
 } else {
     $active_profiles = db_fetch_cell('SELECT COUNT(DISTINCT rrd_next_step) FROM poller_item');
 }
@@ -362,9 +362,9 @@ if (!empty($poller_interval)) {
 }
 
 $num_polling_items = db_fetch_cell('SELECT ' . SQL_NO_CACHE . ' COUNT(*)
-	FROM poller_item AS pi
-	INNER JOIN host AS h
-	ON h.id = pi.host_id ' . $sql_where);
+    FROM poller_item AS pi
+    INNER JOIN host AS h
+    ON h.id = pi.host_id ' . $sql_where);
 
 if (isset($concurrent_processes) && $concurrent_processes > 1) {
     $items_perhost = array_rekey(
@@ -459,9 +459,9 @@ $script = $server = $snmp = 0;
 
 $totals = db_fetch_assoc_prepared(
     'SELECT action, COUNT(*) AS totals
-	FROM poller_item AS pi
-	WHERE pi.poller_id = ?
-	GROUP BY action',
+    FROM poller_item AS pi
+    WHERE pi.poller_id = ?
+    GROUP BY action',
     array($poller_id)
 );
 
@@ -486,9 +486,9 @@ if (cacti_sizeof($totals)) {
  */
 db_execute_prepared(
     'INSERT INTO poller (id, snmp, script, server, last_status, status)
-	VALUES (?, ?, ?, ?, NOW(), 1)
-	ON DUPLICATE KEY UPDATE snmp=VALUES(snmp), script=VALUES(script),
-	server=VALUES(server), last_status=VALUES(last_status), status=VALUES(status)',
+    VALUES (?, ?, ?, ?, NOW(), 1)
+    ON DUPLICATE KEY UPDATE snmp=VALUES(snmp), script=VALUES(script),
+    server=VALUES(server), last_status=VALUES(last_status), status=VALUES(status)',
     array($poller_id, $snmp, $script, $server),
     true,
     $poller_db_cnn_id
@@ -499,16 +499,16 @@ db_execute_prepared(
  * may have gotten out of sync
  */
 db_execute('REPLACE INTO poller_data_template_field_mappings
-	SELECT dtr.data_template_id, dif.data_name,
-	GROUP_CONCAT(DISTINCT dtr.data_source_name ORDER BY dtr.data_source_name) AS data_source_names, NOW()
-	FROM graph_templates_item AS gti
-	INNER JOIN data_template_rrd AS dtr
-	ON gti.task_item_id = dtr.id
-	INNER JOIN data_input_fields AS dif
-	ON dtr.data_input_field_id = dif.id
-	WHERE dtr.local_data_id = 0
-	AND gti.local_graph_id = 0
-	GROUP BY dtr.data_template_id, dif.data_name');
+    SELECT dtr.data_template_id, dif.data_name,
+    GROUP_CONCAT(DISTINCT dtr.data_source_name ORDER BY dtr.data_source_name) AS data_source_names, NOW()
+    FROM graph_templates_item AS gti
+    INNER JOIN data_template_rrd AS dtr
+    ON gti.task_item_id = dtr.id
+    INNER JOIN data_input_fields AS dif
+    ON dtr.data_input_field_id = dif.id
+    WHERE dtr.local_data_id = 0
+    AND gti.local_graph_id = 0
+    GROUP BY dtr.data_template_id, dif.data_name');
 
 // Each run resets its own write state; a failure in any run fails the process.
 $rrd_runs_failed = false;
@@ -519,11 +519,11 @@ while ($poller_runs_completed < $poller_runs) {
     if ($poller_id == '1') {
         $polling_hosts = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM host
-			WHERE poller_id = ?
-			AND disabled = ""
-			AND deleted = ""
-			ORDER BY id',
+            FROM host
+            WHERE poller_id = ?
+            AND disabled = ""
+            AND deleted = ""
+            ORDER BY id',
             array($poller_id)
         );
 
@@ -535,11 +535,11 @@ while ($poller_runs_completed < $poller_runs) {
     } else {
         $polling_hosts = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM host
-			WHERE poller_id = ?
-			AND disabled = ""
-			AND deleted = ""
-			ORDER BY id',
+            FROM host
+            WHERE poller_id = ?
+            AND disabled = ""
+            AND deleted = ""
+            ORDER BY id',
             array($poller_id)
         );
     }
@@ -588,9 +588,9 @@ while ($poller_runs_completed < $poller_runs) {
      */
     $running_processes = db_fetch_cell_prepared(
         'SELECT ' . SQL_NO_CACHE . ' COUNT(*)
-		FROM poller_time
-		WHERE poller_id = ?
-		AND end_time="0000-00-00 00:00:00"',
+        FROM poller_time
+        WHERE poller_id = ?
+        AND end_time="0000-00-00 00:00:00"',
         array($poller_id),
         '',
         true,
@@ -604,7 +604,7 @@ while ($poller_runs_completed < $poller_runs) {
 
     db_execute_prepared(
         'DELETE FROM poller_time
-		WHERE poller_id = ?',
+        WHERE poller_id = ?',
         array($poller_id),
         true,
         $poller_db_cnn_id
@@ -619,26 +619,26 @@ while ($poller_runs_completed < $poller_runs) {
     if ($poller_id == 1) {
         $issues = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' local_data_id, rrd_name
-			FROM poller_output AS po
-			LEFT JOIN data_local AS dl
-			ON po.local_data_id = dl.id
-			LEFT JOIN host AS h
-			ON dl.host_id = h.id
-			WHERE h.poller_id = ? OR h.id IS NULL
-			LIMIT ' . $issues_limit,
+            FROM poller_output AS po
+            LEFT JOIN data_local AS dl
+            ON po.local_data_id = dl.id
+            LEFT JOIN host AS h
+            ON dl.host_id = h.id
+            WHERE h.poller_id = ? OR h.id IS NULL
+            LIMIT ' . $issues_limit,
             array($poller_id)
         );
     } elseif ($config['connection'] == 'online') {
         $issues = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' local_data_id, rrd_name
-			FROM poller_output AS po
-			LEFT JOIN data_local AS dl
-			ON po.local_data_id = dl.id
-			LEFT JOIN host AS h
-			ON dl.host_id = h.id
-			WHERE (h.poller_id = ? OR h.id IS NULL)
-			AND time < FROM_UNIXTIME(UNIX_TIMESTAMP()-600)
-			LIMIT ' . $issues_limit,
+            FROM poller_output AS po
+            LEFT JOIN data_local AS dl
+            ON po.local_data_id = dl.id
+            LEFT JOIN host AS h
+            ON dl.host_id = h.id
+            WHERE (h.poller_id = ? OR h.id IS NULL)
+            AND time < FROM_UNIXTIME(UNIX_TIMESTAMP()-600)
+            LIMIT ' . $issues_limit,
             array($poller_id)
         );
     } else {
@@ -654,12 +654,12 @@ while ($poller_runs_completed < $poller_runs) {
     if (cacti_sizeof($issues)) {
         $count  = db_fetch_cell_prepared(
             'SELECT ' . SQL_NO_CACHE . ' COUNT(*)
-			FROM poller_output AS po
-			LEFT JOIN data_local AS dl
-			ON po.local_data_id = dl.id
-			LEFT JOIN host AS h
-			ON dl.host_id = h.id
-			WHERE h.poller_id = ? OR h.id IS NULL',
+            FROM poller_output AS po
+            LEFT JOIN data_local AS dl
+            ON po.local_data_id = dl.id
+            LEFT JOIN host AS h
+            ON dl.host_id = h.id
+            WHERE h.poller_id = ? OR h.id IS NULL',
             array($poller_id)
         );
 
@@ -846,9 +846,9 @@ while ($poller_runs_completed < $poller_runs) {
             while (1) {
                 $finished_processes = db_fetch_cell_prepared(
                     'SELECT ' . SQL_NO_CACHE . " count(*)
-					FROM poller_time
-					WHERE poller_id = ?
-					AND end_time >'0000-00-00 00:00:00'",
+                    FROM poller_time
+                    WHERE poller_id = ?
+                    AND end_time >'0000-00-00 00:00:00'",
                     array($poller_id),
                     '',
                     true,
@@ -931,8 +931,8 @@ while ($poller_runs_completed < $poller_runs) {
         // process poller commands
         $commands = db_fetch_cell_prepared(
             'SELECT ' . SQL_NO_CACHE . ' COUNT(*)
-			FROM poller_command
-			WHERE poller_id = ?',
+            FROM poller_command
+            WHERE poller_id = ?',
             array($poller_id),
             '',
             true,
@@ -1012,9 +1012,9 @@ while ($poller_runs_completed < $poller_runs) {
             api_plugin_hook('poller_top');
 
             $num_polling_items = db_fetch_cell('SELECT ' . SQL_NO_CACHE . ' COUNT(*)
-				FROM poller_item AS pi
-				INNER JOIN host AS h
-				ON h.id = pi.host_id ' . $sql_where);
+                FROM poller_item AS pi
+                INNER JOIN host AS h
+                ON h.id = pi.host_id ' . $sql_where);
         }
     } else {
         cacti_log('WARNING: Kadupul Polling Cycle Exceeded Poller Interval by ' . round($loop_end - $loop_start - $poller_interval, 2) . ' seconds', true, 'POLLER', $level);
@@ -1043,10 +1043,10 @@ function poller_heartbeat_check()
 
     $heartbeat_pollers = db_fetch_assoc_prepared(
         'SELECT *, UNIX_TIMESTAMP() - UNIX_TIMESTAMP(last_status) AS heartbeat
-		FROM poller
-		WHERE disabled = ""
-		HAVING heartbeat > ? * 2
-		OR status = 6',
+        FROM poller
+        WHERE disabled = ""
+        HAVING heartbeat > ? * 2
+        OR status = 6',
         array($poller_interval)
     );
 
@@ -1101,14 +1101,14 @@ if (!empty($rrd_runs_failed) || !empty($rrd_cleanup_failed)) {
 function host_status_cache_check()
 {
     $current = db_fetch_cell("SELECT MD5(variable)
-		FROM (
-			SELECT GROUP_CONCAT(CONCAT(status, '|', hosts)) AS variable
-			FROM (
-				SELECT status, COUNT(*) AS hosts
-				FROM host
-				GROUP BY status
-			) AS rs
-		) AS rs1");
+        FROM (
+            SELECT GROUP_CONCAT(CONCAT(status, '|', hosts)) AS variable
+            FROM (
+                SELECT status, COUNT(*) AS hosts
+                FROM host
+                GROUP BY status
+            ) AS rs
+        ) AS rs1");
 
     $last = read_config_option('host_status_cache');
 
@@ -1124,21 +1124,21 @@ function bad_index_check($mibs)
 {
     if ($mibs == true) {
         $bad_index_devices = db_fetch_cell('SELECT GROUP_CONCAT(DISTINCT dl.host_id)
-			FROM data_local dl
-			LEFT JOIN data_template_data dtd
-			ON dtd.local_data_id = dl.id
-			WHERE dl.snmp_query_id > 0
-			AND dl.snmp_index = ""
-			AND dtd.active != ""');
+            FROM data_local dl
+            LEFT JOIN data_template_data dtd
+            ON dtd.local_data_id = dl.id
+            WHERE dl.snmp_query_id > 0
+            AND dl.snmp_index = ""
+            AND dtd.active != ""');
 
         if ($bad_index_devices != '') {
             $bad_indexes = db_fetch_cell('SELECT COUNT(*)
-				FROM data_local dl
-				LEFT JOIN data_template_data dtd
-				ON dtd.local_data_id = dl.id
-				WHERE dl.snmp_query_id > 0
-				AND dl.snmp_index = ""
-				AND dtd.active != ""');
+                FROM data_local dl
+                LEFT JOIN data_template_data dtd
+                ON dtd.local_data_id = dl.id
+                WHERE dl.snmp_query_id > 0
+                AND dl.snmp_index = ""
+                AND dtd.active != ""');
 
 
             $devices = explode(',', $bad_index_devices);
@@ -1160,28 +1160,28 @@ function poller_table_maintenance()
     // catch the unlikely event that the poller_output_boost_processes is missing
     if (!db_table_exists('poller_output_boost_processes')) {
         db_execute('CREATE TABLE  `poller_output_boost_processes` (
-			`sock_int_value` bigint(20) unsigned NOT NULL auto_increment,
-			`run_id` char(32) default NULL,
-			`process_handler` int(10) unsigned NOT NULL default 0,
-			`status` varchar(255) default NULL,
-			PRIMARY KEY (`sock_int_value`),
-			UNIQUE KEY `run_partition` (`run_id`, `process_handler`))
-			ENGINE=MEMORY');
+            `sock_int_value` bigint(20) unsigned NOT NULL auto_increment,
+            `run_id` char(32) default NULL,
+            `process_handler` int(10) unsigned NOT NULL default 0,
+            `status` varchar(255) default NULL,
+            PRIMARY KEY (`sock_int_value`),
+            UNIQUE KEY `run_partition` (`run_id`, `process_handler`))
+            ENGINE=MEMORY');
     }
 
     // catch the unlikely event that the poller_output_realtime is missing
     if (!db_table_exists('poller_output_realtime')) {
         db_execute('CREATE TABLE poller_output_realtime (
-			local_data_id int(10) unsigned NOT NULL default "0",
-			rrd_name varchar(19) NOT NULL default "",
-			`time` timestamp NOT NULL default "0000-00-00 00:00:00",
-			output text NOT NULL,
-			poller_id varchar(256) NOT NULL default "1",
-			PRIMARY KEY (local_data_id, rrd_name, time, poller_id),
-			KEY poller_id (poller_id),
-			KEY `time` (`time`))
-			ENGINE=InnoDB
-			ROW_FORMAT=Dynamic');
+            local_data_id int(10) unsigned NOT NULL default "0",
+            rrd_name varchar(19) NOT NULL default "",
+            `time` timestamp NOT NULL default "0000-00-00 00:00:00",
+            output text NOT NULL,
+            poller_id varchar(256) NOT NULL default "1",
+            PRIMARY KEY (local_data_id, rrd_name, time, poller_id),
+            KEY poller_id (poller_id),
+            KEY `time` (`time`))
+            ENGINE=InnoDB
+            ROW_FORMAT=Dynamic');
     }
 }
 
@@ -1220,8 +1220,8 @@ function poller_enabled_check($poller_id)
 
     $poller_disabled = db_fetch_cell_prepared(
         'SELECT disabled
-		FROM poller
-		WHERE id = ?',
+        FROM poller
+        WHERE id = ?',
         array($poller_id),
         '',
         true,
@@ -1244,8 +1244,8 @@ function poller_enabled_check($poller_id)
     if ($should_exit) {
         db_execute_prepared(
             'UPDATE poller
-			SET last_status=NOW()
-			WHERE id = ?',
+            SET last_status=NOW()
+            WHERE id = ?',
             array($poller_id),
             true,
             $poller_db_cnn_id
@@ -1270,8 +1270,8 @@ function log_cacti_stats(
     // get the poller data
     $poller = db_fetch_row_prepared(
         'SELECT *
-		FROM poller
-		WHERE id = ?',
+        FROM poller
+        WHERE id = ?',
         array($poller_id),
         true,
         $poller_db_cnn_id
@@ -1323,17 +1323,17 @@ function log_cacti_stats(
         // insert poller stats into the poller table
         db_execute_prepared(
             'INSERT INTO poller
-			(id, total_time, min_time, max_time, avg_time, total_polls, last_update, last_status, status)
-			VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW(), 2)
-			ON DUPLICATE KEY UPDATE
-			total_time = VALUES(total_time),
-			min_time = VALUES(min_time),
-			max_time = VALUES(max_time),
-			avg_time = VALUES(avg_time),
-			total_polls = VALUES(total_polls),
-			last_update = VALUES(last_update),
-			last_status = VALUES(last_status),
-			status = VALUES(status)',
+            (id, total_time, min_time, max_time, avg_time, total_polls, last_update, last_status, status)
+            VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW(), 2)
+            ON DUPLICATE KEY UPDATE
+            total_time = VALUES(total_time),
+            min_time = VALUES(min_time),
+            max_time = VALUES(max_time),
+            avg_time = VALUES(avg_time),
+            total_polls = VALUES(total_polls),
+            last_update = VALUES(last_update),
+            last_status = VALUES(last_status),
+            status = VALUES(status)',
             array($poller_id, round($total_time, 4), $min_time, $max_time, $avg_time, $total_polls + 1),
             true,
             $poller_db_cnn_id
