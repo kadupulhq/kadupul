@@ -193,6 +193,16 @@ Recorded for the device template slices (T1, T1b):
   must be at least as long, or the answer is an unknown outcome (repeating is
   safe).
 
+Recorded for the aggregate template slices (T2):
+
+- Saving an aggregate template runs `push_out_aggregates()`, which resets the
+  aggregate graphs' `title_format`. The graphs' own `title` and `title_cache` stay
+  as they were, so no visible title is lost. Rewriting graphs that do not follow
+  the template would need `aggregate_template_id > 0` with
+  `template_propogation = ''`, a combination no writer produces. The behavior is
+  identical on `lts/1.2`. No fix is planned; the editor slice calls
+  `push_out_aggregates()` as it is and does not reimplement it.
+
 Intentional differences are listed per slice in its own record, with the reason.
 Candidates already known: GET no longer performs a confirmed removal; unknown
 form fields return 422; names and descriptions are length-checked against their
