@@ -128,6 +128,64 @@ final class NotificationReceiverActivityTest extends TestCase
         self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM snmpagent_managers_notifications WHERE manager_id = 1'));
     }
 
+    public function testOnlyCachedNotificationsAreFoundForASelection(): void
+    {
+        self::assertSame([
+            '1.3.6.1.4.1.1' => ['name' => 'linkDown', 'mib' => 'IF-MIB'],
+            '1.3.6.1.4.1.2' => ['name' => 'quoteTrap', 'mib' => "X' OR '1'='1"],
+        ], $this->activity->findNotifications(['1.3.6.1.4.1.2', '1.3.6.1.4.1.3', '1.3.6.1.4.1.1', '1.3.6.1.4.1.9']));
+    }
+
+    public function testAnOversizedForwardingSelectionIsRefusedBeforeAnyWrite(): void
+    {
+        $oids = array_map(static fn(int $n): string => '1.3.6.1.4.1.' . $n, range(1, DbalNotificationReceiverActivity::MAX_SELECTION + 1));
+        try {
+            $this->activity->setForwarding(7, 1, $oids, false);
+            self::fail('An oversized selection was accepted.');
+        } catch (\InvalidArgumentException $error) {
+            self::assertSame('Invalid notification selection.', $error->getMessage());
+        }
+        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM snmpagent_managers_notifications WHERE manager_id = 1'));
+    }
+
+    public function testTheDefaultPageSizeIsTheConfiguredRowCountWithinItsRange(): void
+    {
+        $all = ['filter' => '', 'severity' => 0, 'rows' => -1, 'page' => 1];
+        // num_rows_table unset or out of range: 30 rows, as the legacy lists used.
+        self::assertSame(30, $this->activity->defaultRows());
+        self::assertCount(2, $this->activity->log(1, $all)['records']);
+        $this->database->executeStatement("INSERT INTO settings (name, value) VALUES ('num_rows_table', '5001')");
+        self::assertSame(30, $this->activity->defaultRows());
+        $this->database->executeStatement("UPDATE settings SET value = '1' WHERE name = 'num_rows_table'");
+        self::assertSame(1, $this->activity->defaultRows());
+        $page = $this->activity->log(1, ['page' => 2] + $all);
+        self::assertSame([2, ['low 100%']], [$page['total'], array_column($page['records'], 'varbinds')]);
+        self::assertCount(1, $this->activity->notifications(1, ['filter' => '', 'mib' => '', 'rows' => -1, 'page' => 1])['records']);
+    }
+
+    public function testAMalformedLogRowIsAnErrorNotAZero(): void
+    {
+        $this->database->executeStatement("UPDATE snmpagent_notifications_log SET time = 'yesterday' WHERE varbinds = 'critical'");
+        $this->expectException(\UnexpectedValueException::class);
+        $this->activity->log(1, ['filter' => '', 'severity' => 4, 'rows' => 10, 'page' => 1]);
+    }
+
+    public function testAnUnknownOperationOrAVanishedReceiverChangesNothing(): void
+    {
+        $selected = $this->store->findSelection([1, 2]);
+        $revisions = [1 => $selected[1]->revision, 2 => $selected[2]->revision];
+        foreach ([['purge', [1, 2], $revisions, 'Invalid notification receiver selection.'], ['delete', [1, 2, 3], $revisions + [3 => $selected[1]->revision], 'One or more selected notification receivers no longer exist.']] as [$operation, $ids, $expected, $message]) {
+            try {
+                $this->store->apply(7, $operation, $ids, $expected);
+                self::fail($operation . ' was applied.');
+            } catch (\InvalidArgumentException $error) {
+                self::assertSame($message, $error->getMessage());
+            }
+        }
+        self::assertSame([1, 2], array_map('intval', $this->database->fetchFirstColumn('SELECT id FROM snmpagent_managers ORDER BY id')));
+        self::assertSame(3, (int) $this->database->fetchOne('SELECT COUNT(*) FROM snmpagent_notifications_log'));
+    }
+
     public function testPurgeDeletesOnlyThisReceiversLog(): void
     {
         $this->activity->purgeLog(7, 1);

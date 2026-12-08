@@ -216,6 +216,125 @@ final class CollectorEditorTest extends TestCase
         $this->editor->apply(7, 'enable', [2], [2 => $revision]);
     }
 
+    public function testAnUnconfiguredRevisionKeyIsRefused(): void
+    {
+        $this->expectExceptionObject(new \LogicException('The Data Collector revision key is not configured.'));
+        new DbalCollectorEditor($this->database, $this->createMock(CollectorAccess::class), $this->createMock(AuditTrail::class), $this->createMock(LegacyConfiguration::class), $this->createMock(OperatorLog::class), '');
+    }
+
+    public function testASelectionIsReadByIdWithoutThePassword(): void
+    {
+        $this->database->executeStatement("UPDATE poller SET dbpass = 'stored-secret', disabled = 'on' WHERE id = 3");
+        $selected = $this->editor->findSelection([3, 1, 9]);
+        self::assertSame([1, 3], array_keys($selected));
+        self::assertSame(['Main', 'Branch'], [$selected[1]->name(), $selected[3]->name()]);
+        self::assertSame([false, true, true], [$selected[1]->disabled, $selected[3]->disabled, $selected[3]->hasPassword]);
+        self::assertArrayNotHasKey('dbhost', $selected[1]->settings);
+        self::assertSame('db.branch.example.net', $selected[3]->settings['dbhost']);
+        self::assertArrayNotHasKey('dbpass', $selected[3]->settings);
+        self::assertSame($this->revision(3), $selected[3]->revision);
+    }
+
+    public function testTheStoredPasswordIsReadOnlyForTheConnectionTest(): void
+    {
+        $this->database->executeStatement("UPDATE poller SET dbpass = 'stored-secret' WHERE id = 2");
+        self::assertSame('stored-secret', $this->editor->storedPassword(2));
+        self::assertSame('', $this->editor->storedPassword(1));
+        self::assertNull($this->editor->storedPassword(9));
+    }
+
+    public function testAMissingCollectorOrSettingsOfTheWrongKindAreRefusedWithNothingWritten(): void
+    {
+        $before = $this->database->fetchAllAssociative('SELECT * FROM poller ORDER BY id');
+        $main = $this->change(1, []);
+        $remote = $this->change(2, []);
+        foreach ([
+            'missing' => [9, $main, $this->revision(1), null, 'Data Collector not found.'],
+            'remote fields for the main collector' => [1, $remote, $this->revision(1), $this->addresses('db.example.net'), 'Invalid Data Collector settings.'],
+            'main fields for a remote collector' => [2, $main, $this->revision(2), null, 'Invalid Data Collector settings.'],
+            'no database host for a remote collector' => [2, $remote, $this->revision(2), null, 'Invalid Data Collector settings.'],
+        ] as $case => [$id, $change, $revision, $databaseHost, $message]) {
+            try {
+                $this->editor->save(7, $id, $change, $revision, $this->addresses('fresh.example.net'), $databaseHost);
+                self::fail($case . ' was saved.');
+            } catch (\InvalidArgumentException $error) {
+                self::assertSame($message, $error->getMessage(), $case);
+            }
+        }
+        self::assertSame($before, $this->database->fetchAllAssociative('SELECT * FROM poller ORDER BY id'));
+    }
+
+    public function testNoCandidateAddressesMatchNoOtherCollector(): void
+    {
+        $change = $this->change(1, ['hostname' => 'main.example.net']);
+        $this->editor->save(7, 1, $change, $this->revision(1), new CollectorAddresses([], []), null);
+        self::assertSame('main.example.net', $this->database->fetchOne('SELECT hostname FROM poller WHERE id = 1'));
+    }
+
+    public function testAnUnknownOperationOrAVanishedCollectorChangesNothing(): void
+    {
+        $before = $this->database->fetchAllAssociative('SELECT * FROM poller ORDER BY id');
+        foreach ([['rename', [2], [2 => $this->revision(2)], DbalCollectorEditor::INVALID], ['delete', [2, 9], [2 => $this->revision(2), 9 => $this->revision(2)], DbalCollectorEditor::MISSING]] as [$operation, $ids, $revisions, $message]) {
+            try {
+                $this->editor->apply(7, $operation, $ids, $revisions);
+                self::fail($operation . ' was applied.');
+            } catch (\InvalidArgumentException $error) {
+                self::assertSame($message, $error->getMessage());
+            }
+        }
+        self::assertSame($before, $this->database->fetchAllAssociative('SELECT * FROM poller ORDER BY id'));
+        self::assertSame([], $this->logged);
+    }
+
+    public function testTimeZonesMatchTheTermUpToTheAutocompleteRowCount(): void
+    {
+        $this->database->executeStatement("ATTACH DATABASE ':memory:' AS mysql");
+        $this->database->executeStatement('CREATE TABLE mysql.time_zone_name (Name TEXT PRIMARY KEY, Time_zone_id INT)');
+        $this->database->executeStatement("INSERT INTO mysql.time_zone_name VALUES ('Europe/Paris', 1), ('Europe/Berlin', 2), ('America/New_York', 3), ('Europe/Rome', 4)");
+        // autocomplete_rows unset: up to 30 names.
+        self::assertSame(['Europe/Berlin', 'Europe/Paris', 'Europe/Rome'], $this->editor->timezones('Europe'));
+        $this->database->executeStatement("INSERT INTO settings (name, value) VALUES ('autocomplete_rows', '2')");
+        self::assertSame(['Europe/Berlin', 'Europe/Paris'], $this->editor->timezones('Europe'));
+        // The editor's own list asks for its limit, capped at TIMEZONE_LIMIT.
+        self::assertSame(['America/New_York', 'Europe/Berlin', 'Europe/Paris', 'Europe/Rome'], $this->editor->timezones('', 5000));
+        self::assertSame(['America/New_York'], $this->editor->timezones('', 0));
+        self::assertSame([], $this->editor->timezones('Asia'));
+    }
+
+    public function testAChangeMustNameExactlyTheColumnsItsCollectorSaves(): void
+    {
+        $common = ['name' => 'Edge', 'hostname' => 'edge.example.net', 'timezone' => '', 'notes' => '', 'processes' => 1, 'threads' => 1];
+        foreach ([
+            'a common column missing' => [array_diff_key($common, ['notes' => 1]), null],
+            'an unknown column' => [$common + ['disabled' => 'on'], null],
+            'a password longer than poller.dbpass' => [$common, str_repeat('p', CollectorChange::PASSWORD_LENGTH + 1)],
+        ] as $case => [$settings, $password]) {
+            try {
+                new CollectorChange($settings, $password);
+                self::fail($case . ' was accepted.');
+            } catch (\InvalidArgumentException $error) {
+                self::assertSame('Invalid Data Collector settings.', $error->getMessage(), $case);
+            }
+        }
+        $longest = new CollectorChange($common + ['dbhost' => 'db.example.net'], str_repeat('p', CollectorChange::PASSWORD_LENGTH));
+        self::assertSame(str_repeat('p', CollectorChange::PASSWORD_LENGTH), $longest->columns()['dbpass']);
+    }
+
+    public function testARevisionCoversOnlyScalarColumns(): void
+    {
+        $row = $this->database->fetchAssociative('SELECT * FROM poller WHERE id = 2') ?: [];
+        self::assertSame($this->revision(2), CollectorRecord::revisionOf($row, self::KEY));
+        $this->expectExceptionObject(new \UnexpectedValueException('The Data Collector row is incomplete.'));
+        CollectorRecord::revisionOf(['notes' => ['not', 'scalar']] + $row, self::KEY);
+    }
+
+    public function testANonNumericColumnIsAnErrorNotAZero(): void
+    {
+        $this->database->executeStatement("UPDATE poller SET processes = 'many' WHERE id = 2");
+        $this->expectExceptionObject(new \UnexpectedValueException('The poller table returned an unexpected row.'));
+        $this->editor->find(2);
+    }
+
     /** @param array<string, string> $settings */
     private function save(int $id, array $settings, ?string $password): void
     {

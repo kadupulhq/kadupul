@@ -16,6 +16,9 @@ use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 #[AsAlias(CollectorAddressResolver::class)]
 final readonly class PhpCollectorAddressResolver implements CollectorAddressResolver
 {
+    /** @param (\Closure(string): (list<array<mixed>>|false))|null $lookup dns_get_record() unless a test replaces the network */
+    public function __construct(private ?\Closure $lookup = null) {}
+
     public function reverse(string $address): string
     {
         $name = @gethostbyaddr($address);
@@ -29,7 +32,7 @@ final readonly class PhpCollectorAddressResolver implements CollectorAddressReso
 
     public function records(string $name): array
     {
-        $records = @dns_get_record($name);
+        $records = @($this->lookup ?? dns_get_record(...))($name);
         if (!is_array($records)) {
             return [];
         }

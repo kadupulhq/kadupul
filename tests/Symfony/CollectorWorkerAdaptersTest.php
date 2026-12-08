@@ -11,11 +11,12 @@ namespace Kadupul\Tests;
 
 use Kadupul\Collection\Infrastructure\Legacy\LegacyCollectorSynchronizer;
 use Kadupul\Collection\Infrastructure\Network\PdoCollectorConnectionTester;
+use Kadupul\Collection\Infrastructure\Network\PhpCollectorAddressResolver;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/** The Full Sync worker handoff and the Test Connection adapter, without a remote database. */
+/** The Full Sync worker handoff, the Test Connection adapter and the address resolver, without a remote database or DNS. */
 final class CollectorWorkerAdaptersTest extends TestCase
 {
     private const array SETTINGS = ['dbhost' => 'db.example.net', 'dbuser' => 'cactiuser', 'dbdefault' => 'cacti', 'dbport' => 3306, 'dbretries' => 5,
@@ -100,6 +101,52 @@ final class CollectorWorkerAdaptersTest extends TestCase
             }
         }
         self::assertSame(0, $attempts);
+    }
+
+    public function testTheConnectionTestPassesOnlySslFilesThatExist(): void
+    {
+        $directory = sys_get_temp_dir() . '/collector-ssl-' . bin2hex(random_bytes(6));
+        self::assertTrue(mkdir($directory, 0700));
+        try {
+            foreach (['ca.pem', 'key.pem', 'cert.pem'] as $file) {
+                self::assertNotFalse(file_put_contents($directory . '/' . $file, 'fixture'));
+            }
+            $seen = [];
+            $tester = new PdoCollectorConnectionTester(static function (string $dsn, string $user, string $password, array $options) use (&$seen): object {
+                $seen[] = array_intersect_key($options, array_flip([\Pdo\Mysql::ATTR_SSL_CA, \Pdo\Mysql::ATTR_SSL_KEY, \Pdo\Mysql::ATTR_SSL_CERT]));
+                return new \stdClass();
+            });
+            $ssl = ['dbssl' => true, 'dbsslca' => $directory . '/ca.pem', 'dbsslkey' => $directory . '/key.pem', 'dbsslcert' => $directory . '/cert.pem'] + self::SETTINGS;
+            self::assertTrue($tester->connects($ssl, ''));
+            // A key without its certificate, or files that are not there, are left out as db_connect_real() did.
+            self::assertTrue($tester->connects(['dbsslcert' => $directory . '/missing.pem', 'dbsslca' => $directory . '/missing-ca.pem'] + $ssl, ''));
+            // SSL off ignores the paths.
+            self::assertTrue($tester->connects(['dbssl' => false] + $ssl, ''));
+            self::assertSame([
+                [\Pdo\Mysql::ATTR_SSL_CA => $directory . '/ca.pem', \Pdo\Mysql::ATTR_SSL_KEY => $directory . '/key.pem', \Pdo\Mysql::ATTR_SSL_CERT => $directory . '/cert.pem'],
+                [],
+                [],
+            ], $seen);
+        } finally {
+            array_map('unlink', glob($directory . '/*') ?: []);
+            rmdir($directory);
+        }
+    }
+
+    public function testTheResolverFallsBackToTheInputAndKeepsOnlyNamedRecordFields(): void
+    {
+        $lookups = [];
+        $resolver = new PhpCollectorAddressResolver(static function (string $name) use (&$lookups): array|false {
+            $lookups[] = $name;
+            return $name === 'db.example.net' ? [['host' => 'db.example.net', 'class' => 'IN', 'ttl' => 300, 'type' => 'A', 'ip' => '192.0.2.5', 0 => 'unnamed']] : false;
+        });
+        // Neither call reaches a resolver: the first is not an address, the second is longer than any host name.
+        self::assertSame('not-an-address', $resolver->reverse('not-an-address'));
+        $long = str_repeat('a', 256);
+        self::assertSame($long, $resolver->forward($long));
+        self::assertSame([['host' => 'db.example.net', 'class' => 'IN', 'ttl' => 300, 'type' => 'A', 'ip' => '192.0.2.5']], $resolver->records('db.example.net'));
+        self::assertSame([], $resolver->records('unresolved.example.net'));
+        self::assertSame(['db.example.net', 'unresolved.example.net'], $lookups);
     }
 
     /**
