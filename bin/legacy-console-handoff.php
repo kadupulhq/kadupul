@@ -127,7 +127,11 @@ try {
     $phase = 'session';
     \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
     while (ob_get_level() > 0) {
-        ob_end_clean();
+        // A buffer opened without PHP_OUTPUT_HANDLER_REMOVABLE never closes, and
+        // PHP flushes it to stdout at exit, so no clean result can be written.
+        if (!ob_end_clean()) {
+            throw new RuntimeException('Console output buffer could not be discarded.');
+        }
     }
     echo json_encode(['status' => 'ok', 'actor' => $command['actor']] + $result, JSON_THROW_ON_ERROR | $consoleHandoff['json']);
 } catch (Throwable $error) {
@@ -147,7 +151,9 @@ try {
             $phase = 'denial-session';
             \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
             while (ob_get_level() > 0) {
-                ob_end_clean();
+                if (!ob_end_clean()) {
+                    throw new RuntimeException('Console denial output buffer could not be discarded.');
+                }
             }
             echo json_encode(['status' => 'ok', 'actor' => $command['actor'], 'outcome' => 'denied'], JSON_THROW_ON_ERROR);
             return;
@@ -155,8 +161,9 @@ try {
             $error = $denialError;
         }
     }
-    while (ob_get_level() > 0) {
-        ob_end_clean();
+    // Stop at a buffer that cannot be removed. Its content still reaches stdout
+    // at exit, which the runner never parses after a nonzero exit status.
+    while (ob_get_level() > 0 && ob_end_clean()) {
     }
     // Only fixed diagnostic fields cross stderr. Never emit exception messages,
     // arguments, captured HTML, plugin output, session data or credentials.
