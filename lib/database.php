@@ -2600,7 +2600,6 @@ function db_echo_sql($line, $force = false)
     if (defined('KADUPUL_REDACT_DATABASE_LOGS') && KADUPUL_REDACT_DATABASE_LOGS) {
         return;
     }
-    global $config;
 
     cacti_debug_file_append('cacti-sql.log', get_debug_prefix() . $line);
 }
@@ -2612,13 +2611,24 @@ function db_echo_sql($line, $force = false)
  *
  * @param  (string) The file name inside the log directory
  * @param  (string) The text to append
- * @param  (string|null) The log directory, by default the installation's
+ * @param  (string|null) The log directory, by default the directory of the
+ *   configured log file (path_cactilog) when it is already known, otherwise the
+ *   installation's log directory. The setting is read only from what the
+ *   request has loaded: this runs inside database calls, and a settings query
+ *   from here would loop back into it.
  *
  * @return (void)
  */
 function cacti_debug_file_append($name, $text, $log_dir = null)
 {
-    $path = ($log_dir ?? dirname(__DIR__) . '/log') . '/' . basename($name);
+    global $config;
+
+    if ($log_dir === null) {
+        $logfile = $config['log_path'] ?? ($config['config_options_array']['path_cactilog'] ?? '');
+        $log_dir = is_string($logfile) && $logfile !== '' && is_dir(dirname($logfile)) ? dirname($logfile) : ($config['base_path'] ?? dirname(__DIR__)) . '/log';
+    }
+
+    $path = $log_dir . '/' . basename($name);
 
     if (is_link($path)) {
         return;

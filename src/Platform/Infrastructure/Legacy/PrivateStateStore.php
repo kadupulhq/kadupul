@@ -26,6 +26,8 @@ final class PrivateStateStore
     /** @var \Closure(string): (int|false) */
     private \Closure $owner;
 
+    private ?string $refusal = null;
+
     /**
      * @param \Closure(string): (int|false)|null $owner the id files created in a directory get;
      *                                                    by default the effective user id
@@ -66,18 +68,23 @@ final class PrivateStateStore
     /** The private state directory for $name, or null when there is none that is private. */
     public function directory(string $name): ?string
     {
-        $windows = $this->osFamily === 'Windows';
-        $base    = $windows ? $this->localAppData : $this->temporaryDirectory;
-        $base    = $base !== null && $base !== '' ? realpath($base) : false;
+        $this->refusal = null;
+        $windows       = $this->osFamily === 'Windows';
+        $base          = $windows ? $this->localAppData : $this->temporaryDirectory;
+        $base          = $base !== null && $base !== '' ? realpath($base) : false;
 
         if ($base === false) {
-            return null;
+            return $this->refuse('there is no usable ' . ($windows ? 'LOCALAPPDATA' : 'temporary') . ' directory');
         }
 
         $owner = ($this->owner)($base);
 
-        if ($owner === false || (!$windows && !$this->ancestorsAreSafe($base))) {
-            return null;
+        if ($owner === false) {
+            return $this->refuse('the account that owns new files in ' . $base . ' could not be determined');
+        }
+
+        if (!$windows && !$this->ancestorsAreSafe($base)) {
+            return $this->refuse('a directory above ' . $base . ' can be changed by other accounts');
         }
 
         $path = $base . DIRECTORY_SEPARATOR . ($windows ? 'kadupul' . DIRECTORY_SEPARATOR : '') . basename($name) . '-' . $owner;
@@ -90,15 +97,51 @@ final class PrivateStateStore
         $stat = @lstat($path);
 
         if ($stat === false || ($stat['mode'] & 0170000) !== 0040000 || $stat['uid'] !== $owner) {
-            return null;
+            return $this->refuse($path . ' is missing, is not a plain directory, or is owned by another account');
         }
 
         if ($windows) {
             /* POSIX modes mean nothing there; a junction resolves elsewhere. */
-            return realpath($path) === $path && ($this->owner)($path) === $owner ? $path : null;
+            return realpath($path) === $path && ($this->owner)($path) === $owner ? $path : $this->refuse($path . ' resolves to another location');
         }
 
-        return ($stat['mode'] & 0077) === 0 ? $path : null;
+        return ($stat['mode'] & 0077) === 0 ? $path : $this->refuse($path . ' is accessible to other accounts');
+    }
+
+    /** Why the last directory() call returned null, or null when it returned a directory. */
+    public function refusalReason(): ?string
+    {
+        return $this->refusal;
+    }
+
+    /**
+     * Log, at most once an $interval, that $script keeps no state because the
+     * directory was refused. The caller supplies the logger and the timestamp
+     * of the last report, which it keeps wherever it keeps settings.
+     *
+     * @param \Closure(string): void $log
+     * @param \Closure(): int        $lastReported   seconds since the epoch of the last report, 0 for none
+     * @param \Closure(int): void    $recordReported
+     */
+    public function reportRefusal(string $script, \Closure $log, \Closure $lastReported, \Closure $recordReported, int $interval = 3600, ?int $now = null): bool
+    {
+        $now ??= time();
+
+        if ($this->refusal === null || $now - $lastReported() < $interval) {
+            return false;
+        }
+
+        $recordReported($now);
+        $log('WARNING: ' . $script . ' keeps no previous sample, so its rate graphs stay empty: ' . $this->refusal . '.');
+
+        return true;
+    }
+
+    private function refuse(string $reason): null
+    {
+        $this->refusal = $reason;
+
+        return null;
     }
 
     /**

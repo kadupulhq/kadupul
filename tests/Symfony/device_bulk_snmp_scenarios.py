@@ -206,7 +206,7 @@ def verify_bulk_snmp(harness, session, check, poller):
         audit_text = f'INVENTORY: User {actor} confirmed changed SNMP settings for devices ' + ','.join(map(str, ids))
         result = harness.php('-r', 'require "include/global.php"; $log=is_file(cacti_log_file()) ? file_get_contents(cacti_log_file()) : ""; echo str_contains($log,' + json.dumps(audit_text) + ') ? "recorded" : "missing";')
         check(result['exit'] == 0 and result['stdout'] == 'recorded', 'bulk SNMP success emits the actor and complete-selection audit line')
-        result = harness.php('-r', 'require "include/global.php"; $clean=true; foreach ([cacti_log_file(), sys_get_temp_dir()."/cacti-sql.log"] as $path) { if (is_file($path)) { $log=file_get_contents($path); foreach (["bulk-new-secret","bulk-auth-secret","bulk-privacy-secret","bulk-cache-failure-secret"] as $secret) { if (str_contains($log,$secret)) { $clean=false; } } } } echo $clean ? "clean" : "leaked";')
+        result = harness.php('-r', 'require "include/global.php"; $clean=true; foreach ([cacti_log_file(), dirname(cacti_log_file())."/cacti-sql.log"] as $path) { if (is_file($path)) { $log=file_get_contents($path); foreach (["bulk-new-secret","bulk-auth-secret","bulk-privacy-secret","bulk-cache-failure-secret"] as $secret) { if (str_contains($log,$secret)) { $clean=false; } } } } echo $clean ? "clean" : "leaked";')
         check(result['exit'] == 0 and result['stdout'] == 'clean', 'bulk SNMP secrets stay out of database diagnostics')
     finally:
         for table in nontransactional:

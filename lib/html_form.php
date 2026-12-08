@@ -229,12 +229,18 @@ function draw_edit_control($field_name, &$field_array)
 
             break;
         case 'textbox_password':
-            $secret_value   = $field_array['value'];
-            $secret_default = ((isset($field_array['default'])) ? $field_array['default'] : '');
+            $secret_value       = $field_array['value'];
+            $secret_default     = ((isset($field_array['default'])) ? $field_array['default'] : '');
+            $secret_placeholder = '********';
 
             /* A field whose save path keeps the stored secret when left blank
              * never sends that secret, or a rejected submission of it, back to the browser. */
             if (!empty($field_array['keep_stored'])) {
+                /* The mask only tells the operator a value is kept, so show it only when one is stored. */
+                if ($secret_value === '' || $secret_value === null) {
+                    $secret_placeholder = '';
+                }
+
                 $secret_value   = '';
                 $secret_default = '';
                 unset($_SESSION['sess_field_values'][$field_name], $_SESSION['sess_field_values'][$field_name . '_confirm']);
@@ -248,7 +254,7 @@ function draw_edit_control($field_name, &$field_array)
                 ((isset($field_array['size'])) ? $field_array['size'] : '40'),
                 'password',
                 ((isset($field_array['form_id'])) ? $field_array['form_id'] : ''),
-                '********'
+                $secret_placeholder
             );
 
             print '<br>';
@@ -261,7 +267,7 @@ function draw_edit_control($field_name, &$field_array)
                 ((isset($field_array['size'])) ? $field_array['size'] : '40'),
                 'password',
                 ((isset($field_array['form_id'])) ? $field_array['form_id'] : ''),
-                '********'
+                $secret_placeholder
             );
 
             break;

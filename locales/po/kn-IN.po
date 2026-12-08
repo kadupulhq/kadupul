@@ -14543,6 +14543,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "ಈ ಪ್ಲಗಿನ್ ಬಳಸಲು, ನೀವು ಮೊದಲು ಪ್ಲಗಿನ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ <b><i class=\"deviceUp\">genkey.php</i></b> ಸ್ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಚಲಾಯಿಸಬೇಕು.  ಅದು ಪೂರ್ಣಗೊಂಡ ನಂತರ, ನಿಮ್ಮ ಪ್ಯಾಕೇಜ್‌ಗಳಿಗೆ ಸಹಿ ಮಾಡಲು ಬಳಸುವ ಸಾರ್ವಜನಿಕ ಮತ್ತು ಖಾಸಗಿ ಕೀ ನಿಮ್ಮಲ್ಲಿರುತ್ತದೆ."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "ತಾತ್ಕಾಲಿಕ ಪ್ಯಾಕೇಜ್ ಫೈಲ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
 
@@ -15474,6 +15478,18 @@ msgstr "ಫೈಲ್ ಅನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸ
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "ಲಭ್ಯವಿರುವ ಟೆಂಪ್ಲೇಟ್‌ಗಳು [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

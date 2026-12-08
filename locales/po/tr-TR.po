@@ -15148,6 +15148,10 @@ msgid "The package download or validation failed"
 msgstr "Paket indirme veya doğrulama başarısız oldu"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Geçici paket dosyası oluşturulamıyor."
 
@@ -16301,6 +16305,18 @@ msgstr "Daha fazla bilgi için cacti.log dosyasına bakın ve uygun sözdizimi a
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Bir dışa aktarma hatası nedeniyle bazı CDEF Öğeleri içe aktarılmayacaktır! Güncellenmiş bir dışa aktarma için Şablon sağlayıcısıyla iletişime geçin."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

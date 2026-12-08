@@ -52,9 +52,16 @@ function form_save() {
 			$xml_data = file_get_contents($uploaded);
 
 			if ($xml_data === false) {
+				raise_message('import_fail', __('The uploaded template file could not be read.'), MESSAGE_LEVEL_ERROR);
 				header('Location: templates_import.php'); exit;
 			}
 		} else {
+			if (cacti_upload_failed('import_file')) {
+				raise_message('import_fail', __('The template file was not uploaded completely. Select the file and try again.'), MESSAGE_LEVEL_ERROR);
+			} else {
+				raise_message('import_fail', __('Select a template file to import.'), MESSAGE_LEVEL_ERROR);
+			}
+
 			header('Location: templates_import.php'); exit;
 		}
 

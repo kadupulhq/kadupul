@@ -14543,6 +14543,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Per utilitzar aquest connector, primer heu d'executar l'script <b><i class=\"deviceUp\">genkey.php</i></b> al directori del connector.  Quan acabi, tindreu una clau pública i una de privada que s'utilitzen per signar els paquets."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "No s'ha pogut crear el fitxer de paquet temporal."
 
@@ -15474,6 +15478,18 @@ msgstr "Desa el fitxer localment"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Plantilles disponibles [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

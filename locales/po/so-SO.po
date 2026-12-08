@@ -15147,6 +15147,10 @@ msgid "The package download or validation failed"
 msgstr "Soo dejinta ama xaqiijinta xirmada way fashilantay"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Lama samayn karo faylka xirmada ku meel gaarka ah."
 
@@ -16300,6 +16304,18 @@ msgstr "Eeg cacti.log si aad u hesho macluumaad dheeraad ah, oo dib u eeg faylka
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "Qaybaha CDEF qaar lama soo dejin doono khalad dhoofin awgiis! La xiriir bixiyaha Qaab-dhismeedka si aad u hesho dhoofin la cusbooneysiiyey."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

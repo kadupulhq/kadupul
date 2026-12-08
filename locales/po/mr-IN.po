@@ -15147,6 +15147,10 @@ msgid "The package download or validation failed"
 msgstr "पॅकेज डाउनलोड किंवा पडताळणी अयशस्वी"
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "तात्पुरती पॅकेज फाइल तयार करता आली नाही."
 
@@ -16300,6 +16304,18 @@ msgstr "अधिक माहितीसाठी cacti.log पहा आण�
 #: templates_import.php
 msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
 msgstr "एक्सपोर्ट त्रुटीमुळे काही CDEF आयटम आयात होणार नाहीत! अद्यतनित एक्सपोर्टसाठी टेम्पलेट प्रदात्याशी संपर्क साधा."
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

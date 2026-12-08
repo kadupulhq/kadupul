@@ -66,7 +66,7 @@ function get_public_key()
     $GLOBALS['events'][] = 'session:' . $_SESSION['sess_import_package'];
     exit;
 }
-$_SESSION = array();
+$_SESSION = (($_GET['stale'] ?? '') === '1') ? array('sess_import_package' => 'stale-package') : array();
 if (($_GET['page'] ?? '') === 'package') {
     require $root . '/package_import.php';
 } else {
@@ -102,7 +102,7 @@ function import_upload_server(string $root, string $directory, bool $coverage): 
     $environment = getenv();
     $environment['IMPORT_UPLOAD_ROOT'] = $root;
     $command = array(PHP_BINARY, '-d', 'pcov.directory=' . $root, '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'error_reporting=24575',
-        '-d', 'display_errors=0', '-d', 'log_errors=1', '-d', 'error_log=' . $directory . '/errors.log', '-d', 'upload_tmp_dir=' . $directory . '/uploads',
+        '-d', 'display_errors=0', '-d', 'log_errors=1', '-d', 'error_log=' . $directory . '/errors.log', '-d', 'upload_tmp_dir=' . $directory . '/uploads', '-d', 'upload_max_filesize=1K',
         '-d', 'auto_prepend_file=' . $directory . '/prepend.php', '-S', $address, '-t', $directory);
     $server = proc_open($command, array(0 => array('pipe', 'r'), 1 => array('file', $directory . '/server.log', 'a'), 2 => array('file', $directory . '/server.log', 'a')), $pipes, $directory, $environment);
     expect($server)->toBeResource();
@@ -155,8 +155,8 @@ test('the shipped import pages read a complete upload and refuse one that is mis
         $save = array('action' => 'save', 'save_component_import' => '1', 'trust_signer' => 'on');
 
         expect(import_upload_post($address, 'page=templates', $save, '<cacti></cacti>'))->toBe(array('import:<cacti></cacti>'))
-            ->and(import_upload_post($address, 'page=templates', $save, null))->toBe(array('Location: templates_import.php'))
-            ->and(import_upload_post($address, 'page=templates&vanish=1', $save, '<cacti></cacti>'))->toBe(array('Location: templates_import.php'))
+            ->and(import_upload_post($address, 'page=templates', $save, null))->toBe(array('message', 'Location: templates_import.php'))
+            ->and(import_upload_post($address, 'page=templates&vanish=1', $save, '<cacti></cacti>'))->toBe(array('message', 'Location: templates_import.php'))
             ->and(import_upload_post($address, 'page=package', $save, '<package></package>'))->toBe(array('session:<package></package>'))
             ->and(import_upload_post($address, 'page=package', $save, null))->toBe(array('Location: package_import.php'));
 
@@ -179,6 +179,34 @@ test('the shipped import pages read a complete upload and refuse one that is mis
                 $coverage->merge(unserialize(file_get_contents($report)));
             }
         }
+    } finally {
+        if (is_resource($server)) {
+            proc_terminate($server);
+            proc_close($server);
+        }
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($iterator as $file) {
+            $file->isDir() && !$file->isLink() ? rmdir($file->getPathname()) : unlink($file->getPathname());
+        }
+        rmdir($directory);
+    }
+});
+
+test('a failed upload stops the import pages with an error instead of using an earlier package', function () {
+    $root = dirname(__DIR__, 3);
+    $directory = realpath(sys_get_temp_dir()) . '/import-upload-failed-' . bin2hex(random_bytes(8));
+    mkdir($directory, 0700);
+    $server = null;
+    try {
+        [$server, $address] = import_upload_server($root, $directory, false);
+        $save = array('action' => 'save', 'save_component_import' => '1', 'trust_signer' => 'on');
+        /* larger than upload_max_filesize, so PHP reports the upload as failed */
+        $oversized = '<package>' . str_repeat('x', 4096) . '</package>';
+
+        expect(import_upload_post($address, 'page=package&stale=1', $save, $oversized))->toBe(array('message', 'Location: package_import.php'))
+            ->and(import_upload_post($address, 'page=templates', $save, $oversized))->toBe(array('message', 'Location: templates_import.php'))
+            /* no file chosen at all: the confirmation step keeps using the package held in the session */
+            ->and(import_upload_post($address, 'page=package&stale=1', $save, null))->toBe(array('session:stale-package'));
     } finally {
         if (is_resource($server)) {
             proc_terminate($server);

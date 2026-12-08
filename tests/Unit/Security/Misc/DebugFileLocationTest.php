@@ -28,12 +28,23 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    foreach (glob($this->root . '/{log/*,*}', GLOB_BRACE) ?: array() as $path) {
+    unset($GLOBALS['config']);
+    // Plain globs: GLOB_BRACE is not available on every libc (musl).
+    foreach (array($this->root . '/log', $this->root . '/custom') as $directory) {
+        foreach (array_merge(glob($directory . '/*') ?: array(), glob($directory . '/.*') ?: array()) as $path) {
+            if (is_link($path) || is_file($path)) {
+                unlink($path);
+            }
+        }
+        if (is_dir($directory)) {
+            rmdir($directory);
+        }
+    }
+    foreach (glob($this->root . '/*') ?: array() as $path) {
         if (is_link($path) || is_file($path)) {
             unlink($path);
         }
     }
-    rmdir($this->root . '/log');
     rmdir($this->root);
 });
 
@@ -52,4 +63,56 @@ test('a link at the debug file name is not followed', function () {
     cacti_debug_file_append('cacti-option.log', 'appended', $this->root . '/log');
 
     expect(file_get_contents($this->root . '/target'))->toBe('unchanged');
+});
+
+test('the configured log file directory is used when no directory is given', function () {
+    mkdir($this->root . '/custom', 0700);
+    $GLOBALS['config'] = array('base_path' => $this->root, 'config_options_array' => array('path_cactilog' => $this->root . '/custom/cacti.log'));
+
+    cacti_debug_file_append('cacti-sql.log', "configured\n");
+
+    expect(file_get_contents($this->root . '/custom/cacti-sql.log'))->toBe("configured\n")
+        ->and(file_exists($this->root . '/log/cacti-sql.log'))->toBeFalse();
+});
+
+test('the log path the request already resolved wins over the stored setting', function () {
+    mkdir($this->root . '/custom', 0700);
+    $GLOBALS['config'] = array('base_path' => $this->root, 'log_path' => $this->root . '/custom/cacti.log',
+        'config_options_array' => array('path_cactilog' => $this->root . '/missing/cacti.log'));
+
+    cacti_debug_file_append('cacti-sql.log', "resolved\n");
+
+    expect(file_get_contents($this->root . '/custom/cacti-sql.log'))->toBe("resolved\n");
+});
+
+test('the installation log directory is used when no log file is configured or its directory is missing', function () {
+    $GLOBALS['config'] = array('base_path' => $this->root, 'config_options_array' => array('path_cactilog' => $this->root . '/missing/cacti.log'));
+    cacti_debug_file_append('cacti-sql.log', "one\n");
+    $GLOBALS['config'] = array('base_path' => $this->root);
+    cacti_debug_file_append('cacti-sql.log', "two\n");
+
+    expect(file_get_contents($this->root . '/log/cacti-sql.log'))->toBe("one\ntwo\n");
+});
+
+test('a link at the debug file name in the configured directory is not followed', function () {
+    mkdir($this->root . '/custom', 0700);
+    file_put_contents($this->root . '/target', 'unchanged');
+    symlink($this->root . '/target', $this->root . '/custom/cacti-sql.log');
+    $GLOBALS['config'] = array('base_path' => $this->root, 'log_path' => $this->root . '/custom/cacti.log');
+
+    cacti_debug_file_append('cacti-sql.log', 'appended');
+
+    expect(file_get_contents($this->root . '/target'))->toBe('unchanged');
+});
+
+test('the end-to-end leak checks read the debug file where it is written', function () {
+    $root = dirname(__DIR__, 3) . '/Symfony/';
+    foreach (array('device_creation_review_scenarios.py', 'device_bulk_snmp_scenarios.py') as $file) {
+        $source = file_get_contents($root . $file);
+        expect($source)->not->toContain('sys_get_temp_dir')
+            ->and($source)->toContain('dirname(cacti_log_file())');
+    }
+    // The creation scenario turns SQL debugging on, so a missing file there is a failure.
+    expect(file_get_contents($root . 'device_creation_review_scenarios.py'))->toContain('echo "absent"')
+        ->and(file_get_contents($root . 'device_creation_review_scenarios.py'))->toContain("result['stdout'] == 'clean'");
 });

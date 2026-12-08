@@ -14563,6 +14563,10 @@ msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceU
 msgstr "Pentru a folosi acest plugin, trebuie mai întâi să rulați scriptul <b><i class=\"deviceUp\">genkey.php</i></b> din directorul pluginului.  După ce aceasta este finalizată, veți avea o cheie publică și una privată folosite pentru semnarea pachetelor."
 
 #: package_import.php
+msgid "The package file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: package_import.php
 msgid "Unable to create temporary package file."
 msgstr "Nu s-a putut crea fișierul temporar al pachetului."
 
@@ -15503,6 +15507,18 @@ msgstr "Salvare locală a fișierului"
 #, php-format
 msgid "Available Templates [%s]"
 msgstr "Șabloane disponibile [%s]"
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "Select a template file to import."
+msgstr ""
 
 #: templates_import.php
 msgid "The Template Import Succeeded."

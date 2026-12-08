@@ -17,17 +17,33 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
+/* In CI a missing prerequisite is a failed check, not a skipped one. */
+function debug_file_prerequisite_missing(string $reason): void
+{
+    if (getenv('CI') !== false && getenv('CI') !== '' && getenv('CI') !== 'false') {
+        test()->fail('CI requires this test to run: ' . $reason);
+    }
+    test()->markTestSkipped($reason);
+}
+
+/* A log left by an interrupted run belongs to this test: remove it so the next run is not skipped forever. */
+function debug_file_remove_leftover(string $log): void
+{
+    if (is_link($log) || is_file($log)) {
+        unlink($log);
+    }
+    expect(file_exists($log) || is_link($log))->toBeFalse('Could not remove the leftover debug log ' . $log);
+}
+
 test('the debug options append to the log directory from the shipped database and settings code', function () {
     $dsn = getenv('KADUPUL_TEST_MYSQL_DSN');
     if (!is_string($dsn) || !str_starts_with($dsn, 'mysql:')) {
-        $this->markTestSkipped('Disposable MySQL required.');
+        debug_file_prerequisite_missing('Disposable MySQL required (set KADUPUL_TEST_MYSQL_DSN).');
     }
     $root = dirname(__DIR__, 4);
     $logs = array($root . '/log/cacti-option.log', $root . '/log/cacti-sql.log');
     foreach ($logs as $log) {
-        if (file_exists($log) || is_link($log)) {
-            $this->markTestSkipped('A developer debug log already exists in the log directory.');
-        }
+        debug_file_remove_leftover($log);
     }
 
     $parts = array();
@@ -125,9 +141,7 @@ PHP;
 test('the debug option logs a missing MySQL driver to the log directory', function () {
     $root = dirname(__DIR__, 4);
     $log = $root . '/log/cacti-option.log';
-    if (file_exists($log) || is_link($log)) {
-        $this->markTestSkipped('A developer debug log already exists in the log directory.');
-    }
+    debug_file_remove_leftover($log);
 
     /* Without php.ini, a PHP that loads pdo_mysql as a shared extension has no
      * MySQL driver. Every other shared extension this run has loaded, such as
@@ -148,7 +162,7 @@ test('the debug option logs a missing MySQL driver to the log directory', functi
     fclose($pipes[2]);
     proc_close($probe);
     if ($driver !== 'missing') {
-        $this->markTestSkipped('This PHP has the MySQL driver built in.');
+        debug_file_prerequisite_missing('This PHP has the MySQL driver built in, so the missing-driver path cannot run.');
     }
 
     $program = <<<'PHP'
@@ -181,5 +195,38 @@ PHP;
         if (is_file($log) && !is_link($log)) {
             unlink($log);
         }
+    }
+});
+
+test('a missing prerequisite fails in CI and skips elsewhere', function () {
+    $previous = getenv('CI');
+    try {
+        putenv('CI=true');
+        expect(fn() => debug_file_prerequisite_missing('example'))->toThrow(\PHPUnit\Framework\AssertionFailedError::class, 'CI requires this test to run: example');
+        putenv('CI');
+        expect(fn() => debug_file_prerequisite_missing('example'))->toThrow(\PHPUnit\Framework\SkippedWithMessageException::class);
+    } finally {
+        $previous === false ? putenv('CI') : putenv('CI=' . $previous);
+    }
+});
+
+test('a leftover debug log is removed, including a dangling link', function () {
+    $directory = realpath(sys_get_temp_dir()) . '/debug-leftover-' . bin2hex(random_bytes(8));
+    mkdir($directory, 0700);
+    try {
+        file_put_contents($directory . '/a.log', 'old');
+        symlink($directory . '/gone', $directory . '/b.log');
+        debug_file_remove_leftover($directory . '/a.log');
+        debug_file_remove_leftover($directory . '/b.log');
+        debug_file_remove_leftover($directory . '/absent.log');
+
+        expect(glob($directory . '/*'))->toBe(array())->and(file_exists($directory . '/b.log') || is_link($directory . '/b.log'))->toBeFalse();
+    } finally {
+        foreach (array('a.log', 'b.log') as $name) {
+            if (is_link($directory . '/' . $name) || is_file($directory . '/' . $name)) {
+                unlink($directory . '/' . $name);
+            }
+        }
+        rmdir($directory);
     }
 });
