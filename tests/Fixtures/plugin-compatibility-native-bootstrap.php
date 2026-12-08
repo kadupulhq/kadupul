@@ -8,7 +8,11 @@ $config = array('base_path' => getenv('PLUGIN_COMPAT_DIRECTORY'), 'library_path'
 define('CACTI_VERSION', '1.3.0');
 define('MESSAGE_LEVEL_ERROR', 2);
 $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-$db->exec('CREATE TABLE plugin_config(id INTEGER PRIMARY KEY, directory TEXT, status INTEGER DEFAULT 0, name TEXT, author TEXT, webpage TEXT, version TEXT, requires TEXT)');
+$db->exec('CREATE TABLE plugin_config(id INTEGER PRIMARY KEY, directory TEXT, status INTEGER DEFAULT 0, name TEXT, author TEXT, webpage TEXT, version TEXT)');
+// Rendering an active plugin reads the column that lists what it requires.
+if (($scenario['mode'] ?? '') === 'render') {
+    $db->exec('ALTER TABLE plugin_config ADD COLUMN requires TEXT');
+}
 $writes = array();
 $messages = array();
 $plugins_integrated = array();
