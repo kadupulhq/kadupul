@@ -80,9 +80,7 @@ final readonly class DiscoveredDeviceResultsController
         ];
         return new StreamedResponse(static function () use ($rows, $labels): void {
             $out = fopen('php://output', 'wb');
-            if ($out === false) {
-                return;
-            }
+            is_resource($out) || throw new \RuntimeException('The export stream could not be opened.');
             fputcsv($out, self::COLUMNS, ',', '"', '');
             for (; $rows->valid(); $rows->next()) {
                 fputcsv($out, self::row($rows->current(), $labels), ',', '"', '');

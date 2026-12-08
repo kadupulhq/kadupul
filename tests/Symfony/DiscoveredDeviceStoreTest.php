@@ -84,13 +84,27 @@ final class DiscoveredDeviceStoreTest extends TestCase
         self::assertSame(['automation.discovered_device.delete', 'allowed', 'succeeded'], [$this->audit[0]->action, $this->audit[0]->decision, $this->audit[0]->outcome]);
     }
 
+    public function testADeleteThatTheDatabaseDoesNotConfirmIsRolledBack(): void
+    {
+        $revisions = array_map(static fn($device): string => $device->revision, $this->store->findDevices([7]));
+        // A trigger that swallows the delete leaves the row in place, as a lost write would.
+        $this->database->executeStatement('CREATE TRIGGER keep_row BEFORE DELETE ON automation_devices BEGIN SELECT RAISE(IGNORE); END');
+        try {
+            $this->store->deleteDevices(42, [7], $revisions);
+            self::fail('An unconfirmed delete was reported as done.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Discovered Device deletion was not confirmed.', $error->getMessage());
+        }
+        self::assertSame(3, (int) $this->database->fetchOne('SELECT COUNT(*) FROM automation_devices'));
+    }
+
     public function testDeleteRefusesAChangedMissingOrRevokedSelectionWithoutWriting(): void
     {
         $revisions = array_map(static fn($device): string => $device->revision, $this->store->findDevices([7, 9]));
         $this->database->executeStatement("UPDATE automation_devices SET up = 0 WHERE id = 7");
         foreach ([
             'changed' => [[7, 9], $revisions, \InvalidArgumentException::class],
-            'missing' => [[7, 12], [7 => $revisions[7], 12 => $revisions[9]], \InvalidArgumentException::class],
+            'missing' => [[9, 12], [9 => $revisions[9], 12 => $revisions[9]], \InvalidArgumentException::class],
         ] as $case => [$ids, $selection, $class]) {
             try {
                 $this->store->deleteDevices(42, $ids, $selection);

@@ -41,6 +41,9 @@ final class DiscoveredDeviceRoutesTest extends TestCase
     private bool $denied = false;
     private bool $readFails = false;
     private bool $suggestFails = false;
+    private bool $suggestDenied = false;
+    private bool $accessFails = false;
+    private ?string $purgeFails = null;
     private int $reads = 0;
     /** @var array<int, DiscoveredDevice> */
     private array $devices;
@@ -61,7 +64,11 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         $console->method('consoleActor')->willReturnCallback(fn(): ?Actor => $this->actor);
         $container->set(ConsoleAccess::class, $console);
         $access = $this->createMock(AutomationTemplateAccess::class);
-        $access->method('authorize')->willReturnCallback(fn(): Actor => $this->denied ? throw new AutomationTemplateAccessDenied(false) : $this->actor);
+        $access->method('authorize')->willReturnCallback(fn(): Actor => match (true) {
+            $this->accessFails => throw new \RuntimeException('database unavailable'),
+            $this->denied => throw new AutomationTemplateAccessDenied(false),
+            default => $this->actor,
+        });
         $container->set(AutomationTemplateAccess::class, $access);
         $this->devices = [7 => new DiscoveredDevice(7, 3, 'edge <b>', '10.0.0.7', self::REVISION), 8 => new DiscoveredDevice(8, 3, '', '10.0.0.8', self::REVISION)];
 
@@ -82,9 +89,18 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         });
         $store->method('networks')->willReturnCallback(function (): array {
             $this->reads++;
+            if ($this->readFails) {
+                throw new \RuntimeException('database unavailable');
+            }
             return [4 => 'Core', 3 => 'Edge <i>'];
         });
         $store->method('purge')->willReturnCallback(function (int $actor, ?int $network): void {
+            if ($this->purgeFails === 'denied') {
+                throw new AutomationTemplateAccessDenied(false);
+            }
+            if ($this->purgeFails === 'failed') {
+                throw new \RuntimeException('purge not confirmed');
+            }
             $this->calls[] = ['purge', [$actor, $network]];
         });
         $store->method('export')->willReturnCallback(function (string $filter): iterable {
@@ -99,6 +115,9 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         $adder = $this->createMock(DiscoveredDeviceAdder::class);
         $adder->method('suggest')->willReturnCallback(function (array $ids): array {
             $this->calls[] = ['suggest', [$ids]];
+            if ($this->suggestDenied) {
+                throw new AutomationTemplateAccessDenied(false);
+            }
             if ($this->suggestFails) {
                 throw new \RuntimeException('a stored Device Rule pattern does not compile');
             }
@@ -176,6 +195,36 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         self::assertStringContainsString('Click Continue to add the following Discovered Devices.', $page);
         self::assertStringNotContainsString('<option value="5" selected="selected">', $page);
         self::assertSame([['suggest', [[7]]]], $this->calls);
+    }
+
+    public function testARevokedRealmDuringTheSuggestionStopsTheAddForm(): void
+    {
+        $this->suggestDenied = true;
+        // Not 200: the form is not offered with an empty suggestion, as it is for a failed lookup.
+        self::assertSame(502, $this->get(self::ACTION . 'add?ids[]=7')->getStatusCode());
+    }
+
+    public function testAFailedAccessLookupIsTemporaryOnEveryEntryPoint(): void
+    {
+        $this->accessFails = true;
+        foreach ([self::ACTION . 'add?ids[]=7', self::ACTION . 'delete?ids[]=7', self::EXPORT, self::PURGE, '/automation/discovered-devices/legacy'] as $path) {
+            self::assertSame(502, $this->get($path)->getStatusCode(), $path);
+        }
+        self::assertSame([], $this->calls);
+    }
+
+    public function testAnUnreadableNetworkListAndAnUnconfirmedPurgeAreTemporary(): void
+    {
+        $this->readFails = true;
+        self::assertSame(502, $this->get(self::PURGE)->getStatusCode());
+        $this->readFails = false;
+        $this->purgeFails = 'failed';
+        $uncertain = $this->submit(self::PURGE, ['network' => '3', '_token' => 'csrf-token'], 'automation_discovered_device_purge');
+        self::assertSame(502, $uncertain->getStatusCode());
+        self::assertStringContainsString('Purge outcome is uncertain. Check the Discovered Device list before retrying.', (string) $uncertain->getContent());
+        $this->purgeFails = 'denied';
+        self::assertSame(403, $this->submit(self::PURGE, ['network' => '3', '_token' => 'csrf-token'], 'automation_discovered_device_purge')->getStatusCode());
+        self::assertSame([], $this->calls);
     }
 
     public function testAddAndDeleteWriteOnlyFromAPostWithTheTokenSelectionAndRevisions(): void
@@ -347,6 +396,37 @@ final class DiscoveredDeviceRoutesTest extends TestCase
         $adder = new LegacyDiscoveredDeviceAdder($this->createMock(DatabaseConnection::class), $audit, $access, '/nonexistent');
         $this->expectException(AutomationTemplateAccessDenied::class);
         $adder->add(42, [7], 1, 5, 3);
+    }
+
+    public function testTheAdderRefusesAnActorWhoseSessionChangedAndASuggestionWithoutIntegers(): void
+    {
+        $access = $this->createMock(AutomationTemplateAccess::class);
+        $access->method('authorize')->willReturn(new Actor(7, 'someone else'));
+        $audit = $this->createMock(AuditTrail::class);
+        $adder = new LegacyDiscoveredDeviceAdder($this->createMock(DatabaseConnection::class), $audit, $access, '/nonexistent');
+        try {
+            $adder->add(42, [7], 1, 5, 3);
+            self::fail('A different account was allowed to add.');
+        } catch (AutomationTemplateAccessDenied) {
+        }
+
+        $directory = sys_get_temp_dir() . '/kadupul-device-suggest-' . bin2hex(random_bytes(6));
+        self::assertTrue(mkdir($directory . '/bin', 0700, true));
+        $settings = new \PDO('sqlite::memory:');
+        $settings->exec('CREATE TABLE settings (name TEXT PRIMARY KEY, value TEXT)');
+        $settings->exec("INSERT INTO settings VALUES ('path_php_binary', " . $settings->quote(PHP_BINARY) . ')');
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($settings);
+        $worker = $directory . '/bin/legacy-discovered-device-add.php';
+        try {
+            file_put_contents($worker, '<?php echo ' . var_export(LegacyDiscoveredDeviceAdder::MARKER . "={\"status\":\"ok\",\"host_template\":\"5\",\"availability_method\":3}\n", true) . ';');
+            $this->expectException(\RuntimeException::class);
+            (new LegacyDiscoveredDeviceAdder($database, $audit, $access, $directory))->suggest([7]);
+        } finally {
+            @unlink($worker);
+            @rmdir($directory . '/bin');
+            @rmdir($directory);
+        }
     }
 
     public function testTheAdderAuditsEveryConfirmedOrFailedAdd(): void
