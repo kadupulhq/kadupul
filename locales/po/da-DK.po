@@ -18218,3 +18218,11 @@ msgstr "eksempel -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "eksempel 38.889488"
+
+#: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
