@@ -448,12 +448,19 @@ final class AggregateTemplateEditorRoutesTest extends TestCase
                 self::assertStringContainsString($text, $page, $path . ' ' . $text);
             }
         }
-        $this->failure = new AggregateTemplateConflict();
-        $refused = $this->kernel->handle(Request::create('/templates/aggregates/3/edit', 'POST', [self::FORM => AggregateTemplateSnapshot::posted(self::REVISION) + ['_token' => 'csrf-token']], ['Cacti' => 'fixture'], server: ['HTTP_ORIGIN' => 'http://localhost']));
-        self::assertStringContainsString('Le modèle d’agrégat a changé depuis l’ouverture de cette page.', (string) $refused->getContent());
-        $this->failure = new AggregateTemplateRejected('Enter a whole number from %min% to %max%.', ['%min%' => '1', '%max%' => '5'], 'height');
-        $range = $this->kernel->handle(Request::create('/templates/aggregates/3/edit', 'POST', [self::FORM => AggregateTemplateSnapshot::posted(self::REVISION) + ['_token' => 'csrf-token']], ['Cacti' => 'fixture'], server: ['HTTP_ORIGIN' => 'http://localhost']));
-        self::assertStringContainsString('Saisissez un nombre entier de 1 à 5.', (string) $range->getContent());
+        $refusals = [
+            [new AggregateTemplateConflict(), 409, 'Le modèle d’agrégat a changé depuis l’ouverture de cette page.'],
+            [new AggregateTemplateRejected('Enter a whole number from %min% to %max%.', ['%min%' => '1', '%max%' => '5'], 'height'), 422, 'Saisissez un nombre entier de 1 à 5.'],
+            [new AggregateTemplateRejected('Invalid command.', [], 'items'), 422, 'Commande non valide.'],
+            [new AggregateTemplateRegenerationFailed(), 502, 'Les graphiques agrégés n’ont pas pu être régénérés à partir du modèle ; rien n’a donc été enregistré. Réessayez.'],
+            [new \RuntimeException(), 502, 'Le résultat de l’enregistrement est incertain. Rechargez la page avant de réessayer.'],
+        ];
+        foreach ($refusals as [$failure, $status, $message]) {
+            $this->failure = $failure;
+            $refused = $this->kernel->handle(Request::create('/templates/aggregates/3/edit', 'POST', [self::FORM => AggregateTemplateSnapshot::posted(self::REVISION) + ['_token' => 'csrf-token']], ['Cacti' => 'fixture'], server: ['HTTP_ORIGIN' => 'http://localhost']));
+            self::assertSame($status, $refused->getStatusCode(), $message);
+            self::assertStringContainsString($message, (string) $refused->getContent());
+        }
     }
 
     public function testASaveCostsTwoWorkerCalls(): void
