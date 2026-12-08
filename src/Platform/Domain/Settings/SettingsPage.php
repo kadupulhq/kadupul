@@ -89,11 +89,4 @@ final readonly class SettingsPage
     {
         return !in_array($tab, self::SYSTEM_TABS, true);
     }
-
-    /** The fields of this tab the browser submits, by request name. */
-    public function hasField(string $name): bool
-    {
-        return array_any($this->fields, static fn(SettingsField $field): bool => $field->name === $name
-            || array_any($field->items, static fn(array $item): bool => $item['name'] === $name));
-    }
 }

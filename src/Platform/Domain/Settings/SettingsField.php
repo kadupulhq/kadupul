@@ -176,12 +176,6 @@ final readonly class SettingsField
         };
     }
 
-    /** Whether the browser may change this field; fixed rows only post back what they were given. */
-    public function editable(): bool
-    {
-        return !in_array($this->kind(), ['section', 'fixed', 'hidden'], true) && !$this->locked;
-    }
-
     /**
      * @param array<mixed> $values
      * @return list<string>

@@ -7,11 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
-
+// Nothing runs before bin/legacy-console-handoff.php, which answers a
+// non-CLI request with 404 before it reads input or loads Cacti.
 // Reads and saves one Configuration > Settings tab. The worker presents
 // settings.php (realm 15) to include/auth.php, so $settings and $tabs hold every
 // config_settings plugin addition and labels use the session's language. Only
