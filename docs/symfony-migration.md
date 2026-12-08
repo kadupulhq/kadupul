@@ -3432,6 +3432,13 @@ aggregate graph created from a template by a concurrent request after the check
 can commit after the delete, leaving a graph that names a deleted template; the
 legacy page had the same gap and the table has no foreign key.
 
+Both write paths exist until the shim slice: the old list and its Delete form in
+`aggregate_templates.php` stay reachable (the console menu still opens that
+script), and they delete without a revision check or locks, as before. The next
+slices make `aggregate_templates.php` a `LegacyPageForwarder` shim, after which
+only the Symfony routes write. A form posted to the old URL during that deploy
+gets 409.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,

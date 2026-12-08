@@ -207,12 +207,17 @@ final class AggregateTemplateActionRoutesTest extends TestCase
         self::assertSame('30', $response->headers->get('Retry-After'));
         self::assertStringNotContainsString('secret', (string) $response->getContent());
         self::assertSame(503, $this->post([3], ['selection' => '[3]', 'revisions' => '{}'])->getStatusCode());
+        // The confirmation read runs before the write, so the same refusals answer a POST, and nothing is written.
+        $post = ['selection' => '[3]', 'revisions' => '{}'];
         $this->readFailure = new AggregateTemplateAccessDenied(false);
         self::assertSame(403, $this->get([3])->getStatusCode());
+        self::assertSame(403, $this->post([3], $post)->getStatusCode());
         $this->readFailure = new \InvalidArgumentException('Invalid command.');
         self::assertSame(400, $this->get([3])->getStatusCode());
+        self::assertSame(400, $this->post([3], $post)->getStatusCode());
         $this->readFailure = null;
         self::assertSame(404, $this->get([404])->getStatusCode());
+        self::assertSame(404, $this->post([404], ['selection' => '[404]', 'revisions' => '{}'])->getStatusCode());
         $this->accessFailure = new \RuntimeException('database down');
         self::assertSame(503, $this->get([3])->getStatusCode());
         $this->accessFailure = null;

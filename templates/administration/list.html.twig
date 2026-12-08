@@ -22,7 +22,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
 <h1>{{ screen.title|trans }}</h1>
-{% if not native or native.create is not defined %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
+{% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% elseif native.create is not defined %}<p>{{ 'Changes use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}

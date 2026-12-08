@@ -28,7 +28,11 @@ final class AggregateTemplateEditorAccessTest extends TestCase
         self::assertDenied($access, false);
         $db->exec('INSERT INTO user_auth_realm VALUES (9,8),(9,13)');
         self::assertDenied($access, false);
+        // The realm of the page without the console realm is not enough either.
+        $db->exec('DELETE FROM user_auth_realm WHERE realm_id = 8');
         $db->exec('INSERT INTO user_auth_realm VALUES (9,5)');
+        self::assertDenied($access, false);
+        $db->exec('INSERT INTO user_auth_realm VALUES (9,8)');
         self::assertSame(9, $access->authorize()->id);
         $db->exec('DELETE FROM user_auth_realm WHERE realm_id = 5');
         $db->exec("INSERT INTO user_auth_group VALUES (3,'on'); INSERT INTO user_auth_group_realm VALUES (3,5); INSERT INTO user_auth_group_members VALUES (3,9)");

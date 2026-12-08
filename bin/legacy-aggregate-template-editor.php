@@ -50,7 +50,8 @@ function aggregateTemplateWorkerRows(PDO $db, array $ids, bool $lock): array
     foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
         $rows[(int) $row['id']] = ['row' => $row, 'graphs' => 0];
     }
-    $count = $db->prepare("SELECT aggregate_template_id, COUNT(*) FROM aggregate_graphs WHERE aggregate_template_id IN ($in) GROUP BY aggregate_template_id");
+    // A write counts the graphs under a shared lock, so the count the revision covers is the set the delete detaches.
+    $count = $db->prepare("SELECT aggregate_template_id, COUNT(*) FROM aggregate_graphs WHERE aggregate_template_id IN ($in) GROUP BY aggregate_template_id" . ($lock ? ' LOCK IN SHARE MODE' : ''));
     $count->execute($ids);
     foreach ($count->fetchAll(PDO::FETCH_KEY_PAIR) as $id => $graphs) {
         if (isset($rows[(int) $id])) {

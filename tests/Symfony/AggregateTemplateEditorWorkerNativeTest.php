@@ -86,6 +86,8 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
             INSERT INTO user_auth_realm (user_id, realm_id) VALUES (9, 8), (9, 5);
             INSERT INTO user_auth (id, username, password, realm, full_name, enabled) VALUES (10, 'queries', '', 0, 'Queries', 'on');
             INSERT INTO user_auth_realm (user_id, realm_id) VALUES (10, 8), (10, 13);
+            INSERT INTO user_auth (id, username, password, realm, full_name, enabled) VALUES (11, 'page_only', '', 0, 'Page only', 'on');
+            INSERT INTO user_auth_realm (user_id, realm_id) VALUES (11, 5);
             INSERT INTO graph_templates (id, hash, name) VALUES (1, '11111111111111111111111111111111', 'Traffic');
             INSERT INTO aggregate_graph_templates (id, name, graph_template_id, gprint_prefix, gprint_format, graph_type, total, total_type, total_prefix, order_type, user_id) VALUES
                 (1, 'Alpha <b>', 1, '', '', 0, 0, 0, '', 0, 9), (2, 'Beta', 1, 'pfx', 'on', 1, 2, 1, 'Total', 1, 9), (3, 'Gamma', 1, '', '', 0, 0, 0, '', 0, 9), (4, 'Delta', 1, '', '', 0, 0, 0, '', 0, 9);
@@ -116,7 +118,9 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
             self::assertSame([1, 'invalid'], [$status, $answer['status']], json_encode($ids));
         }
         self::assertSame([1, 'not_found'], [$this->worker(9, 'select', ['ids' => [1, 99]])[0], $this->worker(9, 'select', ['ids' => [1, 99]])[1]['status']]);
+        // Neither the wrong page realm nor the page realm without the console realm is a grant.
         self::assertSame('denied', $this->worker(10, 'select', ['ids' => [1]])[1]['status']);
+        self::assertSame('denied', $this->worker(11, 'select', ['ids' => [1]])[1]['status']);
     }
 
     public function testDeleteRemovesTemplatesWithTheirItemsAndParametersAndDetachesTheirGraphs(): void
@@ -150,6 +154,7 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame([1, 'conflict'], $this->outcome($this->worker(9, 'delete', $counted)));
         self::assertSame([1, 'not_found'], $this->outcome($this->worker(9, 'delete', ['revisions' => [99 => str_repeat('a', 64)]])));
         self::assertSame([1, 'denied'], $this->outcome($this->worker(10, 'delete', $this->bulk([1]))));
+        self::assertSame([1, 'denied'], $this->outcome($this->worker(11, 'delete', $this->bulk([1]))));
         self::assertSame($before, $this->state());
         // A rename after the confirmation is a change too.
         $renamed = $this->bulk([4]);

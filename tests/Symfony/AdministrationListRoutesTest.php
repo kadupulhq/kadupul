@@ -169,7 +169,8 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringContainsString('/templates/aggregates/actions/delete', $html);
                 self::assertStringNotContainsString('/templates/aggregates/actions/duplicate', $html);
                 self::assertStringContainsString('Select up to 100 rows at a time.', $html);
-                self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $html);
+                self::assertStringContainsString('Changes use the existing administration forms.', $html);
+                self::assertStringNotContainsString('advanced filters', $html);
                 continue;
             }
             if ($native) {
