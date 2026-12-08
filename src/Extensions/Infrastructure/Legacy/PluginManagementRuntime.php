@@ -84,13 +84,16 @@ final class PluginManagementRuntime
                     continue;
                 }
                 $infoFile = $path . $file . '/INFO';
-                $info = file_exists($infoFile) ? \plugin_load_info_file($infoFile) : false;
-                // An INFO file that does not parse reads as the defaults rather
-                // than as a row of empty fields.
-                if (!is_array($info)) {
+                // Only a directory without INFO reads as the defaults. An INFO
+                // file that does not parse leaves every field empty, so the row
+                // reads as missing below, as plugins.php showed it.
+                if (file_exists($infoFile)) {
+                    $info = \plugin_load_info_file($infoFile);
+                    $info = is_array($info) ? $info : [];
+                } else {
                     $info = \plugin_load_info_defaults($infoFile, false);
+                    $info = is_array($info) ? $info : throw new \RuntimeException(self::UNEXPECTED);
                 }
-                $info = is_array($info) ? $info : throw new \RuntimeException(self::UNEXPECTED);
                 $found[$file] = true;
                 $name = self::text($info['name'] ?? null);
                 $infoname = $name === strtolower($name) ? ucfirst($name) : $name;

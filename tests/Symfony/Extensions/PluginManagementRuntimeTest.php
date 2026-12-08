@@ -118,7 +118,7 @@ final class PluginManagementRuntimeTest extends TestCase
                 default => false,
             },
             // lib/plugins.php names the defaults after the directory.
-            'plugin_load_info_defaults' => static fn(string $plugin): array => ['name' => ucfirst($plugin), 'requires' => $plugin === 'badinfo' ? 'thold' : ''],
+            'plugin_load_info_defaults' => static fn(string $plugin): array => ['name' => ucfirst($plugin), 'requires' => 'defaults'],
             'api_plugin_can_install' => true,
         ];
 
@@ -131,10 +131,12 @@ final class PluginManagementRuntimeTest extends TestCase
         self::assertSame([-5, 'Gone', false], [$rows['gone']['status'], $rows['gone']['infoname'], $rows['gone']['has_setup']], 'A recorded directory that is gone is missing.');
         self::assertSame([1, 'Noinfo', true, false], [$rows['noinfo']['status'], $rows['noinfo']['infoname'], $rows['noinfo']['has_setup'], $rows['noinfo']['has_info']], 'A directory without INFO reads as the defaults.');
         self::assertSame([-5, 'Blankname', true, true], [$rows['blankname']['status'], $rows['blankname']['infoname'], $rows['blankname']['has_setup'], $rows['blankname']['has_info']], 'An INFO without a name reads as missing.');
-        self::assertSame([4, 1, 'online_view:1 remote_collect:1', 'Badinfo', 'thold'], [$rows['badinfo']['status'], $rows['badinfo']['remote_status'], $rows['badinfo']['capabilities'], $rows['badinfo']['infoname'], $rows['badinfo']['requires']]);
+        self::assertSame(['Noinfo', 'defaults'], [$rows['noinfo']['infoname'], $rows['noinfo']['requires']], 'Only a directory without INFO reads as the defaults.');
+        self::assertSame([-5, 1, 'online_view:1 remote_collect:1', 'Badinfo', ''], [$rows['badinfo']['status'], $rows['badinfo']['remote_status'], $rows['badinfo']['capabilities'], $rows['badinfo']['infoname'], $rows['badinfo']['requires']], 'An INFO file that does not parse reads as missing.');
         self::assertSame([5, 0, null], [$rows['spare']['id'], $rows['spare']['status'], $rows['spare']['install_blocker']]);
         self::assertArrayNotHasKey('unrecorded', $rows, 'A collector-only record is not listed.');
-        self::assertContains(['plugin_load_info_defaults', 'badinfo'], $GLOBALS['plugin_fixture']['calls']);
+        self::assertContains(['plugin_load_info_defaults', 'noinfo'], $GLOBALS['plugin_fixture']['calls']);
+        self::assertNotContains(['plugin_load_info_defaults', 'badinfo'], $GLOBALS['plugin_fixture']['calls']);
     }
 
     public function testAnEmptyPluginTableListsOnlyDirectoriesFound(): void
