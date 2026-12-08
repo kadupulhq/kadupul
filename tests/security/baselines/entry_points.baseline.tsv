@@ -205,6 +205,9 @@ app.php/relationships/user-trees-permissions/{id}	symfony:relationships_user_tre
 app.php/session	symfony:session	methods=GET|HEAD; Symfony Security native session; ConsoleAccess realm 8
 app.php/templates/aggregates	symfony:admin_aggregate_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/actions/{operation}	symfony:aggregate_template_action	methods=GET|HEAD|POST requirements=operation=delete; ConsoleAccess realm 8 + realm 5
+app.php/templates/aggregates/new	symfony:aggregate_template_create	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
+app.php/templates/aggregates/new/{graphTemplateId}	symfony:aggregate_template_create_for	methods=GET|HEAD|POST requirements=graphTemplateId=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/templates/aggregates/{id}/edit	symfony:aggregate_template_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
 app.php/templates/data-sources	symfony:admin_data_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 11
 app.php/templates/devices	symfony:admin_device_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/actions/{operation}	symfony:device_template_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|sync; ConsoleAccess realm 8 + realm 12

@@ -2453,6 +2453,17 @@ const RELATIONSHIP_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/RelationshipController.php' => '52fba10445f01c6127c6e9148c7cebcfb58152563171003ed102e57e98e0dfcd',
 ];
 
+/** The reviewed grant of every aggregate template editor route: the Aggregate Templates realm, checked before a worker starts. */
+const AGGREGATE_TEMPLATE_EDITOR_ACCESS = [
+    'label' => 'aggregate template',
+    'realm' => 5,
+    'contract' => 'Kadupul\\Graphing\\Application\\Port\\AggregateTemplateEditorAccess',
+    'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyAggregateTemplateEditorAccess',
+    'sources' => [
+        'src/Graphing/Infrastructure/Legacy/LegacyAggregateTemplateEditorAccess.php' => '50c43c752b03e5d5b00708f3b24e1561a62a24a30a7f618aa0b1727b186b01f0',
+    ],
+];
+
 const REVIEWED_FEATURE_ACCESS = [
     '/management/graph-items' => [
         'label' => 'management catalog',
@@ -2954,15 +2965,9 @@ const REVIEWED_FEATURE_ACCESS = [
     // The aggregate template editor checks the Aggregate Templates realm itself, before the
     // worker that reads or writes starts; these keys precede the list page's prefix,
     // which uses AdministrationListAccess.
-    '/templates/aggregates/actions' => [
-        'label' => 'aggregate template',
-        'realm' => 5,
-        'contract' => 'Kadupul\\Graphing\\Application\\Port\\AggregateTemplateEditorAccess',
-        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyAggregateTemplateEditorAccess',
-        'sources' => [
-            'src/Graphing/Infrastructure/Legacy/LegacyAggregateTemplateEditorAccess.php' => '50c43c752b03e5d5b00708f3b24e1561a62a24a30a7f618aa0b1727b186b01f0',
-        ],
-    ],
+    '/templates/aggregates/actions' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
+    '/templates/aggregates/new' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
+    '/templates/aggregates/{id}' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     // The device template editor checks the Device Templates realm itself, before the
     // worker that reads or writes starts; these keys precede the list page's prefix,
     // which uses AdministrationListAccess.
