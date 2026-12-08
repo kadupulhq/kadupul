@@ -266,7 +266,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 					</td>
 					<td>
 						<span>
-							<input type='text' class='ui-state-default ui-corner-all' id='date1' size='18' value='<?php print(isset($_SESSION['sess_current_date1']) ? $_SESSION['sess_current_date1'] : '');?>'>
+							<input type='text' class='ui-state-default ui-corner-all' id='date1' size='18' value='<?php print html_escape($_SESSION['sess_current_date1'] ?? '');?>'>
 							<i id='startDate' class='calendar fa fa-calendar-alt' title='<?php print __esc('Start Date Selector');?>'></i>
 						</span>
 					</td>
@@ -275,7 +275,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 					</td>
 					<td>
 						<span>
-							<input type='text' class='ui-state-default ui-corner-all' id='date2' size='18' value='<?php print(isset($_SESSION['sess_current_date2']) ? $_SESSION['sess_current_date2'] : '');?>'>
+							<input type='text' class='ui-state-default ui-corner-all' id='date2' size='18' value='<?php print html_escape($_SESSION['sess_current_date2'] ?? '');?>'>
 							<i id='endDate' class='calendar fa fa-calendar-alt' title='<?php print __esc('End Date Selector');?>'></i>
 						</span>
 					</td>
@@ -508,7 +508,8 @@ function html_graph_new_graphs($page, $host_id, $host_template_id, $selected_gra
 
     load_current_session_value('returnto', 'sess_grn_returnto', '');
 
-    form_save_button(get_nfilter_request_var('returnto'));
+    $returnto = get_nfilter_request_var('returnto');
+    form_save_button($returnto != '' ? validate_redirect_url($returnto, 'graphs_new.php') : '');
 
     bottom_footer();
 }
