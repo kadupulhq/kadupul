@@ -7,10 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// worker-io.php refuses a non-CLI request before anything else runs.
+require_once __DIR__ . '/worker-io.php';
 
 // Applies one Data Source Troubleshooter repair. The Symfony route has
 // authorized the data source; this worker only runs dsdebug_apply_repair(),
@@ -23,7 +21,6 @@ require_once __DIR__ . '/../lib/dsdebug.php';
 
 $status = 'failed';
 $repaired = false;
-require_once __DIR__ . '/worker-io.php';
 try {
     $command = \Kadupul\LegacyWorker\read_json_command(STDIN, 200, 2);
     if (!is_array($command) || array_keys($command) !== ['data_source'] || !is_int($command['data_source']) || $command['data_source'] < 1) {
