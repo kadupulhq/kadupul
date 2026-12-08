@@ -55,10 +55,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
                         {% endfor %}
                     </fieldset>
                 {% elseif kind == 'radio' %}
-                    <fieldset{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
+                    {# The radio role has no invalid state, so the group carries it. #}
+                    <fieldset role="radiogroup"{% if wrong %} aria-invalid="true"{% endif %}{% if field.description %} aria-describedby="{{ id }}-help"{% endif %}>
                         <legend>{{ field.label }}</legend>
                         {% for option in field.options %}
-                            <input type="radio" id="{{ id }}-{{ loop.index }}" name="{{ field.name }}" value="{{ option.value }}"{% if option.value == value %} checked{% endif %}{% if wrong %} aria-invalid="true"{% endif %}>
+                            <input type="radio" id="{{ id }}-{{ loop.index }}" name="{{ field.name }}" value="{{ option.value }}"{% if option.value == value %} checked{% endif %}>
                             <label for="{{ id }}-{{ loop.index }}">{{ option.label }}</label>
                         {% endfor %}
                     </fieldset>

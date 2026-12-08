@@ -34,12 +34,9 @@ function settings_worker_run(array $command): array
 
         public function languages(): array
         {
-            $languages = [];
-            foreach (get_installed_locales() as $key => $label) {
-                $languages[(string) $key] = (string) $label;
-            }
+            $locales = get_installed_locales();
 
-            return $languages;
+            return array_combine(array_map(strval(...), array_keys($locales)), array_map(strval(...), array_values($locales)));
         }
 
         public function colors(): array
@@ -69,12 +66,12 @@ function settings_worker_run(array $command): array
 
         public function save(\Kadupul\Platform\Domain\Settings\SettingsChange $change): void
         {
+            // One statement per database: the rows go in together, in submission order.
+            [$main, $local] = self::replace($change->writes);
             db_begin_transaction();
             try {
-                foreach ($change->writes as $write) {
-                    if (!$write['local']) {
-                        db_execute_prepared('REPLACE INTO settings (name, value) VALUES (?, ?)', [$write['name'], $write['value']]);
-                    }
+                if ($main !== null) {
+                    db_execute_prepared($main['sql'], $main['parameters']);
                 }
                 if ($change->templateUser !== null) {
                     // The template account only supplies new users' settings; it never signs in.
@@ -85,10 +82,8 @@ function settings_worker_run(array $command): array
                 db_rollback_transaction();
                 throw $error;
             }
-            foreach ($change->writes as $write) {
-                if ($write['local']) {
-                    db_execute_prepared('REPLACE INTO settings (name, value) VALUES (?, ?)', [$write['name'], $write['value']], true, $GLOBALS['local_db_cnn_id']);
-                }
+            if ($local !== null) {
+                db_execute_prepared($local['sql'], $local['parameters'], true, $GLOBALS['local_db_cnn_id']);
             }
             if ($change->clearAuthCache) {
                 db_execute('TRUNCATE TABLE user_auth_cache');
@@ -106,25 +101,42 @@ function settings_worker_run(array $command): array
             $gone = (int) read_config_option('poller_interval') * 2;
             $collectors = db_fetch_assoc("SELECT id, UNIX_TIMESTAMP() - UNIX_TIMESTAMP(last_status) AS last_polled
                 FROM poller WHERE id > 1 AND disabled = ''");
+            $collectors = is_array($collectors) ? array_values(array_filter($collectors, 'is_array')) : [];
             $sql = 'INSERT INTO settings (name, value) VALUES ' . implode(', ', array_fill(0, count($rows), '(?, ?)'))
                 . ' ON DUPLICATE KEY UPDATE value = VALUES(value)';
             $parameters = array_merge(...array_map(static fn(array $row): array => [$row['name'], $row['value']], $rows));
-            $outcomes = [];
-            foreach (is_array($collectors) ? $collectors : [] as $collector) {
-                $id = (int) $collector['id'];
+            $outcome = static function (array $collector) use ($gone, $sql, $parameters): string {
                 if ((int) $collector['last_polled'] > $gone) {
-                    $outcomes[$id] = 'skipped';
-                    continue;
+                    return 'skipped';
                 }
                 try {
-                    $connection = poller_connect_to_remote($id);
-                    $outcomes[$id] = $connection && db_execute_prepared($sql, $parameters, false, $connection) !== false ? 'replicated' : 'failed';
-                } catch (\Throwable) {
-                    $outcomes[$id] = 'failed';
-                }
-            }
+                    $connection = poller_connect_to_remote((int) $collector['id']);
 
-            return $outcomes;
+                    return $connection && db_execute_prepared($sql, $parameters, false, $connection) !== false ? 'replicated' : 'failed';
+                } catch (\Throwable) {
+                    return 'failed';
+                }
+            };
+
+            return array_combine(array_map(static fn(array $collector): int => (int) $collector['id'], $collectors), array_map($outcome, $collectors));
+        }
+
+        /**
+         * @param list<array{name: string, value: string, local: bool}> $writes
+         * @return array{0: ?array{sql: string, parameters: list<string>}, 1: ?array{sql: string, parameters: list<string>}}
+         */
+        private static function replace(array $writes): array
+        {
+            $statement = static function (bool $local) use ($writes): ?array {
+                $rows = array_values(array_filter($writes, static fn(array $write): bool => $write['local'] === $local));
+
+                return $rows === [] ? null : [
+                    'sql' => 'REPLACE INTO settings (name, value) VALUES ' . implode(', ', array_fill(0, count($rows), '(?, ?)')),
+                    'parameters' => array_merge(...array_map(static fn(array $write): array => [$write['name'], $write['value']], $rows)),
+                ];
+            };
+
+            return [$statement(false), $statement(true)];
         }
 
         public function forgetCachedSettings(): void

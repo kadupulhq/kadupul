@@ -106,8 +106,7 @@ final class SettingsWorkerTest extends TestCase
         self::assertSame('fixture', $run['answer']['page']['tab']);
         self::assertSame([
             ['begin'],
-            ['execute', 'REPLACE INTO settings (name, value) VALUES (?, ?)', ['fixture_mode', 'fast'], 'main'],
-            ['execute', 'REPLACE INTO settings (name, value) VALUES (?, ?)', ['fixture_enabled', 'on'], 'main'],
+            ['execute', 'REPLACE INTO settings (name, value) VALUES (?, ?), (?, ?)', ['fixture_mode', 'fast', 'fixture_enabled', 'on'], 'main'],
             ['commit'],
             ['snmpagent'],
             ['hook', 'global_settings_update', 'fixture', 'fast'],
