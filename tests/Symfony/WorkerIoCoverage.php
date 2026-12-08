@@ -27,6 +27,8 @@ final class WorkerIoCoverage
         'bin/legacy-rejected-samples-replay.php' => ['tests/Unit/Core/Cli/ReplayRejectedSamplesCliTest.php'],
         'bin/legacy-alerting-deliver.php' => ['tests/Unit/Core/Cli/AlertingDeliveryWorkerNativeTest.php',
             'tests/Fixtures/alerting-delivery-bootstrap.php', 'tests/Fixtures/alerting-delivery-kernel.php'],
+        // The test writes its stand-in bootstrap from its own source.
+        'bin/legacy-collector-sync.php' => ['tests/Unit/Core/Cli/CollectorSyncWorkerNativeTest.php'],
     ];
 
     /** @return list<string> */
