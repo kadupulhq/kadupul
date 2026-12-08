@@ -18141,3 +18141,11 @@ msgstr "VDEF [新增]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "無法刪除使用中的 VDEF。使用中是指正在被圖表或圖表範本參照。"
+
+#: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""

@@ -856,9 +856,9 @@ header_redirect	./user_admin.php:85	    header('Location: user_admin.php?action=
 header_redirect	./user_admin.php:870	                header('Location: user_admin.php&header=false');
 header_redirect	./user_admin.php:96	        header('Location: user_admin.php?action=user_edit&header=false&tab=' . $association_tab . '&id=' . get_nfilter_request_var('id'));
 header_redirect	./user_admin.php:967	                header('Location: user_admin.php&header=false');
-header_redirect	./user_domains.php:153		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_filter_request_var('domain_id') : $domain_id));
-header_redirect	./user_domains.php:187			header('Location: user_domains.php?header=false');
-header_redirect	./user_domains.php:253			header('Location: user_domains.php?header=false');
+header_redirect	./user_domains.php:156		header('Location: user_domains.php?header=false&action=edit&domain_id=' . (empty($domain_id) ? get_filter_request_var('domain_id') : $domain_id));
+header_redirect	./user_domains.php:190			header('Location: user_domains.php?header=false');
+header_redirect	./user_domains.php:256			header('Location: user_domains.php?header=false');
 header_redirect	./user_group_admin.php:185	    header('Location: user_group_admin.php?header=false');
 header_redirect	./user_group_admin.php:1850	                header('Location: user_group_admin.php&header=false');
 header_redirect	./user_group_admin.php:1858	                header('Location: user_group_admin.php&header=false');
