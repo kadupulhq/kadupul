@@ -49,6 +49,11 @@ final class AuthControllerNativeCoverageTest extends TestCase
         self::assertSame('User Login', $xpath->evaluate('string(//h1)'));
         self::assertSame(0, $xpath->query('//legend')->length);
         self::assertSame(1, $xpath->query('//form[@id="login"]//input[@name="login_password"]')->length);
+        // The table only lays out the form, and each control sits under exactly one label.
+        self::assertSame(1, $xpath->query('//table[@class="cactiLoginTable"][@role="presentation"]')->length);
+        foreach ($xpath->query('//form[@id="login"]//input[@type="text" or @type="password" or @type="checkbox"]') as $input) {
+            self::assertSame(1, $xpath->query('//label[@for="' . $input->getAttribute('id') . '"]')->length, $input->getAttribute('id'));
+        }
         self::assertSame(array(), $state['audit']);
     }
 
