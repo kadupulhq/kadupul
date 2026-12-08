@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2024-04-20 19:06-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -137,19 +137,18 @@ msgid "Cancel"
 msgstr "취소"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "지우기"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "필터 지우기"
 
@@ -205,19 +204,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "집계에서 새 집계 만들기"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "기본값"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "삭제"
 
@@ -242,11 +241,10 @@ msgid "Disassociate with Aggregate"
 msgstr "집계와의 연관성 해제"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "가기"
 
@@ -271,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "상품 세부 정보 숨기기"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,7 +308,7 @@ msgid "New Aggregate"
 msgstr "새 집계"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -389,20 +387,20 @@ msgid "Return"
 msgstr "반환"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "검색"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "필터 설정 / 새로 고침"
 
@@ -414,8 +412,7 @@ msgstr "보이기"
 msgid "Show Item Details"
 msgstr "항목 세부 정보 표시"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "크기"
 
@@ -468,9 +465,8 @@ msgstr "그래프 디버그 모드 켜기"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "예"
 
@@ -1777,7 +1773,7 @@ msgstr "데이터 쿼리 이름"
 msgid "Data Template - %s"
 msgstr "데이터 템플릿 - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "삭제 가능"
 
@@ -1790,8 +1786,7 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "데이터 쿼리 삭제"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "복사"
 
@@ -1818,11 +1813,11 @@ msgstr "Field Name"
 msgid "Graph Name: %s"
 msgstr "그래프 이름 : %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "그래프 템플릿 이름"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "그래프 사용"
 
@@ -1848,9 +1843,8 @@ msgstr "아래로 이동"
 msgid "Move Up"
 msgstr "위로 이동"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "이름"
 
@@ -1907,7 +1901,7 @@ msgstr "이 데이터 쿼리와 연결된 데이터 소스에 대한 데이터�
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "편집하려는 데이터 쿼리 ID [%s] 이 (가) 존재하지 않습니다. 이 데이터베이스 문제를 해결하려면 repair_database.php CLI 스크립트를 실행하십시오."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "이 그래프 템플릿의 내부 ID입니다. 자동화 또는 디버깅을 수행 할 때 유용합니다."
 
@@ -2493,101 +2487,6 @@ msgstr "이미지 캐시 디렉토리에 쓸 수 없습니다. 권한을 설정�
 msgid "Thumbnails"
 msgstr "썸네일"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "설정 변경"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "그래프 작성 중에 사용자가 오른쪽 값을 대체 할 수있게하려면이 체크 박스를 선택하십시오."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "동기화 그래프"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "그래프 항목 입력"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "그래프 템플릿 항목 [편집 : %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "그래프 템플릿 옵션"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "그래프 템플릿 [편집 : %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "그래프 템플릿 [신규]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "그래프 템플릿을 찾을 수 없습니다."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "그래프 템플릿"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "사용중인 그래프 템플릿은 삭제할 수 없습니다. 사용중은 그래프에 의해 참조되는 것으로 정의됩니다."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "그래프 있음"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "이미지 형식"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "그래프 템플릿 없음"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "입력 없음"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "동기화 그래프"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "결과 그래프의 기본 이미지 형식입니다."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "결과 그래프의 기본 크기입니다."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "이 그래프 템플릿의 이름입니다."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "이 그래프 템플릿을 사용하는 그래프의 수입니다."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "결과 그래프의 세로 레이블입니다."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "세로 레이블"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "평균 :"
@@ -2612,6 +2511,10 @@ msgstr "최대:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "최소"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2766,6 +2669,10 @@ msgstr "제목"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "총 행 수"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "세로 레이블"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3103,6 +3010,11 @@ msgstr "거기에서 더 많은 정보를 얻을 수 있습니다."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "그래프 템플릿 기반"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "그래프 템플릿"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4072,6 +3984,10 @@ msgstr "독일어"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "그래프"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "그래프 항목 입력"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

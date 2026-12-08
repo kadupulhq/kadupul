@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Yoruba Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Yoruba\n"
@@ -136,19 +136,18 @@ msgid "Cancel"
 msgstr "Fagilé"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nu kúrò"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
 
@@ -204,19 +203,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ìpilẹ̀ṣẹ̀"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Pa rẹ́"
 
@@ -241,11 +240,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Lọ"
 
@@ -270,8 +268,8 @@ msgid "Hide Item Details"
 msgstr "Fi Àlàyé Ohun Èlò Pamọ́"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -309,7 +307,7 @@ msgid "New Aggregate"
 msgstr "Àkójọpọ̀ Tuntun"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -388,20 +386,20 @@ msgid "Return"
 msgstr "Padà"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Wá"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
 
@@ -413,8 +411,7 @@ msgstr "Fi Hàn"
 msgid "Show Item Details"
 msgstr "Fi Ẹ̀kúnrẹ́rẹ́ Ohun Hàn"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Ìwọ̀n"
 
@@ -467,9 +464,8 @@ msgstr "Tan Ipò Debug Gíráfù"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Bẹ́ẹ̀ ni"
 
@@ -1776,7 +1772,7 @@ msgstr "Orúkọ Ìbéèrè Dátà"
 msgid "Data Template - %s"
 msgstr "Àdàkọ Dátà - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Ṣeé pa rẹ́"
 
@@ -1789,8 +1785,7 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Pa Ìbéèrè Dátà Rẹ́"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Ṣe ẹ̀dà"
 
@@ -1817,11 +1812,11 @@ msgstr "Orúkọ Ààyè"
 msgid "Graph Name: %s"
 msgstr "Orúkọ Àtẹ àwòrán: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Orúkọ Àdàkọ Àtẹ àwòrán"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Àwọn Àtẹ àwòrán Tí Ó Ń Lò"
 
@@ -1847,9 +1842,8 @@ msgstr "Gbe Sísàlẹ̀"
 msgid "Move Up"
 msgstr "Gbe Sókè"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Orúkọ"
 
@@ -1906,7 +1900,7 @@ msgstr "Ọ̀nà Ìtẹ̀wọlé Dátà tí a lò láti kó dátà jọ fún Àw
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "ID Ìbéèrè Dátà [%s] tí o ń gbìyànjú láti Ṣàtúnṣe kò sí. Jọ̀wọ́ ṣiṣẹ́ síkíríìtì CLI repair_database.php láti yanjú ìṣòro dátàbéèsì yìí."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "ID inú fún Àdàkọ Gíráfù yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
 
@@ -2492,101 +2486,6 @@ msgstr "Àpò Fáìlì Káàṣì Àwòrán kò ṣeé kọ̀wé sí. Jọ̀wọ
 msgid "Thumbnails"
 msgstr "Àwọn Àwòrán Kékeré"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Yí Àwọn Ètò Padà"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Ṣàmì sí àpótí yìí tí o bá fẹ́ gba olùlò láàyè láti borí iye tí ó wà ní apá ọ̀tún nígbà ìdásílẹ̀ Àwòrán ìtọ́ka."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Ṣe Ìṣàṣọ̀kan Kíkún Àwọn Àtẹ Àwòrán"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Àwọn Àbáwọlé Ohun Èlò Àtẹ àwòrán"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Àwọn Ohun Èlò Àdàkọ Àtẹ àwòrán [ṣàtúnṣe: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Àwọn Àṣàyàn Àdàkọ Àtẹ àwòrán"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Àdàkọ Àtẹ àwòrán [ṣàtúnṣe: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Àdàkọ Àtẹ àwòrán [tuntun]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "A kò rí Àdàkọ Àtẹ àwòrán."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Àwọn Àdàkọ Àtẹ àwòrán"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Àwọn Àdàkọ Àtẹ àwòrán tí ó wà ní lílo kò lè di Píparẹ́. Wíwà ní lílo túmọ̀ sí pé Àtẹ àwòrán kan tọ́ka sí i."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Ó Ní Àwọn Àtẹ àwòrán"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Ọ̀nà Ìṣètò Àwòrán"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Kò Rí Àwọn Àdàkọ Àtẹ àwòrán Kankan"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Kò Sí Àwọn Àbáwọlé"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Ìṣàṣọ̀kan Kíákíá Àwọn Àtẹ àwòrán"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Ìtòlẹ́sẹẹsẹ àwòrán àìyípadà fún Àwọn Gíráfù tó jáde."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Ìwọ̀n àìyípadà ti Àwọn Gíráfù tó jáde."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Orúkọ Àdàkọ Gíráfù yìí."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Nọ́ńbà Àwọn Gíráfù tí ó ń lo Àdàkọ Gíráfù yìí."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Àmì inaro fún Àwọn Gíráfù tó jáde."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Àmì Inaro"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Ìpín-àárín:"
@@ -2611,6 +2510,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2765,6 +2668,10 @@ msgstr "Àkọlé"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Àpapọ̀ Àwọn Ìlà"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Àmì Inaro"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3102,6 +3009,11 @@ msgstr "Láti ibẹ̀ o lè rí àlàyé síwájú sí i."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Olúborí Àdàkọ Àtẹ àwòrán"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Àwọn Àdàkọ Àtẹ àwòrán"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4071,6 +3983,10 @@ msgstr "Èdè Jámánì"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Àtẹ àwòrán"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Àwọn Àbáwọlé Ohun Èlò Àtẹ àwòrán"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

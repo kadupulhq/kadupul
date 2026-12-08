@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -136,19 +136,18 @@ msgid "Cancel"
 msgstr "Ghairi"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Safisha"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Safisha Vichujio"
 
@@ -204,19 +203,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Chaguomsingi"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Futa"
 
@@ -241,11 +240,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Tenganisha na Mjumuisho"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Nenda"
 
@@ -270,8 +268,8 @@ msgid "Hide Item Details"
 msgstr "Ficha Maelezo ya Kipengee"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Kitambulisho"
 
@@ -309,7 +307,7 @@ msgid "New Aggregate"
 msgstr "Mjumuisho Mpya"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -388,20 +386,20 @@ msgid "Return"
 msgstr "Rudi"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tafuta"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Weka/Onyesha Upya Vichujio"
 
@@ -413,8 +411,7 @@ msgstr "Onyesha"
 msgid "Show Item Details"
 msgstr "Onyesha Maelezo ya Kipengee"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Ukubwa"
 
@@ -467,9 +464,8 @@ msgstr "Washa Hali ya Utatuzi wa Grafu"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ndiyo"
 
@@ -1782,7 +1778,7 @@ msgstr "Jina la Hoja ya Data"
 msgid "Data Template - %s"
 msgstr "Kiolezo cha Data - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Inaweza Kufutwa"
 
@@ -1796,8 +1792,7 @@ msgid_plural "Delete Data Queries"
 msgstr[0] "Futa Hoja ya Data"
 msgstr[1] "Futa Hoja za Data"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Nakili"
 
@@ -1825,11 +1820,11 @@ msgstr "Jina la Sehemu"
 msgid "Graph Name: %s"
 msgstr "Jina la Grafu: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Jina la Kiolezo cha Grafu"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Grafu Zinazotumia"
 
@@ -1855,9 +1850,8 @@ msgstr "Sogeza Chini"
 msgid "Move Up"
 msgstr "Sogeza Juu"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Jina"
 
@@ -1914,7 +1908,7 @@ msgstr "Mbinu ya Kuingiza Data inayotumika kukusanya data kwa Vyanzo vya Data vi
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "ID ya Hoja ya Data [%s] unayojaribu Kuhariri haipo.  Tafadhali endesha hati ya CLI ya repair_database.php ili kutatua tatizo hili la hifadhidata."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "ID ya ndani ya Kiolezo hiki cha Grafu.  Inafaa unapofanya otomatiki au utatuzi wa hitilafu."
 
@@ -2513,101 +2507,6 @@ msgstr "Saraka ya Kache ya Picha haiandikiki.  Tafadhali weka ruhusa kisha ujari
 msgid "Thumbnails"
 msgstr "Picha Ndogo"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Badilisha Mipangilio"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Weka tiki kwenye kisanduku hiki ikiwa unataka kumruhusu mtumiaji kubatilisha thamani iliyo upande wa kulia wakati wa uundaji wa Grafu."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Sawazisha Grafu Kamili"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Maingizo ya Kipengee cha Grafu"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Vipengee vya Kiolezo cha Grafu [hariri: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Chaguo za Kiolezo cha Grafu"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Kiolezo cha Grafu [hariri: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Kiolezo cha Grafu [mpya]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Kiolezo cha Grafu hakikupatikana."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Violezo vya Grafu"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Violezo vya Grafu vinavyotumika haviwezi Kufutwa. Vinavyotumika vinafafanuliwa kuwa vinarejelewa na Grafu."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Ina Grafu"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Umbizo la Picha"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Hakuna Violezo vya Grafu Vilivyopatikana"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Hakuna Maingizo"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Sawazisha Grafu Haraka"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Umbizo chaguo-msingi la picha kwa Grafu zinazotokana."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Ukubwa chaguo-msingi wa Grafu zinazotokana."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Jina la Kiolezo hiki cha Grafu."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Idadi ya Grafu zinazotumia Kiolezo hiki cha Grafu."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Lebo ya wima kwa Grafu zinazotokana."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Lebo Wima"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Wastani:"
@@ -2632,6 +2531,10 @@ msgstr "Upeo:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Chini:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2786,6 +2689,10 @@ msgstr "Kichwa"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Jumla ya Safu"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Lebo Wima"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3123,6 +3030,11 @@ msgstr "Kutoka hapo unaweza kupata maelezo zaidi."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Kulingana na Kiolezo cha Grafu"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Violezo vya Grafu"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4092,6 +4004,10 @@ msgstr "Kijerumani"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafu"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Maingizo ya Kipengee cha Grafu"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

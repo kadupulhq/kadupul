@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Russian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2024-12-06 19:24+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -134,19 +134,18 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очистить"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
@@ -202,19 +201,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Создать новую агрегацию из агрегаций"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Стандартно"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Удалить"
 
@@ -239,11 +238,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Отделить от агрегации"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Выполнить"
 
@@ -268,8 +266,8 @@ msgid "Hide Item Details"
 msgstr "Скрыть подробности"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ИД"
 
@@ -307,7 +305,7 @@ msgid "New Aggregate"
 msgstr "Новая Агрегация"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -386,20 +384,20 @@ msgid "Return"
 msgstr "Вернуть"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Поиск"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Выбрать/Обновить фильтры"
 
@@ -411,8 +409,7 @@ msgstr "Показать"
 msgid "Show Item Details"
 msgstr "Показать подробности"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Размер"
 
@@ -465,9 +462,8 @@ msgstr "Включить режим отладки для графиков"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Да"
 
@@ -1786,7 +1782,7 @@ msgstr "Название запроса данных"
 msgid "Data Template - %s"
 msgstr "Шаблон данных - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Удаляемый"
 
@@ -1801,8 +1797,7 @@ msgstr[0] "Удалить запрос данных"
 msgstr[1] "Удалить запросы данных"
 msgstr[2] "Удалить запросы данных"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Дублировать"
 
@@ -1831,11 +1826,11 @@ msgstr "Имя поля"
 msgid "Graph Name: %s"
 msgstr "Имя графика: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Имя шаблона графика"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Используемые Графики"
 
@@ -1861,9 +1856,8 @@ msgstr "Переместить вниз"
 msgid "Move Up"
 msgstr "Движение вверх"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Имя"
 
@@ -1920,7 +1914,7 @@ msgstr "Метод ввода данных, используемый для сб
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "Идентификатор запроса данных [%s], который вы пытаетесь изменить, не существует.  Запустите скрипт CLI repair_database.php, чтобы решить эту проблему с базой данных."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "Внутренний идентификатор для данного шаблона графика.  Полезно при выполнении автоматизации или отладки."
 
@@ -2532,101 +2526,6 @@ msgstr "Каталог кэша изображений не доступен д�
 msgid "Thumbnails"
 msgstr "Миниатюры"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Сменить настройки"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Установите этот флажок, если вы хотите разрешить пользователю переопределять значение справа во время создания графика."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Синхронизация графиков"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Входы графических элементов"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "График Элементы шаблона [Редактировать: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Параметры шаблона графика Параметры шаблона"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "График Шаблон [Редактировать: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "График Шаблон [новый]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Шаблон графика не найден."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Шаблоны Графиков"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Используемые шаблоны графиков удалить нельзя.  Используемый определяется как ссылка на него в графике."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Имеет графики"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Формат Изображения"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Отсутствие найденных шаблонов графиков"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Нет входов"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Синхронизация графиков"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Формат изображения по умолчанию для результирующих графиков."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Размер результирующих графиков по умолчанию."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Название этого шаблона графика."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Количество графиков, использующих данный шаблон графика."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Вертикальная этикетка для полученных графиков."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Вертикальная Метка"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "В среднем:"
@@ -2651,6 +2550,10 @@ msgstr "Макс:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Мин:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2805,6 +2708,10 @@ msgstr "Название"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Всего Строк"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Вертикальная Метка"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3142,6 +3049,11 @@ msgstr "Оттуда вы можете получить дополнительн
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Графический шаблон на основе шаблона"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Шаблоны Графиков"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4119,6 +4031,10 @@ msgstr "Немецкий"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "График"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Входы графических элементов"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

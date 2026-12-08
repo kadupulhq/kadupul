@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -137,19 +137,18 @@ msgid "Cancel"
 msgstr "Ακύρωση"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
@@ -205,19 +204,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -242,11 +241,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Διαχωρίστε το με το Σύνολο"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
 
@@ -271,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "Απόκρυψη λεπτομερειών στοιχείου"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,7 +308,7 @@ msgid "New Aggregate"
 msgstr "Νέα συνάθροιση"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -389,20 +387,20 @@ msgid "Return"
 msgstr "Επιστροφή"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ρύθμιση / Ανανέωση φίλτρων"
 
@@ -414,8 +412,7 @@ msgstr "Εμφάνιση"
 msgid "Show Item Details"
 msgstr "Εμφάνιση στοιχείων στοιχείου"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Μέγεθος"
 
@@ -468,9 +465,8 @@ msgstr "Ενεργοποίηση λειτουργίας εντοπισμού σ�
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ναι"
 
@@ -1783,7 +1779,7 @@ msgstr "Όνομα ερωτήματος δεδομένων"
 msgid "Data Template - %s"
 msgstr "Πρότυπο δεδομένων - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Δυνατότητα διαγραφής"
 
@@ -1797,8 +1793,7 @@ msgid_plural "Delete Data Queries"
 msgstr[0] "Διαγραφή ερωτήματος δεδομένων"
 msgstr[1] "Διαγραφή ερωτημάτων δεδομένων"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Αντιγραφή"
 
@@ -1826,11 +1821,11 @@ msgstr "Όνομα Πεδίου"
 msgid "Graph Name: %s"
 msgstr "Όνομα γραφήματος: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Όνομα προτύπου γραφήματος"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Χρήση γραφημάτων"
 
@@ -1856,9 +1851,8 @@ msgstr "Προς τα κάτω"
 msgid "Move Up"
 msgstr "Προς τα πάνω"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Όνομα"
 
@@ -1915,7 +1909,7 @@ msgstr "Η μέθοδος εισαγωγής δεδομένων που χρησ�
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "Το αναγνωριστικό ερωτήματος δεδομένων [%s] που προσπαθείτε να επεξεργαστείτε δεν υπάρχει.  Εκτελέστε τη δέσμη ενεργειών repair_database.php CLI για να επιλύσετε αυτό το ζήτημα της βάσης δεδομένων."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "Το εσωτερικό αναγνωριστικό για αυτό το πρότυπο γραφήματος. Χρήσιμη κατά την εκτέλεση αυτοματοποίησης ή εντοπισμού σφαλμάτων."
 
@@ -2514,101 +2508,6 @@ msgstr "Ο κατάλογος της προσωρινής μνήμης εικό�
 msgid "Thumbnails"
 msgstr "Μικρογραφίες"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Αλλάγή ρυθμίσεων"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Επιλέξτε αυτό το πλαίσιο ελέγχου αν θέλετε να επιτρέψετε στο χρήστη να παρακάμψει την τιμή στα δεξιά κατά τη δημιουργία του Graph."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Συγχρονισμός γραφημάτων"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Στοιχείο γραφήματος Εισαγωγές"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Στοιχεία πρότυπου γραφήματος [επεξεργασία: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Επιλογές προτύπου γραφήματος"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Πρότυπο γραφήματος [επεξεργασία: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Πρότυπο γραφήματος [νέο]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Το πρότυπο γραφήματος δεν βρέθηκε."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Πρότυπα διαγραμμάτων"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Τα πρότυπα γραφήματος που χρησιμοποιούνται δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από ένα γράφημα."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Έχει γραφήματα"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Μορφότυπος εικόνας (Image format)"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Δεν βρέθηκαν πρότυπα γραφήματος"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Δεν υπάρχουν είσοδοι"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Συγχρονισμός γραφημάτων"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Η προεπιλεγμένη μορφή εικόνας για τα προκύπτοντα γραφήματα."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Το προεπιλεγμένο μέγεθος των γραφημάτων που προκύπτουν."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Το όνομα αυτού του προτύπου γραφήματος."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Ο αριθμός των γραφημάτων που χρησιμοποιούν αυτό το πρότυπο γραφήματος."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Η κάθετη ετικέτα για τα προκύπτοντα γραφήματα."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Κάθετη ετικέτα"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Μέσος όρος:"
@@ -2633,6 +2532,10 @@ msgstr "Μέγιστο:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Ελάχιστο:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2787,6 +2690,10 @@ msgstr "Τίτλος"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Συνολικές σειρές"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Κάθετη ετικέτα"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3124,6 +3031,11 @@ msgstr "Από εκεί μπορείτε να λάβετε περισσότερ�
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Βασισμένο πρότυπο γραφήματος"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Πρότυπα διαγραμμάτων"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4093,6 +4005,10 @@ msgstr "Γερμανικά"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Γραφικό Σχήμα"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Στοιχείο γραφήματος Εισαγωγές"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

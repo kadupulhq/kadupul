@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul 1\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2025-12-23 22:54+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -134,19 +134,18 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Restablecer"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Restablecer filtros"
 
@@ -202,19 +201,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Crear nuevo Agregado desde Agregados"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Predeterminado"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -239,11 +238,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Desasociar con Agregados"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Ir"
 
@@ -268,8 +266,8 @@ msgid "Hide Item Details"
 msgstr "Ocultar Detalles de item"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -307,7 +305,7 @@ msgid "New Aggregate"
 msgstr "Nuevo Agregado"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -386,20 +384,20 @@ msgid "Return"
 msgstr "Regresar"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Buscar"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Definir/Refrescar Filtros"
 
@@ -411,8 +409,7 @@ msgstr "Mostrar"
 msgid "Show Item Details"
 msgstr "Mostrar detalles de Items"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Tamaño"
 
@@ -465,9 +462,8 @@ msgstr "Habilitar Modo de Depuración de gráficos"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Sí"
 
@@ -1782,7 +1778,7 @@ msgstr "Nombre de consulta de datos"
 msgid "Data Template - %s"
 msgstr "Plantillas de Datos - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Eliminable"
 
@@ -1796,8 +1792,7 @@ msgid_plural "Delete Data Queries"
 msgstr[0] "Eliminar consulta de datos"
 msgstr[1] "Eliminar consultas de datos"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplicar"
 
@@ -1825,11 +1820,11 @@ msgstr "Nombre del campo"
 msgid "Graph Name: %s"
 msgstr "Nombre de Grafico: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nombre de plantilla de gráficos"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Gráficos en uso"
 
@@ -1855,9 +1850,8 @@ msgstr "Mover hacia abajo"
 msgid "Move Up"
 msgstr "Mover hacia arriba"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Nombre"
 
@@ -1914,7 +1908,7 @@ msgstr "El método de entrada de datos usado para recolectar datos para los Data
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "El ID de consulta de datos [%s] que está intentando editar no existe.  Ejecute el script CLI repair_database.php para resolver este problema de la base de datos."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "El ID interno para esta plantilla de gráfico. Util cuando se realiza automatización o depuración."
 
@@ -2513,101 +2507,6 @@ msgstr "El directorio de cache de imagen no es escribible. Establece los permiso
 msgid "Thumbnails"
 msgstr "Miniaturas"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Cambiar ajustes"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Activa esta casilla si deseas permitir que el usuario reemplazar el valor a la derecha durante la creación de gráficos."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Sincronizar gráficos"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Entradas de items de gráficos"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Items de Plantilla de gráfico [editar: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opciones de la plantilla de gráfico"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Plantilla de gráfico[editar: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Plantilla de gráfico[nuevo]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Plantilla de gráfico no encontrada."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Plantilla de gráficos"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Plantillas de gráficos que estan siendo usadas no pueden ser eliminadas. En uso significa que están siendo referenciadas por un gráfico."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Contiene gráficos"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Formato de imagen"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "No se encontraron plantillas de gráficos"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Sin entradas"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Sincronizar gráficos"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "El formato de imagen predeterminado para los gráficos resultantes."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "El tamaño predeterminado para los gráficos resultantes."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "El nombre de esta plantilla de gráficos."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Cantidad de gráficos usando esta plantilla de gráficos."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "La etiqueta vertical para los gráficos resultantes."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Etiqueta vertical"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Prom:"
@@ -2632,6 +2531,10 @@ msgstr "Máx:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Mín:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2786,6 +2689,10 @@ msgstr "Título"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Filas totales"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Etiqueta vertical"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3123,6 +3030,11 @@ msgstr "Desde donde puedes obtener mas información."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Basados en plantilla de gráfico"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Plantilla de gráficos"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4092,6 +4004,10 @@ msgstr "Alemán"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Gráfico"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Entradas de items de gráficos"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

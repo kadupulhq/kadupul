@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Chinese Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2024-06-23 04:09+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -137,19 +137,18 @@ msgid "Cancel"
 msgstr "取消"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "清除"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "清除过滤器"
 
@@ -205,19 +204,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "从聚合创建新聚合"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "默认"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "删除"
 
@@ -242,11 +241,10 @@ msgid "Disassociate with Aggregate"
 msgstr "解除与聚合的关联"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -271,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "隐藏项目详情"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,7 +308,7 @@ msgid "New Aggregate"
 msgstr "新建聚合"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -389,20 +387,20 @@ msgid "Return"
 msgstr "返回"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "搜索"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "设置/刷新过滤器"
 
@@ -414,8 +412,7 @@ msgstr "显示"
 msgid "Show Item Details"
 msgstr "显示项目详情"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "大小"
 
@@ -468,9 +465,8 @@ msgstr "打开图形调试模式"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "是"
 
@@ -1777,7 +1773,7 @@ msgstr "数据查询名称"
 msgid "Data Template - %s"
 msgstr "数据模板 - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "可删除"
 
@@ -1790,8 +1786,7 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "删除数据查询"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "复制"
 
@@ -1818,11 +1813,11 @@ msgstr "字段名称"
 msgid "Graph Name: %s"
 msgstr "图形名称: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "图形模板名称"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "图形正在使用"
 
@@ -1848,9 +1843,8 @@ msgstr "下移"
 msgid "Move Up"
 msgstr "上移"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "名称"
 
@@ -1907,7 +1901,7 @@ msgstr "用于收集与此数据查询关联的数据源的数据的数据输入
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "您尝试编辑的数据查询ID[%s]不存在。请运行repair_database. php CLI脚本来解决此数据库问题。"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "此图形模板的内部标识. 执行自动化或调试时很有用."
 
@@ -2493,101 +2487,6 @@ msgstr "图像缓存目录不可写入. 请设置权限,然后尝试打开另一
 msgid "Thumbnails"
 msgstr "缩略图"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "更改设置"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "如果您希望在创建图形时允许用户覆盖右侧的值,请选中此复选框."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "同步图"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "图形项输入"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "图形模板项目 [编辑: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "图形模板选项"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "图形模板 [编辑: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "图形模板[新建]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "未找到图形模板。"
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "图形模板"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "正在由Graph引用的图形模板不能被删除."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "有图"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "图片格式"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "未找到图形模板"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "无法导入"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "同步图"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "生成的图形的默认图像格式."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "结果图形的默认大小."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "这个图形模板的名称."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "使用此图形模板的图的数量."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "生成的图形的垂直标签."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "垂直标签"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "平均:"
@@ -2612,6 +2511,10 @@ msgstr "最大:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "最小:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2766,6 +2669,10 @@ msgstr "标题"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "总行数"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "垂直标签"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3103,6 +3010,11 @@ msgstr "从那里您可以得到更多的信息."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "图形模板基础"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "图形模板"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4072,6 +3984,10 @@ msgstr "德语"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "图形模板"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "图形项输入"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"

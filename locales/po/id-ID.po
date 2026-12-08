@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Indonesian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:58-0800\n"
+"POT-Creation-Date: 2026-12-08 11:25-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Indonesian\n"
@@ -136,19 +136,18 @@ msgid "Cancel"
 msgstr "Batal"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Bersihkan"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Bersihkan Filter"
 
@@ -204,19 +203,19 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Buat Agregat Baru dari Agregat"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Bawaan"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Hapus"
 
@@ -241,11 +240,10 @@ msgid "Disassociate with Aggregate"
 msgstr "Lepaskan kaitan dari Agregat"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Jalankan"
 
@@ -270,8 +268,8 @@ msgid "Hide Item Details"
 msgstr "Sembunyikan Detail Item"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -309,7 +307,7 @@ msgid "New Aggregate"
 msgstr "Agregat Baru"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -388,20 +386,20 @@ msgid "Return"
 msgstr "Kembali"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cari"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atur/Segarkan Filter"
 
@@ -413,8 +411,7 @@ msgstr "Tampilkan"
 msgid "Show Item Details"
 msgstr "Tampilkan Detail Item"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Ukuran"
 
@@ -467,9 +464,8 @@ msgstr "Nyalakan Mode Debug Grafik"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ya"
 
@@ -1776,7 +1772,7 @@ msgstr "Nama Kueri Data"
 msgid "Data Template - %s"
 msgstr "Templat Data - %s"
 
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_queries.php data_sources.php data_templates.php
 msgid "Deletable"
 msgstr "Dapat Dihapus"
 
@@ -1789,8 +1785,7 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Hapus Kueri Data"
 
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
+#: data_queries.php data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplikat"
 
@@ -1817,11 +1812,11 @@ msgstr "Nama Kolom"
 msgid "Graph Name: %s"
 msgstr "Nama Grafik: %s"
 
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
+#: data_queries.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nama Templat Grafik"
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "Graphs Using"
 msgstr "Grafik yang Menggunakan"
 
@@ -1847,9 +1842,8 @@ msgstr "Pindah ke Bawah"
 msgid "Move Up"
 msgstr "Pindah ke Atas"
 
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
+#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
 msgid "Name"
 msgstr "Nama"
 
@@ -1906,7 +1900,7 @@ msgstr "Metode Input Data yang digunakan untuk mengumpulkan data bagi Sumber Dat
 msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
 msgstr "ID Kueri Data [%s] yang Anda coba Edit tidak ada.  Silakan jalankan skrip CLI repair_database.php untuk mengatasi masalah basis data ini."
 
-#: data_queries.php graph_templates.php
+#: data_queries.php
 msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
 msgstr "ID internal untuk Templat Grafik ini.  Berguna saat melakukan otomatisasi atau debugging."
 
@@ -2492,101 +2486,6 @@ msgstr "Direktori Cache Gambar tidak dapat ditulis.  Harap atur izinnya, lalu co
 msgid "Thumbnails"
 msgstr "Thumbnail"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Ubah Pengaturan"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Centang kotak ini jika Anda ingin mengizinkan pengguna menimpa nilai di sebelah kanan selama pembuatan Grafik."
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Sinkronisasi Penuh Grafik"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Input Item Grafik"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Item Templat Grafik [edit: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opsi Templat Grafik"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Templat Grafik [edit: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Templat Grafik [baru]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Templat Grafik tidak ditemukan."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Templat Grafik"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Templat Grafik yang sedang digunakan tidak dapat Dihapus. Sedang digunakan berarti dirujuk oleh Grafik."
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Memiliki Grafik"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format Gambar"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Tidak Ada Templat Grafik Ditemukan"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Tidak Ada Input"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Sinkronisasi Cepat Grafik"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Format gambar default untuk Grafik yang dihasilkan."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Ukuran default Grafik yang dihasilkan."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Nama Templat Grafik ini."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Jumlah Grafik yang menggunakan Templat Grafik ini."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Label vertikal untuk Grafik yang dihasilkan."
-
-#: graph_templates.php graph_templates_items.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Label Vertikal"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Avg:"
@@ -2611,6 +2510,10 @@ msgstr "Maks:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2765,6 +2668,10 @@ msgstr "Judul"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Total Baris"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Label Vertikal"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -3102,6 +3009,11 @@ msgstr "Dari sana Anda bisa mendapatkan informasi lebih lanjut."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Berbasis Templat Grafik"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Templat Grafik"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -4071,6 +3983,10 @@ msgstr "Jerman"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafik"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Input Item Grafik"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
