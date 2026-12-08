@@ -18,13 +18,13 @@
                             <a href="#" id="graph_{{ graph_id }}_csv" class="iconLink properties"><img class="drillDown" src="{{ base }}images/table_go.png" alt="" title="{{ labels.data }}"></a><br>
                         {% else %}
                             <a class="iconLink utils" href="#" id="graph_{{ graph_id }}_util" graph_start="{{ row.start }}" graph_end="{{ row.end }}" rra_id="{{ row.id }}"><img class="drillDown" src="{{ base }}images/cog.png" alt="" title="{{ labels.utils }}"></a><br>
-                            <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{{ row.csv_url }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ labels.csv }}"></a><br>
+                            <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_xport.php')|trim('/', 'left') }}?{{ row.csv_query }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ labels.csv }}"></a><br>
                         {% endif %}
                         {% if edit %}
-                            <a class="iconLink" role="link" title="{{ labels.edit }}" href="{{ base }}graph_templates.php?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
+                            <a class="iconLink" role="link" title="{{ labels.edit }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
                         {% endif %}
                         {% if realtime %}
-                            <a class="iconLink graphRealtime" href="{{ base }}graph_realtime.php?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>
+                            <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>
                         {% endif %}
                         {{ row.aggregate_link }}{{ row.plugin_buttons }}
                     </td>
