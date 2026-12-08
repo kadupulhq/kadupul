@@ -34,6 +34,8 @@ def main():
         session = login()
         user_id = int(harness.sql("SELECT id FROM user_auth WHERE username='admin' LIMIT 1").strip())
         verify_about(harness, session, user_id, check)
+        # The legacy report URL forwards to the Symfony endpoint, which accepts POST only.
+        check(session.request('/csp_report.php')['status'] == 405, 'The legacy CSP report entry forwards to the Symfony endpoint')
         for column, value, restore in [('enabled', '', 'on'), ('locked', 'on', '')]:
             harness.sql(f"UPDATE user_auth SET {column}='{value}' WHERE id={user_id}")
             check(session.request('/app.php/about')['status'] == 401, 'About rejects current ' + column + ' account')

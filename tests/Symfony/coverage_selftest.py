@@ -265,7 +265,7 @@ def main():
         'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php',
         'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php',
         'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php',
-        'about.php', 'src/Platform/Infrastructure/Symfony/Controller/AboutController.php',
+        'about.php', 'csp_report.php', 'src/Platform/Infrastructure/Symfony/Controller/AboutController.php',
         'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php',
         'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php',
         'src/IdentityAccess/Application/Port/LocalCredentials.php',
