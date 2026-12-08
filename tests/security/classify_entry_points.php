@@ -123,8 +123,8 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'install/install.php' => '1df3a504b3dbca8b1c894412621d5e3fcc842414ce92dbfa231f4d1102d633b9',
     'install/background.php' => 'e5f6566d90a88eae13d0fa05c7d818a876f968bb75a37083f570d86642bbf237',
     'install/installer-bootstrap.php' => '1dc2ba4f219239ebf06e6f1da1d0423ef1203314244cec3a27b21a013b596793',
-    'include/auth.php' => 'b7d626ff18b6390b140af289ecf5c98060af6435176222ceda3ad67abe12d90a',
-    'lib/auth.php' => '7f87cd4524ea7b68e75eaaab9692f8bf470cb2d851b62bdc236bed1f0a568ef7',
+    'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
+    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -310,7 +310,7 @@ const ABOUT_ACCESS_ADAPTER = 'Kadupul\IdentityAccess\Infrastructure\Legacy\Legac
 // service binding. A changed helper or binding must be reviewed again.
 const ABOUT_AUTHENTICATION_SOURCES = [
     'lib/session_metadata.php' => '5f6dbc41496610da1404620d84494c3833485be60ab4ec90091540d29230c5e3',
-    'lib/auth.php' => '7f87cd4524ea7b68e75eaaab9692f8bf470cb2d851b62bdc236bed1f0a568ef7',
+    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -329,9 +329,9 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/BrowserAuthenticationSql.php' => '4ea5051e7f3c5a3811fc5a451cf29caa5cb448c74bdfcfbd3fb7544076d89146',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAuthenticationSession.php' => '99fc9466a26a1acbdd3063dc16193cf7020c885eab30be97c962e17b59f9b2bf',
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationFileSessionHandler.php' => '941e8b6a6673a9a6956a1c6bf15397428f66a515c6b12fe812a31b1419b33a2a',
-    'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => '441e248c750fb0aade8791c3359addf72c7974fd1f10d14db7a9b3319aa403b4',
+    'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
-    'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '20a937028f23c90d9b4d128f793111becd6ffafac82531096684882eaf3263e9',
+    'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
     'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
 ];
 
@@ -1424,8 +1424,8 @@ function reviewed_native_session_facade(string $root): bool
 {
     $source = parse_file($root, 'include/session.php');
     $registry = $root . '/src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php';
-    return $source !== null && digest($source, true) === '0a600b73fb2fcc958b3c2dbcf1d7be0b3b9df2f139377b4eba4da211fbe49f5d'
-        && is_file($registry) && hash_file('sha256', $registry) === 'd27dc70a6b2b9d8edad121613abd1b4a34586afabf8a50d94b90ca4e7f12ef38';
+    return $source !== null && digest($source, true) === '7ce9b27d504eab0eee584a07ff8112fd15250bd5c203391f012088875277804a'
+        && is_file($registry) && hash_file('sha256', $registry) === '97d88ebf34dc1e6b796189f7671e598e89e82e080a8edb48249198f6648f29b7';
 }
 
 function reviewed_call(string $root, string $path, Node $node): bool
@@ -1458,7 +1458,7 @@ function reviewed_call(string $root, string $path, Node $node): bool
                     if (!$stmt instanceof Stmt\Class_ || $stmt->name?->toString() !== 'CactiDatabaseSessionHandler') continue;
                     // Reviewed native delegate signatures and bodies, including
                     // open/read before authentication, are part of admission.
-                    return digest([$stmt]) === 'abf2cc497ef1';
+                    return digest([$stmt]) === '23e9048e67e5';
                 }
                 return false;
             }
@@ -2342,7 +2342,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'de8c463f0d86b9513973471ad2bacfa963639e1861451d0e9f53b1eb790ac3a7',
+    'config/packages/framework.yaml' => '65a641900bc9063676d9f6eae6536ffca652cc9f20476d5ec578a3822f6be30c',
     'config/packages/security.yaml' => 'de6bcda8a99c6c8e5541db70b46dc328170b3e7dfe9105804f009ec85fc57a20',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -2367,10 +2367,10 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
     'templates/platform/logout_message.html.twig' => 'f710aad05e2c4ec4aa73aa50d4c09556f0987389067d6d7c54f70fe23cec8b04',
-    'include/auth.php' => 'b7d626ff18b6390b140af289ecf5c98060af6435176222ceda3ad67abe12d90a',
+    'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'lib/auth.php' => '7f87cd4524ea7b68e75eaaab9692f8bf470cb2d851b62bdc236bed1f0a568ef7',
+    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -2383,7 +2383,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/IdentityAccess/Application/Port/AccountLockoutStatus.php' => '54d4a8d16b5df9320d99752c35e5173e96ceac8500eab86945115809e41c1e32',
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
-    'include/layout.js' => '8ef9c29606a992fd8b69d115115688c74e887dc087aaf0bd3c8615b8e560875c',
+    'include/layout.js' => '1ccc4fac42d10c271559be80e6c02372a08ac167337902f4df8f132606ed7549',
     'include/vendor/csrf/csrf-magic.php' => '4159c4d545c18181fbda73c99d00722de5dc9138ad1e75830d45740ce09511f0',
     'include/vendor/csrf/csrf-conf.php' => '61034f42285445bda52e24bb14d53697909553c96eec7f6a9d93247b28689514',
 ];
@@ -3127,7 +3127,7 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
     ],
-    // The network editor shares the reviewed automation realm check; these keys
+    // The network editor, bulk actions and legacy forwarder share the reviewed automation realm check; these keys
     // precede the list page's prefix, which uses AdministrationListAccess.
     '/automation/networks/new' => [
         'label' => 'discovery network',
@@ -3139,6 +3139,24 @@ const REVIEWED_FEATURE_ACCESS = [
         ],
     ],
     '/automation/networks/{id}' => [
+        'label' => 'discovery network',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/networks/actions' => [
+        'label' => 'discovery network',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/networks/legacy' => [
         'label' => 'discovery network',
         'realm' => 23,
         'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',

@@ -1308,7 +1308,8 @@ function html_icon(string $name, string $label, array $attrs = array()): string
     return $markup . '></i>';
 }
 
-/* html_split_string - takes a string and breaks it into a number of <br> separated segments
+/* html_split_string - takes a plain text string and breaks it into a number of
+        HTML-escaped, <br> separated segments
    @arg $string - string to be modified and returned
    @arg $length - the maximal string length to split to
    @arg $forgiveness - the maximum number of characters to walk back from to determine
@@ -1324,7 +1325,7 @@ function html_split_string($string, $length = 90, $forgiveness = 10)
         if (mb_strlen($string, 'UTF-8') > $length) {
             for ($i = 0; $i < $forgiveness; $i++) {
                 if (substr($string, $length - $i, 1) == ' ') {
-                    $new_string .= mb_substr($string, 0, $length - $i, 'UTF-8') . '<br>';
+                    $new_string .= html_escape(mb_substr($string, 0, $length - $i, 'UTF-8')) . '<br>';
 
                     break;
                 }
@@ -1332,7 +1333,7 @@ function html_split_string($string, $length = 90, $forgiveness = 10)
 
             $string = mb_substr($string, $length - $i, NULL, 'UTF-8');
         } else {
-            $new_string .= $string;
+            $new_string .= html_escape($string);
             $done        = true;
         }
 
@@ -2355,8 +2356,8 @@ function html_host_filter($host_id = '-1', $call_back = 'applyFilter', $sql_wher
 					<input type='text' size='28' id='host' value='<?php print html_escape($hostname);?>'>
 				</span>
 			</span>
-			<input type='hidden' id='host_id' name='host_id' value='<?php print $host_id;?>'>
-			<input type='hidden' id='call_back' value='<?php print $call_back;?>'>
+			<input type='hidden' id='host_id' name='host_id' value='<?php print html_escape($host_id);?>'>
+			<input type='hidden' id='call_back' value='<?php print html_escape($call_back);?>'>
 		</td>
 	<?php
     }

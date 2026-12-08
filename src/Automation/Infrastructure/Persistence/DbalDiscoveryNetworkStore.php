@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Kadupul\Automation\Infrastructure\Persistence;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Kadupul\Automation\Application\Port\AutomationTemplateAccess;
 use Kadupul\Automation\Application\Port\DiscoveryNetworkStore;
@@ -25,15 +27,21 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 /**
  * automation_networks. poller_automation.php reads the General settings when
  * it schedules and runs a discovery, and writes the run state columns, which
- * this store never changes.
+ * this store never changes. A bulk action locks its networks in ID order.
  */
 #[AsAlias(DiscoveryNetworkStore::class)]
 final readonly class DbalDiscoveryNetworkStore implements DiscoveryNetworkStore
 {
     // Every table a write changes or locks, with the permission tables the actor recheck reads.
-    private const array WRITE_TABLES = ['automation_networks', 'poller', 'sites', 'automation_snmp', 'user_auth', 'user_auth_realm', 'user_auth_group',
+    // automation_processes is a MEMORY table the discovery processes rewrite, so
+    // it cannot join the transaction; the cancel flag is the only write there.
+    private const array WRITE_TABLES = ['automation_networks', 'automation_devices', 'poller', 'sites', 'automation_snmp', 'user_auth', 'user_auth_realm', 'user_auth_group',
         'user_auth_group_realm', 'user_auth_group_members', 'settings'];
     private const string STALE = 'The discovery network changed since you opened this form. Reload before saving.';
+    private const string SELECTION_INVALID = 'Invalid Network selection.';
+    private const string SELECTION_MISSING = 'One or more selected Networks no longer exist.';
+    /** automation_networks.id is an unsigned int column. */
+    private const int MAX_ID = 4294967295;
 
     private AuditedPrimaryWrite $writes;
 
@@ -109,9 +117,94 @@ final readonly class DbalDiscoveryNetworkStore implements DiscoveryNetworkStore
     public function find(int $id): ?DiscoveryNetwork
     {
         $row = $this->database->fetchAssociative('SELECT ' . implode(', ', DiscoveryNetwork::REVISION_COLUMNS) . ', total_ips FROM automation_networks WHERE id = ?', [$id]);
-        if ($row === false) {
-            return null;
+        return $row === false ? null : self::network($row);
+    }
+
+    public function findNetworks(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
         }
+        $networks = [];
+        foreach ($this->database->fetchAllAssociative(
+            'SELECT ' . implode(', ', DiscoveryNetwork::REVISION_COLUMNS) . ', total_ips FROM automation_networks WHERE id IN (?) ORDER BY id',
+            [$ids],
+            [ArrayParameterType::INTEGER],
+        ) as $row) {
+            $networks[self::int($row['id'], 0)] = self::network($row);
+        }
+        return $networks;
+    }
+
+    public function deleteNetworks(int $actorId, array $ids, array $revisions): void
+    {
+        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
+        $this->writes->run($actorId, 'delete', 'automation_network', function () use ($ids, $revisions): void {
+            $this->lockNetworks($ids, $revisions);
+            if ($this->database->executeStatement('DELETE FROM automation_networks WHERE id IN (?)', [$ids], [ArrayParameterType::INTEGER]) !== count($ids)) {
+                throw new \RuntimeException('Network deletion was not confirmed.');
+            }
+            $this->database->executeStatement('DELETE FROM automation_devices WHERE network_id IN (?)', [$ids], [ArrayParameterType::INTEGER]);
+        });
+    }
+
+    public function setEnabled(int $actorId, array $ids, array $revisions, bool $enabled): void
+    {
+        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
+        $this->writes->run($actorId, $enabled ? 'enable' : 'disable', 'automation_network', function () use ($ids, $revisions, $enabled): void {
+            $this->lockNetworks($ids, $revisions);
+            // The legacy values: 'on' and the empty string. A network that already had the value is not an error.
+            $this->database->executeStatement(
+                'UPDATE automation_networks SET enabled = ? WHERE id IN (?)',
+                [$enabled ? 'on' : '', $ids],
+                [ParameterType::STRING, ArrayParameterType::INTEGER],
+            );
+        });
+    }
+
+    public function cancelDiscovery(int $actorId, array $ids, array $revisions): void
+    {
+        AuditedPrimaryWrite::assertSelection($ids, $revisions, self::MAX_SELECTION, self::MAX_ID, self::SELECTION_INVALID, self::STALE);
+        $this->writes->run($actorId, 'cancel', 'automation_network', function () use ($ids, $revisions): void {
+            $this->lockNetworks($ids, $revisions);
+            // The master process polls this flag. IGNORE as legacy did; zero rows means nothing was running.
+            $ignore = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? 'IGNORE ' : '';
+            $this->database->executeStatement(
+                'UPDATE ' . $ignore . "automation_processes SET command = 'cancel' WHERE task = 'tmaster' AND network_id IN (?)",
+                [$ids],
+                [ArrayParameterType::INTEGER],
+            );
+        });
+    }
+
+    /**
+     * Lock the selected networks in ID order and compare each with the revision the form showed.
+     *
+     * @param non-empty-list<int> $ids
+     * @param array<int, string> $revisions
+     */
+    private function lockNetworks(array $ids, array $revisions): void
+    {
+        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' FOR UPDATE' : '';
+        $found = 0;
+        foreach ($this->database->fetchAllAssociative(
+            'SELECT ' . implode(', ', DiscoveryNetwork::REVISION_COLUMNS) . ' FROM automation_networks WHERE id IN (?) ORDER BY id' . $lock,
+            [$ids],
+            [ArrayParameterType::INTEGER],
+        ) as $row) {
+            if (!hash_equals(DiscoveryNetwork::revisionOf($row), $revisions[self::int($row['id'], 0)] ?? '')) {
+                throw new \InvalidArgumentException(self::STALE);
+            }
+            $found++;
+        }
+        if ($found !== count($ids)) {
+            throw new \InvalidArgumentException(self::SELECTION_MISSING);
+        }
+    }
+
+    /** @param array<string, mixed> $row */
+    private static function network(array $row): DiscoveryNetwork
+    {
         $settings = [];
         foreach (DiscoveryNetworkChange::FLAGS as $flag) {
             $settings[$flag] = self::text($row[$flag]) === 'on';

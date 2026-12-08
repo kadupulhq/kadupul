@@ -47,6 +47,9 @@ if (defined('SNMP_QUERY_NATIVE_TEST_COVERAGE')) {
     foreach (array('lib/data_query.php', 'lib/data_query_runtime.php', 'src/Platform/Infrastructure/Legacy/LegacyDatabaseFailureScope.php',
         'src/Platform/Infrastructure/Legacy/LegacyConnectionRegistry.php', 'lib/xml.php') as $file) $coverageFilter->includeFile($coverageRoot . '/' . $file);
 }
+if (defined('LEGACY_DATABASE_RUNTIME_TEST_COVERAGE')) {
+    $coverageFilter->includeFile($coverageRoot . '/lib/database.php');
+}
 if (defined('UPGRADE_BOUNDARY_TEST_COVERAGE') || defined('INSTALLER_VERSION_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/installer.php');
     $coverageFilter->includeFile($coverageRoot . '/src/Platform/Infrastructure/Persistence/InstallerVersionWriter.php');
@@ -418,6 +421,11 @@ if (defined('REPORT_SECURITY_TEST_COVERAGE')) {
 if (defined('NETWORK_ADDRESS_ENTRY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/functions.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/ping.php');
+}
+if (defined('SHARED_HELPER_BINDING_TEST_COVERAGE')) {
+    foreach (array('api_automation_tools', 'api_data_source', 'api_device', 'auth', 'html', 'html_graph', 'html_reports', 'html_tree', 'html_validate', 'template') as $library) {
+        $coverageFilter->includeFile($coverageRoot . '/lib/' . $library . '.php');
+    }
 }
 if (defined('PROFILE_SECURITY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/auth_profile.php');
