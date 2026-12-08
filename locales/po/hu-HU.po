@@ -129,7 +129,7 @@ msgstr "Társítás aggregátumhoz"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
@@ -138,7 +138,7 @@ msgstr "Mégse"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -147,7 +147,7 @@ msgstr "Törlés"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -188,7 +188,7 @@ msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
@@ -209,7 +209,7 @@ msgstr "Új aggregátum létrehozása aggregátumokból"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
+#: include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -218,7 +218,7 @@ msgstr "Alapértelmezett"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
 #: managers.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
@@ -248,7 +248,7 @@ msgstr "Társítás megszüntetése aggregátumtól"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
@@ -276,7 +276,7 @@ msgid "Hide Item Details"
 msgstr "Elemrészletek elrejtése"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: data_templates.php graph_templates.php graphs.php
 #: lib/api_automation.php pollers.php tree.php user_admin.php
 #: user_group_admin.php
 msgid "ID"
@@ -317,7 +317,7 @@ msgstr "Új aggregátum"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -398,7 +398,7 @@ msgstr "Vissza"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -408,7 +408,7 @@ msgstr "Keresés"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -478,7 +478,7 @@ msgstr "Grafikon hibakeresési mód bekapcsolása"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
@@ -531,7 +531,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikonsablon(ok) törléséhez."
 
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Törölhető"
 
@@ -539,7 +539,7 @@ msgstr "Törölhető"
 msgid "Delete Color Template(s)"
 msgstr "Színsablon(ok) törlése"
 
-#: aggregate_templates.php graphs.php host_templates.php
+#: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
 #: tree.php
 msgid "Graph Template"
@@ -1276,7 +1276,7 @@ msgid "Active"
 msgstr "Aktív"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 #: plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Összes"
@@ -1873,7 +1873,7 @@ msgstr[0] "Adatlekérdezés törlése"
 msgstr[1] "Adatlekérdezések törlése"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Duplicate"
 msgstr "Megkettőzés"
 
@@ -2479,7 +2479,7 @@ msgstr "Ez az érték le van tiltva, mert az eszközből származik, és csak ol
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ez az érték le van tiltva, mert vagy az eszközből származik, vagy egy speciális adatlekérdezési objektumból, amely a kritikus adatlekérdezési társításokat tartja nyilván."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Címformátum:"
 
@@ -3313,87 +3313,19 @@ msgstr "A(z) „%s” dokumentumoldal helyben nem érhető el."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "FIGYELMEZTETÉS: A(z) %s Kadupul oldal súlyos hibát okozott a következő felhasználónál: %s (%d)!"
 
-#: host_templates.php include/global_form.php
+#: include/global_form.php
 msgid "Class"
 msgstr "Osztály"
 
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Kattintson a „Folytatás” gombra a kijelölt eszközsablon(ok)hoz társított eszközök szinkronizálásához.  Vegye figyelembe, hogy ez a művelet az eszközsablonhoz rendelt eszközök számától függően hosszabb ideig tarthat."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő eszközsablon(ok) törléséhez."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő eszközsablon(ok) megkettőzéséhez.  Opcionálisan módosíthatja az új eszközsablon(ok) címét."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Eszközsablon(ok) törlése"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Eszközosztály"
-
-#: host_templates.php lib/api_automation.php
+#: lib/api_automation.php
 msgid "Device Template Name"
 msgstr "Eszközsablon neve"
 
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Eszközsablonok"
 
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "A használatban lévő eszközsablonok nem törölhetők.  Használatban lévőnek számít az az eszközsablon, amelyre egy eszköz hivatkozik."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Használó eszközök"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Eszközsablon(ok) megkettőzése"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Van eszköze"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Nem található eszközsablon"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Eszközök szinkronizálása"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Eszközök szinkronizálása az eszközsablon(ok)kal"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Az eszközsablon osztálya.  Az osztály nevének tükröznie kell a funkcióját."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Az eszközsablon belső adatbázis-azonosítója.  Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Az eszközsablon neve."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Az eszközsablont használó eszközök száma."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Unassigned"
 msgstr "Nincs hozzárendelve"
 

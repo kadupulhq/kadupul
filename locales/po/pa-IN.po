@@ -129,7 +129,7 @@ msgstr "ਏਗਰੀਗੇਟ ਨਾਲ ਜੋੜੋ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
@@ -138,7 +138,7 @@ msgstr "ਰੱਦ ਕਰੋ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -147,7 +147,7 @@ msgstr "ਸਾਫ਼ ਕਰੋ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -188,7 +188,7 @@ msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਏਗਰੀਗੇਟ ਗ੍ਰਾਫ਼
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
@@ -209,7 +209,7 @@ msgstr "ਏਗਰੀਗੇਟਾਂ ਤੋਂ ਨਵਾਂ ਏਗਰੀਗੇਟ
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
+#: include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -218,7 +218,7 @@ msgstr "ਮੂਲ"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
 #: managers.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
@@ -248,7 +248,7 @@ msgstr "ਏਗਰੀਗੇਟ ਤੋਂ ਵੱਖ ਕਰੋ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
@@ -276,7 +276,7 @@ msgid "Hide Item Details"
 msgstr "ਆਈਟਮ ਦੇ ਵੇਰਵੇ ਲੁਕਾਓ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: data_templates.php graph_templates.php graphs.php
 #: lib/api_automation.php pollers.php tree.php user_admin.php
 #: user_group_admin.php
 msgid "ID"
@@ -317,7 +317,7 @@ msgstr "ਨਵਾਂ ਏਗਰੀਗੇਟ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -398,7 +398,7 @@ msgstr "ਵਾਪਸ ਜਾਓ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -408,7 +408,7 @@ msgstr "ਖੋਜੋ"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -478,7 +478,7 @@ msgstr "ਗ੍ਰਾਫ਼ ਡੀਬੱਗ ਮੋਡ ਚਾਲੂ ਕਰੋ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
@@ -531,7 +531,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਏਗਰੀਗੇਟ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਮਿਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
 
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "ਮਿਟਾਉਣਯੋਗ"
 
@@ -539,7 +539,7 @@ msgstr "ਮਿਟਾਉਣਯੋਗ"
 msgid "Delete Color Template(s)"
 msgstr "ਰੰਗ ਟੈਮਪਲੇਟ ਮਿਟਾਓ"
 
-#: aggregate_templates.php graphs.php host_templates.php
+#: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
 #: tree.php
 msgid "Graph Template"
@@ -1276,7 +1276,7 @@ msgid "Active"
 msgstr "ਸਰਗਰਮ"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 #: plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "ਸਭ"
@@ -1873,7 +1873,7 @@ msgstr[0] "ਡਾਟਾ ਕੁਏਰੀ ਮਿਟਾਓ"
 msgstr[1] "ਡਾਟਾ ਕੁਏਰੀਆਂ ਮਿਟਾਓ"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Duplicate"
 msgstr "ਡੁਪਲੀਕੇਟ"
 
@@ -2479,7 +2479,7 @@ msgstr "ਇਹ ਮੁੱਲ ਅਸਮਰੱਥ ਹੈ ਕਿਉਂਕਿ ਇਹ 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "ਇਹ ਮੁੱਲ ਅਸਮਰੱਥ ਹੈ ਕਿਉਂਕਿ ਇਸਦਾ ਮੁੱਲ ਜਾਂ ਤਾਂ ਡਿਵਾਈਸ ਤੋਂ ਲਿਆ ਗਿਆ ਹੈ ਜਾਂ ਕਿਸੇ ਵਿਸ਼ੇਸ਼ ਡਾਟਾ ਕੁਏਰੀ ਆਬਜੈਕਟ ਤੋਂ ਜੋ ਮਹੱਤਵਪੂਰਨ ਡਾਟਾ ਕੁਏਰੀ ਸਬੰਧਾਂ ਦਾ ਹਿਸਾਬ ਰੱਖਦਾ ਹੈ।"
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "ਸਿਰਲੇਖ ਦਾ ਫਾਰਮੈਟ:"
 
@@ -3313,87 +3313,19 @@ msgstr "ਦਸਤਾਵੇਜ਼ ਪੰਨੇ '%s' ਤੱਕ ਸਥਾਨਕ ਤ
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ਚੇਤਾਵਨੀ: Kadupul ਪੰਨੇ:%s ਨੇ ਉਪਭੋਗਤਾ:%s ਲਈ ਘਾਤਕ ਗਲਤੀ %d ਪੈਦਾ ਕੀਤੀ!"
 
-#: host_templates.php include/global_form.php
+#: include/global_form.php
 msgid "Class"
 msgstr "ਸ਼੍ਰੇਣੀ"
 
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "ਚੁਣੇ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟਾਂ ਨਾਲ ਜੁੜੀਆਂ ਡਿਵਾਈਸਾਂ ਨੂੰ ਸਿੰਕ੍ਰੋਨਾਈਜ਼ ਕਰਨ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।  ਧਿਆਨ ਦਿਓ ਕਿ ਇਸ ਕਾਰਵਾਈ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ, ਜੋ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਨਾਲ ਮੈਪ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ ਦੀ ਗਿਣਤੀ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।"
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਮਿਟਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।"
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "ਹੇਠਾਂ ਦਿੱਤੇ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟਾਂ ਦੀ ਡੁਪਲੀਕੇਟ ਬਣਾਉਣ ਲਈ 'ਜਾਰੀ ਰੱਖੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।  ਵਿਕਲਪਿਕ ਤੌਰ ਉੱਤੇ ਨਵੇਂ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟਾਂ ਦਾ ਸਿਰਲੇਖ ਬਦਲੋ।"
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਮਿਟਾਓ"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "ਡਿਵਾਈਸ ਸ਼੍ਰੇਣੀ"
-
-#: host_templates.php lib/api_automation.php
+#: lib/api_automation.php
 msgid "Device Template Name"
 msgstr "ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਦਾ ਨਾਮ"
 
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Device Templates"
 msgstr "ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ"
 
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "ਵਰਤੋਂ ਵਿੱਚ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕਦੇ।  ਵਰਤੋਂ ਵਿੱਚ ਹੋਣ ਦਾ ਮਤਲਬ ਹੈ ਕਿਸੇ ਡਿਵਾਈਸ ਦੁਆਰਾ ਹਵਾਲਾ ਦਿੱਤਾ ਜਾਣਾ।"
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "ਵਰਤ ਰਹੀਆਂ ਡਿਵਾਈਸਾਂ"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "ਡਿਵਾਈਸ ਟੈਮਪਲੇਟਾਂ ਦੀ ਡੁਪਲੀਕੇਟ ਬਣਾਓ"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "ਡਿਵਾਈਸਾਂ ਹਨ"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "ਕੋਈ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਨਹੀਂ ਮਿਲਿਆ"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "ਡਿਵਾਈਸਾਂ ਸਿੰਕ ਕਰੋ"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "ਡਿਵਾਈਸਾਂ ਨੂੰ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟਾਂ ਨਾਲ ਸਿੰਕ ਕਰੋ"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "ਇਸ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਦੀ ਸ਼੍ਰੇਣੀ।  ਸ਼੍ਰੇਣੀ ਦਾ ਨਾਮ ਇਸਦੇ ਕੰਮ ਦੀ ਨੁਮਾਇੰਦਗੀ ਕਰਨ ਵਾਲਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "ਇਸ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਲਈ ਅੰਦਰੂਨੀ ਡਾਟਾਬੇਸ ID।  ਆਟੋਮੇਸ਼ਨ ਜਾਂ ਡੀਬੱਗਿੰਗ ਕਰਨ ਵੇਲੇ ਲਾਭਦਾਇਕ।"
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "ਇਸ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਦਾ ਨਾਮ।"
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "ਇਸ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ ਨੂੰ ਵਰਤ ਰਹੀਆਂ ਡਿਵਾਈਸਾਂ ਦੀ ਗਿਣਤੀ।"
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Unassigned"
 msgstr "ਨਿਰਧਾਰਤ ਨਹੀਂ"
 

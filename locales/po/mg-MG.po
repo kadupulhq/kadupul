@@ -129,7 +129,7 @@ msgstr "Ampifandraiso amin'ny Kisary mitambatra"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
@@ -138,7 +138,7 @@ msgstr "Aoka ihany"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -147,7 +147,7 @@ msgstr "Diovy"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -188,7 +188,7 @@ msgstr "Tsindrio ny 'Tohizo' raha hametraka ireto Kisary mitambatra manaraka ire
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
@@ -209,7 +209,7 @@ msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
+#: include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -218,7 +218,7 @@ msgstr "Voafaritra mialoha"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
 #: managers.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
@@ -248,7 +248,7 @@ msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
@@ -276,7 +276,7 @@ msgid "Hide Item Details"
 msgstr "Afeno ny Antsipirian'ny Singa"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: data_templates.php graph_templates.php graphs.php
 #: lib/api_automation.php pollers.php tree.php user_admin.php
 #: user_group_admin.php
 msgid "ID"
@@ -317,7 +317,7 @@ msgstr "Kisary mitambatra vaovao"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -398,7 +398,7 @@ msgstr "Miverena"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -408,7 +408,7 @@ msgstr "Fikarohana"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -478,7 +478,7 @@ msgstr "Velomy ny fomba famahana olana ho an'ny Kisary"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
@@ -531,7 +531,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Tsindrio ny 'Tohizo' raha Hamafa ireto Lasitra Kisary Mitambatra manaraka ireto."
 
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Azo Fafana"
 
@@ -539,7 +539,7 @@ msgstr "Azo Fafana"
 msgid "Delete Color Template(s)"
 msgstr "Fafao ny Lasitra Loko"
 
-#: aggregate_templates.php graphs.php host_templates.php
+#: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
 #: tree.php
 msgid "Graph Template"
@@ -1276,7 +1276,7 @@ msgid "Active"
 msgstr "Mavitrika"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 #: plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Rehetra"
@@ -1873,7 +1873,7 @@ msgstr[0] "Fafao ny Fanontaniana angon-drakitra"
 msgstr[1] "Fafao ireo Fanontaniana angon-drakitra"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Duplicate"
 msgstr "Ataovy dika mitovy"
 
@@ -2479,7 +2479,7 @@ msgstr "Tsy mandeha ity sanda ity satria avy amin'ny fitaovana izy ary vakiana i
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Tsy mandeha ity sanda ity satria na avy amin'ny fitaovana izy na avy amin'ny zavatra manokana Fangatahana angona izay manara-maso ny fifandraisana manan-danja amin'ny Fangatahana angona."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Endriky ny lohateny:"
 
@@ -3313,87 +3313,19 @@ msgstr "Tsy tratra eo an-toerana ny pejy antontan-taratasy '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "FAMPITANDREMANA: Ny pejy Kadupul:%s ho an'ny Mpampiasa:%s dia niteraka hadisoana lehibe %d!"
 
-#: host_templates.php include/global_form.php
+#: include/global_form.php
 msgid "Class"
 msgstr "Sokajy"
 
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Tsindrio ny 'Tohizo' hampifanarahana ny Fitaovana mifandray amin'ny Lasitra Fitaovana voafidy. Mariho fa mety haharitra ela ity hetsika ity arakaraka ny isan'ny Fitaovana mifamatotra amin'ny Lasitra Fitaovana."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Tsindrio ny 'Tohizo' hamafana ireto Lasitra Fitaovana manaraka ireto."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Tsindrio ny 'Tohizo' hanaovana dika mitovy amin'ireto Lasitra Fitaovana manaraka ireto. Azonao ovaina raha tiana ny lohatenin'ireo Lasitra Fitaovana vaovao."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Fafao ny Lasitra Fitaovana"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Sokajin'ny Fitaovana"
-
-#: host_templates.php lib/api_automation.php
+#: lib/api_automation.php
 msgid "Device Template Name"
 msgstr "Anaran'ny Lasitra Fitaovana"
 
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Lasitra Fitaovana"
 
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "Ny Lasitra Fitaovana efa ampiasaina dia tsy azo Fafana. Ny hoe ampiasaina dia midika fa tondroin'ny Fitaovana iray."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Fitaovana mampiasa azy"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Hanao dika mitovy amin'ny Lasitra Fitaovana"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Misy Fitaovana"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Tsy nahitana Lasitra Fitaovana"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Hampifanaraka Fitaovana"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Hampifanaraka Fitaovana amin'ny Lasitra Fitaovana"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Ny Sokajin'ity Lasitra Fitaovana ity. Ny Anaran'ny Sokajy dia tokony haneho ny asany."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Ny ID anatiny ao amin'ny angon-drakitra ho an'ity Lasitra Fitaovana ity. Ilaina rehefa manao fanaovana ho azy na fitiliana olana."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Ny anaran'ity Lasitra Fitaovana ity."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Ny isan'ny Fitaovana mampiasa ity Lasitra Fitaovana ity."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Unassigned"
 msgstr "Tsy voatendry"
 

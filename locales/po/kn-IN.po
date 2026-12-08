@@ -129,7 +129,7 @@ msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜಿಸಿ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
+#: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
 #: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
@@ -138,7 +138,7 @@ msgstr "ರದ್ದುಮಾಡಿ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php user_domains.php
@@ -147,7 +147,7 @@ msgstr "ತೆರವುಗೊಳಿಸಿ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php
 #: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -188,7 +188,7 @@ msgstr "ಕೆಳಗಿನ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್(ಗಳನ್
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
@@ -209,7 +209,7 @@ msgstr "ಸಮುಚ್ಚಯಗಳಿಂದ ಹೊಸ ಸಮುಚ್ಚಯವ�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
+#: include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -218,7 +218,7 @@ msgstr "ಡೀಫಾಲ್ಟ್"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
+#: include/global_arrays.php include/global_settings.php
 #: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
 #: managers.php pollers.php tree.php user_admin.php user_domains.php
 #: user_group_admin.php
@@ -248,7 +248,7 @@ msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜನೆ ತೆ�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php tree.php
 #: user_admin.php
@@ -276,7 +276,7 @@ msgid "Hide Item Details"
 msgstr "ಐಟಂ ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: data_templates.php graph_templates.php graphs.php
 #: lib/api_automation.php pollers.php tree.php user_admin.php
 #: user_group_admin.php
 msgid "ID"
@@ -317,7 +317,7 @@ msgstr "ಹೊಸ ಸಮುಚ್ಚಯ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
@@ -398,7 +398,7 @@ msgstr "ಹಿಂತಿರುಗಿ"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -408,7 +408,7 @@ msgstr "ಹುಡುಕಿ"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -478,7 +478,7 @@ msgstr "ಗ್ರಾಫ್ ಡೀಬಗ್ ಮೋಡ್ ಆನ್ ಮಾಡಿ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
@@ -531,7 +531,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "ಕೆಳಗಿನ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
 
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "ಅಳಿಸಬಹುದಾದ"
 
@@ -539,7 +539,7 @@ msgstr "ಅಳಿಸಬಹುದಾದ"
 msgid "Delete Color Template(s)"
 msgstr "ಬಣ್ಣ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ಅಳಿಸಿ"
 
-#: aggregate_templates.php graphs.php host_templates.php
+#: aggregate_templates.php graphs.php
 #: include/global_arrays.php include/global_form.php lib/html_reports.php
 #: tree.php
 msgid "Graph Template"
@@ -1276,7 +1276,7 @@ msgid "Active"
 msgstr "ಸಕ್ರಿಯ"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php
 #: plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "ಎಲ್ಲಾ"
@@ -1873,7 +1873,7 @@ msgstr[0] "ಡೇಟಾ ಕ್ವೆರಿ ಅಳಿಸಿ"
 msgstr[1] "ಡೇಟಾ ಕ್ವೆರಿಗಳನ್ನು ಅಳಿಸಿ"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Duplicate"
 msgstr "ನಕಲು"
 
@@ -2479,7 +2479,7 @@ msgstr "ಈ ಮೌಲ್ಯವನ್ನು ಸಾಧನದಿಂದ ಪಡೆಯ
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "ಈ ಮೌಲ್ಯವನ್ನು ಸಾಧನದಿಂದ ಪಡೆಯಲಾಗಿರುವುದರಿಂದ ಅಥವಾ ಪ್ರಮುಖ ಡೇಟಾ ಕ್ವೆರಿ ಸಂಯೋಜನೆಗಳನ್ನು ಗಮನಿಸುವ ವಿಶೇಷ ಡೇಟಾ ಕ್ವೆರಿ ವಸ್ತುವಿನಿಂದ ಪಡೆಯಲಾಗಿರುವುದರಿಂದ ಇದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "ಶೀರ್ಷಿಕೆ ಸ್ವರೂಪ:"
 
@@ -3313,87 +3313,19 @@ msgstr "ಡಾಕ್ಯುಮೆಂಟ್ ಪುಟ '%s' ಅನ್ನು ಸ್�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ಎಚ್ಚರಿಕೆ: ಬಳಕೆದಾರ:%s ಗಾಗಿ Kadupul ಪುಟ:%s ಮಾರಣಾಂತಿಕ ದೋಷ %d ಉಂಟುಮಾಡಿದೆ!"
 
-#: host_templates.php include/global_form.php
+#: include/global_form.php
 msgid "Class"
 msgstr "ವರ್ಗ"
 
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "ಆಯ್ಕೆಮಾಡಿದ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳೊಂದಿಗೆ) ಸಂಯೋಜಿತವಾದ ಸಾಧನಗಳನ್ನು ಸಿಂಕ್ರೊನೈಸ್ ಮಾಡಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ.  ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿರುವ ಸಾಧನಗಳ ಸಂಖ್ಯೆಯನ್ನು ಅವಲಂಬಿಸಿ ಈ ಕ್ರಿಯೆಗೆ ಸ್ವಲ್ಪ ಸಮಯ ತೆಗೆದುಕೊಳ್ಳಬಹುದು ಎಂಬುದನ್ನು ಗಮನಿಸಿ."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "ಕೆಳಗಿನ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "ಕೆಳಗಿನ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ನಕಲು ಮಾಡಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ.  ಹೊಸ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳಿಗೆ) ಐಚ್ಛಿಕವಾಗಿ ಶೀರ್ಷಿಕೆ ಬದಲಾಯಿಸಿ."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ಅಳಿಸಿ"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "ಸಾಧನ ವರ್ಗ"
-
-#: host_templates.php lib/api_automation.php
+#: lib/api_automation.php
 msgid "Device Template Name"
 msgstr "ಸಾಧನ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು"
 
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Device Templates"
 msgstr "ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
 
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "ಬಳಕೆಯಲ್ಲಿರುವ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.  ಸಾಧನದಿಂದ ಉಲ್ಲೇಖಿಸಲ್ಪಟ್ಟಿರುವುದನ್ನು ಬಳಕೆಯಲ್ಲಿದೆ ಎಂದು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿದೆ."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "ಬಳಸುತ್ತಿರುವ ಸಾಧನಗಳು"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳನ್ನು) ನಕಲು ಮಾಡಿ"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "ಸಾಧನಗಳಿವೆ"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "ಯಾವುದೇ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "ಸಾಧನಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "ಸಾಧನಗಳನ್ನು ಸಾಧನ ಟೆಂಪ್ಲೇಟ್(ಗಳೊಂದಿಗೆ) ಸಿಂಕ್ ಮಾಡಿ"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "ಈ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ನ ವರ್ಗ.  ವರ್ಗದ ಹೆಸರು ಅದರ ಕಾರ್ಯವನ್ನು ಪ್ರತಿನಿಧಿಸುವಂತಿರಬೇಕು."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "ಈ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ನ ಆಂತರಿಕ ಡೇಟಾಬೇಸ್ ID.  ಸ್ವಯಂಚಾಲನ ಅಥವಾ ಡೀಬಗ್ ಮಾಡುವಾಗ ಉಪಯುಕ್ತ."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "ಈ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್‌ನ ಹೆಸರು."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "ಈ ಸಾಧನ ಟೆಂಪ್ಲೇಟ್ ಬಳಸುತ್ತಿರುವ ಸಾಧನಗಳ ಸಂಖ್ಯೆ."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
+#: include/global_arrays.php
 msgid "Unassigned"
 msgstr "ನಿಯೋಜಿಸಿಲ್ಲ"
 
