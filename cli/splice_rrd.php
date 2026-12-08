@@ -445,11 +445,9 @@ function getOldRRDValue(&$old_flat, $dsnum, $cf, $time) {
 
 		$result = $stmt->execute();
 
-		while ($row = $result->fetchArray()) {
-			return $row['value'];
-		}
+		$row = $result->fetchArray();
 
-		return 'NaN';
+		return $row ? $row['value'] : 'NaN';
 	} else {
 		if (!isset($old_flat[$dsnum][$cf])) {
 			debug("CF $cf Not found in flattened data.");
