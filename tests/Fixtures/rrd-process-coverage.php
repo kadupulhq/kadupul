@@ -417,6 +417,11 @@ if (defined('REPORT_SECURITY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/lib/html_reports.php');
     $coverageFilter->includeFile($coverageRoot . '/lib/reports.php');
 }
+if (defined('SHARED_HELPER_BINDING_TEST_COVERAGE')) {
+    foreach (array('api_automation_tools', 'api_data_source', 'api_device', 'auth', 'html', 'html_graph', 'html_reports', 'html_tree', 'html_validate', 'template') as $library) {
+        $coverageFilter->includeFile($coverageRoot . '/lib/' . $library . '.php');
+    }
+}
 if (defined('PROFILE_SECURITY_TEST_COVERAGE')) {
     $coverageFilter->includeFile($coverageRoot . '/auth_profile.php');
     $coverageFilter->includeFile($coverageRoot . '/auth_changepassword.php');

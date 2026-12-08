@@ -2,26 +2,19 @@
 
 ## Status
 
-Accepted for incremental implementation. The first request-authentication slice
-is implemented locally: Symfony Security authenticates `/session`, `/about` and
-`/about/legacy` using the existing native adapters. Automatic logout messages now
-use Symfony/Twig after native teardown and hooks. GET/HEAD now render a Symfony/Twig
-confirmation form; POST validates native CSRF before teardown, and automatic
-browser callers submit POST. Logout Everywhere persistence has one injectable
-implementation shared with its native facade. Native password helpers now share
-the `legacy_native` Symfony compatibility hasher. Login form sections now render
-through a Symfony-injected Twig service around the original native hooks.
-Local credential confirmation and rehash coordination now use an application
-service with a native compatibility port.
-Forced-change handoff and login activity now use a second application service
-with native settings and persistence.
-Complexity rules now live in a pure domain class with a native settings/translation
-adapter shared by login and password-setting callers.
-The shared native lockout gate now uses an application query and persistence port.
-Symfony stateless CSRF, lockout writes and session issuance,
-the logout application use case, password change, LDAP migration and rate limiting
-remain planned. See the
-[implementation and next steps](../migrations/symfony-security-authentication.md).
+Superseded by [0015](0015-replace-legacy-authentication-with-symfony-security.md)
+on 2026-12-07. The maintainer chose to replace the legacy authentication
+framework rather than keep identity in the legacy session. The slices listed
+below were implemented under this record and remain in place until the stages of
+ADR 0015 remove them.
+
+Implemented under this record: Symfony Security authenticates `/session`,
+`/about` and `/about/legacy` using the existing native adapters; logout
+confirmation and messages render through Symfony and Twig; Logout Everywhere
+persistence, the `legacy_native` hasher, the login form sections, local credential
+and rehash coordination, forced-change handoff, login activity, complexity rules
+and the shared lockout gate use application services with native ports. See the
+[implementation record](../migrations/symfony-security-authentication.md).
 
 ## Context
 
