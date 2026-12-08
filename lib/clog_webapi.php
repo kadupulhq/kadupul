@@ -173,7 +173,6 @@ function clog_view_logfile()
 {
     global $config;
 
-
     $clogAdmin = clog_admin();
 
     /* ================= input validation and session storage ================= */

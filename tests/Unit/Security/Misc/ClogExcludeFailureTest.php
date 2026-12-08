@@ -80,7 +80,7 @@ test('an exclusion pattern that validates but can not be applied is reported', f
  * so the exclusion branch runs where it ships. Page chrome, request storage
  * and the log reader are replaced at their boundary.
  */
-function clog_exclude_native_view(string $exclude, array $lines): array
+function clog_exclude_native_view(string $exclude, array $lines, bool $admin = false): array
 {
     require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
     $root = dirname(__DIR__, 4);
@@ -90,7 +90,7 @@ $config = array('url_path' => '/app/');
 $_REQUEST = array('page' => 1, 'tail_lines' => 50, 'message_type' => -1, 'filename' => 'cacti.log', 'refresh' => 0, 'reverse' => 0, 'matches' => 1, 'rfilter' => '');
 function __($text, ...$arguments) { return $arguments ? vsprintf($text, $arguments) : $text; }
 function __esc($text, ...$arguments) { return htmlspecialchars(__($text, ...$arguments), ENT_QUOTES); }
-function clog_admin() { return false; }
+function clog_admin() { global $scenario; return $scenario['admin']; }
 function read_config_option($name, $force = false) {
     global $scenario;
     return array('path_cactilog' => sys_get_temp_dir() . '/cacti.log', 'clog_exclude' => $scenario['exclude'])[$name] ?? '';
@@ -141,7 +141,7 @@ if (str_contains($html, 'Poller finished')) {
 }
 print json_encode(array('html' => $html, 'log' => $GLOBALS['logged']), JSON_THROW_ON_ERROR);
 PHP;
-    $scenario = array('exclude' => $exclude, 'lines' => $lines);
+    $scenario = array('exclude' => $exclude, 'lines' => $lines, 'admin' => $admin);
     $process = proc_open(
         child_coverage_command(array(PHP_BINARY, '-d', 'auto_prepend_file=', '-d', 'display_errors=stderr', '-r', $program, $root, json_encode($scenario, JSON_THROW_ON_ERROR)), $coverage_dir, child_coverage_registration(__FILE__, 'clog-exclusion-view', $scenario, array('clog-exclusion-rendered'), array('lib/clog_webapi.php'))),
         array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
@@ -183,3 +183,10 @@ test('a pattern that validates but does not compile hides every line and is logg
     'semicolon' => array('/a;b/', 'semicolon'),
     'over the length limit' => array('/' . str_repeat('a', 60) . '/', '50 characters'),
 ));
+
+test('a log administrator sees every line and the pattern is not checked or reported', function () {
+    $view = clog_exclude_native_view('Admin|Login', array('Poller finished', 'Admin login'), true);
+
+    expect($view['html'])->toContain('Poller finished', 'Admin login')
+        ->and($view['log'])->toBe(array());
+});
