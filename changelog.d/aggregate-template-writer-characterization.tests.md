@@ -1,0 +1,1 @@
+- Characterize what `aggregate_templates.php` writes today (save with its graph parameters and items, the shipped `push_out_aggregates()` push-out to the aggregate graphs, bulk delete) against a database made from `cacti.sql`, so the Symfony editor can be held to the same behavior.

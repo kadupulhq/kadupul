@@ -141,6 +141,11 @@ namespace {
     $_SERVER['REQUEST_METHOD'] = $_POST === [] ? 'GET' : 'POST';
     $_SESSION = ['sess_user_id' => 1, 'sess_messages' => []];
 
+    // A scenario can load whole API libraries when the page's behavior is their real
+    // behavior (the aggregate writers and their push-out); they use the connection above.
+    foreach ($scenario['require'] ?? [] as $file) {
+        require_once $root . '/' . $file;
+    }
     // API functions outside the page are the repository's own source, extracted one
     // at a time so that a heavy neighbour (a device sync) can be replaced by a recorder.
     foreach ($scenario['extract'] ?? [] as $file => $functions) {
@@ -175,7 +180,8 @@ namespace {
     foreach ($scenario['globals'] ?? [] as $name => $value) {
         $GLOBALS[$name] = $value;
     }
-    eval('namespace TemplateWriterFixture;' . $code);
+    // The page lives in the global namespace, so its catch (Throwable) must keep naming the global class.
+    eval('namespace TemplateWriterFixture; use Throwable;' . $code);
 
     $finish = static function () use ($scenario, $legacy): void {
         if (\TemplateWriterFixture\Trace::$finished) {
@@ -189,7 +195,11 @@ namespace {
         }
         $tables = [];
         foreach ($scenario['dump'] as $table => $order) {
-            $tables[$table] = $legacy->query('SELECT * FROM `' . $table . '` ORDER BY ' . $order)->fetchAll(PDO::FETCH_ASSOC);
+            // Digit strings and nulls only, so a scenario compares one spelling whatever the driver returns.
+            $tables[$table] = array_map(
+                static fn(array $row): array => array_map(static fn(mixed $value): ?string => $value === null ? null : (string) $value, $row),
+                $legacy->query('SELECT * FROM `' . $table . '` ORDER BY ' . $order)->fetchAll(PDO::FETCH_ASSOC),
+            );
         }
         echo json_encode([
             'output' => $printed,
