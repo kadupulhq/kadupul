@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateEdit;
+use Kadupul\Graphing\Domain\AggregateTemplateField;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
 use Kadupul\Graphing\Domain\AggregateTemplateRejected;
@@ -91,6 +92,25 @@ function aggregateTemplateWorkerChoices(array $labels): array
 }
 
 /**
+ * The lowest and highest whole number each integer column of the graph parameters holds, from the
+ * installed schema, so a value is refused before the database truncates it or rejects it.
+ *
+ * @return array<string, array{int, int}> keyed by column
+ */
+function aggregateTemplateWorkerRanges(PDO $db): array
+{
+    $bytes = ['tinyint' => 1, 'smallint' => 2, 'mediumint' => 3, 'int' => 4];
+    $ranges = [];
+    $columns = $db->query("SELECT COLUMN_NAME, DATA_TYPE, COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'aggregate_graph_templates_graph' AND DATA_TYPE IN ('tinyint', 'smallint', 'mediumint', 'int')");
+    foreach ($columns->fetchAll(PDO::FETCH_ASSOC) as $column) {
+        $bits = 8 * $bytes[$column['DATA_TYPE']];
+        $ranges[$column['COLUMN_NAME']] = str_contains($column['COLUMN_TYPE'], 'unsigned') ? [0, (1 << $bits) - 1] : [-(1 << ($bits - 1)), (1 << ($bits - 1)) - 1];
+    }
+
+    return $ranges;
+}
+
+/**
  * The graph configuration fields the editor offers an override for, as $struct_graph defines them.
  *
  * @param array<string, array<string, mixed>> $struct the legacy $struct_graph
@@ -99,6 +119,7 @@ function aggregateTemplateWorkerChoices(array $labels): array
 function aggregateTemplateWorkerFields(PDO $db, array $struct): array
 {
     $fields = [];
+    $ranges = aggregateTemplateWorkerRanges($db);
     foreach ($struct as $name => $field) {
         if ($name === 'title' || $field['method'] === 'spacer') {
             continue;
@@ -113,7 +134,9 @@ function aggregateTemplateWorkerFields(PDO $db, array $struct): array
         }
         $fields[$name] = ['name' => $name, 'method' => $field['method'], 'label' => aggregateTemplateWorkerText((string) $field['friendly_name']),
             'description' => aggregateTemplateWorkerText((string) ($field['description'] ?? '')), 'max_length' => isset($field['max_length']) ? (int) $field['max_length'] : null,
-            'default' => (string) ($field['default'] ?? ''), 'none' => isset($field['none_value']) ? (string) $field['none_value'] : null, 'options' => $options];
+            'default' => (string) ($field['default'] ?? ''), 'none' => isset($field['none_value']) ? (string) $field['none_value'] : null, 'options' => $options,
+            // Only free text is checked against its column; a choice is checked against its options.
+            'range' => $field['method'] === 'textbox' ? ($ranges[$name] ?? null) : null];
     }
 
     return $fields;
@@ -380,6 +403,10 @@ try {
             if (is_string($value)) {
                 if (mb_strlen(html_escape($value)) > (int) ($lengths[$name] ?? PHP_INT_MAX)) {
                     throw new AggregateTemplateRejected('Enter at most %count% characters.', ['%count%' => (string) $lengths[$name]], $name);
+                }
+                if ($field['range'] !== null && AggregateTemplateField::outOfRange($value, $field['range'])) {
+                    [$message, $messageParameters] = AggregateTemplateField::rangeMessage($field['range']);
+                    throw new AggregateTemplateRejected($message, $messageParameters, $name);
                 }
                 $offered = $field['options'] === null ? null : array_column($field['options'], 'value');
                 if ($offered !== null && $value !== '' && $value !== '0' && !in_array($value, $offered, true)) {

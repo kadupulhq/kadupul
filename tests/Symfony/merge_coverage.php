@@ -1100,10 +1100,9 @@ foreach ([2 => 'files', 3 => 'database', 4 => 'none'] as $argument => $handler) 
         $checks = array_merge($checks, [
             'installed legacy write requires actual CSRF before mutation: /graphs.php',
             'installed legacy write refuses the revoked actor realm before mutation: /graphs.php',
-            'installed aggregate template save persists rendered graph item cache',
-            'installed aggregate malformed item request refuses before metadata writes',
-            'installed aggregate cache refusal preserves cache and reports independently saved metadata',
-            'installed aggregate propagation refusal reports saved metadata and preserves graph participants',
+            'installed aggregate template fixture has its graph item cache',
+            'installed old aggregate template editor form is refused without a write',
+            'installed old aggregate template save answers 409 and writes nothing',
             'installed graphs confirmation leaves all nine participants unchanged: 9',
             'installed graphs confirmation leaves all nine participants unchanged: 10',
             'installed graphs aggregation persists exact selected member and generated items: 9',

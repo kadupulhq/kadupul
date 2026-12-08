@@ -10,10 +10,12 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Domain\AggregateTemplateEdit;
+use Kadupul\Graphing\Domain\AggregateTemplateEditorState;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Runs the unchanged bin/legacy-aggregate-template-editor.php, with the real include/global.php
@@ -207,6 +209,70 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
         foreach (['x', -1, 1.5, 4294967296] as $bad) {
             self::assertSame([1, 'invalid'], $this->outcome($this->worker(9, 'find', ['graph_template_id' => $bad], '1', 0)), json_encode($bad));
         }
+    }
+
+    public function testFindGivesThePageEveryFieldWithTheRangeOfItsColumnAndNothingTheCatalogLacks(): void
+    {
+        [, $answer] = $this->worker(9, 'find', ['graph_template_id' => 1], '1', 0);
+        // What the page parses is exactly what the worker answered, for all 29 definitions.
+        $state = AggregateTemplateEditorState::fromArray($answer['result']);
+        self::assertCount(29, $state->fields);
+        $ranges = [];
+        foreach ($state->fields as $field) {
+            $field->range === null || $ranges[$field->name] = $field->range;
+        }
+        // Only the free-text fields stored in an integer column have a range: mediumint(8) signed. A varchar column, a list and a checkbox have none.
+        self::assertSame(['height' => [-8388608, 8388607], 'width' => [-8388608, 8388607], 'base_value' => [-8388608, 8388607]], $ranges);
+        // Every text the page translates is in the English catalog, so no installation shows an untranslated key by mistake.
+        $catalog = Yaml::parseFile(dirname(__DIR__, 2) . '/config/translations/aggregate_template.en.yaml');
+        $texts = [];
+        foreach ($state->fields as $field) {
+            // A list drawn from the database holds installation data, which is shown as it is.
+            $texts = [...$texts, $field->label, $field->description, ...($field->method === 'drop_sql' ? [] : array_column($field->options ?? [], 'label'))];
+            $field->none === null || $texts[] = $field->none;
+        }
+        foreach ($state->choices as $choices) {
+            $texts = [...$texts, ...array_column($choices, 'label')];
+        }
+        $missing = array_values(array_filter(array_unique($texts), static fn(string $text): bool => $text !== '' && !array_key_exists($text, $catalog)));
+        self::assertSame([], $missing);
+    }
+
+    public function testWhatThePageBuildsFromARealFindIsWhatTheWorkerSaves(): void
+    {
+        [, $answer] = $this->worker(9, 'find', [], '1', 1);
+        $state = AggregateTemplateEditorState::fromArray($answer['result']);
+        // The form as the editor shows it, with one item totaled (the old page would not save without) and one override.
+        $data = $state->formData();
+        $data['items'][5]['total'] = true;
+        $data['parameters']['height'] = ['override' => true, 'value' => '240'];
+        $edit = $state->edit($data);
+        $saved = $this->worker(9, 'save', ['settings' => $edit->toArray(), 'revision' => $state->revision], '1', 1);
+        self::assertSame([0, 'ok'], [$saved[0], $saved[1]['status']], json_encode($saved[1], JSON_THROW_ON_ERROR));
+        self::assertSame(['id' => 1, 'changed' => true, 'graphs' => 2], $saved[1]['result']);
+        self::assertSame(['on', '240', 'on'], array_values($this->db->query("SELECT t_height, height, (SELECT item_total FROM aggregate_graph_templates_item WHERE aggregate_template_id = 1 AND graph_templates_item_id = 5) FROM aggregate_graph_templates_graph WHERE aggregate_template_id = 1")->fetch(\PDO::FETCH_ASSOC)));
+        // Opened again, the editor shows what it saved, and saving that unchanged writes nothing.
+        [, $again] = $this->worker(9, 'find', [], '1', 1);
+        $reopened = AggregateTemplateEditorState::fromArray($again['result']);
+        $unchanged = $this->worker(9, 'save', ['settings' => $reopened->edit($reopened->formData())->toArray(), 'revision' => $reopened->revision], '1', 1);
+        self::assertSame([0, false], [$unchanged[0], $unchanged[1]['result']['changed']]);
+    }
+
+    public function testASaveRefusesANumberItsColumnCannotHoldBeforeAnyWrite(): void
+    {
+        $revision = $this->revision(1);
+        $before = $this->state();
+        foreach (['8388608', '-8388609', '99999999999999999999', '000000000000000000000000000009999999'] as $value) {
+            foreach (['height', 'width', 'base_value'] as $field) {
+                $answer = $this->worker(9, 'save', $this->save(['parameters' => [$field => ['override' => true, 'value' => $value]]], $revision), '1', 1);
+                self::assertSame([1, 'invalid', $field, ['%min%' => '-8388608', '%max%' => '8388607']], [$answer[0], $answer[1]['status'], $answer[1]['result']['field'], $answer[1]['result']['parameters']], $field . ' ' . $value);
+            }
+        }
+        self::assertSame($before, $this->state());
+        // The bounds themselves are stored, and a value with leading zeros counts as the number it names.
+        $answer = $this->worker(9, 'save', $this->save(['parameters' => ['height' => ['override' => true, 'value' => '8388607'], 'width' => ['override' => true, 'value' => '0000000000000000000000050']]], $revision), '1', 1);
+        self::assertSame([0, 'ok'], [$answer[0], $answer[1]['status']]);
+        self::assertSame(['8388607', '50'], array_values($this->db->query('SELECT height, width FROM aggregate_graph_templates_graph WHERE aggregate_template_id = 1')->fetch(\PDO::FETCH_ASSOC)));
     }
 
     public function testFindReportsAnExistingTemplateWithItsOverridesAndItems(): void

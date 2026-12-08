@@ -5,7 +5,7 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Runs the real aggregate_form_actions() from aggregate_templates.php with only the request helpers and
+// Runs the real aggregate_form_actions() (or the function named by the third argument) from aggregate_templates.php with only the request helpers and
 // the database writers replaced, and reports every write it attempted, the status and the output.
 $root = dirname(__DIR__, 2);
 require $root . '/tests/Helpers/PhpSource.php';
@@ -85,5 +85,6 @@ function __esc($message)
 }
 $aggregate_actions = [1 => 'Delete'];
 $source = file_get_contents($argv[2] ?? $root . '/aggregate_templates.php');
-eval(test_php_function_source($source, 'aggregate_form_actions'));
-aggregate_form_actions();
+$function = $argv[3] ?? 'aggregate_form_actions';
+eval(test_php_function_source($source, $function));
+$function();

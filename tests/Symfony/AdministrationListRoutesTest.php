@@ -162,14 +162,15 @@ final class AdministrationListRoutesTest extends TestCase
                 continue;
             }
             if ($screen === ListScreen::AggregateTemplates) {
-                // Delete is a Symfony route; creating and editing a template still open aggregate_templates.php until its editor moves.
-                self::assertContains('/monitor/aggregate_templates.php?action=edit', $links);
-                self::assertContains('/monitor/aggregate_templates.php?action=edit&id=7', $links);
+                // The editor and Delete are Symfony routes; aggregate_templates.php is not linked.
+                self::assertContains('/templates/aggregates/new', $links);
+                self::assertContains('/templates/aggregates/7/edit', $links);
+                self::assertStringNotContainsString('aggregate_templates.php', $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 self::assertStringContainsString('/templates/aggregates/actions/delete', $html);
                 self::assertStringNotContainsString('/templates/aggregates/actions/duplicate', $html);
                 self::assertStringContainsString('Select up to 100 rows at a time.', $html);
-                self::assertStringContainsString('Changes use the existing administration forms.', $html);
+                self::assertStringNotContainsString('Changes use the existing administration forms.', $html);
                 self::assertStringNotContainsString('advanced filters', $html);
                 continue;
             }

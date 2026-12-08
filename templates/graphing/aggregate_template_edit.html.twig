@@ -1,0 +1,80 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'aggregate_template' %}
+{% set template = state.template %}
+{% block title %}{{ (template ? 'Edit Aggregate Template' : 'Add Aggregate Template')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_aggregate_templates') }}">{{ 'Back to Aggregate Templates'|trans }}</a></p>
+    <h1>{% if template %}{{ 'Aggregate Template [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Aggregate Template [new]'|trans }}{% endif %}</h1>
+    {% if saved == '1' %}<p role="status">{{ 'Aggregate Template saved.'|trans }}</p>{% endif %}
+    {% if saved == 'unchanged' %}<p role="status">{{ 'Nothing changed, so nothing was saved.'|trans }}</p>{% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <section aria-labelledby="aggregate-settings">
+            <h2 id="aggregate-settings">{{ 'Aggregate Template Settings'|trans }}</h2>
+            <p>{{ 'Source Graph Template'|trans }}: <strong>{{ state.graphTemplate.name }}</strong></p>
+            {{ form_row(form.name) }}
+            {{ form_row(form.gprint_prefix) }}
+            {{ form_row(form.gprint_format) }}
+            {{ form_row(form.graph_type) }}
+            {{ form_row(form.total) }}
+            {{ form_row(form.total_type) }}
+            {{ form_row(form.total_prefix) }}
+            {{ form_row(form.order_type) }}
+            <p><strong>{{ 'Prefix Replacement Values'|trans }}</strong>: {{ state.helpers }}<br>{{ 'You may use these replacement values for the Prefix in the Aggregate Graph'|trans }}</p>
+        </section>
+        <section aria-labelledby="aggregate-items">
+            <h2 id="aggregate-items">{{ 'Graph Template Items'|trans }}</h2>
+            {{ form_errors(form.items) }}
+            {% if state.items is empty %}
+                <p><em>{{ 'No Items'|trans }}</em></p>
+            {% else %}
+                <table>
+                    <thead><tr>
+                        <th scope="col">{{ 'Graph Item'|trans }}</th><th scope="col">{{ 'Data Source'|trans }}</th><th scope="col">{{ 'Graph Item Type'|trans }}</th>
+                        <th scope="col">{{ 'CF Type'|trans }}</th><th scope="col">{{ 'Item Color'|trans }}</th><th scope="col">{{ 'Color Template'|trans }}</th>
+                        <th scope="col">{{ 'Skip'|trans }}</th><th scope="col">{{ 'Total'|trans }}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for item in state.items %}
+                        {% set row = form.items[item.id] %}
+                        <tr>
+                            <td>{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</td>
+                            <td>{{ item.title }}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
+                            <td>{{ item.type }}</td>
+                            <td>{{ item.consolidation }}</td>
+                            <td>{{ item.color }}</td>
+                            <td>{% if row.color_template is defined %}{{ form_widget(row.color_template, {attr: {'aria-label': 'Color Template %item%'|trans({'%item%': item.title})}}) }}{{ form_errors(row.color_template) }}{% endif %}</td>
+                            {% if item.forced %}
+                                <td colspan="2"><em>{{ 'Skipped'|trans }}</em></td>
+                            {% else %}
+                                <td>{{ form_widget(row.skip, {attr: {'aria-label': 'Skip %item%'|trans({'%item%': item.title})}}) }}</td>
+                                <td>{{ form_widget(row.total, {attr: {'aria-label': 'Total %item%'|trans({'%item%': item.title})}}) }}</td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </section>
+        <section aria-labelledby="aggregate-graph-configuration">
+            <h2 id="aggregate-graph-configuration">{{ 'Graph Configuration'|trans }}</h2>
+            {{ form_errors(form.parameters) }}
+            {% for field in state.fields %}
+                {% set row = form.parameters[field.name] %}
+                <div>
+                    {{ form_row(row.value) }}
+                    {{ form_row(row.override, {attr: {'aria-label': 'Override %field%'|trans({'%field%': field.label|trans})}}) }}
+                </div>
+            {% endfor %}
+        </section>
+        {{ form_widget(form.revision) }}
+        <button type="submit">{{ 'Save'|trans }}</button>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

@@ -8,7 +8,7 @@ declare(strict_types=1);
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/** The old aggregate_templates.php Delete form must answer 409 and write nothing while the Symfony page owns Delete. */
+/** The old aggregate_templates.php Delete and editor forms must answer 409 and write nothing while the Symfony pages own them. */
 final class LegacyAggregateTemplateDeleteRefusalTest extends TestCase
 {
     /** @return iterable<string, array{array<string, string>}> */
@@ -30,6 +30,26 @@ final class LegacyAggregateTemplateDeleteRefusalTest extends TestCase
         self::assertSame('This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected.', $result['body']);
     }
 
+    /** @return iterable<string, array{array<string, string>}> */
+    public static function editorForms(): iterable
+    {
+        yield 'first step of a new template' => [['action' => 'save', 'id' => '0', 'graph_template_id' => '3', 'graph_template_id_prev' => '0']];
+        yield 'save of a template' => [['action' => 'save', 'save_component_template' => '1', 'id' => '4', 'name' => 'Edge', 'graph_template_id_prev' => '3']];
+        yield 'save without a form' => [['action' => 'save']];
+    }
+
+    /** @param array<string, string> $post */
+    #[DataProvider('editorForms')]
+    public function testTheOldEditorFormIsRefusedBeforeAnyWrite(array $post): void
+    {
+        $result = $this->runForm($post, 'aggregate_form_save');
+        self::assertSame([], $result['trace']['writes']);
+        self::assertSame([], $result['trace']['messages']);
+        self::assertFalse($result['trace']['page'], 'no editor page is drawn');
+        self::assertSame(409, $result['trace']['status']);
+        self::assertSame('This Aggregate Template form has expired. Open Aggregate Templates again and use the editor.', $result['body']);
+    }
+
     public function testAnyOtherActionWritesNothingAndLeavesForTheList(): void
     {
         $result = $this->runForm(['action' => 'actions', 'drp_action' => '7', 'selected_items' => serialize([4])]);
@@ -42,10 +62,10 @@ final class LegacyAggregateTemplateDeleteRefusalTest extends TestCase
      * @param array<string, string> $post
      * @return array{body: string, trace: array{writes: list<mixed>, page: bool, status: int|false}}
      */
-    private function runForm(array $post): array
+    private function runForm(array $post, string $function = 'aggregate_form_actions'): array
     {
         $process = proc_open(
-            [PHP_BINARY, '-d', 'auto_prepend_file=', dirname(__DIR__) . '/Fixtures/aggregate-template-legacy-delete.php', json_encode($post, JSON_THROW_ON_ERROR)],
+            [PHP_BINARY, '-d', 'auto_prepend_file=', dirname(__DIR__) . '/Fixtures/aggregate-template-legacy-delete.php', json_encode($post, JSON_THROW_ON_ERROR), dirname(__DIR__, 2) . '/aggregate_templates.php', $function],
             [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes
         );
