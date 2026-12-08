@@ -109,11 +109,16 @@ test('the page title is printed as text', function (string $title) {
 ));
 
 // The three headers are templates that need the whole page bootstrap, so this is a source check.
+// They share the page head, ajax title included, through include/top_header_common.php.
 test('the ajax title element in each page header is encoded', function (string $file) {
-    $source = file_get_contents(dirname(__DIR__, 3) . '/include/' . $file);
+    $include = dirname(__DIR__, 3) . '/include/';
+    $source = file_get_contents($include . $file);
+    $common = file_get_contents($include . 'top_header_common.php');
 
-    expect($source)->toContain('<title><?php print html_escape($page_title);?></title>')
-        ->and($source)->not->toContain('<title><?php print $page_title;?></title>');
+    expect($source)->toContain("include(__DIR__ . '/top_header_common.php');")
+        ->and($source)->not->toContain('<title>')
+        ->and($common)->toContain('<title><?php print html_escape($page_title);?></title>')
+        ->and($common)->not->toContain('<title><?php print $page_title;?></title>');
 })->with(array('top_header.php', 'top_general_header.php', 'top_graph_header.php'));
 
 require_once dirname(__DIR__, 2) . '/Helpers/GraphXport.php';
