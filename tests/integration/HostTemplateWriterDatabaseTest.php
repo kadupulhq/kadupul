@@ -13,11 +13,12 @@ $applicationLoader->register(false);
 use PHPUnit\Framework\TestCase;
 
 /**
- * Characterizes what host_templates.php writes today: its save, its item add
- * and remove actions and its bulk actions, run as the page's own functions
- * against tables made from cacti.sql. The Symfony editor must reproduce every
- * assertion here before the page becomes a forwarding shim. A bulk sync is
- * checked at the boundary: the page hands each template to
+ * What host_templates.php writes: its bulk actions, run as the page's own
+ * functions against tables made from cacti.sql, and the proof that its old
+ * settings form no longer writes. The save and item add and remove were
+ * characterized on the legacy page first; they now run in the Symfony editor's
+ * worker, whose DeviceTemplateEditorWorkerNativeTest asserts the same rows.
+ * A bulk sync is checked at the boundary: the page hands each template to
  * api_device_template_sync_template() and nothing else.
  */
 final class HostTemplateWriterDatabaseTest extends TestCase
@@ -71,69 +72,17 @@ final class HostTemplateWriterDatabaseTest extends TestCase
         }
     }
 
-    public function testSavingANewTemplateCreatesItWithAFreshHashAndOpensItsEditor(): void
-    {
-        $run = $this->page('form_save', ['id' => '0', 'name' => 'Edge', 'class' => 'switch', 'save_component_template' => '1']);
-
-        self::assertCount(4, $run['tables']['host_template']);
-        $new = $run['tables']['host_template'][3];
-        self::assertSame(['Edge', 'switch'], [$new['name'], $new['class']]);
-        self::assertMatchesRegularExpression('/\A[0-9a-f]{32}\z/', $new['hash']);
-        self::assertSame(['Location: host_templates.php?header=false&action=edit&id=' . $new['id']], $run['redirects']);
-        self::assertSame([], $run['hooks']);
-    }
-
-    public function testSavingAnExistingTemplateKeepsItsIdentityAndHash(): void
-    {
-        $run = $this->page('form_save', ['id' => '1', 'name' => 'Alpha renamed', 'class' => 'switch', 'save_component_template' => '1']);
-
-        self::assertSame([1, '11111111111111111111111111111111', 'Alpha renamed', 'switch'], array_values($run['tables']['host_template'][0]));
-        self::assertCount(3, $run['tables']['host_template']);
-        self::assertSame(['Location: host_templates.php?header=false&action=edit&id=1'], $run['redirects']);
-    }
-
-    public function testAnEmptyNameWritesNothingAndReturnsToTheSameEditor(): void
+    public function testAnOldSettingsFormWritesNothing(): void
     {
         $before = $this->snapshot();
-        $run = $this->page('form_save', ['id' => '2', 'name' => '', 'class' => 'router', 'save_component_template' => '1']);
+        foreach ([[['id' => '1', 'name' => 'Ignored', 'class' => 'switch', 'save_component_template' => '1'], ['Cache-Control: private, no-store']], [['id' => '1', 'name' => 'Ignored', 'class' => ''], []]] as [$post, $headers]) {
+            $run = $this->page('form_save', $post);
 
-        self::assertSame($before['host_template'], $run['tables']['host_template']);
-        self::assertSame(['name' => 'name'], $run['errors']);
-        self::assertSame(['Location: host_templates.php?header=false&action=edit&id=2'], $run['redirects']);
-    }
-
-    public function testASaveWithoutTheComponentMarkerDoesNothing(): void
-    {
-        $run = $this->page('form_save', ['id' => '1', 'name' => 'Ignored', 'class' => '']);
-
-        self::assertSame('Alpha', $run['tables']['host_template'][0]['name']);
-        self::assertSame([], $run['redirects']);
-    }
-
-    public function testAddingAGraphTemplateReplacesAnExistingLink(): void
-    {
-        $post = ['host_template_id' => '2', 'graph_template_id' => '12'];
-        $run = $this->page('template_item_add_gt', $post);
-        self::assertSame([[2, 10], [2, 12]], $this->pairs($run['tables']['host_template_graph'], 2, 'graph_template_id'));
-        // The same link twice is one row (REPLACE INTO).
-        $again = $this->page('template_item_add_gt', ['host_template_id' => '2', 'graph_template_id' => '10']);
-        self::assertSame([[2, 10], [2, 12]], $this->pairs($again['tables']['host_template_graph'], 2, 'graph_template_id'));
-    }
-
-    public function testAddingADataQueryLinksItOnce(): void
-    {
-        $run = $this->page('template_item_add_dq', ['host_template_id' => '2', 'snmp_query_id' => '22']);
-
-        self::assertSame([[2, 21], [2, 22]], $this->pairs($run['tables']['host_template_snmp_query'], 2, 'snmp_query_id'));
-    }
-
-    public function testRemovingAGraphTemplateOrDataQueryUnlinksOnlyThatPair(): void
-    {
-        $gt = $this->page('template_item_remove_gt', ['id' => '10', 'host_template_id' => '1']);
-        self::assertSame([[1, 11], [2, 10]], array_map(static fn(array $row): array => [(int) $row['host_template_id'], (int) $row['graph_template_id']], $gt['tables']['host_template_graph']));
-
-        $dq = $this->page('template_item_remove_dq', ['id' => '20', 'host_template_id' => '1']);
-        self::assertSame([[2, 21]], array_map(static fn(array $row): array => [(int) $row['host_template_id'], (int) $row['snmp_query_id']], $dq['tables']['host_template_snmp_query']));
+            self::assertSame($before, $run['tables']);
+            self::assertSame($headers, $run['redirects']);
+        }
+        $expired = $this->page('form_save', ['id' => '1', 'name' => 'Ignored', 'class' => 'switch', 'save_component_template' => '1']);
+        self::assertSame('This Device Template form has expired. Open the device template again and use its current form.', $expired['output']);
     }
 
     public function testBulkDeleteRemovesTheTemplatesAndTheirLinksAndDetachesLiveDevices(): void
@@ -226,11 +175,11 @@ final class HostTemplateWriterDatabaseTest extends TestCase
     /**
      * @param array<string, string> $post
      * @param array<string, string> $get
-     * @return array{redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
+     * @return array{output: string, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
      */
     private function page(string $entry, array $post, array $get = [], bool $extract = false): array
     {
-        $functions = ['form_save', 'form_actions', 'template_item_add_dq', 'template_item_add_gt', 'template_item_remove_gt', 'template_item_remove_dq'];
+        $functions = ['form_save', 'form_actions', 'device_template_form_expired'];
         $scenario = [
             'entry' => $entry,
             'functions' => $functions,

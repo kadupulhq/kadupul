@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => '59ff3e2ed735dce07ad067bc83fe133c2be2ea3188a3349f93e009e7c66460ac',
     'bin/legacy-installer.php' => 'b03baf05027f35662531c1f08721352bfcd81247c560496fbed633672d8680bf',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => '59ff3e2ed735dce07ad067bc83fe133c2be2ea3188a3349f93e009e7c66460ac',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -332,7 +332,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => 'ab4969aff39e12305a6ab34a8f9af18b58892aa397a25c6acb3ff339666f1899',
+    'config/services.yaml' => '59ff3e2ed735dce07ad067bc83fe133c2be2ea3188a3349f93e009e7c66460ac',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2950,6 +2950,27 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalManagementCatalogAccess',
         'sources' => MANAGEMENT_CATALOG_ACCESS_SOURCES,
+    ],
+    // The device template editor checks the Device Templates realm itself, before the
+    // worker that reads or writes starts; these keys precede the list page's prefix,
+    // which uses AdministrationListAccess.
+    '/templates/devices/new' => [
+        'label' => 'device template',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Inventory\\Application\\Port\\DeviceTemplateEditorAccess',
+        'adapter' => 'Kadupul\\Inventory\\Infrastructure\\Legacy\\LegacyDeviceTemplateEditorAccess',
+        'sources' => [
+            'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateEditorAccess.php' => '6114f43d54f44fb1bd6ca854bf9e366a501b1a8014a35c3a5942840a39aadc15',
+        ],
+    ],
+    '/templates/devices/{id}' => [
+        'label' => 'device template',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Inventory\\Application\\Port\\DeviceTemplateEditorAccess',
+        'adapter' => 'Kadupul\\Inventory\\Infrastructure\\Legacy\\LegacyDeviceTemplateEditorAccess',
+        'sources' => [
+            'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateEditorAccess.php' => '6114f43d54f44fb1bd6ca854bf9e366a501b1a8014a35c3a5942840a39aadc15',
+        ],
     ],
     '/templates/devices' => [
         'label' => 'administration list',

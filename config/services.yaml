@@ -259,6 +259,12 @@ services:
 
     Kadupul\Inventory\Application\Query\ListDevices: ~
 
+    Kadupul\Inventory\Application\DeviceTemplateEditing: ~
+    Kadupul\Inventory\Application\Port\DeviceTemplateEditorAccess:
+        alias: Kadupul\Inventory\Infrastructure\Legacy\LegacyDeviceTemplateEditorAccess
+    Kadupul\Inventory\Application\Port\DeviceTemplateEditorGateway:
+        alias: Kadupul\Inventory\Infrastructure\Legacy\LegacyDeviceTemplateEditorGateway
+
     Kadupul\Inventory\Application\Query\FindEditableDevice: ~
     Kadupul\Inventory\Application\Command\EditDevice: ~
 

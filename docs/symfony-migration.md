@@ -3225,6 +3225,60 @@ actions still use the existing PHP forms. Login identity joins, tree counts,
 read-only navigation, collector routing and diagnostic limitations are documented
 with the verification evidence. LTS is unchanged.
 
+### Device template editor
+
+The editor of a device template (`host_templates.php?action=edit`: name, class,
+Associated Graph Templates and Associated Data Queries) uses Symfony routes,
+Forms and Twig at `/templates/devices/new`, `/templates/devices/{id}/edit`,
+`/templates/devices/{id}/{graph-templates|data-queries}/add` and
+`.../{item}/remove`. The list, its Duplicate, Delete and Sync Devices bulk
+actions and its filters stay on the legacy page, whose old forms answer 409 and
+whose editor URLs redirect here. Every route requires console access and the
+Device Templates realm (12) through `DeviceTemplateEditorAccess`, checked before
+a worker starts, and the worker repeats both checks under shared locks inside
+its transaction. A request with no session, no realm, a malformed route, a form
+the editor did not offer or a bad CSRF token is refused before any write; only
+the read that builds the form's choices runs first.
+
+Every read and change runs in `bin/legacy-device-template-editor.php`, the only
+writer of these rows. It executes in one primary-database transaction, compares
+the form's revision (a hash of the template's id, hash, name and class), saves
+through `sql_save()` with the existing `get_hash_host_template()` identity, reads
+the row back and commits only when the write is confirmed. Link changes check the
+template and the linked record under locks, use `REPLACE`/`DELETE` as before and
+verify the resulting row. The gateway starts it with a 60 second timeout,
+accepts an answer only when it echoes the request's actor, action, id and nonce
+and the process exited 0, and treats anything else as an unknown outcome (502
+on a write, 503 with `Retry-After: 30` on a read). Each change attempt is
+audited as `device-template.save`, `.link` or `.unlink`. Nothing here reaches a
+remote collector, so there is no partial outcome. Push-out of template changes
+(sync, duplicate, delete) is not part of this slice and stays in `lib/` behind
+the legacy bulk actions.
+
+Differences from legacy:
+- The class must be one of the installation's device classes. Legacy accepted
+  any non-empty text; an empty class was already refused.
+- Name and class are single-line text of at most 100 and 40 characters (the
+  column widths) and are trimmed.
+- A graph template or data query that was not offered (already linked, or a
+  graph template that belongs to a data query) is refused with 422 before a
+  worker starts. Linking an already linked item changes nothing, as before.
+- Removing an item that is no longer linked answers 409 instead of silently doing
+  nothing. Removal needs a POST with a Symfony CSRF token; the GET shows a
+  confirmation page.
+- The `device_template_top` and `device_template_edit` plugin hooks print into
+  the legacy page and are not run by the Symfony editor; the legacy list still
+  fires `device_template_top`. This is the open plugin-chrome gap recorded in
+  the Twig completion plan.
+- The class labels are the installation's own, as the worker translates them in
+  the installation's default language and the editor shows them as sent (a label
+  with a catalog entry is translated again); legacy used the viewer's language.
+- An old settings, add or remove form answers 409 without writing.
+
+Route profiling is deferred: `host_templates.php` still serves the list and bulk
+actions, so it is not a forwarding shim and has no legacy and Symfony pair yet.
+LTS is unchanged.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,

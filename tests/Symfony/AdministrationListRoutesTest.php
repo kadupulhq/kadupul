@@ -130,6 +130,14 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
+            if ($screen === ListScreen::DeviceTemplates) {
+                // The editor is a Symfony route; the bulk actions and advanced filters still open the PHP page.
+                self::assertContains('/templates/devices/new', $links);
+                self::assertContains('/templates/devices/7/edit', $links);
+                self::assertNotContains('/monitor/host_templates.php?' . http_build_query($screen->editQuery(7)), $links);
+                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
+                continue;
+            }
             if ($screen->creatable()) {
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->editQuery()), $links);
             } else {
