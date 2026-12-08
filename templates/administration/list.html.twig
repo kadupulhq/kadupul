@@ -68,6 +68,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# An unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
     <input type="hidden" name="has_hosts" value="false">
     <label for="has_hosts"><input id="has_hosts" type="checkbox" name="has_hosts" value="true"{% if filters.has_hosts == 'true' %} checked{% endif %}> {{ 'Devices in use'|trans }}</label>
+    {% elseif screen.value == 'aggregate-templates' %}
+    {# The old page's Has Graphs switch; an unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
+    <input type="hidden" name="has_graphs" value="false">
+    <label for="has_graphs"><input id="has_graphs" type="checkbox" name="has_graphs" value="true"{% if filters.has_graphs == 'true' %} checked{% endif %}> {{ 'Has Graphs'|trans }}</label>
     {% endif %}
     {{ lists.rows_per_page('rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'administration', defaultRows) }}
     <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">

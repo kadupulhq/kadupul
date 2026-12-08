@@ -135,7 +135,8 @@ final class AdministrationListRoutesTest extends TestCase
             $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DeviceTemplates], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             // The device templates' usage switch is a checkbox of the filter form.
-            self::assertSame(($native ? 10 : 0) + ($screen === ListScreen::DeviceTemplates ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
+            // The usage switch is a checkbox of the filter form on the two template lists that have one.
+            self::assertSame(($native ? 10 : 0) + (in_array($screen, [ListScreen::DeviceTemplates, ListScreen::AggregateTemplates], true) ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
             self::assertStringContainsString('filter=Router', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
             self::assertSame(0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
@@ -311,7 +312,7 @@ final class AdministrationListRoutesTest extends TestCase
     public function testOtherListsKeepTheirFiltersAndTheirQueryCount(): void
     {
         foreach (ListScreen::cases() as $screen) {
-            if ($screen === ListScreen::DeviceTemplates) {
+            if ($screen->extraFilters() !== []) {
                 continue;
             }
             $this->defaultHasReads = 0;
@@ -319,12 +320,44 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertSame([], $this->lastFilters?->extra, $screen->value);
             self::assertSame(0, $this->defaultHasReads, $screen->value);
             self::assertSame(['filter', 'rows', 'page', 'sort_column', 'sort_direction'], array_keys($this->lastFilters?->query() ?? []), $screen->value);
-            foreach (['class=router', 'graph_template=3', 'has_hosts=true'] as $query) {
+            foreach (['class=router', 'graph_template=3', 'has_hosts=true', 'has_graphs=true'] as $query) {
                 self::assertSame(400, $this->get($screen, '?' . $query)->getStatusCode(), $screen->value . ' ' . $query);
             }
         }
         $this->get(ListScreen::DeviceTemplates);
         self::assertSame(1, $this->defaultHasReads);
+    }
+
+    public function testAggregateTemplatesKeepTheHasGraphsSwitchAndRememberIt(): void
+    {
+        $checked = function (string $query): int {
+            $dom = new \DOMDocument();
+            @$dom->loadHTML((string) $this->get(ListScreen::AggregateTemplates, $query)->getContent());
+
+            return (new \DOMXPath($dom))->query('//input[@id="has_graphs"][@type="checkbox"][@checked]')->length;
+        };
+        // Starts from the configured default until a choice is made; the hidden false keeps an unchecked box unchecked.
+        self::assertSame(0, $checked(''));
+        $this->defaultHas = true;
+        self::assertSame(1, $checked(''));
+        self::assertSame(['has_graphs' => 'true'], $this->lastFilters?->extra);
+        $dom = new \DOMDocument();
+        @$dom->loadHTML((string) $this->get(ListScreen::AggregateTemplates, '?has_graphs=false')->getContent());
+        $xpath = new \DOMXPath($dom);
+        self::assertSame(1, $xpath->query('//form[@class="filterTable"]//input[@type="hidden"][@name="has_graphs"][@value="false"]')->length);
+        self::assertSame('Has Graphs', trim($xpath->query('//label[@for="has_graphs"]')->item(0)?->textContent ?? ''));
+        self::assertSame('/templates/aggregates?clear=1', $xpath->query('//form[@class="filterTable"]/a')->item(0)?->getAttribute('href'));
+        // Paging and sorting keep it, and it is remembered per user like the device template filters.
+        self::assertStringContainsString('has_graphs=false', (string) $xpath->query('//th/a')->item(0)?->getAttribute('href'));
+        self::assertSame([['aggregate-templates', ['filter' => '', 'rows' => '-1', 'page' => '1', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'has_graphs' => 'false']]], $this->preferenceSaves);
+        $this->defaultHas = false;
+        $this->get(ListScreen::AggregateTemplates);
+        self::assertSame('false', $this->lastFilters?->extra['has_graphs']);
+        foreach (['has_graphs=1', 'has_graphs=TRUE', 'has_graphs[]=true', 'has_hosts=true'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::AggregateTemplates, '?' . $query)->getStatusCode(), $query);
+        }
+        // The device template list and the aggregate list remember separately.
+        self::assertArrayNotHasKey('device-templates', $this->remembered);
     }
 
     public function testAVisitWithoutParametersRestoresTheRememberedDeviceTemplateFilters(): void
@@ -461,6 +494,26 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertStringContainsString($text, $html);
         }
         self::assertStringContainsString('action="/monitor/app.php/templates/devices"', $html);
+    }
+
+    public function testTheAggregateHasGraphsSwitchRendersBelowASubdirectoryInFrench(): void
+    {
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $preference = $this->createStub(LocalePreference::class);
+        $preference->method('preferredLocale')->willReturn('fr-FR');
+        $container->set(LocalePreference::class, $preference);
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/var/www/monitor/app.php', 'REQUEST_URI' => '/monitor/app.php/templates/aggregates?has_graphs=true'];
+        $response = $this->kernel->handle(Request::create('/monitor/app.php/templates/aggregates?has_graphs=true', cookies: ['Cacti' => 'fixture'], server: $server));
+        self::assertSame(200, $response->getStatusCode());
+        $html = (string) $response->getContent();
+        self::assertStringContainsString('A des graphiques', $html);
+        self::assertStringContainsString('action="/monitor/app.php/templates/aggregates"', $html);
+        self::assertStringContainsString('href="/monitor/app.php/templates/aggregates?clear=1"', $html);
     }
 
     public function testAuthorizationPrecedesParsingAndCatalogAccess(): void
