@@ -11,8 +11,6 @@ REQUIRED_CHECKS = (
     'installed legacy write requires actual CSRF before mutation: /graphs.php',
     'installed legacy write refuses the revoked actor realm before mutation: /graphs.php',
     'installed aggregate template fixture has its graph item cache',
-    'installed old aggregate template editor form is refused without a write',
-    'installed old aggregate template save answers 409 and writes nothing',
     'installed graphs confirmation leaves all nine participants unchanged: 9',
     'installed graphs confirmation leaves all nine participants unchanged: 10',
     'installed graphs aggregation persists exact selected member and generated items: 9',
@@ -399,18 +397,6 @@ def verify_graph_creation(harness, session, aggregate, color, check):
               'installed color scope control creates an actual unrelated standalone aggregate')
         created.append((int(unrelated[0]['id']), int(unrelated[0]['local'])))
         verify_aggregate_graph_save(harness, session, created[0], color, check)
-        status, _, template_form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        check(status == 200 and template_form.get('id') == str(aggregate),
-              'installed aggregate template page still renders its old controls')
-        template_form['action'] = 'save'
-        template_form['name'] = 'Owned HTTP propagation refusal'
-        before = graph_snapshot(harness)
-        # The editor saves through /templates/aggregates/{id}/edit; the old form is refused and writes nothing. A failed
-        # push-out undoing the whole save is proved by the native worker test, with a trigger on the member graphs.
-        status, body, _ = request(session, '/aggregate_templates.php', template_form)
-        check(status == 409 and 'form has expired' in body and graph_snapshot(harness) == before
-              and harness.sql(f'SELECT name FROM aggregate_graph_templates WHERE id={aggregate}').strip() != 'Owned HTTP propagation refusal',
-              'installed old aggregate template save answers 409 and writes nothing')
         verify_color_cohorts(harness, session, aggregate, color, created, check)
         form = graph_confirmation(harness, session, graph, 9, check)
         item = next(name for name in form if name.startswith('agg_color_'))
@@ -584,8 +570,7 @@ def verify_cdef_legacy_pages(harness, session, check):
           and harness.sql(f'SELECT COUNT(*) FROM color_templates WHERE color_template_id IN ({color},{color+1})').strip() == '0',
           'installed legacy page fixture identities are exclusively unused')
     try:
-        for page in ('/aggregate_templates.php', '/color_templates.php',
-                     '/graphs.php', '/aggregate_graphs.php'):
+        for page in ('/color_templates.php', '/graphs.php', '/aggregate_graphs.php'):
             status, body, _ = request(session, page)
             check(status == 200 and 'login_username' not in body,
                   'installed legacy page authenticates real cookie: ' + page)
@@ -598,16 +583,7 @@ def verify_cdef_legacy_pages(harness, session, check):
                     f"graph_type,total,total_type,total_prefix,order_type,user_id) VALUES "
                     f"({aggregate},'Owned HTTP aggregate',{graph_template},'',1,0,0,'',0,1);"
                     f"INSERT INTO aggregate_graph_templates_graph(aggregate_template_id) VALUES ({aggregate});")
-        status, body, form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
-        check(status == 200 and form.get('id') == str(aggregate)
-              and form.get('save_component_template') == '1' and '__csrf_magic' in form,
-              'installed aggregate template renders genuine editable controls')
-        form['action'] = 'save'
-        before = template_snapshot(harness, aggregate)
-        status, body, _ = request(session, '/aggregate_templates.php', form)
-        check(status == 409 and template_snapshot(harness, aggregate) == before,
-              'installed old aggregate template editor form is refused without a write')
-        # The graph item cache the editor's save writes is seeded here, nothing skipped; the editor's own refusals are proved by the native worker test.
+        # The graph item cache the editor's save writes is seeded here, nothing skipped; the editor and its refusals are proved by the route tests and the native worker test.
         harness.sql(f"INSERT INTO aggregate_graph_templates_item(aggregate_template_id,graph_templates_item_id,sequence,color_template,item_skip,item_total) "
                     f"SELECT {aggregate},id,sequence,0,'','on' FROM graph_templates_item WHERE local_graph_id=0 AND graph_template_id={graph_template}")
         check(int(harness.sql(

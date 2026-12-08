@@ -3431,13 +3431,10 @@ aggregate graph created from a template by a concurrent request after the check
 can commit after the delete, leaving a graph that names a deleted template; the
 legacy page had the same gap and the table has no foreign key.
 
-Only the worker deletes aggregate templates. While the old page and the Symfony
-routes coexist, the Delete form of `aggregate_templates.php` (its confirmation and
-its confirmed submission, `drp_action=1`) answers 409 and writes nothing, as the
-device template legacy route does for a replayed form: it cannot check a revision or lock the rows. Its
-statements and the confirmation markup are removed from the page. Any other
-`drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
-`aggregate_templates.php` a `LegacyPageForwarder` shim.
+Only the worker deletes aggregate templates. `aggregate_templates.php` is a
+`LegacyPageForwarder` shim (see "Aggregate template legacy page"): its Delete
+dropdown, confirmation and confirmed submission are gone with the old list, and a
+posted form answers 409 without a write.
 
 ### Aggregate template editor worker
 
@@ -3501,9 +3498,8 @@ worker reaches no remote collector, so a save has no partial outcome.
 The editor of `aggregate_templates.php` is served by Symfony and Twig at
 `/templates/aggregates/new` (step 1), `/templates/aggregates/new/{graphTemplateId}`
 (step 2) and `/templates/aggregates/{id}/edit`. The list's Create link and its
-template names open these routes. The old page keeps drawing its editor for an
-old bookmark until the shim slice that follows, but its save answers 409 and
-writes nothing, as its Delete form does; the statements it ran are removed.
+template names open these routes, and an old bookmark of `aggregate_templates.php`
+forwards to them.
 
 A new template takes two native steps. Step 1 is a plain GET form with the
 graph templates to choose from and a Continue button; it writes nothing, needs
@@ -3581,6 +3577,42 @@ Intentional differences from the old page, each pinned by a test:
 - The help texts keep the legacy wording; their line breaks are not drawn.
 
 Rollback: revert restores the PHP editor; rows written by either path stay valid.
+
+### Aggregate template legacy page
+
+`aggregate_templates.php` is a `LegacyPageForwarder` shim for
+`/templates/aggregates/legacy`; the page no longer contains the list, the editor,
+the old Delete dropdown or any statement. The endpoint checks the session (401) and
+the Aggregate Templates realm (403) before it looks at the link, answers 503 with
+`Retry-After` when the grant cannot be read, never starts a worker and never
+replays a form.
+
+Only the named parameters of an old link are forwarded, each validated by the
+route it lands on: the list's `filter`, `rows`, `page`, `sort_column` (the old
+`pgt.name` and `graphs.graphs` become `name` and `graphs`), `sort_direction` and
+`has_graphs`, and the `clear` flag (`true` or `1`, which becomes the list's own
+and wins over the other filters); for `action=edit`, `id` (a template to edit, or
+none for a new one) and, for a new one, `graph_template_id` (step 2). The old
+page's `header=false` flag and anything else is dropped, so a filter the link does
+not name is still decided by the user's remembered value or the default. A value
+the list or the editor would refuse, an array, an id with a leading zero or beyond
+`4294967295`, and a filter outside the list's allowed values answer 400. Any
+changing action given in the URL (`save`, `actions`, anything unknown) answers
+405 with `Allow: GET, HEAD`, and any posted form 409 ("This Aggregate Template
+form has expired").
+
+Differences from the old page: the old Delete dropdown, a selection posted to it
+and the editor's posted forms are refused (409) instead of being applied or
+confirmed; `action=edit` forwards to the editor routes instead of drawing the old
+form, so an id that no longer exists is the editor route's 404 and no longer a
+message and a redirect to the list; the old step-1 form, which posted
+`action=save` with `id=0` and `graph_template_id_prev=0` when the graph template
+changed, is a posted form like any other (409), and an old tab left open on it
+must be reopened; an old link's `page` on an edit link and anything the new list
+does not take are dropped; the old list's graph-count tooltip text and its
+Deletable column are the native list's own.
+
+Rollback: revert restores the old page; the aggregate templates it wrote stay valid.
 
 ### Data query settings
 

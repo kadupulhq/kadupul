@@ -18,7 +18,6 @@ $files = array(
 	'graph_templates.php',
 	'data_input.php',
 	'vdef.php',
-	'aggregate_templates.php',
 	'rrdcleaner.php',
 	'user_admin.php',
 	'poller_automation.php',
