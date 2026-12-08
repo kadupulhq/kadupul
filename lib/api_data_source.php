@@ -17,9 +17,9 @@ function api_data_source_cache_crc_update($poller_id, $variable = 'poller_replic
     $hash = hash('ripemd160', date('Y-m-d H:i:s') . rand() . $poller_id);
 
     $write = static fn() => db_execute_prepared(
-        "REPLACE INTO settings
-		SET value = ?, name='$variable" . '_' . "$poller_id'",
-        array($hash)
+        'REPLACE INTO settings
+		SET value = ?, name = ?',
+        array($hash, $variable . '_' . $poller_id)
     );
     if ($web_scope === null) $write();
     else $web_scope->checked($write);
@@ -455,6 +455,9 @@ function api_data_source_disable_multi($local_data_ids, $propagate_remote = true
     /* build the array */
     if (cacti_sizeof($local_data_ids)) {
         foreach ($local_data_ids as $local_data_id) {
+            /* the ids are joined into SQL lists */
+            $local_data_id = (int) $local_data_id;
+
             if ($i == 0) {
                 $ids_to_disable .= $local_data_id;
             } else {
