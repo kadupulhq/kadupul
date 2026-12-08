@@ -189,6 +189,10 @@ final class GraphTemplateActionRoutesTest extends TestCase
         self::assertSame(422, $post->getStatusCode());
         self::assertStringContainsString('cannot be Deleted', (string) $post->getContent());
         self::assertSame([], $this->writes);
+        // One template in use refuses the whole selection, however many others are not.
+        $mixed = $this->post([3, 4, 6], ['selection' => '[3,4,6]', 'revisions' => json_encode([3 => hash('sha256', '3'), 4 => hash('sha256', '4'), 6 => hash('sha256', '6')], JSON_FORCE_OBJECT)], 'delete');
+        self::assertSame(422, $mixed->getStatusCode());
+        self::assertSame([], $this->writes);
         // The same selection is accepted by the actions that keep the graphs.
         self::assertSame(303, $this->post([4], ['selection' => '[4]', 'revisions' => json_encode([4 => hash('sha256', '4')], JSON_FORCE_OBJECT)], 'duplicate', ['title_format' => 'Copy of <template_title>'])->getStatusCode());
     }
@@ -213,20 +217,66 @@ final class GraphTemplateActionRoutesTest extends TestCase
         self::assertSame(303, $resize->getStatusCode());
         $full = $this->post([3, 5], $base, 'sync');
         $quick = $this->post([3, 5], $base, 'quick-sync');
-        foreach ([$full, $quick] as $sync) {
-            self::assertSame(200, $sync->getStatusCode());
-            self::assertStringContainsString('The graphs were synchronized.', (string) $sync->getContent());
-            self::assertStringContainsString('Edge &lt;3&gt; (Repairs made: 1)', (string) $sync->getContent());
-            self::assertStringContainsString('Edge &lt;5&gt; (Repairs made: 1)', (string) $sync->getContent());
-            self::assertStringContainsString('href="/templates/graphs"', (string) $sync->getContent());
-        }
-        self::assertStringContainsString('<h1>Quick Sync Graphs</h1>', (string) $quick->getContent());
+        // A sync answers with a redirect, so a refresh repeats the page that shows its outcome and not the sync.
+        self::assertSame([303, '/templates/graphs/actions/sync-result?mode=full&repairs%5B3%5D=1&repairs%5B5%5D=1'], [$full->getStatusCode(), $full->headers->get('Location')]);
+        self::assertSame([303, '/templates/graphs/actions/sync-result?mode=quick&repairs%5B3%5D=1&repairs%5B5%5D=1'], [$quick->getStatusCode(), $quick->headers->get('Location')]);
         self::assertSame([
             ['duplicate', 42, $revisions, 'Copy of <template_title>'],
             ['resize', 42, $revisions, ['width' => 800, 'height' => 250, 'image_format' => 1]],
             ['sync', 42, $revisions, false],
             ['sync', 42, $revisions, true],
         ], $this->writes);
+    }
+
+    public function testTheSyncOutcomeIsShownOnceByAPageARefreshCanRepeat(): void
+    {
+        $page = $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=quick&repairs[3]=2&repairs[5]=0'));
+        self::assertSame(200, $page->getStatusCode());
+        self::assertTrue($page->headers->hasCacheControlDirective('no-store'));
+        $html = (string) $page->getContent();
+        self::assertSame(1, substr_count($html, 'The graphs were synchronized.'));
+        // Repairs are a warning with their total; a sync that repaired nothing says so instead.
+        self::assertStringContainsString('<p role="alert">Graphs that did not match their Graph Template were repaired (2). Review them.</p>', $html);
+        self::assertStringNotContainsString('No repairs were needed.', $html);
+        $clean = (string) $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[6]=0'))->getContent();
+        self::assertStringContainsString('No repairs were needed.', $clean);
+        self::assertStringNotContainsString('role="alert"', $clean);
+        // Nothing but the worker's names and the validated counts is drawn: a name, a label or markup in the URL is not.
+        $forged = (string) $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1&name=Forged&title=%3Cb%3Ex%3C/b%3E'))->getContent();
+        self::assertStringNotContainsString('Forged', $forged);
+        self::assertStringNotContainsString('<b>x</b>', $forged);
+        foreach (['<h1>Quick Sync Graphs</h1>', 'Edge &lt;3&gt; (Repairs made: 2)', 'Edge &lt;5&gt; (Repairs made: 0)', 'href="/templates/graphs"'] as $text) {
+            self::assertStringContainsString($text, $html, $text);
+        }
+        self::assertStringContainsString('<h1>Full Sync Graphs</h1>', (string) $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1'))->getContent());
+        // Reading the page changes nothing: it is the one worker read for the names and no write.
+        self::assertSame([4, []], [$this->reads, $this->writes]);
+        self::assertSame('', (string) $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1', 'HEAD'))->getContent());
+        // The redirect target of a POST can only be the page; it never accepts a write.
+        self::assertSame(405, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1', 'POST'))->getStatusCode());
+    }
+
+    public function testTheSyncResultPageRefusesAMalformedOutcomeAndEveryUnauthorizedRequest(): void
+    {
+        foreach (['' => 'no outcome', '?mode=full' => 'no repairs', '?mode=full&repairs=3' => 'scalar', '?mode=other&repairs[3]=1' => 'unknown mode', '?mode[]=full&repairs[3]=1' => 'mode array',
+            '?mode=full&repairs[3]=-1' => 'negative', '?mode=full&repairs[3]=1.5' => 'decimal', '?mode=full&repairs[3]=01' => 'leading zero', '?mode=full&repairs[3]=1234567890' => 'too many digits',
+            '?mode=full&repairs[3][]=1' => 'nested', '?mode=full&repairs[0]=1' => 'zero id', '?mode=full&repairs[x]=1' => 'text id', '?mode=full&repairs[16777216]=1' => 'id beyond the column',
+            '?mode=full&' . http_build_query(['repairs' => array_fill_keys(range(1, 101), '0')]) => 'more templates than a selection allows'] as $query => $name) {
+            self::assertSame(400, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result' . $query))->getStatusCode(), $name);
+        }
+        self::assertSame(404, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[404]=1'))->getStatusCode());
+        $this->readFailure = new \RuntimeException('secret host');
+        self::assertSame(503, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1'))->getStatusCode());
+        $this->readFailure = null;
+        $this->accessFailure = new \RuntimeException('database down');
+        self::assertSame(503, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1'))->getStatusCode());
+        $this->accessFailure = null;
+        foreach ([[null, false, 401], [new Actor(42, 'operator'), true, 403]] as [$actor, $denied, $status]) {
+            $this->actor = $actor;
+            $this->denied = $denied;
+            self::assertSame($status, $this->kernel->handle(Request::create('/templates/graphs/actions/sync-result?mode=full&repairs[3]=1'))->getStatusCode());
+        }
+        self::assertSame([], $this->writes);
     }
 
     public function testAValueTheColumnCannotHoldIsRefusedOnItsFieldBeforeTheWorker(): void
@@ -265,11 +315,13 @@ final class GraphTemplateActionRoutesTest extends TestCase
             'no token' => ['selection' => '[3]', 'revisions' => $revisions, '_token' => null],
             'wrong token' => ['selection' => '[3]', 'revisions' => $revisions, '_token' => 'forged'],
         ];
-        foreach (['delete', 'duplicate', 'sync', 'quick-sync'] as $operation) {
+        foreach (['delete', 'duplicate', 'resize', 'sync', 'quick-sync'] as $operation) {
             foreach ($cases as $name => $fields) {
                 self::assertSame(422, $this->post([3], $fields, $operation)->getStatusCode(), $operation . ' ' . $name);
             }
         }
+        // A resize also carries its own fields, so a forged token or selection is refused with them present.
+        self::assertSame(422, $this->post([3], ['selection' => '[4]', 'revisions' => $revisions], 'resize', ['graph_height' => '200', 'graph_width' => '700', 'image_format_id' => '3'])->getStatusCode());
         // A field of another operation is an extra field of this one.
         self::assertSame(422, $this->post([3], ['selection' => '[3]', 'revisions' => $revisions], 'sync', ['title_format' => 'x'])->getStatusCode());
         self::assertSame([], $this->writes);
@@ -346,6 +398,8 @@ final class GraphTemplateActionRoutesTest extends TestCase
         $response = $this->kernel->handle($request);
 
         self::assertSame([303, '/cacti/app.php/templates/graphs'], [$response->getStatusCode(), $response->headers->get('Location')]);
+        $sync = $this->kernel->handle(Request::create('/cacti/app.php/templates/graphs/actions/sync?ids[]=3', 'POST', ['graph_template_action' => ['selection' => '[3]', 'revisions' => $revisions, '_token' => 'csrf-token']], server: ['HTTP_ORIGIN' => 'http://localhost'] + $server));
+        self::assertSame('/cacti/app.php/templates/graphs/actions/sync-result?mode=full&repairs%5B3%5D=1', $sync->headers->get('Location'));
         $page = (string) $this->kernel->handle(Request::create('/cacti/app.php/templates/graphs/actions/delete?ids[]=3', server: $server))->getContent();
         self::assertStringContainsString('action="/cacti/app.php/templates/graphs/actions/delete?ids%5B0%5D=3"', $page);
         self::assertStringContainsString('href="/cacti/app.php/templates/graphs"', $page);

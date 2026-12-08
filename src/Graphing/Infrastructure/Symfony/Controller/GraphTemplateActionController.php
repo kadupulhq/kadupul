@@ -57,17 +57,13 @@ final readonly class GraphTemplateActionController
         } catch (\Throwable) {
             return $this->unavailable($translator);
         }
+        $read = $this->read($request, $editing, $translator);
+        if ($read instanceof Response) {
+            return $read;
+        }
+        [$ids, $selected] = $read;
         try {
-            $ids = TemplateSelectionForm::ids($request->query->all()['ids'] ?? null, 'Select at least one Graph Template.', 'Select at most 100 Graph Templates at a time.', self::INVALID, GraphTemplateSelection::validateIds(...));
-            $selected = $editing->select($ids);
             $start = $operation === 'resize' ? $defaults->read() : [];
-        } catch (GraphTemplateAccessDenied $error) {
-            return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
-        } catch (\InvalidArgumentException $error) {
-            // An empty or oversized selection is told apart from a malformed one, all before any read.
-            return $this->message($error->getMessage(), 400, $translator);
-        } catch (GraphTemplateNotFound) {
-            return $this->message('One or more selected Graph Templates no longer exist.', 404, $translator);
         } catch (\Throwable) {
             return $this->unavailable($translator);
         }
@@ -94,11 +90,12 @@ final readonly class GraphTemplateActionController
             if ($form->isValid()) {
                 try {
                     $result = $this->apply($operation, $form->getData(), $ids, $editing);
-                    if ($result !== null) {
-                        return new Response($twig->render('graphing/graph_template_sync_result.html.twig', ['operation' => $operation, 'templates' => $result]), 200, self::HEADERS);
-                    }
 
-                    return new RedirectResponse($urls->generate('admin_graph_templates'), 303, self::HEADERS);
+                    // A sync's outcome is shown by a page a refresh can safely repeat; a POST must not run the sync again.
+                    return new RedirectResponse($result === null ? $urls->generate('admin_graph_templates') : $urls->generate('graph_template_sync_result', [
+                        'mode' => $operation === 'quick-sync' ? 'quick' : 'full',
+                        'repairs' => array_column($result, 'repairs', 'id'),
+                    ]), 303, self::HEADERS);
                 } catch (GraphTemplateAccessDenied $error) {
                     return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
                 } catch (GraphTemplateNotFound) {
@@ -126,6 +123,66 @@ final readonly class GraphTemplateActionController
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_template_action.html.twig', [
             'operation' => $operation, 'templates' => $selected, 'form' => $form->createView(), 'used' => $used,
         ]), $status, self::HEADERS);
+    }
+
+    /** What a sync did to each template, drawn from the redirect that follows it; the names are read again, so only the counts come from the URL. */
+    #[Route('/templates/graphs/actions/sync-result', name: 'graph_template_sync_result', methods: ['GET', 'HEAD'])]
+    public function result(Request $request, ConsoleAccess $console, GraphTemplateAccess $access, GraphTemplateEditing $editing, Environment $twig, TranslatorInterface $translator): Response
+    {
+        $actor = $console->consoleActor();
+        if ($actor === null) {
+            return $this->message('Access denied.', 401, $translator);
+        }
+        try {
+            $access->authorize();
+        } catch (GraphTemplateAccessDenied $error) {
+            return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+        } catch (\Throwable) {
+            return $this->unavailable($translator);
+        }
+        $query = $request->query->all();
+        $repairs = $query['repairs'] ?? null;
+        $mode = $query['mode'] ?? null;
+        $valid = is_array($repairs) && in_array($mode, ['quick', 'full'], true);
+        foreach ($valid ? $repairs : [] as $count) {
+            $valid = $valid && is_string($count) && preg_match('/\A(?:0|[1-9][0-9]{0,8})\z/D', $count) === 1;
+        }
+        if (!$valid) {
+            return $this->message(self::INVALID, 400, $translator);
+        }
+        $read = $this->read($request, $editing, $translator, array_map('strval', array_keys($repairs)));
+        if ($read instanceof Response) {
+            return $read;
+        }
+
+        return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_template_sync_result.html.twig', [
+            'operation' => $mode === 'quick' ? 'quick-sync' : 'sync',
+            'templates' => array_map(static fn(array $template): array => ['id' => $template['id'], 'name' => $template['name'], 'repairs' => (int) $repairs[$template['id']]], $read[1]),
+        ]), 200, self::HEADERS);
+    }
+
+    /**
+     * The selection of the query string (or $raw) and the one worker read of the page, after the entry point's session and realm checks.
+     *
+     * @param ?list<string> $raw the ids when the request does not carry ids[]
+     * @return Response|array{list<int>, list<array{id: int, name: string, graphs: int, revision: string}>}
+     */
+    private function read(Request $request, GraphTemplateEditing $editing, TranslatorInterface $translator, ?array $raw = null): Response|array
+    {
+        try {
+            $ids = TemplateSelectionForm::ids($raw ?? $request->query->all()['ids'] ?? null, 'Select at least one Graph Template.', 'Select at most 100 Graph Templates at a time.', self::INVALID, GraphTemplateSelection::validateIds(...));
+
+            return [$ids, $editing->select($ids)];
+        } catch (GraphTemplateAccessDenied $error) {
+            return $this->message('Access denied.', $error->unauthenticated ? 401 : 403, $translator);
+        } catch (\InvalidArgumentException $error) {
+            // An empty or oversized selection is told apart from a malformed one, all before any read.
+            return $this->message($error->getMessage(), 400, $translator);
+        } catch (GraphTemplateNotFound) {
+            return $this->message('One or more selected Graph Templates no longer exist.', 404, $translator);
+        } catch (\Throwable) {
+            return $this->unavailable($translator);
+        }
     }
 
     /**

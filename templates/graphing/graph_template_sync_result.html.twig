@@ -8,7 +8,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% block body %}
 <main>
     <h1>{{ (operation == 'quick-sync' ? 'Quick Sync Graphs' : 'Full Sync Graphs')|trans }}</h1>
+    {% set repaired = templates|reduce((total, template) => total + template.repairs, 0) %}
     <p>{{ 'The graphs were synchronized.'|trans }}</p>
+    {% if repaired > 0 %}<p role="alert">{{ 'Graphs that did not match their Graph Template were repaired (%count%). Review them.'|trans({'%count%': repaired}) }}</p>
+    {% else %}<p>{{ 'No repairs were needed.'|trans }}</p>{% endif %}
     <ul>
         {% for template in templates %}<li>{{ template.name }} ({{ 'Repairs made: %count%'|trans({'%count%': template.repairs}) }})</li>{% endfor %}
     </ul>
