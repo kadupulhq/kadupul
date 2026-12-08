@@ -1,0 +1,1 @@
+- Record the decision to replace the legacy authentication framework on main with Symfony Security (ADR 0015, superseding ADR 0010) and add the staged replacement plan, covering rollout, the forced re-login at upgrade, rollback and the plugin hook to security event mapping.
