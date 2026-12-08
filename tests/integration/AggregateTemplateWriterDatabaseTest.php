@@ -44,6 +44,23 @@ final class AggregateTemplateWriterDatabaseTest extends TestCase
     private PDO $admin;
     private string $directory;
 
+    /**
+     * The worker connects to the task-owned schema, which only the disposable
+     * server's administrator identity can reach when the job's ordinary
+     * application account has no grant on a randomly named database.
+     *
+     * @return array<string, string>
+     */
+    private function workerIdentity(): array
+    {
+        $prefix = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
+
+        return [
+            'KADUPUL_TEST_MYSQL_USER' => (string) (getenv($prefix . 'USER') ?: 'root'),
+            'KADUPUL_TEST_MYSQL_PASSWORD' => (string) (getenv($prefix . 'PASSWORD') ?: ''),
+        ];
+    }
+
     protected function setUp(): void
     {
         if (!getenv('KADUPUL_TEST_MYSQL_DSN')) {
@@ -340,7 +357,7 @@ final class AggregateTemplateWriterDatabaseTest extends TestCase
             [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes,
             null,
-            array_merge(getenv(), ['KADUPUL_TEST_SCHEMA' => $this->schema]),
+            array_merge(getenv(), $this->workerIdentity(), ['KADUPUL_TEST_SCHEMA' => $this->schema]),
         );
         self::assertIsResource($process);
         $output = stream_get_contents($pipes[1]);
