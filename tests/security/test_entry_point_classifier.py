@@ -1916,6 +1916,7 @@ final class FeatureAction {
         'src/Navigation/Contract/TemplateView.php',
         'src/Navigation/Application/Query/ViewTemplateDetails.php',
         'src/Navigation/Infrastructure/Symfony/Controller/TemplateDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
         'src/Navigation/Infrastructure/Persistence/RequiredTemplateDetailsAccess.php',
         'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
         'src/Navigation/Contract/Administration/ListScreen.php',
@@ -1950,7 +1951,7 @@ final class FeatureAction {
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
     # Template detail views pin both their primary and related feature grants.
-    dependency_sources = ['src/Navigation/Contract/TemplateDependencyView.php', 'src/Navigation/Application/Query/ViewTemplateDependencies.php', 'src/Navigation/Infrastructure/Symfony/Controller/TemplateDependenciesController.php', 'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Graphing/Contract/ProfileReadAccess.php', 'src/Graphing/Contract/ProfileReadDenied.php', 'src/Graphing/Infrastructure/Persistence/DbalProfileReadAccess.php', 'src/Graphing/Application/Port/DataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php']
+    dependency_sources = ['src/Navigation/Contract/TemplateDependencyView.php', 'src/Navigation/Application/Query/ViewTemplateDependencies.php', 'src/Navigation/Infrastructure/Symfony/Controller/TemplateDependenciesController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Graphing/Contract/ProfileReadAccess.php', 'src/Graphing/Contract/ProfileReadDenied.php', 'src/Graphing/Infrastructure/Persistence/DbalProfileReadAccess.php', 'src/Graphing/Application/Port/DataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php']
     dependency_routes = {'device-template-automation-selectors': [12, 23], 'data-template-profile-settings': [11, 9], 'data-template-consolidation-functions': [11, 9], 'data-template-retention': [11, 9], 'data-template-output-mappings': [11], 'graph-template-query-suggestions': [10, 13], 'graph-template-data-suggestions': [10, 13, 11], 'data-template-query-suggestions': [11, 13], 'device-template-print-formats': [12, 10, 5], 'device-template-source-definitions': [12, 10, 11]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
         root = Path(directory)
@@ -1990,7 +1991,7 @@ final class FeatureAction {
                 if rows.get('app.php/template-dependencies/' + route + '/{id}', ('missing',))[0] != 'unknown':
                     failures.append('Alternate profile access implementation was certified: ' + route)
             unexpected.unlink()
-    function_sources = ['src/Navigation/Contract/FunctionReferenceView.php', 'src/Navigation/Application/Query/ViewFunctionReferences.php', 'src/Navigation/Infrastructure/Symfony/Controller/FunctionReferencesController.php', 'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/GraphDefinition/Contract/FunctionReadAccess.php', 'src/GraphDefinition/Contract/FunctionReadDenied.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalFunctionReadAccess.php', 'src/GraphDefinition/Application/Port/CdefAccess.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php']
+    function_sources = ['src/Navigation/Contract/FunctionReferenceView.php', 'src/Navigation/Application/Query/ViewFunctionReferences.php', 'src/Navigation/Infrastructure/Symfony/Controller/FunctionReferencesController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/GraphDefinition/Contract/FunctionReadAccess.php', 'src/GraphDefinition/Contract/FunctionReadDenied.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalFunctionReadAccess.php', 'src/GraphDefinition/Application/Port/CdefAccess.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php']
     function_routes = {'graph-template-cdefs': [10, 14], 'graph-template-vdefs': [10, 14], 'device-template-cdefs': [12, 10, 14], 'device-template-vdefs': [12, 10, 14], 'data-template-cdefs': [11, 10, 14], 'data-template-vdefs': [11, 10, 14], 'query-cdefs': [13, 10, 14], 'query-vdefs': [13, 10, 14], 'aggregate-base-cdefs': [5, 10, 14], 'aggregate-override-cdefs': [5, 10, 14]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
         root = Path(directory)
@@ -2031,7 +2032,7 @@ final class FeatureAction {
                     failures.append('Alternate function access implementation was certified: ' + route)
             unexpected.unlink()
     # Template detail views pin both their primary and related feature grants.
-    reference_sources = ['src/Navigation/Contract/ReferenceView.php', 'src/Navigation/Application/Query/ViewReferenceDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReferenceDetailsController.php', 'src/Navigation/Infrastructure/Persistence/RequiredReferenceDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
+    reference_sources = ['src/Navigation/Contract/ReferenceView.php', 'src/Navigation/Application/Query/ViewReferenceDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReferenceDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredReferenceDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
     reference_routes = {'domain-directory-settings': [1], 'domain-accounts': [1], 'user-login-history': [1, 15], 'user-owned-reports': [1, 21], 'data-template-output-fields': [11], 'graph-template-colors': [10, 5], 'graph-template-source-definitions': [10, 11], 'graph-template-input-bindings': [10], 'graph-template-print-formats': [10, 5], 'aggregate-template-color-items': [5, 10]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
         root = Path(directory)
@@ -2063,6 +2064,7 @@ final class FeatureAction {
         'src/Navigation/Contract/OperationalView.php',
         'src/Navigation/Application/Query/ViewOperationalStatus.php',
         'src/Navigation/Infrastructure/Symfony/Controller/OperationalStatusController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
         'src/Navigation/Infrastructure/Persistence/RequiredOperationalStatusAccess.php',
         'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
         'src/Navigation/Contract/Administration/ListScreen.php',
@@ -2094,7 +2096,7 @@ final class FeatureAction {
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
     # Template detail views pin both their primary and related feature grants.
-    report_plugin_sources = ['src/Navigation/Contract/ReportPluginView.php', 'src/Navigation/Application/Query/ViewReportPluginDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReportPluginDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/PersonalReportDetailsController.php', 'src/Navigation/Infrastructure/Persistence/RequiredReportPluginDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReportPluginDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
+    report_plugin_sources = ['src/Navigation/Contract/ReportPluginView.php', 'src/Navigation/Application/Query/ViewReportPluginDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReportPluginDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Symfony/Controller/PersonalReportDetailsController.php', 'src/Navigation/Infrastructure/Persistence/RequiredReportPluginDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReportPluginDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
     report_plugin_routes = {'report-settings': [21], 'report-schedules': [21], 'report-items': [21], 'my-report-settings': [22], 'my-report-schedules': [22], 'my-report-items': [22], 'plugin-details': [101], 'plugin-hooks': [101], 'plugin-realms': [101], 'plugin-database-changes': [101]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
         root = Path(directory)
@@ -2122,7 +2124,7 @@ final class FeatureAction {
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
     # Template detail views pin both their primary and related feature grants.
-    presentation_sources = ['src/Navigation/Contract/GraphPresentationView.php', 'src/Navigation/Application/Query/ViewGraphPresentation.php', 'src/Navigation/Infrastructure/Symfony/Controller/GraphPresentationController.php', 'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    presentation_sources = ['src/Navigation/Contract/GraphPresentationView.php', 'src/Navigation/Application/Query/ViewGraphPresentation.php', 'src/Navigation/Infrastructure/Symfony/Controller/GraphPresentationController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
     presentation_routes = {'graph-scaling': [10], 'graph-grid': [10], 'graph-axes': [10], 'graph-legend': [10], 'graph-units': [10], 'aggregate-scaling': [5], 'aggregate-grid': [5], 'aggregate-axes': [5], 'aggregate-legend': [5], 'aggregate-units': [5]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-presentation-') as directory:
         root = Path(directory)
@@ -2149,7 +2151,7 @@ final class FeatureAction {
                 if rows.get('app.php/graph-presentation/' + route + '/{id}', ('missing',))[0] != 'unknown':
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
-    queue_sources = ['src/Navigation/Contract/QueueInspectionView.php', 'src/Navigation/Application/Query/ViewQueueInspection.php', 'src/Navigation/Infrastructure/Symfony/Controller/QueueInspectionController.php', 'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    queue_sources = ['src/Navigation/Contract/QueueInspectionView.php', 'src/Navigation/Application/Query/ViewQueueInspection.php', 'src/Navigation/Infrastructure/Symfony/Controller/QueueInspectionController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
     queue_routes = {'collector-polling-cache': [3, 15], 'collector-polling-schedules': [3, 15], 'collector-pending-samples': [3, 15], 'collector-rejected-samples': [3, 15], 'collector-boost-backlog': [3, 15], 'data-template-polling-cache': [11, 3, 15], 'data-template-polling-schedules': [11, 3, 15], 'data-template-pending-samples': [11, 3, 15], 'data-template-rejected-samples': [11, 3, 15], 'data-template-boost-backlog': [11, 3, 15]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-queue-') as directory:
         root = Path(directory)
@@ -2176,7 +2178,7 @@ final class FeatureAction {
                 if rows.get('app.php/queue-inspection/' + route + '/{id}', ('missing',))[0] != 'unknown':
                     failures.append('Template view %s still certified after changing %s' % (route, path))
             (root / path).write_text((project / path).read_text())
-    collection_sources = ['src/Navigation/Contract/CollectionView.php', 'src/Navigation/Application/Query/ViewCollectionDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php', 'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    collection_sources = ['src/Navigation/Contract/CollectionView.php', 'src/Navigation/Application/Query/ViewCollectionDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
     collection_routes = {'collector-sites': [3], 'collector-device-templates': [3, 12], 'collector-query-assignments': [3, 13], 'collector-data-templates': [3, 11], 'collector-graph-templates': [3, 10, 5], 'collector-reindex-summary': [3, 13, 15], 'query-reindex-summary': [13, 3, 15], 'tree-automation-rules': [4, 23], 'graph-template-automation-rules': [10, 23, 13], 'query-automation-rules': [13, 23, 10]}
     with tempfile.TemporaryDirectory(prefix='entry-classifier-collection-') as directory:
         root = Path(directory)
@@ -2207,6 +2209,7 @@ final class FeatureAction {
         'src/Navigation/Contract/UsageView.php',
         'src/Navigation/Application/Query/ViewUsageDetails.php',
         'src/Navigation/Infrastructure/Symfony/Controller/UsageDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
         'src/Navigation/Infrastructure/Persistence/RequiredUsageDetailsAccess.php',
         'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
         'src/Navigation/Contract/Administration/ListScreen.php',
@@ -2242,6 +2245,7 @@ final class FeatureAction {
         'src/Navigation/Contract/ConfigurationView.php',
         'src/Navigation/Application/Query/ViewConfigurationDetails.php',
         'src/Navigation/Infrastructure/Symfony/Controller/ConfigurationDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
         'src/Navigation/Infrastructure/Persistence/RequiredConfigurationDetailsAccess.php',
         'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
         'src/Navigation/Contract/Administration/ListScreen.php',
