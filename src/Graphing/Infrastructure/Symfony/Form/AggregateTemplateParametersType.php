@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Symfony\Form;
 
-use Kadupul\Graphing\Domain\AggregateTemplateField;
+use Kadupul\Graphing\Domain\GraphParameterField;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -24,7 +24,7 @@ final class AggregateTemplateParametersType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        /** @var list<AggregateTemplateField> $fields */
+        /** @var list<GraphParameterField> $fields */
         $fields = $options['fields'];
         foreach ($fields as $field) {
             $builder->add($field->name, AggregateTemplateParameterType::class, ['field' => $field, 'label' => false]);

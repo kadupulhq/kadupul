@@ -23,7 +23,7 @@ final readonly class AggregateTemplateEditorState
      * @param ?array{id: int, name: string, gprint_prefix: string, gprint_format: bool, graph_type: int, total: int, total_type: int, total_prefix: string, order_type: int} $template null for a new template
      * @param ?array{id: int, name: string} $graphTemplate null while a new template has none chosen
      * @param list<array{id: int, name: string}> $graphTemplates
-     * @param list<AggregateTemplateField> $fields
+     * @param list<GraphParameterField> $fields
      * @param list<array{id: int, title: string, type: string, consolidation: string, color: string, hard_return: bool, forced: bool, color_template: int, skip: bool, total: bool}> $items
      * @param list<array{id: int, name: string}> $colorTemplates
      * @param array<string, list<array{value: string, label: string}>> $choices keyed by the four settings
@@ -88,7 +88,7 @@ final readonly class AggregateTemplateEditorState
             $data['revision'],
             $data['graphs'],
             $graphTemplates,
-            array_map(static fn(mixed $field): AggregateTemplateField => is_array($field) ? AggregateTemplateField::fromArray($field) : throw new \UnexpectedValueException('The aggregate template is malformed.'), array_values($data['fields'])),
+            array_map(static fn(mixed $field): GraphParameterField => is_array($field) ? GraphParameterField::fromArray($field) : throw new \UnexpectedValueException('The aggregate template is malformed.'), array_values($data['fields'])),
             array_map(self::item(...), array_values($data['items'])),
             self::named($data['color_templates']),
             $options,
@@ -149,8 +149,8 @@ final readonly class AggregateTemplateEditorState
             $value = $row['value'] ?? null;
             $value = $field->method === 'checkbox' ? $value === true : (is_string($value) ? $value : '');
             // A whole number the column cannot hold is refused here, before the worker is started.
-            if (is_string($value) && $field->range !== null && AggregateTemplateField::outOfRange($value, $field->range)) {
-                [$message, $messageParameters] = AggregateTemplateField::rangeMessage($field->range);
+            if (is_string($value) && $field->range !== null && GraphParameterField::outOfRange($value, $field->range)) {
+                [$message, $messageParameters] = GraphParameterField::rangeMessage($field->range);
                 throw new AggregateTemplateRejected($message, $messageParameters, $field->name);
             }
             $parameters[$field->name] = ['override' => true, 'value' => $value];

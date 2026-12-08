@@ -21,7 +21,6 @@ use Kadupul\Graphing\Domain\AggregateTemplateSelection;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
 use Kadupul\IdentityAccess\Contract\AuditTrail;
 use Kadupul\Platform\Contract\DatabaseConnection;
-use Symfony\Component\Process\Process;
 
 /**
  * Runs bin/legacy-aggregate-template-editor.php. Its answer counts only when it
@@ -34,9 +33,12 @@ final readonly class LegacyAggregateTemplateEditorGateway implements AggregateTe
     public const string MARKER = 'KADUPUL_AGGREGATE_TEMPLATE_RESULT';
     /** The worker makes a handful of statements on at most 100 rows. */
     private const float TIMEOUT = 60.0;
-    /** A save regenerates every aggregate graph of the template in the same transaction. */
+    private LegacyTemplateWorker $worker;
 
-    public function __construct(private DatabaseConnection $database, private AuditTrail $audit, private string $projectDir, private float $timeout = self::TIMEOUT) {}
+    public function __construct(DatabaseConnection $database, private AuditTrail $audit, string $projectDir, private float $timeout = self::TIMEOUT)
+    {
+        $this->worker = new LegacyTemplateWorker($database, $projectDir);
+    }
 
     #[\Override]
     public function find(int $actorId, int $id, int $graphTemplateId = 0): array
@@ -153,50 +155,12 @@ final readonly class LegacyAggregateTemplateEditorGateway implements AggregateTe
      */
     private function run(int $actorId, string $action, int $id, array $payload, string $nonce, ?float $timeout = null): array
     {
-        $setting = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
-        $configured = $setting === false ? false : $setting->fetchColumn();
-        // A web request cannot use PHP_BINARY, which names the server there.
-        $binary = is_string($configured) && trim($configured) !== '' ? $configured : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
-        $process = new Process([$binary, $this->projectDir . '/bin/legacy-aggregate-template-editor.php'], $this->projectDir);
-        $process->setInput(json_encode(['actor' => $actorId, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR));
-        $process->setTimeout($timeout ?? $this->timeout);
-        $process->run();
-        if (preg_match('/^' . self::MARKER . '=(\{[^\r\n]+\})$/m', $process->getOutput(), $match) !== 1) {
-            throw new \RuntimeException('Operation outcome is unknown. Reload before retrying.');
-        }
-        $response = json_decode($match[1], true, 16);
-        if (!is_array($response)) {
-            throw new \RuntimeException('Operation outcome is unknown. Reload before retrying.');
-        }
-        if (($response['actor'] ?? null) !== $actorId || ($response['action'] ?? null) !== $action
-            || ($response['request_id'] ?? null) !== $id || ($response['nonce'] ?? null) !== $nonce || !is_array($response['result'] ?? null)) {
-            throw new \RuntimeException('Operation outcome could not be verified.');
-        }
-        $result = $response['result'];
-        $message = is_string($result['message'] ?? null) ? $result['message'] : '';
-        switch ($response['status'] ?? null) {
-            case 'denied':
-                throw new AggregateTemplateAccessDenied(false);
-            case 'conflict':
-                throw new AggregateTemplateConflict('The aggregate templates changed since you opened this page. Reload before retrying.');
-            case 'not_found':
-                throw new AggregateTemplateNotFound($message !== '' ? $message : 'Aggregate template not found.');
-            case 'invalid':
-                $parameters = [];
-                foreach (is_array($result['parameters'] ?? null) ? $result['parameters'] : [] as $key => $value) {
-                    if (is_string($key) && is_string($value)) {
-                        $parameters[$key] = $value;
-                    }
-                }
-                throw new AggregateTemplateRejected($message !== '' ? $message : 'Invalid command.', $parameters, is_string($result['field'] ?? null) ? $result['field'] : null);
-            case 'regeneration_failed':
-                throw new AggregateTemplateRegenerationFailed('The aggregate graphs could not be regenerated, so nothing was saved.');
-            case 'ok':
-                // An "ok" answer from a process that did not exit 0 is not a confirmed outcome.
-                if ($process->isSuccessful()) {
-                    return $result;
-                }
-        }
-        throw new \RuntimeException('Operation failed. Reload before retrying.');
+        return $this->worker->run('legacy-aggregate-template-editor.php', self::MARKER, $actorId, $action, $id, $payload, $nonce, $timeout ?? $this->timeout, [
+            'denied' => static fn(): \Throwable => new AggregateTemplateAccessDenied(false),
+            'conflict' => static fn(): \Throwable => new AggregateTemplateConflict('The aggregate templates changed since you opened this page. Reload before retrying.'),
+            'not_found' => static fn(array $result): \Throwable => new AggregateTemplateNotFound(LegacyTemplateWorker::message($result, 'Aggregate template not found.')),
+            'invalid' => static fn(array $result): \Throwable => new AggregateTemplateRejected(LegacyTemplateWorker::message($result, 'Invalid command.'), LegacyTemplateWorker::parameters($result), LegacyTemplateWorker::field($result)),
+            'regeneration_failed' => static fn(): \Throwable => new AggregateTemplateRegenerationFailed('The aggregate graphs could not be regenerated, so nothing was saved.'),
+        ]);
     }
 }

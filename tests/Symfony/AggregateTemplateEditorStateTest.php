@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Domain\AggregateTemplateEditorState;
-use Kadupul\Graphing\Domain\AggregateTemplateField;
+use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -191,7 +191,7 @@ final class AggregateTemplateEditorStateTest extends TestCase
     #[DataProvider('numbers')]
     public function testAWholeNumberOutsideTheColumnIsRecognised(string $value, bool $outside): void
     {
-        self::assertSame($outside, AggregateTemplateField::outOfRange($value, [-8388608, 8388607]));
+        self::assertSame($outside, GraphParameterField::outOfRange($value, [-8388608, 8388607]));
     }
 
     /** @return iterable<string, array{array<string, mixed>}> */
@@ -222,11 +222,11 @@ final class AggregateTemplateEditorStateTest extends TestCase
     public function testAFieldTheWorkerDoesNotDefineIsRefused(array $data): void
     {
         $this->expectException(\UnexpectedValueException::class);
-        AggregateTemplateField::fromArray($data);
+        GraphParameterField::fromArray($data);
     }
 
     public function testTheMessageOfARangeNamesBothEnds(): void
     {
-        self::assertSame(['Enter a whole number from %min% to %max%.', ['%min%' => '-5', '%max%' => '9']], AggregateTemplateField::rangeMessage([-5, 9]));
+        self::assertSame(['Enter a whole number from %min% to %max%.', ['%min%' => '-5', '%max%' => '9']], GraphParameterField::rangeMessage([-5, 9]));
     }
 }

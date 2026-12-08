@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Symfony\Form;
 
-use Kadupul\Graphing\Domain\AggregateTemplateField;
+use Kadupul\Graphing\Domain\GraphParameterField;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -30,7 +30,7 @@ final class AggregateTemplateParameterType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        /** @var AggregateTemplateField $field the option is required and typed by configureOptions() */
+        /** @var GraphParameterField $field the option is required and typed by configureOptions() */
         $field = $options['field'];
         $builder->add('override', CheckboxType::class, ['label' => 'Override this Value', 'required' => false]);
         $common = ['label' => $field->label, 'help' => $field->description !== '' ? $field->description : null, 'required' => false];
@@ -65,7 +65,7 @@ final class AggregateTemplateParameterType extends AbstractType
     {
         $resolver->setDefaults(['translation_domain' => 'aggregate_template', 'allow_extra_fields' => false]);
         $resolver->setRequired('field');
-        $resolver->setAllowedTypes('field', AggregateTemplateField::class);
+        $resolver->setAllowedTypes('field', GraphParameterField::class);
     }
 
     public function getBlockPrefix(): string

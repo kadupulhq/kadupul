@@ -10,11 +10,11 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Domain;
 
 /**
- * One graph configuration field of an aggregate template as the worker defines
+ * One graph configuration field of a template editor as the worker defines
  * it: the legacy `$struct_graph` definition plus the value the template shows.
  * The page keeps no list of fields; it renders whatever the worker offers.
  */
-final readonly class AggregateTemplateField
+final readonly class GraphParameterField
 {
     /**
      * @param ?list<array{value: string, label: string}> $options the choices of a list or radio field, null for free text and checkboxes

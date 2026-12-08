@@ -9,11 +9,15 @@ declare(strict_types=1);
 
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateEdit;
-use Kadupul\Graphing\Domain\AggregateTemplateField;
+use Kadupul\Graphing\Domain\GraphParameterField;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
 use Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed;
 use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
+
+use function Kadupul\LegacyWorker\choices;
+use function Kadupul\LegacyWorker\graph_parameter_fields;
+use function Kadupul\LegacyWorker\same_value;
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -42,6 +46,7 @@ require_once __DIR__ . '/../lib/data_input_worker.php';
 require_once __DIR__ . '/../lib/api_aggregate.php';
 require_once __DIR__ . '/../lib/aggregate.php';
 require_once __DIR__ . '/worker-io.php';
+require_once __DIR__ . '/worker-graph-parameters.php';
 
 const AGGREGATE_TEMPLATE_MARKER = 'KADUPUL_AGGREGATE_TEMPLATE_RESULT';
 
@@ -74,81 +79,15 @@ function aggregateTemplateWorkerRows(PDO $db, array $ids, bool $lock): array
     return $rows;
 }
 
-/** Plain text of a legacy label or description: its line breaks kept, its markup and entities resolved. */
-function aggregateTemplateWorkerText(string $text): string
-{
-    return trim(html_entity_decode(strip_tags(preg_replace('/<br\s*\/?>/i', "\n", $text) ?? $text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-}
-
-/** @return list<array{value: string, label: string}> */
-function aggregateTemplateWorkerChoices(array $labels): array
-{
-    $choices = [];
-    foreach ($labels as $value => $label) {
-        $choices[] = ['value' => (string) $value, 'label' => aggregateTemplateWorkerText((string) $label)];
-    }
-
-    return $choices;
-}
-
 /**
- * The lowest and highest whole number each integer column of the graph parameters holds, from the
- * installed schema, so a value is refused before the database truncates it or rejects it.
- *
- * @return array<string, array{int, int}> keyed by column
- */
-function aggregateTemplateWorkerRanges(PDO $db): array
-{
-    $bytes = ['tinyint' => 1, 'smallint' => 2, 'mediumint' => 3, 'int' => 4];
-    $ranges = [];
-    $columns = $db->query("SELECT COLUMN_NAME, DATA_TYPE, COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'aggregate_graph_templates_graph' AND DATA_TYPE IN ('tinyint', 'smallint', 'mediumint', 'int')");
-    foreach ($columns->fetchAll(PDO::FETCH_ASSOC) as $column) {
-        $bits = 8 * $bytes[$column['DATA_TYPE']];
-        $ranges[$column['COLUMN_NAME']] = str_contains($column['COLUMN_TYPE'], 'unsigned') ? [0, (1 << $bits) - 1] : [-(1 << ($bits - 1)), (1 << ($bits - 1)) - 1];
-    }
-
-    return $ranges;
-}
-
-/**
- * The graph configuration fields the editor offers an override for, as $struct_graph defines them.
+ * The graph configuration fields the editor offers an override for. The template has its own title, so that is not one of them.
  *
  * @param array<string, array<string, mixed>> $struct the legacy $struct_graph
  * @return array<string, array<string, mixed>> keyed by field name, in the form's order
  */
 function aggregateTemplateWorkerFields(PDO $db, array $struct): array
 {
-    $fields = [];
-    $ranges = aggregateTemplateWorkerRanges($db);
-    foreach ($struct as $name => $field) {
-        if ($name === 'title' || $field['method'] === 'spacer') {
-            continue;
-        }
-        $options = null;
-        if ($field['method'] === 'drop_array') {
-            $options = aggregateTemplateWorkerChoices($field['array']);
-        } elseif ($field['method'] === 'drop_sql') {
-            $options = array_map(static fn(array $row): array => ['value' => (string) $row['id'], 'label' => (string) $row['name']], $db->query($field['sql'])->fetchAll(PDO::FETCH_ASSOC));
-        } elseif ($field['method'] === 'radio') {
-            $options = aggregateTemplateWorkerChoices(array_column($field['items'], 'radio_caption', 'radio_value'));
-        }
-        $fields[$name] = ['name' => $name, 'method' => $field['method'], 'label' => aggregateTemplateWorkerText((string) $field['friendly_name']),
-            'description' => aggregateTemplateWorkerText((string) ($field['description'] ?? '')), 'max_length' => isset($field['max_length']) ? (int) $field['max_length'] : null,
-            'default' => (string) ($field['default'] ?? ''), 'none' => isset($field['none_value']) ? (string) $field['none_value'] : null, 'options' => $options,
-            // Only free text is checked against its column; a choice is checked against its options.
-            'range' => $field['method'] === 'textbox' ? ($ranges[$name] ?? null) : null];
-    }
-
-    return $fields;
-}
-
-/** Whether a stored column holds what was posted: the same text, the same number, or an empty value either way. */
-function aggregateTemplateWorkerSame(mixed $stored, mixed $posted): bool
-{
-    $stored = (string) $stored;
-    $posted = (string) $posted;
-
-    return $stored === $posted || (is_numeric($stored) && is_numeric($posted) && (float) $stored === (float) $posted);
+    return graph_parameter_fields($db, $struct, 'aggregate_graph_templates_graph', ['title']);
 }
 
 /** @return array<string, string>|null the aggregate_graph_templates columns a revision covers */
@@ -342,8 +281,8 @@ try {
                     static fn(array $color): array => ['id' => (int) $color['color_template_id'], 'name' => (string) $color['name']],
                     $db->query('SELECT color_template_id, name FROM color_templates ORDER BY name, color_template_id')->fetchAll(PDO::FETCH_ASSOC)
                 ),
-                'choices' => ['graph_type' => aggregateTemplateWorkerChoices($agg_graph_types), 'total' => aggregateTemplateWorkerChoices($agg_totals),
-                    'total_type' => aggregateTemplateWorkerChoices($agg_totals_type), 'order_type' => aggregateTemplateWorkerChoices($agg_order_types)],
+                'choices' => ['graph_type' => choices($agg_graph_types), 'total' => choices($agg_totals),
+                    'total_type' => choices($agg_totals_type), 'order_type' => choices($agg_order_types)],
                 'defaults' => ['graph_type' => GRAPH_ITEM_TYPE_STACK, 'total' => AGGREGATE_TOTAL_NONE, 'total_type' => AGGREGATE_TOTAL_TYPE_SIMILAR, 'order_type' => AGGREGATE_ORDER_NONE]];
         }
         // Nothing was written; end the snapshot without a commit.
@@ -404,8 +343,8 @@ try {
                 if (mb_strlen(html_escape($value)) > (int) ($lengths[$name] ?? PHP_INT_MAX)) {
                     throw new AggregateTemplateRejected('Enter at most %count% characters.', ['%count%' => (string) $lengths[$name]], $name);
                 }
-                if ($field['range'] !== null && AggregateTemplateField::outOfRange($value, $field['range'])) {
-                    [$message, $messageParameters] = AggregateTemplateField::rangeMessage($field['range']);
+                if ($field['range'] !== null && GraphParameterField::outOfRange($value, $field['range'])) {
+                    [$message, $messageParameters] = GraphParameterField::rangeMessage($field['range']);
                     throw new AggregateTemplateRejected($message, $messageParameters, $name);
                 }
                 $offered = $field['options'] === null ? null : array_column($field['options'], 'value');
@@ -454,7 +393,7 @@ try {
         $parametersNew['aggregate_template_id'] = $saved;
         $parametersChanged = $parameters === [];
         foreach ($parameters as $column => $old) {
-            $parametersChanged = $parametersChanged || (isset($parametersNew[$column]) && !aggregateTemplateWorkerSame($old, $parametersNew[$column]));
+            $parametersChanged = $parametersChanged || (isset($parametersNew[$column]) && !same_value($old, $parametersNew[$column]));
         }
         $parametersChanged && sql_save($parametersNew, 'aggregate_graph_templates_graph', 'aggregate_template_id', false) === false && throw new RuntimeException('Save was not confirmed.');
         // Every item of the graph template is saved, one the form did not post as not skipped and not totalled.
@@ -480,7 +419,7 @@ try {
             || aggregateTemplateWorkerParameters($db, $saved, true) === [];
         // Every graph parameter the form validated is what the row holds now, even where the database coerced it.
         foreach (aggregateTemplateWorkerParameters($db, $saved, true) as $column => $value) {
-            $mismatch = $mismatch || (array_key_exists($column, $parametersNew) && !aggregateTemplateWorkerSame($value, $parametersNew[$column]));
+            $mismatch = $mismatch || (array_key_exists($column, $parametersNew) && !same_value($value, $parametersNew[$column]));
         }
         foreach ($toSave as $item) {
             $after = $back[(int) $item['graph_templates_item_id']] ?? null;
