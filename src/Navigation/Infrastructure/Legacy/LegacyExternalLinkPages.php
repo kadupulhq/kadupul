@@ -38,7 +38,9 @@ final readonly class LegacyExternalLinkPages implements ExternalLinkPages
         if (!is_array($row)) {
             return null;
         }
-        [$linkId, $order, $refresh] = [$row['id'] ?? null, $row['sortorder'] ?? null, $row['refresh'] ?? null];
+        // refresh is nullable with a NULL default, and link.php treated an
+        // empty value as no automatic refresh.
+        [$linkId, $order, $refresh] = [$row['id'] ?? null, $row['sortorder'] ?? null, $row['refresh'] ?? 0];
         [$title, $file, $style, $section] = [$row['title'] ?? null, $row['contentfile'] ?? null, $row['style'] ?? null, $row['extendedstyle'] ?? null];
         if (!is_numeric($linkId) || !is_numeric($order) || !is_numeric($refresh)
             || !is_string($title) || !is_string($file) || !is_string($style) || !is_string($section)) {
