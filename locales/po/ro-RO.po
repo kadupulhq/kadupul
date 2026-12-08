@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Romanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 00:35-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Romanian\n"
@@ -100,7 +100,7 @@ msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca alte setări al
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Setările graficului agregat nu au putut fi confirmate. Este posibil ca alte setări să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Elementele agregatului nu au putut fi salvate. Este posibil ca alte setări ale graficului să fi fost deja salvate; verificați-le înainte de a reîncerca."
 
@@ -127,30 +127,28 @@ msgstr "Asociere grafice"
 msgid "Associate with Aggregate"
 msgstr "Asociere cu agregatul"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Golire filtre"
 
@@ -186,11 +184,10 @@ msgstr "Faceți clic pe „Continuare” pentru a disocia graficele următoare d
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Faceți clic pe „Continuare” pentru a plasa graficele agregat următoare sub ramura arborelui."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continuare"
 
@@ -209,8 +206,8 @@ msgstr "Creare agregat nou din agregate"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Implicit"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ștergere"
 
@@ -248,10 +244,9 @@ msgstr "Disociere de agregat"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
@@ -276,9 +271,8 @@ msgid "Hide Item Details"
 msgstr "Ascundere detalii element"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +311,9 @@ msgstr "Agregat nou"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Nu"
 
@@ -398,20 +392,19 @@ msgstr "Revenire"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Căutare"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -478,9 +471,9 @@ msgstr "Activare mod depanare grafic"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -518,22 +511,13 @@ msgstr "Șabloane de agregat"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "Șabloanele de agregat aflate în uz nu pot fi șterse.  Se consideră în uz un șablon referit de un agregat."
 
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Regenerarea graficului agregat a eșuat. Este posibil ca setările șablonului să fi fost deja salvate; verificați-le înainte de a reîncerca."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Setările șablonului de agregat nu au putut fi confirmate. Verificați setările graficului înainte de a reîncerca."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Se poate șterge"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Șablon de grafic"
 
@@ -557,6 +541,14 @@ msgstr "Titlu șablon"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Șabloane"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1270,8 +1262,8 @@ msgid "Active"
 msgstr "Activ"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Toate"
 
@@ -3326,22 +3318,6 @@ msgstr "Pagina de documentație „%s” nu a putut fi accesată local."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "AVERTISMENT: Pagina Kadupul:%s pentru utilizatorul:%s a generat o eroare fatală %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Clasă"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Nume șablon de dispozitiv"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Șabloane de dispozitiv"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Neatribuit"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: Trebuie să fiți autentificat pentru a accesa această zonă din Kadupul."
@@ -4067,6 +4043,10 @@ msgstr "Șablonul de dispozitiv nu a fost găsit în timpul exportului.  Rulați
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Șablonul de dispozitiv a fost actualizat.  Nu uitați să sincronizați dispozitivele pentru a transmite toate modificările dispozitivelor care utilizează acest șablon de dispozitiv."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Șabloane de dispozitiv"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5320,6 +5300,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Nu se poate mări dimensiunea câmpului parolei; verificați permisiunile utilizatorului bazei de date"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Neatribuit"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "A survenit o eroare neașteptată"
 
@@ -5982,6 +5966,10 @@ msgstr "Alegeți metoda de intrare pentru această interogare de date.  Această
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Alegeți metoda pe care doriți să o utilizați pentru colectarea datelor pentru această metodă de intrare a datelor."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Clasă"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -10009,6 +9997,10 @@ msgstr "Regulă de potrivire dispozitiv"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Stare dispozitiv"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Nume șablon de dispozitiv"
 
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
@@ -18125,7 +18117,3 @@ msgstr "VDEF-uri [nou]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF-urile în uz nu pot fi șterse. „În uz” înseamnă referite de un grafic sau de un șablon de grafic."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

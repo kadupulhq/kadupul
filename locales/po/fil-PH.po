@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Filipino Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 00:35-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Filipino\n"
@@ -100,7 +100,7 @@ msgstr "Nabigo ang pag-regenerate ng aggregate graph. Maaaring nai-save na ang i
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Hindi makumpirma ang mga setting ng aggregate graph. Maaaring nai-save na ang iba pang mga setting; suriin ang mga ito bago sumubok muli."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Hindi ma-save ang mga aggregate item. Maaaring nai-save na ang iba pang mga setting ng graph; suriin ang mga ito bago sumubok muli."
 
@@ -127,30 +127,28 @@ msgstr "Iugnay ang mga Graph"
 msgid "Associate with Aggregate"
 msgstr "I-ugnay sa Aggregate"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "I-clear ang mga Filter"
 
@@ -186,11 +184,10 @@ msgstr "I-click ang 'Magpatuloy' para alisin ang ugnayan ng sumusunod na Graph s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "I-click ang 'Magpatuloy' para ilagay ang sumusunod na Aggregate Graph sa ilalim ng Tree Branch."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -209,8 +206,8 @@ msgstr "Lumikha ng Bagong Aggregate mula sa mga Aggregate"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Karaniwan"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Burahin"
 
@@ -248,10 +244,9 @@ msgstr "Alisin ang Ugnayan sa Aggregate"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -276,9 +271,8 @@ msgid "Hide Item Details"
 msgstr "Itago ang Mga Detalye ng Item"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +311,9 @@ msgstr "Bagong Aggregate"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Hindi"
 
@@ -398,20 +392,19 @@ msgstr "Bumalik"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Maghanap"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
 
@@ -478,9 +471,9 @@ msgstr "I-on ang Graph Debug Mode"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Oo"
 
@@ -518,22 +511,13 @@ msgstr "Mga Aggregate Template"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "Hindi maaaring Burahin ang mga Aggregate Template na ginagamit.  Ang ginagamit ay tumutukoy sa nire-reference ng isang Aggregate."
 
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Nabigo ang pag-regenerate ng aggregate graph. Maaaring nai-save na ang mga setting ng template; suriin ang mga ito bago sumubok muli."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Hindi makumpirma ang mga setting ng aggregate template. Suriin ang mga setting ng graph bago sumubok muli."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Maaaring Burahin"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Graph Template"
 
@@ -557,6 +541,14 @@ msgstr "Pamagat ng Template"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Mga Template"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1268,8 +1260,8 @@ msgid "Active"
 msgstr "Aktibo"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Lahat"
 
@@ -3305,22 +3297,6 @@ msgstr "Hindi maabot nang lokal ang document page na '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "BABALA: Ang Kadupul Page:%s para sa User:%s ay nagdulot ng Fatal Error %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Klase"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Pangalan ng Device Template"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Mga Device Template"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Hindi Nakatalaga"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: Dapat kang naka-login para ma-access ang bahaging ito ng Kadupul."
@@ -4046,6 +4022,10 @@ msgstr "Hindi nakita ang Device Template habang nag-e-export.  Patakbuhin ang da
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Na-update ang Device Template.  Tandaang I-sync ang mga Device para maipasa ang lahat ng pagbabago sa mga Device na gumagamit ng Device Template na ito."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Mga Device Template"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5299,6 +5279,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Hindi maitaas ang laki ng password field, pakisuri ang pahintulot ng db user"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Hindi Nakatalaga"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Nagkaroon ng hindi inaasahang error"
 
@@ -5961,6 +5945,10 @@ msgstr "Piliin ang input method para sa Data Query na ito.  Tinutukoy ng input m
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Piliin ang paraang nais mong gamitin para mangolekta ng data para sa Data Input method na ito."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Klase"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9988,6 +9976,10 @@ msgstr "Panuntunan sa Pagtutugma ng Device"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Status ng Device"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Pangalan ng Device Template"
 
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
@@ -18063,7 +18055,3 @@ msgstr "Mga VDEF [bago]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Hindi mabubura ang mga VDEF na ginagamit. Ang ginagamit ay tinutukoy bilang may reperensya mula sa Graph o Graph Template."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

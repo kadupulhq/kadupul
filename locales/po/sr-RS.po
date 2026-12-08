@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Serbian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 00:35-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Serbian\n"
@@ -100,7 +100,7 @@ msgstr "Поновно генерисање агрегатног графико�
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Подешавања агрегатног графикона није могуће потврдити. Остала подешавања су можда већ сачувана; прегледајте их пре поновног покушаја."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Ставке агрегата није могуће сачувати. Остала подешавања графикона су можда већ сачувана; прегледајте их пре поновног покушаја."
 
@@ -127,30 +127,28 @@ msgstr "Придружи графиконе"
 msgid "Associate with Aggregate"
 msgstr "Придружи агрегату"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Откажи"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очисти"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Очисти филтере"
 
@@ -186,11 +184,10 @@ msgstr "Кликните на „Настави“ да раздружите с�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Кликните на „Настави“ да поставите следеће агрегатне графиконе под грану стабла."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Настави"
 
@@ -209,8 +206,8 @@ msgstr "Креирај нови агрегат из агрегата"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Подразумевано"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Обриши"
 
@@ -248,10 +244,9 @@ msgstr "Раздружи од агрегата"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Иди"
 
@@ -276,9 +271,8 @@ msgid "Hide Item Details"
 msgstr "Сакриј детаље ставки"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ИД"
 
@@ -317,9 +311,9 @@ msgstr "Нови агрегат"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Не"
 
@@ -398,20 +392,19 @@ msgstr "Назад"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Претрага"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Постави/освежи филтере"
 
@@ -478,9 +471,9 @@ msgstr "Укључи режим отклањања грешака графико
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Да"
 
@@ -518,22 +511,13 @@ msgstr "Агрегатни шаблони"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "Агрегатни шаблони који су у употреби не могу се обрисати.  У употреби значи да на њих упућује неки агрегат."
 
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Поновно генерисање агрегатног графикона није успело. Подешавања шаблона су можда већ сачувана; прегледајте их пре поновног покушаја."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Подешавања агрегатног шаблона није могуће потврдити. Прегледајте подешавања графикона пре поновног покушаја."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Може се обрисати"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Шаблон графикона"
 
@@ -557,6 +541,14 @@ msgstr "Наслов шаблона"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Шаблони"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1270,8 +1262,8 @@ msgid "Active"
 msgstr "Активан"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Све"
 
@@ -3326,22 +3318,6 @@ msgstr "Страница документације „%s“ није могла
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "УПОЗОРЕЊЕ: Kadupul страница:%s за корисника:%s изазвала је фаталну грешку %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Класа"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Назив шаблона уређаја"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Шаблони уређаја"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Недодељено"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "ФАТАЛНО: Морате бити пријављени да бисте приступили овом делу система Kadupul."
@@ -4067,6 +4043,10 @@ msgstr "Шаблон уређаја није пронађен током изв�
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Шаблон уређаја је ажуриран.  Не заборавите да синхронизујете уређаје да бисте проследили све промене уређајима који користе овај шаблон уређаја."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Шаблони уређаја"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5320,6 +5300,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Није могуће повећати величину поља лозинке, проверите дозволе корисника базе података"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Недодељено"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Дошло је до неочекиване грешке"
 
@@ -5982,6 +5966,10 @@ msgstr "Изаберите метод уноса за овај упит пода
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Изаберите метод који желите да користите за прикупљање података за овај метод уноса података."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Класа"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -10009,6 +9997,10 @@ msgstr "Правило подударања уређаја"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Статус уређаја"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Назив шаблона уређаја"
 
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
@@ -18125,7 +18117,3 @@ msgstr "VDEF-ови [нови]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF-ови који су у употреби не могу бити обрисани. У употреби значи да се на њих позива графикон или шаблон графикона."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

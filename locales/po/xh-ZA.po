@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Xhosa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 00:35-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Xhosa\n"
@@ -100,7 +100,7 @@ msgstr "Ukuveliswa ngokutsha kwegrafu yedibaniso kuhlulekile. Ezinye iisetingi z
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Iisetingi zegrafu yedibaniso azizange ziqinisekiswe. Ezinye iisetingi zisenokuba sele zigciniwe; zihlole phambi kokuzama kwakhona."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Izinto zedibaniso azizange zigcinwe. Ezinye iisetingi zegrafu zisenokuba sele zigciniwe; zihlole phambi kokuzama kwakhona."
 
@@ -127,30 +127,28 @@ msgstr "Nxulumanisa iiGrafu"
 msgid "Associate with Aggregate"
 msgstr "Nxulumanisa neDibaniso"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Rhoxisa"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Coca"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Coca iZihluzo"
 
@@ -186,11 +184,10 @@ msgstr "Cofa u-'Qhubeka' ukukhulula ezi Grafu zilandelayo kwiDibaniso."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Cofa u-'Qhubeka' ukubeka ezi Grafu zeDibaniso zilandelayo phantsi kweSebe loMthi."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -209,8 +206,8 @@ msgstr "Yila iDibaniso eNtsha kwiiDibaniso"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Okusisiseko"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Cima"
 
@@ -248,10 +244,9 @@ msgstr "Khulula kwiDibaniso"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -276,9 +271,8 @@ msgid "Hide Item Details"
 msgstr "Fihla iinkcukacha zeNto"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +311,9 @@ msgstr "I-Aggregate eNtsha"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Hayi"
 
@@ -398,20 +392,19 @@ msgstr "Buyela"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Khangela"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Seta/Hlaziya izihluzi"
 
@@ -478,9 +471,9 @@ msgstr "Vula iMowudi ye-Debug yeGrafu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ewe"
 
@@ -518,22 +511,13 @@ msgstr "IZakhelo zeDibaniso"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "IZakhelo zeDibaniso ezisetyenziswayo azinakucinywa. Ukusetyenziswa kuchazwa njengokubhekiselwa kuko liDibaniso."
 
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Ukuveliswa ngokutsha kwegrafu yedibaniso kuhlulekile. Iisetingi zesakhelo zisenokuba sele zigciniwe; zihlole phambi kokuzama kwakhona."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Iisetingi zesakhelo sedibaniso azizange ziqinisekiswe. Hlola iisetingi zegrafu phambi kokuzama kwakhona."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Iyacimeka"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Ithempleyithi yeGrafu"
 
@@ -557,6 +541,14 @@ msgstr "Isihloko setempleyithi"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Iitempleyithi"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1268,8 +1260,8 @@ msgid "Active"
 msgstr "Iyasebenza"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Zonke"
 
@@ -3305,22 +3297,6 @@ msgstr "Iphepha loxwebhu '%s' alikwazanga kufikelelwa ekuhlaleni."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ISILUMKISO: Iphepha le-Kadupul:%s loMsebenzisi:%s livelise iMposiso eBulalayo %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Iklasi"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Igama leSakhelo seSixhobo"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "IZakhelo zeSixhobo"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Ayabelwanga"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: Kufuneka ube ungenile ukuze ufikelele kule ndawo ye-Kadupul."
@@ -4046,6 +4022,10 @@ msgstr "ISakhelo seSixhobo asifunyanwanga ngexesha lokuThumela ngaphandle. Nceda
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "ISakhelo seSixhobo sihlaziyiwe. Khumbula ukuNgqamanisa iZixhobo ukutyhalela lonke utshintsho kwiZixhobo ezisebenzisa esi Sakhelo seSixhobo."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "IZakhelo zeSixhobo"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5299,6 +5279,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Ayikwazi ukwandisa ubungakanani bendawo yegama lokugqitha, nceda uhlole imvume yomsebenzisi we-db"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Ayabelwanga"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Kwenzeke imposiso engalindelekanga"
 
@@ -5961,6 +5945,10 @@ msgstr "Khetha indlela yokufaka yalo Mbuzo weDatha. Le ndlela yokufaka ichaza in
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Khetha indlela ofuna ukuyisebenzisa ukuqokelela idatha yale ndlela yokuFaka iDatha."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Iklasi"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9988,6 +9976,10 @@ msgstr "UMgaqo wokuFana kweSixhobo"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Isimo seSixhobo"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Igama leSakhelo seSixhobo"
 
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
@@ -18063,7 +18055,3 @@ msgstr "Ii-VDEF [entsha]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Ii-VDEF ezisetyenziswayo azinakho ukucinywa. Ukusetyenziswa kuchazwa njengokubhekiswa kwiGrafu okanye kwiTempleyithi yeGrafu."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

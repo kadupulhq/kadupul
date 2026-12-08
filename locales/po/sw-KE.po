@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 00:35-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -100,7 +100,7 @@ msgstr "Uundaji upya wa grafu ya mjumuisho umeshindwa. Mipangilio mingine ya gra
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Mipangilio ya grafu ya mjumuisho haikuweza kuthibitishwa. Mipangilio mingine huenda tayari imehifadhiwa; ikague kabla ya kujaribu tena."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Vipengee vya mjumuisho havikuweza kuhifadhiwa. Mipangilio mingine ya grafu huenda tayari imehifadhiwa; ikague kabla ya kujaribu tena."
 
@@ -127,30 +127,28 @@ msgstr "Husisha Grafu"
 msgid "Associate with Aggregate"
 msgstr "Husisha na Mjumuisho"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ghairi"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Safisha"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Safisha Vichujio"
 
@@ -186,11 +184,10 @@ msgstr "Bofya 'Endelea' ili kutenganisha Grafu zifuatazo na Mjumuisho."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Bofya 'Endelea' ili kuweka Grafu za Mjumuisho zifuatazo chini ya Tawi la Mti."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Endelea"
 
@@ -209,8 +206,8 @@ msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Chaguomsingi"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Futa"
 
@@ -248,10 +244,9 @@ msgstr "Tenganisha na Mjumuisho"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Nenda"
 
@@ -276,9 +271,8 @@ msgid "Hide Item Details"
 msgstr "Ficha Maelezo ya Kipengee"
 
 #: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Kitambulisho"
 
@@ -317,9 +311,9 @@ msgstr "Mjumuisho Mpya"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Hapana"
 
@@ -398,20 +392,19 @@ msgstr "Rudi"
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_debug.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tafuta"
 
 #: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Weka/Onyesha Upya Vichujio"
 
@@ -478,9 +471,9 @@ msgstr "Washa Hali ya Utatuzi wa Grafu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ndiyo"
 
@@ -518,22 +511,13 @@ msgstr "Violezo Jumlishi"
 msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
 msgstr "Violezo vya Mjumuisho ambavyo vinatumika haviwezi Kufutwa. Vinavyotumika vinafafanuliwa kuwa vinavyorejelewa na Mjumuisho."
 
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Uundaji upya wa grafu ya mjumuisho umeshindwa. Mipangilio ya kiolezo huenda tayari imehifadhiwa; ikague kabla ya kujaribu tena."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Mipangilio ya kiolezo cha mjumuisho haikuweza kuthibitishwa. Kagua mipangilio ya grafu kabla ya kujaribu tena."
-
 #: aggregate_templates.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Inaweza Kufutwa"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Kiolezo cha Grafu"
 
@@ -557,6 +541,14 @@ msgstr "Kichwa cha Kiolezo"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Violezo"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1268,8 +1260,8 @@ msgid "Active"
 msgstr "Amilifu"
 
 #: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Zote"
 
@@ -3305,22 +3297,6 @@ msgstr "Ukurasa wa hati '%s' haukuweza kufikiwa ndani ya mfumo."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ONYO: Ukurasa wa Kadupul:%s kwa Mtumiaji:%s Ulizalisha Hitilafu Mbaya %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Daraja"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Jina la Kiolezo cha Kifaa"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Violezo vya Vifaa"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Haijagawiwa"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "HATARI: Lazima uwe umeingia ili kufikia eneo hili la Kadupul."
@@ -4046,6 +4022,10 @@ msgstr "Kiolezo cha Kifaa hakikupatikana wakati wa Kuhamisha. Tafadhali endesha 
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Kiolezo cha Kifaa kimesasishwa. Kumbuka Kusawazisha Vifaa ili kusukuma mabadiliko yote kwa Vifaa vinavyotumia Kiolezo hiki cha Kifaa."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Violezo vya Vifaa"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5299,6 +5279,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Imeshindwa kuongeza ukubwa wa sehemu ya nenosiri, tafadhali kagua ruhusa ya mtumiaji wa hifadhidata"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Haijagawiwa"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Hitilafu isiyotarajiwa imetokea"
 
@@ -5961,6 +5945,10 @@ msgstr "Chagua mbinu ya kuingiza kwa Hoja hii ya Data. Mbinu hii ya kuingiza huf
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Chagua mbinu unayotaka kutumia kukusanya data kwa mbinu hii ya Kuingiza Data."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Daraja"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9988,6 +9976,10 @@ msgstr "Kanuni ya Ulinganishaji wa Kifaa"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Hali ya Kifaa"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Jina la Kiolezo cha Kifaa"
 
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
@@ -18063,7 +18055,3 @@ msgstr "VDEFs [mpya]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF zinazotumika haziwezi Kufutwa. Inatumika inafafanuliwa kama kurejelewa na Grafu au Kiolezo cha Grafu."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
