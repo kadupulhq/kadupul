@@ -3267,9 +3267,16 @@ Differences from legacy:
   nothing. Removal needs a POST with a Symfony CSRF token; the GET shows a
   confirmation page.
 - The `device_template_top` and `device_template_edit` plugin hooks print into
-  the legacy page and are not run by the Symfony editor; the legacy list still
-  fires `device_template_top`. This is the open plugin-chrome gap recorded in
-  the Twig completion plan.
+  the legacy page and are not run by the Symfony editor. This follows the
+  recorded precedent for migrated editors: the Symfony device editor leaves
+  custom plugin form fields on the legacy pages and runs only the core event
+  hooks (`host_save` and the like) in its workers, and the permission denied
+  and About pages record that `page_head` and footer hooks do not run on Twig
+  pages. It is the open plugin-chrome gap of the Twig completion plan's Review
+  Focus 1, recorded here as that plan requires. The legacy page still fires
+  `device_template_top` before every action it keeps, including the redirects
+  to this editor. No hook with data effects is involved: the editor's writes
+  (`sql_save()` and the link tables) fire none in legacy either.
 - The class labels are the installation's own, as the worker translates them in
   the installation's default language and the editor shows them as sent (a label
   with a catalog entry is translated again); legacy used the viewer's language.
