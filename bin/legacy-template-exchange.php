@@ -10,10 +10,8 @@ declare(strict_types=1);
 // Runs lib/export.php and lib/import.php for the Symfony template export,
 // template import and package import pages, away from Symfony's process.
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// worker-io.php refuses a non-CLI request before anything else runs.
+require_once __DIR__ . '/worker-io.php';
 
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 ob_start();
@@ -25,7 +23,6 @@ require_once __DIR__ . '/../lib/poller.php';
 require_once __DIR__ . '/../lib/template.php';
 require_once __DIR__ . '/../lib/utility.php';
 require_once __DIR__ . '/../lib/xml.php';
-require_once __DIR__ . '/worker-io.php';
 
 /** Plain text from a lib/import.php message, which may hold escaped values and color spans. */
 function template_exchange_text(mixed $value): string
