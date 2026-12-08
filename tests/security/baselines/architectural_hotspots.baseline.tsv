@@ -44,7 +44,7 @@ cmd_exec	./lib/poller.php:131	            $output = shell_exec($command);
 cmd_exec	./lib/poller.php:173	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
 cmd_exec	./lib/poller.php:175	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
 cmd_exec	./lib/poller.php:178	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
-cmd_exec	./lib/poller.php:1782	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
+cmd_exec	./lib/poller.php:1784	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
 cmd_exec	./lib/poller.php:180	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
 cmd_exec	./lib/poller.php:184	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
 cmd_exec	./lib/poller.php:186	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
@@ -60,17 +60,17 @@ cmd_exec	./lib/rrd.php:257	    return proc_open(array(read_config_option('path_r
 cmd_exec	./lib/rrd_maintenance.php:287	                    // RRD pipes may come from proc_open(), which pclose() does not wait for.
 cmd_exec	./lib/rrdcheck.php:852	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/snmpagent.php:642		/* add pollers of a distributed system (future) */
-cmd_exec	./lib/utility.php:1676	                        $nproc = system('nproc');
-cmd_exec	./lib/utility.php:1799	        exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
-cmd_exec	./lib/utility.php:1800	        exec('wmic os get FreeSpaceInPagingFiles', $memInfo['FreeSpaceInPagingFiles']);
-cmd_exec	./lib/utility.php:1801	        exec('wmic os get FreeVirtualMemory', $memInfo['FreeVirtualMemory']);
-cmd_exec	./lib/utility.php:1802	        exec('wmic os get SizeStoredInPagingFiles', $memInfo['SizeStoredInPagingFiles']);
-cmd_exec	./lib/utility.php:1803	        exec('wmic os get TotalVirtualMemorySize', $memInfo['TotalVirtualMemorySize']);
-cmd_exec	./lib/utility.php:1804	        exec('wmic os get TotalVisibleMemorySize', $memInfo['TotalVisibleMemorySize']);
-cmd_exec	./lib/utility.php:1836	            exec('/usr/bin/free', $output, $exit_code);
-cmd_exec	./lib/utility.php:1889	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:1959	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:2095	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:1679	                        $nproc = system('nproc');
+cmd_exec	./lib/utility.php:1802	        exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
+cmd_exec	./lib/utility.php:1803	        exec('wmic os get FreeSpaceInPagingFiles', $memInfo['FreeSpaceInPagingFiles']);
+cmd_exec	./lib/utility.php:1804	        exec('wmic os get FreeVirtualMemory', $memInfo['FreeVirtualMemory']);
+cmd_exec	./lib/utility.php:1805	        exec('wmic os get SizeStoredInPagingFiles', $memInfo['SizeStoredInPagingFiles']);
+cmd_exec	./lib/utility.php:1806	        exec('wmic os get TotalVirtualMemorySize', $memInfo['TotalVirtualMemorySize']);
+cmd_exec	./lib/utility.php:1807	        exec('wmic os get TotalVisibleMemorySize', $memInfo['TotalVisibleMemorySize']);
+cmd_exec	./lib/utility.php:1839	            exec('/usr/bin/free', $output, $exit_code);
+cmd_exec	./lib/utility.php:1892	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:1962	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:2098	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./poller_boost.php:950	        $process = proc_open($arguments, $descriptors, $pipes);
 cmd_exec	./poller_spikekill.php:235				$response = exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./remote_agent.php:497	                                        $cactiphp = @proc_open(array(
@@ -335,7 +335,7 @@ dynamic_include	./lib/plugins.php:896	    include_once($config['base_path'] . '/
 dynamic_include	./lib/plugins.php:924	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/poller.php:334	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/poller.php:335	    include_once($config['library_path'] . '/snmp.php');
-dynamic_include	./lib/poller.php:924	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/poller.php:926	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/reports.php:1084	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/reports.php:1085	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/reports.php:1086	    include_once($config['library_path'] . '/html_tree.php');
@@ -375,7 +375,7 @@ dynamic_include	./lib/utility.php:118	    include_once($config['library_path'] .
 dynamic_include	./lib/utility.php:189	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/utility.php:190	    include_once($config['library_path'] . '/api_poller.php');
 dynamic_include	./lib/utility.php:34	    include_once($config['library_path'] . '/api_data_source.php');
-dynamic_include	./lib/utility.php:788	    include_once($config['library_path'] . '/api_data_source.php');
+dynamic_include	./lib/utility.php:791	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./link.php:75	                include_once($file);
 dynamic_include	./poller.php:1191	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:1370	    include_once($config['base_path'] . '/lib/poller.php');
