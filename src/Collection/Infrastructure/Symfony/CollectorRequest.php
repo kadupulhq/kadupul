@@ -25,7 +25,6 @@ final class CollectorRequest
         return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
     }
 
-
     public static function unavailable(TranslatorInterface $translator): Response
     {
         return self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator);

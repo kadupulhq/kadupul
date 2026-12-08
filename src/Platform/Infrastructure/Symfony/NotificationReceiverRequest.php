@@ -17,9 +17,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * What the managers.php replacements share: the realm check before any read,
- * plain responses in the receiver domain, and the request parsing the old
- * page did with validate_store_request_vars().
+ * What the managers.php replacements share: plain responses in the receiver
+ * domain, the refusal of changes off the Main Data Collector, and the request
+ * parsing the old page did with validate_store_request_vars().
  */
 final class NotificationReceiverRequest
 {
@@ -32,7 +32,6 @@ final class NotificationReceiverRequest
     {
         return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
     }
-
 
     public static function unavailable(TranslatorInterface $translator): Response
     {
