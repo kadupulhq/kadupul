@@ -10,15 +10,15 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Connection;
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-#[AsAlias(GraphTemplateInputAccess::class)]
-final readonly class DbalGraphTemplateInputAccess implements GraphTemplateInputAccess
+#[AsAlias(GraphTemplateAccess::class)]
+final readonly class DbalGraphTemplateAccess implements GraphTemplateAccess
 {
     /** include/global_arrays.php maps graph_templates_inputs.php to realm 10. */
     private const int TEMPLATES_REALM = 10;
@@ -37,10 +37,10 @@ final readonly class DbalGraphTemplateInputAccess implements GraphTemplateInputA
     {
         $actor = $this->console->consoleActor();
         if ($actor === null) {
-            throw new GraphTemplateInputAccessDenied(true);
+            throw new GraphTemplateAccessDenied(true);
         }
         if (!$this->policy->allowsRead($actor->id, self::TEMPLATES_REALM)) {
-            throw new GraphTemplateInputAccessDenied(false);
+            throw new GraphTemplateAccessDenied(false);
         }
         return $actor;
     }
@@ -50,7 +50,7 @@ final readonly class DbalGraphTemplateInputAccess implements GraphTemplateInputA
         $this->policy->assertTransaction();
         $actor = $this->console->consoleActor();
         if ($actor === null || $actor->id !== $actorId || !$this->policy->allowsWrite($actorId, self::TEMPLATES_REALM)) {
-            throw new GraphTemplateInputAccessDenied($actor === null);
+            throw new GraphTemplateAccessDenied($actor === null);
         }
     }
 }

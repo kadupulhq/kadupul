@@ -11,8 +11,8 @@ namespace Kadupul\Tests;
 
 use Kadupul\Graphing\Application\GraphTemplateEditing;
 use Kadupul\Graphing\Application\Port\GraphTemplateEditorGateway;
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateResize;
 use Kadupul\Graphing\Domain\GraphTemplateSaved;
@@ -29,12 +29,12 @@ final class GraphTemplateEditingTest extends TestCase
     private function calls(callable $use, bool $allowed): array
     {
         $calls = [];
-        $access = new class ($allowed) implements GraphTemplateInputAccess {
+        $access = new class ($allowed) implements GraphTemplateAccess {
             public function __construct(private readonly bool $allowed) {}
 
             public function authorize(): Actor
             {
-                return $this->allowed ? new Actor(9, 'operator') : throw new GraphTemplateInputAccessDenied(false);
+                return $this->allowed ? new Actor(9, 'operator') : throw new GraphTemplateAccessDenied(false);
             }
 
             public function assertCurrent(int $actorId): void {}
@@ -120,7 +120,7 @@ final class GraphTemplateEditingTest extends TestCase
         try {
             $calls = $this->calls($use, false);
             self::fail("A denied actor reached a use case: " . $call);
-        } catch (GraphTemplateInputAccessDenied) {
+        } catch (GraphTemplateAccessDenied) {
             self::assertSame([], $calls);
         }
     }

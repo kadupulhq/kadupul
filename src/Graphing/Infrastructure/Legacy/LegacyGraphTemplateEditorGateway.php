@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Legacy;
 
 use Kadupul\Graphing\Application\Port\GraphTemplateEditorGateway;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateNotFound;
@@ -70,7 +70,7 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
             $outcome[1] = AuditEvent::SUCCEEDED;
 
             return new GraphTemplateSaved($saved, $result['graphs']);
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             $outcome = [AuditEvent::DENIED, AuditEvent::DENIED];
             throw $error;
         } finally {
@@ -162,7 +162,7 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
             $outcome[1] = AuditEvent::SUCCEEDED;
 
             return $result;
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             $outcome = [AuditEvent::DENIED, AuditEvent::DENIED];
             throw $error;
         } finally {
@@ -216,7 +216,7 @@ final readonly class LegacyGraphTemplateEditorGateway implements GraphTemplateEd
     private function run(int $actorId, string $action, int $id, array $payload, string $nonce, ?float $timeout = null): array
     {
         return $this->worker->run('legacy-graph-template-editor.php', self::MARKER, $actorId, $action, $id, $payload, $nonce, $timeout ?? $this->timeout, [
-            'denied' => static fn(): \Throwable => new GraphTemplateInputAccessDenied(false),
+            'denied' => static fn(): \Throwable => new GraphTemplateAccessDenied(false),
             'conflict' => static fn(): \Throwable => new GraphTemplateConflict('The graph templates changed since you opened this page. Reload before retrying.'),
             'not_found' => static fn(array $result): \Throwable => new GraphTemplateNotFound(LegacyTemplateWorker::message($result, 'Graph template not found.')),
             'invalid' => static fn(array $result): \Throwable => new GraphTemplateRejected(LegacyTemplateWorker::message($result, 'Invalid command.'), LegacyTemplateWorker::parameters($result), LegacyTemplateWorker::field($result)),

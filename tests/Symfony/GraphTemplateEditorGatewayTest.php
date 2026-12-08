@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests;
 
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateConflict;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateNotFound;
@@ -138,7 +138,7 @@ final class GraphTemplateEditorGatewayTest extends TestCase
         foreach (['actor', 'action', 'request_id', 'nonce', 'result', 'missing', 'garbage', 'failed', 'exit', 'save_id', 'save_other_id', 'save_graphs'] as $mode) {
             yield $mode => [$mode, \RuntimeException::class, AuditEvent::FAILED];
         }
-        yield 'grant denied' => ['denied', GraphTemplateInputAccessDenied::class, AuditEvent::DENIED];
+        yield 'grant denied' => ['denied', GraphTemplateAccessDenied::class, AuditEvent::DENIED];
         yield 'stale revision' => ['conflict', GraphTemplateConflict::class, AuditEvent::FAILED];
         yield 'missing template' => ['not_found', GraphTemplateNotFound::class, AuditEvent::FAILED];
         yield 'refused input' => ['invalid', GraphTemplateRejected::class, AuditEvent::FAILED];
@@ -234,7 +234,7 @@ final class GraphTemplateEditorGatewayTest extends TestCase
     public function testARefusedChangeIsAuditedAndNotConfirmed(string $action): void
     {
         $selection = new GraphTemplateSelection([2 => self::REVISION, 5 => self::REVISION]);
-        foreach (['denied' => [GraphTemplateInputAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
+        foreach (['denied' => [GraphTemplateAccessDenied::class, AuditEvent::DENIED], 'conflict' => [GraphTemplateConflict::class, AuditEvent::FAILED], 'failed' => [\RuntimeException::class, AuditEvent::FAILED], 'exit' => [\RuntimeException::class, AuditEvent::FAILED]] as $mode => [$exception, $outcome]) {
             [$gateway, $audit] = $this->gateway($mode);
             try {
                 $this->change($action, $gateway, $selection);

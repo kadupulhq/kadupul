@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Application;
 
 use Kadupul\Graphing\Application\Port\GraphTemplateEditorGateway;
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Domain\GraphTemplateEdit;
 use Kadupul\Graphing\Domain\GraphTemplateResize;
 use Kadupul\Graphing\Domain\GraphTemplateSaved;
@@ -23,7 +23,7 @@ use Kadupul\Graphing\Domain\GraphTemplateSelection;
  */
 final readonly class GraphTemplateEditing
 {
-    public function __construct(private GraphTemplateInputAccess $access, private GraphTemplateEditorGateway $gateway) {}
+    public function __construct(private GraphTemplateAccess $access, private GraphTemplateEditorGateway $gateway) {}
 
     /** @return array<mixed> what the editor shows; see GraphTemplateEditorGateway::find() */
     public function find(int $id): array

@@ -12,11 +12,11 @@ namespace Kadupul\Tests;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Logging\Middleware;
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateInputColumn;
-use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputAccess;
+use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateAccess;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputCatalog;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputEditor;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -78,11 +78,11 @@ final class GraphTemplateInputEditorTest extends TestCase
         ] as $statement) {
             $this->database->executeStatement($statement);
         }
-        $access = $this->createMock(GraphTemplateInputAccess::class);
+        $access = $this->createMock(GraphTemplateAccess::class);
         $access->method('assertCurrent')->willReturnCallback(function (): void {
             self::assertTrue($this->database->isTransactionActive());
             if ($this->revoked) {
-                throw new GraphTemplateInputAccessDenied(false);
+                throw new GraphTemplateAccessDenied(false);
             }
         });
         $audit = $this->createMock(AuditTrail::class);
@@ -325,7 +325,7 @@ final class GraphTemplateInputEditorTest extends TestCase
             try {
                 $write();
                 self::fail('A revoked actor wrote.');
-            } catch (GraphTemplateInputAccessDenied) {
+            } catch (GraphTemplateAccessDenied) {
             }
         }
         self::assertSame($before, $this->rows());
@@ -353,11 +353,11 @@ final class GraphTemplateInputEditorTest extends TestCase
         $console->method('consoleActor')->willReturnCallback(static function () use (&$actor): ?Actor {
             return $actor;
         });
-        $access = new DbalGraphTemplateInputAccess($console, $this->database);
+        $access = new DbalGraphTemplateAccess($console, $this->database);
         $denied = static function (callable $check): bool {
             try {
                 $check();
-            } catch (GraphTemplateInputAccessDenied) {
+            } catch (GraphTemplateAccessDenied) {
                 return true;
             }
             return false;
@@ -383,7 +383,7 @@ final class GraphTemplateInputEditorTest extends TestCase
         try {
             $access->authorize();
             self::fail('An anonymous request was admitted.');
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             self::assertTrue($error->unauthenticated);
         }
         $this->expectException(\LogicException::class);

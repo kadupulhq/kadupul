@@ -11,7 +11,7 @@ namespace Kadupul\Graphing\Application\Port;
 
 use Kadupul\IdentityAccess\Contract\Actor;
 
-interface GraphTemplateInputAccess
+interface GraphTemplateAccess
 {
     /** The Graph Templates realm (10), as graph_templates_inputs.php required it. */
     public function authorize(): Actor;

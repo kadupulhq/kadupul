@@ -3319,10 +3319,10 @@ const REVIEWED_FEATURE_ACCESS = [
     '/graphing/graph-templates' => [
         'label' => 'graph item input',
         'realm' => 10,
-        'contract' => 'Kadupul\\Graphing\\Application\\Port\\GraphTemplateInputAccess',
-        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalGraphTemplateInputAccess',
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\GraphTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalGraphTemplateAccess',
         'sources' => [
-            'src/Graphing/Infrastructure/Persistence/DbalGraphTemplateInputAccess.php' => '72f333ce886a26b2152beacb405393258cdd70942417bc498b7c7ec2ed7f3a12',
+            'src/Graphing/Infrastructure/Persistence/DbalGraphTemplateAccess.php' => '614989103804b901195b1c4f82e2364cbf6208abf25e6e1755a84cb39984d13b',
             'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
         ],
     ],

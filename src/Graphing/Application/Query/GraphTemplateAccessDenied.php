@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Application\Query;
 
-final class GraphTemplateInputAccessDenied extends \RuntimeException
+final class GraphTemplateAccessDenied extends \RuntimeException
 {
     public function __construct(public readonly bool $unauthenticated)
     {

@@ -21,7 +21,7 @@ use Kadupul\Graphing\Domain\GraphTemplateSelection;
  * change is the legacy library function the old page called (push_out_graph(),
  * api_duplicate_graph(), retemplate_graphs()), never a second implementation.
  *
- * @throws \Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied when the actor lacks the console or Graph Templates realm
+ * @throws \Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied when the actor lacks the console or Graph Templates realm
  */
 interface GraphTemplateEditorGateway
 {
