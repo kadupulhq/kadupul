@@ -202,10 +202,10 @@ function aggregate_graph_substitute_host_data($string, $l_escape_string, $r_esca
 {
     if (!empty($host_id)) {
         $host = aggregate_graph_fetch_row('SELECT ' . SQL_NO_CACHE . ' h.*, s.name AS site_name
-			FROM host AS h
-			LEFT JOIN sites AS s
-			ON h.site_id = s.id
-			WHERE h.id = ?', array($host_id));
+            FROM host AS h
+            LEFT JOIN sites AS s
+            ON h.site_id = s.id
+            WHERE h.id = ?', array($host_id));
 
         if (!cacti_sizeof($host)) {
             return $string;
@@ -230,19 +230,19 @@ function aggregate_graph_substitute_query_data($string, $host_id, $snmp_query_id
     if ($host_id > 0) {
         $snmp_cache_data = aggregate_graph_fetch_rows(
             'SELECT ' . SQL_NO_CACHE . ' field_name, field_value
-			FROM host_snmp_cache
-			WHERE host_id = ?
-			AND snmp_query_id = ?
-			AND snmp_index = ?',
+            FROM host_snmp_cache
+            WHERE host_id = ?
+            AND snmp_query_id = ?
+            AND snmp_index = ?',
             array($host_id, $snmp_query_id, $snmp_index)
         );
     } else {
         $snmp_cache_data = aggregate_graph_fetch_rows(
             'SELECT DISTINCT ' . SQL_NO_CACHE . ' field_name, field_value
-			FROM host_snmp_cache
-			WHERE snmp_query_id = ?
-			AND snmp_index = ?
-			AND host_id = 0',
+            FROM host_snmp_cache
+            WHERE snmp_query_id = ?
+            AND snmp_index = ?
+            AND host_id = 0',
             array($snmp_query_id, $snmp_index)
         );
     }
@@ -356,16 +356,16 @@ function aggregate_graph_templates_graph_save($local_graph_id, $graph_template_i
     $graph_data = array();
     $existing_data = aggregate_graph_fetch_row(
         'SELECT *
-		FROM graph_templates_graph
-		WHERE local_graph_id = ?',
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
     $template_data = aggregate_graph_fetch_row(
         'SELECT *
-		FROM graph_templates_graph
-		WHERE graph_template_id = ?
-		AND local_graph_id=0',
+        FROM graph_templates_graph
+        WHERE graph_template_id = ?
+        AND local_graph_id=0',
         array($graph_template_id)
     );
 
@@ -373,8 +373,8 @@ function aggregate_graph_templates_graph_save($local_graph_id, $graph_template_i
         /* override selected fields from template data with aggregate template data */
         $aggregate_data = aggregate_graph_fetch_row(
             'SELECT *
-			FROM aggregate_graph_templates_graph
-			WHERE aggregate_template_id = ?',
+            FROM aggregate_graph_templates_graph
+            WHERE aggregate_template_id = ?',
             array($aggregate_template_id)
         );
 
@@ -499,26 +499,26 @@ function aggregate_graphs_insert_graph_items(
         if (!empty($_old_graph_id)) {
             $graph_items = aggregate_graph_fetch_rows(
                 'SELECT *
-			FROM graph_templates_item
-			WHERE local_graph_id = ?
-			ORDER BY sequence',
+            FROM graph_templates_item
+            WHERE local_graph_id = ?
+            ORDER BY sequence',
                 array($_old_graph_id)
             );
 
             $graph_local = aggregate_graph_fetch_row(
                 'SELECT host_id, graph_template_id,
-			snmp_query_id, snmp_index
-			FROM graph_local
-			WHERE id = ?',
+            snmp_query_id, snmp_index
+            FROM graph_local
+            WHERE id = ?',
                 array($_old_graph_id)
             );
         } else {
             $graph_items = aggregate_graph_fetch_rows(
                 'SELECT *
-			FROM graph_templates_item
-			WHERE local_graph_id = ?
-			AND graph_template_id = ?
-			ORDER BY sequence',
+            FROM graph_templates_item
+            WHERE local_graph_id = ?
+            AND graph_template_id = ?
+            ORDER BY sequence',
                 array($_old_graph_id, $_graph_template_id)
             );
 
@@ -606,14 +606,14 @@ function aggregate_graphs_insert_graph_items(
 
                         # try to pick the best totaling cf id
                         $graph_item['consolidation_function_id'] = aggregate_graph_fetch_value('SELECT consolidation_function_id
-						FROM graph_templates_item
-						WHERE color_id > 0
-						AND sequence = ' . $graph_item['sequence'] .
+                        FROM graph_templates_item
+                        WHERE color_id > 0
+                        AND sequence = ' . $graph_item['sequence'] .
                             (cacti_sizeof($member_graphs) ? ' AND ' . array_to_sql_or($member_graphs, 'local_graph_id') : '') .
                             (cacti_sizeof($_skip) ? ' AND sequence NOT IN (' . implode(',', $_skip) . ')' : '') .
                             (cacti_sizeof($_totali) ? ' AND sequence IN (' . implode(',', $_totali) . ')' : '') . '
-						ORDER BY sequence ASC
-						LIMIT 1');
+                        ORDER BY sequence ASC
+                        LIMIT 1');
                     }
                 } elseif ($graph_item['graph_type_id'] == GRAPH_ITEM_TYPE_AREA ||
                     $graph_item['graph_type_id'] == GRAPH_ITEM_TYPE_LINE1 ||
@@ -643,17 +643,17 @@ function aggregate_graphs_insert_graph_items(
                         # if number of colored items exceed array size, use round robin
                         $num_colors = aggregate_graph_fetch_value(
                             'SELECT COUNT(color_id)
-						FROM color_template_items
-						WHERE color_template_id = ?',
+                        FROM color_template_items
+                        WHERE color_template_id = ?',
                             array($_color_templates[$i])
                         );
 
                         # templating required, get color for current graph item
                         $sql = 'SELECT color_id
-						FROM color_template_items
-						WHERE color_template_id=' . $_color_templates[$i] . '
-						ORDER BY sequence
-						LIMIT ' . ($_selected_graph_index % $num_colors) . ',1';
+                        FROM color_template_items
+                        WHERE color_template_id=' . $_color_templates[$i] . '
+                        ORDER BY sequence
+                        LIMIT ' . ($_selected_graph_index % $num_colors) . ',1';
 
                         $save['color_id'] = aggregate_graph_fetch_value($sql);
                     } else {
@@ -1225,7 +1225,7 @@ function aggregate_reorder_ds_graph($base, $graph_template_id, $aggregate, $reor
 				ON gti.task_item_id = dtr.id
 				WHERE gti.local_graph_id = $aggregate
 				AND dtr.local_data_template_rrd_id = " . $ds_id['local_data_template_rrd_id'] . "
-				ORDER BY sequence";
+                ORDER BY sequence";
 
                 cacti_log(__FUNCTION__ . ' sql: ' . $sql, false, 'AGGREGATE', POLLER_VERBOSITY_DEBUG);
 
@@ -1239,8 +1239,8 @@ function aggregate_reorder_ds_graph($base, $graph_template_id, $aggregate, $reor
         } else {
             $aggregate_graph_id = aggregate_graph_fetch_value(
                 'SELECT id
-			FROM aggregate_graphs
-			WHERE local_graph_id = ?',
+            FROM aggregate_graphs
+            WHERE local_graph_id = ?',
                 array($aggregate)
             );
 
@@ -1283,7 +1283,7 @@ function aggregate_reorder_ds_graph($base, $graph_template_id, $aggregate, $reor
 				ON gti.task_item_id = dtr.id
 				WHERE gti.local_graph_id = $aggregate
 				AND dtr.local_data_id IN (" . (empty($list) ? 'NULL' : implode(', ', $list)) . ")
-				ORDER BY gti.sequence");
+                ORDER BY gti.sequence");
             } else {
                 $color_ids = array();
             }
@@ -1304,10 +1304,10 @@ function aggregate_reorder_ds_graph($base, $graph_template_id, $aggregate, $reor
 
                 # accumulate the updates to avoid interfering the next loops
                 $updates[] = 'UPDATE graph_templates_item
-				SET sequence = ' . $new_seq . ",
+                SET sequence = ' . $new_seq . ",
 				graph_type_id = $new_graph_type " .
                     ($color_id != '' ? ', color_id = ' . $color_id : '') . "
-				WHERE id = " . $item['id'];
+                WHERE id = " . $item['id'];
 
                 $i++;
                 $new_seq++;
@@ -1374,25 +1374,25 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
     if ($local_graph_id > 0 && $aggregate_template_id == 0) {
         $id = aggregate_graph_fetch_value(
             'SELECT id
-			FROM aggregate_graphs
-			WHERE local_graph_id = ?',
+            FROM aggregate_graphs
+            WHERE local_graph_id = ?',
             array($local_graph_id)
         );
 
         $attribs['graph_title'] = aggregate_graph_fetch_value(
             'SELECT title_format
-			FROM aggregate_graphs
-			WHERE id = ?',
+            FROM aggregate_graphs
+            WHERE id = ?',
             array($id)
         );
 
         $attribs['skipped_items'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence
-				FROM aggregate_graphs_graph_item
-				WHERE item_skip="on"
-				AND aggregate_graph_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graphs_graph_item
+                WHERE item_skip="on"
+                AND aggregate_graph_id = ?
+                ORDER BY sequence',
                 array($id)
             ),
             'sequence',
@@ -1402,10 +1402,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['total_items'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence
-				FROM aggregate_graphs_graph_item
-				WHERE item_total="on"
-				AND aggregate_graph_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graphs_graph_item
+                WHERE item_total="on"
+                AND aggregate_graph_id = ?
+                ORDER BY sequence',
                 array($id)
             ),
             'sequence',
@@ -1415,10 +1415,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['color_templates'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, color_template
-				FROM aggregate_graphs_graph_item
-				WHERE color_template>=0
-				AND aggregate_graph_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graphs_graph_item
+                WHERE color_template>=0
+                AND aggregate_graph_id = ?
+                ORDER BY sequence',
                 array($id)
             ),
             'sequence',
@@ -1428,10 +1428,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['graph_item_types'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, graph_type_id
-				FROM aggregate_graphs_graph_item
-				WHERE t_graph_type_id="on"
-				AND aggregate_graph_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graphs_graph_item
+                WHERE t_graph_type_id="on"
+                AND aggregate_graph_id = ?
+                ORDER BY sequence',
                 array($id)
             ),
             'sequence',
@@ -1441,10 +1441,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['cdefs'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, cdef_id
-				FROM aggregate_graphs_graph_item
-				WHERE t_cdef_id="on"
-				AND aggregate_graph_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graphs_graph_item
+                WHERE t_cdef_id="on"
+                AND aggregate_graph_id = ?
+                ORDER BY sequence',
                 array($id)
             ),
             'sequence',
@@ -1473,10 +1473,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['skipped_items'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence
-				FROM aggregate_graph_templates_item
-				WHERE item_skip="on"
-				AND aggregate_template_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graph_templates_item
+                WHERE item_skip="on"
+                AND aggregate_template_id = ?
+                ORDER BY sequence',
                 array($aggregate_template_id)
             ),
             'sequence',
@@ -1486,10 +1486,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['total_items'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence
-				FROM aggregate_graph_templates_item
-				WHERE item_total="on"
-				AND aggregate_template_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graph_templates_item
+                WHERE item_total="on"
+                AND aggregate_template_id = ?
+                ORDER BY sequence',
                 array($aggregate_template_id)
             ),
             'sequence',
@@ -1499,10 +1499,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['color_templates'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, color_template
-				FROM aggregate_graph_templates_item
-				WHERE color_template>=0
-				AND aggregate_template_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graph_templates_item
+                WHERE color_template>=0
+                AND aggregate_template_id = ?
+                ORDER BY sequence',
                 array($aggregate_template_id)
             ),
             'sequence',
@@ -1512,10 +1512,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['graph_item_types'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, graph_type_id
-				FROM aggregate_graph_templates_item
-				WHERE t_graph_type_id="on"
-				AND aggregate_template_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graph_templates_item
+                WHERE t_graph_type_id="on"
+                AND aggregate_template_id = ?
+                ORDER BY sequence',
                 array($aggregate_template_id)
             ),
             'sequence',
@@ -1525,10 +1525,10 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
         $attribs['cdefs'] = array_rekey(
             aggregate_graph_fetch_rows(
                 'SELECT sequence, cdef_id
-				FROM aggregate_graph_templates_item
-				WHERE t_cdef_id="on"
-				AND aggregate_template_id = ?
-				ORDER BY sequence',
+                FROM aggregate_graph_templates_item
+                WHERE t_cdef_id="on"
+                AND aggregate_template_id = ?
+                ORDER BY sequence',
                 array($aggregate_template_id)
             ),
             'sequence',
@@ -1539,8 +1539,8 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
 
         $template_data = aggregate_graph_fetch_row(
             "SELECT *
-			FROM aggregate_graph_templates
-			WHERE id = ?",
+            FROM aggregate_graph_templates
+            WHERE id = ?",
             array($aggregate_template_id)
         );
 
@@ -1559,8 +1559,8 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
 
         $attribs['item_no'] = aggregate_graph_fetch_value(
             'SELECT COUNT(*)
-			FROM aggregate_graph_templates_item
-			WHERE aggregate_template_id = ?',
+            FROM aggregate_graph_templates_item
+            WHERE aggregate_template_id = ?',
             array($aggregate_template_id)
         );
     }
@@ -1571,8 +1571,8 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
     } else {
         $graphs = aggregate_graph_fetch_rows(
             'SELECT local_graph_id
-			FROM aggregate_graphs
-			WHERE aggregate_template_id = ?',
+            FROM aggregate_graphs
+            WHERE aggregate_template_id = ?',
             array($aggregate_template_id)
         );
 
@@ -1590,12 +1590,12 @@ function push_out_aggregates_operation($aggregate_template_id, $local_graph_id =
             /* keep the stored member order, which No Reordering relies on */
             $graphs = aggregate_graph_fetch_rows(
                 'SELECT agi.local_graph_id
-				FROM aggregate_graphs AS ag
-				INNER JOIN aggregate_graphs_items AS agi
-				ON ag.id=agi.aggregate_graph_id
-				WHERE ag.local_graph_id = ?
-				GROUP BY agi.local_graph_id
-				ORDER BY MIN(agi.sequence), agi.local_graph_id',
+                FROM aggregate_graphs AS ag
+                INNER JOIN aggregate_graphs_items AS agi
+                ON ag.id=agi.aggregate_graph_id
+                WHERE ag.local_graph_id = ?
+                GROUP BY agi.local_graph_id
+                ORDER BY MIN(agi.sequence), agi.local_graph_id',
                 array($ag)
             );
 
@@ -1692,8 +1692,8 @@ function aggregate_create_update_operation(&$local_graph_id, $member_graphs, $at
 
                 $save1['id'] = aggregate_graph_fetch_value(
                     'SELECT id
-				FROM aggregate_graphs
-				WHERE local_graph_id = ?',
+                FROM aggregate_graphs
+                WHERE local_graph_id = ?',
                     array($local_graph_id)
                 );
 
@@ -1728,7 +1728,7 @@ function aggregate_create_update_operation(&$local_graph_id, $member_graphs, $at
             if ($local_graph_id > 0) {
                 aggregate_graph_execute(
                     'DELETE FROM graph_templates_item
-				WHERE local_graph_id = ?',
+                WHERE local_graph_id = ?',
                     array($local_graph_id)
                 );
             }
@@ -1763,8 +1763,8 @@ function aggregate_create_update_operation(&$local_graph_id, $member_graphs, $at
 
                 aggregate_graph_execute(
                     'REPLACE INTO aggregate_graphs_items
-				(aggregate_graph_id, local_graph_id, sequence)
-				VALUES (?, ?, ?)',
+                (aggregate_graph_id, local_graph_id, sequence)
+                VALUES (?, ?, ?)',
                     array($aggregate_graph_id, $graph_id, $j)
                 );
 
@@ -1808,17 +1808,17 @@ function aggregate_create_update_operation(&$local_graph_id, $member_graphs, $at
                     $_graph_type = GRAPH_ITEM_TYPE_LINE1;
 
                     $cf_id = aggregate_graph_fetch_value('SELECT consolidation_function_id
-					FROM graph_templates_item
-					WHERE color_id > 0' .
+                    FROM graph_templates_item
+                    WHERE color_id > 0' .
                         (cacti_sizeof($member_graphs) ? ' AND ' . array_to_sql_or($member_graphs, 'local_graph_id') : '') .
                         (cacti_sizeof($skipped_items) ? ' AND sequence NOT IN(' . implode(',', $skipped_items) . ')' : '') . '
-					ORDER BY sequence ASC
-					LIMIT 1');
+                    ORDER BY sequence ASC
+                    LIMIT 1');
 
                     // add an empty line before total items
                     aggregate_graph_execute("INSERT INTO graph_templates_item
-					(local_graph_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
-					VALUES (?, 1, ?, '', '', 'on', 2, ?)", array($local_graph_id, $cf_id, $next_item_sequence++));
+                    (local_graph_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
+                    VALUES (?, 1, ?, '', '', 'on', 2, ?)", array($local_graph_id, $cf_id, $next_item_sequence++));
 
                 case AGGREGATE_TOTAL_ONLY:
                     // use the prefix for totalling GPRINTs as given by the user
@@ -1922,21 +1922,21 @@ function aggregate_handle_ptile_type($member_graphs, $skipped_items, $local_grap
 
     $agg_info = aggregate_graph_fetch_row(
         'SELECT *
-		FROM aggregate_graphs
-		WHERE local_graph_id = ?',
+        FROM aggregate_graphs
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
     if (cacti_sizeof($agg_info)) {
         $comments_hrules = aggregate_graph_fetch_rows(
             'SELECT *
-			FROM graph_templates_item
-			WHERE graph_type_id IN (?, ?)
-			AND graph_template_id = ?
-			AND local_graph_id = 0' .
+            FROM graph_templates_item
+            WHERE graph_type_id IN (?, ?)
+            AND graph_template_id = ?
+            AND local_graph_id = 0' .
             (cacti_sizeof($skipped_items) ? ' AND sequence NOT IN (' . implode(',', $skipped_items) . ')' : '') . '
-			AND (text_format != "" || value != "")
-			ORDER BY sequence ASC',
+            AND (text_format != "" || value != "")
+            ORDER BY sequence ASC',
             array(GRAPH_ITEM_TYPE_COMMENT, GRAPH_ITEM_TYPE_HRULE, $agg_info['graph_template_id'])
         );
 
@@ -1949,12 +1949,12 @@ function aggregate_handle_ptile_type($member_graphs, $skipped_items, $local_grap
         }
 
         $comments_hrules = aggregate_graph_fetch_rows('SELECT *
-			FROM graph_templates_item
-			WHERE graph_type_id IN(' . GRAPH_ITEM_TYPE_COMMENT . ',' . GRAPH_ITEM_TYPE_HRULE . ')' .
+            FROM graph_templates_item
+            WHERE graph_type_id IN(' . GRAPH_ITEM_TYPE_COMMENT . ',' . GRAPH_ITEM_TYPE_HRULE . ')' .
             (cacti_sizeof($template_graph) ? ' AND ' . array_to_sql_or($template_graph, 'local_graph_id') : '') .
             (cacti_sizeof($skipped_items) ? ' AND sequence NOT IN(' . implode(',', $skipped_items) . ')' : '') . '
-			AND (text_format != "" || value != "")
-			ORDER BY local_graph_id, sequence ASC');
+            AND (text_format != "" || value != "")
+            ORDER BY local_graph_id, sequence ASC');
 
         if (cacti_sizeof($comments_hrules)) {
             $graph_template_id = $comments_hrules[0]['graph_template_id'];
@@ -1963,8 +1963,8 @@ function aggregate_handle_ptile_type($member_graphs, $skipped_items, $local_grap
 
     $next_item_sequence = aggregate_graph_fetch_value(
         'SELECT MAX(sequence)
-		FROM graph_templates_item
-		WHERE local_graph_id = ?',
+        FROM graph_templates_item
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
@@ -2032,8 +2032,8 @@ function aggregate_handle_ptile_type($member_graphs, $skipped_items, $local_grap
 
                             aggregate_graph_execute(
                                 "INSERT INTO graph_templates_item
-								(graph_template_id, local_graph_id, task_item_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
-								VALUES (?, ?, ?, ?, 1, ?, '', ?, 2, ?)",
+                                (graph_template_id, local_graph_id, task_item_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
+                                VALUES (?, ?, ?, ?, 1, ?, '', ?, 2, ?)",
                                 array(
                                     $graph_template_id,
                                     $local_graph_id,
@@ -2109,14 +2109,14 @@ function aggregate_handle_ptile_type($member_graphs, $skipped_items, $local_grap
                             // add an empty line before nth percentile for the first item only
                             if (cacti_sizeof($special_hrules) == 1) {
                                 aggregate_graph_execute("INSERT INTO graph_templates_item
-									(graph_template_id, local_graph_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
-									VALUES (?, ?, 1, 1, '', '', 'on', 2, ?)", array($graph_template_id, $local_graph_id, $next_item_sequence++));
+                                    (graph_template_id, local_graph_id, graph_type_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
+                                    VALUES (?, ?, 1, 1, '', '', 'on', 2, ?)", array($graph_template_id, $local_graph_id, $next_item_sequence++));
                             }
 
                             aggregate_graph_execute(
                                 "INSERT INTO graph_templates_item
-								(graph_template_id, local_graph_id, task_item_id, graph_type_id, color_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
-								VALUES (?, ?, ?, ?, ?, 1, ?, ?, '', 2, ?)",
+                                (graph_template_id, local_graph_id, task_item_id, graph_type_id, color_id, consolidation_function_id, text_format, value, hard_return, gprint_id, sequence)
+                                VALUES (?, ?, ?, ?, ?, 1, ?, ?, '', 2, ?)",
                                 array(
                                     $graph_template_id,
                                     $local_graph_id,
@@ -2166,9 +2166,9 @@ function aggregate_handle_stacked_lines($local_graph_id, $_orig_graph_type, $_to
         if ($_total == AGGREGATE_TOTAL_NONE) {
             aggregate_graph_execute(
                 'UPDATE graph_templates_item
-				SET line_width = ?
-				WHERE local_graph_id = ?
-				AND graph_type_id IN (?)',
+                SET line_width = ?
+                WHERE local_graph_id = ?
+                AND graph_type_id IN (?)',
                 array($width, $local_graph_id, GRAPH_ITEM_TYPE_LINESTACK)
             );
         }
@@ -2176,19 +2176,19 @@ function aggregate_handle_stacked_lines($local_graph_id, $_orig_graph_type, $_to
         // Handle special case total prefix
         aggregate_graph_execute(
             'UPDATE graph_templates_item
-			SET graph_type_id = ?
-			WHERE local_graph_id = ?
-			AND text_format = ?',
+            SET graph_type_id = ?
+            WHERE local_graph_id = ?
+            AND text_format = ?',
             array($special_type, $local_graph_id, $_total_prefix)
         );
 
         if ($_total == AGGREGATE_TOTAL_ALL) {
             aggregate_graph_execute(
                 'UPDATE graph_templates_item
-				SET graph_type_id = ?, line_width = "0.01"
-				WHERE local_graph_id = ?
-				AND graph_type_id = ?
-				AND text_format != ?',
+                SET graph_type_id = ?, line_width = "0.01"
+                WHERE local_graph_id = ?
+                AND graph_type_id = ?
+                AND text_format != ?',
                 array(
                     GRAPH_ITEM_TYPE_LINESTACK,
                     $local_graph_id,
@@ -2202,10 +2202,10 @@ function aggregate_handle_stacked_lines($local_graph_id, $_orig_graph_type, $_to
     /* handle any missing lines */
     aggregate_graph_execute(
         'UPDATE graph_templates_item
-		SET line_width="0.01"
-		WHERE graph_type_id = ?
-		AND line_width="0.00"
-		AND local_graph_id = ?',
+        SET line_width="0.01"
+        WHERE graph_type_id = ?
+        AND line_width="0.00"
+        AND local_graph_id = ?',
         array(GRAPH_ITEM_TYPE_LINESTACK, $local_graph_id)
     );
 }
@@ -2216,22 +2216,22 @@ function aggregate_get_data_sources(&$graph_array, &$data_sources, &$graph_templ
     if (isset($graph_array)) {
         # fetch all data sources for all selected graphs
         $data_sources = db_fetch_assoc('SELECT
-			data_template_data.local_data_id,
-			data_template_data.name_cache
-			FROM (data_template_rrd,data_template_data,graph_templates_item)
-			WHERE graph_templates_item.task_item_id=data_template_rrd.id
-			AND data_template_rrd.local_data_id=data_template_data.local_data_id
-			AND ' . array_to_sql_or($graph_array, 'graph_templates_item.local_graph_id') . '
-			AND data_template_data.local_data_id>0
-			GROUP BY data_template_data.local_data_id
-			ORDER BY data_template_data.name_cache');
+            data_template_data.local_data_id,
+            data_template_data.name_cache
+            FROM (data_template_rrd,data_template_data,graph_templates_item)
+            WHERE graph_templates_item.task_item_id=data_template_rrd.id
+            AND data_template_rrd.local_data_id=data_template_data.local_data_id
+            AND ' . array_to_sql_or($graph_array, 'graph_templates_item.local_graph_id') . '
+            AND data_template_data.local_data_id>0
+            GROUP BY data_template_data.local_data_id
+            ORDER BY data_template_data.name_cache');
 
         # verify, that only a single graph template is used, else
         # aggregate will look funny
         $sql = 'SELECT DISTINCT graph_templates.id, graph_templates.name
-			FROM graph_local
-			LEFT JOIN graph_templates ON (graph_local.graph_template_id=graph_templates.id)
-			WHERE (' . array_to_sql_or($graph_array, 'graph_local.id') . ')
+            FROM graph_local
+            LEFT JOIN graph_templates ON (graph_local.graph_template_id=graph_templates.id)
+            WHERE (' . array_to_sql_or($graph_array, 'graph_local.id') . ')
 			AND graph_local.graph_template_id>0';
         $used_graph_templates = db_fetch_assoc($sql);
 
@@ -2335,8 +2335,8 @@ function draw_aggregate_graph_items_list($_graph_id = 0, $_graph_template_id = 0
             /* this is aggregate graph with no aggregate template */
             $current_vals = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM aggregate_graphs_graph_item
-				WHERE aggregate_graph_id = ?',
+                FROM aggregate_graphs_graph_item
+                WHERE aggregate_graph_id = ?',
                 array($_object['id'])
             );
 
@@ -2346,8 +2346,8 @@ function draw_aggregate_graph_items_list($_graph_id = 0, $_graph_template_id = 0
             /* this is aggregate graph from aggregate template */
             $current_vals = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM aggregate_graph_templates_item
-				WHERE aggregate_template_id = ?',
+                FROM aggregate_graph_templates_item
+                WHERE aggregate_template_id = ?',
                 array($_object['aggregate_template_id'])
             );
 
@@ -2357,8 +2357,8 @@ function draw_aggregate_graph_items_list($_graph_id = 0, $_graph_template_id = 0
             /* this is aggregate template */
             $current_vals = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM aggregate_graph_templates_item
-				WHERE aggregate_template_id = ?',
+                FROM aggregate_graph_templates_item
+                WHERE aggregate_template_id = ?',
                 array($_object['id'])
             );
 
@@ -2549,15 +2549,15 @@ function draw_aggregate_template_graph_config($aggregate_template_id, $graph_tem
 
     $aggregate_templates_graph = db_fetch_row_prepared(
         'SELECT *
-		FROM aggregate_graph_templates_graph
-		WHERE aggregate_template_id = ?',
+        FROM aggregate_graph_templates_graph
+        WHERE aggregate_template_id = ?',
         array($aggregate_template_id)
     );
 
     $graph_templates_graph = db_fetch_row_prepared(
         'SELECT *
-		FROM graph_templates_graph
-		WHERE graph_template_id = ?',
+        FROM graph_templates_graph
+        WHERE graph_template_id = ?',
         array($graph_template_id)
     );
 
