@@ -2548,7 +2548,7 @@ msgstr "Ìwòran Irinṣẹ́ Àtẹ àwòrán"
 msgid "RRDtool Graph Syntax"
 msgstr "Ìṣètò Àṣẹ Àtẹ àwòrán RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Gíráfù tí o béèrè fún kò sí."
 
@@ -2564,7 +2564,7 @@ msgstr "Ìwòye Ohun Èlò"
 msgid "Viewing Graph"
 msgstr "Ń Wo Gíráfù"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Olùṣàkójọ Kadupul kò ì ṣiṣẹ́ síbẹ̀."
 

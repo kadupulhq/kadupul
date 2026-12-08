@@ -2569,7 +2569,7 @@ msgstr "Muuqaalka Qalabka Jaantuska"
 msgid "RRDtool Graph Syntax"
 msgstr "Qaab-qoraalka Jaantuska RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Jaantuska aad codsatay ma jiro."
 
@@ -2585,7 +2585,7 @@ msgstr "Muuqaalka Qalabka"
 msgid "Viewing Graph"
 msgstr "Daawashada Jaantuska"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller-ka Kadupul weli ma shaqayn."
 

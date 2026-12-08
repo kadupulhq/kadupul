@@ -2241,7 +2241,7 @@ msgstr "ગ્રાફ અસ્તિત્વમાં નથી"
 msgid "This Graph has no stored data to zoom into."
 msgstr "આ ગ્રાફમાં ઝૂમ કરવા માટે કોઈ સંગ્રહિત ડેટા નથી."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "તમે વિનંતી કરેલો ગ્રાફ અસ્તિત્વમાં નથી."
 
@@ -2285,7 +2285,7 @@ msgstr "ગ્રાફ ડેટા"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool ગ્રાફ સિન્ટેક્સ"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul પોલર હજી ચાલ્યું નથી."
 

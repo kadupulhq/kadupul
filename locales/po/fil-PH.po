@@ -2241,7 +2241,7 @@ msgstr "HINDI UMIIRAL ANG GRAPH"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Walang naka-store na data ang Graph na ito para i-zoom."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Hindi umiiral ang Graph na hiniling mo."
 
@@ -2285,7 +2285,7 @@ msgstr "Data ng Graph"
 msgid "RRDtool Graph Syntax"
 msgstr "Syntax ng Graph ng RRDtool"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Hindi pa tumatakbo ang Kadupul Poller."
 

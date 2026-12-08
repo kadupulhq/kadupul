@@ -2569,7 +2569,7 @@ msgstr "Kallon Kayan Aikin Jadawali"
 msgid "RRDtool Graph Syntax"
 msgstr "Tsarin Rubutun Jadawalin RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Jadawalin da ka nema ba ya wanzu."
 
@@ -2585,7 +2585,7 @@ msgstr "Kallon Kayan Aiki"
 msgid "Viewing Graph"
 msgstr "Ana Kallon Jadawali"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller bai yi aiki tukuna ba."
 

@@ -2241,7 +2241,7 @@ msgstr "გრაფიკი არ არსებობს"
 msgid "This Graph has no stored data to zoom into."
 msgstr "ამ გრაფიკს არ აქვს შენახული მონაცემები გასადიდებლად."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "თქვენ მიერ მოთხოვნილი გრაფიკი არ არსებობს."
 
@@ -2285,7 +2285,7 @@ msgstr "გრაფიკის მონაცემები"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool-ის გრაფიკის სინტაქსი"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul-ის პოლერი ჯერ არ გაშვებულა."
 

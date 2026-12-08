@@ -2612,7 +2612,7 @@ msgstr "תצוגת השירות גרף"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool גרף תחביר"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "הגרף שביקשת אינו קיים."
 
@@ -2628,7 +2628,7 @@ msgstr "תצוגת השירות"
 msgid "Viewing Graph"
 msgstr "הצגת תרשים"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller עדיין לא רץ."
 

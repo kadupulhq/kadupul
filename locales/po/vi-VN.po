@@ -2549,7 +2549,7 @@ msgstr "Chế độ xem tiện ích"
 msgid "RRDtool Graph Syntax"
 msgstr "Cú pháp đồ thị RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Đồ thị bạn yêu cầu không tồn tại."
 
@@ -2565,7 +2565,7 @@ msgstr "Chế độ xem tiện ích"
 msgid "Viewing Graph"
 msgstr "Xem biểu đồ"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller chưa chạy."
 

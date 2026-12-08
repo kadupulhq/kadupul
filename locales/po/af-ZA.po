@@ -2569,7 +2569,7 @@ msgstr "Grafiekhulpmiddelaansig"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool-grafieksintaksis"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Die Grafiek wat jy aangevra het, bestaan nie."
 
@@ -2585,7 +2585,7 @@ msgstr "Hulpprogram-aansig"
 msgid "Viewing Graph"
 msgstr "Bekyk grafiek"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Die Kadupul-poller het nog nie geloop nie."
 

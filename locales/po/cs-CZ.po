@@ -2258,7 +2258,7 @@ msgstr "GRAF NEEXISTUJE"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Tento graf nemá žádná uložená data, do kterých by bylo možné přiblížit."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Požadovaný graf neexistuje."
 
@@ -2302,7 +2302,7 @@ msgstr "Data grafu"
 msgid "RRDtool Graph Syntax"
 msgstr "Syntaxe grafu RRDtool"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller Kadupul dosud nebyl spuštěn."
 

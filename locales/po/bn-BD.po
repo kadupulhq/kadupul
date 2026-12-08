@@ -2569,7 +2569,7 @@ msgstr "গ্রাফ ইউটিলিটি ভিউ"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool গ্রাফ সিনট্যাক্স"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "আপনার অনুরোধকৃত গ্রাফটি বিদ্যমান নেই।"
 
@@ -2585,7 +2585,7 @@ msgstr "ইউটিলিটি ভিউ"
 msgid "Viewing Graph"
 msgstr "গ্রাফ দেখা হচ্ছে"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul পোলার এখনো চলেনি।"
 

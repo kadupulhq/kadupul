@@ -201,6 +201,13 @@ def has_feature_realm(entry):
 
 
 
+# These graph routes accept only the server-created context handed off by their physical page.
+NATIVE_GRAPH_ROUTES = {
+    'symfony:graphing_browser', 'symfony:graphing_viewer_realtime',
+    'symfony:graphing_display_detail', 'symfony:graphing_display_export',
+}
+
+
 def authentication_only(entry, gate, detail):
     """Authenticated feature routes still need the realm-withdrawal probes."""
     return gate == 'authenticated' or ('AuthenticatedAccess' in detail and not has_feature_realm(entry))
@@ -566,7 +573,7 @@ def main():
                 gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
             # Without a guest user a guest-or-* page is gated like the rest.
             gate = gate.removeprefix('guest-or-')
-            protected = gate.startswith('realm:') or gate == 'authenticated' or (gate.startswith('symfony:') and any(contract in detail for contract in ('ConsoleAccess', 'AuthenticatedAccess')))
+            protected = gate in NATIVE_GRAPH_ROUTES or gate.startswith('realm:') or gate == 'authenticated' or (gate.startswith('symfony:') and any(contract in detail for contract in ('ConsoleAccess', 'AuthenticatedAccess')))
             url = entry + ('?id=1' if entry == 'link.php' else '')
             if entry.startswith('app.php/'):
                 url = sample(entry, detail, ids)
@@ -678,7 +685,7 @@ def main():
                 counted += probe_guarded_fragment(entry, (('guest', Client(base)),), failures, observed)
                 continue
             guest_page = gate.startswith('guest-or-')
-            gated = guest_page or gate.startswith('realm:') or gate == 'authenticated' \
+            gated = guest_page or gate in NATIVE_GRAPH_ROUTES or gate.startswith('realm:') or gate == 'authenticated' \
                 or (gate.startswith('symfony:') and any(contract in detail for contract in ('ConsoleAccess', 'AuthenticatedAccess')))
             if not gated:
                 continue

@@ -2241,7 +2241,7 @@ msgstr "A GRAFIKON NEM LÉTEZIK"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Ehhez a grafikonhoz nincs tárolt adat, amelyre nagyítani lehetne."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "A kért grafikon nem létezik."
 
@@ -2285,7 +2285,7 @@ msgstr "Grafikonadatok"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool grafikonszintaxis"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "A Kadupul poller még nem futott."
 

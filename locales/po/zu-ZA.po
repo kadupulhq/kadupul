@@ -2569,7 +2569,7 @@ msgstr "Ukubukwa Kwezinsiza Zegrafu"
 msgid "RRDtool Graph Syntax"
 msgstr "I-Syntax Yegrafu Ye-RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Igrafu oyicelile ayikho."
 
@@ -2585,7 +2585,7 @@ msgstr "Ukubuka Kwensiza"
 msgid "Viewing Graph"
 msgstr "Kubukwa Igrafu"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "I-Kadupul Poller ayikasebenzi okwamanje."
 

@@ -1,0 +1,10 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+<span id="graph-tree-widths" hidden data-minimum="{{ minimum }}" data-maximum="{{ maximum }}"></span>
+<script nonce="{{ nonce }}">
+    minTreeWidth = Number(document.getElementById('graph-tree-widths').dataset.minimum);
+    maxTreeWidth = Number(document.getElementById('graph-tree-widths').dataset.maximum);
+</script>

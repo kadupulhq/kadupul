@@ -2569,7 +2569,7 @@ msgstr "የግራፍ መገልገያ እይታ"
 msgid "RRDtool Graph Syntax"
 msgstr "የRRDtool ግራፍ አገባብ"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "የጠየቁት ግራፍ የለም።"
 
@@ -2585,7 +2585,7 @@ msgstr "የመገልገያ እይታ"
 msgid "Viewing Graph"
 msgstr "ግራፍ በመመልከት ላይ"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "የKadupul ሰብሳቢ እስካሁን አልሄደም።"
 

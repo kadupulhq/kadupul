@@ -2569,7 +2569,7 @@ msgstr "Mwonekano wa Zana za Grafu"
 msgid "RRDtool Graph Syntax"
 msgstr "Sintaksia ya Grafu ya RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Grafu uliyoomba haipo."
 
@@ -2585,7 +2585,7 @@ msgstr "Mwonekano wa Zana"
 msgid "Viewing Graph"
 msgstr "Inatazama Grafu"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller ya Kadupul bado haijaendeshwa."
 

@@ -2570,7 +2570,7 @@ msgstr "ग्राफ उपयोगिता देखें"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool ग्राफ़ सिंटैक्स"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "आपके द्वारा अनुरोधित ग्राफ़ मौजूद नहीं है।"
 
@@ -2586,7 +2586,7 @@ msgstr "उपयोगिता देखें"
 msgid "Viewing Graph"
 msgstr "ग्राफ देखना"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul पोलर अभी तक नहीं चला है।"
 

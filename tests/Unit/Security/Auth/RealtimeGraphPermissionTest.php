@@ -50,6 +50,9 @@ function realtime_gate_run(array $options): array
     file_put_contents($dir . '/cache/user_abc123_lgi_7.png', 'CACHED');
 
     $program = <<<'PHP'
+$_SERVER['SCRIPT_FILENAME'] = $argv[1] . '/graph_realtime.php';
+$_SERVER['SCRIPT_NAME'] = '/graph_realtime.php';
+$_SERVER['REQUEST_URI'] = '/graph_realtime.php';
 require $argv[1] . '/include/global_constants.php';
 require $argv[1] . '/lib/html_utility.php';
 require $argv[1] . '/lib/headers_secure.php';
@@ -300,12 +303,22 @@ test('untouched realtime page GET preserves ordinary display compatibility', fun
 
 test('enabled untouched realtime page GET renders its normal controls', function () {
     $run = realtime_gate_run(array('action' => '', 'headers' => array('HTTP_ORIGIN' => 'https://foreign.example.com')));
-    expect($run['status'])->toBe(200)->and($run['output'])->toContain("id='gform'", "value='/cacti/'", "id='local_graph_id'")
+    $document = new DOMDocument();
+    $document->loadHTML($run['output']);
+    $xpath = new DOMXPath($document);
+    expect($xpath->query('//form[@id="gform"]/input[@id="url_path" and @value="/cacti/"]')->length)->toBe(1)
+        ->and($xpath->query('//form[@id="gform"]/input[@id="local_graph_id" and @value="7"]')->length)->toBe(1)
+        ->and($run['status'])->toBe(200)
         ->and($run['saved'])->toBe(array())->and($run['polled'])->toBeFalse();
 });
 
 test('same-origin page selection remains transient', function () {
     $run = realtime_gate_run(array('action' => '', 'request' => array('size' => '50'), 'headers' => array('HTTP_SEC_FETCH_SITE' => 'same-origin')));
     expect($run['status'])->toBe(200)->and($run['session']['sess_realtime_size'])->toBe(50)
-        ->and($run['saved'])->toBe(array())->and($run['polled'])->toBeFalse()->and($run['output'])->toContain("id='gform'");
+        ->and($run['saved'])->toBe(array())->and($run['polled'])->toBeFalse()->and($run['output'])->toContain('id="gform"');
+});
+
+test('invalid legend preference is refused before polling or saving', function () {
+    $run = realtime_gate_run(['request' => ['graph_nolegend' => 'maybe']]);
+    expect($run['status'])->toBe(400)->and($run['polled'])->toBeFalse()->and($run['saved'])->toBe([]);
 });

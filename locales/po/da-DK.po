@@ -2241,7 +2241,7 @@ msgstr "GRAFEN FINDES IKKE"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Denne graf har ingen lagrede data at zoome ind på."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Den graf, du anmodede om, findes ikke."
 
@@ -2285,7 +2285,7 @@ msgstr "Grafdata"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool-grafsyntaks"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul-polleren er ikke kørt endnu."
 

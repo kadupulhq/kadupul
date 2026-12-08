@@ -2569,7 +2569,7 @@ msgstr "வரைபடப் பயன்பாட்டுக் காட்�
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool வரைபடத் தொடரியல்"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "நீங்கள் கோரிய வரைபடம் இல்லை."
 
@@ -2585,7 +2585,7 @@ msgstr "பயன்பாட்டுக் காட்சி"
 msgid "Viewing Graph"
 msgstr "வரைபடம் பார்க்கப்படுகிறது"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul Poller இன்னும் இயங்கவில்லை."
 

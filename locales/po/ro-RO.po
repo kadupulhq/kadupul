@@ -2258,7 +2258,7 @@ msgstr "GRAFICUL NU EXISTĂ"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Acest grafic nu are date stocate pentru mărire."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Graficul solicitat nu există."
 
@@ -2302,7 +2302,7 @@ msgstr "Date grafic"
 msgid "RRDtool Graph Syntax"
 msgstr "Sintaxă grafic RRDtool"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Poller-ul Kadupul nu a rulat încă."
 

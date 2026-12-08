@@ -2580,7 +2580,7 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
 # should not be splitted into two string
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Das angeforderte Diagramm existiert nicht."
 
@@ -2596,7 +2596,7 @@ msgstr "Werkzeuge"
 msgid "Viewing Graph"
 msgstr "Diagramm anzeigen"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Der Kadupul-Poller wurde noch nicht ausgeführt."
 

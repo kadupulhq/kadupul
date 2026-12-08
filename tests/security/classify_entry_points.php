@@ -3582,6 +3582,43 @@ function symfony_routes(string $root, array $files): array
                         }
                         $seen = [];
                         $name = $class->namespacedName?->toString() ?? '';
+                        $nativeGraphRoutes = [
+                            'graphing_browser' => ['GraphViewController', 'GraphViewRequest', '/graphing/browser'],
+                            'graphing_viewer_realtime' => ['RealtimeGraphController', 'RealtimeGraphRequest', '/graphing/viewer/realtime'],
+                        ];
+                        if (isset($nativeGraphRoutes[$route['name']])) {
+                            [$controller, $token, $routePath] = $nativeGraphRoutes[$route['name']];
+                            $contextClass = '\\Kadupul\\Graphing\\Infrastructure\\Legacy\\' . $token;
+                            $gate = (new ParserFactory())->createForNewestSupportedVersion()->parse(sprintf('<?php
+                                $context = $request->attributes->get(%1$s::class);
+                                if (!$context instanceof %1$s || $context->actorId < 1) {
+                                    return new \Symfony\Component\HttpFoundation\Response(\'\', 403, self::HEADERS);
+                                }', $contextClass));
+                            $valid = $path === 'src/Graphing/Infrastructure/Symfony/Controller/' . $controller . '.php'
+                                && $route['path'] === $routePath && $route['detail'] === 'methods=GET|HEAD|POST'
+                                && $method->name->toString() === '__invoke'
+                                && digest(array_slice($method->stmts, 0, 2), true) === digest($gate, true);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; native page realm and action-specific write guards required'
+                                    : 'native graph admission changed'];
+                            continue;
+                        }
+                        if (in_array($route['name'], ['graphing_display_detail', 'graphing_display_export'], true)) {
+                            $action = $route['name'] === 'graphing_display_detail' ? 'detail' : 'export';
+                            $gate = (new ParserFactory())->createForNewestSupportedVersion()->parse(sprintf('<?php
+                                $actorId = $request->attributes->get(\'graph_display_actor\');
+                                if ($request->attributes->get(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::class)
+                                    !== \Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::%s || !is_int($actorId) || $actorId < 1) {
+                                    return new \Symfony\Component\HttpFoundation\Response(\'\', 403, self::PRIVATE_HEADERS);
+                                }', ucfirst($action)));
+                            $valid = $path === 'src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php'
+                                && $route['path'] === '/graphing/display/' . $action && $route['detail'] === 'methods=GET|HEAD|POST'
+                                && $method->name->toString() === $action
+                                && digest(array_slice($method->stmts, 0, 2), true) === digest($gate, true);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; native graph page and admitted actor required' : 'native display admission changed'];
+                            continue;
+                        }
                         if ($route['name'] === 'platform_logout_message') {
                             $valid = $path === 'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php'
                                 && $route['path'] === '/logout/message' && $method->name->toString() === '__invoke'

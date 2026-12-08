@@ -509,52 +509,9 @@ test('VDEF-only drawings leave export metadata without time-series columns', fun
     // graph_xport.php guards CSV metadata/rows on start/data before iteration.
     expect(isset($result['returned']['meta']['start']))->toBeFalse();
     expect(isset($result['returned']['data']))->toBeFalse();
-    $directory = sys_get_temp_dir() . '/rrd-empty-csv-' . bin2hex(random_bytes(8));
-    mkdir($directory, 0700);
-    mkdir($directory . '/include', 0700);
-    mkdir($directory . '/lib', 0700);
-    try {
-        $root = dirname(__DIR__, 4);
-        copy($root . '/graph_xport.php', $directory . '/graph_xport.php');
-        expect(hash_file('sha256', $directory . '/graph_xport.php'))->toBe(hash_file('sha256', $root . '/graph_xport.php'));
-        file_put_contents($directory . '/result.json', json_encode($result['returned'], JSON_THROW_ON_ERROR));
-        file_put_contents($directory . '/include/auth.php', <<<'PHP'
-<?php
-$_SESSION = array('sess_user_id' => 1);
-function get_filter_request_var($name) { return get_request_var($name); }
-function get_request_var($name) { return $name === 'local_graph_id' ? 7 : 0; }
-function isempty_request_var($name) { return true; }
-function isset_request_var($name) { return $name === 'stdout'; }
-function cacti_session_close() {}
-define('POLLER_VERBOSITY_MEDIUM', 1);
-function cacti_log($message, $echo, $subsystem, $verbosity) {}
-function db_fetch_row_prepared($sql, $args) { return array(); }
-PHP);
-        // Native RRD result above is the page's explicit producer boundary.
-        file_put_contents($directory . '/lib/rrd.php', <<<'PHP'
-<?php
-function rrdtool_function_xport($graph, $rra, $options, &$metadata, $user) {
-    return json_decode(file_get_contents(dirname(__DIR__) . '/result.json'), true, 512, JSON_THROW_ON_ERROR);
-}
-PHP);
-        $process = proc_open(array(PHP_BINARY, '-d', 'display_errors=1', '-d', 'error_reporting=32767', 'graph_xport.php'), array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes, $directory);
-        fclose($pipes[0]);
-        $stdout = stream_get_contents($pipes[1]);
-        $stderr = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        $status = proc_close($process);
-        $this->assertSame(0, $status, $stdout . $stderr);
-        expect($stdout)->toBe('');
-        expect($stderr)->toBe('');
-    } finally {
-        foreach (array('/include/auth.php', '/lib/rrd.php', '/graph_xport.php', '/result.json') as $file) {
-            unlink($directory . $file);
-        }
-        rmdir($directory . '/include');
-        rmdir($directory . '/lib');
-        rmdir($directory);
-    }
+    require_once dirname(__DIR__, 3) . '/Helpers/GraphXport.php';
+    [$body, $headers] = \Kadupul\Tests\GraphXport\runExportResponse($result['returned'], ['stdout' => 1]);
+    expect($body)->toBe('')->and($headers[0])->toContain(' 200 ');
 });
 
 /**

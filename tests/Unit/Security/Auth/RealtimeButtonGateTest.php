@@ -47,7 +47,9 @@ final class RealtimeButtonGateTest extends TestCase
                     $buttons = $xpath->query('//a[img[@title="Click to view just this Graph in Real-time"]]');
                     self::assertCount($enabled === 'on' && $realtimeRealm && $utilityRealm ? 2 : 0, $buttons);
                     foreach ($buttons as $button) {
-                        self::assertStringContainsString("window.open('/cacti/graph_realtime.php?top=0&left=0&local_graph_id=4'", $button->getAttribute('onclick'));
+                        self::assertSame('/cacti/graph_realtime.php?top=0&left=0&local_graph_id=4', $button->getAttribute('href'));
+                        self::assertSame('popup_4', $button->getAttribute('target'));
+                        self::assertStringContainsString('window.open(this.href, this.target,', $result['html']);
                     }
                 }
             }

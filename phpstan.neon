@@ -9,6 +9,11 @@ includes:
 parameters:
     level: max
     scanFiles:
+        - graph.php
+        - graph_realtime.php
+        - graph_xport.php
+        - graph_view.php
+        - tools/phpstan/legacy-graph-viewer.stub
         - tools/phpstan/legacy-auth-symbols.stub
     paths:
         - src

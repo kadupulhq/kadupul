@@ -2258,7 +2258,7 @@ msgstr "ГРАФИК НЕ ПОСТОЈИ"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Овај графикон нема сачуваних података за зумирање."
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Графикон који сте тражили не постоји."
 
@@ -2302,7 +2302,7 @@ msgstr "Подаци графикона"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool синтакса графикона"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Kadupul прикупљач још није покренут."
 

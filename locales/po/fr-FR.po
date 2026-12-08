@@ -2567,7 +2567,7 @@ msgstr "Vue de l'utilitaire graphique"
 msgid "RRDtool Graph Syntax"
 msgstr "Syntaxe des graphiques RRDtool"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Le graphique demandé n'existe pas."
 
@@ -2583,7 +2583,7 @@ msgstr "Vue Utilitaire"
 msgid "Viewing Graph"
 msgstr "Voir le graphique"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Le Kadupul Poller n'a pas encore couru."
 

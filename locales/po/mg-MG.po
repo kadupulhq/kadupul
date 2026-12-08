@@ -2569,7 +2569,7 @@ msgstr "Fijerena fitaovan'ny Kisary"
 msgid "RRDtool Graph Syntax"
 msgstr "Rafi-teny RRDtool ho an'ny Kisary"
 
-#: graph.php
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
 msgid "The Graph you requested does not exist."
 msgstr "Tsy misy ny Kisary nangatahinao."
 
@@ -2585,7 +2585,7 @@ msgstr "Fijerena fitaovana"
 msgid "Viewing Graph"
 msgstr "Fijerena ny Kisary"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
 msgid "The Kadupul Poller has not run yet."
 msgstr "Mbola tsy nandeha ny Kadupul Poller."
 
