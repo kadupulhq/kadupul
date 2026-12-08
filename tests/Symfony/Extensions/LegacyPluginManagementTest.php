@@ -72,7 +72,7 @@ final class LegacyPluginManagementTest extends TestCase
         $filters = ['rows' => '-1', 'page' => '1', 'filter' => '', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'state' => '-99'];
         $valid = ['rows' => [self::row()], 'collector' => false, 'integrated' => [], 'default_rows' => 30, 'filters' => $filters];
         foreach ([
-            ['rows' => null], ['rows' => ['x' => self::row()]], ['rows' => [['id' => '3'] + self::row()]], ['rows' => [['has_info' => 1] + self::row()]],
+            ['rows' => null], ['rows' => ['x' => self::row()]], ['rows' => ['thold']], ['rows' => [['author' => null] + self::row()]], ['rows' => [['id' => '3'] + self::row()]], ['rows' => [['has_info' => 1] + self::row()]],
             ['rows' => [['capabilities' => 1] + self::row()]], ['collector' => 0], ['integrated' => [1]], ['default_rows' => '30'], ['filters' => ['rows' => '-1']],
         ] as $change) {
             try {

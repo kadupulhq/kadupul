@@ -126,6 +126,44 @@ final class PluginListTest extends TestCase
         self::assertSame([2, 2, true], [$default->perPage, $default->pages(), $default->hasNext()]);
     }
 
+    public function testEveryListColumnSortsLikeThePluginsPage(): void
+    {
+        $records = [
+            new PluginRecord(1, 'Charlie', 'Charlie', 'b plugin', 2, 0, null, 'zed', '', '1.0', 'b', null, null, true, true),
+            new PluginRecord(2, 'alpha', 'Alpha', 'C plugin', 1, 0, null, 'Amy', '', '1.0', '', null, null, true, true),
+            new PluginRecord(3, 'bravo', 'Bravo', 'a plugin', 4, 0, null, 'max', '', '1.0', 'A', null, null, true, true),
+        ];
+        $directories = static fn(string $column): array => array_map(static fn(PluginListRow $row): string => $row->record->directory, ViewPluginList::page(self::catalog($records, ['sort_column' => $column]))->rows);
+        self::assertSame(['alpha', 'bravo', 'Charlie'], $directories('directory'), 'Directory sorts without case.');
+        self::assertSame(['bravo', 'Charlie', 'alpha'], $directories('name'));
+        self::assertSame(['alpha', 'Charlie', 'bravo'], $directories('status'));
+        self::assertSame(['alpha', 'bravo', 'Charlie'], $directories('author'));
+        self::assertSame(['alpha', 'bravo', 'Charlie'], $directories('requires'));
+    }
+
+    public function testPreReleaseAndSpacedDirectoriesExplainWhyTheyCannotInstall(): void
+    {
+        $rows = self::byDirectory(ViewPluginList::page(self::catalog([self::record(1, 'old', -4), self::record(2, 'spaced', -3)], []))->rows);
+        self::assertSame(['key' => 'Plugin is not compatible (Pre-1.x)', 'parameters' => []], $rows['old']->notices[0]);
+        self::assertSame(['key' => 'Plugin directories cannot include spaces', 'parameters' => []], $rows['spaced']->notices[0]);
+        self::assertSame([], $rows['old']->actions);
+        self::assertSame('thold', (string) PluginDirectory::fromInput('thold'));
+    }
+
+    public function testEmptyOrUnsplittableTextIsShownWithoutHighlighting(): void
+    {
+        // An invalid UTF-8 description cannot be split under the /u pattern;
+        // it is passed through as one unhighlighted part for Twig to escape.
+        $rows = self::byDirectory(ViewPluginList::page(self::catalog([
+            self::record(1, 'alpha', 1, description: ''),
+            self::record(2, 'beta', 1, description: "beta \xff"),
+        ], ['filter' => 'ta', 'sort_column' => 'id']))->rows);
+        self::assertSame(['beta'], array_keys($rows));
+        self::assertSame([['text' => "beta \xff", 'match' => false]], $rows['beta']->descriptionParts);
+        $rows = self::byDirectory(ViewPluginList::page(self::catalog([self::record(1, 'alpha', 1, description: '')], ['filter' => 'alp']))->rows);
+        self::assertSame([], $rows['alpha']->descriptionParts);
+    }
+
     public function testTextIsSplitForHighlightingAndOnlyWebLinksSurvive(): void
     {
         $page = ViewPluginList::page(self::catalog([

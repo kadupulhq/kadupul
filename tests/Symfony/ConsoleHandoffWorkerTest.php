@@ -142,6 +142,26 @@ PHP;
         self::assertStringContainsString('sess_user_id|i:7;', $session);
     }
 
+    public function testOptedInWorkerReportsARealmRevokedAfterBootstrapAsATypedDenial(): void
+    {
+        // include/auth.php admitted the page, but the worker's own realm is no
+        // longer held when the handoff rechecks it for the same session.
+        $script = 'bin/legacy-console-home.php';
+        $source = (string) file_get_contents($this->directory . '/' . $script);
+        $source = str_replace("    'json' => 0,", "    'json' => 0,\n    'realm_denial' => true,", $source, $count);
+        self::assertSame(1, $count);
+        file_put_contents($this->directory . '/' . $script, $source);
+        $command = $this->command();
+        $command['index_path'] = '/kadupul/index.php';
+        unset($command['page_path'], $command['sections']);
+
+        $run = $this->worker($script, $command, realms: []);
+
+        self::assertSame(0, $run['exit'], $run['stderr']);
+        self::assertSame('', $run['stderr']);
+        self::assertSame(['status' => 'ok', 'actor' => 7, 'outcome' => 'denied'], json_decode($run['stdout'], true, 8, JSON_THROW_ON_ERROR));
+    }
+
     public static function deniedBindings(): iterable
     {
         yield 'wrong actor' => [['sess_user_id' => 8,'sess_user_credential' => str_repeat('a', 64)],false];

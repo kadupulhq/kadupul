@@ -7,11 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
-
+// Nothing runs before bin/legacy-console-handoff.php, which answers a
+// non-CLI request with 404 before it reads input or loads Cacti.
 // The caller has admitted Plugin Management and checked the form's CSRF token
 // on a POST. The handoff rechecks realm 101 in this session; the runtime then
 // runs the plugin's own setup.php code in this process, as plugins.php did.

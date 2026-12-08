@@ -24,11 +24,6 @@ final readonly class PluginManagementGate
 
     public function __construct(private TranslatorInterface $translator) {}
 
-    public function refuse(int $status): Response
-    {
-        return new Response($this->translator->trans('Access denied.', [], 'plugins'), $status, self::HEADERS);
-    }
-
     public function message(string $key, int $status): Response
     {
         return new Response($this->translator->trans($key, [], 'plugins'), $status, self::HEADERS);
