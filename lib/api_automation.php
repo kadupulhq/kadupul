@@ -3981,7 +3981,7 @@ function automation_valid_snmp_device(&$device)
 function automation_get_dns_from_ip($ip, $dns, $timeout = 1000)
 {
     /* random transaction number (for routers etc to get the reply back) */
-    $data = dns_transaction_id();
+    $data = \Kadupul\Platform\Domain\Dns\DnsTransactionId::next();
 
     /* create request header */
     $data .= "\1\0\0\1\0\0\0\0\0\0";

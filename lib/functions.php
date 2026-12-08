@@ -6287,25 +6287,13 @@ function email_test()
 }
 
 /**
- * dns_transaction_id - the two-byte transaction id of a DNS query. A reply
- * carries it back, so it is drawn from the whole 16-bit range with a secure
- * random source rather than guessed from a short, predictable sequence.
- *
- * @return string the id as two bytes in network order
- */
-function dns_transaction_id(): string
-{
-    return pack('n', random_int(0, 0xFFFF));
-}
-
-/**
  * gethostbyaddr_wtimeout - This function provides a good method of performing
  * a rapid lookup of a DNS entry for a host so long as you don't have to look far.
  */
 function get_dns_from_ip($ip, $dns, $timeout = 1000)
 {
     /* random transaction number (for routers etc to get the reply back) */
-    $data = dns_transaction_id();
+    $data = \Kadupul\Platform\Domain\Dns\DnsTransactionId::next();
 
     /* create request header */
     $data .= "\1\0\0\1\0\0\0\0\0\0";
