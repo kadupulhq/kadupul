@@ -36,6 +36,8 @@ final class SettingsWorkerNativeTest extends TestCase
     private string $dsn = '';
     private string $credential = '';
     private ?string $localDsn = null;
+    /** The handed-off session of the previous worker, for cases that span requests. */
+    private ?string $session = null;
 
     protected function setUp(): void
     {
@@ -258,6 +260,24 @@ final class SettingsWorkerNativeTest extends TestCase
         self::assertStringNotContainsString('stored-smtp-secret', json_encode($answer, JSON_THROW_ON_ERROR));
     }
 
+    public function testAPermissionChangeIsAppliedInsteadOfEndingTheWorker(): void
+    {
+        self::assertSame('mail', $this->answer(['operation' => 'page', 'tab' => 'mail'])['page']['tab']);
+        // An administrator changes the account's permissions while it is signed in.
+        $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
+        self::assertSame('mail', $this->answer(['operation' => 'page', 'tab' => 'mail'], reuseSession: true)['page']['tab']);
+        $saved = $this->answer(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '1']], reuseSession: true);
+        self::assertSame('saved', $saved['result']['status']);
+        self::assertSame(['settingsplug_color' => '1'], $this->settings($this->schema, 'settingsplug_color'));
+
+        // A revocation in the same session is applied too, before any write.
+        $this->database?->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
+        $this->database?->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = 42');
+        $revoked = $this->worker(['operation' => 'save', 'tab' => 'settingsplug', 'fields' => ['settingsplug_color' => '2']], body: false, reuseSession: true);
+        self::assertSame([1, '{"status":"failed"}'], [$revoked->getExitCode(), $revoked->getOutput()]);
+        self::assertSame(['settingsplug_color' => '1'], $this->settings($this->schema, 'settingsplug_color'));
+    }
+
     public function testRefusedCommandsWriteNothing(): void
     {
         self::assertSame(
@@ -337,9 +357,9 @@ final class SettingsWorkerNativeTest extends TestCase
      * @param array<string, mixed> $command
      * @return array<string, mixed>
      */
-    private function answer(array $command, ?string $localDsn = null): array
+    private function answer(array $command, ?string $localDsn = null, bool $reuseSession = false): array
     {
-        $child = $this->worker($command, $localDsn);
+        $child = $this->worker($command, $localDsn, reuseSession: $reuseSession);
         self::assertSame(0, $child->getExitCode(), $child->getErrorOutput() . $child->getOutput());
         $answer = json_decode($child->getOutput(), true, 32, JSON_THROW_ON_ERROR);
         self::assertIsArray($answer);
@@ -351,8 +371,9 @@ final class SettingsWorkerNativeTest extends TestCase
     /**
      * @param array<string, mixed> $command
      * @param bool $body whether the run reaches lib/settings_worker.php
+     * @param bool $reuseSession whether to resume the previous worker's session instead of signing in again
      */
-    private function worker(array $command, ?string $localDsn = null, bool $body = true): Process
+    private function worker(array $command, ?string $localDsn = null, bool $body = true, bool $reuseSession = false): Process
     {
         $environment = [
             'KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 2),
@@ -360,10 +381,13 @@ final class SettingsWorkerNativeTest extends TestCase
             'KADUPUL_BROWSER_DENIAL_SESSION_BACKEND' => 'files',
             'KADUPUL_SETTINGS_LOCAL_DSN' => $localDsn ?? '',
         ];
-        $seed = new Process([PHP_BINARY, dirname(__DIR__) . '/Fixtures/browser-realm-denial-session.php'], null, $environment, json_encode([
-            'root' => $this->directory, 'actor' => self::ACTOR, 'credential' => $this->credential, 'database' => false], JSON_THROW_ON_ERROR));
-        $seed->mustRun();
-        $session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        if (!$reuseSession || $this->session === null) {
+            $seed = new Process([PHP_BINARY, dirname(__DIR__) . '/Fixtures/browser-realm-denial-session.php'], null, $environment, json_encode([
+                'root' => $this->directory, 'actor' => self::ACTOR, 'credential' => $this->credential, 'database' => false], JSON_THROW_ON_ERROR));
+            $seed->mustRun();
+            $this->session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        }
+        $session = $this->session;
         $packet = ['actor' => self::ACTOR, 'credential' => $this->credential, 'session_id' => $session, 'session_path' => $this->directory . '/sessions',
             'page_path' => '/fixture/settings.php', 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],
             'cookies' => ['BrowserRealmDenialFixture' => $session], 'query' => []] + $command + ['fields' => new \stdClass()];

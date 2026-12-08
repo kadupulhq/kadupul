@@ -13,6 +13,10 @@ declare(strict_types=1);
 // settings.php (realm 15) to include/auth.php, so $settings and $tabs hold every
 // config_settings plugin addition and labels use the session's language. Only
 // data crosses back: never HTML, and never a stored password or secret.
+// After an administrator changes this account's permissions, refresh the
+// native permission caches in place, as the console home worker does.
+// Otherwise is_realm_allowed() prints the legacy reload marker and exits.
+define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'settings.php',
     'path' => 'page_path',
