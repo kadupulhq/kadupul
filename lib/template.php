@@ -2308,6 +2308,109 @@ function create_graph_custom_data_compatible($suggested_vals, $previous_data_sou
     return $compatible;
 }
 
+/**
+ * Keep the per-graph values of the graph creation form that the form offers:
+ * fields whose template flag (`t_<field>`) is on, and graph item fields reached
+ * through one of the template's graph template inputs. The field names come
+ * from request variable names and are used as column names, so only a name
+ * with its own flag column, or a stored input column name, passes.
+ *
+ * @param int|string $graph_template_id The graph template the values are for.
+ * @param array      $sections          Values keyed by section, as built by graphs_new.php.
+ *
+ * @return array The values the form could have submitted.
+ */
+function create_save_graph_form_values($graph_template_id, $sections)
+{
+    if (!is_array($sections)) {
+        return array();
+    }
+
+    $allowed = array();
+    $offered = static function ($template, $field_name) {
+        return is_string($field_name) && is_array($template) && ($template['t_' . $field_name] ?? '') === 'on';
+    };
+
+    foreach ($sections as $section => $entries) {
+        if (!is_array($entries)) {
+            continue;
+        }
+
+        if ($section === 'custom_data') {
+            /* validated against each input field's own expression */
+            $allowed[$section] = $entries;
+        } elseif ($section === 'graph_template') {
+            $template = db_fetch_row_prepared(
+                'SELECT *
+				FROM graph_templates_graph
+				WHERE graph_template_id = ?
+				AND local_graph_id = 0',
+                array($graph_template_id)
+            );
+
+            foreach ($entries as $field_name => $value) {
+                if ($offered($template, $field_name)) {
+                    $allowed[$section][$field_name] = $value;
+                }
+            }
+        } elseif ($section === 'graph_template_item') {
+            foreach ($entries as $item_id => $fields) {
+                foreach ((is_array($fields) ? $fields : array()) as $field_name => $value) {
+                    // Match the form: it offers only stored inputs that name a known item column.
+                    $field_name = is_string($field_name) ? graph_template_input_column($field_name) : null;
+
+                    if ($field_name !== null && db_fetch_cell_prepared(
+                        'SELECT COUNT(*)
+						FROM graph_template_input AS gti
+						INNER JOIN graph_template_input_defs AS gtid
+						ON gtid.graph_template_input_id = gti.id
+						WHERE gti.graph_template_id = ?
+						AND gtid.graph_template_item_id = ?
+						AND gti.column_name = ?',
+                        array($graph_template_id, $item_id, $field_name)
+                    ) > 0) {
+                        $allowed[$section][$item_id][$field_name] = $value;
+                    }
+                }
+            }
+        } elseif ($section === 'data_template') {
+            foreach ($entries as $data_template_id => $fields) {
+                $template = db_fetch_row_prepared(
+                    'SELECT *
+					FROM data_template_data
+					WHERE data_template_id = ?
+					AND local_data_id = 0',
+                    array($data_template_id)
+                );
+
+                foreach ((is_array($fields) ? $fields : array()) as $field_name => $value) {
+                    if ($offered($template, $field_name)) {
+                        $allowed[$section][$data_template_id][$field_name] = $value;
+                    }
+                }
+            }
+        } elseif ($section === 'data_template_item') {
+            foreach ($entries as $data_template_rrd_id => $fields) {
+                $template = db_fetch_row_prepared(
+                    'SELECT *
+					FROM data_template_rrd
+					WHERE id = ?
+					AND local_data_id = 0',
+                    array($data_template_rrd_id)
+                );
+
+                foreach ((is_array($fields) ? $fields : array()) as $field_name => $value) {
+                    if ($offered($template, $field_name)) {
+                        $allowed[$section][$data_template_rrd_id][$field_name] = $value;
+                    }
+                }
+            }
+        }
+    }
+
+    return $allowed;
+}
+
 function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $values)
 {
     $host_id = auth_resource_id($host_id);
@@ -2341,6 +2444,21 @@ function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $value
 			WHERE id = ?',
             array($snmp_query_array['snmp_query_graph_id'])
         );
+    }
+
+    /* drop any value the creation form does not offer before it reaches a column name */
+    foreach (array('cg', 'sg') as $values_type) {
+        if (isset($values[$values_type]) && is_array($values[$values_type])) {
+            foreach ($values[$values_type] as $values_key => $values_entries) {
+                if ($values_type == 'cg') {
+                    $values['cg'][$values_key] = create_save_graph_form_values($values_key, $values_entries);
+                } elseif (is_array($values_entries)) {
+                    foreach ($values_entries as $values_template_id => $values_sections) {
+                        $values['sg'][$values_key][$values_template_id] = create_save_graph_form_values($values_template_id, $values_sections);
+                    }
+                }
+            }
+        }
     }
 
     if ($form_type == 'cg') {

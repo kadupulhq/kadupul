@@ -88,6 +88,11 @@ function spike_controller_fixture_run(): never
     if (!is_string($htmlSource)) throw new RuntimeException('Cannot read native HTML escaping source.');
     eval(test_php_function_source($htmlSource, 'html_escape_charset'));
     eval(test_php_function_source($htmlSource, 'html_escape'));
+    $functionsSource = file_get_contents($root . '/lib/functions.php');
+    if (!is_string($functionsSource)) throw new RuntimeException('Cannot read native redaction source.');
+    foreach (['cacti_is_sensitive_key', 'cacti_redact_value', 'cacti_redact_sensitive'] as $function) {
+        if (!function_exists($function)) eval(test_php_function_source($functionsSource, $function));
+    }
     $GLOBALS['spikeValidationDiagnostics'] = [];
     $GLOBALS['spikeValidationFooter'] = 0;
     require $root . '/include/global_constants.php';
