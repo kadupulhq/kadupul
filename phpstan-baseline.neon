@@ -3571,6 +3571,12 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
 
 		-
+			message: '#^Function raise_message not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
+
+		-
 			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
 			identifier: equal.notAllowed
 			count: 2
@@ -3637,6 +3643,12 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 
 		-
+			message: '#^Function __ not found\.$#'
+			identifier: function.notFound
+			count: 5
+			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+
+		-
 			message: '#^Function __esc not found\.$#'
 			identifier: function.notFound
 			count: 2
@@ -3681,7 +3693,7 @@ parameters:
 		-
 			message: '#^Parameter mixed of print cannot be converted to string\.$#'
 			identifier: print.nonString
-			count: 11
+			count: 16
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 
 		-
