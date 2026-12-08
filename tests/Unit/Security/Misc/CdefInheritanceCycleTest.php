@@ -64,10 +64,13 @@ function db_fetch_assoc($sql)
 
     preg_match('/IN\(([^)]*)\)/', $sql, $match);
     $rows = array();
-    foreach (array_map('intval', explode(',', str_replace("'", '', $match[1]))) as $cdef_id) {
+    $ids  = array_map('intval', explode(',', str_replace("'", '', $match[1])));
+    sort($ids);
+    /* ORDER BY parent_id, sequence */
+    foreach ($ids as $cdef_id) {
         foreach (cic_items()[$cdef_id] ?? array() as $item) {
             if ($item[0] == 5) {
-                $rows[] = array('cdef_id' => (string) $item[1]);
+                $rows[] = array('parent_id' => (string) $cdef_id, 'inherited_id' => (string) $item[1]);
             }
         }
     }
@@ -80,13 +83,24 @@ function db_fetch_row_prepared($sql, $params = array())
     return array();
 }
 
+/* as lib/database.php: a flat list of values, null for none, and an array element is not a value db_qstr() can quote */
 function array_to_sql_or($array, $sql_column)
 {
-    return '(' . $sql_column . ' IN(' . implode(',', array_map(fn($value) => "'" . $value . "'", $array)) . '))';
+    if (end($array) === null) {
+        array_pop($array);
+    }
+
+    if (cacti_sizeof($array)) {
+        return '(' . $sql_column . ' IN(' . implode(',', array_map(__NAMESPACE__ . '\\db_qstr', $array)) . '))';
+    }
 }
 
 function db_qstr($value)
 {
+    if (!is_scalar($value) && $value !== null) {
+        throw new \TypeError('db_qstr() quotes one value, not ' . gettype($value));
+    }
+
     return "'" . $value . "'";
 }
 
@@ -139,8 +153,27 @@ test('exporting a graph template stops at a CDEF cycle and lists each CDEF once'
 
     $deps = resolve_dependencies('graph_template', 9, array());
 
-    expect(array_keys($deps['cdef']))->toEqualCanonicalizing(array(1, 2, 3))
+    /* each CDEF after the one it includes; the cycle is cut where it closes */
+    expect(array_keys($deps['cdef']))->toBe(array(3, 2, 1))
         ->and($deps['graph_template'])->toBe(array(9 => 9));
+});
+
+test('exporting lists a CDEF after every CDEF it includes', function (array $items, array $expected) {
+    $GLOBALS['cic_items'] = $items;
+
+    expect(array_keys(resolve_dependencies('graph_template', 9, array())['cdef']))->toBe($expected);
+})->with(array(
+    /* root 1 includes 3 and then 2, and 3 includes 2: 2 must come before 3 */
+    'shared include listed after its user' => array(array(1 => array(array(5, '3'), array(5, '2')), 3 => array(array(5, '2')), 2 => array(array(4, 'X'))), array(2, 3, 1)),
+    'chain' => array(array(1 => array(array(5, '2')), 2 => array(array(5, '3')), 3 => array(array(5, '4')), 4 => array(array(4, 'X'))), array(4, 3, 2, 1)),
+    'diamond' => array(array(1 => array(array(5, '2'), array(5, '3')), 2 => array(array(5, '4')), 3 => array(array(5, '4')), 4 => array(array(4, 'X'))), array(4, 2, 3, 1)),
+    'no includes' => array(array(1 => array(array(4, 'X'))), array(1)),
+));
+
+test('the inherited CDEF search quotes flat ids like the shipped array_to_sql_or', function () {
+    expect(fn() => array_to_sql_or(array(array('cdef_id' => 2)), 'cdef_id'))->toThrow(\TypeError::class)
+        ->and(array_to_sql_or(array(2, 3), 'cdef_id'))->toBe("(cdef_id IN('2','3'))")
+        ->and(array_to_sql_or(array(), 'cdef_id'))->toBeNull();
 });
 
 test('a VDEF cycle renders once around the cycle and is logged', function () {
@@ -184,10 +217,12 @@ function db_fetch_assoc($sql) {
     }
     preg_match('/IN\(([^)]*)\)/', $sql, $match);
     $rows = array();
-    foreach (array_map('intval', explode(',', str_replace("'", '', $match[1]))) as $cdef_id) {
+    $ids = array_map('intval', explode(',', str_replace("'", '', $match[1])));
+    sort($ids);
+    foreach ($ids as $cdef_id) {
         foreach ($GLOBALS['cic_items'][$cdef_id] ?? array() as $item) {
             if ($item[0] == 5) {
-                $rows[] = array('cdef_id' => (string) $item[1]);
+                $rows[] = array('parent_id' => (string) $cdef_id, 'inherited_id' => (string) $item[1]);
             }
         }
     }
@@ -198,8 +233,19 @@ function db_fetch_row_prepared($sql, $params = array()) {
     $item = $GLOBALS['cic_items'][intdiv($id, 100)][$id % 100] ?? null;
     return $item === null ? array() : array('type' => $item[0], 'value' => $item[1]);
 }
+function db_qstr($value) {
+    if (!is_scalar($value) && $value !== null) {
+        throw new TypeError('db_qstr() quotes one value, not ' . gettype($value));
+    }
+    return "'" . $value . "'";
+}
 function array_to_sql_or($array, $sql_column) {
-    return '(' . $sql_column . ' IN(' . implode(',', array_map(fn($value) => "'" . $value . "'", $array)) . '))';
+    if (end($array) === null) {
+        array_pop($array);
+    }
+    if (cacti_sizeof($array)) {
+        return '(' . $sql_column . ' IN(' . implode(',', array_map('db_qstr', $array)) . '))';
+    }
 }
 function array_rekey($array, $key, $key_value) {
     return array_column($array, $key_value, $key);
@@ -241,6 +287,12 @@ test('the shipped resolvers stop at a CDEF or VDEF cycle', function () {
 
     expect($result['cdef'])->toBe('CURRENT_DATA_SOURCE,')
         ->and($result['vdef'])->toBe('CURRENT_DATA_SOURCE, ')
-        ->and($result['deps'])->toEqualCanonicalizing(array(1, 2, 3))
+        ->and($result['deps'])->toBe(array(3, 2, 1))
         ->and($result['log'])->toHaveCount(2);
+});
+
+test('the shipped export lists a CDEF after every CDEF it includes', function () {
+    $result = cic_native(array(1 => array(array(5, '3'), array(5, '2')), 3 => array(array(5, '2')), 2 => array(array(4, 'X'))));
+
+    expect($result['deps'])->toBe(array(2, 3, 1));
 });
