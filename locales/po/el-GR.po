@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -109,7 +109,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση των συγκεν
 msgid "Align"
 msgstr "Στοίχιση"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Όλα τα Είδη"
 
@@ -136,12 +136,12 @@ msgstr "Συνεργάστηκε με το Σύνολο"
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
@@ -204,21 +204,20 @@ msgstr "Μετατροπή σε γράφημα LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -242,12 +241,12 @@ msgstr "Αποσυνδεδεμένος Γράφος (ες)"
 msgid "Disassociate with Aggregate"
 msgstr "Διαχωρίστε το με το Σύνολο"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
 
@@ -310,11 +309,10 @@ msgstr "Μετεγκατάσταση συνόλων για να χρησιμοπ
 msgid "New Aggregate"
 msgstr "Νέα συνάθροιση"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Όχι"
 
@@ -362,7 +360,7 @@ msgstr "Τοποθετήστε σε ένα δέντρο ( %s)"
 msgid "Please press 'Return' to continue."
 msgstr "Πατήστε \"Επιστροφή\" για να συνεχίσετε."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Αντικατάσταση μοτίβου"
 
@@ -390,14 +388,13 @@ msgstr "Όνομα αναφοράς"
 msgid "Return"
 msgstr "Επιστροφή"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -457,8 +454,7 @@ msgstr "Προς το παρόν δεν έχουν καθοριστεί Συγκ
 msgid "Timespan"
 msgstr "Χρόνος"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Σύνολο"
 
@@ -470,11 +466,11 @@ msgstr "Απενεργοποίηση λειτουργίας εντοπισμού
 msgid "Turn On Graph Debug Mode"
 msgstr "Ενεργοποίηση λειτουργίας εντοπισμού σφαλμάτων γραφήματος"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Ναι"
 
@@ -482,7 +478,7 @@ msgstr "Ναι"
 msgid "You currently have no reports defined."
 msgstr "Αυτήν τη στιγμή δεν έχετε ορίσει αναφορές."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Μπορείτε να χρησιμοποιήσετε αυτές τις τιμές αντικατάστασης για το Πρόθεμα στο Συνολικό γράφημα"
 
@@ -490,66 +486,6 @@ msgstr "Μπορείτε να χρησιμοποιήσετε αυτές τις �
 #, php-format
 msgid "[edit: %s]"
 msgstr "[επεξεργασία: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Αθροιστικό πρότυπο [επεξεργασία: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Συνολικό πρότυπο [νέο]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Το συγκεντρωτικό πρότυπο δεν βρέθηκε."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Συγκεντρωτικά πρότυπα"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Τα συγκεντρωτικά πρότυπα που χρησιμοποιούνται δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από ένα Σύνολο."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Δυνατότητα διαγραφής"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Πρότυπο γραφήματος"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Χρήση γραφημάτων"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Έχει γραφήματα"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Δεν βρέθηκαν σύνολα προτύπων"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Τίτλος πρότυπου"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Πρότυπα"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1847,6 +1783,10 @@ msgstr "Όνομα ερωτήματος δεδομένων"
 msgid "Data Template - %s"
 msgstr "Πρότυπο δεδομένων - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Δυνατότητα διαγραφής"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Διαγράψτε το σχετικό γράφημα"
@@ -1889,6 +1829,10 @@ msgstr "Όνομα γραφήματος: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Όνομα προτύπου γραφήματος"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Χρήση γραφημάτων"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2654,6 +2598,10 @@ msgid "Graph Width"
 msgstr "Πλάτος γραφήματος"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Έχει γραφήματα"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Μορφότυπος εικόνας (Image format)"
 
@@ -3046,6 +2994,11 @@ msgstr "Διαχείριση γραφημάτων [ Χωρίς βάση συσκ
 #: graphs.php
 msgid "Graph Source"
 msgstr "Γράφημα, Πηγή δεδομένων"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Πρότυπο γραφήματος"
 
 #: graphs.php
 #, php-format
@@ -3583,6 +3536,10 @@ msgstr "Μετά την ώθηση"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Άθροισμα"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Συγκεντρωτικά πρότυπα"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5132,6 +5089,11 @@ msgstr "Σχετικά με τηλεπικοινωνίες"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Πρόγραμμα επεξεργασίας προτύπων"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Πρότυπα"
 
 #: include/global_arrays.php
 msgid "Text"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -108,7 +108,7 @@ msgstr "Nepavyko išsaugoti agregato elementų. Kiti grafiko nustatymai jau gal�
 msgid "Align"
 msgstr "Lygiuoti"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Visi elementai"
 
@@ -135,12 +135,12 @@ msgstr "Susieti su agregatu"
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
@@ -203,21 +203,20 @@ msgstr "Konvertuoti į įprastus grafikus"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Sukurti naują agregatą iš agregatų"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Numatytasis"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ištrinti"
 
@@ -241,12 +240,12 @@ msgstr "Atsieti grafikus"
 msgid "Disassociate with Aggregate"
 msgstr "Atsieti nuo agregato"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -309,11 +308,10 @@ msgstr "Perkelti agregatą naudoti šabloną"
 msgid "New Aggregate"
 msgstr "Naujas agregatas"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -361,7 +359,7 @@ msgstr "Įdėti į medį (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Paspauskite „Grįžti“, kad tęstumėte."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Priešdėlio pakeitimo reikšmės"
 
@@ -389,14 +387,13 @@ msgstr "Ataskaitos pavadinimas"
 msgid "Return"
 msgstr "Grįžti"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ieškoti"
 
@@ -456,8 +453,7 @@ msgstr "Šiuo metu nėra apibrėžtų agregato šablonų pasirinktiems senesnio 
 msgid "Timespan"
 msgstr "Laikotarpis"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Iš viso"
 
@@ -469,11 +465,11 @@ msgstr "Išjungti grafiko derinimo režimą"
 msgid "Turn On Graph Debug Mode"
 msgstr "Įjungti grafiko derinimo režimą"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Taip"
 
@@ -481,7 +477,7 @@ msgstr "Taip"
 msgid "You currently have no reports defined."
 msgstr "Šiuo metu neturite apibrėžtų ataskaitų."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Agregato grafiko priešdėlyje galite naudoti šias pakeitimo reikšmes"
 
@@ -489,66 +485,6 @@ msgstr "Agregato grafiko priešdėlyje galite naudoti šias pakeitimo reikšmes"
 #, php-format
 msgid "[edit: %s]"
 msgstr "[redaguoti: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Agregato šablonas [redaguoti: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Agregato šablonas [naujas]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Agregato šablonas nerastas."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Agregato šablonai"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Naudojamų agregato šablonų ištrinti negalima.  Naudojamas reiškia, kad į jį nurodo agregatas."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Ištrinamas"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafiko šablonas"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Naudoja grafikai"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Turi grafikų"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Agregato šablonų nerasta"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Šablono pavadinimas"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Šablonai"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1852,6 +1788,10 @@ msgstr "Duomenų užklausos pavadinimas"
 msgid "Data Template - %s"
 msgstr "Duomenų šablonas – %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Ištrinamas"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Ištrinti susietą grafiką"
@@ -1896,6 +1836,10 @@ msgstr "Grafiko pavadinimas: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Grafiko šablono pavadinimas"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Naudoja grafikai"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2674,6 +2618,10 @@ msgid "Graph Width"
 msgstr "Grafiko plotis"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Turi grafikų"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Vaizdo formatas"
 
@@ -3066,6 +3014,11 @@ msgstr "Grafikų valdymas [ Nepriklausantys įrenginiui ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Grafiko šaltinis"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Grafiko šablonas"
 
 #: graphs.php
 #, php-format
@@ -3603,6 +3556,10 @@ msgstr "Po Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregatas"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Agregato šablonai"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5152,6 +5109,11 @@ msgstr "Susiję su telekomunikacijomis"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Šablonų redaktorius"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Šablonai"
 
 #: include/global_arrays.php
 msgid "Text"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul French (Morocco) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: French (Morocco)\n"
@@ -108,7 +108,7 @@ msgstr "Les éléments agrégés n'ont pas pu être enregistrés. D'autres param
 msgid "Align"
 msgstr "Aligner"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Tous les éléments"
 
@@ -135,12 +135,12 @@ msgstr "Associer à l'agrégat"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Effacer"
 
@@ -203,21 +203,20 @@ msgstr "Convertir en graphique(s) normal/normaux"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Créer un nouvel agrégat à partir d'agrégats"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Par défaut"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -241,12 +240,12 @@ msgstr "Dissocier un ou des graphique(s)"
 msgid "Disassociate with Aggregate"
 msgstr "Dissocier de l'agrégat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Valider"
 
@@ -309,11 +308,10 @@ msgstr "Migrer l'agrégat pour utiliser un modèle"
 msgid "New Aggregate"
 msgstr "Nouvel agrégat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Non"
 
@@ -361,7 +359,7 @@ msgstr "Placer dans une arborescence (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Veuillez appuyer sur « Retour » pour continuer."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Valeurs de remplacement du préfixe"
 
@@ -389,14 +387,13 @@ msgstr "Nom du rapport"
 msgid "Return"
 msgstr "Retour"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Rechercher"
 
@@ -456,8 +453,7 @@ msgstr "Il n'existe actuellement aucun modèle d'agrégat défini pour les agré
 msgid "Timespan"
 msgstr "Période"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Total"
 
@@ -469,11 +465,11 @@ msgstr "Désactiver le mode de débogage des graphiques"
 msgid "Turn On Graph Debug Mode"
 msgstr "Activer le mode de débogage des graphiques"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Oui"
 
@@ -481,7 +477,7 @@ msgstr "Oui"
 msgid "You currently have no reports defined."
 msgstr "Vous n'avez actuellement aucun rapport défini."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Vous pouvez utiliser ces valeurs de remplacement pour le préfixe dans le graphique agrégé"
 
@@ -489,66 +485,6 @@ msgstr "Vous pouvez utiliser ces valeurs de remplacement pour le préfixe dans l
 #, php-format
 msgid "[edit: %s]"
 msgstr "[modifier : %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Modèle agrégé [modifier : %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Modèle agrégé [nouveau]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Modèle agrégé introuvable."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Modèles agrégés"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Les modèles agrégés en cours d'utilisation ne peuvent pas être supprimés. Un modèle est considéré comme utilisé lorsqu'il est référencé par un graphique agrégé."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Supprimable"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Modèle de graphique"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Graphiques utilisant ce modèle"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "A des graphiques"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Aucun modèle agrégé trouvé"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Titre du modèle"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Modèles"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr "Ce formulaire de modèle d'agrégat a expiré. Ouvrez à nouveau les modèles d'agrégat et utilisez Supprimer la sélection."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "Nom de la requête de données"
 msgid "Data Template - %s"
 msgstr "Modèle de données - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Supprimable"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Supprimer le graphique associé"
@@ -1888,6 +1828,10 @@ msgstr "Nom du graphique : %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nom du modèle de graphique"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Graphiques utilisant ce modèle"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "Largeur du graphique"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "A des graphiques"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Format d'image"
 
@@ -3045,6 +2993,11 @@ msgstr "Gestion des graphiques [ Non basé sur des équipements ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Source du graphique"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Modèle de graphique"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "Après Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agrégation"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Modèles agrégés"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "Lié aux télécoms"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Éditeur de modèles"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Modèles"
 
 #: include/global_arrays.php
 msgid "Text"

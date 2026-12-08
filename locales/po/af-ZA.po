@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Afrikaans Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Afrikaans\n"
@@ -108,7 +108,7 @@ msgstr "Aggregaatitems kon nie gestoor word nie. Ander grafiekinstellings is dal
 msgid "Align"
 msgstr "Belyn"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Alle items"
 
@@ -135,12 +135,12 @@ msgstr "Assosieer met aggregaat"
 msgid "Cancel"
 msgstr "Kanselleer"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Maak skoon"
 
@@ -203,21 +203,20 @@ msgstr "Skakel om na normale grafiek(e)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Skep nuwe aggregaat vanaf aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Verstek"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Skrap"
 
@@ -241,12 +240,12 @@ msgstr "Ontkoppel grafiek(e)"
 msgid "Disassociate with Aggregate"
 msgstr "Ontkoppel van aggregaat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Gaan"
 
@@ -309,11 +308,10 @@ msgstr "Migreer saamgestelde grafiek om 'n sjabloon te gebruik"
 msgid "New Aggregate"
 msgstr "Nuwe saamgestelde"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nee"
 
@@ -361,7 +359,7 @@ msgstr "Plaas op 'n boom (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Druk asseblief 'Keer terug' om voort te gaan."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Voorvoegsel-vervangingswaardes"
 
@@ -389,14 +387,13 @@ msgstr "Verslagnaam"
 msgid "Return"
 msgstr "Keer terug"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Soek"
 
@@ -456,8 +453,7 @@ msgstr "Daar is tans geen Aggregaatsjablone vir die gekose Verouderde Aggregate 
 msgid "Timespan"
 msgstr "Tydspan"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Totaal"
 
@@ -469,11 +465,11 @@ msgstr "Skakel grafiek-ontfoutmodus af"
 msgid "Turn On Graph Debug Mode"
 msgstr "Skakel grafiek-ontfoutmodus aan"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Ja"
 
@@ -481,7 +477,7 @@ msgstr "Ja"
 msgid "You currently have no reports defined."
 msgstr "Jy het tans geen verslae gedefinieer nie."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Jy mag hierdie vervangingswaardes vir die Voorvoegsel in die Aggregaatgrafiek gebruik"
 
@@ -489,66 +485,6 @@ msgstr "Jy mag hierdie vervangingswaardes vir die Voorvoegsel in die Aggregaatgr
 #, php-format
 msgid "[edit: %s]"
 msgstr "[wysig: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Aggregaatsjabloon [wysig: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Aggregaatsjabloon [nuut]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Aggregaatsjabloon nie gevind nie."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Aggregaatsjablone"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Aggregaatsjablone wat in gebruik is, kan nie geskrap word nie. In gebruik word gedefinieer as verwys deur 'n aggregaat."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Skrapbaar"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafieksjabloon"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafieke wat gebruik"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Het grafieke"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Geen saamgestelde sjablone gevind nie"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Sjabloontitel"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Sjablone"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "Datanavraagnaam"
 msgid "Data Template - %s"
 msgstr "Datasjabloon - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Skrapbaar"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Skrap geassosieerde grafiek"
@@ -1888,6 +1828,10 @@ msgstr "Grafieknaam: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Grafieksjabloonnaam"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Grafieke wat gebruik"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "Grafiekbreedte"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Het grafieke"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Beeldformaat"
 
@@ -3045,6 +2993,11 @@ msgstr "Grafiekbestuur [ Nie-toestelgebaseerd ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Grafiekbron"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Grafieksjabloon"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "Na Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Aggregaat"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Aggregaatsjablone"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "Telko-verwant"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Sjabloonredigeerder"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Sjablone"
 
 #: include/global_arrays.php
 msgid "Text"

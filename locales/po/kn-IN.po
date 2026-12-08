@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Kannada Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Kannada\n"
@@ -108,7 +108,7 @@ msgstr "ಸಮುಚ್ಚಯ ಐಟಂಗಳನ್ನು ಉಳಿಸಲು ಸ
 msgid "Align"
 msgstr "ಜೋಡಣೆ"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "ಎಲ್ಲಾ ಐಟಂಗಳು"
 
@@ -135,12 +135,12 @@ msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜಿಸಿ"
 msgid "Cancel"
 msgstr "ರದ್ದುಮಾಡಿ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ತೆರವುಗೊಳಿಸಿ"
 
@@ -203,21 +203,20 @@ msgstr "ಸಾಮಾನ್ಯ ಗ್ರಾಫ್(ಗಳಿಗೆ) ಪರಿವ�
 msgid "Create New Aggregate from Aggregates"
 msgstr "ಸಮುಚ್ಚಯಗಳಿಂದ ಹೊಸ ಸಮುಚ್ಚಯವನ್ನು ರಚಿಸಿ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ಡೀಫಾಲ್ಟ್"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "ಅಳಿಸಿ"
 
@@ -241,12 +240,12 @@ msgstr "ಗ್ರಾಫ್(ಗಳ) ಸಂಯೋಜನೆ ತೆಗೆದುಹ�
 msgid "Disassociate with Aggregate"
 msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜನೆ ತೆಗೆದುಹಾಕಿ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "ಹೋಗು"
 
@@ -309,11 +308,10 @@ msgstr "ಟೆಂಪ್ಲೇಟ್ ಬಳಸಲು ಸಮುಚ್ಚಯವನ�
 msgid "New Aggregate"
 msgstr "ಹೊಸ ಸಮುಚ್ಚಯ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "ಇಲ್ಲ"
 
@@ -361,7 +359,7 @@ msgstr "ಟ್ರೀಯಲ್ಲಿ ಇರಿಸಿ (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು 'ಹಿಂತಿರುಗಿ' ಒತ್ತಿ."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "ಪೂರ್ವಪ್ರತ್ಯಯ ಬದಲಿ ಮೌಲ್ಯಗಳು"
 
@@ -389,14 +387,13 @@ msgstr "ವರದಿಯ ಹೆಸರು"
 msgid "Return"
 msgstr "ಹಿಂತಿರುಗಿ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ಹುಡುಕಿ"
 
@@ -456,8 +453,7 @@ msgstr "ಆಯ್ಕೆಮಾಡಿದ ಹಳೆಯ ಸಮುಚ್ಚಯಗಳ�
 msgid "Timespan"
 msgstr "ಕಾಲಾವಧಿ"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "ಒಟ್ಟು"
 
@@ -469,11 +465,11 @@ msgstr "ಗ್ರಾಫ್ ಡೀಬಗ್ ಮೋಡ್ ಆಫ್ ಮಾಡಿ"
 msgid "Turn On Graph Debug Mode"
 msgstr "ಗ್ರಾಫ್ ಡೀಬಗ್ ಮೋಡ್ ಆನ್ ಮಾಡಿ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "ಹೌದು"
 
@@ -481,7 +477,7 @@ msgstr "ಹೌದು"
 msgid "You currently have no reports defined."
 msgstr "ನೀವು ಪ್ರಸ್ತುತ ಯಾವುದೇ ವರದಿಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿಲ್ಲ."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "ಸಮುಚ್ಚಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಪೂರ್ವಪ್ರತ್ಯಯಕ್ಕಾಗಿ ನೀವು ಈ ಬದಲಿ ಮೌಲ್ಯಗಳನ್ನು ಬಳಸಬಹುದು"
 
@@ -489,66 +485,6 @@ msgstr "ಸಮುಚ್ಚಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಪೂರ್�
 #, php-format
 msgid "[edit: %s]"
 msgstr "[ಸಂಪಾದಿಸಿ: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್ [ಸಂಪಾದಿಸಿ: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್ [ಹೊಸದು]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್ ಕಂಡುಬಂದಿಲ್ಲ."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "ಬಳಕೆಯಲ್ಲಿರುವ ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.  ಸಮುಚ್ಚಯದಿಂದ ಉಲ್ಲೇಖಿಸಲ್ಪಟ್ಟಿರುವುದನ್ನು ಬಳಕೆಯಲ್ಲಿದೆ ಎಂದು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿದೆ."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "ಅಳಿಸಬಹುದಾದ"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "ಬಳಸುತ್ತಿರುವ ಗ್ರಾಫ್‌ಗಳು"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "ಗ್ರಾಫ್‌ಗಳಿವೆ"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "ಯಾವುದೇ ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "ಟೆಂಪ್ಲೇಟ್ ಶೀರ್ಷಿಕೆ"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "ಡೇಟಾ ಕ್ವೆರಿ ಹೆಸರು"
 msgid "Data Template - %s"
 msgstr "ಡೇಟಾ ಟೆಂಪ್ಲೇಟ್ - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "ಅಳಿಸಬಹುದಾದ"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "ಸಂಯೋಜಿತ ಗ್ರಾಫ್ ಅಳಿಸಿ"
@@ -1888,6 +1828,10 @@ msgstr "ಗ್ರಾಫ್ ಹೆಸರು: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್ ಹೆಸರು"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "ಬಳಸುತ್ತಿರುವ ಗ್ರಾಫ್‌ಗಳು"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "ಗ್ರಾಫ್ ಅಗಲ"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "ಗ್ರಾಫ್‌ಗಳಿವೆ"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "ಚಿತ್ರ ಸ್ವರೂಪ"
 
@@ -3045,6 +2993,11 @@ msgstr "ಗ್ರಾಫ್ ನಿರ್ವಹಣೆ [ ಸಾಧನ ಆಧಾರ�
 #: graphs.php
 msgid "Graph Source"
 msgstr "ಗ್ರಾಫ್ ಮೂಲ"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "ಬೂಸ್ಟ್ ನಂತರ"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "ಸಮುಚ್ಚಯ"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "ಸಮುಚ್ಚಯ ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "ಟೆಲ್ಕೊ ಸಂಬಂಧಿತ"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "ಟೆಂಪ್ಲೇಟ್ ಸಂಪಾದಕ"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
 
 #: include/global_arrays.php
 msgid "Text"

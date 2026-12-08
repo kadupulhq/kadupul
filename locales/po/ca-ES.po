@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Catalan Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Catalan\n"
@@ -108,7 +108,7 @@ msgstr "No s'han pogut desar els elements de l'agregat. És possible que ja s'ha
 msgid "Align"
 msgstr "Alinea"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Tots els elements"
 
@@ -135,12 +135,12 @@ msgstr "Associa amb l'agregat"
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Neteja"
 
@@ -203,21 +203,20 @@ msgstr "Converteix en gràfics normals"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Crea un agregat nou a partir d'agregats"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Per defecte"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Suprimeix"
 
@@ -241,12 +240,12 @@ msgstr "Dissocia els gràfics"
 msgid "Disassociate with Aggregate"
 msgstr "Dissocia de l'agregat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Vés"
 
@@ -309,11 +308,10 @@ msgstr "Migra l'agregat per utilitzar una plantilla"
 msgid "New Aggregate"
 msgstr "Agregat nou"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "No"
 
@@ -361,7 +359,7 @@ msgstr "Col·loca en un arbre (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Premeu «Torna» per continuar."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Valors de substitució del prefix"
 
@@ -389,14 +387,13 @@ msgstr "Nom de l'informe"
 msgid "Return"
 msgstr "Torna"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cerca"
 
@@ -456,8 +453,7 @@ msgstr "Actualment no hi ha cap plantilla d'agregat definida per als agregats he
 msgid "Timespan"
 msgstr "Interval de temps"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Total"
 
@@ -469,11 +465,11 @@ msgstr "Desactiva el mode de depuració de gràfics"
 msgid "Turn On Graph Debug Mode"
 msgstr "Activa el mode de depuració de gràfics"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Sí"
 
@@ -481,7 +477,7 @@ msgstr "Sí"
 msgid "You currently have no reports defined."
 msgstr "Actualment no teniu cap informe definit."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Podeu utilitzar aquests valors de substitució per al prefix al gràfic agregat"
 
@@ -489,66 +485,6 @@ msgstr "Podeu utilitzar aquests valors de substitució per al prefix al gràfic 
 #, php-format
 msgid "[edit: %s]"
 msgstr "[edita: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Plantilla d'agregat [edita: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Plantilla d'agregat [nova]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "No s'ha trobat la plantilla d'agregat."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Plantilles d'agregat"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Les plantilles d'agregat en ús no es poden suprimir.  En ús vol dir que hi fa referència un agregat."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Es pot suprimir"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Plantilla de gràfic"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Gràfics que l'utilitzen"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Té gràfics"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "No s'ha trobat cap plantilla d'agregat"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Títol de la plantilla"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Plantilles"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "Nom de la consulta de dades"
 msgid "Data Template - %s"
 msgstr "Plantilla de dades - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Es pot suprimir"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Suprimeix el gràfic associat"
@@ -1888,6 +1828,10 @@ msgstr "Nom del gràfic: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Nom de la plantilla de gràfic"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Gràfics que l'utilitzen"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "Amplada del gràfic"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Té gràfics"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Format d'imatge"
 
@@ -3045,6 +2993,11 @@ msgstr "Gestió de gràfics [ No basats en dispositius ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Origen del gràfic"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Plantilla de gràfic"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "Després de Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregat"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Plantilles d'agregat"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "Relacionat amb telecomunicacions"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Editor de plantilles"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Plantilles"
 
 #: include/global_arrays.php
 msgid "Text"

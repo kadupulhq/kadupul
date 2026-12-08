@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Finnish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Finnish\n"
@@ -108,7 +108,7 @@ msgstr "Koontikohteita ei voitu tallentaa. Muut kaavion asetukset on ehkä jo ta
 msgid "Align"
 msgstr "Tasaus"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Kaikki kohteet"
 
@@ -135,12 +135,12 @@ msgstr "Liitä koontiin"
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
@@ -203,21 +203,20 @@ msgstr "Muunna tavallisiksi kaavioiksi"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Luo uusi koonti koonneista"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Oletus"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Poista"
 
@@ -241,12 +240,12 @@ msgstr "Irrota kaaviot"
 msgid "Disassociate with Aggregate"
 msgstr "Irrota koonnista"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Siirry"
 
@@ -309,11 +308,10 @@ msgstr "Siirrä koonti käyttämään mallia"
 msgid "New Aggregate"
 msgstr "Uusi koonti"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ei"
 
@@ -361,7 +359,7 @@ msgstr "Aseta puuhun (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Jatka painamalla 'Takaisin'."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Etuliitteen korvausarvot"
 
@@ -389,14 +387,13 @@ msgstr "Raportin nimi"
 msgid "Return"
 msgstr "Takaisin"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Haku"
 
@@ -456,8 +453,7 @@ msgstr "Valituille vanhoille koonneille ei ole tällä hetkellä määritetty ko
 msgid "Timespan"
 msgstr "Aikaväli"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Yhteensä"
 
@@ -469,11 +465,11 @@ msgstr "Poista kaavion virheenkorjaustila käytöstä"
 msgid "Turn On Graph Debug Mode"
 msgstr "Ota kaavion virheenkorjaustila käyttöön"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -481,7 +477,7 @@ msgstr "Kyllä"
 msgid "You currently have no reports defined."
 msgstr "Raportteja ei ole vielä määritetty."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Voit käyttää näitä korvausarvoja koontikaavion etuliitteessä"
 
@@ -489,66 +485,6 @@ msgstr "Voit käyttää näitä korvausarvoja koontikaavion etuliitteessä"
 #, php-format
 msgid "[edit: %s]"
 msgstr "[muokkaa: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Koontimalli [muokkaa: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Koontimalli [uusi]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Koontimallia ei löytynyt."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Koontimallit"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Käytössä olevia koontimalleja ei voi poistaa.  Käytössä tarkoittaa, että koonti viittaa malliin."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Poistettavissa"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Kaaviomalli"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Käyttävät kaaviot"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Sisältää kaavioita"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Koontimalleja ei löytynyt"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Mallin otsikko"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Mallit"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "Tietokyselyn nimi"
 msgid "Data Template - %s"
 msgstr "Tietomalli - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Poistettavissa"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Poista liitetty kaavio"
@@ -1888,6 +1828,10 @@ msgstr "Kaavion nimi: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Kaaviomallin nimi"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Käyttävät kaaviot"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "Kaavion leveys"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Sisältää kaavioita"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Kuvamuoto"
 
@@ -3045,6 +2993,11 @@ msgstr "Kaavioiden hallinta [ Ei laitepohjaiset ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Kaavion lähde"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Kaaviomalli"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "Boostin jälkeen"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Koonti"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Koontimallit"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "Teleoperaattoreihin liittyvät"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Mallieditori"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Mallit"
 
 #: include/global_arrays.php
 msgid "Text"

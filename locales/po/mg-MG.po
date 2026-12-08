@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malagasy Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 00:35-0800\n"
+"POT-Creation-Date: 2026-12-08 01:08-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malagasy\n"
@@ -108,7 +108,7 @@ msgstr "Tsy voatahiry ireo singa mitambatra. Mety efa voatahiry ny fikirana kisa
 msgid "Align"
 msgstr "Fampifanitsiana"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Singa Rehetra"
 
@@ -135,12 +135,12 @@ msgstr "Ampifandraiso amin'ny Kisary mitambatra"
 msgid "Cancel"
 msgstr "Aoka ihany"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Diovy"
 
@@ -203,21 +203,20 @@ msgstr "Avadiho ho Kisary tsotra"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Voafaritra mialoha"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Fafao"
 
@@ -241,12 +240,12 @@ msgstr "Esory ny fifandraisan'ny Kisary"
 msgid "Disassociate with Aggregate"
 msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php
 msgid "Go"
 msgstr "Alefaso"
 
@@ -309,11 +308,10 @@ msgstr "Afindrao ny Kisary mitambatra hampiasa Modely"
 msgid "New Aggregate"
 msgstr "Kisary mitambatra vaovao"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Tsia"
 
@@ -361,7 +359,7 @@ msgstr "Apetraho ao amin'ny Hazo (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Tsindrio azafady ny 'Miverena' raha hanohy."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Sanda fanoloana tovona"
 
@@ -389,14 +387,13 @@ msgstr "Anaran'ny tatitra"
 msgid "Return"
 msgstr "Miverena"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Fikarohana"
 
@@ -456,8 +453,7 @@ msgstr "Tsy misy Modely kisary mitambatra voafaritra amin'izao fotoana izao ho a
 msgid "Timespan"
 msgstr "Fari-potoana"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Fitambarany"
 
@@ -469,11 +465,11 @@ msgstr "Atsaharo ny fomba famahana olana ho an'ny Kisary"
 msgid "Turn On Graph Debug Mode"
 msgstr "Velomy ny fomba famahana olana ho an'ny Kisary"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Eny"
 
@@ -481,7 +477,7 @@ msgstr "Eny"
 msgid "You currently have no reports defined."
 msgstr "Tsy manana tatitra voafaritra ianao amin'izao fotoana izao."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Azonao ampiasaina ireo sanda fanoloana ireo ho an'ny Tovona ao amin'ny Kisary mitambatra"
 
@@ -489,66 +485,6 @@ msgstr "Azonao ampiasaina ireo sanda fanoloana ireo ho an'ny Tovona ao amin'ny K
 #, php-format
 msgid "[edit: %s]"
 msgstr "[ovaina: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Lasitra Fitambarana [fanovana: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Lasitra Fitambarana [vaovao]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Tsy hita ny Lasitra Fitambarana."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Lasitra Fitambarana"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Tsy azo Fafana ny Lasitra Fitambarana ampiasaina.  Ny hoe ampiasaina dia midika fa tondroin'ny Fitambarana iray."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Azo Fafana"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Lasitra Kisary"
-
-#: aggregate_templates.php data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Kisary Mampiasa"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Manana Kisary"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Tsy Nahitana Lasitra Fitambarana"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Lohatenin'ny Lasitra"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Lasitra"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use the editor."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1846,6 +1782,10 @@ msgstr "Anaran'ny Fanontaniana angon-drakitra"
 msgid "Data Template - %s"
 msgstr "Lasitra angon-drakitra - %s"
 
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Azo Fafana"
+
 #: data_queries.php
 msgid "Delete Associated Graph"
 msgstr "Fafao ny Kisary mifandray"
@@ -1888,6 +1828,10 @@ msgstr "Anaran'ny Kisary: %s"
 #: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
 msgid "Graph Template Name"
 msgstr "Anaran'ny Lasitra Kisary"
+
+#: data_queries.php graph_templates.php
+msgid "Graphs Using"
+msgstr "Kisary Mampiasa"
 
 #: data_queries.php
 msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
@@ -2653,6 +2597,10 @@ msgid "Graph Width"
 msgstr "Sakan'ny Kisary"
 
 #: graph_templates.php
+msgid "Has Graphs"
+msgstr "Manana Kisary"
+
+#: graph_templates.php
 msgid "Image Format"
 msgstr "Endriky ny sary"
 
@@ -3045,6 +2993,11 @@ msgstr "Fitantanana kisary [ Tsy miorina amin'ny fitaovana ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Loharanon'ny kisary"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Lasitra Kisary"
 
 #: graphs.php
 #, php-format
@@ -3582,6 +3535,10 @@ msgstr "Aorian'ny Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Fitambarana"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Lasitra Fitambarana"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -5131,6 +5088,11 @@ msgstr "Mifandraika amin'ny fifandraisan-davitra"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Mpanova lasitra"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Lasitra"
 
 #: include/global_arrays.php
 msgid "Text"
