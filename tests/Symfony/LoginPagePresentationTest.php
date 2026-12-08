@@ -49,6 +49,8 @@ final class LoginPagePresentationTest extends TestCase
             self::assertSame('fixture" onload="alert(1)', $xpath->evaluate('string(//script/@nonce)'));
             self::assertSame(0, $xpath->query('//script/@onload')->length);
             self::assertSame(1, $xpath->query('//input[@name="remember_me" and @checked]')->length);
+            // The checkbox sits inside the label that names it.
+            self::assertSame('Rester connecté', trim($xpath->evaluate('string(//label[@for="remember_me"][.//input[@id="remember_me"]])')));
             self::assertStringContainsString("$('#login_password').focus();", $page);
         } finally {
             $kernel->shutdown();
