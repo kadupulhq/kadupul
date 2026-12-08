@@ -7,10 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-if (PHP_SAPI !== 'cli') {
-    http_response_code(404);
-    exit;
-}
+// worker-io.php refuses a non-CLI request before anything else runs.
+require_once __DIR__ . '/worker-io.php';
 
 // Lists the output columns of a data query's XML file for the association
 // editor. get_data_query_array() owns the path substitution and the resource
@@ -19,7 +17,6 @@ define('KADUPUL_REDACT_DATABASE_LOGS', true);
 ob_start();
 require __DIR__ . '/../include/cli_check.php';
 require_once __DIR__ . '/../lib/data_query.php';
-require_once __DIR__ . '/worker-io.php';
 
 $status = 'failed';
 $result = [];
