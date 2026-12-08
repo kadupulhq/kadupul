@@ -1501,52 +1501,28 @@ parameters:
 			path: src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php
 
 		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\ColorTemplateSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\ColorTemplateSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\ColorTemplateSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\ColorTemplateSql\:\:one\(\) should return array\|false but returns mixed\.$#'
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) should return array\|false but returns mixed\.$#'
 			identifier: return.type
 			count: 1
-			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\GprintPresetSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\GprintPresetSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\GprintPresetSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\GprintPresetSql\:\:one\(\) should return array\|false but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
 			message: '#^Cannot cast mixed to int\.$#'
@@ -2197,7 +2173,7 @@ parameters:
 			path: src/Graphing/Infrastructure/Legacy/LegacyPaletteColorStore.php
 
 		-
-			message: '#^Parameter \#3 \$parameters of static method Kadupul\\Graphing\\Infrastructure\\Legacy\\PaletteSql\:\:execute\(\) expects array, mixed given\.$#'
+			message: '#^Parameter \#3 \$parameters of static method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:execute\(\) expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/Graphing/Infrastructure/Legacy/LegacyPaletteColorStore.php
@@ -2213,31 +2189,6 @@ parameters:
 			identifier: function.notFound
 			count: 1
 			path: src/Graphing/Infrastructure/Legacy/LegacyRrdWebContext.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\PaletteSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\PaletteSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\PaletteSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\PaletteSql\:\:one\(\) should return array\|false but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
-
 
 		-
 			message: '#^Call to function in_array\(\) with arguments 20\|30\|40\|60\|120\|600\|1200\|1800\|2400\|3600\|7200\|14400\|28800\|57600\|86400\|172800, array\{20, 30, 40, 45, 60, 90, 120, 300, \.\.\.\} and true will always evaluate to true\.$#'
@@ -11004,7 +10955,6 @@ parameters:
 			identifier: booleanNot.exprNotBoolean
 			count: 1
 			path: src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php
-
 
 
 
