@@ -98,8 +98,8 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
             self::assertSame('This Graph Rule form has expired. Open the rule again and use its current form.', $run['output']);
             self::assertSame([], $run['logs']);
         }
-        foreach (['automation_graph_rules_item_movedown', 'automation_graph_rules_item_moveup'] as $move) {
-            $run = $this->graph('graph_rule_device_criteria_moved', [], ['id' => '1', 'item_id' => '1', 'rule_type' => '1']);
+        foreach (['1', ' 1'] as $type) {
+            $run = $this->graph('graph_rule_device_criteria_moved', [], ['id' => '1', 'item_id' => '1', 'rule_type' => $type]);
             self::assertSame($before, $run['tables']);
             self::assertSame('This Graph Rule form has expired. Open the rule again and use its current form.', $run['output']);
         }
@@ -110,6 +110,17 @@ final class AutomationRuleWriterDatabaseTest extends TestCase
         foreach (['automation_graph_rules_item_movedown', 'automation_graph_rules_item_remove'] as $function) {
             self::assertSame($before, $this->graph($function, [], ['id' => '1', 'item_id' => '1', 'rule_type' => '1'])['tables']);
         }
+    }
+
+    public function testTheDispatchCallsTheDeviceSelectionGuardBeforeAnyWrite(): void
+    {
+        // The switch is top-level code of the page, which the fixture cannot run (it includes auth.php),
+        // so this reads its source: each Device Selection-capable action calls the guard first.
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/automation_graph_rules.php');
+        foreach (['item_movedown' => 'automation_graph_rules_item_movedown', 'item_moveup' => 'automation_graph_rules_item_moveup', 'item_remove' => 'automation_graph_rules_item_remove'] as $action => $writer) {
+            self::assertSame(1, preg_match("/case '" . $action . "':\\s+graph_rule_device_criteria_moved\\(\\);\\s+" . $writer . '\\(\\);/', $source), $action);
+        }
+        self::assertSame(1, preg_match("/case 'item_edit':\\s+graph_rule_device_item_moved\\(\\);\\s+top_header\\(\\);/", $source));
     }
 
     public function testAnOldDeviceSelectionItemLinkOpensTheSymfonyEditor(): void
