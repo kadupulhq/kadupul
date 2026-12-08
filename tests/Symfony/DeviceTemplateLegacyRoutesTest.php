@@ -70,7 +70,12 @@ final class DeviceTemplateLegacyRoutesTest extends TestCase
         yield 'the list' => ['', $list];
         yield 'the list by name' => ['action=list', $list];
         yield 'the old page forwarded its own redirect parameter' => ['header=false', $list];
-        yield 'the filters the list does not offer are ignored' => ['class=router&graph_template=3&has_hosts=true&clear=1', $list];
+        yield 'the clear flag is dropped' => ['clear=1', $list];
+        yield 'the old class, graph template and devices-in-use filters' => ['class=router&graph_template=3&has_hosts=true&clear=1', $list . '&class=router&graph_template=3&has_hosts=true'];
+        yield 'the old all choices and an unchecked switch' => ['class=-1&graph_template=-1&has_hosts=false&header=false', $list . '&class=-1&graph_template=-1&has_hosts=false'];
+        yield 'one old filter leaves the others to their defaults' => ['graph_template=12', $list . '&graph_template=12'];
+        yield 'the old table-prefixed class sort' => ['sort_column=ht.class&sort_direction=DESC', '/templates/devices?filter=&rows=-1&page=1&sort_column=device_class&sort_direction=DESC'];
+        yield 'the old table-prefixed id sort' => ['sort_column=ht.id', '/templates/devices?filter=&rows=-1&page=1&sort_column=id&sort_direction=ASC'];
         yield 'filter, size, page and sort' => ['filter=Edge&rows=50&page=2&sort_column=hosts&sort_direction=DESC', '/templates/devices?filter=Edge&rows=50&page=2&sort_column=hosts&sort_direction=DESC'];
         yield 'new template' => ['action=edit', '/templates/devices/new'];
         yield 'new template by zero' => ['action=edit&id=0', '/templates/devices/new'];
@@ -92,6 +97,11 @@ final class DeviceTemplateLegacyRoutesTest extends TestCase
     {
         yield 'unknown filter value' => ['rows=0', 400];
         yield 'sort column the list does not show' => ['sort_column=nope', 400];
+        yield 'class that is not a device class key' => ['class=Router;DROP', 400];
+        yield 'graph template that is not an id' => ['graph_template=3x', 400];
+        yield 'graph template with a leading zero' => ['graph_template=03', 400];
+        yield 'devices-in-use switch that is not true or false' => ['has_hosts=1', 400];
+        yield 'class as an array' => ['class[]=router', 400];
         yield 'filter as an array' => ['filter[]=x', 400];
         yield 'action as an array' => ['action[]=edit', 400];
         yield 'id that is not a number' => ['action=edit&id=x', 400];

@@ -24,7 +24,9 @@ use Kadupul\Navigation\Application\Query\AdministrationListDenied;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Navigation\Infrastructure\Persistence\DbalAdministrationListAccess;
+use Kadupul\Navigation\Infrastructure\Persistence\DbalListPageSize;
 use Kadupul\Platform\Infrastructure\Persistence\DbalPlatformAdministrationCatalog;
 use PHPUnit\Framework\TestCase;
 
@@ -72,7 +74,7 @@ final class AdministrationCatalogNativeTest extends TestCase
         $this->database->executeStatement("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY'");
         $source = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
         self::assertNotFalse($source);
-        foreach (['host_template', 'host', 'graph_templates', 'graph_templates_graph', 'graph_local', 'data_template', 'data_template_data', 'data_source_profiles', 'data_input', 'aggregate_graph_templates', 'aggregate_graphs', 'snmp_query', 'snmp_query_graph', 'automation_snmp', 'automation_snmp_items', 'automation_networks', 'automation_processes', 'automation_ips', 'automation_graph_rules', 'automation_tree_rules', 'graph_tree', 'graph_tree_items', 'poller', 'snmpagent_managers', 'snmpagent_managers_notifications', 'snmpagent_notifications_log', 'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'automation_devices', 'data_source_purge_temp', 'user_log', 'user_domains', 'user_domains_ldap', 'snmpagent_cache'] as $table) {
+        foreach (['host_template', 'host', 'graph_templates', 'graph_templates_graph', 'graph_local', 'data_template', 'data_template_data', 'data_source_profiles', 'data_input', 'aggregate_graph_templates', 'aggregate_graphs', 'snmp_query', 'snmp_query_graph', 'host_template_graph', 'host_template_snmp_query', 'automation_snmp', 'automation_snmp_items', 'automation_networks', 'automation_processes', 'automation_ips', 'automation_graph_rules', 'automation_tree_rules', 'graph_tree', 'graph_tree_items', 'poller', 'snmpagent_managers', 'snmpagent_managers_notifications', 'snmpagent_notifications_log', 'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'automation_devices', 'data_source_purge_temp', 'user_log', 'user_domains', 'user_domains_ldap', 'snmpagent_cache'] as $table) {
             self::assertSame(1, preg_match('/CREATE TABLE `?' . preg_quote($table, '/') . '`?\s*\(.*?\)\s*ENGINE=[^;]+;/is', $source, $match), $table);
             $this->database->executeStatement($match[0]);
         }
@@ -243,6 +245,67 @@ final class AdministrationCatalogNativeTest extends TestCase
     private function read(ListScreen $screen): array
     {
         return $this->catalog($screen)->read($screen, ListFilters::fromQuery($screen, []));
+    }
+
+    public function testDeviceTemplateFiltersUseTheOldPagesRules(): void
+    {
+        $screen = ListScreen::DeviceTemplates;
+        $catalog = $this->catalog($screen);
+        self::assertInstanceOf(AdministrationFilterChoices::class, $catalog);
+        // Router with a device and a direct graph template, switch with a data query that reaches another one, an unused firewall, and a template without class.
+        foreach ([[1, 'Router edge', 'router'], [2, 'Switch core', 'switch'], [3, 'Firewall', 'firewall'], [4, 'Classless', '']] as [$id, $name, $class]) {
+            $this->insert('host_template', ['id' => $id, 'name' => $name, 'class' => $class]);
+        }
+        $this->insert('host', ['id' => 1, 'host_template_id' => 1]);
+        $this->insert('host', ['id' => 2, 'host_template_id' => 1]);
+        $this->insert('host', ['id' => 3, 'host_template_id' => 2]);
+        $this->insert('graph_templates', ['id' => 10, 'name' => 'Traffic']);
+        $this->insert('graph_templates', ['id' => 11, 'name' => 'CPU']);
+        $this->insert('graph_templates', ['id' => 12, 'name' => 'Unlinked']);
+        $this->insert('host_template_graph', ['host_template_id' => 1, 'graph_template_id' => 10]);
+        $this->insert('snmp_query', ['id' => 20, 'name' => 'Interfaces', 'data_input_id' => 0]);
+        $this->insert('snmp_query_graph', ['id' => 20, 'snmp_query_id' => 20, 'graph_template_id' => 11]);
+        $this->insert('host_template_snmp_query', ['host_template_id' => 2, 'snmp_query_id' => 20]);
+        $names = fn(array $query): array => array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'name');
+
+        self::assertSame(['Router edge', 'Switch core', 'Firewall', 'Classless'], $names([]));
+        self::assertSame(['Router edge'], $names(['class' => 'router']));
+        self::assertSame([], $names(['class' => 'unassigned']));
+        self::assertSame(['Router edge'], $names(['graph_template' => '10']));
+        self::assertSame(['Switch core'], $names(['graph_template' => '11']));
+        self::assertSame([], $names(['graph_template' => '12']));
+        self::assertSame(['Router edge', 'Switch core'], $names(['has_hosts' => 'true']));
+        self::assertSame(['Router edge'], $names(['has_hosts' => 'true', 'class' => 'router', 'graph_template' => '10']));
+        self::assertSame([], $names(['has_hosts' => 'true', 'class' => 'switch', 'graph_template' => '10']));
+        // The name search still applies, and a quoted value cannot widen any filter.
+        self::assertSame(['Switch core'], $names(['filter' => 'core', 'has_hosts' => 'true']));
+        self::assertSame([], $names(['filter' => "' OR 1=1 --", 'class' => 'router']));
+        // The usage switch keeps the hosts column and paging working together.
+        $page = $catalog->read($screen, ListFilters::fromQuery($screen, ['rows' => '1', 'page' => '2', 'sort_column' => 'id', 'has_hosts' => 'true']));
+        self::assertSame(['Switch core'], array_column($page, 'name'));
+        self::assertSame(['1'], array_map('strval', array_column($page, 'hosts')));
+
+        // Choices: every graph template a device template reaches, narrowed to the class, by name.
+        $all = $catalog->choices($screen, ListFilters::fromQuery($screen, []));
+        self::assertSame(['graph_template' => ['11' => 'CPU', '10' => 'Traffic']], $all);
+        self::assertSame(['graph_template' => ['10' => 'Traffic']], $catalog->choices($screen, ListFilters::fromQuery($screen, ['class' => 'router'])));
+        self::assertSame(['graph_template' => []], $catalog->choices($screen, ListFilters::fromQuery($screen, ['class' => 'firewall'])));
+        // The other screens need no read for choices.
+        $before = count($this->statements);
+        self::assertSame([], $catalog->choices(ListScreen::GraphTemplates, ListFilters::fromQuery(ListScreen::GraphTemplates, [])));
+        self::assertCount($before, $this->statements);
+    }
+
+    public function testPageSizeReadsTheRowsAndUsageSettingsLikeTheOldLists(): void
+    {
+        $size = new DbalListPageSize($this->database);
+        self::assertSame([25, false], [$size->defaultRows(), $size->defaultHasItems()]);
+        $this->insert('settings', ['name' => 'num_rows_table', 'value' => '40']);
+        $this->insert('settings', ['name' => 'default_has', 'value' => 'on']);
+        self::assertSame([40, true], [$size->defaultRows(), $size->defaultHasItems()]);
+        $this->database->update('settings', ['value' => ''], ['name' => 'default_has']);
+        $this->database->update('settings', ['value' => '5001'], ['name' => 'num_rows_table']);
+        self::assertSame([25, false], [$size->defaultRows(), $size->defaultHasItems()]);
     }
 
     /** Fill required columns from actual metadata, never from an invented schema. */

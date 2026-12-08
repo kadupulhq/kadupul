@@ -20,6 +20,7 @@ use Kadupul\Navigation\Application\Query\ViewAdministrationList;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
@@ -37,6 +38,12 @@ final class AdministrationListRoutesTest extends TestCase
     /** @var list<ListScreen> */
     private array $authorized = [];
     private bool $empty = false;
+    private ListPageSize $pageSize;
+    private int $defaultHasReads = 0;
+    private bool $defaultHas = false;
+    private int $choiceReads = 0;
+    /** @var array<string, array<string, string>> */
+    private array $choices = [];
 
     protected function setUp(): void
     {
@@ -55,8 +62,13 @@ final class AdministrationListRoutesTest extends TestCase
             $this->authorized[] = $screen;
         });
         $container->set(AdministrationListAccess::class, $access);
-        $catalog = $this->createMock(AdministrationCatalog::class);
+        $catalog = $this->createMockForIntersectionOfInterfaces([AdministrationCatalog::class, AdministrationFilterChoices::class]);
         $catalog->method('supports')->willReturn(true);
+        $catalog->method('choices')->willReturnCallback(function (): array {
+            ++$this->choiceReads;
+
+            return $this->choices;
+        });
         $catalog->method('read')->willReturnCallback(function (ListScreen $screen, ListFilters $filters): array {
             ++$this->reads;
             $this->lastFilters = $filters;
@@ -82,6 +94,12 @@ final class AdministrationListRoutesTest extends TestCase
         });
         $pageSize = $this->createStub(ListPageSize::class);
         $pageSize->method('defaultRows')->willReturn(40);
+        $pageSize->method('defaultHasItems')->willReturnCallback(function (): bool {
+            ++$this->defaultHasReads;
+
+            return $this->defaultHas;
+        });
+        $this->pageSize = $pageSize;
         $container->set(ViewAdministrationList::class, new ViewAdministrationList([$catalog], $access, $pageSize));
         $configuration = $this->createStub(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/monitor/']);
@@ -109,7 +127,8 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
             $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DeviceTemplates], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
-            self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
+            // The device templates' usage switch is a checkbox of the filter form.
+            self::assertSame(($native ? 10 : 0) + ($screen === ListScreen::DeviceTemplates ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
             self::assertStringContainsString('filter=Router', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
             self::assertSame(0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
@@ -238,6 +257,97 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
         self::assertStringNotContainsString('Changes and advanced filters use the existing administration forms.', $html);
+    }
+
+    public function testDeviceTemplateFiltersReachTheCatalogAndStayOnTheLinks(): void
+    {
+        $this->choices = ['graph_template' => ['3' => 'Traffic <b>', '9' => 'CPU']];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?class=router&graph_template=3&has_hosts=true&rows=10')->getContent()));
+        $xpath = new \DOMXPath($dom);
+        self::assertSame(['class' => 'router', 'graph_template' => '3', 'has_hosts' => 'true'], $this->lastFilters?->extra);
+        self::assertSame('router', $xpath->query('//select[@name="class"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame('3', $xpath->query('//select[@name="graph_template"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame(['-1', '3', '9'], array_map(static fn(\DOMElement $option): string => $option->getAttribute('value'), iterator_to_array($xpath->query('//select[@name="graph_template"]/option'))));
+        self::assertSame('Traffic <b>', $xpath->query('//select[@name="graph_template"]/option[@value="3"]')->item(0)?->textContent);
+        self::assertSame(1, $xpath->query('//input[@id="has_hosts"][@type="checkbox"][@checked]')->length);
+        self::assertSame(1, $xpath->query('//form[@class="filterTable"]//input[@type="hidden"][@name="has_hosts"][@value="false"]')->length);
+        // The paging and sort links carry the filters, so a page or sort click does not widen the list.
+        foreach (['//a[@rel="next"]', '//th/a'] as $query) {
+            $href = (string) $xpath->query($query)->item(0)?->getAttribute('href');
+            self::assertStringContainsString('class=router&graph_template=3&has_hosts=true', $href, $query);
+        }
+        // The class choice narrows the graph templates offered, and there is one choice read.
+        self::assertSame(1, $this->choiceReads);
+        // A chosen graph template outside the offered choices is still shown as selected.
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?graph_template=77')->getContent()));
+        self::assertSame('77', (new \DOMXPath($dom))->query('//select[@name="graph_template"]/option[@selected]')->item(0)?->getAttribute('value'));
+    }
+
+    public function testTheUsageSwitchFollowsTheConfiguredDefaultUntilItIsSubmitted(): void
+    {
+        $checked = fn(string $query): int => (function () use ($query): int {
+            $dom = new \DOMDocument();
+            @$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, $query)->getContent());
+
+            return (new \DOMXPath($dom))->query('//input[@id="has_hosts"][@checked]')->length;
+        })();
+        self::assertSame(0, $checked(''));
+        $this->defaultHas = true;
+        self::assertSame(1, $checked(''));
+        self::assertSame('true', $this->lastFilters?->extra['has_hosts']);
+        self::assertSame(0, $checked('?has_hosts=false'));
+        self::assertSame(['class' => '-1', 'graph_template' => '-1', 'has_hosts' => 'false'], $this->lastFilters?->extra);
+    }
+
+    public function testOtherListsKeepTheirFiltersAndTheirQueryCount(): void
+    {
+        foreach (ListScreen::cases() as $screen) {
+            if ($screen === ListScreen::DeviceTemplates) {
+                continue;
+            }
+            $this->defaultHasReads = 0;
+            self::assertSame(200, $this->get($screen)->getStatusCode(), $screen->value);
+            self::assertSame([], $this->lastFilters?->extra, $screen->value);
+            self::assertSame(0, $this->defaultHasReads, $screen->value);
+            self::assertSame(['filter', 'rows', 'page', 'sort_column', 'sort_direction'], array_keys($this->lastFilters?->query() ?? []), $screen->value);
+            foreach (['class=router', 'graph_template=3', 'has_hosts=true'] as $query) {
+                self::assertSame(400, $this->get($screen, '?' . $query)->getStatusCode(), $screen->value . ' ' . $query);
+            }
+        }
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(1, $this->defaultHasReads);
+    }
+
+    public function testMalformedDeviceTemplateFiltersNeverReachTheCatalog(): void
+    {
+        $reads = $this->reads;
+        foreach (['class=Router', 'class=', 'class[]=router', 'class=a%00', 'graph_template=0', 'graph_template=03', 'graph_template=1.5', 'graph_template=12345678901', 'graph_template[]=3', 'has_hosts=1', 'has_hosts=TRUE', 'has_hosts[]=true'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame($reads, $this->reads);
+    }
+
+    public function testDeviceTemplateFiltersRenderBelowASubdirectoryInFrench(): void
+    {
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $preference = $this->createStub(LocalePreference::class);
+        $preference->method('preferredLocale')->willReturn('fr-FR');
+        $container->set(LocalePreference::class, $preference);
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/var/www/monitor/app.php', 'REQUEST_URI' => '/monitor/app.php/templates/devices?class=router'];
+        $response = $this->kernel->handle(Request::create('/monitor/app.php/templates/devices?class=router', cookies: ['Cacti' => 'fixture'], server: $server));
+        self::assertSame(200, $response->getStatusCode());
+        $html = (string) $response->getContent();
+        foreach (['>Classe<', 'Modèle de graphique', 'Appareils utilisés', '>Tous<', 'Routeur réseau'] as $text) {
+            self::assertStringContainsString($text, $html);
+        }
+        self::assertStringContainsString('action="/monitor/app.php/templates/devices"', $html);
     }
 
     public function testAuthorizationPrecedesParsingAndCatalogAccess(): void

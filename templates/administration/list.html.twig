@@ -37,18 +37,6 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>
     {% endif %}
 </p>
-<div class="cactiTable"><div class="cactiTableTitle">{{ 'Filters'|trans }}</div>
-{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The router supplies this fixed route name. #}
-<form method="get" action="{{ path(route) }}" class="filterTable">
-    <label for="filter">{{ 'Search'|trans }}</label>
-    <input id="filter" name="filter" value="{{ filters.filter }}" maxlength="255">
-    {{ lists.rows_per_page('rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'administration', defaultRows) }}
-    <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
-    <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
-    <button type="submit">{{ 'Go'|trans }}</button>
-    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route supplied by the router. #}
-    <a href="{{ path(route) }}">{{ 'Clear'|trans }}</a>
-</form></div>
 {% set device_classes = {
     wireless: 'Access Points, Controllers', application: 'Application Related', cacti: 'Kadupul Related',
     database: 'Database Related', facilities: 'Facilities Related', general: 'Generic Device',
@@ -58,6 +46,36 @@ SPDX-License-Identifier: GPL-2.0-or-later
     printer: 'Printer Related', storage: 'Storage Related', telephony: 'Telco Related', webserver: 'Web Server Related',
     windows: 'Windows Related', ups: 'UPS Related', unassigned: 'Unassigned'
 } %}
+<div class="cactiTable"><div class="cactiTableTitle">{{ 'Filters'|trans }}</div>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- The router supplies this fixed route name. #}
+<form method="get" action="{{ path(route) }}" class="filterTable">
+    <label for="filter">{{ 'Search'|trans }}</label>
+    <input id="filter" name="filter" value="{{ filters.filter }}" maxlength="255">
+    {% if screen.value == 'device-templates' %}
+    {# The old page's own filters, kept under their old parameter names: a device class, a graph template and the devices-in-use switch. #}
+    <label for="class">{{ 'Class'|trans }}</label>
+    <select id="class" name="class">
+        <option value="-1"{% if filters.class == '-1' %} selected{% endif %}>{{ 'All'|trans }}</option>
+        {% for key, label in device_classes %}<option value="{{ key }}"{% if filters.class == key %} selected{% endif %}>{{ label|trans }}</option>{% endfor %}
+    </select>
+    <label for="graph_template">{{ 'Graph Template'|trans }}</label>
+    <select id="graph_template" name="graph_template">
+        <option value="-1"{% if filters.graph_template == '-1' %} selected{% endif %}>{{ 'All'|trans }}</option>
+        {# A chosen template the class no longer reaches stays visible, so the dropdown never claims All while the list is narrowed. #}
+        {% if filters.graph_template != '-1' and (choices.graph_template ?? {})[filters.graph_template] is not defined %}<option value="{{ filters.graph_template }}" selected>{{ filters.graph_template }}</option>{% endif %}
+        {% for id, name in choices.graph_template ?? {} %}<option value="{{ id }}"{% if filters.graph_template == id ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    {# An unchecked box sends nothing, so the hidden false keeps the configured default from re-checking it. #}
+    <input type="hidden" name="has_hosts" value="false">
+    <label for="has_hosts"><input id="has_hosts" type="checkbox" name="has_hosts" value="true"{% if filters.has_hosts == 'true' %} checked{% endif %}> {{ 'Devices in use'|trans }}</label>
+    {% endif %}
+    {{ lists.rows_per_page('rows', 'Rows', {'-1': 'Default', '10': '10', '25': '25', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'administration', defaultRows) }}
+    <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+    <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+    <button type="submit">{{ 'Go'|trans }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route supplied by the router. #}
+    <a href="{{ path(route) }}">{{ 'Clear'|trans }}</a>
+</form></div>
 {% set value_labels = {
     device_class: device_classes,
     image_format: {1: 'PNG', 3: 'SVG'},

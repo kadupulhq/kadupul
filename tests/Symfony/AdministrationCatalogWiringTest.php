@@ -28,7 +28,8 @@ final class AdministrationCatalogWiringTest extends TestCase
             $access->expects(self::exactly(count(ListScreen::cases())))->method('authorize');
             $container->set(AdministrationListAccess::class, $access);
             $database = $this->createMock(Connection::class);
-            $database->expects(self::exactly(count(ListScreen::cases())))->method('fetchAllAssociative')->willReturn([]);
+            // One read per list, plus the graph template choices of the device template filter.
+            $database->expects(self::exactly(count(ListScreen::cases()) + 1))->method('fetchAllAssociative')->willReturn([]);
             $container->set('doctrine.dbal.web_connection', $database);
             $view = $container->get(ViewAdministrationList::class);
             foreach (ListScreen::cases() as $screen) {

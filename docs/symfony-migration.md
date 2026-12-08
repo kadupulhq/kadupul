@@ -3293,6 +3293,26 @@ for the whole selection (1 to 100 templates). The confirmation names each
 template and, for Delete and Sync, the number of devices that reference it, carries a CSRF token, the selection
 and one revision per template, and posts to the same URL. GET never writes.
 
+The list keeps the old page's three filters besides the name search: Class, Graph
+Template and Devices in use. They keep the old parameter names (`class`,
+`graph_template`, `has_hosts`; `-1` is All) so the old links forward unchanged;
+the name search, page size, page and sort are the shared list filters. They are a
+page-specific extension of the shared list filters (`ListScreen::extraFilters()`,
+empty for every other list, so those keep their parameters, queries and links).
+A value outside the old grammar answers 400 before any query. As on the old page
+the Devices-in-use switch starts from the `default_has` setting when the link does
+not name it, and the form sends an explicit `false` so an unchecked box stays
+unchecked. A class matches the stored class key, a graph template matches a
+device template that links it directly or through one of its data queries, and
+Devices in use hides templates no device references. Two differences: the old
+page's graph template choices for a chosen class compared the class with a
+template id, so choosing a class emptied them; the choices are now the graph
+templates the chosen class's device templates reach. The old table-prefixed sort
+names (`ht.class`, `ht.id`) are forwarded to the matching columns. Saved filter
+values of the old page lived in the PHP session (`sess_ht_*`) and are not read: a
+bookmarked link carries its values, and a visit without them starts from the
+defaults, which is the old page after Clear.
+
 The three actions run in `bin/legacy-device-template-editor.php` as `select`,
 `delete`, `duplicate` and `sync`, one worker call per action for the whole
 selection (the confirmation adds one read), one primary-database transaction, with
@@ -3316,7 +3336,11 @@ is written.
   index on `host_template_id`, so a device attached between the check and the
   commit cannot be locked out without scanning the table; the revision, which
   includes the device count, narrows that window to the transaction, as in the
-  old page.
+  old page. Known race, deferred: a device saved with this template by a
+  concurrent request can commit after the delete's check, leaving a host that
+  references a deleted template. The legacy page had the same gap. Closing it
+  needs an index (or a foreign key) on `host.host_template_id`, a schema change
+  that belongs in its own PR and is not part of this migration slice.
 - **Duplicate** calls `api_duplicate_device_template()` for each selected
   template, so the copy's hash, columns and links come from the one existing
   implementation. Each new name is computed first (`<template_title>` replaced by
@@ -3332,7 +3356,10 @@ is written.
   devices synchronized and a collector may already have the change; repeating is
   safe (it is idempotent) and a Full Sync repairs a collector. Its timeout is 600
   seconds (60 for the other actions); the web server's own request limit, which
-  the worker does not control, must allow it. A collector that is down raises the
+  the worker does not control, must allow it: set the web server and PHP-FPM
+  request limits (for example `max_execution_time`, `request_terminate_timeout`,
+  the proxy read timeout) to at least 600 seconds for this route, or Sync may be
+  cut off (the outcome is then unknown, and repeating is safe). The old page also ran Sync inside the request. A collector that is down raises the
   library's "poller down" warning; the worker counts the distinct collectors and
   the page shows the number instead of returning to the list.
 

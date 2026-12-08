@@ -31,7 +31,9 @@ final readonly class LegacyDeviceTemplatesController
 {
     private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string DOMAIN = 'device_template';
-    private const array LIST_KEYS = ['filter', 'rows', 'page', 'sort_column', 'sort_direction'];
+    private const array LIST_KEYS = ['filter', 'rows', 'page', 'sort_column', 'sort_direction', 'class', 'graph_template', 'has_hosts'];
+    /** The old list named its sortable columns by table prefix. */
+    private const array SORT_ALIASES = ['ht.class' => 'device_class', 'ht.id' => 'id'];
 
     #[Route('/templates/devices/legacy', name: 'device_template_legacy', methods: ['GET', 'HEAD', 'POST'])]
     public function __invoke(Request $request, ConsoleAccess $console, DeviceTemplateEditorAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
@@ -72,17 +74,22 @@ final readonly class LegacyDeviceTemplatesController
     /** @param array<mixed> $query */
     private function list(array $query, UrlGeneratorInterface $urls): Response
     {
-        // Only the parameters the Symfony list offers are carried over; the old class, graph template and in-use filters, and the page's own header flag, are dropped.
+        // Only the parameters the Symfony list offers are carried over; the page's own header and clear flags are dropped.
+        // A filter the old link does not name stays absent, so the configured default still decides the in-use switch.
         $filters = [];
         foreach (self::LIST_KEYS as $key) {
             if (array_key_exists($key, $query)) {
                 $filters[$key] = $query[$key];
             }
         }
+        if (is_string($filters['sort_column'] ?? null)) {
+            $filters['sort_column'] = self::SORT_ALIASES[$filters['sort_column']] ?? $filters['sort_column'];
+        }
         // The old page accepted any sort column; the native list refuses one it does not show.
-        $parsed = ListFilters::fromColumns(ListScreen::DeviceTemplates->columns(), $filters, ListScreen::DeviceTemplates->defaultSortColumn(), ListScreen::DeviceTemplates->defaultSortDirection());
+        $screen = ListScreen::DeviceTemplates;
+        $parsed = ListFilters::fromColumns($screen->columns(), $filters, $screen->defaultSortColumn(), $screen->defaultSortDirection(), extras: $screen->extraFilters());
 
-        return new RedirectResponse($urls->generate('admin_device_templates', $parsed->query()), 302, self::HEADERS);
+        return new RedirectResponse($urls->generate('admin_device_templates', array_diff_key($parsed->query(), array_diff_key($screen->extraFilters(), $filters))), 302, self::HEADERS);
     }
 
     /**
