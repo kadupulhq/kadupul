@@ -1,0 +1,1 @@
+- The aggregate template list now has a checkbox column and a Delete selected button that confirms the selection on a Symfony page; the aggregate graphs that use a deleted template are kept and stop following a template, as before, and the confirmation says how many there are.
