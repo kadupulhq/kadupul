@@ -41,6 +41,8 @@
       <file>integration/PluginDdlCharsetDatabaseTest.php</file>
       <file>integration/ImportParentRollbackDatabaseTest.php</file>
       <file>integration/AutomationRuleWriterDatabaseTest.php</file>
+||||||| parent of 4eeb9f8334 (feat(automation): serve graph rule criteria and Device Selection editing through Symfony and Twig)
+      <file>integration/RuleCriteriaStoreDatabaseTest.php</file>
       <file>Unit/Security/Auth/TreeGroupExceptionParityTest.php</file>
     </testsuite>
   </testsuites>

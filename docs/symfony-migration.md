@@ -2713,6 +2713,17 @@ Differences from legacy:
   editor, and an unknown ID returns to the list with "Rule not found." instead
   of rendering an empty form.
 
+#### Graph rule criteria
+
+`/automation/graph-rules/{id}/criteria` lists a rule's Device Selection and Graph
+Creation criteria in the order the poller evaluates them. Device Selection criteria
+are added, edited, moved and deleted there through Symfony forms; Graph Creation
+criteria, the matching previews and the single-rule `remove` stay on the legacy
+page, which the criteria page links to. The record is
+`docs/migrations/automation-rule-criteria.md`; writes are audited
+(`automation.rule_criteria.create`, `.edit`, `.move` and `.delete`), scoped to the
+rule and kind, refuse stale forms and run in a primary-collector transaction.
+
 #### Graph rule list and bulk actions
 
 The list is the shared administration list at `/automation/graph-rules`
