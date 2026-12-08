@@ -17,20 +17,27 @@ namespace Kadupul\Platform\Infrastructure\Legacy;
  */
 final class LogLineMarkup
 {
-    /** @return list<array{text: string, href: ?string}> */
-    public static function segments(string $html): array
+    /**
+     * @param (\Closure(\DOMDocument, string): bool)|null $parse loads the wrapped line into the document;
+     *        tests replace it to reach the fallback, which libxml does not otherwise produce
+     * @return list<array{text: string, href: ?string}>
+     */
+    public static function segments(string $html, ?\Closure $parse = null): array
     {
+        $parse ??= static fn(\DOMDocument $document, string $wrapped): bool => $document->loadHTML($wrapped, LIBXML_NONET | LIBXML_NOBLANKS | LIBXML_COMPACT);
         $document = new \DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
         try {
-            $loaded = $document->loadHTML('<?xml encoding="UTF-8"?><body><div>' . $html . '</div></body>', LIBXML_NONET | LIBXML_NOBLANKS | LIBXML_COMPACT);
+            $loaded = $parse($document, '<?xml encoding="UTF-8"?><body><div>' . $html . '</div></body>');
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($previous);
         }
-        // The HTML parser always builds the fixed wrapper before the line, so a
-        // missing one means libxml itself failed; the view is then refused.
-        $root = ($loaded ? $document->getElementsByTagName('div')->item(0) : null) ?? throw new \RuntimeException('A log line could not be read.');
+        $root = $loaded ? $document->getElementsByTagName('div')->item(0) : null;
+        // A line the parser cannot read is still shown, as plain text.
+        if ($root === null) {
+            return [['text' => html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'href' => null]];
+        }
         $segments = [];
         self::walk($root, $segments);
 
