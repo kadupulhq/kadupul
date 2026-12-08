@@ -28,10 +28,9 @@ final class LogLineMarkup
             libxml_clear_errors();
             libxml_use_internal_errors($previous);
         }
-        $root = $loaded ? $document->getElementsByTagName('div')->item(0) : null;
-        if ($root === null) {
-            return [['text' => html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'href' => null]];
-        }
+        // The HTML parser always builds the fixed wrapper before the line, so a
+        // missing one means libxml itself failed; the view is then refused.
+        $root = ($loaded ? $document->getElementsByTagName('div')->item(0) : null) ?? throw new \RuntimeException('A log line could not be read.');
         $segments = [];
         self::walk($root, $segments);
 

@@ -33,6 +33,7 @@ final class ExternalLinkViewRoutesTest extends TestCase
     /** @var list<int> */
     private array $blocked = [];
     private ?string $content = '<h1>Installed</h1>';
+    private bool $contentFails = false;
 
     protected function setUp(): void
     {
@@ -56,7 +57,9 @@ final class ExternalLinkViewRoutesTest extends TestCase
             $this->found[] = $id;
             return $this->links[$id] ?? null;
         });
-        $pages->method('content')->willReturnCallback(fn(Actor $actor, int $id): ?string => $actor->id === 3 ? $this->content : null);
+        $pages->method('content')->willReturnCallback(fn(Actor $actor, int $id): ?string => $this->contentFails
+            ? throw new \RuntimeException('worker said /var/www/include/content/status.php')
+            : ($actor->id === 3 ? $this->content : null));
         $pages->method('reportBlockedUrl')->willReturnCallback(function (ExternalLink $link): void {
             $this->blocked[] = $link->id;
         });
@@ -89,6 +92,13 @@ final class ExternalLinkViewRoutesTest extends TestCase
         self::assertStringContainsString('<meta http-equiv="refresh" content="30">', $html);
         $this->content = null;
         self::assertStringContainsString('The file &#039;status.php&#039; does not exist!!', (string) $this->get('/links/7/view')->getContent());
+
+        // A worker failure is a retryable error that names no path.
+        $this->contentFails = true;
+        $failed = $this->get('/links/7/view');
+        self::assertSame(502, $failed->getStatusCode());
+        self::assertSame('The page could not be loaded. Reload before retrying.', $failed->getContent());
+        self::assertSame('no-store, private', $failed->headers->get('Cache-Control'));
     }
 
     public function testUrlsOpenInASandboxedFrameOrAreBlocked(): void

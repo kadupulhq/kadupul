@@ -45,16 +45,15 @@ final class ExternalLinkContentRuntime
             if (ob_get_level() <= $level) {
                 throw new \RuntimeException('External link content closed its output boundary.');
             }
-            while (ob_get_level() > $level + 1) {
-                ob_end_flush();
+            // Fold buffers the content left open into the runtime's own. A buffer
+            // it made non-removable cannot be closed, so each loop stops there
+            // instead of retrying forever.
+            while (ob_get_level() > $level + 1 && ob_end_flush()) {
             }
 
             return ['found' => true, 'html' => (string) ob_get_contents()];
         } finally {
-            while (ob_get_level() > $level) {
-                if (!ob_end_clean()) {
-                    break;
-                }
+            while (ob_get_level() > $level && ob_end_clean()) {
             }
         }
     }

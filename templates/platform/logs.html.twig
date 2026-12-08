@@ -15,19 +15,19 @@
 <main class="logViewer">
     <h1>{{ 'Log Filters'|trans }}</h1>
     {% if purged %}
-        <p role="status" class="{{ purged in ['clog_permissions', 'clog_missing'] ? 'logPurgeError' : 'logPurgeNotice' }}">{{ {
+        <p class="{{ purged in ['clog_permissions', 'clog_missing'] ? 'logPurgeError' : 'logPurgeNotice' }}"><output>{{ {
             clog_invalid: 'Log file specified is not a Kadupul log or archive file.',
             clog_remove: 'Log file specified was Kadupul archive file and was removed.',
             clog_purged: 'Kadupul log purged successfully',
             clog_permissions: 'Unable to clear log, no write permissions',
             clog_missing: 'Unable to clear log, file does not exist',
-        }[purged]|trans }}</p>
+        }[purged]|trans }}</output></p>
     {% endif %}
     {% if log.regexError is not null %}
         <p role="alert">{{ 'The regular expression "%pattern%" is not valid. Error is %error%'|trans({'%pattern%': pattern, '%error%': log.regexError}) }}</p>
     {% endif %}
     {% if log.limited %}
-        <p role="status">{{ 'Some lines were withheld because the exclusion filter could not test them.'|trans }}</p>
+        <p><output>{{ 'Some lines were withheld because the exclusion filter could not test them.'|trans }}</output></p>
     {% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- UrlGenerator builds the fixed log route. #}
     <form method="get" action="{{ path(route) }}" id="logFilters">
@@ -78,6 +78,7 @@
     {% endset %}
     {{ pager }}
     <table class="cactiTable logLines">
+        <thead><tr class="tableHeader"><th scope="col">{{ 'Entries'|trans }}</th></tr></thead>
         <tbody>
         {% for line in log.lines %}
             <tr class="{{ line.class }}"><td>

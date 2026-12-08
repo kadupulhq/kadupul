@@ -143,6 +143,21 @@ final class LayoutRenderingTest extends TestCase
                 }
             };
             self::assertSame('include/themes/dark/main.css', (new ThemeStylesheet($refusing, self::database('dark', 'modern'), $root, $security))->path());
+            // Without a firewall actor, a session that cannot be authenticated
+            // (a revoked or unreadable one) is no account: the default theme applies.
+            $unreadable = new class implements AuthenticatedAccess {
+                public function authenticatedActor(): ?Actor
+                {
+                    throw new \RuntimeException('The session could not be read.');
+                }
+            };
+            $anonymous = new class implements \Kadupul\IdentityAccess\Contract\SecurityActor {
+                public function current(): ?Actor
+                {
+                    return null;
+                }
+            };
+            self::assertSame('include/themes/modern/main.css', (new ThemeStylesheet($unreadable, self::database('dark', 'dark'), $root, $anonymous))->path());
         } finally {
             (new \Symfony\Component\Filesystem\Filesystem())->remove($root);
         }
