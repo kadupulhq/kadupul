@@ -284,6 +284,32 @@ class RouteSamples(unittest.TestCase):
         self.assertIn("VALUES (12,'Value','value','in',1)", rig.statement)
         self.assertEqual('app.php/data-inputs/12/fields/31', sample('app.php/data-inputs/{id}/fields/{field}', 'methods=GET', fixtures))
 
+    def test_device_template_editor_routes_bind_a_template_and_its_linked_item(self):
+        class Rig:
+            statements = []
+
+            def sql(self, statement):
+                self.statements.append(statement)
+                if 'INSERT INTO host_template ' in statement:
+                    return '41'
+                if 'INSERT INTO graph_templates ' in statement:
+                    return '53'
+                if 'INSERT INTO host_template_graph ' in statement:
+                    return ''
+                raise AssertionError(statement)
+        rig = Rig()
+        fixtures = {'devices': 7, 'sites': 9}
+        rows = [row for row in entries() if row[0].startswith('app.php/templates/devices/')]
+        self.assertTrue(any('{item}' in entry for entry, _, _ in rows))
+        route_fixtures(rig, rows, fixtures)
+        self.assertIn('VALUES (41,53)', rig.statements[-1])
+        for entry, _, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertNotIn('{', sample(entry, detail, fixtures))
+        self.assertEqual('app.php/templates/devices/41/graph-templates/53/remove',
+                         sample('app.php/templates/devices/{id}/{kind}/{item}/remove',
+                                'methods=GET requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries,item=[1-9][0-9]{0,7};', fixtures))
+
     def test_every_data_source_profile_route_binds_a_real_profile_and_archive(self):
         class Rig:
             def sql(self, statement):
