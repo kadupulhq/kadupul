@@ -22,10 +22,10 @@ function source(string $file, string $function): string
  *
  * @return array{0: string, 1: int, 2: list<string>}
  */
-function refuse(string $urlPath, array $server, array $session): array
+function refuse(string $urlPath, array $server, array $session, bool $viaConstant = false): array
 {
     $code = 'namespace IsolatedCsrfRefusal;'
-        . '$config = ' . var_export(['url_path' => $urlPath], true) . ';'
+        . ($viaConstant ? '\\define("URL_PATH", ' . var_export($urlPath, true) . ');' : '')
         . '$_SERVER = ' . var_export($server + ['REQUEST_METHOD' => 'POST', 'SERVER_NAME' => 'kadupul.example', 'SERVER_PORT' => '443'], true) . ';'
         . '$_SESSION = ' . var_export($session, true) . ';'
         . 'const POLLER_VERBOSITY_DEBUG = 5;'
@@ -38,7 +38,7 @@ function refuse(string $urlPath, array $server, array $session): array
         . source('lib/html_utility.php', 'validate_redirect_url')
         . source('include/csrf.php', 'csrf_error_callback')
         . 'register_shutdown_function(function () { echo json_encode([substr($GLOBALS["sent"][0] ?? "", strlen("Location: ")), $GLOBALS["sent"][1] ?? 0, $GLOBALS["raised"] ?? []]); });'
-        . 'csrf_error_callback();'
+        . ($viaConstant ? 'csrf_error_callback();' : 'csrf_error_callback(' . var_export($urlPath, true) . ');')
         . 'echo "REACHED_CALLER";';
     $process = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     expect($process)->not->toBeFalse();
@@ -72,6 +72,12 @@ test('an anonymous refusal goes to the fixed login entry under url_path', functi
     'subdirectory install' => ['/kadupul/', '/kadupul/graphs.php?action=save&id=1'],
     'nested subdirectory page' => ['/kadupul/', '/kadupul/install/install.php'],
 ]);
+
+test('a plugin csrf_check() refusal uses the URL_PATH global.php defines', function () {
+    [$location, $status] = refuse('/kadupul/', ['REQUEST_URI' => '/kadupul/plugins/example/form.php'], [], true);
+
+    expect($location)->toBe('/kadupul/login.php')->and($status)->toBe(303);
+});
 
 test('a signed-in refusal returns to the same page', function (string $urlPath, string $requestUri, string $expected) {
     [$location, $status, $raised] = refuse($urlPath, ['REQUEST_URI' => $requestUri], ['sess_user_id' => 1]);

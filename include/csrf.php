@@ -59,7 +59,7 @@ function kadupul_csrf_enforce(): void
     }
 
     if (!kadupul_csrf_request_is_valid()) {
-        csrf_error_callback();
+        csrf_error_callback($config['url_path'] ?? null);
     }
 
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -67,10 +67,14 @@ function kadupul_csrf_enforce(): void
     }
 }
 
-function csrf_error_callback(): never
+/**
+ * @param ?string $urlPath The installation's url_path; plugin callers through
+ *                         csrf_check() fall back to the URL_PATH that global.php
+ *                         defines, and to the web root when neither is known.
+ */
+function csrf_error_callback(?string $urlPath = null): never
 {
-    global $config;
-
+    $urlPath ??= defined('URL_PATH') ? URL_PATH : '/';
     $signedIn = !empty($_SESSION['sess_user_id']);
 
     // Move the visitor to a new session identifier and discard the stored
@@ -98,7 +102,7 @@ function csrf_error_callback(): never
         // have shown the login form (or, with guest access, admitted the
         // guest again after a GET). No return target and none of the posted
         // data is carried.
-        $redirect = $config['url_path'] . 'login.php';
+        $redirect = $urlPath . 'login.php';
         $status = 303;
     } else {
         $redirect = validate_redirect_url($_SERVER['REQUEST_URI'] ?? '');

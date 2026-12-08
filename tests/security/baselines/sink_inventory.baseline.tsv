@@ -728,7 +728,7 @@ header_redirect	./include/auth.php:34	    header('Location: ' . $config['url_pat
 header_redirect	./include/auth.php:65	            header('Location: ' . $config['url_path'] . 'auth_changepassword.php?ref=' . rawurlencode(validate_redirect_url($_SERVER['HTTP_REFERER'] ?? '', 'index.php')));
 header_redirect	./include/auth.php:89	                        header('Location: ' . $config['url_path'] . 'auth_changepassword.php?ref=' . rawurlencode(validate_redirect_url($_SERVER['HTTP_REFERER'] ?? '', 'index.php')));
 header_redirect	./include/content/index.php:7	header("Location:../index.php");
-header_redirect	./include/csrf.php:94	    header('Location: ' . $redirect);
+header_redirect	./include/csrf.php:113	    header('Location: ' . $redirect, true, $status);
 header_redirect	./include/global.php:422	            header('Location: ' . $https_redirect);
 header_redirect	./include/index.php:7	header("Location:../index.php");
 header_redirect	./include/js/LC_MESSAGES/index.php:7	header("Location:../index.php");
