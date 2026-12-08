@@ -19,6 +19,15 @@ use PHPUnit\Framework\TestCase;
  */
 final class FilterButtonMarkupTest extends TestCase
 {
+    public static function setUpBeforeClass(): void
+    {
+        // The Pest CLI loads Composer directly. PHPUnit needs the autoloader
+        // path when it starts a fresh PHP process for each test below.
+        if (!defined('PHPUNIT_COMPOSER_INSTALL')) {
+            define('PHPUNIT_COMPOSER_INSTALL', dirname(__DIR__, 3) . '/vendor/autoload.php');
+        }
+    }
+
     /** @return array<string, string> the input tag text by element id */
     private function render(): array
     {
