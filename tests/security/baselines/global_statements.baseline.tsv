@@ -109,7 +109,6 @@ lib/rrdcheck.php	11	19
 lib/schema_repair_integrity.php	1	5
 lib/snmp.php	9	15
 lib/snmpagent.php	4	7
-lib/spikekill.php	1	1
 lib/template.php	10	12
 lib/timespan_settings.php	1	2
 lib/utility.php	14	20
