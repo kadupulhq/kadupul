@@ -2580,7 +2580,7 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
 # should not be splitted into two string
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Das angeforderte Diagramm existiert nicht."
 

@@ -2241,7 +2241,7 @@ msgstr "HINDI UMIIRAL ANG GRAPH"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Walang naka-store na data ang Graph na ito para i-zoom."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Hindi umiiral ang Graph na hiniling mo."
 

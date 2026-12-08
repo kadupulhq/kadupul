@@ -2241,7 +2241,7 @@ msgstr "ग्राफ अवस्थित छैन"
 msgid "This Graph has no stored data to zoom into."
 msgstr "यो ग्राफमा जुम गर्न कुनै सुरक्षित डेटा छैन।"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "तपाईंले अनुरोध गरेको ग्राफ अवस्थित छैन।"
 

@@ -19,9 +19,5 @@ function bottom_footer(): void {}
 function validate_redirect_url(mixed $url = '', string $default = 'index.php'): string {}
 function read_config_option(mixed $name, mixed $force = false): mixed {}
 function is_graph_allowed(mixed $graphId, mixed $userId = 0): bool {}
-function __(mixed $text, mixed ...$args): string {}
 function get_graph_title(mixed $graphId): string {}
-function raise_message(mixed $id, mixed $message = '', mixed $level = 0): mixed {}
 function get_allowed_ajax_hosts(mixed $includeAny = true, mixed $includeNone = true, mixed $where = ''): mixed {}
-
-const MESSAGE_LEVEL_ERROR = 3;

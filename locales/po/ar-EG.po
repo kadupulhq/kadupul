@@ -2653,7 +2653,7 @@ msgstr "عرض أداة الرسم البياني"
 msgid "RRDtool Graph Syntax"
 msgstr "صيغة الرسم البياني في RRDtool"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "الرسم البياني الذي طلبته غير موجود."
 

@@ -2569,7 +2569,7 @@ msgstr "Grafiekhulpmiddelaansig"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool-grafieksintaksis"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Die Grafiek wat jy aangevra het, bestaan nie."
 

@@ -2258,7 +2258,7 @@ msgstr "GRAF NEEXISTUJE"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Tento graf nemá uložené dáta na priblíženie."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Graf, ktorý ste požadovali, neexistuje."
 

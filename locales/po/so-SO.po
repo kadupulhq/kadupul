@@ -2569,7 +2569,7 @@ msgstr "Muuqaalka Qalabka Jaantuska"
 msgid "RRDtool Graph Syntax"
 msgstr "Qaab-qoraalka Jaantuska RRDtool"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Jaantuska aad codsatay ma jiro."
 

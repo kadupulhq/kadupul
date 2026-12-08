@@ -2569,7 +2569,7 @@ msgstr "வரைபடப் பயன்பாட்டுக் காட்�
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool வரைபடத் தொடரியல்"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "நீங்கள் கோரிய வரைபடம் இல்லை."
 

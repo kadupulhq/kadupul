@@ -2653,7 +2653,7 @@ msgstr "عرض أدوات المبيان"
 msgid "RRDtool Graph Syntax"
 msgstr "صيغة مبيان RRDtool"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "المبيان الذي طلبته غير موجود."
 

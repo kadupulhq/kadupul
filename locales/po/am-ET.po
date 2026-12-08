@@ -2569,7 +2569,7 @@ msgstr "የግራፍ መገልገያ እይታ"
 msgid "RRDtool Graph Syntax"
 msgstr "የRRDtool ግራፍ አገባብ"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "የጠየቁት ግራፍ የለም።"
 

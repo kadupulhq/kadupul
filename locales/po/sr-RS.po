@@ -2258,7 +2258,7 @@ msgstr "ГРАФИК НЕ ПОСТОЈИ"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Овај графикон нема сачуваних података за зумирање."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Графикон који сте тражили не постоји."
 

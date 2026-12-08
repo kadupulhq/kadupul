@@ -2591,7 +2591,7 @@ msgstr "Widok narzędzia graficznego"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Graph Syntax"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Żądany wykres nie istnieje."
 

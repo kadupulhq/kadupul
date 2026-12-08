@@ -2249,7 +2249,7 @@ msgstr ""
 msgid "This Graph has no stored data to zoom into."
 msgstr ""
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr ""
 

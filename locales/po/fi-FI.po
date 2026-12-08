@@ -2241,7 +2241,7 @@ msgstr "KAAVIOTA EI OLE OLEMASSA"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Tällä kaaviolla ei ole tallennettua dataa, johon lähentää."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Pyytämääsi kaaviota ei ole olemassa."
 

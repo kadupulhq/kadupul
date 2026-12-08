@@ -2569,7 +2569,7 @@ msgstr "గ్రాఫ్ యుటిలిటీ వీక్షణ"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool గ్రాఫ్ వాక్యనిర్మాణం"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "మీరు అభ్యర్థించిన గ్రాఫ్ లేదు."
 

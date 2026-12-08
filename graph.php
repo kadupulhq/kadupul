@@ -102,7 +102,12 @@ function graph_detail_row(): array
         array(get_request_var('local_graph_id'))
     );
 
-    return is_array($graph) ? $graph : [];
+    if (!is_array($graph) || $graph === []) {
+        raise_message('graph_not_found', __('The Graph you requested does not exist.'), MESSAGE_LEVEL_ERROR);
+        return [];
+    }
+
+    return $graph;
 }
 
 /** @return array{0: int, 1: int} */

@@ -2241,7 +2241,7 @@ msgstr "EL GRÀFIC NO EXISTEIX"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Aquest gràfic no té dades emmagatzemades per ampliar."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "El gràfic que heu sol·licitat no existeix."
 

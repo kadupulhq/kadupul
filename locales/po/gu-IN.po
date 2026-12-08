@@ -2241,7 +2241,7 @@ msgstr "ગ્રાફ અસ્તિત્વમાં નથી"
 msgid "This Graph has no stored data to zoom into."
 msgstr "આ ગ્રાફમાં ઝૂમ કરવા માટે કોઈ સંગ્રહિત ડેટા નથી."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "તમે વિનંતી કરેલો ગ્રાફ અસ્તિત્વમાં નથી."
 

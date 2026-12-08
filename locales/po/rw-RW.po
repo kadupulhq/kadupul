@@ -2569,7 +2569,7 @@ msgstr "Imirebere y'ibikoresho by'igishushanyo"
 msgid "RRDtool Graph Syntax"
 msgstr "Imyandikire y'igishushanyo ya RRDtool"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Igishushanyo wasabye ntikibaho."
 

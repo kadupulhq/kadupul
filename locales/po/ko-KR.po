@@ -2549,7 +2549,7 @@ msgstr "그래프 유틸리티보기"
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool 그래프 구문"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "요청한 그래프가 존재하지 않습니다."
 

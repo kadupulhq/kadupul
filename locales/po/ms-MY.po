@@ -2224,7 +2224,7 @@ msgstr "GRAF TIDAK WUJUD"
 msgid "This Graph has no stored data to zoom into."
 msgstr "Graf ini tidak mempunyai data tersimpan untuk dizum."
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Graf yang anda minta tidak wujud."
 

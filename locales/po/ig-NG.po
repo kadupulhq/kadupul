@@ -2548,7 +2548,7 @@ msgstr "Nlele Ngwaọrụ Eserese"
 msgid "RRDtool Graph Syntax"
 msgstr "Syntax Eserese RRDtool"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Eserese ị rịọrọ adịghị."
 

@@ -2570,7 +2570,7 @@ msgstr "Προβολή βοηθητικού προγράμματος γραφη�
 msgid "RRDtool Graph Syntax"
 msgstr "RRDtool Σύνταξη γραφήματος"
 
-#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+#: graph.php
 msgid "The Graph you requested does not exist."
 msgstr "Το γράφημα που ζητήσατε δεν υπάρχει."
 
