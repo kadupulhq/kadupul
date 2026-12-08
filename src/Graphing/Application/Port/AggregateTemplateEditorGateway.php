@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Application\Port;
 
+use Kadupul\Graphing\Domain\AggregateTemplateEdit;
+use Kadupul\Graphing\Domain\AggregateTemplateSaved;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
 
 /**
@@ -18,6 +20,37 @@ use Kadupul\Graphing\Domain\AggregateTemplateSelection;
  */
 interface AggregateTemplateEditorGateway
 {
+    /**
+     * Reads what the editor shows in one snapshot. The graph configuration
+     * fields are the legacy definitions, with the template's values.
+     *
+     * With no graph template (a new template, first step) only the graph templates to choose from
+     * are returned. Otherwise the answer also carries `fields`, `items`, `color_templates`,
+     * `choices`, `defaults` and `helpers` for the editor.
+     *
+     * @param int $id the template, or 0 for a new one
+     * @param int $graphTemplateId the graph template a new template is based on, 0 for none yet
+     * @return array<mixed> `template` (null for a new one), `graph_template`, `revision`, `graphs` and `graph_templates`, with the rest once a graph template is chosen
+     * @throws \Kadupul\Graphing\Domain\AggregateTemplateNotFound
+     * @throws \Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied
+     */
+    public function find(int $actorId, int $id, int $graphTemplateId = 0): array;
+
+    /**
+     * Saves the template, its graph parameters and its items, and pushes the
+     * change out to the aggregate graphs that use it, in one transaction. A
+     * template that no aggregate graph uses has nothing to regenerate and is saved.
+     *
+     * @param int $id the template, or 0 for a new one
+     * @param ?string $revision the revision the form was built from; required for an existing template
+     * @throws \Kadupul\Graphing\Domain\AggregateTemplateRejected
+     * @throws \Kadupul\Graphing\Domain\AggregateTemplateConflict when the template changed since the form was built
+     * @throws \Kadupul\Graphing\Domain\AggregateTemplateNotFound
+     * @throws \Kadupul\Graphing\Domain\AggregateTemplateRegenerationFailed when the push-out failed; nothing was saved
+     * @throws \Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied
+     */
+    public function save(int $actorId, int $id, AggregateTemplateEdit $edit, ?string $revision): AggregateTemplateSaved;
+
     /**
      * Reads the templates a bulk confirmation lists, in one snapshot.
      *

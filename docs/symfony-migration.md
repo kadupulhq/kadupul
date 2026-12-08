@@ -3439,6 +3439,64 @@ statements and the confirmation markup are removed from the page. Any other
 `drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
 `aggregate_templates.php` a `LegacyPageForwarder` shim.
 
+### Aggregate template editor worker
+
+`bin/legacy-aggregate-template-editor.php` also serves the two actions the
+Symfony editor page needs, `find` and `save`; the page and the routes that use
+them follow in the next change, so for now nothing in the application calls
+them.
+
+`find` returns what the editor shows in one snapshot, with the actor's console
+and Aggregate Templates (realm 5) realms rechecked under shared locks: the
+template (or none for a new one), its revision, the graph templates to choose
+from, and, once a graph template is chosen, the items of that graph template
+with how the template aggregates each, the color templates, the choices for
+Graph Type, Totaling, Total Type and Reorder Type, and the graph configuration
+fields. Those fields are the `$struct_graph` definitions of the legacy form
+(29 of them: label, description, kind, options, length, default) with the
+template's own value where it overrides and the graph template's value where it
+does not, so the page keeps no copy of them. The values the template stored as
+HTML entities (`aggregate_validate_graph_params()` escapes them) are returned as
+the text the old form displayed.
+
+`save` runs the logic of `aggregate_form_save()` for the template, its graph
+parameters and its items, with the library validators
+(`form_input_validate()`, `aggregate_validate_graph_params()`,
+`aggregate_graph_validate_request_items()`) and writers (`sql_save()`,
+`aggregate_graph_items_save()`), and then `push_out_aggregates()` for the
+template, all in one primary-database transaction. The push-out is the library
+function, not a copy. An existing template's revision (its row, its graph
+parameter row and its item rows) must match the form's, locked `FOR UPDATE`,
+or the answer is 409. Every refusal happens before a write: values outside the
+form's choices, a value longer than its column (read from
+`information_schema`, so there is no second list of widths), an override the
+form does not define, a checkbox given text or a textbox given a flag, an item
+the graph template does not have, and another graph template than the
+template's own. What was stored is read back before the push-out and the commit.
+
+Intentional differences from the old page, each pinned by a test:
+
+- A changed template that no aggregate graph uses has nothing to regenerate and
+  is saved as a success (`graphs` is 0). The old page saved it and then
+  reported the regeneration as failed, because `push_out_aggregates()` returns
+  false when there is nothing to push out; the worker does not call it then.
+- A push-out that fails for an aggregate graph that has the template rolls the
+  whole save back and answers `regeneration_failed`. The old page kept the saved
+  template and reported the failure, leaving graphs and template out of step.
+- Unticking Skip or Total on an item, with nothing else changed, is saved and
+  pushed out. The old page compared only the fields the form had posted, and an
+  unticked box posts nothing, so the change was lost.
+- The first refusal stops the save before any write. The old page could save the
+  template row and then refuse its graph parameters.
+- An existing template's graph template cannot be changed through the worker;
+  the old form disabled that field and a forged post could change it.
+- A name must have 1 to 64 characters after trimming (the column is
+  `varchar(64)`; the old form allowed 255 and the database truncated it), and a
+  prefix at most 64 on one line.
+
+A save audits as `aggregate-template.save` per attempt, including refusals. The
+worker reaches no remote collector, so a save has no partial outcome.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,
