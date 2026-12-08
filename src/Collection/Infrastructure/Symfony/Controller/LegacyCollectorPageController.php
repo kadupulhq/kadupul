@@ -11,6 +11,7 @@ namespace Kadupul\Collection\Infrastructure\Symfony\Controller;
 
 use Kadupul\Collection\Application\Port\CollectorAccess;
 use Kadupul\Collection\Application\Query\CollectorAccessDenied;
+use Kadupul\Collection\Infrastructure\Symfony\CollectorRequest;
 use Kadupul\Collection\Infrastructure\Symfony\CollectorSelection;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -27,7 +28,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final readonly class LegacyCollectorPageController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     /** pollers.php drp_action values. */
     private const array OPERATIONS = ['1' => 'delete', '2' => 'disable', '3' => 'enable', '4' => 'sync', '5' => 'clear-statistics'];
 
@@ -36,32 +36,43 @@ final readonly class LegacyCollectorPageController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (CollectorAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
         $input = $request->isMethod('POST') ? $request->request->all() + $request->query->all() : $request->query->all();
         $action = $input['action'] ?? '';
         if (!is_string($action)) {
-            return self::message('Invalid Data Collector selection.', 400, $translator);
+            return CollectorRequest::message('Invalid Data Collector selection.', 400, $translator);
         }
         try {
             return match (true) {
                 $action === 'actions' && $request->isMethod('POST') => $this->actions($input, $urls),
-                $action === 'ajax_tz' => new RedirectResponse($urls->generate('collection_collector_timezones', is_string($input['term'] ?? null) ? ['term' => $input['term']] : []), 302, self::HEADERS),
-                $action === 'edit' && !$request->isMethod('POST') => new RedirectResponse($urls->generate('collection_collector_edit', ['id' => CollectorSelection::ids([$input['id'] ?? ''])[0]]), 302, self::HEADERS),
-                $request->isMethod('POST') => self::message('This Data Collector form has expired. Open the Data Collector again and use its current form.', 409, $translator),
-                $action !== '' => self::message('This Data Collector form has expired. Open the Data Collector again and use its current form.', 400, $translator),
-                default => new RedirectResponse($urls->generate('admin_collectors', self::filters($input)), 302, self::HEADERS),
+                $action === 'ajax_tz' => new RedirectResponse($urls->generate('collection_collector_timezones', is_string($input['term'] ?? null) ? ['term' => $input['term']] : []), 302, CollectorRequest::HEADERS),
+                $action === 'edit' && !$request->isMethod('POST') => new RedirectResponse($urls->generate('collection_collector_edit', ['id' => CollectorSelection::ids([$input['id'] ?? ''])[0]]), 302, CollectorRequest::HEADERS),
+                $request->isMethod('POST') => CollectorRequest::message('This Data Collector form has expired. Open the Data Collector again and use its current form.', 409, $translator),
+                $action !== '' => CollectorRequest::message('This Data Collector form has expired. Open the Data Collector again and use its current form.', 400, $translator),
+                default => new RedirectResponse($urls->generate('admin_collectors', self::filters($input)), 302, CollectorRequest::HEADERS),
             };
         } catch (\InvalidArgumentException $error) {
-            return self::message($error->getMessage(), 400, $translator);
+            return CollectorRequest::message($error->getMessage(), 400, $translator);
         }
+    }
+
+    /**
+     * A missing sign-in or a refused realm check, or 502 when the check could
+     * not finish. Private and plain, so the entry-point classifier reads it as
+     * a response.
+     */
+    private function refused(?\Throwable $error, TranslatorInterface $translator): Response
+    {
+        if ($error === null || $error instanceof CollectorAccessDenied) {
+            return new Response($translator->trans('Access denied.', [], CollectorRequest::DOMAIN), $error?->unauthenticated === false ? 403 : 401, CollectorRequest::HEADERS);
+        }
+        return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], CollectorRequest::DOMAIN), 502, CollectorRequest::HEADERS);
     }
 
     /** @param array<string, mixed> $input chk_<id> boxes and drp_action, as the list posted them */
@@ -78,7 +89,7 @@ final readonly class LegacyCollectorPageController
                 $ids[] = $match[1];
             }
         }
-        return new RedirectResponse($urls->generate('collection_collector_action', ['operation' => $operation, 'ids' => CollectorSelection::ids($ids)]), 303, self::HEADERS);
+        return new RedirectResponse($urls->generate('collection_collector_action', ['operation' => $operation, 'ids' => CollectorSelection::ids($ids)]), 303, CollectorRequest::HEADERS);
     }
 
     /**
@@ -96,10 +107,5 @@ final readonly class LegacyCollectorPageController
             }
         }
         return $filters;
-    }
-
-    private static function message(string $message, int $status, TranslatorInterface $translator): Response
-    {
-        return new Response($translator->trans($message, [], 'collector'), $status, self::HEADERS);
     }
 }

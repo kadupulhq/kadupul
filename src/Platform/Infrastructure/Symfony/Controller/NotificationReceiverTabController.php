@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Infrastructure\Symfony\Controller;
 
-use Kadupul\IdentityAccess\Contract\Actor;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverActivity;
@@ -36,7 +35,6 @@ use Twig\Environment;
  */
 final readonly class NotificationReceiverTabController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     private const string NOT_FOUND = 'Notification receiver not found.';
 
     #[Route('/utilities/notification-receivers/{id}/notifications', name: 'notification_receiver_notifications', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['GET', 'HEAD'])]
@@ -44,24 +42,20 @@ final readonly class NotificationReceiverTabController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
-            $actor = $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            $access->authorize();
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
-        [$receiver, $denied] = $this->receiver($id, $store, $translator);
-        if ($denied !== null) {
-            return $denied;
+        $listing = $this->listing($id, $request, $store, 'mib', $translator);
+        if ($listing instanceof Response) {
+            return $listing;
         }
-        $query = $request->query->all();
+        [$receiver, $filters, $mib] = $listing;
         try {
-            $filters = NotificationReceiverRequest::listFilters($query);
             $mibs = $activity->mibs();
-            $mib = $query['mib'] ?? '-1';
             // managers.php accepted only a registered MIB, or -1 and empty for all.
             if (!is_string($mib) || ($mib !== '-1' && $mib !== '' && !in_array($mib, $mibs, true))) {
                 throw new \InvalidArgumentException('Invalid list filters.');
@@ -70,13 +64,13 @@ final readonly class NotificationReceiverTabController
         } catch (\InvalidArgumentException $error) {
             return NotificationReceiverRequest::message($error->getMessage(), 400, $translator);
         } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            return NotificationReceiverRequest::unavailable($translator);
         }
         try {
             $page = $activity->notifications($id, $filters);
             $rows = $filters['rows'] > 0 ? $filters['rows'] : $activity->defaultRows();
         } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            return NotificationReceiverRequest::unavailable($translator);
         }
         return self::page($request, $twig->render('platform/notification_receiver_notifications.html.twig', [
             'receiver' => $receiver, 'mibs' => $mibs, 'records' => $page['records'], 'total' => $page['total'],
@@ -90,21 +84,16 @@ final readonly class NotificationReceiverTabController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
-        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
-            return $refused;
-        }
-        [$receiver, $denied] = $this->receiver($id, $store, $translator);
-        if ($denied !== null) {
-            return $denied;
+        $receiver = $this->target($id, $request, $store, $configuration, $translator);
+        if ($receiver instanceof Response) {
+            return $receiver;
         }
         try {
             $oids = NotificationReceiverRequest::oids($request->query->all()['oids'] ?? null);
@@ -112,7 +101,7 @@ final readonly class NotificationReceiverTabController
         } catch (\InvalidArgumentException $error) {
             return NotificationReceiverRequest::message($error->getMessage(), 400, $translator);
         } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            return NotificationReceiverRequest::unavailable($translator);
         }
         if (count($selected) !== count($oids)) {
             return NotificationReceiverRequest::message('One or more selected notifications no longer exist.', 404, $translator);
@@ -134,7 +123,7 @@ final readonly class NotificationReceiverTabController
                     $activity->setForwarding($actor->id, $id, $oids, $operation === 'forward');
                     return new RedirectResponse($urls->generate('notification_receiver_notifications', ['id' => $id]), 303, NotificationReceiverRequest::HEADERS);
                 } catch (NotificationReceiverAccessDenied $error) {
-                    return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+                    return $this->refused($error, $translator);
                 } catch (\InvalidArgumentException $error) {
                     $status = str_contains($error->getMessage(), 'not found') || str_contains($error->getMessage(), 'no longer exist') ? 404 : 422;
                     $form->addError(new FormError($translator->trans($error->getMessage(), [], NotificationReceiverRequest::DOMAIN)));
@@ -154,35 +143,27 @@ final readonly class NotificationReceiverTabController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
-            $actor = $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            $access->authorize();
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
-        [$receiver, $denied] = $this->receiver($id, $store, $translator);
-        if ($denied !== null) {
-            return $denied;
+        $listing = $this->listing($id, $request, $store, 'severity', $translator);
+        if ($listing instanceof Response) {
+            return $listing;
         }
-        $query = $request->query->all();
-        try {
-            $filters = NotificationReceiverRequest::listFilters($query);
-            $severity = $query['severity'] ?? '-1';
-            if (!is_string($severity) || !in_array($severity, ['-1', '', '1', '2', '3', '4'], true)) {
-                throw new \InvalidArgumentException('Invalid list filters.');
-            }
-            $filters['severity'] = in_array($severity, ['-1', ''], true) ? 0 : (int) $severity;
-        } catch (\InvalidArgumentException $error) {
-            return NotificationReceiverRequest::message($error->getMessage(), 400, $translator);
+        [$receiver, $filters, $severity] = $listing;
+        if (!is_string($severity) || !in_array($severity, ['-1', '', '1', '2', '3', '4'], true)) {
+            return NotificationReceiverRequest::message('Invalid list filters.', 400, $translator);
         }
+        $filters['severity'] = in_array($severity, ['-1', ''], true) ? 0 : (int) $severity;
         try {
             $page = $activity->log($id, $filters);
             $rows = $filters['rows'] > 0 ? $filters['rows'] : $activity->defaultRows();
         } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+            return NotificationReceiverRequest::unavailable($translator);
         }
         $purge = $forms->create(NotificationReceiverSelectionType::class, [], [
             'csrf_token_id' => 'notification_receiver_log_purge',
@@ -200,16 +181,14 @@ final readonly class NotificationReceiverTabController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
-        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+        if (($refused = NotificationReceiverRequest::refuseChange($request, $configuration, $translator)) !== null) {
             return $refused;
         }
         $form = $forms->create(NotificationReceiverSelectionType::class, [], ['csrf_token_id' => 'notification_receiver_log_purge']);
@@ -220,7 +199,7 @@ final readonly class NotificationReceiverTabController
         try {
             $activity->purgeLog($actor->id, $id);
         } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+            return $this->refused($error, $translator);
         } catch (\InvalidArgumentException $error) {
             return NotificationReceiverRequest::message($error->getMessage(), 404, $translator);
         } catch (\Throwable) {
@@ -229,15 +208,53 @@ final readonly class NotificationReceiverTabController
         return new RedirectResponse($urls->generate('notification_receiver_logs', ['id' => $id]), 303, NotificationReceiverRequest::HEADERS);
     }
 
-    /** @return array{NotificationReceiver, null}|array{null, Response} */
-    private function receiver(int $id, NotificationReceiverStore $store, TranslatorInterface $translator): array
+    /**
+     * A missing sign-in or a refused realm check, or 502 when the check could
+     * not finish. Private and plain, so the entry-point classifier reads it as
+     * a response.
+     */
+    private function refused(?\Throwable $error, TranslatorInterface $translator): Response
+    {
+        if ($error === null || $error instanceof NotificationReceiverAccessDenied) {
+            return new Response($translator->trans('Access denied.', [], NotificationReceiverRequest::DOMAIN), $error?->unauthenticated === false ? 403 : 401, NotificationReceiverRequest::HEADERS);
+        }
+        return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], NotificationReceiverRequest::DOMAIN), 502, NotificationReceiverRequest::HEADERS);
+    }
+
+    private function receiver(int $id, NotificationReceiverStore $store, TranslatorInterface $translator): NotificationReceiver|Response
     {
         try {
             $receiver = $store->find($id);
         } catch (\Throwable) {
-            return [null, NotificationReceiverRequest::message('Unable to load the notification receiver. Reload before retrying.', 502, $translator)];
+            return NotificationReceiverRequest::unavailable($translator);
         }
-        return $receiver === null ? [null, NotificationReceiverRequest::message(self::NOT_FOUND, 404, $translator)] : [$receiver, null];
+        return $receiver ?? NotificationReceiverRequest::message(self::NOT_FOUND, 404, $translator);
+    }
+
+    /** The receiver a forwarding change names, once a change posted on a Remote Data Collector is refused. */
+    private function target(int $id, Request $request, NotificationReceiverStore $store, LegacyConfiguration $configuration, TranslatorInterface $translator): NotificationReceiver|Response
+    {
+        return NotificationReceiverRequest::refuseChange($request, $configuration, $translator) ?? $this->receiver($id, $store, $translator);
+    }
+
+    /**
+     * The receiver a list tab shows, then the search, page and page size it
+     * was given and the raw value of the tab's own filter, -1 when absent.
+     *
+     * @return array{NotificationReceiver, array{filter: string, rows: int, page: int}, mixed}|Response
+     */
+    private function listing(int $id, Request $request, NotificationReceiverStore $store, string $filter, TranslatorInterface $translator): array|Response
+    {
+        $receiver = $this->receiver($id, $store, $translator);
+        if ($receiver instanceof Response) {
+            return $receiver;
+        }
+        $query = $request->query->all();
+        try {
+            return [$receiver, NotificationReceiverRequest::listFilters($query), $query[$filter] ?? '-1'];
+        } catch (\InvalidArgumentException $error) {
+            return NotificationReceiverRequest::message($error->getMessage(), 400, $translator);
+        }
     }
 
     private static function page(Request $request, string $body, int $status = 200): Response

@@ -49,7 +49,7 @@ final class NotificationReceiverEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
         }
-        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+        if (($refused = NotificationReceiverRequest::refuseChange($request, $configuration, $translator)) !== null) {
             return $refused;
         }
         return $this->edit($actor->id, null, $defaults, $request, $store, $forms, $twig, $urls, $translator);
@@ -70,7 +70,7 @@ final class NotificationReceiverEditController
         } catch (\Throwable) {
             return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
         }
-        if ($request->isMethod('POST') && ($refused = NotificationReceiverRequest::refuseOffPrimary($configuration, $translator)) !== null) {
+        if (($refused = NotificationReceiverRequest::refuseChange($request, $configuration, $translator)) !== null) {
             return $refused;
         }
         if ($receiver === null) {

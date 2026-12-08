@@ -18,6 +18,7 @@ use Kadupul\Collection\Application\Query\CollectorAccessDenied;
 use Kadupul\Collection\Application\Query\CollectorRefused;
 use Kadupul\Collection\Domain\CollectorChange;
 use Kadupul\Collection\Domain\CollectorRecord;
+use Kadupul\Collection\Infrastructure\Symfony\CollectorRequest;
 use Kadupul\Collection\Infrastructure\Symfony\Form\CollectorType;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Platform\Contract\LegacyConfiguration;
@@ -39,24 +40,19 @@ use Twig\Environment;
  */
 final readonly class CollectorEditController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
-    private const string DOMAIN = 'collector';
-
     #[Route('/data-collection/collectors/{id}/edit', name: 'collection_collector_edit', requirements: ['id' => '[1-9][0-9]{0,4}'], methods: ['GET', 'HEAD', 'POST'])]
     public function edit(int $id, Request $request, ConsoleAccess $console, CollectorAccess $access, CollectorEditor $editor, CollectorAddressResolver $resolver, LegacyConfiguration $configuration, FormFactoryInterface $forms, Environment $twig, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (CollectorAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
-        if ($request->isMethod('POST') && ($refused = self::refuseOffPrimary($configuration, $translator)) !== null) {
+        if (($refused = CollectorRequest::refuseChange($request, $configuration, $translator)) !== null) {
             return $refused;
         }
         [$collector, $denied] = $this->load($id, $editor, $translator);
@@ -70,19 +66,19 @@ final readonly class CollectorEditController
             try {
                 $warnings = (new SaveCollector($editor, $resolver))($actor->id, $id, self::change($form, $collector), self::field(self::data($form), 'revision'));
                 // Legacy returned to the collector after saving.
-                return new RedirectResponse($urls->generate('collection_collector_edit', ['id' => $id, 'saved' => 1] + ($warnings === [] ? [] : ['insecure' => 1])), 303, self::HEADERS);
+                return new RedirectResponse($urls->generate('collection_collector_edit', ['id' => $id, 'saved' => 1] + ($warnings === [] ? [] : ['insecure' => 1])), 303, CollectorRequest::HEADERS);
             } catch (CollectorAccessDenied $error) {
-                return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+                return $this->refused($error, $translator);
             } catch (CollectorRefused $error) {
                 foreach ($error->reasons as [$message, $parameters]) {
-                    $form->addError(new FormError($translator->trans($message, $parameters, self::DOMAIN)));
+                    $form->addError(new FormError($translator->trans($message, $parameters, CollectorRequest::DOMAIN)));
                 }
             } catch (\InvalidArgumentException $error) {
-                $form->addError(new FormError($translator->trans($error->getMessage(), [], self::DOMAIN)));
+                $form->addError(new FormError($translator->trans($error->getMessage(), [], CollectorRequest::DOMAIN)));
                 $status = str_contains($error->getMessage(), 'changed since') ? 409 : (str_contains($error->getMessage(), 'not found') ? 404 : 422);
             } catch (\Throwable) {
                 $status = 502;
-                $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], self::DOMAIN)));
+                $form->addError(new FormError($translator->trans('Save outcome is uncertain. Reload before retrying.', [], CollectorRequest::DOMAIN)));
             }
         }
         return $this->render($request, $twig, $editor, $collector, $form, $status, null);
@@ -94,21 +90,19 @@ final readonly class CollectorEditController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (CollectorAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
         [$collector, $denied] = $this->load($id, $editor, $translator);
         if ($denied !== null) {
             return $denied;
         }
         if ($collector->isPrimary()) {
-            return self::message('The Main Data Collector has no remote database to test.', 400, $translator);
+            return CollectorRequest::message('The Main Data Collector has no remote database to test.', 400, $translator);
         }
         $form = $this->form($collector, $forms, $urls);
         $form->handleRequest($request);
@@ -125,7 +119,7 @@ final readonly class CollectorEditController
         $stored = $password === '' && ($data['dbpass_clear'] ?? false) !== true;
         // The stored password is only sent to the server and account it was saved for.
         if ($stored && !self::sameConnection($collector, $settings)) {
-            $form->get('dbpass')->addError(new FormError($translator->trans('Enter the remote database password to test changed connection settings.', [], self::DOMAIN)));
+            $form->get('dbpass')->addError(new FormError($translator->trans('Enter the remote database password to test changed connection settings.', [], CollectorRequest::DOMAIN)));
             return $this->render($request, $twig, $editor, $collector, $form, 422, null);
         }
         try {
@@ -145,25 +139,36 @@ final readonly class CollectorEditController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (CollectorAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'collector'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
         $term = $request->query->all()['term'] ?? '';
         if (!is_string($term) || mb_strlen($term) > 40) {
-            return self::message('Invalid list filters.', 400, $translator);
+            return CollectorRequest::message('Invalid list filters.', 400, $translator);
         }
         try {
             $names = $editor->timezones($term);
         } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], 'collector'), 502, self::HEADERS);
+            return CollectorRequest::unavailable($translator);
         }
-        return new JsonResponse(array_map(static fn(string $name): array => ['label' => $name, 'value' => $name], $names), 200, self::HEADERS);
+        return new JsonResponse(array_map(static fn(string $name): array => ['label' => $name, 'value' => $name], $names), 200, CollectorRequest::HEADERS);
+    }
+
+    /**
+     * A missing sign-in or a refused realm check, or 502 when the check could
+     * not finish. Private and plain, so the entry-point classifier reads it as
+     * a response.
+     */
+    private function refused(?\Throwable $error, TranslatorInterface $translator): Response
+    {
+        if ($error === null || $error instanceof CollectorAccessDenied) {
+            return new Response($translator->trans('Access denied.', [], CollectorRequest::DOMAIN), $error?->unauthenticated === false ? 403 : 401, CollectorRequest::HEADERS);
+        }
+        return new Response($translator->trans('Unable to load the Data Collector. Reload before retrying.', [], CollectorRequest::DOMAIN), 502, CollectorRequest::HEADERS);
     }
 
     /** @return array{CollectorRecord, null}|array{null, Response} */
@@ -172,10 +177,10 @@ final readonly class CollectorEditController
         try {
             $collector = $editor->find($id);
         } catch (\Throwable) {
-            return [null, self::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator)];
+            return [null, CollectorRequest::message('Unable to load the Data Collector. Reload before retrying.', 502, $translator)];
         }
         if ($collector === null) {
-            return [null, self::message('Data Collector not found.', 404, $translator)];
+            return [null, CollectorRequest::message('Data Collector not found.', 404, $translator)];
         }
         return [$collector, null];
     }
@@ -206,7 +211,7 @@ final readonly class CollectorEditController
     private function valid(FormInterface $form, TranslatorInterface $translator): bool
     {
         if ($form->getExtraData() !== []) {
-            $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], self::DOMAIN)));
+            $form->addError(new FormError($translator->trans('Unexpected fields were submitted.', [], CollectorRequest::DOMAIN)));
         }
         return $form->isValid();
     }
@@ -240,7 +245,7 @@ final readonly class CollectorEditController
     private function render(Request $request, Environment $twig, CollectorEditor $editor, CollectorRecord $collector, FormInterface $form, int $status, ?bool $connected): Response
     {
         if ($request->isMethod('HEAD')) {
-            return new Response('', $status, self::HEADERS);
+            return new Response('', $status, CollectorRequest::HEADERS);
         }
         try {
             $timezones = $editor->timezones('', 1000);
@@ -256,7 +261,7 @@ final readonly class CollectorEditController
             // Read without InputBag::get(), which throws on arrays.
             'saved' => ($query['saved'] ?? null) === '1',
             'insecure' => ($query['insecure'] ?? null) === '1',
-        ]), $status, self::HEADERS);
+        ]), $status, CollectorRequest::HEADERS);
     }
 
     /**
@@ -284,16 +289,5 @@ final readonly class CollectorEditController
     private static function field(array $data, string $key): string
     {
         return is_string($data[$key] ?? null) ? $data[$key] : '';
-    }
-
-    /** The poller table is replicated from the primary, and the audited write runs only there. */
-    private static function refuseOffPrimary(LegacyConfiguration $configuration, TranslatorInterface $translator): ?Response
-    {
-        return ($configuration->values()['collector_id'] ?? null) === 1 ? null : self::message('Data Collectors can only be changed on the Main Data Collector.', 409, $translator);
-    }
-
-    private static function message(string $message, int $status, TranslatorInterface $translator): Response
-    {
-        return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
     }
 }

@@ -9,13 +9,10 @@ declare(strict_types=1);
 
 namespace Kadupul\Platform\Infrastructure\Symfony;
 
-use Kadupul\IdentityAccess\Contract\Actor;
-use Kadupul\IdentityAccess\Contract\ConsoleAccess;
-use Kadupul\Platform\Application\Port\NotificationReceiverAccess;
 use Kadupul\Platform\Application\Port\NotificationReceiverActivity;
 use Kadupul\Platform\Application\Port\NotificationReceiverStore;
-use Kadupul\Platform\Application\Query\NotificationReceiverAccessDenied;
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -36,13 +33,19 @@ final class NotificationReceiverRequest
         return new Response($translator->trans($message, [], self::DOMAIN), $status, self::HEADERS);
     }
 
+
+    public static function unavailable(TranslatorInterface $translator): Response
+    {
+        return self::message('Unable to load the notification receiver. Reload before retrying.', 502, $translator);
+    }
+
     /**
-     * Refuses a change made on a Remote Data Collector. Its receiver tables
+     * Refuses a change posted on a Remote Data Collector. Its receiver tables
      * are replicated from the primary, and the audited write runs only there.
      */
-    public static function refuseOffPrimary(LegacyConfiguration $configuration, TranslatorInterface $translator): ?Response
+    public static function refuseChange(Request $request, LegacyConfiguration $configuration, TranslatorInterface $translator): ?Response
     {
-        if (($configuration->values()['collector_id'] ?? null) === 1) {
+        if (!$request->isMethod('POST') || ($configuration->values()['collector_id'] ?? null) === 1) {
             return null;
         }
         return self::message('Notification receivers can only be changed on the Main Data Collector.', 409, $translator);

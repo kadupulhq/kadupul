@@ -27,7 +27,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final readonly class LegacyNotificationReceiverPageController
 {
-    private const array HEADERS = ['Cache-Control' => 'private, no-store'];
     /** managers.php drp_action values for receivers and for notifications. */
     private const array RECEIVER_OPERATIONS = ['1' => 'delete', '2' => 'enable', '3' => 'disable'];
     private const array NOTIFICATION_OPERATIONS = ['1' => 'stop', '2' => 'forward'];
@@ -37,14 +36,12 @@ final readonly class LegacyNotificationReceiverPageController
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), 401, self::HEADERS);
+            return $this->refused(null, $translator);
         }
         try {
             $actor = $access->authorize();
-        } catch (NotificationReceiverAccessDenied $error) {
-            return new Response($translator->trans('Access denied.', [], 'notification_receiver'), $error->unauthenticated ? 401 : 403, self::HEADERS);
-        } catch (\Throwable) {
-            return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], 'notification_receiver'), 502, self::HEADERS);
+        } catch (\Throwable $error) {
+            return $this->refused($error, $translator);
         }
         $post = $request->isMethod('POST');
         $input = $post ? $request->request->all() + $request->query->all() : $request->query->all();
@@ -80,6 +77,19 @@ final readonly class LegacyNotificationReceiverPageController
         } catch (\InvalidArgumentException $error) {
             return NotificationReceiverRequest::message($error->getMessage(), 400, $translator);
         }
+    }
+
+    /**
+     * A missing sign-in or a refused realm check, or 502 when the check could
+     * not finish. Private and plain, so the entry-point classifier reads it as
+     * a response.
+     */
+    private function refused(?\Throwable $error, TranslatorInterface $translator): Response
+    {
+        if ($error === null || $error instanceof NotificationReceiverAccessDenied) {
+            return new Response($translator->trans('Access denied.', [], NotificationReceiverRequest::DOMAIN), $error?->unauthenticated === false ? 403 : 401, NotificationReceiverRequest::HEADERS);
+        }
+        return new Response($translator->trans('Unable to load the notification receiver. Reload before retrying.', [], NotificationReceiverRequest::DOMAIN), 502, NotificationReceiverRequest::HEADERS);
     }
 
     /** @param array<string, mixed> $input chk_<id> boxes and drp_action */
