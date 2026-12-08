@@ -43,6 +43,16 @@ final class LegacyFormGoldenTest extends TestCase
         $this->assertGolden('pages/' . $name, $scenario, true);
     }
 
+    public function testKeptSecretMaskShowsOnlyWhenAValueIsStored(): void
+    {
+        $scenarios = self::scenarios()['methods'];
+        $stored = $this->render($scenarios['textbox_password-keep-stored'])['html'];
+        $empty = $this->render($scenarios['textbox_password-keep-stored-empty'])['html'];
+
+        self::assertSame(2, preg_match_all('/placeholder=["\']\*{8}["\']/', $stored));
+        self::assertStringNotContainsString('placeholder', $empty);
+    }
+
     public function testEveryFieldMethodOnMainHasAGolden(): void
     {
         $covered = array();

@@ -7,14 +7,15 @@
 
 /*
  * The domain editor no longer shows the stored LDAP search password, so a
- * blank submission must keep it rather than overwrite it. The real
+ * blank submission must keep it rather than overwrite it; only the explicit
+ * clear control removes it. The real
  * user_domains.php runs its save action in a child process with the
  * database and request helpers replaced at their boundary.
  */
 
 require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
-function ldap_search_password_save(bool $existing, string $submitted): array
+function ldap_search_password_save(bool $existing, string $submitted, bool $clear = false): array
 {
     $root = dirname(__DIR__, 4);
     /* The page's own includes resolve in a scratch directory with empty stand-ins. */
@@ -31,6 +32,7 @@ function ldap_search_password_save(bool $existing, string $submitted): array
             'server' => 'ldap.example.test', 'port' => '389', 'port_ssl' => '636', 'proto_version' => '3', 'encryption' => '0', 'referrals' => '0', 'mode' => '2',
             'group_member_type' => '1', 'dn' => '', 'group_dn' => '', 'group_attrib' => '', 'search_base' => '', 'search_filter' => '', 'specific_dn' => 'cn=search',
             'specific_password' => $scenario['submitted'], 'cn_full_name' => '', 'cn_email' => '');
+        if ($scenario['clear']) { $_REQUEST['specific_password_clear'] = 'on'; }
         $GLOBALS['saves'] = array();
         function __($text, ...$arguments) { return $text; }
         function cacti_require_post_actions($actions) {}
@@ -56,7 +58,7 @@ function ldap_search_password_save(bool $existing, string $submitted): array
         });
         require $root . '/user_domains.php';
         CHILD;
-    $scenario = array('existing' => $existing, 'submitted' => $submitted);
+    $scenario = array('existing' => $existing, 'submitted' => $submitted, 'clear' => $clear);
     $registration = child_coverage_registration(__FILE__, 'ldap-search-password', $scenario, array('ldap-search-password-save'), array('user_domains.php'), array('user_domains.php'));
     $registration['collectorPrelude'] = 'define("LDAP_SEARCH_PASSWORD_NATIVE_TEST_COVERAGE", true);';
 
@@ -90,6 +92,17 @@ test('a blank search password keeps the stored one', function () {
 
 test('a new search password replaces the stored one', function () {
     expect(ldap_search_password_save(true, 'replacement')['specific_password'])->toBe('replacement');
+});
+
+test('an explicit clear request removes the stored search password', function () {
+    $save = ldap_search_password_save(true, '', true);
+
+    expect($save)->toHaveKey('specific_password')
+        ->and($save['specific_password'])->toBe('');
+});
+
+test('a clear request wins over a typed search password', function () {
+    expect(ldap_search_password_save(true, 'typed', true)['specific_password'])->toBe('');
 });
 
 test('a new directory without a search password stores an empty one', function () {
