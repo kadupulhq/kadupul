@@ -284,6 +284,30 @@ class RouteSamples(unittest.TestCase):
         self.assertIn("VALUES (12,'Value','value','in',1)", rig.statement)
         self.assertEqual('app.php/data-inputs/12/fields/31', sample('app.php/data-inputs/{id}/fields/{field}', 'methods=GET', fixtures))
 
+    def test_graph_rule_criterion_routes_bind_an_item_of_the_sampled_rule(self):
+        class Rig:
+            statements = []
+
+            def sql(self, statement):
+                self.statements.append(statement)
+                if 'INSERT INTO automation_graph_rules ' in statement:
+                    return '61'
+                if 'INSERT INTO automation_match_rule_items ' in statement:
+                    return '73'
+                raise AssertionError(statement)
+        rig = Rig()
+        fixtures = {'devices': 7, 'sites': 9}
+        rows = [row for row in entries() if row[0].startswith('app.php/automation/graph-rules/')]
+        self.assertTrue(any('{item}' in entry for entry, _, _ in rows))
+        route_fixtures(rig, rows, fixtures)
+        self.assertIn('VALUES (61,1,1,', rig.statements[-1])
+        for entry, _, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertNotIn('{', sample(entry, detail, fixtures))
+        self.assertEqual('app.php/automation/graph-rules/61/criteria/device/73/delete',
+                         sample('app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/delete',
+                                'methods=GET requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9};', fixtures))
+
     def test_every_data_source_profile_route_binds_a_real_profile_and_archive(self):
         class Rig:
             def sql(self, statement):
