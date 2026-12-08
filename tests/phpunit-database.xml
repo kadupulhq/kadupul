@@ -40,6 +40,7 @@
       <file>integration/PluginDdlCharsetDatabaseTest.php</file>
       <file>integration/ImportParentRollbackDatabaseTest.php</file>
       <file>Unit/Security/Auth/TreeGroupExceptionParityTest.php</file>
+      <file>integration/GraphTemplateWriterDatabaseTest.php</file>
     </testsuite>
   </testsuites>
 </phpunit>
