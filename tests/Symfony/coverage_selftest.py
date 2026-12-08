@@ -545,7 +545,7 @@ def main():
         'src/Platform/Infrastructure/Legacy/LegacyInstallationUpgrade.php',
         'src/Platform/Infrastructure/Legacy/LegacyWorkerProcess.php')]
     legacy_pages = ('graphs.php', 'cdef.php', 'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
-                    'include/top_header.php', 'include/top_graph_header.php', 'include/top_general_header.php')
+                    'include/top_header.php', 'include/top_header_common.php', 'include/top_graph_header.php', 'include/top_general_header.php')
     wrapper_line = buffered_wrapper_line()
     required += [prefix + path for path in legacy_pages]
     required += [prefix + path for path in additional_required_native_sources(ROOT)]

@@ -1095,7 +1095,7 @@ foreach ([2 => 'files', 3 => 'database', 4 => 'none'] as $argument => $handler) 
     // actual source hash are required before these legacy caller observations enter Clover.
     $legacyCallerPaths = $handler === 'none' ? [] : ['graphs.php', 'cdef.php',
         'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
-        'include/top_header.php', 'include/top_graph_header.php', 'include/top_general_header.php'];
+        'include/top_header.php', 'include/top_header_common.php', 'include/top_graph_header.php', 'include/top_general_header.php'];
     if ($handler !== 'none') {
         $checks = array_merge($checks, [
             'installed legacy write requires actual CSRF before mutation: /graphs.php',
