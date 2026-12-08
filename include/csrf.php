@@ -69,6 +69,10 @@ function kadupul_csrf_enforce(): void
 
 function csrf_error_callback(): never
 {
+    global $config;
+
+    $signedIn = !empty($_SESSION['sess_user_id']);
+
     // Move the visitor to a new session identifier and discard the stored
     // session under the old one. The session data carries over.
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -88,10 +92,21 @@ function csrf_error_callback(): never
     }
 
     raise_message('csrf_timeout');
-    $redirect = validate_redirect_url($_SERVER['REQUEST_URI'] ?? '');
+    if (!$signedIn && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
+        // With nobody signed in, send the browser to the fixed login entry
+        // under the installation's url_path, where the page's own gate would
+        // have shown the login form (or, with guest access, admitted the
+        // guest again after a GET). No return target and none of the posted
+        // data is carried.
+        $redirect = $config['url_path'] . 'login.php';
+        $status = 303;
+    } else {
+        $redirect = validate_redirect_url($_SERVER['REQUEST_URI'] ?? '');
+        $status = 302;
+    }
     $path = parse_url($redirect, PHP_URL_PATH);
     cacti_log('CSRF: Refused a request without a valid token, redirecting to ' . (is_string($path) ? $path : 'index.php'), false, 'AUTH', POLLER_VERBOSITY_DEBUG);
-    header('Location: ' . $redirect);
+    header('Location: ' . $redirect, true, $status);
     exit;
 }
 
