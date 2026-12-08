@@ -3263,8 +3263,8 @@ Differences from legacy:
 - A graph template or data query that was not offered (already linked, or a
   graph template that belongs to a data query) is refused with 422 before a
   worker starts. Linking an already linked item changes nothing, as before.
-- Removing an item that is no longer linked answers 409 instead of silently doing
-  nothing. Removal needs a POST with a Symfony CSRF token; the GET shows a
+- Removing an item that is not linked answers 404 (409 when it is unlinked
+  between the page read and the write) instead of silently doing nothing. Removal needs a POST with a Symfony CSRF token; the GET shows a
   confirmation page.
 - The `device_template_top` and `device_template_edit` plugin hooks print into
   the legacy page and are not run by the Symfony editor. This follows the

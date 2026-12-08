@@ -86,7 +86,8 @@ function device_template_form_expired()
 function device_template_symfony_target($kind, $template_id, $item_id)
 {
     if (empty($template_id)) {
-        return 'app.php/templates/devices/new';
+        // A removal link without its template has nothing to open but the list.
+        return $kind === '' ? 'app.php/templates/devices/new' : 'app.php/templates/devices';
     }
 
     if ($kind !== '' && !empty($item_id)) {

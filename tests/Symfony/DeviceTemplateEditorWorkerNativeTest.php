@@ -213,6 +213,25 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
         self::assertSame($before, $this->state());
     }
 
+    public function testAFailureWhileUnlinkingLeavesTheLinksUnchanged(): void
+    {
+        $before = $this->state();
+        $this->db->exec("CREATE TRIGGER fail_unlink BEFORE DELETE ON host_template_graph FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'injected'");
+        [$status, $answer] = $this->worker(9, 'unlink', 1, ['kind' => 'graph-template', 'item' => 10]);
+        self::assertSame([1, 'failed'], [$status, $answer['status']]);
+        self::assertSame($before, $this->state());
+    }
+
+    public function testASecondaryCollectorRefusesEveryOperation(): void
+    {
+        $before = $this->state();
+        foreach ([['find', 1, []], ['save', 1, $this->payload()], ['link', 1, ['kind' => 'graph-template', 'item' => 11]], ['unlink', 1, ['kind' => 'graph-template', 'item' => 10]]] as [$action, $id, $payload]) {
+            [$status, $answer] = $this->worker(9, $action, $id, $payload, '2');
+            self::assertSame([1, 'failed'], [$status, $answer['status']], $action);
+        }
+        self::assertSame($before, $this->state());
+    }
+
     public function testAMalformedCommandIsRefusedBeforeTheDatabaseIsTouched(): void
     {
         foreach (['not json', '[]', '{"actor":1,"action":"find","id":0,"nonce":"x","payload":[]}', '{"actor":1,"action":"find","id":99999999,"nonce":"' . str_repeat('a', 32) . '","payload":[]}', '{"actor":1,"action":"find","id":0,"nonce":"' . str_repeat('a', 32) . '","payload":[],"extra":1}', str_repeat('x', 5000)] as $input) {
@@ -287,13 +306,13 @@ final class DeviceTemplateEditorWorkerNativeTest extends TestCase
      * @param array<string, mixed> $payload
      * @return array{int, array<string, mixed>}
      */
-    private function worker(int $actor, string $action, int $id, array $payload): array
+    private function worker(int $actor, string $action, int $id, array $payload, string $poller = '1'): array
     {
         $nonce = bin2hex(random_bytes(16));
         $process = new Process(
             [PHP_BINARY, '-d', 'auto_prepend_file=', self::$candidate . '/bin/legacy-device-template-editor.php'],
             self::$candidate,
-            ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema],
+            ['KADUPUL_DEVICE_TEMPLATE_TEST_SCHEMA' => $this->schema, 'KADUPUL_DEVICE_TEMPLATE_TEST_POLLER' => $poller],
             json_encode(['actor' => $actor, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR),
             120
         );
