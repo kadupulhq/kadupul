@@ -2600,7 +2600,6 @@ function db_echo_sql($line, $force = false)
     if (defined('KADUPUL_REDACT_DATABASE_LOGS') && KADUPUL_REDACT_DATABASE_LOGS) {
         return;
     }
-    global $config;
 
     cacti_debug_file_append('cacti-sql.log', get_debug_prefix() . $line);
 }
