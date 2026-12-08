@@ -86,6 +86,8 @@ final class ManagerNativeCoverageTest extends TestCase
         self::assertTrue($document->loadHTML($state['html'], LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET));
         $xpath = new DOMXPath($document);
         self::assertSame('managers.php?action=edit&id=' . $id . '&tab=' . $tab, ltrim($xpath->query('//li[@class="subTab"]/a[@class="selected"]')->item(0)->getAttribute('href'), '/'));
+        // The General tab leaves for the Symfony page of the same receiver.
+        self::assertSame('/app.php/utilities/notification-receivers/' . $id . '/edit', $xpath->query('//li[@class="subTab"]/a[normalize-space(.)="General"]')->item(0)->getAttribute('href'));
         $actual = array();
         foreach ($xpath->query('//tr[starts-with(@id,"line")]') as $row) {
             $cells = $xpath->query('./td', $row);
