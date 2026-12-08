@@ -9,7 +9,7 @@ if (defined('RRD_TEST_PARENT_COVERAGE_STACK')) {
     require_once $coverageRoot . '/tests/Symfony/NativeCoverageStack.php';
     if (!is_array(RRD_TEST_PARENT_COVERAGE_STACK)) throw new RuntimeException('Invalid parent coverage stack.');
     $testVendorPath = Kadupul\Tests\NativeCoverageStack::bootstrap($coverageRoot, RRD_TEST_PARENT_COVERAGE_STACK);
-} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE')) {
+} elseif (defined('POLLER_OUTPUT_TYPE_TEST_COVERAGE') || defined('LEGACY_COMMAND_OUTPUT_TEST_COVERAGE') || defined('AUDIT_TRAIL_TEST_COVERAGE') || defined('SYMFONY_SESSION_TEST_COVERAGE') || defined('DATA_INPUT_LIST_TEST_COVERAGE') || defined('UTILITY_LOG_TEST_COVERAGE') || defined('MEMBERSHIP_EPOCH_TEST_COVERAGE') || (defined('GROUP_COPY_TEST_COVERAGE') && !defined('GROUP_COPY_UNIT_TEST_COVERAGE')) || defined('USER_COPY_TEST_COVERAGE') || defined('CONSOLE_HANDOFF_TEST_COVERAGE') || defined('BROWSER_REALM_DENIAL_TEST_COVERAGE') || defined('LOG_LINK_HELP_WORKER_TEST_COVERAGE')) {
     require_once $coverageRoot . '/include/vendor/autoload.php';
     // Symfony's module suite uses the application's coverage stack. Child
     // reports are serialized into that parent process, so they
@@ -612,6 +612,10 @@ if (defined('NATIVE_SESSION_PERSISTENCE_TEST_COVERAGE')) {
 }
 if (defined('BROWSER_REALM_DENIAL_TEST_COVERAGE')) {
     $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();
+}
+if (defined('LOG_LINK_HELP_WORKER_TEST_COVERAGE')) {
+    $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();
+    foreach (LOG_LINK_HELP_WORKER_TEST_COVERAGE as $logLinkHelpRuntime) $coverageFilter->includeFile($logLinkHelpRuntime);
 }
 if (defined('WORKER_IO_COPY_TEST_COVERAGE')) {
     $coverageFilter = new SebastianBergmann\CodeCoverage\Filter();

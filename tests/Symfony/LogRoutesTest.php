@@ -31,6 +31,7 @@ final class LogRoutesTest extends TestCase
     private array $realms = [18];
     private int $collector = 1;
     private bool $fails = false;
+    private string $purgeOutcome = 'clog_purged';
     /** @var list<array{int, bool, LogFilters}> */
     private array $viewed = [];
     /** @var list<array{int, string}> */
@@ -74,7 +75,7 @@ final class LogRoutesTest extends TestCase
                 throw new \RuntimeException('worker said /var/secret');
             }
             $this->purged[] = [$actor->id, $filename];
-            return 'clog_purged';
+            return $this->purgeOutcome;
         });
         $container->set(LogFiles::class, $files);
         $configuration = $this->createMock(LegacyConfiguration::class);
@@ -138,6 +139,7 @@ final class LogRoutesTest extends TestCase
         self::assertStringNotContainsString('<script>alert', $html);
         self::assertStringContainsString('plain &quot; line', $html);
         self::assertStringContainsString('<option value="&lt;x&gt;.log">&lt;x&gt;.log</option>', $html);
+        self::assertStringContainsString('<thead><tr class="tableHeader"><th scope="col">Entries</th></tr></thead>', $html);
         self::assertStringContainsString('<tr class="clogError">', $html);
         self::assertStringContainsString('Log [Total Lines: 120  - Admin view - Unfiltered]', $html);
         self::assertStringContainsString('href="/logs/user?page=1"', $html);
@@ -190,17 +192,28 @@ final class LogRoutesTest extends TestCase
         self::assertSame(303, $response->getStatusCode(), (string) $response->getContent());
         self::assertSame('/logs?purged=clog_purged', $response->headers->get('Location'));
         self::assertSame([[42, 'cacti.log']], $this->purged);
-        self::assertStringContainsString('Kadupul log purged successfully', (string) $this->get('/logs?purged=clog_purged')->getContent());
+        // The outcome is announced as a status message (an output element), as role="status" did.
+        self::assertStringContainsString('<p class="logPurgeNotice"><output>Kadupul log purged successfully</output></p>', (string) $this->get('/logs?purged=clog_purged')->getContent());
 
         $this->fails = true;
         $failed = $this->post(['_token' => 'csrf-token', 'filename' => 'cacti.log']);
         self::assertSame(502, $failed->getStatusCode());
         self::assertStringNotContainsString('/var/secret', (string) $failed->getContent());
+
+        // An outcome the page has no message for is not passed on as one.
+        $this->fails = false;
+        $this->purgeOutcome = 'deleted';
+        $unknown = $this->post(['_token' => 'csrf-token', 'filename' => 'cacti.log']);
+        self::assertSame(502, $unknown->getStatusCode());
+        self::assertNull($unknown->headers->get('Location'));
+        self::assertStringNotContainsString('deleted', (string) $unknown->getContent());
     }
 
     public function testLegacyEntriesNavigateAndNeverPurge(): void
     {
         self::assertSame('/logs?filename=cacti.log&rfilter=error', $this->get('/logs/legacy?header=false&filename=cacti.log&rfilter=' . base64_encode('error') . '&action=x')->headers->get('Location'));
+        // A search layout.js did not encode passes through as typed.
+        self::assertSame('/logs?rfilter=a%3Cb', $this->get('/logs/legacy?rfilter=' . rawurlencode('a<b'))->headers->get('Location'));
         self::assertSame('/logs/user?page=2', $this->get('/logs/user/legacy?page=2')->headers->get('Location'));
         self::assertSame('/logs/purge?filename=cacti.log', $this->get('/logs/legacy?purge=1&filename=cacti.log')->headers->get('Location'));
         self::assertSame(409, $this->kernel->handle(Request::create('/logs/legacy', 'POST', ['purge_continue' => '1', 'filename' => 'cacti.log']))->getStatusCode());

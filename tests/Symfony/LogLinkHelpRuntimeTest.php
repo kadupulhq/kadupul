@@ -139,7 +139,10 @@ final class LogLinkHelpRuntimeTest extends TestCase
 
             function raise_message($message_id, $message = '', $message_level = 0)
             {
-                $_SESSION['sess_messages'][$message_id] = $message_id;
+                // A test can stand for a purge that raised no outcome.
+                if (!($GLOBALS['runtime_fixture']['silent'] ?? false)) {
+                    $_SESSION['sess_messages'][$message_id] = $message_id;
+                }
             }
 
             function force_session_data()
@@ -168,7 +171,7 @@ final class LogLinkHelpRuntimeTest extends TestCase
         // The production helpers the runtimes call; their database and session
         // neighbours above are replaced.
         require_once $this->root . '/tests/Helpers/PhpSource.php';
-        foreach (['lib/functions.php' => ['tail_file', 'determine_display_log_entry', 'cacti_path_is_within', 'cacti_normalize_windows_path', 'cacti_sizeof', 'get_current_page', 'check_changed', 'kill_session_var'],
+        foreach (['lib/functions.php' => ['tail_file', 'determine_display_log_entry', 'cacti_path_is_within', 'cacti_normalize_windows_path', 'cacti_sizeof', 'get_current_page', 'check_changed', 'kill_session_var', 'is_base64_encoded'],
             'lib/html.php' => ['html_escape', 'html_escape_charset']] as $file => $functions) {
             $source = file_get_contents($this->root . '/' . $file);
             self::assertIsString($source);
@@ -224,6 +227,35 @@ final class LogLinkHelpRuntimeTest extends TestCase
 
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
+    public function testARemovedExternalLinkIsReportedNotRendered(): void
+    {
+        mkdir($this->directory . '/include/content', 0700, true);
+        file_put_contents($this->directory . '/include/content/page.php', '<?php print "content";');
+        // The realm is still granted, but the link row is gone.
+        $this->boot([10007]);
+        $level = ob_get_level();
+        $this->expectExceptionMessage('External link was removed.');
+        try {
+            (new ExternalLinkContentRuntime())->render(7, $this->directory);
+        } finally {
+            self::assertSame($level, ob_get_level());
+        }
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testBuffersTheContentLeftOpenAreFoldedIntoItsHtml(): void
+    {
+        mkdir($this->directory . '/include/content', 0700, true);
+        file_put_contents($this->directory . '/include/content/page.php', '<?php print "outer "; ob_start(); print "inner "; ob_start(); print "innermost";');
+        $this->boot([10007], [], ['contentfile' => 'page.php']);
+        $level = ob_get_level();
+        self::assertSame(['found' => true, 'html' => 'outer inner innermost'], (new ExternalLinkContentRuntime())->render(7, $this->directory));
+        self::assertSame($level, ob_get_level());
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function testExternalLinkContentCannotEscapeItsOutputBoundary(): void
     {
         mkdir($this->directory . '/include/content', 0700, true);
@@ -266,6 +298,18 @@ final class LogLinkHelpRuntimeTest extends TestCase
         self::assertStringContainsString('Log Cleared from Web Management Interface', $log);
         // Messages another page raised survive; the stale purge message is restored, not reported.
         self::assertEqualsCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale'], $_SESSION['sess_messages']);
+
+        // A purge that raised no outcome is not reported as any outcome, and
+        // the stale message is still not taken for it.
+        $GLOBALS['runtime_fixture']['silent'] = true;
+        file_put_contents($this->directory . '/log/cacti.log-20261202', "archived\n");
+        try {
+            (new LogPurgeRuntime())->purge('cacti.log-20261202');
+            self::fail('A purge without an outcome must not be confirmed.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('The log purge outcome could not be confirmed.', $error->getMessage());
+        }
+        self::assertEqualsCanonicalizing(['other_page' => 'kept', 'clog_purged' => 'stale'], $_SESSION['sess_messages']);
     }
 
     #[RunInSeparateProcess]
@@ -301,6 +345,13 @@ final class LogLinkHelpRuntimeTest extends TestCase
         $administrator = (new LogViewRuntime())->view(true, ['reverse' => '2'], true);
         self::assertSame('admin', $administrator['scope']);
         self::assertCount(2, $administrator['rows']);
+
+        // A valid search pattern reaches tail_file() and is returned as typed.
+        $searched = (new LogViewRuntime())->view(true, ['reverse' => '2', 'rfilter' => 'Device\\[7\\]'], false);
+        self::assertNull($searched['regex_error']);
+        self::assertSame('Device\\[7\\]', $searched['filters']['rfilter']);
+        self::assertCount(1, $searched['rows']);
+        self::assertStringContainsString('failed', $searched['rows'][0][1]);
     }
 
     #[RunInSeparateProcess]

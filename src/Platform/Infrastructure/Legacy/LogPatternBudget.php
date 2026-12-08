@@ -27,21 +27,22 @@ final class LogPatternBudget
      *
      * @template T
      * @param callable(): T $work
+     * @param array<string, string> $limits the settings to apply; the budget unless a test names others
      * @return T
      */
-    public static function within(callable $work): mixed
+    public static function within(callable $work, array $limits = self::LIMITS): mixed
     {
         $previous = [];
         try {
-            foreach (self::LIMITS as $name => $value) {
-                if ($name === 'pcre.jit' && ini_get($name) === false) {
-                    continue;
-                }
+            foreach ($limits as $name => $value) {
                 $old = ini_set($name, $value);
-                if ($old === false) {
+                // pcre.jit is absent where PHP has no JIT; every other setting must apply.
+                if ($old === false && ($name !== 'pcre.jit' || ini_get($name) !== false)) {
                     throw new \RuntimeException('The log pattern budget could not be applied.');
                 }
-                $previous[$name] = $old;
+                if ($old !== false) {
+                    $previous[$name] = $old;
+                }
             }
 
             return $work();

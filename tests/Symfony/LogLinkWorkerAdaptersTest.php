@@ -18,7 +18,9 @@ use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use Kadupul\Platform\Contract\OperatorLog;
 use Kadupul\Platform\Domain\Log\LogFilters;
+use Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyLogFiles;
+use Kadupul\Platform\Infrastructure\Legacy\LegacyPageErrorReports;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -127,6 +129,37 @@ final class LogLinkWorkerAdaptersTest extends TestCase
         self::assertNull($this->links(['found' => false, 'html' => ''])->content(new Actor(42, 'operator'), 7));
         $this->expectExceptionMessage('The external link content could not be confirmed.');
         $this->links(['found' => 'yes', 'html' => ''])->content(new Actor(42, 'operator'), 7);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>, bool}> worker answer, confirmed */
+    public static function errorReportAnswers(): iterable
+    {
+        yield 'mailed' => [['reported' => true], true];
+        yield 'debounced' => [['reported' => false], true];
+        yield 'missing' => [[], false];
+        yield 'not a flag' => [['reported' => 1], false];
+    }
+
+    #[DataProvider('errorReportAnswers')]
+    public function testAHelpErrorReportRunsInTheViewersSessionAndNeedsItsAnswer(array $answer, bool $confirmed): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-help-report-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($directory . '/include', 0700, true));
+        self::assertNotFalse(file_put_contents($directory . '/include/config.php', "<?php\n\$url_path = '/kadupul/';\n"));
+        try {
+            $reports = new LegacyPageErrorReports($this->runner($answer), new InstallationConfiguration($directory));
+            if (!$confirmed) {
+                $this->expectExceptionMessage('The page error report could not be confirmed.');
+            }
+            $reports->report(new Actor(42, 'operator'), 'host.php?id=<b>', 500);
+        } finally {
+            // help.php's debounce lives in the viewer's session, so the worker
+            // runs as that viewer, in read mode, without the page's request.
+            self::assertSame([['legacy-help-error.php', ['page_path' => '/kadupul/help.php', 'report_page' => 'host.php?id=<b>', 'report_status' => 500], 42, BrowserWorkerMode::Read]], $this->calls);
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
     }
 
     public function testABlockedUrlIsASecurityLogEntry(): void

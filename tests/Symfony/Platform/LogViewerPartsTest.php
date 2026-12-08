@@ -62,6 +62,22 @@ final class LogViewerPartsTest extends TestCase
         self::assertNotSame('10000', ini_get('pcre.backtrack_limit'));
     }
 
+    public function testABudgetThatCannotBeAppliedRunsNothingAndRestoresWhatItSet(): void
+    {
+        $before = ini_get('pcre.backtrack_limit');
+        $ran = false;
+        try {
+            LogPatternBudget::within(static function () use (&$ran): void {
+                $ran = true;
+            }, ['pcre.backtrack_limit' => '123', 'kadupul.no_such_setting' => '1']);
+            self::fail('A setting that cannot be applied must refuse the work.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('The log pattern budget could not be applied.', $error->getMessage());
+        }
+        self::assertFalse($ran);
+        self::assertSame($before, ini_get('pcre.backtrack_limit'));
+    }
+
     public function testExclusionPatternsMatchAndFailClosed(): void
     {
         self::assertTrue(LogPatternBudget::excluded('/secret/i', 'A SECRET line'));
