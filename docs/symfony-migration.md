@@ -3803,17 +3803,26 @@ write, so a confirmation opened before a graph was created from a template is a
 409. Change Settings defaults come from the `default_graph_width`,
 `default_graph_height` and `default_image_format` settings, read by the page; a
 width or height that is not a whole number in its column is refused on its field
-before the worker. The syncs answer with a page that lists the repairs of each
-template (the old page raised one message per template).
+before the worker. A sync answers 303 to `/templates/graphs/actions/sync-result`, a
+read-only page that lists the repairs of each template (the old page raised one
+message per template), so a refresh repeats the page and never the sync. The
+session is not started by Symfony here, so the counts travel in the redirect URL;
+the page reads the template names again and shows only counts that are whole numbers.
 
 Intentional differences from the old list:
 
 - The old list left a template that a graph uses unselectable (a disabled
   checkbox), so such a template could not be deleted, duplicated, resized or
   synced. Delete keeps that rule: a selection with a template in use is refused
-  with the old tip's text and writes nothing, enforced on the POST too. Duplicate,
-  Change Settings and the two syncs accept it, because the last three are only
-  useful for a template that graphs use.
+  with the old tip's text and writes nothing, in the controller (the early refusal)
+  and again in the worker, which counts the graphs under the lock that its revision
+  check holds, so a stale or forged request and a graph created at the same time
+  cannot get past it. This changes the delete contract of the worker slice, which
+  detached the graphs; the old form enforced it only by a disabled checkbox. The
+  old `graph_templates.php` form (`action=actions`) now answers 409 and writes
+  nothing. Duplicate, Change Settings and the two syncs accept a template in use
+  (the old list did not offer it for them either), because the syncs are only
+  useful for a template that graphs use; this widening is deliberate.
 - A selection of more than 100 templates, a repeated id and a malformed id are
   refused (400) before any read; the old form serialized whatever was posted.
 - The sync result lists the repairs of each template; the old page reported the

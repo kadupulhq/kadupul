@@ -218,6 +218,8 @@ app.php/templates/devices/{id}/edit	symfony:device_template_edit	methods=GET|HEA
 app.php/templates/devices/{id}/{kind}/add	symfony:device_template_link	methods=POST requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/{id}/{kind}/{item}/remove	symfony:device_template_unlink	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries,item=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 12
 app.php/templates/graphs	symfony:admin_graph_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 10
+app.php/templates/graphs/actions/sync-result	symfony:graph_template_sync_result	methods=GET|HEAD; ConsoleAccess realm 8 + realm 10
+app.php/templates/graphs/actions/{operation}	symfony:graph_template_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|resize|sync|quick-sync; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/new	symfony:graph_template_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 10
 app.php/templates/graphs/{id}/edit	symfony:graph_template_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/utilities/login-history	symfony:admin_login_history	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
