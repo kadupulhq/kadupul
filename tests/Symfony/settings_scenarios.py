@@ -36,7 +36,8 @@ def verify_settings(harness, session, user_id, check):
         check(status == 401, 'legacy settings.php refuses an anonymous request')
 
         status, body, url = fetch('/settings.php?tab=mail&header=false')
-        check(status == 200 and urlsplit(url).path == base + '/mail', 'legacy settings.php forwards to the Symfony Mail tab')
+        check(status == 200 and urlsplit(url).path == base + '/mail',
+              f'legacy settings.php forwards to the Symfony Mail tab (HTTP {status} at {url}: {body[:300]!r})')
         check('name="settings_smtp_password" value=""' in body and marker not in body,
               'Symfony settings page never sends a stored secret to the browser')
 
