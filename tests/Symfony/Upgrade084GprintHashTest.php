@@ -5,6 +5,8 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+namespace Kadupul\Tests;
+
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
@@ -30,9 +32,9 @@ final class Upgrade084GprintHashTest extends TestCase
             . ' function db_install_fetch_assoc($sql, $params = array()) { return array(\'data\' => str_contains($sql, \'FROM graph_templates_gprint\') ? array(array(\'id\' => 4), array(\'id\' => 9)) : false); }'
             . ' function get_hash_gprint($id) { return \'gprint-hash-\' . $id; }'
             . ' function generate_hash() { return \'generated\'; }');
-        require dirname(__DIR__, 3) . '/install/upgrades/0_8_4.php';
+        require dirname(__DIR__, 2) . '/install/upgrades/0_8_4.php';
 
-        upgrade_to_0_8_4();
+        \upgrade_to_0_8_4();
 
         $updates = array_values(array_filter($GLOBALS['upgrade084'], static fn(array $call): bool => str_starts_with($call[0], 'UPDATE graph_templates_gprint SET hash=?')));
         self::assertSame([['gprint-hash-4', 4], ['gprint-hash-9', 9]], array_map(static fn(array $call): array => $call[1], $updates));
