@@ -177,6 +177,22 @@ rebase on main before regenerating baselines.
   its failure; `tests/Fixtures/aggregate-caller-save-refusal.php` is the existing
   reference for that refusal.
 
+Recorded for the device template slices (T1, T1b):
+
+- The list keeps the old Class, Graph Template and Devices-in-use filters under
+  their old link parameters (`class`, `graph_template`, `has_hosts`). They are a
+  page-specific extension of the shared list filters, so no other administration
+  list changes. Other template lists with such filters (graph, data and
+  aggregate templates) reuse the same extension point in their own slices.
+- Known race, deferred: `host.host_template_id` has no index, so Delete cannot
+  lock out a device saved with the template by a concurrent request after the
+  dependency check. The legacy page had the same gap. The fix (an index or foreign
+  key) is a schema change and belongs in a separate PR, not in these slices.
+- Sync Devices runs its push-out in the request, as the old page did, with a 600
+  second worker timeout. The web server and PHP-FPM request limits for that route
+  must be at least as long, or the answer is an unknown outcome (repeating is
+  safe).
+
 Intentional differences are listed per slice in its own record, with the reason.
 Candidates already known: GET no longer performs a confirmed removal; unknown
 form fields return 422; names and descriptions are length-checked against their
