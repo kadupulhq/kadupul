@@ -1879,10 +1879,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "Sintaksia ya Grafu ya RRDtool"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "Grafu uliyoomba haipo."
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "Grafu hii haina data iliyohifadhiwa ya kukuza ndani yake."
 
@@ -1893,10 +1889,6 @@ msgstr "Mwonekano wa Zana"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "Inatazama Grafu"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Poller ya Kadupul bado haijaendeshwa."
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1927,6 +1919,10 @@ msgstr "Saraka ya Kache ya Picha haipo.  Tafadhali iunde kwanza na uweke ruhusa 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Saraka ya Kache ya Picha haiandikiki.  Tafadhali weka ruhusa kisha ujaribu kufungua grafu nyingine ya Wakati halisi."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Poller ya Kadupul bado haijaendeshwa."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14391,6 +14387,10 @@ msgstr "mfano -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "mfano 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "Grafu uliyoomba haipo."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."

@@ -33,7 +33,6 @@ final class GraphViewListNativeTest extends TestCase
         self::assertSame($expected, $inputs->item(0)->getAttribute('value'));
         self::assertCount(0, $xpath->query('//x'));
         self::assertStringNotContainsString('<script>alert', $result['html']);
-        self::assertStringContainsString("id='graph_list' value='" . $expected . "'", $result['html']);
         self::assertMatchesRegularExpression('/var graphList = ("[^"\r\n]*");/', $result['html']);
         preg_match('/var graphList = ("[^"\r\n]*");/', $result['html'], $match);
         self::assertSame($expected, json_decode($match[1], true, 512, JSON_THROW_ON_ERROR));
@@ -82,7 +81,21 @@ final class GraphViewListNativeTest extends TestCase
         self::assertSame(array(array(5, 0, true)), $allowed['tree_checks']);
         self::assertStringNotContainsString('<x-tree-pane>', $denied['html']);
         self::assertStringContainsString('<x-tree-pane>5</x-tree-pane>', $allowed['html']);
-        self::assertStringContainsString('refreshMSeconds = 300000;', $allowed['html']);
+        self::assertStringContainsString('data-refresh-ms="300000"', $allowed['html']);
+    }
+
+    public function testTreeLayoutTreatsStoredPreferencesAndTheReturnUrlAsData(): void
+    {
+        $widths = $this->runController(['request' => ['action' => 'tree'], 'settings' => [
+            'min_tree_width' => '300extra', 'max_tree_width' => 'invalid',
+        ]]);
+        self::assertStringContainsString('data-minimum="300" data-maximum="0"', $widths['html']);
+        $tree = $this->runController(['request' => ['action' => 'tree_content'], 'settings' => ['page_refresh' => 'invalid'],
+            'uri' => '/graph_view.php?action=tree_content&node=tree_anchor-5']);
+        self::assertStringContainsString('data-refresh-ms="0"', $tree['html']);
+        self::assertStringContainsString('action=tree&amp;node=tree_anchor-5', $tree['html']);
+        $offsite = $this->runController(['request' => ['action' => 'tree_content'], 'uri' => '//example.invalid/graph_view.php']);
+        self::assertStringContainsString('data-refresh-url="index.php"', $offsite['html']);
     }
 
     /** Only the numeric part of a tree anchor reaches the tree lookup and pane. */

@@ -1,0 +1,108 @@
+{# SPDX-License-Identifier: GPL-2.0-or-later #}
+<script type='text/javascript' nonce="{{ nonce }}">
+
+	var originalWidth = null;
+	var refreshTime   = {{ refresh_ms }};
+	var graphTimeout  = null;
+
+	function initializeGraph() {
+		$('a.iconLink').tooltip();
+
+		$('.graphWrapper').each(function() {
+			var itemWrapper = $(this);
+			var itemGraph   = $(this).find('.graphimage');
+
+			if (itemGraph.length != 1) {
+				itemGraph = itemWrapper;
+			}
+
+			graph_id     = itemGraph.attr('graph_id');
+			rra_id       = itemGraph.attr('rra_id');
+			graph_height = itemGraph.attr('graph_height');
+			graph_width  = itemGraph.attr('graph_width');
+			graph_start  = itemGraph.attr('graph_start');
+			graph_end    = itemGraph.attr('graph_end');
+
+			$.getJSON(urlPath+'graph_json.php?'+
+				'local_graph_id='+graph_id+
+				'&graph_height='+graph_height+
+				'&graph_start='+graph_start+
+				'&graph_end='+graph_end+
+				'&rra_id='+rra_id+
+				'&graph_width='+graph_width+
+				'&disable_cache=true'+
+				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
+				.done(function(data) {
+					wrapper=$('#wrapper_'+data.local_graph_id+'[rra_id=\''+data.rra_id+'\']');
+					wrapper.empty().append(buildGraphImage(data));
+
+					$('#graph_start').val(data.graph_start);
+					$('#graph_end').val(data.graph_end);
+
+					var gr_location = '#graph_'+data.local_graph_id;
+					if (data.rra_id > 0) {
+						gr_location += '[rra_id=\'' + data.rra_id + '\']';
+					}
+
+					$(gr_location).zoom({
+						inputfieldStartTime : 'date1',
+						inputfieldEndTime : 'date2',
+						serverTimeOffset : {{ timezone_offset }}
+					});
+
+					responsiveResizeGraphs(true);
+				})
+				.fail(function(data) {
+					getPresentHTTPError(data);
+				});
+		});
+
+		$('a[id$="_util"]').off('click').on('click', function() {
+			graph_id    = $(this).attr('id').replace('graph_','').replace('_util','');
+			rra_id      = $(this).attr('rra_id');
+			graph_start = $(this).attr('graph_start');
+			graph_end   = $(this).attr('graph_end');
+
+			$.get(urlPath+'graph.php?' +
+				'action=zoom' +
+				'&header=false' +
+				'&local_graph_id='+graph_id+
+				'&rra_id='+rra_id+
+				'&graph_start='+graph_start+
+				'&graph_end='+graph_end)
+				.done(function(data) {
+					$('#main').html(data);
+					$('#breadcrumbs').append($('<li>').append($('<a>', {id: 'nav_util', href: '#'}).text('{{ labels.utility|e('js') }}')));
+					applySkin();
+				})
+				.fail(function(data) {
+					getPresentHTTPError(data);
+				});
+		});
+		$('a[id$="_csv"]').each(function() {
+			$(this).off('click').on('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				document.location = $(this).attr('href');
+				Pace.stop();
+			});
+		});
+		graphTimeout = setTimeout(initializeGraph, refreshTime);
+	}
+
+	$(function() {
+		pageAction = 'graph';
+        $('.graphRealtime').off('click.graphDetail').on('click.graphDetail', function(event) {
+            event.preventDefault();
+            window.open(this.href, this.target, 'directories=no,toolbar=no,menubar=no,resizable=yes,location=no,scrollbars=no,status=no,titlebar=no,width=650,height=300');
+        });
+
+		if (graphTimeout !== null) {
+			clearTimeout(graphTimeout);
+		}
+
+		initializeGraph();
+		$('#navigation').show();
+		$('#navigation_right').show();
+	});
+	</script>

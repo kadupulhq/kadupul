@@ -14,6 +14,7 @@ final class GraphZoomNativeHarness
         $process = null;
         try {
             copy($root . '/graph.php', $directory . '/graph.php');
+            copy($root . '/lib/graph_display.php', $directory . '/lib/graph_display.php');
             file_put_contents($directory . '/include/auth.php', '<?php require ' . var_export($root . '/tests/Fixtures/graph-zoom-native.php', true) . ';');
             foreach (array('rrd', 'graph_zoom', 'html_tree') as $name) {
                 file_put_contents($directory . '/lib/' . $name . '.php', '<?php');
@@ -27,7 +28,7 @@ final class GraphZoomNativeHarness
             }
             $address = stream_socket_get_name($socket, false);
             fclose($socket);
-            $environment = array_merge(getenv(), array('GRAPH_ZOOM_NATIVE_ROOT' => $root, 'GRAPH_ZOOM_NATIVE_DIRECTORY' => $directory, 'GRAPH_ZOOM_NATIVE_SCENARIO' => json_encode($scenario, JSON_THROW_ON_ERROR), 'GRAPH_ZOOM_NATIVE_COVERAGE' => $coverage === null ? '0' : '1'));
+            $environment = array_merge(getenv(), array('APP_ENV' => 'test', 'APP_DEBUG' => '1', 'GRAPH_ZOOM_NATIVE_ROOT' => $root, 'GRAPH_ZOOM_NATIVE_DIRECTORY' => $directory, 'GRAPH_ZOOM_NATIVE_SCENARIO' => json_encode($scenario, JSON_THROW_ON_ERROR), 'GRAPH_ZOOM_NATIVE_COVERAGE' => $coverage === null ? '0' : '1'));
             $command = array(PHP_BINARY, '-d', 'opcache.jit=0', '-d', 'opcache.jit_buffer_size=0', '-d', 'error_reporting=24575', '-d', 'auto_prepend_file=', '-d', 'output_buffering=0', '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-d', 'session.save_path=' . $directory, '-S', $address, '-t', $directory);
             $process = proc_open($command, array(0 => array('pipe', 'r'), 1 => array('file', $directory . '/stdout.log', 'w'), 2 => array('file', $directory . '/stderr.log', 'w')), $pipes, $directory, $environment);
             if (!is_resource($process)) {
@@ -63,7 +64,15 @@ final class GraphZoomNativeHarness
             $html = file_get_contents('http://' . $address . '/graph.php', false, $context);
             $responseHeaders = http_get_last_response_headers();
             $after = time();
-            $state = json_decode(file_get_contents($directory . '/state.json'), true, 512, JSON_THROW_ON_ERROR);
+            // The HTTP body can reach the client before the server finishes its shutdown callback.
+            $stateFile = $directory . '/state.json';
+            for ($attempt = 0; $attempt < 100 && !is_file($stateFile); $attempt++) {
+                usleep(10000);
+            }
+            if (!is_file($stateFile)) {
+                throw new RuntimeException('Native graph request did not finish: ' . file_get_contents($directory . '/stderr.log'));
+            }
+            $state = json_decode(file_get_contents($stateFile), true, 512, JSON_THROW_ON_ERROR);
             if ($coverage !== null) {
                 $reports = glob($directory . '/*.coverage');
                 if (count($reports) !== 1) {

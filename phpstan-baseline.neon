@@ -13,22 +13,10 @@ parameters:
 			path: src/Alerting/Infrastructure/Legacy/LegacyAdministrativeMailDelivery.php
 
 		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Alerting/Infrastructure/Legacy/LegacyAdministrativeMailDelivery.php
-
-		-
 			message: '#^Function send_mail not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Alerting/Infrastructure/Legacy/LegacyAdministrativeMailDelivery.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: src/Alerting/Infrastructure/Legacy/LegacyAdministratorPreferences.php
 
 		-
 			message: '#^Method Kadupul\\Automation\\Contract\\DeviceRules\:\:apply\(\) has parameter \$deviceIds with no value type specified in iterable type array\.$#'
@@ -2641,12 +2629,6 @@ parameters:
 			path: src/Graphing/Infrastructure/Rrd/GraphOptionsGenerator.php
 
 		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: src/Graphing/Infrastructure/Rrd/GraphOptionsGenerator.php
-
-		-
 			message: '#^Function rrd_substituted_text_placeholder not found\.$#'
 			identifier: function.notFound
 			count: 2
@@ -2711,12 +2693,6 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: src/Graphing/Infrastructure/Rrd/GraphOptionsGenerator.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Graphing/Infrastructure/Rrd/LocalRrdtool.php
 
 		-
 			message: '#^Parameter \#1 \$command of function proc_open expects list\<string\>\|string, array\{mixed, ''\-''\} given\.$#'
@@ -3589,31 +3565,7 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
 
 		-
-			message: '#^Function get_nfilter_request_var not found\.$#'
-			identifier: function.notFound
-			count: 3
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
-
-		-
-			message: '#^Function get_request_var not found\.$#'
-			identifier: function.notFound
-			count: 3
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
-
-		-
 			message: '#^Function input_validate_input_number not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
-
-		-
-			message: '#^Function isset_request_var not found\.$#'
-			identifier: function.notFound
-			count: 2
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
-
-		-
-			message: '#^Function raise_message not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php
@@ -3685,12 +3637,6 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 
 		-
-			message: '#^Function __ not found\.$#'
-			identifier: function.notFound
-			count: 5
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-
-		-
 			message: '#^Function __esc not found\.$#'
 			identifier: function.notFound
 			count: 2
@@ -3700,12 +3646,6 @@ parameters:
 			message: '#^Function db_fetch_assoc not found\.$#'
 			identifier: function.notFound
 			count: 2
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-
-		-
-			message: '#^Function get_request_var not found\.$#'
-			identifier: function.notFound
-			count: 8
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 
 		-
@@ -3741,7 +3681,7 @@ parameters:
 		-
 			message: '#^Parameter mixed of print cannot be converted to string\.$#'
 			identifier: print.nonString
-			count: 16
+			count: 11
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 
 		-
@@ -3853,12 +3793,6 @@ parameters:
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionRealms.php
 
 		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionRequests.php
-
-		-
 			message: '#^Function validate_store_request_vars not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -3868,12 +3802,6 @@ parameters:
 			message: '#^Function db_fetch_cell_prepared not found\.$#'
 			identifier: function.notFound
 			count: 1
-			path: src/IdentityAccess/Infrastructure/Legacy/PermissionTemplateGrid.php
-
-		-
-			message: '#^Function get_request_var not found\.$#'
-			identifier: function.notFound
-			count: 3
 			path: src/IdentityAccess/Infrastructure/Legacy/PermissionTemplateGrid.php
 
 		-
@@ -5228,12 +5156,6 @@ parameters:
 
 		-
 			message: '#^Function push_out_host not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Inventory/Infrastructure/Legacy/DeviceMaintenanceExecutor.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Inventory/Infrastructure/Legacy/DeviceMaintenanceExecutor.php
@@ -9481,12 +9403,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
 		-
-			message: '#^Function get_nfilter_request_var not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
 			message: '#^Function html_common_header not found\.$#'
 			identifier: function.notFound
 			count: 1
@@ -9517,21 +9433,9 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
 		-
-			message: '#^Function isset_request_var not found\.$#'
-			identifier: function.notFound
-			count: 3
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
 			message: '#^Function kill_session_var not found\.$#'
 			identifier: function.notFound
 			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Function read_config_option not found\.$#'
-			identifier: function.notFound
-			count: 2
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
 		-
@@ -10556,12 +10460,6 @@ parameters:
 
 		-
 			message: '#^Function is_page_ajax not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
-
-		-
-			message: '#^Function validate_redirect_url not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php

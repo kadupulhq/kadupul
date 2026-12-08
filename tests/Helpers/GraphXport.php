@@ -7,14 +7,15 @@ declare(strict_types=1);
 
 namespace Kadupul\Tests\GraphXport;
 
-/**
- * Runs the shipped graph_xport.php in a child process. The page is evaluated
- * inside a namespace that supplies header(), because the CLI keeps no header
- * list to read back.
- *
- * @param array<array-key, array<string, mixed>>|null $data Optional producer rows; omission retains the single-row fixture.
- */
+/** @param array<array-key, array<string, mixed>>|null $data */
 function runExport(array $meta, ?array $data = null): array
+{
+    [$body, $headers] = runExportResponse(['meta' => $meta, 'data' => $data ?? [['col1' => '1', 'timestamp' => 0]]]);
+    return [ltrim($body, "\xEF\xBB\xBF"), $headers];
+}
+
+/** Invoke the physical endpoint over HTTP with only the native admission and RRDtool producer replaced. */
+function runExportResponse(mixed $result, array $query = [], string $method = 'POST', int $actor = 1): array
 {
     $root = dirname(__DIR__, 2);
     $work = sys_get_temp_dir() . '/kadupul-xport-' . bin2hex(random_bytes(6));
@@ -23,69 +24,70 @@ function runExport(array $meta, ?array $data = null): array
 
     file_put_contents($work . '/include/auth.php', <<<'PHP'
         <?php
-        $_SESSION = array('sess_user_id' => 1);
+        $_SESSION = array('sess_user_id' => (int) getenv('GRAPH_EXPORT_TEST_ACTOR'));
+        header('Content-Security-Policy: script-src nonce-native-test');
+        setcookie('display_fixture', 'native');
         function get_filter_request_var($name) {}
-        function isempty_request_var($name) { return true; }
-        function isset_request_var($name) { return false; }
-        function get_request_var($name, $default = '') { return $name === 'local_graph_id' ? 5 : $default; }
-        function get_nfilter_request_var($name, $default = '') { return $default; }
+        function isempty_request_var($name) { return empty($_GET[$name]); }
+        function isset_request_var($name) { return isset($_GET[$name]); }
+        function get_request_var($name, $default = '') { return $_GET[$name] ?? ($name === 'local_graph_id' ? 5 : $default); }
+        function get_nfilter_request_var($name, $default = '') { return get_request_var($name, $default); }
         function cacti_session_close() {}
         function cacti_log() {}
         define('POLLER_VERBOSITY_MEDIUM', 3);
+        define('FILTER_VALIDATE_MAX_DATE_AS_INT', 2147483647);
+        function html_escape($value) { return htmlspecialchars((string) $value, ENT_QUOTES); }
+        function number_format_i18n($value, $precision, $base = 1000) { return number_format($value, $precision); }
+        final class CactiSecureHeaders { public static function getNonceAttribute() { return 'nonce=fixture'; } }
         function db_fetch_row_prepared($sql, $params = array()) { return array('base_value' => 1000); }
         function __($text, ...$args) { return vsprintf($text, $args); }
         PHP);
     file_put_contents($work . '/lib/rrd.php', <<<'PHP'
         <?php
         function rrdtool_function_xport($local_graph_id, $rra_id, $data, &$meta, $user = 0) {
+            file_put_contents(getcwd() . '/producer.json', json_encode([$local_graph_id, $rra_id, $data, $user]));
             return $GLOBALS['scenario'];
         }
         PHP);
-    file_put_contents($work . '/run.php', <<<'PHP'
-        <?php
-        $GLOBALS['scenario'] = json_decode(stream_get_contents(STDIN), true);
-        $source = preg_replace('/^<\?php/', '', file_get_contents($argv[1]), 1);
-        $GLOBALS['headers'] = array();
-        // Test-only: runs this repository's own page source in a namespace that records header() calls.
-        eval('namespace Kadupul\XportProbe; function header($line) { $GLOBALS["headers"][] = $line; } ' . $source);
-        print "\n--HEADERS--\n" . json_encode($GLOBALS['headers']);
-        PHP);
-
+    file_put_contents($work . '/result.json', json_encode($result, JSON_THROW_ON_ERROR));
+    file_put_contents($work . '/run.php', '<?php require ' . var_export($root . '/include/vendor/autoload.php', true)
+        . '; $GLOBALS["scenario"] = json_decode(file_get_contents(__DIR__ . "/result.json"), true); require ' . var_export($root . '/graph_xport.php', true) . ';');
+    $socket = stream_socket_server('tcp://127.0.0.1:0', $errorCode, $error);
+    if ($socket === false) {
+        throw new \RuntimeException($error);
+    }
+    $address = stream_socket_get_name($socket, false);
+    fclose($socket);
+    $server = new \Symfony\Component\Process\Process(
+        [PHP_BINARY, '-d', 'display_errors=stderr', '-S', $address, 'run.php'],
+        $work,
+        ['APP_ENV' => 'test', 'APP_DEBUG' => '1', 'GRAPH_EXPORT_TEST_ACTOR' => (string) $actor]
+    );
     try {
-        $process = proc_open(
-            array(PHP_BINARY, '-d', 'display_errors=stderr', $work . '/run.php', $root . '/graph_xport.php'),
-            array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')),
-            $pipes,
-            $work
-        );
-        $input = json_encode(array('meta' => $meta, 'data' => $data ?? array(array('col1' => '1', 'timestamp' => 0))), JSON_THROW_ON_ERROR);
-        $offset = 0;
-        while ($offset < strlen($input)) {
-            $written = fwrite($pipes[0], substr($input, $offset));
-            if ($written === false || $written === 0) {
-                throw new \RuntimeException('Unable to send the complete export scenario.');
-            }
-            $offset += $written;
+        $server->start();
+        if (!$server->waitUntil(static fn($type, $text) => str_contains($text, 'Development Server'))) {
+            throw new \RuntimeException('Could not start the graph export fixture.');
         }
-        fclose($pipes[0]);
-        $stdout = stream_get_contents($pipes[1]);
-        $stderr = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        $status = proc_close($process);
+        $options = stream_context_create(['http' => ['method' => $method, 'ignore_errors' => true, 'follow_location' => 0, 'timeout' => 20]]);
+        $body = file_get_contents('http://' . $address . '/graph_xport.php?' . http_build_query($query), false, $options);
+        $headers = http_get_last_response_headers();
+        if ($body === false || !is_array($headers)) {
+            throw new \RuntimeException('Missing graph export response.');
+        }
+        $producer = is_file($work . '/producer.json') ? json_decode(file_get_contents($work . '/producer.json'), true, 512, JSON_THROW_ON_ERROR) : null;
+        expect($server->getErrorOutput())->not->toMatch('/PHP (Warning|Fatal error|Notice):/');
+        return [$body, $headers, $producer];
     } finally {
-        foreach (array('/include/auth.php', '/lib/rrd.php', '/run.php') as $file) {
-            unlink($work . $file);
+        $server->stop();
+        foreach (['include/auth.php', 'lib/rrd.php', 'run.php', 'result.json', 'producer.json'] as $file) {
+            if (is_file($work . '/' . $file)) {
+                unlink($work . '/' . $file);
+            }
         }
         rmdir($work . '/include');
         rmdir($work . '/lib');
         rmdir($work);
     }
-
-    expect($status)->toBe(0, $stderr)->and($stderr)->toBe('');
-    [$body, $headers] = explode("\n--HEADERS--\n", $stdout, 2);
-
-    return array(ltrim($body, "\xEF\xBB\xBF"), json_decode($headers, true));
 }
 
 function parseCsv(string $csv): array

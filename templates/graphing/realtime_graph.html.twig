@@ -1,0 +1,27 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+<html>
+{% if error is defined %}
+    <body><p><strong>{{ error }}</strong></p></body>
+{% else %}
+    <head>{{ head }}</head>
+    <body style="font-size:12px;">
+        <form method="post" action="graph_realtime.php" id="gform">
+            <div id="rtfilter" class="cactiTable center"><div class="filterTable even">
+                <select id="graph_start">{% for value, text in windows %}<option value="{{ value }}"{% if value == window %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+                <select id="ds_step">{% for value, text in intervals %}<option value="{{ value }}"{% if value == step %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+                <select id="size">{% for value in range(100, 40, -10) %}<option value="{{ value }}"{% if value == size %} selected{% endif %}>{{ value }}%</option>{% endfor %}</select>
+                <input type="checkbox" id="thumbnails"{% if thumbnails %} checked{% endif %}><label for="thumbnails">{{ label }}</label>
+            </div></div>
+            <div class="cactiTable center"><span id="countdown" data-suffix="{{ secondsLeft }}">{{ countdown }}</span></div>
+            <div id="image" class="center" style="padding:2px;"></div>
+            <input type="hidden" id="url_path" name="url_path" value="{{ root }}">
+            <input type="hidden" id="local_graph_id" name="local_graph_id" value="{{ graphId }}">
+            <script nonce="{{ nonce }}">{% include 'graphing/realtime_graph.js' %}</script>
+        </form>
+    </body>
+{% endif %}
+</html>

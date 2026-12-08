@@ -1,0 +1,26 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+<div class="break"></div>
+<div class="cactiTable">
+    <div style="float:left"><img src="images/arrow.gif" alt="">&nbsp;</div>
+    <div style="float:right"><input type="button" class="ui-button ui-corner-all ui-widget" id="view" value="{{ labels.view }}" title="{{ labels.viewGraphs }}"></div>
+</div>
+{% if reports %}
+    <div id="addGraphs" style="display:none">
+        <p>{{ labels.prompt }}</p>
+        <table class="cactiTable">
+            <tr><td><label for="report_id">{{ labels.report }}</label></td><td><select id="report_id">
+                {% for report in reports %}<option value="{{ report.id }}">{{ report.name }}</option>{% endfor %}
+            </select></td></tr>
+            <tr><td><label for="timespan">{{ labels.timespan }}</label></td><td><select id="timespan">
+                {% for key, name in timespans %}<option value="{{ key }}"{% if key == timespan %} selected{% endif %}>{{ name }}</option>{% endfor %}
+            </select></td></tr>
+            <tr><td><label for="align">{{ labels.align }}</label></td><td><select id="align">
+                {% for key, name in alignments %}<option value="{{ key }}"{% if key == alignment %} selected{% endif %}>{{ name }}</option>{% endfor %}
+            </select></td></tr>
+        </table>
+    </div>
+{% endif %}

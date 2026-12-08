@@ -1879,10 +1879,6 @@ msgid "RRDtool Graph Syntax"
 msgstr "RRDtool வரைபடத் தொடரியல்"
 
 #: graph.php
-msgid "The Graph you requested does not exist."
-msgstr "நீங்கள் கோரிய வரைபடம் இல்லை."
-
-#: graph.php
 msgid "This Graph has no stored data to zoom into."
 msgstr "பெரிதாக்க இந்த வரைபடத்தில் சேமிக்கப்பட்ட தரவு எதுவும் இல்லை."
 
@@ -1893,10 +1889,6 @@ msgstr "பயன்பாட்டுக் காட்சி"
 #: graph.php
 msgid "Viewing Graph"
 msgstr "வரைபடம் பார்க்கப்படுகிறது"
-
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller இன்னும் இயங்கவில்லை."
 
 #: graph_realtime.php
 msgid " seconds left."
@@ -1927,6 +1919,10 @@ msgstr "படத் தற்காலிக சேமிப்புக் க
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "படத் தற்காலிக சேமிப்புக் கோப்பகம் எழுதக்கூடியதாக இல்லை. அனுமதிகளை அமைத்து, பின்னர் மற்றொரு நிகழ்நேர வரைபடத்தைத் திறக்க முயற்சிக்கவும்."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller இன்னும் இயங்கவில்லை."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -14391,6 +14387,10 @@ msgstr "எடுத்துக்காட்டு -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "எடுத்துக்காட்டு 38.889488"
+
+#: src/Graphing/Infrastructure/Symfony/Controller/GraphDisplayController.php
+msgid "The Graph you requested does not exist."
+msgstr "நீங்கள் கோரிய வரைபடம் இல்லை."
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
