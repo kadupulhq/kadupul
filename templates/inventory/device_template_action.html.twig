@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'device_template' %}
+{% set heading = {
+    delete: t('Delete Device Templates', {}, 'device_template'),
+    duplicate: t('Duplicate Device Templates', {}, 'device_template'),
+    sync: t('Sync Devices', {}, 'device_template')
+}[operation] %}
+{% set intro = {
+    delete: t('Click Continue to delete the following Device Templates.', {}, 'device_template'),
+    duplicate: t('Click Continue to duplicate the following Device Templates. Optionally change the title format for the new Device Templates.', {}, 'device_template'),
+    sync: t('Click Continue to synchronize the devices that use the following Device Templates. This may take some time depending on the number of devices.', {}, 'device_template')
+}[operation] %}
+{% set used_message = t('Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device.', {}, 'device_template') %}
+{% set cancel_url = path('admin_device_templates') %}
+{% block extra_fields %}{% if form.title_format is defined %}{{ form_row(form.title_format) }}{% endif %}{% endblock %}
+{% block items %}{% for template in templates %}<li>{{ template.name }}{% if operation != 'duplicate' %} ({{ 'Devices using it: %count%'|trans({'%count%': template.devices}, 'device_template') }}){% endif %}</li>{% endfor %}{% endblock %}

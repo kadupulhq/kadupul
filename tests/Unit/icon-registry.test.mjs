@@ -85,7 +85,6 @@ const hardCoded = new Map([
   ['graph_xport.php', notMigrated],
   ['graphs.php', notMigrated],
   ['graphs_new.php', notMigrated],
-  ['host_templates.php', notMigrated],
   ['install/install.js', notMigrated],
   ['lib/api_automation.php', notMigrated],
   ['lib/html_form.php', notMigrated],

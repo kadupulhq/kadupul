@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks, ListScreen::DeviceTemplates], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -122,20 +122,24 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
+            if ($screen === ListScreen::DeviceTemplates) {
+                // The editor and the bulk actions are Symfony routes; host_templates.php only forwards.
+                self::assertContains('/templates/devices/new', $links);
+                self::assertContains('/templates/devices/7/edit', $links);
+                self::assertStringNotContainsString('host_templates.php', $html);
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                foreach (['delete', 'duplicate', 'sync'] as $operation) {
+                    self::assertStringContainsString('/templates/devices/actions/' . $operation, $html);
+                }
+                self::assertStringContainsString('Select up to 100 rows at a time.', $html);
+                continue;
+            }
             if ($native) {
                 // SNMP Option Sets and Networks have no PHP forms left to open.
                 self::assertContains('/automation/' . $screen->value . '/new', $links);
                 self::assertContains('/automation/' . $screen->value . '/7/edit', $links);
                 self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
-                continue;
-            }
-            if ($screen === ListScreen::DeviceTemplates) {
-                // The editor is a Symfony route; the bulk actions and advanced filters still open the PHP page.
-                self::assertContains('/templates/devices/new', $links);
-                self::assertContains('/templates/devices/7/edit', $links);
-                self::assertNotContains('/monitor/host_templates.php?' . http_build_query($screen->editQuery(7)), $links);
-                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
                 continue;
             }
             if ($screen->creatable()) {
@@ -296,7 +300,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
-            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
+            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DeviceTemplates], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());

@@ -2963,6 +2963,24 @@ const REVIEWED_FEATURE_ACCESS = [
             'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateEditorAccess.php' => '6114f43d54f44fb1bd6ca854bf9e366a501b1a8014a35c3a5942840a39aadc15',
         ],
     ],
+    '/templates/devices/actions' => [
+        'label' => 'device template',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Inventory\\Application\\Port\\DeviceTemplateEditorAccess',
+        'adapter' => 'Kadupul\\Inventory\\Infrastructure\\Legacy\\LegacyDeviceTemplateEditorAccess',
+        'sources' => [
+            'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateEditorAccess.php' => '6114f43d54f44fb1bd6ca854bf9e366a501b1a8014a35c3a5942840a39aadc15',
+        ],
+    ],
+    '/templates/devices/legacy' => [
+        'label' => 'device template',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Inventory\\Application\\Port\\DeviceTemplateEditorAccess',
+        'adapter' => 'Kadupul\\Inventory\\Infrastructure\\Legacy\\LegacyDeviceTemplateEditorAccess',
+        'sources' => [
+            'src/Inventory/Infrastructure/Legacy/LegacyDeviceTemplateEditorAccess.php' => '6114f43d54f44fb1bd6ca854bf9e366a501b1a8014a35c3a5942840a39aadc15',
+        ],
+    ],
     '/templates/devices/{id}' => [
         'label' => 'device template',
         'realm' => 12,

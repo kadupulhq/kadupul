@@ -48,6 +48,10 @@
     "symfony": "app.php/inventory/devices/legacy"
   },
   {
+    "legacy": "host_templates.php",
+    "symfony": "app.php/templates/devices/legacy"
+  },
+  {
     "legacy": "index.php",
     "symfony": "app.php/console"
   },
