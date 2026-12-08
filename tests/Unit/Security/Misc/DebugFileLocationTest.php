@@ -120,4 +120,6 @@ test('the end-to-end leak checks read the debug file where it is written', funct
     // The creation scenario turns SQL debugging on, so a missing file there is a failure.
     expect(file_get_contents($root . 'device_creation_review_scenarios.py'))->toContain('echo "absent"')
         ->and(file_get_contents($root . 'device_creation_review_scenarios.py'))->toContain("result['stdout'] == 'clean'");
+    // The bulk scenario writes no debug output of its own, so it probes the writer and fails if the probe is not found.
+    expect(file_get_contents($root . 'device_bulk_snmp_scenarios.py'))->toContain('db_echo_sql("bulk-leak-check-probe', 'echo "absent"');
 });
