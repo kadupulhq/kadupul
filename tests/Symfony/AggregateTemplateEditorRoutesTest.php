@@ -195,7 +195,7 @@ final class AggregateTemplateEditorRoutesTest extends TestCase
         self::assertMatchesRegularExpression('/<option value="4" selected="selected">Blue &lt;team&gt;<\/option>/', $page);
         self::assertSame(200, $this->get('/templates/aggregates/3/edit?saved[]=1')->getStatusCode());
         foreach (['1' => 'Aggregate Template saved.', 'unchanged' => 'Nothing changed, so nothing was saved.'] as $flag => $message) {
-            self::assertStringContainsString($message, (string) $this->get('/templates/aggregates/3/edit?saved=' . $flag)->getContent());
+            self::assertStringContainsString('<output>' . $message . '</output>', (string) $this->get('/templates/aggregates/3/edit?saved=' . $flag)->getContent());
         }
         self::assertSame('', (string) $this->kernel->handle(Request::create('/templates/aggregates/3/edit', 'HEAD'))->getContent());
     }
