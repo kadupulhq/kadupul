@@ -10162,6 +10162,14 @@ msgstr "%s KB"
 msgid "%s Bytes"
 msgstr "%s B"
 
+#: lib/clog_webapi.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/clog_webapi.php
+msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
+msgstr ""
+
 #: lib/clog_webapi.php utilities.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
@@ -18342,3 +18350,11 @@ msgstr "primer -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "primer 38.889488"
+
+#: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""

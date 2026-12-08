@@ -10473,6 +10473,14 @@ msgstr " - व्यवस्थापक अनफ़िल्टर्ड"
 msgid " - Admin view"
 msgstr " - व्यवस्थापक दृश्य"
 
+#: lib/clog_webapi.php
+msgid "The expression is not valid."
+msgstr ""
+
+#: lib/clog_webapi.php
+msgid "The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/."
+msgstr ""
+
 #: lib/clog_webapi.php utilities.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
@@ -18219,3 +18227,11 @@ msgstr "VDEFs [नया]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF जो उपयोग में हैं उन्हें हटाया नहीं जा सकता है। उपयोग में एक ग्राफ या एक ग्राफ टेम्पलेट द्वारा संदर्भित के रूप में परिभाषित किया गया है।"
+
+#: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
