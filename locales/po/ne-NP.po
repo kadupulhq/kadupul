@@ -127,7 +127,7 @@ msgstr "ग्राफ(हरू) सम्बद्ध गर्नुहो�
 msgid "Associate with Aggregate"
 msgstr "एकत्रित ग्राफसँग सम्बद्ध गर्नुहोस्"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
@@ -186,7 +186,7 @@ msgstr "निम्न ग्राफ(हरू)लाई एकत्रि�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "निम्न एकत्रित ग्राफ(हरू)लाई ट्री शाखाअन्तर्गत राख्न 'जारी राख्नुहोस्' मा क्लिक गर्नुहोस्।"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php

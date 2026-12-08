@@ -127,7 +127,7 @@ msgstr "গ্রাফ সংযুক্ত করুন"
 msgid "Associate with Aggregate"
 msgstr "অ্যাগ্রিগেটের সাথে সংযুক্ত করুন"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
@@ -186,7 +186,7 @@ msgstr "অ্যাগ্রিগেট থেকে নিম্নলিখ�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "নিম্নলিখিত অ্যাগ্রিগেট গ্রাফ(সমূহ)-কে ট্রি ব্রাঞ্চের অধীনে রাখতে 'Continue'-তে ক্লিক করুন।"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
