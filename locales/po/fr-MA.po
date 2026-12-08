@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul French (Morocco) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:20-0800\n"
+"POT-Creation-Date: 2026-12-08 10:58-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: French (Morocco)\n"
@@ -2600,7 +2600,7 @@ msgstr "Le nombre de graphiques utilisant ce modèle de graphique."
 msgid "The vertical label for the resulting Graphs."
 msgstr "L'étiquette verticale pour les graphiques résultants."
 
-#: graph_templates.php
+#: graph_templates.php graph_templates_items.php
 msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
 msgstr ""
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Romanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:20-0800\n"
+"POT-Creation-Date: 2026-12-08 10:58-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Romanian\n"
@@ -2621,7 +2621,7 @@ msgstr "Numărul de grafice care utilizează acest șablon de grafic."
 msgid "The vertical label for the resulting Graphs."
 msgstr "Eticheta verticală a graficelor rezultate."
 
-#: graph_templates.php
+#: graph_templates.php graph_templates_items.php
 msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
 msgstr ""
 

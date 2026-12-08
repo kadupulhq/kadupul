@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:20-0800\n"
+"POT-Creation-Date: 2026-12-08 10:58-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -2600,7 +2600,7 @@ msgstr "ఈ గ్రాఫ్ టెంప్లేట్‌ను ఉపయో
 msgid "The vertical label for the resulting Graphs."
 msgstr "ఫలిత గ్రాఫ్‌ల కోసం నిలువు లేబుల్."
 
-#: graph_templates.php
+#: graph_templates.php graph_templates_items.php
 msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
 msgstr ""
 

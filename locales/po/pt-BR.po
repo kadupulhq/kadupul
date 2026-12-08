@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:20-0800\n"
+"POT-Creation-Date: 2026-12-08 10:58-0800\n"
 "PO-Revision-Date: 2024-06-25 21:23+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -2601,7 +2601,7 @@ msgstr "O número de Gráficos que utilizam este Modelo de Gráfico."
 msgid "The vertical label for the resulting Graphs."
 msgstr "A etiqueta vertical para os Gráficos resultantes."
 
-#: graph_templates.php
+#: graph_templates.php graph_templates_items.php
 msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
 msgstr ""
 

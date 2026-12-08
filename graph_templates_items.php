@@ -57,25 +57,10 @@ switch (get_request_var('action')) {
 
         break;
     case 'item_remove':
-        get_filter_request_var('graph_template_id');
-
-        item_remove();
-
-        header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_request_var('graph_template_id'));
-        break;
     case 'item_movedown':
-        get_filter_request_var('graph_template_id');
-
-        item_movedown();
-
-        header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_request_var('graph_template_id'));
-        break;
     case 'item_moveup':
-        get_filter_request_var('graph_template_id');
+        item_refused();
 
-        item_moveup();
-
-        header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_request_var('graph_template_id'));
         break;
     case 'item_edit':
         top_header();
@@ -261,80 +246,15 @@ function form_save()
     item - Graph Items
    ----------------------- */
 
-function item_movedown()
+function item_refused()
 {
-    item_move('next');
-}
-
-function item_moveup()
-{
-    item_move('previous');
-}
-
-function item_move($direction)
-{
-    /* ================= input validation ================= */
-    get_filter_request_var('id');
-    get_filter_request_var('graph_template_id');
-    /* ==================================================== */
-
-    global $graph_item_types;
-
-    $arr        = get_graph_group(get_request_var('id'));
-    $next_id    = get_graph_parent(get_request_var('id'), $direction);
-
-    $graph_type = db_fetch_cell_prepared(
-        'SELECT graph_type_id
-		FROM graph_templates_item
-		WHERE id = ?',
-        array(get_request_var('id'))
-    );
-
-    $text_type  = $graph_item_types[$graph_type];
-
-    if (!empty($next_id) && isset($arr[get_request_var('id')])) {
-        move_graph_group(get_request_var('id'), $arr, $next_id, $direction);
-    } elseif (!preg_match('/(AREA|STACK|LINE)/', $text_type)) {
-        /* this is so we know the "other" graph item to propagate the changes to */
-        $next_item = get_item('graph_templates_item', 'sequence', get_request_var('id'), array('graph_template_id' => get_request_var('graph_template_id'), 'local_graph_id' => 0), $direction);
-
-        $move = $direction === 'next' ? 'move_item_down' : 'move_item_up';
-        $move('graph_templates_item', get_request_var('id'), array('graph_template_id' => get_request_var('graph_template_id'), 'local_graph_id' => 0));
-    }
-
-    if (!isempty_request_var('graph_template_id')) {
-        resequence_graphs_simple(get_request_var('graph_template_id'));
-    }
-}
-
-function item_remove()
-{
-    /* ================= input validation ================= */
-    get_filter_request_var('id');
-    get_filter_request_var('graph_template_id');
-    /* ==================================================== */
-
-    db_execute_prepared('DELETE FROM graph_templates_item WHERE id = ?', array(get_request_var('id')));
-    db_execute_prepared('DELETE FROM graph_templates_item WHERE local_graph_template_item_id = ?', array(get_request_var('id')));
-
-    /* delete the graph item input if it is empty */
-    $graph_item_inputs = db_fetch_assoc_prepared('SELECT
-		graph_template_input.id
-		FROM (graph_template_input, graph_template_input_defs)
-		WHERE graph_template_input.id = graph_template_input_defs.graph_template_input_id
-		AND graph_template_input.graph_template_id = ?
-		AND graph_template_input_defs.graph_template_item_id = ?
-		GROUP BY graph_template_input.id', array(get_request_var('graph_template_id'), get_request_var('id')));
-
-    if (cacti_sizeof($graph_item_inputs) > 0) {
-        foreach ($graph_item_inputs as $graph_item_input) {
-            if (cacti_sizeof(db_fetch_assoc_prepared('SELECT graph_template_input_id FROM graph_template_input_defs WHERE graph_template_input_id = ?', array($graph_item_input['id']))) == 1) {
-                db_execute_prepared('DELETE FROM graph_template_input WHERE id = ?', array($graph_item_input['id']));
-            }
-        }
-    }
-
-    db_execute_prepared('DELETE FROM graph_template_input_defs WHERE graph_template_item_id = ?', array(get_request_var('id')));
+    // Moving and removing graph template items moved to /templates/graphs/{id}/items/move and
+    // /templates/graphs/{id}/items/{item}/remove, which write through bin/legacy-graph-template-editor.php.
+    // While both pages coexist, an old form must not move or remove: the Symfony page checks a
+    // revision of the items this one cannot.
+    http_response_code(409);
+    header('Cache-Control: private, no-store');
+    print html_escape(__('This Graph Template form has expired. Open Graph Templates again and use the editor.'));
 }
 
 function item_edit()
