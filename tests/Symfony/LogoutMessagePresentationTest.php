@@ -97,6 +97,8 @@ final class LogoutMessagePresentationTest extends TestCase
             $document = new \DOMDocument();
             @$document->loadHTML('<?xml encoding="utf-8" ?>' . $response->getContent());
             $xpath = new \DOMXPath($document);
+            $this->assertSame('en-US', $document->documentElement->getAttribute('lang'));
+            $this->assertFalse($document->documentElement->hasAttribute('dir'));
             $this->assertSame('Déconnexion automatique', $xpath->evaluate('string(//h1)'));
             $this->assertSame($page->message, $xpath->evaluate('string(//div[@class="logoutTitle"]/p[1])'));
             $this->assertSame('Version <not-markup> | 2004-2026', $xpath->evaluate('string(//div[@class="versionInfo"])'));
@@ -106,6 +108,26 @@ final class LogoutMessagePresentationTest extends TestCase
             $this->assertSame('fixture-nonce" onload="alert(1)', $xpath->evaluate('string(//script[@type="text/javascript"]/@nonce)'));
             $this->assertSame(0, $xpath->query('//script[@type="text/javascript"]/@onload')->length);
             $this->assertSame(0, $xpath->query('//div[@class="logoutTitle"]//script')->length);
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
+    public function testPageLanguageAndDirectionFollowTheNativeLocale(): void
+    {
+        $kernel = new Kernel('test', true);
+        try {
+            $kernel->boot();
+            $twig = $kernel->getContainer()->get('test.service_container')->get('twig');
+            foreach (['he-IL' => 'rtl', 'fr-FR' => null, 'x" onload="alert(1)' => null] as $locale => $direction) {
+                $page = new NativeLogoutPage('', '', '', '', '', '', '', 'nonce', [], null, $locale);
+                $document = new \DOMDocument();
+                @$document->loadHTML($twig->render('platform/logout_message.html.twig', ['page' => $page]));
+                $root = $document->documentElement;
+                $this->assertSame($locale, $root->getAttribute('lang'));
+                $this->assertSame($direction ?? '', $root->getAttribute('dir'));
+                $this->assertFalse($root->hasAttribute('onload'));
+            }
         } finally {
             $kernel->shutdown();
         }
