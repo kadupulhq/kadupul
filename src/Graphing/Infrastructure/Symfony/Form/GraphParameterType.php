@@ -68,8 +68,9 @@ final class GraphParameterType extends AbstractType
                 });
                 $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) use (&$lost): void {
                     if ($lost) {
-                        $domain = $event->getForm()->getRoot()->getConfig()->getOption('translation_domain');
-                        $event->getForm()->get('value')->addError(new FormError($this->translator->trans('Enter a value.', [], is_string($domain) ? $domain : null)));
+                        // Only the graph template editor reads every value (inherit = false), so its catalog is the one to use.
+                        $message = $this->translator->trans('Enter a value.', [], 'graph_template');
+                        $event->getForm()->get('value')->addError(new FormError($message));
                     }
                 });
             }
