@@ -30,6 +30,12 @@ if (PHP_SAPI !== 'cli') {
 // plugin-owned exits retain their native behavior. A source-owned query Closure
 // may overlay validated native page context before bootstrap. These settings
 // are never command input.
+//
+// After an administrator changes the account, native realm checks would print
+// a reload marker and exit, which a worker cannot follow. Refresh the session's
+// cached grants in place, as link.php does, so every realm check that follows
+// reads the stored grants anew.
+defined('CACTI_LINK_SYNC_PERMISSIONS') || define('CACTI_LINK_SYNC_PERMISSIONS', true);
 define('KADUPUL_BROWSER_COMPATIBILITY', true);
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
