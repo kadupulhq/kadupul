@@ -20,7 +20,9 @@ require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 /* In CI a missing prerequisite is a failed check, not a skipped one. */
 function debug_file_prerequisite_missing(string $reason): void
 {
-    if (getenv('CI') !== false && getenv('CI') !== '' && getenv('CI') !== 'false') {
+    $ci = strtolower((string) getenv('CI'));
+
+    if ($ci !== '' && $ci !== '0' && $ci !== 'false') {
         test()->fail('CI requires this test to run: ' . $reason);
     }
     test()->markTestSkipped($reason);
@@ -42,6 +44,7 @@ test('the debug options append to the log directory from the shipped database an
     }
     $root = dirname(__DIR__, 4);
     $logs = array($root . '/log/cacti-option.log', $root . '/log/cacti-sql.log');
+    expect(is_dir($root . '/log') && is_writable($root . '/log'))->toBeTrue('The log directory must exist and be writable');
     foreach ($logs as $log) {
         debug_file_remove_leftover($log);
     }
