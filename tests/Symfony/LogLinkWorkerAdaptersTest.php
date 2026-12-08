@@ -110,9 +110,11 @@ final class LogLinkWorkerAdaptersTest extends TestCase
     {
         $pdo = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
         $pdo->exec('CREATE TABLE external_links(id INTEGER, sortorder INTEGER, title TEXT, contentfile TEXT, style TEXT, extendedstyle TEXT, enabled TEXT, refresh INTEGER)');
-        $pdo->exec("INSERT INTO external_links VALUES(7, 1, 'Status', 'page.php', 'CONSOLE', '', 'on', 30), (8, 1, NULL, 'x.php', 'TAB', '', '', 0)");
+        $pdo->exec("INSERT INTO external_links VALUES(7, 1, 'Status', 'page.php', 'CONSOLE', '', 'on', 30), (8, 1, NULL, 'x.php', 'TAB', '', '', 0), (10, 2, 'Default', 'basic-example.html', 'CONSOLE', '', 'on', NULL)");
         $links = $this->links([], $pdo);
         self::assertEquals(new ExternalLink(7, 1, 'Status', 'page.php', 'CONSOLE', '', true, 30), $links->find(7));
+        // The column's NULL default means no automatic refresh, not an unreadable row.
+        self::assertEquals(new ExternalLink(10, 2, 'Default', 'basic-example.html', 'CONSOLE', '', true, 0), $links->find(10));
         self::assertNull($links->find(9));
         $this->expectExceptionMessage('The external link could not be read.');
         $links->find(8);
