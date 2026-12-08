@@ -31,6 +31,8 @@ final class PluginManagementNativeTest extends TestCase
     private string $directory = '';
     private string $dsn = '';
     private string $credential = '';
+    /** The handed-off session of the previous worker, for cases that span requests. */
+    private ?string $session = null;
 
     protected function setUp(): void
     {
@@ -186,6 +188,28 @@ final class PluginManagementNativeTest extends TestCase
         }
         self::assertSame([], $this->calls());
         self::assertSame(0, (int) $this->database->query('SELECT COUNT(*) FROM plugin_config')->fetchColumn());
+    }
+
+    public function testAPermissionChangeIsAppliedInsteadOfEndingTheWorkers(): void
+    {
+        $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false]);
+        // An administrator changes the account's permissions while it is signed in.
+        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+        $listed = $this->worker('legacy-plugin-list.php', ['filters' => [], 'clear' => false], reuseSession: true);
+        self::assertSame(0, $listed->getExitCode(), $listed->getErrorOutput() . $listed->getOutput());
+        self::assertContains('fixtureplug', array_column(json_decode($listed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['rows'], 'directory'));
+        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+        $installed = $this->worker('legacy-plugin-action.php', ['action' => 'install', 'directory' => 'fixtureplug'], reuseSession: true);
+        self::assertSame(0, $installed->getExitCode(), $installed->getErrorOutput() . $installed->getOutput());
+        self::assertSame('done', json_decode($installed->getOutput(), true, 16, JSON_THROW_ON_ERROR)['outcome']);
+
+        // A revocation in the same session is applied too, before any plugin code runs.
+        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = ' . self::ACTOR . ' AND realm_id = 101');
+        $this->database->exec('UPDATE user_auth SET reset_perms = reset_perms + 1 WHERE id = ' . self::ACTOR);
+        $calls = $this->calls();
+        $revoked = $this->worker('legacy-plugin-action.php', ['action' => 'uninstall', 'directory' => 'fixtureplug'], reuseSession: true);
+        self::assertSame(['status' => 'ok', 'actor' => self::ACTOR, 'outcome' => 'denied'], json_decode($revoked->getOutput(), true, 8, JSON_THROW_ON_ERROR));
+        self::assertSame($calls, $this->calls());
     }
 
     public function testLoadOrderMovesThroughLibPlugins(): void
@@ -356,17 +380,20 @@ final class PluginManagementNativeTest extends TestCase
     }
 
     /** @param array<string, mixed> $entry */
-    private function worker(string $script, array $entry): Process
+    private function worker(string $script, array $entry, bool $reuseSession = false): Process
     {
         $environment = [
             'KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 3),
             'KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn,
             'KADUPUL_BROWSER_DENIAL_SESSION_BACKEND' => 'files',
         ];
-        $seed = new Process([PHP_BINARY, dirname(__DIR__, 2) . '/Fixtures/browser-realm-denial-session.php'], null, $environment, json_encode([
-            'root' => $this->directory, 'actor' => self::ACTOR, 'credential' => $this->credential, 'database' => false], JSON_THROW_ON_ERROR));
-        $seed->mustRun();
-        $session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        if (!$reuseSession || $this->session === null) {
+            $seed = new Process([PHP_BINARY, dirname(__DIR__, 2) . '/Fixtures/browser-realm-denial-session.php'], null, $environment, json_encode([
+                'root' => $this->directory, 'actor' => self::ACTOR, 'credential' => $this->credential, 'database' => false], JSON_THROW_ON_ERROR));
+            $seed->mustRun();
+            $this->session = json_decode($seed->getOutput(), true, 8, JSON_THROW_ON_ERROR)['session_id'];
+        }
+        $session = $this->session;
         $packet = ['actor' => self::ACTOR, 'credential' => $this->credential, 'session_id' => $session, 'session_path' => $this->directory . '/sessions',
             'page_path' => '/fixture/about.php', 'server' => ['REMOTE_ADDR' => '127.0.0.1', 'HTTP_HOST' => 'localhost'],
             'cookies' => ['BrowserRealmDenialFixture' => $session], 'query' => []] + $entry;

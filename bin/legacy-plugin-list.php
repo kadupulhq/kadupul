@@ -11,6 +11,8 @@ declare(strict_types=1);
 // non-CLI request with 404 before it reads input or loads Cacti.
 // The caller has admitted Plugin Management. The handoff rechecks realm 101
 // in this session before the runtime reads plugins/ and plugin_config.
+// Refresh native permission caches in place, as the console home worker does.
+define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'about.php',
     'path' => 'page_path',

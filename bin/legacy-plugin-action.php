@@ -12,6 +12,8 @@ declare(strict_types=1);
 // The caller has admitted Plugin Management and checked the form's CSRF token
 // on a POST. The handoff rechecks realm 101 in this session; the runtime then
 // runs the plugin's own setup.php code in this process, as plugins.php did.
+// Refresh native permission caches in place, as the console home worker does.
+define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'about.php',
     'path' => 'page_path',
