@@ -2413,14 +2413,14 @@ function report_gate_admits(Stmt\ClassMethod $method): bool
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
-    'logout.php' => '59dacd1bbbd21808a6a2fc576b3d9252613f67c14f481b20eb754269c68c9e61',
+    'logout.php' => '257d8d832baf728b01ad5884aae862d6a5ce9e3752f4f0fb693afe632885203b',
     'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php' => '49a1a9f5ca2b68442eaa237b24964a11093b40ee1c9cebbc1e88e562719e2cb7',
-    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '2cc6ef8df06898926492ec80ac06f103f630e44ba7db763547ff1dfd2e6e0823',
+    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '8f52f7476673b9a3c1d3e148274696f5e506875b0b9b146f34dfde216d8977a7',
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'a7f7a96445ef2c9eabe5f274a34e6f817a8bf811ea3834ed0d47144085d9e387',
-    'templates/platform/logout_message.html.twig' => 'f710aad05e2c4ec4aa73aa50d4c09556f0987389067d6d7c54f70fe23cec8b04',
+    'templates/platform/logout_message.html.twig' => '2152ed3bac35d1e62b9461f2d295ba5ec05a28363552c2f3127f678c8f325966',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
