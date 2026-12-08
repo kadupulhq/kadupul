@@ -95,8 +95,8 @@ final class PluginManagementRuntime
                     $info = is_array($info) ? $info : throw new \RuntimeException(self::UNEXPECTED);
                 }
                 // plugins.php inserted an unrecorded directory with its INFO
-                // fields; an INFO without them put NULLs into NOT NULL columns,
-                // which failed under the strict session mode, so it was not listed.
+                // fields. An INFO without them inserted explicit NULLs into NOT
+                // NULL columns, which fails in any SQL mode, so it was not listed.
                 if (!isset($rows[$file]) && !isset($info['status'])) {
                     continue;
                 }
