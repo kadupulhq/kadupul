@@ -127,7 +127,7 @@ msgstr "Knytt til graf(er)"
 msgid "Associate with Aggregate"
 msgstr "Knytt til aggregat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
@@ -186,7 +186,7 @@ msgstr "Klikk på «Fortsett» for å fjerne tilknytningen mellom følgende graf
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Klikk på «Fortsett» for å plassere følgende aggregatgraf(er) under tregrenen."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php

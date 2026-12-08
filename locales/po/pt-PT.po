@@ -128,7 +128,7 @@ msgstr "Gráfico(s) Associado(s)"
 msgid "Associate with Aggregate"
 msgstr "Associar com Agregar"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
@@ -187,7 +187,7 @@ msgstr "Clique em 'Continuar' para desassociar o(s) seguinte(s) Gráfico(s) do A
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Clique em 'Continuar' para colocar o(s) seguinte(s) gráfico(s) agregado(s) sob o ramo de árvore."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php

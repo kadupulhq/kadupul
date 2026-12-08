@@ -127,7 +127,7 @@ msgstr "आलेख संलग्न करा"
 msgid "Associate with Aggregate"
 msgstr "एकत्रित आलेखाशी संलग्न करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
@@ -186,7 +186,7 @@ msgstr "एकत्रित आलेखातून खालील आले
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "खालील एकत्रित आलेख वृक्ष शाखेखाली ठेवण्यासाठी 'पुढे जा' वर क्लिक करा."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
+#: aggregate_graphs.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php lib/clog_webapi.php lib/html.php
 #: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
