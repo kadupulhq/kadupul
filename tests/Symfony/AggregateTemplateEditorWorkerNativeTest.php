@@ -324,6 +324,10 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
         // Graphs of other templates are not touched; item 9 stays skipped and the member graphs keep their own items.
         self::assertSame(['', 'pfx'], [$this->graphs()[3]['gprint_prefix'], $this->graphs()[1]['gprint_prefix']]);
         self::assertSame([['5', '', ''], ['9', 'on', '']], array_map(static fn(array $row): array => [$row['graph_templates_item_id'], $row['item_skip'], $row['item_total']], $this->db->query('SELECT * FROM aggregate_graph_templates_item WHERE aggregate_template_id = 1 ORDER BY graph_templates_item_id')->fetchAll(\PDO::FETCH_ASSOC)));
+        // Graph 21 opted out of propagation and has the one member graph 10; the push-out rebuilds it from that member alone.
+        self::assertSame(['101'], $this->db->query('SELECT task_item_id FROM graph_templates_item WHERE local_graph_id = 21 AND task_item_id > 0 ORDER BY sequence')->fetchAll(\PDO::FETCH_COLUMN));
+        // Another template's graph parameters are not the saved template's.
+        self::assertSame(['500', '500', '500'], $this->db->query('SELECT width FROM aggregate_graph_templates_graph WHERE aggregate_template_id > 1 ORDER BY aggregate_template_id')->fetchAll(\PDO::FETCH_COLUMN));
         // Item 9 is skipped, so each member graph contributes only its first item to the regenerated graph, ahead of the legend totals.
         self::assertSame(['101', '201'], $this->db->query('SELECT task_item_id FROM graph_templates_item WHERE local_graph_id = 20 AND task_item_id > 0 ORDER BY sequence')->fetchAll(\PDO::FETCH_COLUMN));
     }
@@ -409,6 +413,7 @@ final class AggregateTemplateEditorWorkerNativeTest extends TestCase
             'value longer than the column' => [['parameters' => ['unit_exponent_value' => ['override' => true, 'value' => '123456']]], 'unit_exponent_value'],
             'choice not offered' => [['parameters' => ['image_format_id' => ['override' => true, 'value' => '99']]], 'image_format_id'],
             'value outside its grammar' => [['parameters' => ['height' => ['override' => true, 'value' => 'tall']]], 'height'],
+            'item color beyond its column' => [['items' => [5 => ['color_template' => 4294967296, 'skip' => false, 'total' => false]]], null],
             'item the graph template lacks' => [['items' => [77 => ['color_template' => 0, 'skip' => false, 'total' => true]]], 'items'],
         ];
         foreach ($cases as $name => [$override, $field]) {
