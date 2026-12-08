@@ -32,10 +32,10 @@ function themeReady() {
 }
 
 function get_height() {
-	nsh  = parseInt($('#navigation').prop('scrollHeight'));
-	nrsh = parseInt($('#navigation_right').prop('scrollHeight'));
-	nh   = parseInt($('#navigation').height());
-	nrh  = parseInt($('#navigation_right').height());
+	nsh  = Number.parseInt($('#navigation').prop('scrollHeight'));
+	nrsh = Number.parseInt($('#navigation_right').prop('scrollHeight'));
+	nh   = Number.parseInt($('#navigation').height());
+	nrh  = Number.parseInt($('#navigation_right').height());
 	wht  = $(window).height();
 	return Math.max(nsh, nrsh, nh, nrh, wht);
 }
