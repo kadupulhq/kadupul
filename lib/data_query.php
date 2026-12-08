@@ -309,7 +309,7 @@ function data_query_reindex_local($host_id, $snmp_query_id, $query_array)
                 'SELECT dl.id AS local_data_id, dl.host_id,
                 dl.snmp_query_id, dl.snmp_index, dl.orphan,
                 did.data_input_field_id, did.data_template_data_id,
-                did.value AS query_index, "' . $old_sort_field . '" AS sort_field
+                did.value AS query_index, ? AS sort_field
                 FROM data_local AS dl
                 INNER JOIN data_template_data AS dtd
                 ON dl.id = dtd.local_data_id
@@ -321,7 +321,7 @@ function data_query_reindex_local($host_id, $snmp_query_id, $query_array)
                 WHERE dif.data_name="index_value"
                 AND dl.snmp_query_id = ?
                 AND dl.host_id = ?',
-                array($snmp_query_id, $host_id)
+                array($old_sort_field, $snmp_query_id, $host_id)
             );
 
             $previous_types = db_fetch_assoc_prepared('SELECT dl.id AS local_data_id, did.*
