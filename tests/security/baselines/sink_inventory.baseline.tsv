@@ -582,7 +582,6 @@ header_redirect	./aggregate_graphs.php:328	        header('Location: aggregate_g
 header_redirect	./aggregate_graphs.php:552	        header('Location: aggregate_graphs.php?header=false');
 header_redirect	./aggregate_graphs.php:78	        header('Location: aggregate_graphs.php?header=false&action=edit&id=' . get_nfilter_request_var('id'));
 header_redirect	./aggregate_graphs.php:89	        header('Location: aggregate_graphs.php?header=false&action=edit&id=' . $local_graph_id);
-header_redirect	./aggregate_templates.php:89	    header('Location: aggregate_templates.php?header=false');
 header_redirect	./auth_changepassword.php:117	    header('Location: graph_view.php');
 header_redirect	./auth_changepassword.php:269	            header('Location: index.php', true, 303);
 header_redirect	./auth_changepassword.php:362	        header('Location:index.php');

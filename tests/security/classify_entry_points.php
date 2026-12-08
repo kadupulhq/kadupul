@@ -2966,6 +2966,7 @@ const REVIEWED_FEATURE_ACCESS = [
     // worker that reads or writes starts; these keys precede the list page's prefix,
     // which uses AdministrationListAccess.
     '/templates/aggregates/actions' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
+    '/templates/aggregates/legacy' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     '/templates/aggregates/new' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     '/templates/aggregates/{id}' => AGGREGATE_TEMPLATE_EDITOR_ACCESS,
     // The device template editor checks the Device Templates realm itself, before the

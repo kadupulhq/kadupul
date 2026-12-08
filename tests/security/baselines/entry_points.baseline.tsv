@@ -2,7 +2,7 @@ entry	gate	detail
 .php-cs-fixer.php	web-server-denied	nginx; apache: opt-in via .htaccess.dist
 about.php	symfony:forward	forwards to app.php/about/legacy
 aggregate_graphs.php	realm:5	include/auth.php
-aggregate_templates.php	realm:5	include/auth.php
+aggregate_templates.php	symfony:forward	forwards to app.php/templates/aggregates/legacy
 app.php	symfony:front-controller	Symfony kernel; routes listed as app.php/... rows
 app.php/about	symfony:platform_about	methods=GET|HEAD; Symfony Security native session; signed-in account; no realm required
 app.php/about/legacy	symfony:platform_about_legacy	methods=GET|HEAD|POST; Symfony Security native session; signed-in account; no realm required
@@ -205,6 +205,7 @@ app.php/relationships/user-trees-permissions/{id}	symfony:relationships_user_tre
 app.php/session	symfony:session	methods=GET|HEAD; Symfony Security native session; ConsoleAccess realm 8
 app.php/templates/aggregates	symfony:admin_aggregate_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/actions/{operation}	symfony:aggregate_template_action	methods=GET|HEAD|POST requirements=operation=delete; ConsoleAccess realm 8 + realm 5
+app.php/templates/aggregates/legacy	symfony:aggregate_template_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/new	symfony:aggregate_template_create	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/new/{graphTemplateId}	symfony:aggregate_template_create_for	methods=GET|HEAD|POST requirements=graphTemplateId=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/{id}/edit	symfony:aggregate_template_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
