@@ -92,6 +92,40 @@ function clog_line_is_excluded($exclude_regex, $line)
     return preg_match($exclude_regex, $line) !== 0;
 }
 
+/**
+ * clog_exclude_regex_error - why the exclusion pattern can not be applied, or
+ *   null when it can. validate_is_regex() returns true or an error message,
+ *   and checks the expression without delimiters while the filter applies it
+ *   as written, so a pattern also has to compile that way.
+ *
+ * @param string $exclude_regex The exclusion pattern from the settings
+ *
+ * @return string|null
+ */
+function clog_exclude_regex_error($exclude_regex)
+{
+    $valid = validate_is_regex($exclude_regex);
+
+    if ($valid !== true) {
+        return is_string($valid) ? $valid : __('The expression is not valid.');
+    }
+
+    /* the compile warning is the answer here, not something to report for the request */
+    set_error_handler(static fn($severity, $message) => str_starts_with($message, 'preg_match():'));
+
+    try {
+        $compiled = preg_match($exclude_regex, '');
+    } finally {
+        restore_error_handler();
+    }
+
+    if ($compiled === false) {
+        return __('The expression could not be compiled. Write it with delimiters, for example /(Admin|Login)/.');
+    }
+
+    return null;
+}
+
 function clog_purge_logfile()
 {
     global $config;
@@ -139,7 +173,6 @@ function clog_view_logfile()
 {
     global $config;
 
-    $exclude_reported = false;
 
     $clogAdmin = clog_admin();
 
@@ -323,21 +356,27 @@ function clog_view_logfile()
         $hostDescriptions[$host['id']] = html_escape($host['description']);
     }
 
+    /* a pattern that can not be applied is reported once, not for each line */
+    $exclude_error = null;
+
+    if ($exclude_regex != '' && !$clogAdmin) {
+        $exclude_error = clog_exclude_regex_error($exclude_regex);
+
+        if ($exclude_error !== null) {
+            cacti_log('ERROR: The Log Exclusion Regex "' . $exclude_regex . '" can not be used: ' . $exclude_error . ' Log lines stay hidden from users who are not log administrators until it is corrected.', false, 'CLOG');
+        }
+    }
+
     $regex_array = clog_get_regex_array();
     foreach ($logcontents as $item) {
         $new_item = html_escape($item);
 
         $new_item = preg_replace_callback($regex_array['complete'], 'clog_regex_parser', $new_item);
 
-        /* respect the exclusion filter */
+        /* respect the exclusion filter; one that can not be applied hides every line rather than none */
         if ($exclude_regex != '' && !$clogAdmin) {
-            if (validate_is_regex($exclude_regex)) {
-                if (clog_line_is_excluded($exclude_regex, $new_item)) {
-                    continue;
-                }
-            } elseif (!$exclude_reported) {
-                cacti_log('Kadupul Log Exclude Regex "' . $exclude_regex . '" is Invalid.  Update your Exclude Regex to be valid!');
-                $exclude_reported = true;
+            if ($exclude_error !== null || clog_line_is_excluded($exclude_regex, $new_item)) {
+                continue;
             }
         }
 

@@ -20,6 +20,16 @@ if (!function_exists(__NAMESPACE__ . '\clog_line_is_excluded')) {
 
     // test-only eval of source read from this repository, not external input
     eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($source, 'clog_line_is_excluded')); // nosemgrep: php.lang.security.eval-use.eval-use
+    // test-only eval of source read from this repository, not external input
+    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($source, 'clog_exclude_regex_error')); // nosemgrep: php.lang.security.eval-use.eval-use
+    // the shipped validator, not a stand-in: it returns true or an error message, never false
+    // test-only eval of source read from this repository, not external input
+    eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source(file_get_contents(dirname(__DIR__, 4) . '/lib/html_utility.php'), 'validate_is_regex')); // nosemgrep: php.lang.security.eval-use.eval-use
+}
+
+function __($text, ...$arguments)
+{
+    return $arguments ? vsprintf($text, $arguments) : $text;
 }
 
 beforeEach(function () {
@@ -45,12 +55,32 @@ test('a line the exclusion pattern fails on stays hidden', function () {
         ->and(preg_last_error())->toBe(PREG_BACKTRACK_LIMIT_ERROR);
 });
 
+test('the shipped validator reports a problem as a message, so the filter must compare with true', function () {
+    expect(validate_is_regex('/SNMP community/'))->toBeTrue()
+        ->and(validate_is_regex('Admin|Login'))->toBeTrue()
+        ->and(validate_is_regex('/a;b/'))->toBeString()
+        ->and(validate_is_regex(str_repeat('a', 51)))->toBeString();
+});
+
+test('an exclusion pattern that validates but can not be applied is reported', function (string $pattern, ?string $needle) {
+    $error = clog_exclude_regex_error($pattern);
+
+    $needle === null ? expect($error)->toBeNull() : expect($error)->toBeString()->toContain($needle);
+})->with(array(
+    'delimited' => array('/SNMP community/', null),
+    'delimited with an alternation' => array('/(Admin|Login)/', null),
+    /* validates without delimiters, but is applied as written and does not compile */
+    'undelimited' => array('Admin|Login', 'delimiters'),
+    'semicolon' => array('/a;b/', 'semicolon'),
+    'too long' => array('/' . str_repeat('a', 60) . '/', '50 characters'),
+));
+
 /*
  * The shipped clog_view_logfile() for a user who is not a log administrator,
  * so the exclusion branch runs where it ships. Page chrome, request storage
  * and the log reader are replaced at their boundary.
  */
-function clog_exclude_native_view(string $exclude, array $lines): string
+function clog_exclude_native_view(string $exclude, array $lines): array
 {
     require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
     $root = dirname(__DIR__, 4);
@@ -85,8 +115,11 @@ function cacti_sizeof($value) { return is_countable($value) ? count($value) : 0;
 function cacti_count($value) { return cacti_sizeof($value); }
 function db_fetch_assoc($sql) { return array(); }
 function html_escape($text) { return htmlspecialchars((string) $text, ENT_QUOTES); }
-function validate_is_regex($regex) { return @preg_match($regex, '') !== false; }
+$GLOBALS['logged'] = array();
 function cacti_log($message, ...$arguments) { $GLOBALS['logged'][] = $message; }
+require_once $argv[1] . '/tests/Helpers/PhpSource.php';
+// test-only eval of source read from this repository, not external input
+eval(test_php_function_source(file_get_contents($argv[1] . '/lib/html_utility.php'), 'validate_is_regex'));
 class CactiSecureHeaders { public static function getNonceAttribute() { return ''; } }
 $log_tail_lines = array(50 => '50 Lines');
 $page_refresh_interval = array(0 => 'Never');
@@ -106,7 +139,7 @@ $html = ob_get_clean();
 if (str_contains($html, 'Poller finished')) {
     $GLOBALS['nativeChildCoverageMarkers'][] = 'clog-exclusion-rendered';
 }
-print $html;
+print json_encode(array('html' => $html, 'log' => $GLOBALS['logged']), JSON_THROW_ON_ERROR);
 PHP;
     $scenario = array('exclude' => $exclude, 'lines' => $lines);
     $process = proc_open(
@@ -122,13 +155,31 @@ PHP;
     expect(proc_close($process))->toBe(0, $error . $output)->and($error)->toBe('');
     child_coverage_collect($coverage_dir);
 
-    return $output;
+    return json_decode($output, true, 8, JSON_THROW_ON_ERROR);
 }
 
 test('the log view hides excluded lines and lines the exclusion pattern fails on', function () {
-    $html = clog_exclude_native_view('/(a+)+c$|SNMP community/', array('SNMP community changed', str_repeat('a', 30) . 'bc', 'Poller finished'));
+    $view = clog_exclude_native_view('/(a+)+c$|SNMP community/', array('SNMP community changed', str_repeat('a', 30) . 'bc', 'Poller finished'));
+    $html = $view['html'];
 
-    expect($html)->toContain('Poller finished')
+    expect($view['log'])->toBe(array())
+        ->and($html)->toContain('Poller finished')
         ->and($html)->not->toContain('SNMP community')
         ->and($html)->not->toContain(str_repeat('a', 30));
 });
+
+test('a pattern that validates but does not compile hides every line and is logged once', function (string $pattern, string $reason) {
+    $lines = array('SNMP community changed', 'Poller finished', 'Admin login', 'Second line');
+    $view  = clog_exclude_native_view($pattern, $lines);
+
+    /* an unusable filter fails closed; the empty result is the filter's, not a warning for each line */
+    expect($view['html'])->not->toContain('Poller finished')
+        ->and($view['html'])->not->toContain('Admin login')
+        ->and($view['log'])->toHaveCount(1)
+        ->and($view['log'][0])->toContain('can not be used', $reason, 'hidden from users who are not log administrators');
+})->with(array(
+    /* the validator accepts it as a pattern body, but it is applied with its own delimiters */
+    'undelimited' => array('Admin|Login', 'delimiters'),
+    'semicolon' => array('/a;b/', 'semicolon'),
+    'over the length limit' => array('/' . str_repeat('a', 60) . '/', '50 characters'),
+));
