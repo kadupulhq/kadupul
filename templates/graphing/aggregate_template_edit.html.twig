@@ -11,8 +11,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
     <p><a href="{{ path('admin_aggregate_templates') }}">{{ 'Back to Aggregate Templates'|trans }}</a></p>
     <h1>{% if template %}{{ 'Aggregate Template [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Aggregate Template [new]'|trans }}{% endif %}</h1>
-    {% if saved == '1' %}<p role="status">{{ 'Aggregate Template saved.'|trans }}</p>{% endif %}
-    {% if saved == 'unchanged' %}<p role="status">{{ 'Nothing changed, so nothing was saved.'|trans }}</p>{% endif %}
+    {% if saved == '1' %}<output>{{ 'Aggregate Template saved.'|trans }}</output>{% endif %}
+    {% if saved == 'unchanged' %}<output>{{ 'Nothing changed, so nothing was saved.'|trans }}</output>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
         <section aria-labelledby="aggregate-settings">
