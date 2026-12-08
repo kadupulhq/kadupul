@@ -210,7 +210,7 @@ function dsstats_master_handler($type, $forcerun) {
 	// Insert new rows into cache
 	dsstats_insert_hourly_data_into_cache();
 
-	dsstats_log_statistics('HOURLY');
+	dsstats_log_statistics('HOURLY', $type);
 
 	/* see if boost is active or not */
 	$boost_active = read_config_option('boost_rrd_update_enable');
@@ -249,7 +249,7 @@ function dsstats_master_handler($type, $forcerun) {
 				sleep(2);
 			}
 
-			dsstats_log_statistics('DAILY');
+			dsstats_log_statistics('DAILY', $type);
 		}
 	}
 
