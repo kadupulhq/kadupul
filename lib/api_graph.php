@@ -15,7 +15,9 @@ function api_delete_graphs(&$local_graph_ids, $delete_type, $reviewed_data_ids =
         throw new RuntimeException('Reviewed graph removal requires a dependency verifier');
     }
 
-    if ($web_scope !== null) $web_scope->verify();
+    if ($web_scope !== null) {
+        $web_scope->verify();
+    }
 
     /* check for a bad local_graph_id = 0, and remove graphs */
     api_graph_remove_bad_graphs($local_graph_ids);
@@ -24,8 +26,11 @@ function api_delete_graphs(&$local_graph_ids, $delete_type, $reviewed_data_ids =
         return;
     }
 
-    if ($web_scope === null) api_graph_remove_aggregate_items($local_graph_ids, $reviewed_data_ids !== null);
-    else $web_scope->removeAggregateItems($local_graph_ids);
+    if ($web_scope === null) {
+        api_graph_remove_aggregate_items($local_graph_ids, $reviewed_data_ids !== null);
+    } else {
+        $web_scope->removeAggregateItems($local_graph_ids);
+    }
 
     switch ($delete_type) {
         case '2': // delete all data sources referenced by this graph
@@ -107,8 +112,11 @@ function api_delete_graphs(&$local_graph_ids, $delete_type, $reviewed_data_ids =
      * Save the last time a graph was created/updated
      * for Caching.
      */
-    if ($web_scope === null) set_config_option('time_last_change_graph', time());
-    else $web_scope->checked(static fn() => set_config_option('time_last_change_graph', time()));
+    if ($web_scope === null) {
+        set_config_option('time_last_change_graph', time());
+    } else {
+        $web_scope->checked(static fn() => set_config_option('time_last_change_graph', time()));
+    }
 }
 
 function api_graph_remove($local_graph_id)
@@ -241,8 +249,11 @@ function api_graph_remove_multi($local_graph_ids, $reject_aggregates = false, $v
             $i++;
 
             if (($i % 1000) == 0) {
-                if ($web_scope === null) api_graph_remove_aggregate_items($ids_to_delete, $reject_aggregates);
-                else $web_scope->removeAggregateItems(array_map('intval', explode(',', $ids_to_delete)));
+                if ($web_scope === null) {
+                    api_graph_remove_aggregate_items($ids_to_delete, $reject_aggregates);
+                } else {
+                    $web_scope->removeAggregateItems(array_map('intval', explode(',', $ids_to_delete)));
+                }
 
                 $execute("DELETE FROM graph_templates_graph WHERE local_graph_id IN ($ids_to_delete)");
                 $execute("DELETE FROM graph_templates_item WHERE local_graph_id IN ($ids_to_delete)");
@@ -256,8 +267,11 @@ function api_graph_remove_multi($local_graph_ids, $reject_aggregates = false, $v
         }
 
         if ($i > 0) {
-            if ($web_scope === null) api_graph_remove_aggregate_items($ids_to_delete, $reject_aggregates);
-            else $web_scope->removeAggregateItems(array_map('intval', explode(',', $ids_to_delete)));
+            if ($web_scope === null) {
+                api_graph_remove_aggregate_items($ids_to_delete, $reject_aggregates);
+            } else {
+                $web_scope->removeAggregateItems(array_map('intval', explode(',', $ids_to_delete)));
+            }
 
             $execute("DELETE FROM graph_templates_graph WHERE local_graph_id IN ($ids_to_delete)");
             $execute("DELETE FROM graph_templates_item WHERE local_graph_id IN ($ids_to_delete)");
@@ -270,8 +284,11 @@ function api_graph_remove_multi($local_graph_ids, $reject_aggregates = false, $v
          * Save the last time a graph was created/updated
          * for Caching.
          */
-        if ($web_scope === null) set_config_option('time_last_change_graph', time());
-        else $web_scope->checked(static fn() => set_config_option('time_last_change_graph', time()));
+        if ($web_scope === null) {
+            set_config_option('time_last_change_graph', time());
+        } else {
+            $web_scope->checked(static fn() => set_config_option('time_last_change_graph', time()));
+        }
     }
 }
 
@@ -495,7 +512,9 @@ function api_duplicate_graph($_local_graph_id, $_graph_template_id, $graph_title
     $save['title_cache']                   = $graph_template_graph['title_cache'];
 
     foreach ($struct_graph as $field => $array) {
-        if ($array['method'] == 'spacer') continue;
+        if ($array['method'] == 'spacer') {
+            continue;
+        }
         $save[$field] = $graph_template_graph[$field];
         $save['t_' . $field] = $graph_template_graph['t_' . $field];
     }
