@@ -51,6 +51,14 @@ final class LogViewerPartsTest extends TestCase
         self::assertSame([], LogLineMarkup::segments(''));
     }
 
+    public function testALineTheParserCannotReadIsShownAsPlainText(): void
+    {
+        $failed = static fn(\DOMDocument $document, string $wrapped): bool => false;
+        self::assertSame([['text' => 'ERROR &lt;b&gt; Device[7] & more', 'href' => null]], LogLineMarkup::segments('ERROR &amp;lt;b&amp;gt; <a href="host.php?id=7">Device[7]</a> &amp; more', $failed));
+        $empty = static fn(\DOMDocument $document, string $wrapped): bool => $document->loadHTML('<p>no wrapper</p>');
+        self::assertSame([['text' => 'plain', 'href' => null]], LogLineMarkup::segments('plain', $empty));
+    }
+
     public function testCatastrophicPatternsFailWithinTheBudget(): void
     {
         $subject = str_repeat('a', 40) . 'b';
