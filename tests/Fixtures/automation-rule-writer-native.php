@@ -98,8 +98,10 @@ namespace {
     $database_default = $schema;
     $database_hostname = (string) ($dsn['unix_socket'] ?? $dsn['host'] ?? 'localhost');
     $database_port = (string) ($dsn['port'] ?? '3306');
-    $database_username = getenv('KADUPUL_TEST_MYSQL_USER') ?: 'root';
-    $database_password = getenv('KADUPUL_TEST_MYSQL_PASSWORD') ?: '';
+    // The test created the schema with the admin account, which is the only one with rights on it.
+    $credentials = getenv('KADUPUL_TEST_MYSQL_ADMIN_USER') ? 'KADUPUL_TEST_MYSQL_ADMIN_' : 'KADUPUL_TEST_MYSQL_';
+    $database_username = getenv($credentials . 'USER') ?: 'root';
+    $database_password = getenv($credentials . 'PASSWORD') ?: '';
     $database_ssl = false;
     $database_retries = 2;
     $database_persist = false;
