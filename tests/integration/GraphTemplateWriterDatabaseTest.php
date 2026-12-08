@@ -188,6 +188,106 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         }
     }
 
+    /**
+     * Graph template 4 ("Items") holds an area with its legend line (40, 41), a line with its legend line (42, 43)
+     * and a comment (44), in that order; graph 20 uses it with a copy of each item. Input 3 names item 40 alone, and
+     * input 4 names items 40 and 42.
+     */
+    private function seedItems(): void
+    {
+        foreach ([
+            "INSERT INTO graph_templates (id, hash, name, multiple, test_source) VALUES (4, '99999999999999999999999999999999', 'Items', '', '')",
+            "INSERT INTO graph_templates_graph (id, local_graph_template_graph_id, local_graph_id, graph_template_id, title) VALUES (4, 0, 0, 4, 'Items'), (20, 4, 20, 4, 'Items')",
+            "INSERT INTO graph_local (id, graph_template_id, host_id, snmp_query_id, snmp_index) VALUES (20, 4, 0, 0, '')",
+            "INSERT INTO graph_templates_item (id, hash, local_graph_id, graph_template_id, local_graph_template_item_id, task_item_id, color_id, alpha, graph_type_id, consolidation_function_id, text_format, hard_return, sequence) VALUES
+                (40, '', 0, 4, 0, 0, 1, 'FF', 7, 1, 'Area', '', 1), (41, '', 0, 4, 0, 0, 1, 'FF', 9, 1, 'Current', '', 2),
+                (42, '', 0, 4, 0, 0, 2, 'FF', 4, 1, 'Line', '', 3), (43, '', 0, 4, 0, 0, 2, 'FF', 9, 1, 'Average', 'on', 4), (44, '', 0, 4, 0, 0, 0, 'FF', 1, 1, 'Note', '', 5),
+                (140, '', 20, 4, 40, 0, 1, 'FF', 7, 1, 'Area', '', 1), (141, '', 20, 4, 41, 0, 1, 'FF', 9, 1, 'Current', '', 2),
+                (142, '', 20, 4, 42, 0, 2, 'FF', 4, 1, 'Line', '', 3), (143, '', 20, 4, 43, 0, 2, 'FF', 9, 1, 'Average', 'on', 4), (144, '', 20, 4, 44, 0, 0, 'FF', 1, 1, 'Note', '', 5)",
+            "INSERT INTO graph_template_input (id, hash, graph_template_id, name, description, column_name) VALUES (3, '12121212121212121212121212121212', 4, 'Area color', '', 'color_id'), (4, '34343434343434343434343434343434', 4, 'Colors', '', 'color_id')",
+            'INSERT INTO graph_template_input_defs (graph_template_input_id, graph_template_item_id) VALUES (3, 40), (4, 40), (4, 42)',
+        ] as $sql) {
+            $this->admin->exec($sql);
+        }
+        $this->seeded = $this->snapshot();
+    }
+
+    /**
+     * @param array<string, list<array<string, string>>> $tables
+     * @return array<string, string> sequence by item id, for the items of template 4 and their copies in graph 20
+     */
+    private static function sequences(array $tables): array
+    {
+        $found = [];
+        foreach ($tables['graph_templates_item'] as $row) {
+            $row['graph_template_id'] === '4' and $found[$row['id']] = $row['sequence'];
+        }
+
+        return $found;
+    }
+
+    /** @return iterable<string, array{string, string, array<string, string>}> */
+    public static function itemMoves(): iterable
+    {
+        // The group of 40 (40, 41) swaps with the group of 42 (42, 43), every graph follows, and the comment closes the sequence.
+        yield 'a group down past the next group' => ['next', '40', ['40' => '3', '41' => '4', '42' => '1', '43' => '2', '44' => '5', '140' => '3', '141' => '4', '142' => '1', '143' => '2', '144' => '5']];
+        yield 'a group up past the previous group' => ['previous', '42', ['40' => '3', '41' => '4', '42' => '1', '43' => '2', '44' => '5', '140' => '3', '141' => '4', '142' => '1', '143' => '2', '144' => '5']];
+        // A parent with no group beyond it is not moved at all.
+        yield 'the first group up' => ['previous', '40', ['40' => '1', '41' => '2', '42' => '3', '43' => '4', '44' => '5', '140' => '1', '141' => '2', '142' => '3', '143' => '4', '144' => '5']];
+        yield 'the last group down' => ['next', '42', ['40' => '1', '41' => '2', '42' => '3', '43' => '4', '44' => '5', '140' => '1', '141' => '2', '142' => '3', '143' => '4', '144' => '5']];
+        // An item that is not a parent swaps with its neighbour, whatever group that leaves it in.
+        yield 'a legend line up' => ['previous', '41', ['40' => '2', '41' => '1', '42' => '3', '43' => '4', '44' => '5', '140' => '2', '141' => '1', '142' => '3', '143' => '4', '144' => '5']];
+        yield 'a comment up' => ['previous', '44', ['40' => '1', '41' => '2', '42' => '3', '43' => '5', '44' => '4', '140' => '1', '141' => '2', '142' => '3', '143' => '5', '144' => '4']];
+        yield 'the last item down' => ['next', '44', ['40' => '1', '41' => '2', '42' => '3', '43' => '4', '44' => '5', '140' => '1', '141' => '2', '142' => '3', '143' => '4', '144' => '5']];
+        yield 'the first item up' => ['previous', '40', ['40' => '1', '41' => '2', '42' => '3', '43' => '4', '44' => '5', '140' => '1', '141' => '2', '142' => '3', '143' => '4', '144' => '5']];
+    }
+
+    /**
+     * @param array<string, string> $expected the sequence of each item of template 4 and of its copies in graph 20
+     */
+    #[PHPUnit\Framework\Attributes\DataProvider('itemMoves')]
+    public function testTheOldItemMoveSwapsGroupsAndCarriesTheSequenceToEveryGraph(string $direction, string $item, array $expected): void
+    {
+        $this->seedItems();
+        $run = $this->page('item_move', ['id' => $item, 'graph_template_id' => '4'], 'graph_templates_items.php', ['item_move'], [$direction]);
+
+        self::assertSame($expected, self::sequences($run['tables']));
+        // Nothing but the sequence column of this template's items changes, and no other template is touched.
+        $strip = static fn(array $tables): array => array_map(static fn(array $rows): array => array_map(static fn(array $row): array => array_diff_key($row, ['sequence' => true]), $rows), $tables);
+        self::assertSame($strip($this->seeded), $strip($run['tables']));
+        self::assertSame([], $run['hooks']);
+    }
+
+    public function testTheOldItemRemoveDeletesTheItemItsCopiesItsDefinitionsAndAnInputItAloneNamed(): void
+    {
+        $this->seedItems();
+        $run = $this->page('item_remove', ['id' => '40', 'graph_template_id' => '4'], 'graph_templates_items.php', ['item_remove']);
+
+        $tables = $run['tables'];
+        // The item and its copy in graph 20 are gone; the others keep their sequence, so the gap stays.
+        self::assertSame(['41' => '2', '42' => '3', '43' => '4', '44' => '5', '141' => '2', '142' => '3', '143' => '4', '144' => '5'], self::sequences($tables));
+        // Input 3 named item 40 alone and goes; input 4 names item 42 as well and stays, without 40.
+        self::assertSame(['1', '2', '4'], array_column($tables['graph_template_input'], 'id'));
+        self::assertSame([['1', '5'], ['1', '9'], ['2', '7'], ['4', '42']], array_map(static fn(array $row): array => [$row['graph_template_input_id'], $row['graph_template_item_id']], $tables['graph_template_input_defs']));
+        // Everything else is as it was.
+        foreach (['graph_templates', 'graph_templates_graph', 'graph_local', 'snmp_query_graph', 'host_template_graph'] as $table) {
+            self::assertSame($this->seeded[$table], $tables[$table], $table);
+        }
+        self::assertSame([], $run['hooks']);
+    }
+
+    public function testTheOldItemRemoveTrustsTheTemplateIdItIsGiven(): void
+    {
+        // The page never checked that the item belongs to the template it was told: with another template's id it
+        // still deletes the item and its definitions, but finds no input of that template to remove, leaving input 3 empty.
+        $this->seedItems();
+        $run = $this->page('item_remove', ['id' => '40', 'graph_template_id' => '1'], 'graph_templates_items.php', ['item_remove']);
+
+        self::assertNotContains('40', array_column($run['tables']['graph_templates_item'], 'id'));
+        self::assertSame(['1', '2', '3', '4'], array_column($run['tables']['graph_template_input'], 'id'));
+        self::assertSame([['1', '5'], ['1', '9'], ['2', '7'], ['4', '42']], array_map(static fn(array $row): array => [$row['graph_template_input_id'], $row['graph_template_item_id']], $run['tables']['graph_template_input_defs']));
+    }
+
     /** @return array<string, list<array<string, string>>> */
     private function snapshot(): array
     {
@@ -204,13 +304,16 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
 
     /**
      * @param array<string, string> $post
+     * @param list<string> $functions the functions of $script to cut out
+     * @param list<string> $arguments
      * @return array{output: string, status: int, redirects: list<string>, hooks: list<array<int, mixed>>, calls: list<array<int, mixed>>, messages: array<int|string, mixed>, errors: array<string, string>, tables: array<string, list<array<string, string>>>}
      */
-    private function page(string $entry, array $post): array
+    private function page(string $entry, array $post, string $script = 'graph_templates.php', array $functions = ['form_save', 'form_actions'], array $arguments = []): array
     {
         $scenario = [
             'entry' => $entry,
-            'functions' => ['form_save', 'form_actions'],
+            'arguments' => $arguments,
+            'functions' => $functions,
             'post' => $post,
             'get' => [],
             'dump' => self::DUMP,
@@ -221,7 +324,7 @@ final class GraphTemplateWriterDatabaseTest extends TestCase
         $file = $this->directory . '/scenario.json';
         file_put_contents($file, json_encode($scenario, JSON_THROW_ON_ERROR));
         $process = proc_open(
-            [PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-d', 'zend.exception_ignore_args=1', dirname(__DIR__) . '/Fixtures/template-writer-native.php', 'graph_templates.php', $file],
+            [PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'log_errors=0', '-d', 'zend.exception_ignore_args=1', dirname(__DIR__) . '/Fixtures/template-writer-native.php', $script, $file],
             [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes,
             null,
