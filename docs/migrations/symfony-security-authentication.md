@@ -3,6 +3,11 @@
 
 # Symfony Security authentication migration
 
+Superseded: [ADR 0015](../adr/0015-replace-legacy-authentication-with-symfony-security.md)
+replaces ADR 0010, and the remaining work follows the
+[replacement plan](symfony-security-replacement-plan.md). This record stays as
+the history of the slices implemented under ADR 0010.
+
 Status: request authentication for three routes, login/logout presentation,
 shared Logout Everywhere persistence, password verification/complexity, local
 credential/policy coordination and the native account-lockout gate are implemented

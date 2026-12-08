@@ -631,7 +631,8 @@ function api_plugin_install($plugin)
     $proceed = api_plugin_can_install($plugin, $message);
 
     if (!$proceed) {
-        $message .= '<br><br>' . __('Plugin cannot be installed.');
+        // The message is plain text from api_plugin_can_install(); it is shown as HTML here.
+        $message = html_escape($message) . '<br><br>' . __('Plugin cannot be installed.');
 
         if (PHP_SAPI === 'cli') {
             return false;
