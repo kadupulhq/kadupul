@@ -2357,14 +2357,14 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
-    'logout.php' => 'd08751ef97036970410ff14a6a258ae916d7ddce7ee605bbb626f0a5de280ddf',
+    'logout.php' => '865552a0c437764fc8355025ec0bb1f85d98192dbe9a532f7efb823cb4d19fc0',
     'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php' => 'f04ba795dc6a316cdced97d8d691e7e5f29d94d574f294e9d2e13dd778973178',
-    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '2cc6ef8df06898926492ec80ac06f103f630e44ba7db763547ff1dfd2e6e0823',
+    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '8f52f7476673b9a3c1d3e148274696f5e506875b0b9b146f34dfde216d8977a7',
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
-    'templates/platform/logout_message.html.twig' => '9eb1e4a7eeb57166f3a59facc70c86826a214bfc5a78d5651ebd1fbce86ed561',
+    'templates/platform/logout_message.html.twig' => 'd9fc15148873c0bded05bada3f811a74eb77daf970fc77654a4a155388c43125',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => '5c8de6acf0313ac081675e0334c74aa85bb591250a572751d5b8b8f55ca45cba',
     'include/csrf.php' => 'd7cecaee4112b168dc3801c05689b223e313af418ce71b0576173cdd9281f509',
