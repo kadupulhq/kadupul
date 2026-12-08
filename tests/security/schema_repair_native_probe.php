@@ -15,7 +15,7 @@ $cliSource = file_get_contents(__DIR__ . '/cdef_reference_installer_failure_nati
 if (!is_string($webSource) || !is_string($cliSource)) {
     throw new RuntimeException('The actual native installer harness sources are required.');
 }
-foreach (['installerAssert', 'installerSeed', 'webRequest', 'webToken', 'webLifecycleDiagnostics', 'webInstallerForm', 'webInstallerReview', 'webInstallerStart', 'webInstallerStatus'] as $function) {
+foreach (['installerAssert', 'installerSeed', 'webRequest', 'webToken', 'webPageToken', 'webLifecycleDiagnostics', 'webInstallerForm', 'webInstallerReview', 'webInstallerStart', 'webInstallerStatus'] as $function) {
     eval(test_php_function_source($webSource, $function));
 }
 eval(test_php_function_source($cliSource, 'installerRun'));
@@ -232,7 +232,7 @@ try {
     [$status, $body] = webRequest($base . 'install.php', $cookies);
     installerAssert($status === 200 && str_contains($body, 'login_username'), 'actual installer renders normal anonymous login form');
     $token = webToken($body);
-    [$status, $anonymousBody] = webRequest($base . 'step_json.php', $cookies, ['__csrf_magic' => $token, 'data' => ['Step' => 97]]);
+    [$status, $anonymousBody] = webRequest($base . 'step_json.php', $cookies, ['_csrf_token' => webPageToken($body), 'data' => ['Step' => 97]]);
     $anonymous = json_decode($anonymousBody, true);
     installerAssert(
         $status === 200 && is_array($anonymous) && ($anonymous['status'] ?? null) === '500'
@@ -240,7 +240,7 @@ try {
         'actual web installer refuses anonymous valid-CSRF mutation without starting installation'
     );
     [$status] = webRequest($base . 'install.php', $cookies, ['action' => 'login', 'login_username' => 'admin',
-        'login_password' => $password, '__csrf_magic' => $token]);
+        'login_password' => $password, '_csrf_token' => $token]);
     installerAssert($status === 302, 'actual local authentication establishes installer session');
     [$status, $body] = webRequest($base . 'install.php', $cookies);
     installerAssert($status === 200 && !str_contains($body, 'login_username'), 'authenticated installer page uses genuine cookie session');
