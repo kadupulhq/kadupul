@@ -11,8 +11,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <h1>{% if rule %}{{ 'Rule Selection [edit: %name%]'|trans({'%name%': rule.name}, 'graph_rule') }}{% else %}{{ 'Rule Selection [new]'|trans({}, 'graph_rule') }}{% endif %}</h1>
     {% if saved %}<p role="status">{{ 'Graph rule saved.'|trans({}, 'graph_rule') }}</p>{% endif %}
     {% if rule %}
-        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed legacy page with a URL encoded numeric ID. #}
-        <p><a href="{{ installation_path('automation_graph_rules.php') }}?{{ {action: 'edit', id: rule.id}|url_encode }}">{{ 'Device Selection and Graph Creation Criteria'|trans({}, 'graph_rule') }}</a></p>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with a numeric ID. #}
+        <p><a href="{{ path('automation_graph_rule_criteria', {id: rule.id}) }}">{{ 'Device Selection and Graph Creation Criteria'|trans({}, 'graph_rule') }}</a></p>
     {% else %}
         <p>{{ 'Save the rule first; its Device Selection and Graph Creation Criteria are added afterwards.'|trans({}, 'graph_rule') }}</p>
     {% endif %}

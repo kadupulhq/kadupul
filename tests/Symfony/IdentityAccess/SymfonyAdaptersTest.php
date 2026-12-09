@@ -220,10 +220,13 @@ final class SymfonyAdaptersTest extends TestCase
         $resourceAccess = $this->createStub(ResourceAccess::class);
         $resourceAccess->method('canManageTree')->with(7, 7)->willReturn(true);
         $resourceAccess->method('canManageReport')->with(7, 99)->willReturn(false);
+        $resourceAccess->method('canViewGraph')->willReturnCallback(static fn(int $actor, int $graph): bool => $actor === 7 && $graph === 5);
 
         $resourceVoter = new ResourceAccessVoter($resourceAccess);
         $this->assertSame(VoterInterface::ACCESS_GRANTED, $resourceVoter->vote($token, 7, [ResourceAccessVoter::MANAGE_TREE]));
         $this->assertSame(VoterInterface::ACCESS_DENIED, $resourceVoter->vote($token, 99, [ResourceAccessVoter::MANAGE_REPORT]));
         $this->assertSame(VoterInterface::ACCESS_ABSTAIN, $resourceVoter->vote($token, 'not-an-int', [ResourceAccessVoter::MANAGE_TREE]));
+        $this->assertSame(VoterInterface::ACCESS_GRANTED, $resourceVoter->vote($token, 5, [ResourceAccessVoter::VIEW_GRAPH]));
+        $this->assertSame(VoterInterface::ACCESS_DENIED, $resourceVoter->vote($token, 6, [ResourceAccessVoter::VIEW_GRAPH]));
     }
 }
