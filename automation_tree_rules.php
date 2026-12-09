@@ -395,20 +395,20 @@ function automation_tree_rules_remove()
     if ((read_config_option('deletion_verification') == '') || (isset_request_var('confirm'))) {
         db_execute_prepared(
             'DELETE FROM automation_match_rule_items
-			WHERE rule_id = ?
-			AND rule_type = ?',
+            WHERE rule_id = ?
+            AND rule_type = ?',
             array(get_request_var('id'), AUTOMATION_RULE_TYPE_TREE_MATCH)
         );
 
         db_execute_prepared(
             'DELETE FROM automation_tree_rule_items
-			WHERE rule_id = ?',
+            WHERE rule_id = ?',
             array(get_request_var('id'))
         );
 
         db_execute_prepared(
             'DELETE FROM automation_tree_rules
-			WHERE id = ?',
+            WHERE id = ?',
             array(get_request_var('id'))
         );
     }
