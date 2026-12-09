@@ -2359,14 +2359,14 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
 
 // This route renders only an in-process native logout presentation object.
 const LOGOUT_PRESENTATION_SOURCES = [
-    'logout.php' => '59dacd1bbbd21808a6a2fc576b3d9252613f67c14f481b20eb754269c68c9e61',
+    'logout.php' => '257d8d832baf728b01ad5884aae862d6a5ce9e3752f4f0fb693afe632885203b',
     'src/Platform/Infrastructure/Symfony/LegacyLogoutPage.php' => '49a1a9f5ca2b68442eaa237b24964a11093b40ee1c9cebbc1e88e562719e2cb7',
-    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '2cc6ef8df06898926492ec80ac06f103f630e44ba7db763547ff1dfd2e6e0823',
+    'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php' => '8f52f7476673b9a3c1d3e148274696f5e506875b0b9b146f34dfde216d8977a7',
     'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php' => '20a13f081e47d27cad5832203b3acfcd75930167b2d21a6547ca6f63a9675eba',
     'src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php' => 'd709a29dd12cdc0b138266dd01a016d2e0481eeedd62d41c554eacef549c6843',
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
-    'templates/platform/logout_message.html.twig' => 'f710aad05e2c4ec4aa73aa50d4c09556f0987389067d6d7c54f70fe23cec8b04',
+    'templates/platform/logout_message.html.twig' => '2152ed3bac35d1e62b9461f2d295ba5ec05a28363552c2f3127f678c8f325966',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => '3e1fa878208fc64f4c29690354e751463a1e05329f0f7988959436d65d688861',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
@@ -3208,7 +3208,9 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPaletteColorAccess',
         'sources' => [
             'src/Graphing/Infrastructure/Legacy/LegacyPaletteColorAccess.php' => '20cdc2c2051fe11429a9adcdbbf75fcb6e5e20161ad8fe73758ef73424526801',
-            'src/Graphing/Infrastructure/Legacy/PaletteSql.php' => '87a4a7c445777c474ef28235fe5c84b718c531c57a8e73d14c550456e72c2693',
+            'src/Graphing/Infrastructure/Legacy/PaletteSql.php' => 'db26907108c0c5904da5da4cea55582f94c68a687aa7a6d3e94f729d9d896f08',
+
+            'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
     '/graphing/gprint-presets' => [
@@ -3218,7 +3220,9 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyGprintPresetAccess',
         'sources' => [
             'src/Graphing/Infrastructure/Legacy/LegacyGprintPresetAccess.php' => 'f2ca42fd6ad55dad1553b298aa2ac04018c4e9e0a0ab3f57c9100c752ad3206f',
-            'src/Graphing/Infrastructure/Legacy/GprintPresetSql.php' => 'df4f5a7ee047782c1a1e85893599f69bd3463d9f10c23046b8c8f61c8438f31f',
+            'src/Graphing/Infrastructure/Legacy/GprintPresetSql.php' => 'c50153666b0c3ab89a716523a846a16557635537c5892ddf7855303ced5f291c',
+
+            'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
     '/graphing/color-templates' => [
@@ -3228,7 +3232,9 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyColorTemplateAccess',
         'sources' => [
             'src/Graphing/Infrastructure/Legacy/LegacyColorTemplateAccess.php' => '08d987e0995c5c09916bcb5d6980917c7558ae4fd93f8e395734fc390aec196c',
-            'src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php' => 'a97eae170ec6008d41b208437686d11230c3eab13f1f56f692699af0747e27cd',
+            'src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php' => '3dd150496d5439c051673de98c99512aff2f41948be084242fde2081643a5f0b',
+
+            'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
     '/utilities/rrd-check' => [

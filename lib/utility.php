@@ -697,6 +697,7 @@ function push_out_data_input_method($data_input_id)
  * @param array/int $local_data_ids - either a scalar (all ids) or an array of data source to act on
  * @param array $poller_items - the new items for poller cache
  * @param int $poller_id - the poller_id of the buffer
+ * @return true once the cache is written; a failed write throws RuntimeException
  */
 function poller_update_poller_cache_from_buffer($local_data_ids, &$poller_items, $poller_id = 1)
 {
@@ -773,6 +774,8 @@ function poller_update_poller_cache_from_buffer($local_data_ids, &$poller_items,
             file_put_contents(sys_get_temp_dir() . '/cacti-option.log', get_debug_prefix() . cacti_debug_backtrace('time_last_change_poller_item', false, false, 0, 1) . "\n", FILE_APPEND);
         }
     }
+
+    return true;
 }
 
 /** for a given data template, update all input data and the poller cache
