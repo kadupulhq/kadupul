@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Arabic (Morocco) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-06 21:25-0800\n"
+"POT-Creation-Date: 2026-12-08 22:59-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Arabic (Morocco)\n"
@@ -112,7 +112,7 @@ msgstr "محاذاة"
 msgid "All Items"
 msgstr "كل العناصر"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -136,19 +136,19 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php plugins.php tree.php user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php plugins.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: plugins.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php plugins.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح التصفية"
 
@@ -205,10 +205,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "إنشاء تجميع جديد من التجميعات"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php plugins.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: plugins.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -243,11 +243,11 @@ msgid "Disassociate with Aggregate"
 msgstr "فك الارتباط بالتجميع"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php plugins.php tree.php user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php plugins.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "تنفيذ"
 
@@ -271,9 +271,9 @@ msgstr "المبيانات"
 msgid "Hide Item Details"
 msgstr "إخفاء تفاصيل العنصر"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "المعرف"
 
@@ -327,7 +327,7 @@ msgid "No Graphs Found"
 msgstr "لم يتم العثور على أي مبيانات"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -390,17 +390,17 @@ msgid "Return"
 msgstr "عودة"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php plugins.php rrdcleaner.php settings.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php plugins.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php plugins.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
@@ -421,9 +421,9 @@ msgstr "إظهار تفاصيل العنصر"
 msgid "Size"
 msgstr "الحجم"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "قالب"
@@ -470,7 +470,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "تشغيل وضع تصحيح المبيان"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -924,9 +924,8 @@ msgstr "آخر فحص"
 msgid "Location"
 msgstr "الموقع"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php user_admin.php
-#: utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -950,7 +949,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Pollers"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php
+#: automation_devices.php lib/clog_webapi.php
 msgid "Purge"
 msgstr "تطهير"
 
@@ -974,7 +973,7 @@ msgstr "اسم SNMP"
 msgid "Select Template"
 msgstr "تحديد قالب"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php
 #: package_import.php plugins.php templates_import.php user_admin.php
 #: user_group_admin.php utilities.php
@@ -1019,8 +1018,8 @@ msgstr "عدم الإظهار"
 msgid "Edit Rule Settings"
 msgstr "تعديل إعدادات القاعدة"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
@@ -1058,76 +1057,6 @@ msgstr "لم يتم العثور على القاعدة."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "انتهت صلاحية استمارة قاعدة المبيان هذه. افتح القاعدة مرة أخرى واستخدم استمارتها الحالية."
-
-#: include/global_settings.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d دقيقة"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d دقائق"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d ثوانٍ"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "يومي"
-
-#: data_sources.php include/global_arrays.php plugins.php user_admin.php
-#: user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "تعطيل"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "معطل"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: plugins.php user_admin.php user_domains.php user_group_admin.php
-msgid "Enable"
-msgstr "تفعيل"
-
-#: utilities.php
-msgid "Idle"
-msgstr "خامل"
-
-#: tree.php
-msgid "Manual"
-msgstr "يدوي"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "شهري"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "شبكات"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "أبدا"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: utilities.php
-msgid "Refresh"
-msgstr "تحيين"
-
-#: data_debug.php utilities.php
-msgid "Running"
-msgstr "قيد التشغيل"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "أسبوعي"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1334,345 +1263,6 @@ msgstr "عدد المبيانات التي تستخدم هذا اللون."
 #: color.php
 msgid "Unnamed Color"
 msgstr "لون بدون اسم"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<غير محدد>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "نشط"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "الكل"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "جميع الأجهزة"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "نجحت جميع عمليات إصلاح RRDfile."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "تطبيق الإصلاحات المقترحة"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "تتم إعادة تشغيل التصحيح التلقائي لمصدر المعطيات بعد الإصلاح."
-
-#: data_debug.php
-msgid "Check"
-msgstr "الفحص"
-
-#: data_debug.php
-msgid "Command"
-msgstr "الأمر"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "مصدر المعطيات"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "توصيات إصلاح مصدر المعطيات"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "مستكشف أخطاء مصدر المعطيات ومصلحها [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "مستكشف أخطاء مصدر المعطيات ومصلحها [اكتمل التحليل! %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "مستكشف أخطاء مصدر المعطيات ومصلحها [التحيين التلقائي حتى الاكتمال] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "مستكشف أخطاء مصدر المعطيات ومصلحها [التحيين التلقائي حتى تحيين ملف RRD] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "تلقى تصحيح مصدر المعطيات معرّف مصدر معطيات غير صالح."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "بدأ تصحيح مصدر المعطيات."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "هل يطابق مصدر المعطيات ملف RRD؟"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "تلقى إصلاح مصدر المعطيات معرّف مصدر معطيات غير صالح."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "مصادر المعطيات"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "تصحيح الأخطاء"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "حذف جميع الفحوصات"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "حذف الفحص"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "يحدد ما إذا كان لمجمّع المعطيات أو موقع الويب صلاحية الكتابة."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "يحدد ما إذا كان مصدر المعطيات مفعّلًا."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "يحدد ما إذا كان مصدر المعطيات موجودًا في الذاكرة المؤقتة ل Poller."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "يحدد ما إذا كان ملف RRD يتلقى معطيات حديثة صالحة."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "يحدد ما إذا كانت قد تمت الكتابة في ملف RRD بشكل صحيح."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "يحدد ما إذا كان ملف RRD يطابق قالب مصدر المعطيات."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "هل تلقى Poller معطيات صالحة؟"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "هل ملف RRD موجود؟"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "موجود"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "فشل"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "الطابع الزمني للفحص الأول"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "بالنسبة للسمة '%s'، تم العثور على المشكل '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "هل مجلد RRA قابل للكتابة من طرف Poller؟"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "هل ملف RRD قابل للكتابة من طرف Poller؟"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "هل تم تعيين مصدر المعطيات كنشط؟"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "مشكل"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "المشاكل"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "تم العثور على مشاكل! في انتظار تحيين ملف RRD"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "بدون فحوصات"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "بدون جهاز"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "لم يتم العثور على نتيجة أولية! في انتظار تحيين ملف RRD"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "غير منطبق"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "لم يتم الفحص بعد"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "بدون تصحيح الأخطاء"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "غير موجود"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "فشل إصلاح واحد أو أكثر من ملفات RRDfile. راجع سجل Kadupul للاطلاع على الأخطاء."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "ناجح"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "يعمل Poller باسم"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "الملف الشخصي"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "تطابق RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD محيّن"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "مالك ملف RRD"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "تحيين الآن"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "خطوات الإصلاح [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "خطوات الإصلاح [تشغيل الإصلاح من سطر الأوامر]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "إعادة تشغيل التحليل"
-
-#: data_debug.php
-msgid "Results"
-msgstr "النتائج"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "تشغيل الكل"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "تشغيل الفحص"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "تشغيل الفحوصات على مصادر المعطيات المصفّاة حاليًا والاحتفاظ بالنتائج الأخرى"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "الطابع الزمني للفحص الثاني"
-
-#: data_debug.php
-msgid "Started"
-msgstr "بدأ"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "ملخص المشاكل المكتشفة لمصدر المعطيات."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "المعرّف الداخلي لمصدر المعطيات."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "مصدر المعطيات المراد تصحيحه"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "تاريخ بدء التصحيح."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "حالة فحص تصحيح مصدر المعطيات."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "المستخدم الذي طلب التصحيح."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "مصدر المعطيات المطلوب غير متاح."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "المستخدم"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "معطيات صالحة"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "القيمة"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "في انتظار اكتمال فحص مصدر المعطيات"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "في انتظار التحليل وتحيين ملف RRD"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "تحذير"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "هل تم تحيين ملف RRD؟"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "يعمل الموقع الإلكتروني باسم"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "هل تمكّنا من تحويل العنوان؟"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "قابل للكتابة"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1925,6 +1515,12 @@ msgstr "لا يمكن حذف استعلامات المعطيات قيد الاس
 msgid "Data Query Name"
 msgstr "اسم استعلام المعطيات"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "مصدر المعطيات"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2085,6 +1681,16 @@ msgstr "انتهت صلاحية استمارة استعلام المعطيات �
 msgid "XML Path"
 msgstr "مسار XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d دقائق"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d ثوانٍ"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(من قالب المعطيات)"
@@ -2098,9 +1704,19 @@ msgstr "(من الجهاز: %s)"
 msgid "1 Minute"
 msgstr "دقيقة واحدة"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "نشط"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "التجميعات"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "الكل"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2198,6 +1814,11 @@ msgstr "حقول عنصر مصدر المعطيات"
 msgid "Data Source Name"
 msgstr "اسم مصدر المعطيات"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "مصادر المعطيات"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2256,6 +1877,11 @@ msgstr[5] "حذف جميع <strong>المبيانات</strong> التي تشير
 msgid "Device"
 msgstr "جهاز"
 
+#: data_sources.php include/global_arrays.php plugins.php user_admin.php
+#: user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "تعطيل"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2270,6 +1896,13 @@ msgstr[5] "تعطيل مصادر المعطيات"
 msgid "Disable Data Source."
 msgstr "تعطيل مصدر المعطيات."
 
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "معطل"
+
 #: data_sources.php
 msgid "Edit Data Template."
 msgstr "تعديل قالب المعطيات."
@@ -2282,6 +1915,11 @@ msgstr "تعديل الجهاز."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "تعديل المبيان: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: plugins.php user_admin.php user_domains.php user_group_admin.php
+msgid "Enable"
+msgstr "تفعيل"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2354,6 +1992,10 @@ msgstr "يتيمة"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "فاصل المجمّع"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "الملف الشخصي"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -4137,6 +3779,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - مستوى تصحيح الأخطاء للمطور"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "يومي"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "داكن"
@@ -4881,6 +4527,10 @@ msgid "Month(s), Day of Week"
 msgstr "شهر/أشهر، يوم من الأسبوع"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "شهري"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "نطاقات LDAP/AD متعددة"
 
@@ -4907,6 +4557,15 @@ msgstr "موجه الشبكة"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "مبدل الشبكة"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "شبكات"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "أبدا"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5673,6 +5332,10 @@ msgstr "الأربعاء"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "أسبوع/أسابيع"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "أسبوعي"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7220,6 +6883,10 @@ msgstr "يؤدي استخدام وضع الميلان إلى تنعيم شكل �
 msgid "VDEF Function"
 msgstr "دالة VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "القيمة"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "التسمية العمودية (--vertical-label)"
@@ -7319,6 +6986,11 @@ msgstr "%d أعمدة"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d عينات عليا/دنيا"
+
+#: include/global_settings.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d دقيقة"
 
 #: include/global_settings.php
 #, php-format
@@ -10268,6 +9940,10 @@ msgstr "لا توجد أجهزة مطابقة"
 msgid "No Tree Creation Criteria"
 msgstr "لا توجد معايير إنشاء الشجرة"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "غير موجود"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "غير متصل"
@@ -10624,6 +10300,10 @@ msgstr "تفريغ السجل"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "إعادة التخزين المؤقت"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php utilities.php
+msgid "Refresh"
+msgstr "تحيين"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11335,6 +11015,10 @@ msgstr "جهاز مُجمَّع"
 msgid "Damaged Graph"
 msgstr "مبيان معطوب"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "غير منطبق"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11766,6 +11450,10 @@ msgstr "الطوابع الزمنية"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "استخدام لون النظام"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "المستخدم"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13269,6 +12957,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP غير موجود في القائمة المسموح بها للمثبّت المهيأة على الخادم أو لم يرجع النتيجة المتوقعة"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "ناجح"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "المسار غير قابل للكتابة"
 
@@ -13681,8 +13373,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "تحذير: لم يتم العثور على قالب الجهاز لنظام التشغيل الخاص بك. ستحتاج إلى استيراد قوالب الأجهزة أو حزم Kadupul لمراقبة خادم Kadupul."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "تحذير"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "الويب"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "قابل للكتابة"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -14953,46 +14653,6 @@ msgstr "لقد تم تسجيل خروجك من Kadupul بسبب انتهاء م�
 msgid "You have been logged out of Kadupul due to an account suspension."
 msgstr "لقد تم تسجيل خروجك من Kadupul بسبب تعليق الحساب."
 
-#: utilities.php
-msgid "MIB"
-msgstr "MIB"
-
-#: utilities.php
-msgid "Max-Access"
-msgstr "أقصى صلاحية وصول"
-
-#: utilities.php
-msgid "No SNMP Notification Log Entries"
-msgstr "لا توجد مدخلات في سجل إشعارات SNMP"
-
-#: utilities.php
-msgid "Notification"
-msgstr "إشعار"
-
-#: utilities.php
-msgid "OID"
-msgstr "OID"
-
-#: utilities.php
-msgid "Purge Notification Log"
-msgstr "إفراغ سجل الإشعارات"
-
-#: utilities.php
-msgid "SNMP Notification Receivers"
-msgstr "مستقبلات إشعارات SNMP"
-
-#: utilities.php
-msgid "Severity"
-msgstr "الخطورة"
-
-#: utilities.php
-msgid "Time"
-msgstr "الوقت"
-
-#: utilities.php
-msgid "Varbinds"
-msgstr "Varbinds"
-
 #: package_import.php
 msgid "Automatically Trust Signer"
 msgstr "الوثوق تلقائيًا في الموقّع"
@@ -15920,6 +15580,10 @@ msgid "Error in Template"
 msgstr "خطأ في القالب"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "موجود"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "تعذر الوصول إلى المجلد المؤقت، تم تعطيل وظيفة الاستيراد"
 
@@ -16084,6 +15748,10 @@ msgstr "وراثة"
 #: tree.php
 msgid "Last Edited"
 msgstr "آخر تعديل"
+
+#: tree.php
+msgid "Manual"
+msgstr "يدوي"
 
 #: tree.php
 msgid "Natural"
@@ -17275,6 +16943,10 @@ msgid "Estimated Maximum Records:"
 msgstr "الحد الأقصى التقديري للسجلات:"
 
 #: utilities.php
+msgid "Failed"
+msgstr "فشل"
+
+#: utilities.php
 msgid "Field Value"
 msgstr "قيمة الحقل"
 
@@ -17294,6 +16966,10 @@ msgstr "تطبيق"
 #: utilities.php
 msgid "IP Address"
 msgstr "عنوان IP"
+
+#: utilities.php
+msgid "Idle"
+msgstr "خامل"
 
 #: utilities.php
 msgid "Image Caching Status:"
@@ -17376,6 +17052,10 @@ msgid "MBytes"
 msgstr "ميجابايت"
 
 #: utilities.php
+msgid "MIB"
+msgstr "MIB"
+
+#: utilities.php
 #, php-format
 msgid "Main Server: Current: %s, Min Required: %s"
 msgstr "الخادم الرئيسي: الحالي: %s، الحد الأدنى المطلوب: %s"
@@ -17411,6 +17091,10 @@ msgstr "الحد الأقصى للخيوط"
 #: utilities.php
 msgid "Max Total Memory Possible"
 msgstr "أقصى إجمالي ممكن للذاكرة"
+
+#: utilities.php
+msgid "Max-Access"
+msgstr "أقصى صلاحية وصول"
 
 #: utilities.php
 msgid "Maximum Allowed Runtime:"
@@ -17457,8 +17141,20 @@ msgid "Next Start Time:"
 msgstr "وقت البدء التالي:"
 
 #: utilities.php
+msgid "No SNMP Notification Log Entries"
+msgstr "لا توجد مدخلات في سجل إشعارات SNMP"
+
+#: utilities.php
 msgid "No items to poll"
 msgstr "لا توجد عناصر للاستطلاع"
+
+#: utilities.php
+msgid "Notification"
+msgstr "إشعار"
+
+#: utilities.php
+msgid "OID"
+msgstr "OID"
 
 #: utilities.php
 msgid "OID:"
@@ -17555,6 +17251,10 @@ msgid "Purge Data Source Statistics"
 msgstr "مسح إحصائيات مصادر المعطيات"
 
 #: utilities.php
+msgid "Purge Notification Log"
+msgstr "إفراغ سجل الإشعارات"
+
+#: utilities.php
 msgid "Purge User Log"
 msgstr "تطهير سجل المستخدم"
 
@@ -17640,6 +17340,10 @@ msgid "Run Time Configuration"
 msgstr "تكوين وقت التشغيل"
 
 #: utilities.php
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: utilities.php
 msgid "Running Processes:"
 msgstr "العمليات الجارية:"
 
@@ -17654,6 +17358,10 @@ msgstr "سجل إشعارات وكيل SNMP"
 #: utilities.php
 msgid "SNMP Agent Utilities"
 msgstr "أدوات وكيل SNMP"
+
+#: utilities.php
+msgid "SNMP Notification Receivers"
+msgstr "مستقبلات إشعارات SNMP"
 
 #: utilities.php
 msgid "SNMP Version:"
@@ -17678,6 +17386,10 @@ msgstr "مهلة البرنامج النصي"
 #: utilities.php
 msgid "Script:"
 msgstr "البرنامج النصي:"
+
+#: utilities.php
+msgid "Severity"
+msgstr "الخطورة"
 
 #: utilities.php
 #, php-format
@@ -17768,6 +17480,10 @@ msgid "Threads: "
 msgstr "الخيوط: "
 
 #: utilities.php
+msgid "Time"
+msgstr "الوقت"
+
+#: utilities.php
 msgid "Timed Out"
 msgstr "انتهت المهلة"
 
@@ -17811,6 +17527,10 @@ msgstr "عمليات ولوج المستخدم"
 #: utilities.php
 msgid "User:"
 msgstr "المستخدم:"
+
+#: utilities.php
+msgid "Varbinds"
+msgstr "Varbinds"
 
 #: utilities.php
 msgid "Variable Name"

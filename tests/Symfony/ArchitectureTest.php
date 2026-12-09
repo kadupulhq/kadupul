@@ -252,6 +252,7 @@ final class ArchitectureTest extends TestCase
                 'src/Graphing/Infrastructure/Legacy/LegacyGraphTemplateAttacher.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyDataQueryAssociator.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyDataSourceCreator.php',
+                'src/Graphing/Infrastructure/Legacy/LegacyDataSourceRepairer.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyPollerOutputDrain.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyPollerCacheRebuilder.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyRejectedSampleReplayer.php',
