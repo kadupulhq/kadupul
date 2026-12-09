@@ -599,9 +599,11 @@ def verify_cdef_legacy_pages(harness, session, check):
         check(int(harness.sql('SELECT COUNT(*) FROM graph_templates_item WHERE local_graph_id=0 '
                               'AND graph_template_id=4').strip()) > 1,
               'installed graph template fixture uses actual member-compatible items')
+        # The settings are the ones the editor saves for "keep graph type, no totals, no reordering";
+        # values outside the editor's choices make graph generation build an incomplete statement.
         harness.sql(f"INSERT INTO aggregate_graph_templates(id,name,graph_template_id,gprint_prefix,"
                     f"graph_type,total,total_type,total_prefix,order_type,user_id) VALUES "
-                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',1,0,0,'',0,1);"
+                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',0,1,1,'',1,1);"
                     f"INSERT INTO aggregate_graph_templates_graph(aggregate_template_id) VALUES ({aggregate});")
         status, body, form = request(session, f'/aggregate_templates.php?action=edit&id={aggregate}')
         check(status == 200 and form.get('id') == str(aggregate)
