@@ -87,6 +87,7 @@ final class LogoutHookOrderTest extends TestCase
             define('OPER_MODE_NATIVE', 0);
             define('OPER_MODE_RESKIN', 2);
             define('COPYRIGHT_YEARS_SHORT', '2004-2026');
+            define('CACTI_LOCALE', 'fr-FR');
             \$GLOBALS['events'] = [];
             function note(string \$event): void {
                 \$GLOBALS['events'][] = \$event;
@@ -134,6 +135,9 @@ final class LogoutHookOrderTest extends TestCase
                 \$html = ob_get_clean();
                 if (in_array('page', \$GLOBALS['events'], true) && !str_contains(\$html, 'Version plugin-version')) {
                     throw new RuntimeException('Lost post-hook version change');
+                }
+                if (in_array('page', \$GLOBALS['events'], true) && !str_contains(\$html, '<html lang="fr-FR">')) {
+                    throw new RuntimeException('Lost the page language');
                 }
                 if (in_array('page', \$GLOBALS['events'], true) && (\$_GET['action'] ?? '') === 'remote' && !str_contains(\$html, 'Remote Data Collector')) {
                     throw new RuntimeException('Lost post-hook logout reason');

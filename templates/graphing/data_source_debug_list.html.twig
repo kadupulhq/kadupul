@@ -1,0 +1,132 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% import '_list.html.twig' as list %}
+{% block title %}{{ 'Data Source Troubleshooter'|trans({}, 'data_source_debug') }} · Kadupul{% endblock %}
+{% block head %}
+    {{ parent() }}
+    {% if filters.refresh != '9999999' %}<meta http-equiv="refresh" content="{{ filters.refresh }}">{% endif %}
+{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Data Source Troubleshooter [ %device% ]'|trans({'%device%': page.deviceName ?? (filters.host_id == '-1' ? 'All Devices'|trans({}, 'data_source_debug') : 'No Device'|trans({}, 'data_source_debug'))}, 'data_source_debug') }}</h1>
+    {% if done == 'started' %}<output>{{ 'Data Source debug started.'|trans({}, 'data_source_debug') }}</output>{% endif %}
+    {% if done == 'deleted' %}<output>{{ 'Data Source checks deleted.'|trans({}, 'data_source_debug') }}</output>{% endif %}
+    {% if done == 'purged' %}<output>{{ 'Data Source checks purged.'|trans({}, 'data_source_debug') }}</output>{% endif %}
+    {% embed '_list_filter.html.twig' with {action: path('data_source_debug_list'), domain: 'data_source_debug'} %}
+    {% block filters %}
+        {% import '_list.html.twig' as list %}
+        <label for="data-source-debug-site">{{ 'Site'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-site" name="site_id">
+            <option value="-1"{% if filters.site_id == '-1' %} selected{% endif %}>{{ 'Any'|trans({}, 'data_source_debug') }}</option>
+            <option value="0"{% if filters.site_id == '0' %} selected{% endif %}>{{ 'None'|trans({}, 'data_source_debug') }}</option>
+            {% for id, name in page.sites %}<option value="{{ id }}"{% if filters.site_id == id ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-device">{{ 'Device'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-device" name="host_id">
+            <option value="-1"{% if filters.host_id == '-1' %} selected{% endif %}>{{ 'Any'|trans({}, 'data_source_debug') }}</option>
+            {% if filters.host_id != '-1' and (filters.host_id ~ '') not in page.devices|keys|map(k => k ~ '') %}<option value="{{ filters.host_id }}" selected>{{ page.deviceName ?? 'Device %id%'|trans({'%id%': filters.host_id}, 'data_source_debug') }}</option>{% endif %}
+            {% for id, name in page.devices %}<option value="{{ id }}"{% if filters.host_id == id ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-template">{{ 'Template'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-template" name="template_id">
+            <option value="-1"{% if filters.template_id == '-1' %} selected{% endif %}>{{ 'Any'|trans({}, 'data_source_debug') }}</option>
+            <option value="0"{% if filters.template_id == '0' %} selected{% endif %}>{{ 'None'|trans({}, 'data_source_debug') }}</option>
+            {% for id, name in page.templates %}<option value="{{ id }}"{% if filters.template_id == id ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-profile">{{ 'Profile'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-profile" name="profile">
+            <option value="-1"{% if filters.profile == '-1' %} selected{% endif %}>{{ 'All'|trans({}, 'data_source_debug') }}</option>
+            {% for id, name in page.profiles %}<option value="{{ id }}"{% if filters.profile == id ~ '' %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-status">{{ 'Status'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-status" name="status">
+            {% for value, label in {'-1': 'All', '0': 'Failed', '1': 'Enabled', '2': 'Disabled'} %}<option value="{{ value }}"{% if filters.status == value ~ '' %} selected{% endif %}>{{ label|trans({}, 'data_source_debug') }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-debugging">{{ 'Debugging'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-debugging" name="debug">
+            {% for value, label in {'-1': 'All', '1': 'Debugging', '0': 'Not Debugging'} %}<option value="{{ value }}"{% if filters.debug == value ~ '' %} selected{% endif %}>{{ label|trans({}, 'data_source_debug') }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-refresh">{{ 'Refresh'|trans({}, 'data_source_debug') }}</label>
+        <select id="data-source-debug-refresh" name="refresh">
+            {% for value, label in {'30': '30 Seconds', '60': '1 Minute', '300': '5 Minutes', '600': '10 Minutes', '9999999': 'Never'} %}<option value="{{ value }}"{% if filters.refresh == value ~ '' %} selected{% endif %}>{{ label|trans({}, 'data_source_debug') }}</option>{% endfor %}
+        </select>
+        <label for="data-source-debug-search">{{ 'Search'|trans({}, 'data_source_debug') }}</label>
+        <input id="data-source-debug-search" name="rfilter" type="search" maxlength="100" value="{{ filters.rfilter }}">
+        {{ list.rows_per_page('data-source-debug-rows', 'Data Sources', {'-1': 'Default', '10': '10', '15': '15', '20': '20', '25': '25', '30': '30', '40': '40', '50': '50', '100': '100', '250': '250', '500': '500', '1000': '1000', '5000': '5000'}, filters.rows, 'data_source_debug', page.filters.rows) }}
+        <input type="hidden" name="sort_column" value="{{ filters.sort_column }}">
+        <input type="hidden" name="sort_direction" value="{{ filters.sort_direction }}">
+        <button type="submit" title="{{ 'Set/Refresh Filters'|trans({}, 'data_source_debug') }}">{{ 'Go'|trans({}, 'data_source_debug') }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+        <a href="{{ path('data_source_debug_list') }}" title="{{ 'Clear Filters'|trans({}, 'data_source_debug') }}">{{ 'Clear'|trans({}, 'data_source_debug') }}</a>
+    {% endblock %}
+    {% endembed %}
+    <div class="debugToolbar">
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+        <form method="post" action="{{ path('data_source_debug_action', {operation: 'purge'}) }}">
+            <input type="hidden" name="{{ field_name(form._token) }}" value="{{ csrf_token('data_source_debug') }}">
+            <button type="submit" title="{{ 'Delete All Checks'|trans({}, 'data_source_debug') }}">{{ 'Purge'|trans({}, 'data_source_debug') }}</button>
+        </form>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
+        <form method="post" action="{{ path('data_source_debug_action', {operation: 'run-all'}|merge(filters)) }}">
+            <input type="hidden" name="{{ field_name(form._token) }}" value="{{ csrf_token('data_source_debug') }}">
+            <button type="submit" title="{{ 'Run checks on currently filtered Data Sources and preserve other results'|trans({}, 'data_source_debug') }}">{{ 'Run All'|trans({}, 'data_source_debug') }}</button>
+        </form>
+    </div>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <form method="post" action="{{ path('data_source_debug_action', {operation: 'run'}) }}" id="data-source-debug-selection">
+        <input type="hidden" name="{{ field_name(form._token) }}" value="{{ csrf_token('data_source_debug') }}">
+        <table class="cactiTable">
+            <caption>{{ 'Data Sources'|trans({}, 'data_source_debug') }}</caption>
+            <thead><tr class="tableHeader">
+                <th scope="col">{{ 'Select'|trans({}, 'data_source_debug') }}</th>
+                {{ list.sort_header('data_source_debug_list', filters, 'name_cache', 'Data Source', 'data_source_debug') }}
+                {{ list.sort_header('data_source_debug_list', filters, 'username', 'User', 'data_source_debug') }}
+                {{ list.sort_header('data_source_debug_list', filters, 'started', 'Started', 'data_source_debug') }}
+                {{ list.sort_header('data_source_debug_list', filters, 'local_data_id', 'ID', 'data_source_debug') }}
+                <th scope="col" title="{{ 'The Status of the Data Source Debug Check.'|trans({}, 'data_source_debug') }}">{{ 'Status'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the Data Collector or the Web Site have Write access.'|trans({}, 'data_source_debug') }}">{{ 'Writable'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the Data Source is located in the Poller Cache.'|trans({}, 'data_source_debug') }}">{{ 'Exists'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the Data Source is Enabled.'|trans({}, 'data_source_debug') }}">{{ 'Active'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the RRDfile matches the Data Source Template.'|trans({}, 'data_source_debug') }}">{{ 'RRD Match'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the RRDfile has been getting good recent Data.'|trans({}, 'data_source_debug') }}">{{ 'Valid Data'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Determines if the RRDfile has been written to properly.'|trans({}, 'data_source_debug') }}">{{ 'RRD Updated'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col" title="{{ 'Summary of issues found for the Data Source.'|trans({}, 'data_source_debug') }}">{{ 'Issues'|trans({}, 'data_source_debug') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for check in page.checks %}
+                <tr id="line{{ check.dataSourceId }}">
+                    <td class="checkbox"><input id="data-source-debug-select-{{ check.dataSourceId }}" type="checkbox" name="{{ field_name(form.ids) }}[]" value="{{ check.dataSourceId }}" aria-label="{{ 'Select %name%'|trans({'%name%': check.name}, 'data_source_debug') }}"></td>
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and an integer id. #}
+                    <td><a class="linkEditMain" href="{{ path('data_source_debug_view', {id: check.dataSourceId}) }}">{{ check.name }}</a></td>
+                    {% if check.debugging %}
+                        {% set states = check.states %}
+                        <td>{{ check.username }}</td>
+                        <td class="right">{{ check.started|date('Y-m-d H:i:s') }}</td>
+                        <td class="right">{{ check.dataSourceId }}</td>
+                        {% for column in ['status', 'writable', 'exists', 'active', 'rrd_match', 'valid_data', 'rrd_updated'] %}
+                            <td class="center">{% include 'graphing/_data_source_debug_state.html.twig' with {state: states[column]} only %}</td>
+                        {% endfor %}
+                        <td class="right">{% set issue_text = check.issues|join('\n') %}<span title="{{ issue_text }}">{{ (check.issues is empty ? 'N/A' : 'Issues')|trans({}, 'data_source_debug') }}</span></td>
+                    {% else %}
+                        <td>-</td>
+                        <td class="right">{{ 'Not Debugging'|trans({}, 'data_source_debug') }}</td>
+                        <td class="right">{{ check.dataSourceId }}</td>
+                        {% for column in 1..7 %}<td class="center">-</td>{% endfor %}
+                        <td class="right">-</td>
+                    {% endif %}
+                </tr>
+            {% else %}
+                <tr><td colspan="13"><em>{{ 'No Checks'|trans({}, 'data_source_debug') }}</em></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit">{{ 'Run Check'|trans({}, 'data_source_debug') }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+        <button type="submit" formaction="{{ path('data_source_debug_action', {operation: 'delete'}) }}">{{ 'Delete Check'|trans({}, 'data_source_debug') }}</button>
+    </form>
+    {{ list.pagination('data_source_debug_list', filters, page.filters.page, page.hasPrevious, page.hasNext, 'Data Source pages', 'Page %page% of %total% Data Sources', {'%page%': page.filters.page, '%total%': page.total}, 'data_source_debug') }}
+</main>
+{% endblock %}

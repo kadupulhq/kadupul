@@ -36,6 +36,8 @@ function fclose($handle) { return true; }
 HARNESS);
 
 $root = dirname(__DIR__, 2);
+// The unit bootstrap has no application autoloader; the DNS lookup draws its transaction id from this class.
+require_once $root . '/src/Platform/Domain/Dns/DnsTransactionId.php';
 foreach (['validate_is_regex' => 'lib/html_utility.php', 'automation_get_dns_from_ip' => 'lib/api_automation.php'] as $function => $file) {
     eval('namespace KadupulPhp81Tests; ' . test_php_function_source(file_get_contents($root . '/' . $file), $function));
 }
