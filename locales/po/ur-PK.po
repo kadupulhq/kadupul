@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Urdu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 23:01-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Urdu\n"
@@ -112,10 +112,10 @@ msgstr "سیدھ میں لائیں"
 msgid "All Items"
 msgstr "تمام آئٹمز"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "کوئی بھی"
 
@@ -136,21 +136,20 @@ msgid "Cancel"
 msgstr "منسوخ کریں"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "صاف کریں"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "فلٹرز صاف کریں"
 
@@ -207,12 +206,12 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "طے شدہ"
 
@@ -246,12 +245,11 @@ msgid "Disassociate with Aggregate"
 msgstr "ایگریگیٹ سے الگ کریں"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "جائیں"
 
@@ -275,10 +273,9 @@ msgstr "گرافس"
 msgid "Hide Item Details"
 msgstr "آئٹم کی تفصیلات چھپائیں"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -332,13 +329,13 @@ msgid "No Graphs Found"
 msgstr "کوئی گرافس نہیں ملے"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "کوئی نہیں"
 
@@ -396,22 +393,22 @@ msgid "Return"
 msgstr "واپس"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "تلاش کریں"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "فلٹرز مقرر/ریفریش کریں"
 
@@ -428,10 +425,10 @@ msgstr "آئٹم کی تفصیلات دکھائیں"
 msgid "Size"
 msgstr "سائز"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "ٹیمپلیٹ"
 
@@ -477,7 +474,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "گراف ڈیبگ موڈ آن کریں"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -933,9 +930,8 @@ msgstr "آخری جانچ"
 msgid "Location"
 msgstr "مقام"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "دستیاب نہیں"
 
@@ -959,7 +955,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "پولرز"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "مکمل صاف کریں"
 
@@ -983,7 +979,7 @@ msgstr "SNMP نام"
 msgid "Select Template"
 msgstr "ٹیمپلیٹ منتخب کریں"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1024,8 @@ msgstr "نہ دکھائیں"
 msgid "Edit Rule Settings"
 msgstr "اصول کی ترتیبات میں ترمیم کریں"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1068,83 +1064,6 @@ msgstr "قانون نہیں ملا۔"
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "اس Graph Rule فارم کی میعاد ختم ہو گئی ہے۔ قانون کو دوبارہ کھولیں اور اس کا موجودہ فارم استعمال کریں۔"
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d منٹ"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d منٹ"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d سیکنڈ"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "روزانہ"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "غیر فعال کریں"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "غیر فعال"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "فعال کریں"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "خالی"
-
-#: tree.php
-msgid "Manual"
-msgstr "دستی"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "ماہانہ"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "نیٹ ورکس"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "کبھی نہیں"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "ریفریش کریں"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "چل رہا ہے"
-
-#: pollers.php
-msgid "Threads"
-msgstr "تھریڈز"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "ہفتہ وار"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1343,345 +1262,6 @@ msgstr "اس رنگ کو استعمال کرنے والے گرافس کی تعد
 #: color.php
 msgid "Unnamed Color"
 msgstr "بے نام رنگ"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<سیٹ نہیں>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "فعال"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "سب"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "تمام ڈیوائسز"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "تمام RRDfile مرمتیں کامیاب رہیں۔"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "تجویز کردہ اصلاحات لاگو کریں"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "مرمت کے بعد خودکار ڈیٹا سورس ڈیبگ دوبارہ چلایا جا رہا ہے۔"
-
-#: data_debug.php
-msgid "Check"
-msgstr "چیک کریں"
-
-#: data_debug.php
-msgid "Command"
-msgstr "کمانڈ"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "ڈیٹا سورس"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "ڈیٹا سورس مرمت کی سفارشات"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "ڈیٹا سورس ٹربل شوٹر [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "ڈیٹا سورس ٹربل شوٹر [ تجزیہ مکمل! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "ڈیٹا سورس ٹربل شوٹر [ مکمل ہونے تک خودکار ریفریش ہو رہا ہے ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "ڈیٹا سورس ٹربل شوٹر [ RRDfile اپ ڈیٹ تک خودکار ریفریش ہو رہا ہے ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "ڈیٹا سورس ڈیبگ کو ایک غلط ڈیٹا سورس ID موصول ہوئی۔"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "ڈیٹا سورس ڈیبگ شروع ہو گیا۔"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "کیا ڈیٹا سورس RRDfile سے مطابقت رکھتا ہے؟"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "ڈیٹا سورس مرمت کو ایک غلط ڈیٹا سورس ID موصول ہوئی۔"
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "ڈیٹا سورسز"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "ڈیبگنگ"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "تمام جانچیں حذف کریں"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "جانچ حذف کریں"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "تعین کرتا ہے کہ آیا ڈیٹا کلیکٹر یا ویب سائٹ کو لکھنے کی رسائی حاصل ہے۔"
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "تعین کرتا ہے کہ آیا ڈیٹا سورس فعال ہے۔"
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "تعین کرتا ہے کہ آیا ڈیٹا سورس پولر کیشے میں موجود ہے۔"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "تعین کرتا ہے کہ آیا RRDfile کو اچھا حالیہ ڈیٹا مل رہا ہے۔"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "تعین کرتا ہے کہ آیا RRDfile میں صحیح طریقے سے لکھا گیا ہے۔"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "تعین کرتا ہے کہ آیا RRDfile ڈیٹا سورس ٹیمپلیٹ سے مطابقت رکھتی ہے۔"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "کیا پولر کو درست ڈیٹا موصول ہوا؟"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "کیا RRDfile موجود ہے؟"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "موجود ہے"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "ناکام"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "پہلی جانچ کا ٹائم اسٹیمپ"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "وصف '%s' کے لیے مسئلہ ملا '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "کیا RRA فولڈر پولر کے ذریعے قابلِ تحریر ہے؟"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "کیا RRDfile پولر کے ذریعے قابلِ تحریر ہے؟"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "کیا ڈیٹا سورس فعال کے طور پر سیٹ ہے؟"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "مسئلہ"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "مسائل"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "مسائل ملے! RRDfile اپ ڈیٹ کا انتظار ہے"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "کوئی جانچ نہیں"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "کوئی ڈیوائس نہیں"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "کوئی ابتدائی نہیں ملا! RRDfile اپ ڈیٹ کا انتظار ہے"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "قابل اطلاق نہیں"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "ابھی چیک نہیں کیا گیا"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "ڈیبگنگ نہیں ہو رہی"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "نہیں ملا"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "ایک یا زیادہ RRDfile مرمتیں ناکام ہو گئیں۔ خرابیوں کے لیے Kadupul لاگ دیکھیں۔"
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "کامیاب"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "پولر چلتا ہے بطور"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "پروفائل"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD مماثلت"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD اپ ڈیٹ ہو گئی"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile کا مالک"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "ابھی ریفریش کریں"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "مرمت کے مراحل [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "مرمت کے مراحل [ کمانڈ لائن سے درستگی چلائیں ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "تجزیہ دوبارہ چلائیں"
-
-#: data_debug.php
-msgid "Results"
-msgstr "نتائج"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "سب چلائیں"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "چیک چلائیں"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "فی الحال فلٹر کیے گئے Data Sources پر چیک چلائیں اور دیگر نتائج محفوظ رکھیں"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "دوسرے چیک کا ٹائم اسٹیمپ"
-
-#: data_debug.php
-msgid "Started"
-msgstr "شروع ہو گیا"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Data Source کے لیے پائے گئے مسائل کا خلاصہ۔"
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Data Source کی اندرونی ID۔"
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "ڈیبگ کرنے کے لیے Data Source"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "وہ تاریخ جب ڈیبگ شروع کیا گیا تھا۔"
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Data Source ڈیبگ چیک کی حیثیت۔"
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "وہ صارف جس نے ڈیبگ کی درخواست کی۔"
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "مطلوبہ Data Source دستیاب نہیں ہے۔"
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "صارف"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "درست ڈیٹا"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "قدر"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Data Source چیک کے مکمل ہونے کا انتظار کیا جا رہا ہے"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "تجزیے اور RRDfile اپ ڈیٹ کا انتظار کیا جا رہا ہے"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "انتباہ"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "کیا RRDfile اپ ڈیٹ ہوئی؟"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "ویب سائٹ چلتی ہے بطور"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "کیا ہم عنوان کو تبدیل کرنے میں کامیاب رہے؟"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "لکھنے کے قابل"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1918,6 +1498,12 @@ msgstr "زیر استعمال ڈیٹا کوئریز کو حذف نہیں کیا 
 msgid "Data Query Name"
 msgstr "ڈیٹا کوئری کا نام"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "ڈیٹا سورس"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2071,6 +1657,18 @@ msgstr "اس Data Query فارم کی میعاد ختم ہو گئی ہے۔ ڈی�
 msgid "XML Path"
 msgstr "XML راستہ"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d منٹ"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d سیکنڈ"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(ڈیٹا ٹیمپلیٹ سے)"
@@ -2084,9 +1682,19 @@ msgstr "(ڈیوائس سے: %s)"
 msgid "1 Minute"
 msgstr "1 منٹ"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "فعال"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "ایگریگیٹس"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "سب"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2164,6 +1772,11 @@ msgstr "ڈیٹا سورس آئٹم فیلڈز"
 msgid "Data Source Name"
 msgstr "ڈیٹا سورس کا نام"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "ڈیٹا سورسز"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2210,6 +1823,11 @@ msgstr[1] "ان ڈیٹا سورسز کا حوالہ دینے والے تمام <
 msgid "Device"
 msgstr "ڈیوائس"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "غیر فعال کریں"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2219,6 +1837,13 @@ msgstr[1] "ڈیٹا سورسز غیر فعال کریں"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "ڈیٹا سورس غیر فعال کریں۔"
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "غیر فعال"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2232,6 +1857,12 @@ msgstr "ڈیوائس میں ترمیم کریں۔"
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "گراف میں ترمیم کریں: '%s'۔"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "فعال کریں"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2296,6 +1927,10 @@ msgstr "یتیم (Orphaned)"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "پولر وقفہ"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "پروفائل"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -4071,6 +3706,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - ڈویلپر DEBUG سطح"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "روزانہ"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "تاریک"
@@ -4815,6 +4454,10 @@ msgid "Month(s), Day of Week"
 msgstr "مہینے، ہفتے کا دن"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "ماہانہ"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "متعدد LDAP/AD ڈومینز"
 
@@ -4841,6 +4484,15 @@ msgstr "نیٹ ورک راؤٹر"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "نیٹ ورک سوئچ"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "نیٹ ورکس"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "کبھی نہیں"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5607,6 +5259,10 @@ msgstr "بدھ"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "ہفتے"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "ہفتہ وار"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7154,6 +6810,10 @@ msgstr "Slope Mode استعمال کرنے سے اسکرین پر کچھ ریز�
 msgid "VDEF Function"
 msgstr "VDEF فنکشن"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "قدر"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "عمودی لیبل (--vertical-label)"
@@ -7253,6 +6913,11 @@ msgstr "%d کالمز"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d ہائی/لو نمونے"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d منٹ"
 
 #: include/global_settings.php
 #, php-format
@@ -10202,6 +9867,10 @@ msgstr "کوئی مطابقت پذیر ڈیوائسز نہیں"
 msgid "No Tree Creation Criteria"
 msgstr "ٹری بنانے کا کوئی معیار نہیں"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "نہیں ملا"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "فعال نہیں"
@@ -10558,6 +10227,11 @@ msgstr "لاگ صاف کریں"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "دوبارہ کیشنگ"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "ریفریش کریں"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11269,6 +10943,10 @@ msgstr "ایگریگیٹ شدہ ڈیوائس"
 msgid "Damaged Graph"
 msgstr "نقصان زدہ گراف"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "قابل اطلاق نہیں"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11700,6 +11378,10 @@ msgstr "ٹائم اسٹیمپس"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "سسٹم کا رنگ استعمال کریں"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "صارف"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13203,6 +12885,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP سرور کے ترتیب شدہ انسٹالر allowlist میں نہیں ہے یا اس نے متوقع نتیجہ واپس نہیں کیا"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "کامیاب"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "پاتھ لکھنے کے قابل نہیں ہے"
 
@@ -13615,8 +13301,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "انتباہ: آپ کے آپریٹنگ سسٹم کے لیے Device Template نہیں ملا۔ آپ کو اپنے Kadupul سرور کی نگرانی کے لیے Device Templates یا Kadupul پیکیجز درآمد کرنے کی ضرورت ہوگی۔"
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "انتباہ"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "ویب"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "لکھنے کے قابل"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -14209,6 +13903,27 @@ msgstr "غیر دستیاب"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "فارورڈ اسکیما مرمت کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کرنے سے پہلے ہدف اسکیما اور انسٹالر کے مراعات کا جائزہ لیں۔"
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul ترتیبات (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "نوٹ: اس ٹیب پر پاتھ کی ترتیبات صرف مقامی طور پر محفوظ کی جاتی ہیں!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "پولر کا وقفہ Cron کے وقفے سے کم ہونا ضروری ہے"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "ٹیسٹ ای میل بھیجیں"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "ٹیسٹ ای میل کے نتائج"
 
 #: lib/snmp.php
 #, php-format
@@ -15494,6 +15209,10 @@ msgstr[1] "ڈیٹا کلیکٹرز فعال کریں"
 msgid "Full Sync"
 msgstr "مکمل ہم آہنگی"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "خالی"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "اگر ریموٹ ڈیٹا بیس کنکٹ کرنے کے لیے SSL استعمال کرتا ہے، تو ذیل میں چیک باکس کو چیک کریں۔"
@@ -15581,6 +15300,10 @@ msgstr "ریموٹ ڈیٹابیس SSL کلید"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "ریموٹ ڈیٹابیس صارف"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "چل رہا ہے"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15728,6 +15451,10 @@ msgid "The user password to use to connect to the remote database."
 msgstr "ریموٹ ڈیٹابیس سے منسلک ہونے کے لیے استعمال ہونے والا صارف پاس ورڈ۔"
 
 #: pollers.php
+msgid "Threads"
+msgstr "تھریڈز"
+
+#: pollers.php
 msgid "TimeZone"
 msgstr "ٹائم زون"
 
@@ -15841,27 +15568,6 @@ msgstr "اپ ڈیٹ کے بعد کا وقت"
 #: rrdcleaner.php
 msgid "Total Size [MB]:"
 msgstr "کل سائز [MB]:"
-
-#: lib/settings_worker.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul ترتیبات (%s)%s"
-
-#: lib/settings_worker.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "نوٹ: اس ٹیب پر پاتھ کی ترتیبات صرف مقامی طور پر محفوظ کی جاتی ہیں!"
-
-#: lib/settings_worker.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "پولر کا وقفہ Cron کے وقفے سے کم ہونا ضروری ہے"
-
-#: lib/settings_worker.php
-msgid "Send a Test Email"
-msgstr "ٹیسٹ ای میل بھیجیں"
-
-#: lib/settings_worker.php
-msgid "Test Email Results"
-msgstr "ٹیسٹ ای میل کے نتائج"
 
 #: sites.php
 msgid "0 - 23"
@@ -16228,6 +15934,10 @@ msgid "Error in Template"
 msgstr "ٹیمپلیٹ میں خرابی"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "موجود ہے"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "عارضی فولڈر تک رسائی میں ناکامی، درآمد کی فعالیت غیر فعال ہے"
 
@@ -16372,6 +16082,10 @@ msgstr "وراثت میں لیں"
 #: tree.php
 msgid "Last Edited"
 msgstr "آخری ترمیم"
+
+#: tree.php
+msgid "Manual"
+msgstr "دستی"
 
 #: tree.php
 msgid "Natural"
@@ -17497,6 +17211,10 @@ msgstr "خرابی: لاگ صاف کرنے سے قاصر، لکھنے کی اج�
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "تخمینی زیادہ سے زیادہ ریکارڈز:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "ناکام"
 
 #: utilities.php
 msgid "Field Value"

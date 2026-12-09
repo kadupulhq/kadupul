@@ -37,9 +37,10 @@ test('the production new graph save carries a non-device template to the creatio
     $root = dirname(__DIR__, 3);
     $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';';
     $program .= <<<'PROBE'
-foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph')) as $file => $functions) {
+foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
     foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
 }
+function db_fetch_row_prepared($sql, $params) { return array('t_title' => 'on'); }
 function is_device_allowed($id) { throw new RuntimeException('None must not depend on another device permission'); }
 function get_nfilter_request_var($name) { return serialize(array('cg' => array(5 => array()))); }
 function cacti_unserialize($value) { return unserialize($value, array('allowed_classes' => false)); }
@@ -97,3 +98,57 @@ PROBE;
     'None' => array(0, 'DENIED'), 'foreign' => array(13, 'DENIED'),
     'allowed' => array(12, 'QUERY:12:7'), 'negative' => array(-1, 'DENIED'),
 ));
+
+test('the production new graph save passes on only the fields its form offers', function () {
+    $root = dirname(__DIR__, 3);
+    $program = 'require ' . var_export($root . '/tests/Helpers/PhpSource.php', true) . ';$root=' . var_export($root, true) . ';';
+    $program .= <<<'PROBE'
+foreach (array('lib/auth.php' => array('auth_resource_id'), 'graphs_new.php' => array('graphs_new_host_is_allowed', 'host_new_graphs_save'), 'lib/template.php' => array('create_save_graph', 'create_save_graph_form_values'), 'lib/graph_template_input.php' => array('graph_template_input_column')) as $file => $functions) {
+    foreach ($functions as $function) { eval(test_php_function_source(file_get_contents($root . '/' . $file), $function)); }
+}
+function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
+// Graph template 5 offers its title; data template 9 its name (the path has no flag); template RRD 31 its maximum.
+function db_fetch_row_prepared($sql, $params) {
+    if (str_contains($sql, 'graph_templates_graph')) { return array('t_title' => 'on', 't_height' => ''); }
+    if (str_contains($sql, 'data_template_data')) { return array('t_name' => 'on', 'data_source_path' => '', 't_rrd_step' => ''); }
+    return array('t_rrd_maximum' => 'on', 't_rrd_minimum' => '');
+}
+// Graph template input 4 maps item 21 through its color, and a stored input names a column no item has.
+function db_fetch_cell_prepared($sql, $params) { return in_array($params, array(array(5, 21, 'color_id'), array(5, 21, 'unknown_column')), true) ? 1 : 0; }
+function db_fetch_assoc_prepared($sql, $params) { return $params == array(4) ? array(array('graph_template_item_id' => 21)) : array(); }
+function is_device_allowed($id) { return true; }
+function get_nfilter_request_var($name) { return serialize(array('cg' => array(5 => array()))); }
+function cacti_unserialize($value) { return unserialize($value, array('allowed_classes' => false)); }
+function is_error_message() { return false; }
+function input_validate_input_number($value) {}
+function debug_log_clear($name) {}
+function test_data_sources($template, $host, $query, $index, $params) { return true; }
+function create_complete_graph_from_template($template, $host, $query, &$params) {
+    echo json_encode($params);
+    return false;
+}
+function debug_log_insert(...$args) {}
+function __esc($value, ...$args) { return vsprintf($value, $args); }
+function cacti_log(...$args) { throw new RuntimeException('Unexpected denial'); }
+$_POST = array(
+    'g_0_5_title' => 'Offered', 'g_0_5_height' => '120', 'g_0_5_local_graph_id' => '1',
+    'gi_0_5_4_color_id' => '7', 'gi_0_5_4_text_format' => 'x', 'gi_0_5_4_unknown_column' => 'x',
+    'd_0_5_9_name' => 'Offered', 'd_0_5_9_data_source_path' => 'x', 'd_0_5_9_rrd_step' => '1', 'd_0_5_9_local_data_id' => '1',
+    'di_0_5_9_31_rrd_maximum' => '100', 'di_0_5_9_31_rrd_minimum' => '1', 'di_0_5_9_31_local_data_id' => '1',
+);
+host_new_graphs_save(0);
+PROBE;
+    $process = proc_open(array(PHP_BINARY, '-r', $program), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
+    expect(is_resource($process))->toBeTrue();
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    expect(proc_close($process))->toBe(0, $error)->and($error)->toBe('');
+    expect(json_decode($output, true, 512, JSON_THROW_ON_ERROR))->toBe(array(5 => array(
+        'graph_template' => array('title' => 'Offered'),
+        'graph_template_item' => array(21 => array('color_id' => '7')),
+        'data_template' => array(9 => array('name' => 'Offered')),
+        'data_template_item' => array(31 => array('rrd_maximum' => '100')),
+    )));
+});

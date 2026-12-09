@@ -687,7 +687,7 @@ function initStorageItem(name, default_value, data_attribute= '') {
 
 function themeLoader(state='off', force = false) {
 	if (state === 'on') {
-		if (getDocumentAttribute('data-theme-state') !== 'ready' | force === true) {
+		if (getDocumentAttribute('data-theme-state') !== 'ready' || force === true) {
 			setDocumentAttribute('theme-state', 'loading');
 		}
 	} else {

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 23:01-0800\n"
 "PO-Revision-Date: 2024-04-20 19:24-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,10 +113,10 @@ msgstr "Hizalama"
 msgid "All Items"
 msgstr "Tüm Öğeler"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Herhangi"
 
@@ -137,21 +137,20 @@ msgid "Cancel"
 msgstr "İptal"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Temizle"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
@@ -208,12 +207,12 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Toplamalardan Yeni Toplama Oluştur"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -247,12 +246,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Agrega ile Bağlantıyı Kes"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Git"
 
@@ -276,10 +274,9 @@ msgstr "Grafikler"
 msgid "Hide Item Details"
 msgstr "Öğe Ayrıntılarını Gizle"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -333,13 +330,13 @@ msgid "No Graphs Found"
 msgstr "Grafik Bulunamadı"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Yok"
 
@@ -397,22 +394,22 @@ msgid "Return"
 msgstr "Dönüş"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ara"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Filtreleri Ayarla / Yenile"
 
@@ -429,10 +426,10 @@ msgstr "Öğe Ayrıntılarını Göster"
 msgid "Size"
 msgstr "Boyut"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Şablon"
 
@@ -478,7 +475,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Grafik Hata Ayıklama Modunu Aç"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -934,9 +931,8 @@ msgstr "Son kontrol"
 msgid "Location"
 msgstr "Konum"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Yok"
 
@@ -960,7 +956,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Pollers"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Temizle"
 
@@ -984,7 +980,7 @@ msgstr "SNMP Adı"
 msgid "Select Template"
 msgstr "Şablonu Seç"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1029,8 +1025,8 @@ msgstr "Gösterme"
 msgid "Edit Rule Settings"
 msgstr "Kural Ayarlarını Düzenle"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1069,83 +1065,6 @@ msgstr "Kural bulunamadı."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Bu Grafik Kuralı formunun süresi doldu. Kuralı yeniden açın ve geçerli formunu kullanın."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d dakika"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Dakika"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d saniye"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Günlük"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Devre Dışı"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Devre dışı"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Etkinleştir"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Boşta"
-
-#: tree.php
-msgid "Manual"
-msgstr "Manuel"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "Aylık"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Ağlar"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Asla"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Yenile"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Çalışıyor"
-
-#: pollers.php
-msgid "Threads"
-msgstr "Konular"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "Haftalık"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1344,345 +1263,6 @@ msgstr "Bu Rengi kullanan Grafik sayısı."
 #: color.php
 msgid "Unnamed Color"
 msgstr "Adsız Renk"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "Ayarlanmadı"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktif"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Tümü"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Tüm Cihazlar"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Tüm RRDfile onarımları başarılı oldu."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Önerilen İsimleri Yeniden Uygula"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Otomatik Veri Kaynağı hata ayıklama onarımdan sonra yeniden çalıştırılıyor."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Kontrol"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Komut"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Veri Kaynağı"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Veri Kaynağı Onarım Önerileri"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Veri Kaynağı Sorun Giderici [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Veri Kaynağı Sorun Giderici [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Veri Kaynağı Sorun Giderici [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Veri Kaynağı Sorun Giderici [ %s]"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Veri Kaynağı hata ayıklaması geçersiz bir Veri Kaynağı Kimliği aldı."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Veri Kaynağı hata ayıklaması başladı."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Veri Kaynağı RRDfile ile eşleşiyor mu?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Veri Kaynağı onarımı geçersiz bir Veri Kaynağı Kimliği aldı."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Veri Kaynakları"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Hata Ayıklama"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Kontrolü Sil"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Kontrolü Sil"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Veri Toplayıcı'nın veya Web Sitesinin Yazma erişiminin olup olmadığını belirler."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Veri Kaynağının Etkin olup olmadığını belirler."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Veri Kaynağının Yoklama Önbelleğinde bulunup bulunmadığını belirler."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "RRD dosyasının son zamanlarda iyi veri alıp almadığını belirler."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "RRD dosyasının düzgün şekilde yazılıp yazılmadığını belirler."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "RRD dosyasının Veri Kaynağı Şablonu ile eşleşip eşleşmediğini belirler."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Yoklayıcı geçerli veri aldı mı?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "RRD dosyası var mı?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Varoluş"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Başarısız"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "İlk Kontrol TimeStamp"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "'%s' özniteliği için '%s' sorunu bulundu"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "RRA Klasörü yoklama tarafından yazılabilir mi?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "RRDfile, poller tarafından yazılabilir mi?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Veri Kaynağı Etkin olarak ayarlandı mı?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Verilen"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Sorunlar"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Hatalar bulundu! RRD dosyası güncellemesi bekleniyor"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Kontrol Yok"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Cihaz Yok"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Başlangıç bulunamadı! RRD dosyası güncellemesi bekleniyor"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Uygulanamaz"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Henüz Kontrol Edilmedi"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Hata Ayıklanmıyor"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Bulunamadı"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Bir veya daha fazla RRD dosyası onarımı başarısız oldu. Hatalar için Kadupul günlüğüne bakın."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Geçti"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller olarak çalışır"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD Eşleşmesi"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD Güncelleme"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDDosya Sahibi"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Yenile"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Onarım Adımları [ %s]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Onarım Adımları [Komut Satırından Düzeltmeyi Çalıştır]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Tekrar Çalıştırma Analizi"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Sonuçlar"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Tümünü Çalıştır"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Denetimi Çalıştır"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Şu anda filtrelenmiş Veri Kaynaklarında kontrolleri çalıştırın ve diğer sonuçları koruyun"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "İkinci Kontrol TimeStamp"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Başlangıç"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Veri Kaynağı için bulunan tüm özet konular."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Veri Kaynağı dahili kimliği."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Hata ayıklamak için veri kaynağı"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Hata ayıklamanın başladığı tarih."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Veri Kaynağı Hata Ayıklama Kontrolü Durumu."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Hata ayıklama isteyen kullanıcı."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "İstenen Veri Kaynağı kullanılamıyor."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Kullanıcı"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Geçerli veri"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Değer"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Veri Kaynağı Kontrolünün Tamamlanmasını Bekliyor"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Analiz ve RRD dosyası güncellemesi bekleniyor"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Uyarı"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "RRD dosyası güncellendi mi?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Web sitesi olarak çalışır"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Başlığı dönüştürebildik mi?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Yazılabilir"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1919,6 +1499,12 @@ msgstr "Kullanımdaki Veri Sorguları Silinemez. Kullanımda, bir Grafik veya Gr
 msgid "Data Query Name"
 msgstr "Veri Sorgu Adı"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Veri Kaynağı"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2072,6 +1658,18 @@ msgstr "Bu Veri Sorgusu formunun süresi doldu. Veri sorgusunu yeniden açın ve
 msgid "XML Path"
 msgstr "XML Yolu"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d Dakika"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d saniye"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(Veri Şablonundan)"
@@ -2085,9 +1683,19 @@ msgstr "(Aygıttan: %s)"
 msgid "1 Minute"
 msgstr "1 dakika boyu"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktif"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Agregalar"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Tümü"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2165,6 +1773,11 @@ msgstr "Veri Kaynağı Öğe Alanları"
 msgid "Data Source Name"
 msgstr "Veri Kaynağı Adı"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Veri Kaynakları"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2211,6 +1824,11 @@ msgstr[1] "Bu Veri Kaynaklarına başvuran tüm <strong>Grafikleri</strong> sili
 msgid "Device"
 msgstr "Cihaz"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Devre Dışı"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2220,6 +1838,13 @@ msgstr[1] "Veri Kaynaklarını Devre Dışı Bırak"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Veri Kaynağını devre dışı bırak."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Devre dışı"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2233,6 +1858,12 @@ msgstr "Cihazı Düzenle."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Grafiği Düzenle: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Etkinleştir"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2297,6 +1928,10 @@ msgstr "Öksüz ve yetim"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Poller Aralığı"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profil"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -4072,6 +3707,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Geliştirici DEBUG Seviye"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Günlük"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Koyu"
@@ -4816,6 +4455,10 @@ msgid "Month(s), Day of Week"
 msgstr "Ay (lar), Haftanın Günü"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Aylık"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Birden çok LDAP / AD Etki Alanı"
 
@@ -4842,6 +4485,15 @@ msgstr "Ağ Yönlendiricisi"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Ağ Anahtarı"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Ağlar"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Asla"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5608,6 +5260,10 @@ msgstr "Çarşamba"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "Hafta"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "Haftalık"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7155,6 +6811,10 @@ msgstr "Eğim Modu'nu kullanmak, bazı ekran çözünürlüğü pahasına grafik
 msgid "VDEF Function"
 msgstr "VDEF İşlevi"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Değer"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Dikey Etiket (--vertical-label)"
@@ -7254,6 +6914,11 @@ msgstr "%d Sütun"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d Yüksek / Düşük Örnekler"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d dakika"
 
 #: include/global_settings.php
 #, php-format
@@ -10203,6 +9868,10 @@ msgstr "Eşleşen Cihaz Yok"
 msgid "No Tree Creation Criteria"
 msgstr "Ağaç Yaratma Kriteri Yok"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Bulunamadı"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Etkin Değil"
@@ -10559,6 +10228,11 @@ msgstr "Temizleme Günlüğü"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Yeniden Önbelleklemeler"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Yenile"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11270,6 +10944,10 @@ msgstr "Toplanan Aygıt"
 msgid "Damaged Graph"
 msgstr "Hasarlı Grafik"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Uygulanamaz"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11701,6 +11379,10 @@ msgstr "Zaman etiketleri"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Öğe Rengi"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Kullanıcı"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13204,6 +12886,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP, sunucu tarafından yapılandırılmış kurulumcu izin verilenler listesinde değil veya beklenen sonucu döndürmedi"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Geçti"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Yol yazılabilir değil"
 
@@ -13616,8 +13302,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "UYARI: İşletim Sisteminiz için Cihaz Şablonu Bulunamadı. Kadupul sunucunuzu izlemek için Cihaz Şablonları veya Kadupul Paketleri içe aktarmanız gerekecektir."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Uyarı"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Yazılabilir"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -14210,6 +13904,27 @@ msgstr "kullanılamıyor"
 #: lib/schema_repair_integrity.php
 msgid "Forward schema repair could not be confirmed. Review the target schema and installer privileges before retrying."
 msgstr "İleri şema onarımı doğrulanamadı. Yeniden denemeden önce hedef şemayı ve kurulumcu ayrıcalıklarını gözden geçirin."
+
+#: lib/settings_worker.php
+#, php-format
+msgid "Kadupul Settings (%s)%s"
+msgstr "Kadupul Ayarları (%s)%s"
+
+#: lib/settings_worker.php
+msgid "NOTE: Path Settings on this Tab are only saved locally!"
+msgstr "NOT: Bu Sekmedeki Yol Ayarları yalnızca yerel olarak kaydedilir!"
+
+#: lib/settings_worker.php
+msgid "Poller Interval must be less than Cron Interval"
+msgstr "Poller Interval, Cron Interval değerinden düşük olmalıdır"
+
+#: lib/settings_worker.php
+msgid "Send a Test Email"
+msgstr "Test E-postası gönder"
+
+#: lib/settings_worker.php
+msgid "Test Email Results"
+msgstr "E-posta Sonuçlarını Test Et"
 
 #: lib/snmp.php
 #, php-format
@@ -15495,6 +15210,10 @@ msgstr[1] "Veri Toplayıcıları Etkinleştir"
 msgid "Full Sync"
 msgstr "Tam Senkronizasyon"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Boşta"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Uzak veritabanı bağlanmak için SSL kullanıyorsa, aşağıdaki onay kutusunu işaretleyin."
@@ -15582,6 +15301,10 @@ msgstr "Uzak Veritabanı SSL Anahtarı"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "Uzak Veritabanı Kullanıcısı"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Çalışıyor"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15729,6 +15452,10 @@ msgid "The user password to use to connect to the remote database."
 msgstr "Uzak veritabanına bağlanmak için kullanılacak kullanıcı şifresi."
 
 #: pollers.php
+msgid "Threads"
+msgstr "Konular"
+
+#: pollers.php
 msgid "TimeZone"
 msgstr "Saat dilimi"
 
@@ -15842,27 +15569,6 @@ msgstr "Güncellemeden Beri Zaman"
 #: rrdcleaner.php
 msgid "Total Size [MB]:"
 msgstr "Toplam Boyut [MB]:"
-
-#: lib/settings_worker.php
-#, php-format
-msgid "Kadupul Settings (%s)%s"
-msgstr "Kadupul Ayarları (%s)%s"
-
-#: lib/settings_worker.php
-msgid "NOTE: Path Settings on this Tab are only saved locally!"
-msgstr "NOT: Bu Sekmedeki Yol Ayarları yalnızca yerel olarak kaydedilir!"
-
-#: lib/settings_worker.php
-msgid "Poller Interval must be less than Cron Interval"
-msgstr "Poller Interval, Cron Interval değerinden düşük olmalıdır"
-
-#: lib/settings_worker.php
-msgid "Send a Test Email"
-msgstr "Test E-postası gönder"
-
-#: lib/settings_worker.php
-msgid "Test Email Results"
-msgstr "E-posta Sonuçlarını Test Et"
 
 #: sites.php
 msgid "0 - 23"
@@ -16229,6 +15935,10 @@ msgid "Error in Template"
 msgstr "Şablonda Hata"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "Varoluş"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Geçici klasöre erişilemedi, içe aktarma işlevi devre dışı bırakıldı"
 
@@ -16373,6 +16083,10 @@ msgstr "Devralma"
 #: tree.php
 msgid "Last Edited"
 msgstr "Son Düzenlenen"
+
+#: tree.php
+msgid "Manual"
+msgstr "Manuel"
 
 #: tree.php
 msgid "Natural"
@@ -17498,6 +17212,10 @@ msgstr "Hata: İşlem kaydı silinemiyor, yazma izni yok."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Tahmini Maksimum Kayıt Sayısı:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Başarısız"
 
 #: utilities.php
 msgid "Field Value"
