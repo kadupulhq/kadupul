@@ -23,7 +23,10 @@ interface GprintPresetStore
 
     public function find(int $id): ?GprintPreset;
 
-    /** @param list<int> $ids @return list<GprintPreset> */
+    /**
+     * @param list<int> $ids
+     * @return array<GprintPreset>
+     */
     public function findMany(array $ids): array;
 
     public function list(GprintPresetFilters $filters): GprintPresetPage;

@@ -162,32 +162,8 @@ test('viewing the notification log without a purge is unchanged', function () {
 // Browser coverage executes the rendered button and shipped POST helper in
 // tests/e2e/notification-purge.spec.js.
 
-test('a cross-site GET cannot purge the Data Debug checks', function (array $headers) {
-    expect(page_flag_guard_run('data_debug.php', 'GET', 'purge=1&debug=-1&header=false', $headers))->toBe('STATUS:405');
-})->with(array(
-    'Sec-Fetch-Site cross-site' => array(array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-    'foreign Origin' => array(array('HTTP_ORIGIN' => 'https://attacker.example.net')),
-    'foreign Referer' => array(array('HTTP_REFERER' => 'https://attacker.example.net/page')),
-    'lookalike Referer host' => array(array('HTTP_REFERER' => 'https://kadupul.example.com.attacker.example.net/')),
-));
-
-test('a Data Debug purge by a method other than GET or POST is refused', function (string $method) {
-    expect(page_flag_guard_run('data_debug.php', $method, 'purge=1'))->toBe('STATUS:405');
-})->with(array('HEAD', 'PUT', 'DELETE'));
-
-test('the Data Debug Purge button still purges', function (string $method, array $headers) {
-    expect(page_flag_guard_run('data_debug.php', $method, 'purge=1&debug=-1&header=false', $headers))
-        ->toBe('DISPATCHED:STATUS:200');
-})->with(array(
-    'same-origin XHR' => array('GET', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
-    'script without headers' => array('GET', array()),
-    'POST' => array('POST', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-));
-
-test('a cross-site Data Debug listing without a purge still renders', function () {
-    expect(page_flag_guard_run('data_debug.php', 'GET', 'debug=-1', array('HTTP_SEC_FETCH_SITE' => 'cross-site')))
-        ->toBe('DISPATCHED:STATUS:200');
-});
+// data_debug.php forwards to Symfony, whose Purge is a POST with a CSRF
+// token; tests/Symfony/DataSourceDebugRoutesTest.php covers it.
 
 test('the SNMP Agent notification log purge needs a POST with a valid token', function (string $method, string $token, array $headers, string $expected) {
     expect(page_flag_guard_run('utilities.php', $method, 'action=view_snmpagent_events&purge=1&header=false', $headers, $token))

@@ -73,22 +73,22 @@ final readonly class DsstatsRateSource implements RateSource
         foreach (array_chunk(array_keys($wanted), self::CHUNK) as $ids) {
             $rows = $this->database->fetchAllAssociative(
                 'SELECT l.local_data_id, l.rrd_name, l.calculated, UNIX_TIMESTAMP(c.time) AS observed_at, d.rrd_step
-				FROM data_template_data AS d
-				INNER JOIN data_source_stats_hourly_cache AS c
-				ON c.local_data_id = d.local_data_id
-				INNER JOIN data_source_stats_hourly_last AS l
-				ON l.local_data_id = c.local_data_id
-				AND l.rrd_name = c.rrd_name
-				WHERE d.local_data_id IN (?)
-				AND d.rrd_step > 0
-				AND l.calculated IS NOT NULL
-				AND c.value = l.calculated
-				AND c.time = (
-					SELECT MAX(m.time)
-					FROM data_source_stats_hourly_cache AS m
-					WHERE m.local_data_id = c.local_data_id
-					AND m.rrd_name = c.rrd_name
-				)',
+                FROM data_template_data AS d
+                INNER JOIN data_source_stats_hourly_cache AS c
+                ON c.local_data_id = d.local_data_id
+                INNER JOIN data_source_stats_hourly_last AS l
+                ON l.local_data_id = c.local_data_id
+                AND l.rrd_name = c.rrd_name
+                WHERE d.local_data_id IN (?)
+                AND d.rrd_step > 0
+                AND l.calculated IS NOT NULL
+                AND c.value = l.calculated
+                AND c.time = (
+                    SELECT MAX(m.time)
+                    FROM data_source_stats_hourly_cache AS m
+                    WHERE m.local_data_id = c.local_data_id
+                    AND m.rrd_name = c.rrd_name
+                )',
                 [$ids],
                 [ArrayParameterType::INTEGER],
             );

@@ -113,10 +113,7 @@ msgstr "Вирівнювання"
 msgid "All Items"
 msgstr "Всі Елементи"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Будь-який"
 
@@ -137,19 +134,18 @@ msgid "Cancel"
 msgstr "Відміна"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очистити"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -208,10 +204,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Створити нове Агреговане з Агрегованого"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -247,11 +243,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Відділити від агрегованого"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Вперед"
 
@@ -275,9 +271,9 @@ msgstr "Графіки"
 msgid "Hide Item Details"
 msgstr "Приховати подробиці Елементів"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -330,14 +326,7 @@ msgstr "Не знайдено Агрегованих Графіків"
 msgid "No Graphs Found"
 msgstr "Графіків не знайдено"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
 msgid "None"
 msgstr "Немає"
 
@@ -395,17 +384,17 @@ msgid "Return"
 msgstr "Повернутись"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Пошук"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
@@ -427,10 +416,7 @@ msgstr "Показати Подробиці Елементу"
 msgid "Size"
 msgstr "Розмір"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Шаблон"
 
@@ -476,7 +462,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Увімкнути Режим Відлагодження Графіків"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: user_admin.php user_domains.php user_group_admin.php
@@ -932,9 +918,8 @@ msgstr "Востаннє Перевірено"
 msgid "Location"
 msgstr "Місцезнаходження"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -958,7 +943,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Поллери"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Очищення"
 
@@ -982,7 +967,7 @@ msgstr "SNMP Ім'я"
 msgid "Select Template"
 msgstr "Виберіть Шаблон"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1027,11 +1012,7 @@ msgstr "Не показувати"
 msgid "Edit Rule Settings"
 msgstr "Редагувати параметри правила"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Увімкнено"
 
@@ -1094,7 +1075,7 @@ msgstr "Щоденно"
 msgid "Disable"
 msgstr "Вимкнути"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -1128,12 +1109,12 @@ msgstr "Мережі"
 msgid "Never"
 msgstr "Ніколи"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Оновити"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Працює"
 
@@ -1345,342 +1326,59 @@ msgstr "Кількість Графіків, що використовують �
 msgid "Unnamed Color"
 msgstr "Колір без назви"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<не встановлено>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Активно"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Усі"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Усі пристрої"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Усі ремонти RRD файлу успішно завершено."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Застосувати Запропоновані Виправлення"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Автоматичне відлагодження Джерела Даних буде перезапущено після ремонту."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Перевірка"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Команда"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Джерело Даних"
 
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Поради що до Ремонту Джерела Даних"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Засіб усунення несправностей Джерела Даних [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Засіб усунення несправностей Джерела Даних [ Аналіз Завершено! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Засіб усунення несправностей Джерела Даних [ Автоматичне оновлення до завершення ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Засіб усунення несправностей Джерела Даних [ Автоматичне оновлення до оновлення RRD файлу ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Відлагодженням Джерела Даних отримало невірний ID Джерела Даних."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Відлагодження Джерела Даних запущено."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Джерело Даних відповідає RRD файлу?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Ремонт Джерела Даних отримав невірний ID Джерела Даних."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Джерела Даних"
 
-#: data_debug.php
-msgid "Debugging"
-msgstr "Відлагодження"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Видалити всі Перевірки"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Видалити Перевірку"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Визначає чи Колектор Даних або Веб-сайт має доступ на запис."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Визначає, чи Джерело Даних Ввімкнено."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Визначає чи Джерело Даних розташовано в Кеші Поллера."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Визначає, чи RRD файл отримав хороші дані останнього разу."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Визначає, чи RRD файл було вірно записано."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Визначає, чи RRD файл відповідає Шаблону Джерела Даних."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Чи отримав поллер вірні дані?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Чи існує RRD файл?"
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Існує"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Невдалі"
 
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "TimeStamp Першої Перевірки"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Для атрибуту '%s' виявлено проблему '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Чи є тека RRA доступною для запису поллером?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Чи є RRD файл доступним для запису поллером?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Чи Джерело Даних встановлено як Активне?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Проблема"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Проблеми"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Виявлено Проблеми! Очікуємо оновлення RRD файлу"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Без Перевірок"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Немає Пристрою"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Початку не знайдено! Очікуємо оновлення RRD файлу"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Не застосовується"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Ще не Перевірялось"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Не Відлагоджується"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Не Знайдено"
 
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Один чи декілька ремонтів RRD файлу провалились. Перегляньте лог Kadupul що до помилок."
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Пройдено"
 
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Поллер працює як"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Профіль"
 
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Співпадіння RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD Оновлено"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Власник RRD файлу"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Оновити Зараз"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Кроки Ремонту [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Кроки Виправлення [ Запустіть з командного рядка ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Перезапустити Аналіз"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Результати"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Запустити все"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Запустити Перевірку"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Виконати перевірки для відфільтрованих зараз джерел даних і зберегти інші результати"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "TimeStamp Другої Перевірки"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Розпочато"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Підсумок проблем знайдених для Джерела Даних."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Внутрішній ID Джерела Даних."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Джерело Даних для Відлагодження"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Дата, коли Відлагодження було Розпочато."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Стан Перевірки Відлагодження Джерела Даних."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Користувач, який запитував про Відлагодження."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Запитане джерело даних недоступне."
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Користувач"
 
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Вірні Дані"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Значення"
 
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Очікування, завершення Перевірки Джерела Даних"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Очікуємо аналізу та оновлення RRD файлу"
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Застереження"
 
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Чи було оновлено RRD файл?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Веб-сайт працює як"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Чи можемо ми конвертувати заголовок?"
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Записуване"
 
@@ -16410,10 +16108,6 @@ msgid "Site Name"
 msgstr "Назва майданчика"
 
 #: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr "Термін дії цієї форми дерева закінчився. Відкрийте дерево знову та скористайтеся його поточною формою."
-
-#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "Це дерево було заблоковано для редагування %s користувачем %s."
@@ -18102,3 +17796,7 @@ msgstr "VDEF [новий]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF, які використовуються, не можна видалити. Використанням вважається наявність посилання з графіка або шаблону графіка."
+
+#: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""

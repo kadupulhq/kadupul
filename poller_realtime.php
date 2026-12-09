@@ -315,7 +315,7 @@ function process_poller_output_rt($rrdtool_pipe, $poller_id, $interval)
             /* fallback values */
             if ((!isset($rrd_update_array[$item['rrd_path']]['times'][$unix_time])) && ($item['rrd_name'] != '')) {
                 $rrd_update_array[$item['rrd_path']]['times'][$unix_time][$item['rrd_name']] = 'U';
-            } else if ((!isset($rrd_update_array[$item['rrd_path']]['times'][$unix_time])) && ($item['rrd_name'] == '')) {
+            } elseif ((!isset($rrd_update_array[$item['rrd_path']]['times'][$unix_time])) && ($item['rrd_name'] == '')) {
                 unset($rrd_update_array[$item['rrd_path']]);
             }
         }

@@ -308,13 +308,13 @@ msgid "Matching Graphs"
 msgstr "Ujemajoči se grafi"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Išči"
 
@@ -326,10 +326,10 @@ msgid "Graphs"
 msgstr "Grafi"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -340,15 +340,15 @@ msgid "Part of Aggregate"
 msgstr "Del agregata"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pojdi"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
@@ -358,19 +358,18 @@ msgid "Set/Refresh Filters"
 msgstr "Nastavi/osveži filtre"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Počisti"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -381,9 +380,9 @@ msgstr "Počisti filtre"
 msgid "Graph Title"
 msgstr "Naslov grafa"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -405,7 +404,7 @@ msgid "No"
 msgstr "Ne"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: user_admin.php user_domains.php user_group_admin.php
@@ -424,28 +423,15 @@ msgstr " [ Uporabljen seznam grafov po meri - počistite za ponastavitev ]"
 msgid "Aggregate Graphs"
 msgstr "Agregatni grafi"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Predloga"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Katerikoli"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Brez"
 
@@ -917,7 +903,7 @@ msgstr "Čas delovanja"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -956,7 +942,7 @@ msgstr "Izvozi"
 msgid "Export to a file"
 msgstr "Izvozi v datoteko"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Počisti"
 
@@ -964,9 +950,8 @@ msgstr "Počisti"
 msgid "Purge Discovered Devices"
 msgstr "Počisti odkrite naprave"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1021,11 +1006,7 @@ msgstr "Podatkovna poizvedba"
 msgid "Graph Type"
 msgstr "Vrsta grafa"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Omogočeno"
 
@@ -1076,14 +1057,14 @@ msgstr "Mesečno"
 msgid "Threads"
 msgstr "Niti"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Onemogočeno"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Teče"
 
@@ -1096,8 +1077,8 @@ msgstr "Mirovanje"
 msgid "Never"
 msgstr "Nikoli"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Osveži"
 
@@ -1199,344 +1180,61 @@ msgstr "Shranjevanje nastavitev v zbiralnik podatkov %d je bilo preskočeno zara
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Shranjevanje nastavitev v zbiralnik podatkov %d ni uspelo."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "Zaženi preverjanje"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Izbriši preverjanje"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Odpravljanje napak vira podatkov se je začelo."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Odpravljanje napak vira podatkov je prejelo neveljaven ID vira podatkov."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Vsi popravki datotek RRDfile so uspeli."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Eden ali več popravkov datotek RRDfile ni uspelo.  Napake si oglejte v dnevniku Kadupul."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Samodejno odpravljanje napak vira podatkov se po popravilu znova izvaja."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Popravilo vira podatkov je prejelo neveljaven ID vira podatkov."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Zahtevani vir podatkov ni na voljo."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Vir podatkov"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Vir podatkov za odpravljanje napak"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Uporabnik"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Uporabnik, ki je zahteval odpravljanje napak."
-
-#: data_debug.php
-msgid "Started"
-msgstr "Začeto"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Datum začetka odpravljanja napak."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Notranji ID vira podatkov."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Stanje preverjanja odpravljanja napak vira podatkov."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Zapisljivo"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Določa, ali ima zbiralnik podatkov ali spletno mesto pravico pisanja."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Obstaja"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Določa, ali se vir podatkov nahaja v predpomnilniku pollerja."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Aktivno"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Določa, ali je vir podatkov omogočen."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Ujemanje RRD"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Določa, ali se RRDfile ujema s predlogo vira podatkov."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Veljavni podatki"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Določa, ali RRDfile v zadnjem času prejema dobre podatke."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD posodobljen"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Določa, ali je bilo v RRDfile pravilno zapisano."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Težave"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Povzetek težav, najdenih pri viru podatkov."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Viri podatkov"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Brez odpravljanja napak"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Brez preverjanj"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Ni najdeno"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Še ni preverjeno"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Najdene težave!  Čakanje na posodobitev RRDfile"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Ni najdenega začetnega stanja!  Čakanje na posodobitev RRDfile"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Čakanje na analizo in posodobitev RRDfile"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Lastnik RRDfile"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Spletno mesto teče kot"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller teče kot"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Ali lahko poller zapisuje v mapo RRA?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Ali lahko poller zapisuje v RRDfile?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Ali RRDfile obstaja?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Ali je vir podatkov nastavljen kot aktiven?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Ali je poller prejel veljavne podatke?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Ali je bil RRDfile posodobljen?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Časovni žig prvega preverjanja"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Časovni žig drugega preverjanja"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Ali smo lahko pretvorili naslov?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Ali se vir podatkov ujema z RRDfile?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Orodje za odpravljanje težav z virom podatkov [ samodejno osveževanje do konca ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Osveži zdaj"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Orodje za odpravljanje težav z virom podatkov [ samodejno osveževanje do posodobitve RRDfile ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Orodje za odpravljanje težav z virom podatkov [ Analiza končana! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Ponovno zaženi analizo"
-
-#: data_debug.php
-msgid "Check"
-msgstr "Preveri"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Vrednost"
 
-#: data_debug.php
-msgid "Results"
-msgstr "Rezultati"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<ni nastavljeno>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Priporočila za popravilo vira podatkov"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Težava"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Za atribut '%s' je najdena težava '%s'"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Uporabi predlagane popravke"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Koraki popravila [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Koraki popravila [ Zaženi popravek iz ukazne vrstice ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Ukaz"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Čakanje na dokončanje preverjanja vira podatkov"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Ni uporabno"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Neuspešno"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Uspešno"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Opozorilo"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Vse naprave"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Orodje za odpravljanje težav z virom podatkov [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Brez naprave"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Izbriši vsa preverjanja"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Zaženi vse"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Zaženi preverjanja za trenutno filtrirane vire podatkov in ohrani druge rezultate"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Profil"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Vse"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Odpravljanje napak"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -15636,10 +15334,6 @@ msgid "Add Root Branch"
 msgstr "Dodaj korensko vejo"
 
 #: tree.php
-msgid "This Tree form has expired. Open the tree again and use its current form."
-msgstr "Ta obrazec drevesa je potekel. Znova odprite drevo in uporabite njegov trenutni obrazec."
-
-#: tree.php
 #, php-format
 msgid "This tree has been locked for Editing on %s by %s."
 msgstr "To drevo je bilo zaklenjeno za urejanje dne %s, uporabnik: %s."
@@ -18155,3 +17849,7 @@ msgstr "primer -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "primer 38.889488"
+
+#: tree.php
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
