@@ -32,6 +32,10 @@
     "symfony": "app.php/graphing/color-templates/items/legacy?action=item_edit&color_template_id=1"
   },
   {
+    "legacy": "data_debug.php",
+    "symfony": "app.php/graphing/data-source-debug/legacy"
+  },
+  {
     "legacy": "data_input.php",
     "symfony": "app.php/data-inputs/legacy"
   },

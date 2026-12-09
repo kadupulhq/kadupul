@@ -72,3 +72,18 @@ test('graph item input links from the legacy template page open the Symfony edit
   }
   assert.deepEqual(locations, []);
 });
+
+test('Troubleshooter links from the console menu open the Symfony pages as a full document', () => {
+  for (const loader of ['loadPage', 'loadPageNoHeader']) {
+    for (const path of ['data_debug.php', 'data_debug.php?action=view&id=7', 'app.php/graphing/data-source-debug/7']) {
+      const { scope, locations } = context();
+      scope[loader](path);
+      assert.deepEqual(locations, [new URL(path, scope.window.location.href).href], path);
+    }
+  }
+  const { scope, locations } = context();
+  for (const path of ['data_debug.php.bak', 'xdata_debug.php', 'data_sources.php?action=ds_edit']) {
+    assert.equal(scope.navigateToSymfonySites(path), false, path);
+  }
+  assert.deepEqual(locations, []);
+});
