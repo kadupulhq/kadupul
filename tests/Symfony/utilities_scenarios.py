@@ -148,8 +148,12 @@ def verify_utilities(harness, session, user_id, check):
             check(count('data_local') > 0 and not before.startswith('0:'), 'the poller cache fixture has data sources to rebuild')
             rebuild_fields = form('poller-cache')
             harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
-            status, _, url = fetch(maintenance + 'poller-cache', rebuild_fields)
-            check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and harness.sql(cached).strip() == before,
+            status, body, url = fetch(maintenance + 'poller-cache', rebuild_fields)
+            after = harness.sql(cached).strip()
+            if status != 200 or urlsplit(url).path != '/app.php/utilities/system/poller-cache' or after != before:
+                # check() prints only its marker; say which part differed.
+                print(f'poller cache rebuild: HTTP {status} at {url}, cache {after} (expected {before}): {body[:300]!r}', flush=True)
+            check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and after == before,
                   'System Utilities poller cache rebuild restores every data source item and opens the cache view')
         finally:
             if hosts_disabled not in ('', 'NULL'):
