@@ -47,8 +47,9 @@ function aggregate_build_children_url($local_graph_id, $graph_start = -1, $graph
 
 function api_aggregate_convert_template($graphs)
 {
-    if (!is_array($graphs) || !$graphs)
+    if (!is_array($graphs) || !$graphs) {
         return false;
+    }
     $saved = aggregate_graph_mutation(function () use ($graphs) {
         $aggregate_template_id = get_nfilter_request_var('aggregate_template_id');
         $aggregate_template    = aggregate_graph_fetch_row(
@@ -58,7 +59,9 @@ function api_aggregate_convert_template($graphs)
             array($aggregate_template_id)
         );
 
-        if (!$aggregate_template) return false;
+        if (!$aggregate_template) {
+            return false;
+        }
         foreach ($graphs as $graph) {
             $save                          = array();
             $save['id']                    = '';
@@ -89,7 +92,9 @@ function api_aggregate_convert_template($graphs)
                 'task_item_id'
             );
 
-            if (!$task_items) return false;
+            if (!$task_items) {
+                return false;
+            }
             $task_items = implode(',', $task_items);
             $member_graphs = array_rekey(aggregate_graph_fetch_rows("SELECT DISTINCT local_graph_id
 				FROM graph_templates_item
@@ -108,7 +113,9 @@ function api_aggregate_convert_template($graphs)
                 $sequence++;
             }
 
-            if (push_out_aggregates($aggregate_template_id, $graph) !== true) return false;
+            if (push_out_aggregates($aggregate_template_id, $graph) !== true) {
+                return false;
+            }
 
             /**
              * Save the last time a aggregate was altered/updated
@@ -128,8 +135,9 @@ function api_aggregate_convert_template($graphs)
 
 function api_aggregate_associate($local_graph_id, $graphs)
 {
-    if (!is_array($graphs) || !$graphs)
+    if (!is_array($graphs) || !$graphs) {
         return false;
+    }
     $saved = aggregate_graph_mutation(function () use ($local_graph_id, $graphs) {
         $aggregate_template = aggregate_graph_fetch_value(
             'SELECT aggregate_template_id
@@ -145,7 +153,9 @@ function api_aggregate_associate($local_graph_id, $graphs)
             array($local_graph_id)
         );
 
-        if (empty($aggregate_id)) return false;
+        if (empty($aggregate_id)) {
+            return false;
+        }
         if (!empty($aggregate_id)) {
             $max_sequence = aggregate_graph_fetch_value(
                 'SELECT MAX(sequence)
@@ -168,7 +178,9 @@ function api_aggregate_associate($local_graph_id, $graphs)
                 $max_sequence++;
             }
 
-            if (push_out_aggregates($aggregate_template, $local_graph_id) !== true) return false;
+            if (push_out_aggregates($aggregate_template, $local_graph_id) !== true) {
+                return false;
+            }
 
             /**
              * Save the last time a aggregate was altered/updated
@@ -188,8 +200,9 @@ function api_aggregate_associate($local_graph_id, $graphs)
 
 function api_aggregate_disassociate($local_graph_id, $graphs)
 {
-    if (!is_array($graphs) || !$graphs)
+    if (!is_array($graphs) || !$graphs) {
         return false;
+    }
     $saved = aggregate_graph_mutation(function () use ($local_graph_id, $graphs) {
         $aggregate_template = aggregate_graph_fetch_value(
             'SELECT aggregate_template_id
@@ -205,7 +218,9 @@ function api_aggregate_disassociate($local_graph_id, $graphs)
             array($local_graph_id)
         );
 
-        if (empty($aggregate_id)) return false;
+        if (empty($aggregate_id)) {
+            return false;
+        }
         if (!empty($aggregate_id)) {
             foreach ($graphs as $graph) {
                 aggregate_graph_execute(
@@ -216,7 +231,9 @@ function api_aggregate_disassociate($local_graph_id, $graphs)
                 );
             }
 
-            if (push_out_aggregates($aggregate_template, $local_graph_id) !== true) return false;
+            if (push_out_aggregates($aggregate_template, $local_graph_id) !== true) {
+                return false;
+            }
 
             /**
              * Save the last time a aggregate was altered/updated
@@ -236,8 +253,9 @@ function api_aggregate_disassociate($local_graph_id, $graphs)
 
 function api_aggregate_create($aggregate_name, $graphs, $agg_template_id = 0)
 {
-    if (!is_array($graphs) || !$graphs)
+    if (!is_array($graphs) || !$graphs) {
         return false;
+    }
     return aggregate_graph_mutation(function () use ($aggregate_name, $graphs, $agg_template_id) {
         /* get the first aggregate graph */
         if ($agg_template_id == 0) {
@@ -262,7 +280,9 @@ function api_aggregate_create($aggregate_name, $graphs, $agg_template_id = 0)
 				WHERE id = ?',
                 array($agg_template_id)
             );
-            if (!$agg_template) return false;
+            if (!$agg_template) {
+                return false;
+            }
 
             /* unset when dealing with a template */
             unset($agg_template['name']);
@@ -276,7 +296,9 @@ function api_aggregate_create($aggregate_name, $graphs, $agg_template_id = 0)
             }
         }
 
-        if (!$agg_template) return false;
+        if (!$agg_template) {
+            return false;
+        }
         if (cacti_sizeof($agg_template)) {
             /* create new graph in cacti tables */
             $graph_template_graph = aggregate_graph_fetch_row(
@@ -286,7 +308,9 @@ function api_aggregate_create($aggregate_name, $graphs, $agg_template_id = 0)
                 array($graphs[0])
             );
 
-            if (!$graph_template_graph || !$graph_items) return false;
+            if (!$graph_template_graph || !$graph_items) {
+                return false;
+            }
             $graph_template_id = $graph_template_graph['graph_template_id'];
 
             $local_graph_id = aggregate_graph_save(0, $graph_template_id, $aggregate_name, $agg_template_id);
@@ -312,7 +336,9 @@ function api_aggregate_create($aggregate_name, $graphs, $agg_template_id = 0)
 					(aggregate_graph_id, local_graph_id, sequence) VALUES $sql");
             }
 
-            if (push_out_aggregates($agg_template['aggregate_template_id'], $local_graph_id) !== true) return false;
+            if (push_out_aggregates($agg_template['aggregate_template_id'], $local_graph_id) !== true) {
+                return false;
+            }
         }
 
         return true;
@@ -332,8 +358,9 @@ function aggregate_graph_validate_request_items($graph_template_id): array
 /** Create a graph from the validated legacy action 9/10 form on one connection. */
 function api_aggregate_create_from_request(array $selected_items, int &$local_graph_id): bool
 {
-    if (!is_array($selected_items) || !$selected_items)
+    if (!is_array($selected_items) || !$selected_items) {
         return false;
+    }
     $previous_id = $local_graph_id;
     $saved = aggregate_graph_mutation(function () use ($selected_items, &$local_graph_id) {
         /* get common info - not dependent on template/no template*/
@@ -348,10 +375,18 @@ function api_aggregate_create_from_request(array $selected_items, int &$local_gr
         $ag_data['user_id']      = $_SESSION['sess_user_id'];
 
         if (get_request_var('drp_action') == '9') {
-            if (!isset_request_var('aggregate_total_type'))   set_request_var('aggregate_total_type', 0);
-            if (!isset_request_var('aggregate_total'))        set_request_var('aggregate_total', 0);
-            if (!isset_request_var('aggregate_total_prefix')) set_request_var('aggregate_total_prefix', '');
-            if (!isset_request_var('aggregate_order_type'))   set_request_var('aggregate_order_type', 0);
+            if (!isset_request_var('aggregate_total_type')) {
+                set_request_var('aggregate_total_type', 0);
+            }
+            if (!isset_request_var('aggregate_total')) {
+                set_request_var('aggregate_total', 0);
+            }
+            if (!isset_request_var('aggregate_total_prefix')) {
+                set_request_var('aggregate_total_prefix', '');
+            }
+            if (!isset_request_var('aggregate_order_type')) {
+                set_request_var('aggregate_order_type', 0);
+            }
 
             $item_no = form_input_validate(get_nfilter_request_var('item_no'), 'item_no', '^[0-9]+$', true, 3);
 
@@ -371,7 +406,9 @@ function api_aggregate_create_from_request(array $selected_items, int &$local_gr
 								WHERE id = ?',
                 array(get_nfilter_request_var('aggregate_template_id'))
             );
-            if (!$template_data) return false;
+            if (!$template_data) {
+                return false;
+            }
 
             $item_no = aggregate_graph_fetch_value(
                 'SELECT COUNT(*)
@@ -391,7 +428,9 @@ function api_aggregate_create_from_request(array $selected_items, int &$local_gr
             $ag_data['order_type']            = $template_data['order_type'];
         }
 
-        if (is_error_message()) return false;
+        if (is_error_message()) {
+            return false;
+        }
 
         if (get_request_var('drp_action') == '9') {
             $graph_templates_items = aggregate_graph_validate_request_items($ag_data['graph_template_id']);
@@ -426,7 +465,9 @@ function api_aggregate_create_from_request(array $selected_items, int &$local_gr
                 $aggregate_graph_items[]             = $item_new;
             }
 
-            if (!aggregate_graph_items_save($aggregate_graph_items, 'aggregate_graphs_graph_item')) return false;
+            if (!aggregate_graph_items_save($aggregate_graph_items, 'aggregate_graphs_graph_item')) {
+                return false;
+            }
         } else {
             $aggregate_graph_items = aggregate_graph_fetch_rows(
                 'SELECT *
@@ -471,8 +512,9 @@ function api_aggregate_create_from_request(array $selected_items, int &$local_gr
         /* create actual graph items */
         return aggregate_create_update($local_graph_id, $member_graphs, $attribs) === true;
     });
-    if (!$saved)
+    if (!$saved) {
         $local_graph_id = $previous_id;
+    }
     return $saved;
 }
 
@@ -490,10 +532,14 @@ function aggregate_error_handler($errno, $errmsg, $filename, $linenum, $vars = [
     $errno = $errno & error_reporting();
 
     # return if error handling disabled by @
-    if ($errno == 0) return;
+    if ($errno == 0) {
+        return;
+    }
 
     # define constants not available with PHP 4
-    if (!defined('E_RECOVERABLE_ERROR')) define('E_RECOVERABLE_ERROR', 4096);
+    if (!defined('E_RECOVERABLE_ERROR')) {
+        define('E_RECOVERABLE_ERROR', 4096);
+    }
 
     if (read_config_option('log_verbosity') >= POLLER_VERBOSITY_DEBUG) {
         /* define all error types */
@@ -521,8 +567,12 @@ function aggregate_error_handler($errno, $errmsg, $filename, $linenum, $vars = [
             "' LINE NO:'" . $linenum . "'";
 
         /* let's ignore some lesser issues */
-        if (substr_count($errmsg, 'date_default_timezone')) return;
-        if (substr_count($errmsg, 'Only variables')) return;
+        if (substr_count($errmsg, 'date_default_timezone')) {
+            return;
+        }
+        if (substr_count($errmsg, 'Only variables')) {
+            return;
+        }
 
         /* log the error to the Kadupul log */
         cacti_log('PROGERR: ' . $err, false, 'AGGREGATE', POLLER_VERBOSITY_DEBUG);
@@ -532,7 +582,9 @@ function aggregate_error_handler($errno, $errmsg, $filename, $linenum, $vars = [
         cacti_debug_backtrace('AGGREGATE', true);
 
         if (isset($GLOBALS['error_fatal'])) {
-            if ($GLOBALS['error_fatal'] & $errno) die("Fatal error $errno" . PHP_EOL);
+            if ($GLOBALS['error_fatal'] & $errno) {
+                die("Fatal error $errno" . PHP_EOL);
+            }
         }
     }
 
@@ -650,8 +702,9 @@ function aggregate_conditional_convert_graph_type($_graph_id, $_old_type, $_new_
             array($_graph_id, $_old_type)
         );
 
-        if ($_graph_item_id === false)
+        if ($_graph_item_id === false) {
             return;
+        }
 
         /* and update it to the new graph_type */
         aggregate_graph_execute(
@@ -878,23 +931,27 @@ function aggregate_graph_cdef_text($cdef_id, $path = array())
 {
     global $cdef_functions, $cdef_operators;
     $key = (string) $cdef_id;
-    if (isset($path[$key]))
+    if (isset($path[$key])) {
         throw new RuntimeException('Aggregate CDEF recursion is cyclic.');
+    }
     $path[$key] = true;
-    if (!aggregate_graph_fetch_row('SELECT id FROM cdef WHERE id = ?', array($cdef_id)))
+    if (!aggregate_graph_fetch_row('SELECT id FROM cdef WHERE id = ?', array($cdef_id))) {
         throw new RuntimeException('Aggregate CDEF parent is unavailable.');
+    }
     $items = aggregate_graph_fetch_rows('SELECT id,type,value FROM cdef_items WHERE cdef_id = ? ORDER BY sequence', array($cdef_id));
     $values = array();
     foreach ($items as $item) {
         switch ((int) $item['type']) {
             case 1:
-                if (!isset($cdef_functions[$item['value']]))
+                if (!isset($cdef_functions[$item['value']])) {
                     throw new RuntimeException('Aggregate CDEF function is unavailable.');
+                }
                 $values[] = $cdef_functions[$item['value']];
                 break;
             case 2:
-                if (!isset($cdef_operators[$item['value']]))
+                if (!isset($cdef_operators[$item['value']])) {
                     throw new RuntimeException('Aggregate CDEF operator is unavailable.');
+                }
                 $values[] = $cdef_operators[$item['value']];
                 break;
             case 5:
@@ -1070,7 +1127,9 @@ function auto_hr($s, $h)
         # if skipped item has a HR
         if (isset($s[$i]) && ($s[$i] > 0) && $h[$i]) {
             # set previous item (if any) to HR
-            if (isset($h[$i - 1])) $h[$i - 1] = $h[$i];
+            if (isset($h[$i - 1])) {
+                $h[$i - 1] = $h[$i];
+            }
         }
     } while ($i-- > 0);
 

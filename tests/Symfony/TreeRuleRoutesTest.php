@@ -156,7 +156,7 @@ final class TreeRuleRoutesTest extends TestCase
         self::assertStringNotContainsString('Remove graph-based criteria', $new);
         self::assertStringNotContainsString('automation_tree_rules.php?action=edit', $new);
         self::assertSame(200, $this->get('/automation/tree-rules/7/edit?saved[]=1')->getStatusCode());
-        self::assertStringContainsString('Tree rule saved.', (string) $this->get('/automation/tree-rules/7/edit?saved=1')->getContent());
+        self::assertStringContainsString('<output>Tree rule saved.</output>', (string) $this->get('/automation/tree-rules/7/edit?saved=1')->getContent());
     }
 
     public function testInvalidSubmissionsAreRefusedBeforeTheStore(): void

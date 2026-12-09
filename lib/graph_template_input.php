@@ -73,9 +73,9 @@ function graph_template_input_relationships_are_valid($input_id, $graph_template
     }
 
     if ($input_id > 0 && (int) db_fetch_cell_prepared('SELECT COUNT(*)
-		FROM graph_template_input
-		WHERE id = ?
-		AND graph_template_id = ?', array($input_id, $graph_template_id)) !== 1) {
+        FROM graph_template_input
+        WHERE id = ?
+        AND graph_template_id = ?', array($input_id, $graph_template_id)) !== 1) {
         return false;
     }
 
@@ -95,10 +95,10 @@ function graph_template_input_relationships_are_valid($input_id, $graph_template
 
     return (int) db_fetch_cell_prepared(
         'SELECT COUNT(*)
-		FROM graph_templates_item
-		WHERE graph_template_id = ?
-		AND local_graph_id = 0
-		AND id IN (' . $placeholders . ')',
+        FROM graph_templates_item
+        WHERE graph_template_id = ?
+        AND local_graph_id = 0
+        AND id IN (' . $placeholders . ')',
         array_merge(array($graph_template_id), $graph_template_item_ids)
     ) === cacti_sizeof($graph_template_item_ids);
 }
