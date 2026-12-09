@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malagasy Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 14:15-0800\n"
+"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malagasy\n"
@@ -112,10 +112,7 @@ msgstr "Fampifanitsiana"
 msgid "All Items"
 msgstr "Singa Rehetra"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Na inona na inona"
 
@@ -136,18 +133,17 @@ msgid "Cancel"
 msgstr "Aoka ihany"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Diovy"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -206,10 +202,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,11 +240,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Alefaso"
 
@@ -272,9 +268,9 @@ msgstr "Kisary"
 msgid "Hide Item Details"
 msgstr "Afeno ny Antsipirian'ny Singa"
 
-#: aggregate_graphs.php data_debug.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -328,11 +324,10 @@ msgid "No Graphs Found"
 msgstr "Tsy Nahitana Kisary"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_sources.php data_templates.php graph_templates_items.php
-#: graphs.php graphs_items.php include/global_arrays.php
-#: include/global_form.php include/global_settings.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php
-#: package_import.php settings.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: templates_import.php utilities.php
 msgid "None"
@@ -392,17 +387,17 @@ msgid "Return"
 msgstr "Miverena"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Fikarohana"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
@@ -424,10 +419,7 @@ msgstr "Asehoy ny antsipirian'ny singa"
 msgid "Size"
 msgstr "Habe"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Lasitra"
 
@@ -473,7 +465,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Velomy ny fomba famahana olana ho an'ny Kisary"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_sources.php data_templates.php
+#: automation_tree_rules.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php include/global_settings.php
 #: lib/api_automation.php lib/installer.php tree.php user_admin.php
 #: user_domains.php user_group_admin.php
@@ -928,9 +920,8 @@ msgstr "Fanamarinana farany"
 msgid "Location"
 msgstr "Toerana"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Tsy misy"
 
@@ -954,7 +945,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Mpanangona angona"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Diovy tanteraka"
 
@@ -978,7 +969,7 @@ msgstr "Anarana SNMP"
 msgid "Select Template"
 msgstr "Misafidiana môdely"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1023,11 +1014,7 @@ msgstr "Aza aseho"
 msgid "Edit Rule Settings"
 msgstr "Hanova ny fikirana fitsipika"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Mandeha"
 
@@ -1063,6 +1050,83 @@ msgstr "Tsy hita ny fitsipika."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Lany daty ity taratasy Fitsipika kisary ity. Sokafy indray ny fitsipika ary ampiasao ny taratasy ankehitriny."
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d Minitra"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d Minitra"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d segondra"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Isan'andro"
+
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Atsaharo"
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Tsy mandeha"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Alefaso"
+
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Tsy miasa"
+
+#: tree.php
+msgid "Manual"
+msgstr "Tanana"
+
+#: include/global_arrays.php
+msgid "Monthly"
+msgstr "Isam-bolana"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Tambajotra"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Tsy mihitsy"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Havaozina"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Mandeha"
+
+#: pollers.php
+msgid "Threads"
+msgstr "Sampan'asa"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "Isan-kerinandro"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1262,358 +1326,61 @@ msgstr "Ny isan'ny Kisary mampiasa ity loko ity."
 msgid "Unnamed Color"
 msgstr "Loko tsy misy anarana"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set> (tsy voafaritra)"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Mavitrika"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Rehetra"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Fitaovana rehetra"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Nahomby avokoa ny fanamboarana ny rakitra RRD rehetra."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Ampiharo ny fanamboarana atolotra"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Averina mandeha ho azy ny fikarohana lesoka amin'ny Loharanon-drakitra aorian'ny fanamboarana."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Fanamarinana"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Baiko"
-
-#: data_debug.php data_sources.php data_templates.php graphs_items.php
+#: data_sources.php data_templates.php graphs_items.php
 #: include/global_arrays.php include/global_form.php lib/api_aggregate.php
 #: lib/html.php
 msgid "Data Source"
 msgstr "Loharanon-drakitra"
 
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Tolo-kevitra fanamboarana ny Loharanon-drakitra"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Mpanampy famahana olana Loharanon-drakitra [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Mpanampy famahana olana Loharanon-drakitra [ Vita ny famakafakana! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Mpanampy famahana olana Loharanon-drakitra [ Fanavaozana mandeha ho azy mandra-pahavita ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Mpanampy famahana olana Loharanon-drakitra [ Fanavaozana mandeha ho azy mandra-pahavaozan'ny rakitra RRD ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Nahazo ID Loharanon-drakitra tsy manan-kery ny fikarohana lesoka amin'ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Natomboka ny fikarohana lesoka amin'ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Mifanaraka amin'ny rakitra RRD ve ny Loharanon-drakitra?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Nahazo ID Loharanon-drakitra tsy manan-kery ny fanamboarana ny Loharanon-drakitra."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Loharanon-drakitra"
 
-#: data_debug.php
-msgid "Debugging"
-msgstr "Fikarohana hadisoana"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Fafao ny fanamarinana rehetra"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Fafao ny fanamarinana"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Mamaritra raha manana alalana hanoratra ny Mpanangon-drakitra na ny Tranonkala."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Mamaritra raha alefa ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Mamaritra raha ao amin'ny Cache-n'ny Poller ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Mamaritra raha nahazo angon-drakitra tsara vao haingana ny rakitra RRD."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Mamaritra raha voasoratra araka ny tokony ho izy ny rakitra RRD."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Mamaritra raha mifanaraka amin'ny Modely Loharanon-drakitra ny rakitra RRD."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Nahazo angon-drakitra manankery ve ny poller?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Tsy mandeha"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Misy ve ny rakitra RRD?"
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Misy"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Tsy nahomby"
 
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Mari-potoan'ny fanamarinana voalohany"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Ho an'ny toetra '%s', olana hita '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Azon'ny poller soratana ve ny lahatahiry RRA?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Azon'ny poller soratana ve ny rakitra RRD?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Voatondro ho Mavitrika ve ny Loharanon-drakitra?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Olana"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Olana"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Nahitana olana! Miandry ny fanavaozana ny rakitra RRD"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Tsy misy fanamarinana"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Tsy misy Fitaovana"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Tsy nahitana fanamarinana voalohany! Miandry ny fanavaozana ny rakitra RRD"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Tsy mihatra"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Mbola tsy voamarina"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Tsy eo am-pikarohana hadisoana"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Tsy hita"
 
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Tsy nahomby ny fanamboarana rakitra RRDfile iray na maromaro. Jereo ny tatitr'asa Kadupul hahitana ny hadisoana."
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Nahomby"
 
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller mandeha amin'ny anaran'ny"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Mombamomba"
 
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Fifanarahan'ny RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD nohavaozina"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Tompon'ny rakitra RRD"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Havaozina"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Havaozy izao"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Dingana fanamboarana [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Dingana fanamboarana [ Alefaso avy amin'ny Andalana baiko ny fanamboarana ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Avereno ny famakafakana"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Vokatra"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Alefaso daholo"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Alefaso ny fanamarinana"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Alefaso ny fanamarinana amin'ireo Loharanon-drakitra voasivana ankehitriny ary tahirizo ny vokatra hafa"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Mandeha"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Mari-potoan'ny fanamarinana faharoa"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Natomboka"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Famintinana ny olana hita ho an'ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Ny ID anatiny an'ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Ny Loharanon-drakitra hokarohina lesoka"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Ny daty nanombohana ny fikarohana lesoka."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Ny satan'ny fanamarinana fikarohana lesoka amin'ny Loharanon-drakitra."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Ny Mpampiasa nangataka ny fikarohana lesoka."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Tsy misy ny Loharanon-drakitra nangatahana."
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Mpampiasa"
 
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Angon-drakitra manankery"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Sandany"
 
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Miandry ny fahavitan'ny fanamarinana ny Loharanon-drakitra"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Miandry ny famakafakana sy ny fanavaozana ny rakitra RRD"
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Fampitandremana"
 
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Nohavaozina ve ny rakitra RRD?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Tranonkala mandeha amin'ny anaran'ny"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Voavadika ve ny lohateny?"
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Azo soratana"
 
@@ -1774,17 +1541,71 @@ msgstr "Tsy nahomby ny fanamarinana ny lisitra fotsy. Alefaso ny script CLI inpu
 msgid "White List Verification Succeeded."
 msgstr "Nahomby ny fanamarinana ny lisitra fotsy."
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Minitra"
+#: utilities.php
+msgid "Action"
+msgstr "Hetsika"
 
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d segondra"
+#: host_templates.php lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Ampio"
+
+#: host_templates.php include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Lasitra Kisary mifandray"
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Fomba fampidirana angon-drakitra"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Fanontaniana angon-drakitra"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Anaran'ny Fanontaniana angon-drakitra"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Ataovy dika mitovy"
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Anaran'ny saha"
+
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Anaran'ny Lasitra Kisary"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Down"
+msgstr "Ahetsika midina"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
+msgid "Move Up"
+msgstr "Ahetsika miakatra"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Anarana"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Endriky ny anarana:"
+
+#: tree.php
+msgid "Order"
+msgstr "Filaharana"
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Ny ID anatiny ho an'ity Lasitra kisary ity. Ilaina amin'ny fanaovana asa mandeha ho azy na ny fikarohana lesoka."
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "Lalan'ny XML"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -1925,11 +1746,6 @@ msgstr[1] "Fafao ireo <strong>Kisary</strong> rehetra izay manondro ireto Lohara
 msgid "Device"
 msgstr "Fitaovana"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Atsaharo"
-
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1952,12 +1768,6 @@ msgstr "Ovao ny fitaovana."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Ovao ny kisary: '%s'."
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Alefaso"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2173,11 +1983,6 @@ msgstr "Tsy azo fafana ny Modely angona izay ampiasaina. Ny hoe ampiasaina dia m
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Fafao ny lasitry ny loharanon-drakitra"
-
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr "Ataovy dika mitovy"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2407,10 +2212,6 @@ msgstr "Fampidirana singan'ny Kisary"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Singan'ny Modely kisary [fanovana: %s]"
 
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Anaran'ny Lasitra Kisary"
-
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Safidin'ny Modely kisary"
@@ -2444,11 +2245,6 @@ msgstr "Sakan'ny Kisary"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Endriky ny sary"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Anarana"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2487,10 +2283,6 @@ msgstr "Ny endriky ny sary mahazatra ho an'ny Kisary vokarina."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Ny habe mahazatra ho an'ny Kisary vokarina."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Ny ID anatiny ho an'ity Lasitra kisary ity. Ilaina amin'ny fanaovana asa mandeha ho azy na ny fikarohana lesoka."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3095,10 +2887,6 @@ msgstr "Tsy tratra eo an-toerana ny pejy antontan-taratasy '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "FAMPITANDREMANA: Ny pejy Kadupul:%s ho an'ny Mpampiasa:%s dia niteraka hadisoana lehibe %d!"
 
-#: host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Ampio"
-
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "Manampia fangatahan-drakitra"
@@ -3118,10 +2906,6 @@ msgstr "Hanampy Lasitra Kisary amin'ny Lasitra Fitaovana"
 #: host_templates.php
 msgid "Associated Data Queries"
 msgstr "Fangatahan-drakitra mifandraika"
-
-#: host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Lasitra Kisary mifandray"
 
 #: host_templates.php include/global_form.php
 msgid "Class"
@@ -3823,10 +3607,6 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Ambaratonga DEBUG ho an'ny mpamorona"
 
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Isan'andro"
-
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Maizina"
@@ -3867,10 +3647,6 @@ msgstr "Voatahiry ny sahan'ny fampidirana rakitra. Tsy maintsy manavao ireo mode
 msgid "Data Input Fields"
 msgstr "Sahan'ny fampidirana rakitra"
 
-#: include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Fomba fampidirana angon-drakitra"
-
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Fomba fampidirana angon-drakitra"
@@ -3890,10 +3666,6 @@ msgstr "Toa tsy ao anatin'ny lisitra fotsy ny fampidirana rakitra ho an'ny fomba
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Mombamomba ny angona"
-
-#: include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Fanontaniana angon-drakitra"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4579,10 +4351,6 @@ msgid "Month(s), Day of Week"
 msgstr "Volana, Andron'ny herinandro"
 
 #: include/global_arrays.php
-msgid "Monthly"
-msgstr "Isam-bolana"
-
-#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Sehatra LDAP/AD maromaro"
 
@@ -4609,15 +4377,6 @@ msgstr "Router tambajotra"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Switch tambajotra"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Tambajotra"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Tsy mihitsy"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5386,10 +5145,6 @@ msgid "Week(s)"
 msgstr "Herinandro"
 
 #: include/global_arrays.php
-msgid "Weekly"
-msgstr "Isan-kerinandro"
-
-#: include/global_arrays.php
 msgid "West"
 msgstr "Andrefana"
 
@@ -6035,10 +5790,6 @@ msgstr "ID ivelany"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Famantarana ivelany hampifandraisana ny angon-drakitra Kadupul amin'ny rafitra fanaraha-maso ivelany."
-
-#: include/global_form.php lib/api_automation.php utilities.php
-msgid "Field Name"
-msgstr "Anaran'ny saha"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -7000,10 +6751,6 @@ msgid "X-Files Factor"
 msgstr "Anton-javatra X-Files"
 
 #: include/global_form.php
-msgid "XML Path"
-msgstr "Lalan'ny XML"
-
-#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: Ny sandan'ny singan'ny kisary.<br/> [TICK]: Ny ampahany ho an'ny tsipika marika.<br/> [SHIFT]: Ny fanakisahana fotoana amin'ny segondra."
 
@@ -7042,11 +6789,6 @@ msgstr "Tsanganana %d"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "Santionany Ambony/Ambany %d"
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d Minitra"
 
 #: include/global_settings.php
 #, php-format
@@ -9976,14 +9718,6 @@ msgstr "Zavatra mifanaraka"
 msgid "Matching Objects [ %s ]"
 msgstr "Zavatra mifanaraka [ %s ]"
 
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Down"
-msgstr "Ahetsika midina"
-
-#: lib/api_automation.php lib/html.php lib/html_reports.php tree.php
-msgid "Move Up"
-msgstr "Ahetsika miakatra"
-
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Tsy misy fepetra fisafidianana fitaovana"
@@ -11947,10 +11681,6 @@ msgstr "Fandehanana farany"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Maromaro"
-
-#: lib/html_reports.php
-msgid "Name Format:"
-msgstr "Endriky ny anarana:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -15300,10 +15030,6 @@ msgstr[1] "Alefaso ireo mpanangona angona"
 msgid "Full Sync"
 msgstr "Fampifanarahana feno"
 
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Tsy miasa"
-
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Raha mampiasa SSL ny angon-drakitra lavitra mba hifandraisana, mariho ny boaty fanamarinana eto ambany."
@@ -15536,10 +15262,6 @@ msgstr "Ny anaran'ny mpampiasa hampiasaina hifandraisana amin'ny angon-drakitra 
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Ny tenimiafin'ny mpampiasa hampiasaina hifandraisana amin'ny angon-drakitra lavitra."
-
-#: pollers.php
-msgid "Threads"
-msgstr "Sampan'asa"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16224,10 +15946,6 @@ msgid "Last Edited"
 msgstr "Fanovana farany"
 
 #: tree.php
-msgid "Manual"
-msgstr "Tanana"
-
-#: tree.php
 msgid "Natural"
 msgstr "Voajanahary"
 
@@ -16238,10 +15956,6 @@ msgstr "Tendro vaovao"
 #: tree.php
 msgid "No Trees Found"
 msgstr "Tsy nahitana Hazo"
-
-#: tree.php
-msgid "Order"
-msgstr "Filaharana"
 
 #: tree.php
 msgid "Paste"
@@ -17161,10 +16875,6 @@ msgid "(User Removed)"
 msgstr "(Nesorina ny mpampiasa)"
 
 #: utilities.php
-msgid "Action"
-msgstr "Hetsika"
-
-#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Hetsika[%s]"
@@ -17289,10 +16999,6 @@ msgstr "Halavan'ny angon-drakitra"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Singa ao amin'ny tahiry vonjimaikan'ny fangatahana angona"
-
-#: utilities.php
-msgid "Data Query Name"
-msgstr "Anaran'ny Fanontaniana angon-drakitra"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."
