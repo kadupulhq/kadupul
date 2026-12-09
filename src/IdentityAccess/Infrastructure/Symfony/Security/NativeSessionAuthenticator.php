@@ -20,8 +20,9 @@ use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
+use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
 
-final class NativeSessionAuthenticator extends AbstractAuthenticator
+final class NativeSessionAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {
     public function __construct(
         private readonly NativeSessionRoutes $routes,
@@ -36,9 +37,10 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        // Console routes keep console admission; only account routes may restore
-        // a Basic or remembered login. Both adapters recheck the native credential.
-        $actor = in_array($request->attributes->get('_route'), NativeSessionRoutes::CONSOLE, true)
+        // Console routes retain console admission; only account routes may
+        // restore a Basic or remembered login. Both adapters recheck the native
+        // credential.
+        $actor = $this->routes->console($request)
             ? ($this->currentActor)()
             : $this->access->authenticatedActor();
         if ($actor === null) {
@@ -58,5 +60,14 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator
     {
         // Keep each route's existing localized HTML or JSON refusal contract.
         return null;
+    }
+
+    /**
+     * An #[IsGranted] route reached without a console session. The body is
+     * plain text, as the routes' own refusals are, and never cached.
+     */
+    public function start(Request $request, ?AuthenticationException $authException = null): Response
+    {
+        return new Response('Authentication required.', 401, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 }

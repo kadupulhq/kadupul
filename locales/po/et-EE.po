@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Estonian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-06 19:48-0800\n"
+"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Estonian\n"
@@ -308,11 +308,11 @@ msgid "Matching Graphs"
 msgstr "Sobivad graafikud"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
@@ -326,10 +326,10 @@ msgid "Graphs"
 msgstr "Graafikud"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -340,40 +340,28 @@ msgid "Part of Aggregate"
 msgstr "Koondgraafiku osa"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Mine"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Määra/värskenda filtreid"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Tühjenda filtrid"
 
@@ -382,10 +370,7 @@ msgstr "Tühjenda filtrid"
 msgid "Graph Title"
 msgstr "Graafiku pealkiri"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -406,11 +391,7 @@ msgstr "Suurus"
 msgid "No"
 msgstr "Ei"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Jah"
 
@@ -426,28 +407,18 @@ msgstr " [ Kohandatud graafikute loend rakendatud - lähtestamiseks tühjenda ]"
 msgid "Aggregate Graphs"
 msgstr "Koondgraafikud"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Mall"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mis tahes"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Puudub"
 
@@ -919,7 +890,7 @@ msgstr "Tööaeg"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -958,7 +929,7 @@ msgstr "Ekspordi"
 msgid "Export to a file"
 msgstr "Ekspordi faili"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Puhasta"
 
@@ -966,9 +937,8 @@ msgstr "Puhasta"
 msgid "Purge Discovered Devices"
 msgstr "Puhasta avastatud seadmed"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1023,11 +993,7 @@ msgstr "Andmepäring"
 msgid "Graph Type"
 msgstr "Graafiku tüüp"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Lubatud"
 
@@ -1078,14 +1044,14 @@ msgstr "Kuine"
 msgid "Threads"
 msgstr "Lõimed"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Keelatud"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Töötab"
 
@@ -1098,8 +1064,8 @@ msgstr "Jõude"
 msgid "Never"
 msgstr "Mitte kunagi"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Värskenda"
 
@@ -1201,344 +1167,61 @@ msgstr "Seadete salvestamine andmekogujasse %d jäeti pulsi tõttu vahele."
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Seadete salvestamine andmekogujasse %d ebaõnnestus."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "Käivita kontroll"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Kustuta kontroll"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Andmeallika silumine algas."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Andmeallika silumine sai vigase andmeallika ID."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Kõik RRDfile'i parandused õnnestusid."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Üks või mitu RRDfile'i parandust ebaõnnestus.  Vigade kohta vaata Kadupul'i logi."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Andmeallika automaatne silumine käivitatakse pärast parandust uuesti."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Andmeallika parandus sai vigase andmeallika ID."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Soovitud andmeallikas pole saadaval."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Andmeallikas"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Silutav andmeallikas"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Kasutaja"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Kasutaja, kes silumist taotles."
-
-#: data_debug.php
-msgid "Started"
-msgstr "Alustatud"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Kuupäev, millal silumine algas."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Andmeallika sisemine ID."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Andmeallika silumiskontrolli olek."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Kirjutatav"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Määrab, kas andmekogujal või veebisaidil on kirjutusjuurdepääs."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Eksisteerib"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Määrab, kas andmeallikas asub pollija vahemälus."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Aktiivne"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Määrab, kas andmeallikas on lubatud."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD vaste"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Määrab, kas RRDfile vastab andmeallika mallile."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Kehtivad andmed"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Määrab, kas RRDfile on saanud hiljuti häid andmeid."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD värskendatud"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Määrab, kas RRDfile'i on õigesti kirjutatud."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Probleemid"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Andmeallikal leitud probleemide kokkuvõte."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Andmeallikad"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Ei silu"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Kontrolle pole"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Ei leitud"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Pole veel kontrollitud"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Leiti probleeme!  Oodatakse RRDfile'i värskendust"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Algväärtust ei leitud!  Oodatakse RRDfile'i värskendust"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Oodatakse analüüsi ja RRDfile'i värskendust"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile'i omanik"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Veebisait töötab kasutajana"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Pollija töötab kasutajana"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Kas pollija saab RRA kausta kirjutada?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Kas pollija saab RRDfile'i kirjutada?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Kas RRDfile eksisteerib?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Kas andmeallikas on määratud aktiivseks?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Kas pollija sai kehtivaid andmeid?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Kas RRDfile'i värskendati?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Esimese kontrolli ajatempel"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Teise kontrolli ajatempel"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Kas pealkirja õnnestus teisendada?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Kas andmeallikas vastab RRDfile'ile?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Andmeallika tõrkeotsing [ Automaatne värskendamine kuni lõpuni ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Värskenda kohe"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Andmeallika tõrkeotsing [ Automaatne värskendamine kuni RRDfile'i värskenduseni ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Andmeallika tõrkeotsing [ Analüüs lõpetatud! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Käivita analüüs uuesti"
-
-#: data_debug.php
-msgid "Check"
-msgstr "Kontroll"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Väärtus"
 
-#: data_debug.php
-msgid "Results"
-msgstr "Tulemused"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<määramata>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Andmeallika parandussoovitused"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Probleem"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Atribuudi '%s' puhul leiti probleem '%s'"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Rakenda soovitatud parandused"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Parandussammud [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Parandussammud [ Käivita parandus käsurealt ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Käsk"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Oodatakse andmeallika kontrolli lõppu"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Pole kohaldatav"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Ebaõnnestus"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Õnnestus"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Hoiatus"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Kõik seadmed"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Andmeallika tõrkeotsing [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Seadet pole"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Kustuta kõik kontrollid"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Käivita kõik"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Käivita kontrollid praegu filtreeritud andmeallikatel ja säilita muud tulemused"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Profiil"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Kõik"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Silumine"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php

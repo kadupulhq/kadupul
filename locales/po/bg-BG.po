@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-06 19:48-0800\n"
+"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2024-04-20 18:23-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -110,10 +110,7 @@ msgstr "Подравняване"
 msgid "All Items"
 msgstr "Всички Елементи"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Всички"
 
@@ -134,21 +131,15 @@ msgid "Cancel"
 msgstr "Отказ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Изчисти"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Изчистване на филтрите"
 
@@ -205,10 +196,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Създайте нов агрегат от агрегати"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +235,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Отделяне с агрегат"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Търси"
 
@@ -273,10 +263,7 @@ msgstr "Графики"
 msgid "Hide Item Details"
 msgstr "Скриване на детайлите на елемента"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -329,14 +316,7 @@ msgstr "Не са намерени общи графики"
 msgid "No Graphs Found"
 msgstr "Няма намерени графики"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
 msgid "None"
 msgstr "Няма"
 
@@ -394,22 +374,17 @@ msgid "Return"
 msgstr "Връщане"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Търсене"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Задаване / опресняване на филтрите"
 
@@ -426,9 +401,9 @@ msgstr "Показване на детайлите на елемента"
 msgid "Size"
 msgstr "Размер"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Шаблон"
@@ -474,11 +449,7 @@ msgstr "Изключете режима за отстраняване на гр�
 msgid "Turn On Graph Debug Mode"
 msgstr "Включете режима за отстраняване на грешки в графиката"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Да"
 
@@ -931,9 +902,8 @@ msgstr "Последна проверка"
 msgid "Location"
 msgstr "Местоположение"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Няма"
 
@@ -957,7 +927,7 @@ msgstr "Операционна система"
 msgid "Pollers"
 msgstr "Събиращи скриптове"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Изтриване"
 
@@ -981,7 +951,7 @@ msgstr "SNMP име"
 msgid "Select Template"
 msgstr "Изберете шаблон"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1026,11 +996,7 @@ msgstr "Не показвай"
 msgid "Edit Rule Settings"
 msgstr "Редактиране на настройките на правило"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Разрешен"
 
@@ -1093,7 +1059,7 @@ msgstr "Ежедневно"
 msgid "Disable"
 msgstr "Изключи"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -1127,12 +1093,12 @@ msgstr "Мрежи"
 msgid "Never"
 msgstr "Никога"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Обновяване"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Изпълнява се"
 
@@ -1342,342 +1308,59 @@ msgstr "Броят на графиките, използващи този цвя
 msgid "Unnamed Color"
 msgstr "Цвят без име"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "Настройки по подразбиране"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Активен"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Всички"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Всички устройства"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Всички RRDfile ремонти успяха."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Прилагане на предложените поправки"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Автоматично отстраняване на грешки от източника на данни след повторно изпълнение."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Проверка"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Команда"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Източник на данни"
 
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Препоръки за поправка на източник на данни"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Инструмент за отстраняване на неизправности в източника на данни [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Инструмент за отстраняване на неизправности в източника на данни [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Инструмент за отстраняване на неизправности в източника на данни [ %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Инструмент за отстраняване на неизправности в източника на данни [ %s]"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Отстраняване на грешки в източника на данни получи невалиден идентификатор на източник на данни."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Отстраняването на грешки в източника на данни е стартирано."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Източникът на данни съответства ли на RRD файла?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Ремонтът на източника на данни получи невалиден идентификатор на източника на данни."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Източници на данни"
 
-#: data_debug.php
-msgid "Debugging"
-msgstr "Търсене на грешки"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Изтрий Проверка"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Изтрий Проверка"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Определя дали колекторът на данни или уеб сайтът имат достъп за запис."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Определя дали източникът на данни е активиран."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Определя дали източникът на данни се намира в кеш паметта."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Определя дали RRDfile получава добри последни данни."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Определя дали RRDфайлът е записан правилно."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Определя дали RRDfile съответства на шаблона на източника на данни."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Получавал ли е ползвателят валидни данни?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Съществува ли RRDfile?"
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Съществува"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Провалена"
 
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Първо проверете TimeStamp"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "За атрибута '%s' е открит проблем '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Дали RRA папката може да се запише от полър?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Дали RRDfile може да се запише от полър?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Източникът на данни е зададен като активен?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Издание"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Проблеми"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Намерени проблеми! Изчаква се обновяване на RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Без проверки"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Няма устройство"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Не е открито първоначално! Изчаква се обновяване на RRDfile"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Не е приложимо"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Без проверки"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Без отстраняване на грешки"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Не е намерен"
 
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Един или повече RRDfile ремонти не успяха. Вижте Kadupul log за грешки."
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Издържан"
 
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller работи като"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Профил"
 
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD Match"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD Updated"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Собственик на RRDfile"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Обновяване"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Ремонтни стъпки [ %s]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Ремонтни стъпки [Изпълни Fix от командния ред]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Повторно анализиране"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Резултати"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Изпълнение на всички"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Пусни Проверка"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Извършете проверки на филтрираните в момента източници на данни и запазете други резултати"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Втора проверка на таймера"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Започна"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Всички обобщени проблеми, намерени за източника на данни."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Вътрешният идентификатор на източника на данни."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Източникът на данни за отстраняване на грешки"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Датата, на която е стартиран Debug."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Състоянието на проверката за отстраняване на грешки от източника на данни."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Потребителят, който е поискал отстраняването на грешки."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Заявеният източник на данни не е наличен."
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Потребител"
 
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Валидни данни"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Стойност"
 
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Изчаква се проверка на източника на данни за завършване"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Изчакване на анализ и обновяване на RRDfile"
-
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Внимание"
 
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Беше ли обновен RRDfile?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Уебсайтът работи като"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Успяхме ли да преобразуваме заглавието?"
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Презаписваща"
 
@@ -15744,6 +15427,21 @@ msgstr "Вече сте използвали това име на хост на 
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Вече сте използвали това име на хост „%s“. Моля, въведете недублирано име на хост."
 
+#: user_group_admin.php
+msgctxt "filter: reset"
+msgid "Clear"
+msgstr "Изчисти"
+
+#: tree.php
+msgctxt "dropdown action"
+msgid "Delete"
+msgstr "Изтрий"
+
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Търси"
+
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "След като промените модела за разрешения за графики, трябва да проверите вашите потребители и разрешения за ефективни графики на потребителски групи, за да сте сигурни, че все още имате адекватен контрол върху вашите графики.  ЗАБЕЛЕЖКА: Ако искате да ограничите всички графики в модела за разрешения за графики на устройството или графичния шаблон, правилата за графики по подразбиране трябва да бъдат зададени на „Отказ “."
@@ -16271,11 +15969,6 @@ msgstr[1] "Кликнете върху „Продължи“, за да пре�
 #: tree.php
 msgid "Cut"
 msgstr "Изрежи"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Изтрий"
 
 #: tree.php
 msgid "Delete Tree"
@@ -16948,11 +16641,6 @@ msgstr "Въведете смислено име за този домейн. Т�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Поле, което ще замени имейла, взет от LDAP. (на Windows: поща) "
 
-#: user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Търси"
-
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ако това квадратче е отметнато, потребителите ще могат да влизат с този домейн."
@@ -17020,11 +16708,6 @@ msgstr "Разрешаване на потребителите на тази г�
 
 #: user_group_admin.php
 msgctxt "filter reset"
-msgid "Clear"
-msgstr "Изчисти"
-
-#: user_group_admin.php
-msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Изчисти"
 

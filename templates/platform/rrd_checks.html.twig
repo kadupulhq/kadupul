@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% block body %}
 <main>
     <h1>{{ 'RRDfile Checker'|trans({}, 'rrd_check') }}</h1>
-    {% if not enabled %}<p role="status">{{ 'RRD check is disabled. Enable it in Configuration > Settings > Data.'|trans({}, 'rrd_check') }}</p>{% endif %}
+    {% if not enabled %}<output>{{ 'RRD check is disabled. Enable it in Configuration > Settings > Data.'|trans({}, 'rrd_check') }}</output>{% endif %}
     {% if purged %}<output>{{ 'RRD check problems purged.'|trans({}, 'rrd_check') }}</output>{% endif %}
     {% embed '_list_filter.html.twig' with {action: path('platform_rrd_checks')} %}
     {% block filters %}

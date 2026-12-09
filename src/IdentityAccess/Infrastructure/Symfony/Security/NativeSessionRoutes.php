@@ -12,16 +12,30 @@ namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestMatcherInterface;
 
-/** Route names preserve front-controller and subdirectory installations. */
+/**
+ * Route names preserve front-controller and subdirectory installations. A
+ * console route joins the firewall with the route default
+ * `_native_session: console`; it is then authenticated as the console actor
+ * (realm 8), and its #[IsGranted] attributes decide the rest.
+ */
 final class NativeSessionRoutes implements RequestMatcherInterface
 {
+    public const string CONSOLE = 'console';
     /** Routes whose controllers authorize through voters and need console admission (realm 8). */
-    public const array CONSOLE = ['session', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy'];
+    private const array CONSOLE_ROUTES = ['session', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy'];
     /** Routes for any signed-in account; like include/auth.php they may restore a Basic or remembered login. */
-    private const array ACCOUNT = ['platform_about', 'platform_about_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'];
+    private const array ACCOUNT_ROUTES = ['platform_about', 'platform_about_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'];
 
     public function matches(Request $request): bool
     {
-        return in_array($request->attributes->get('_route'), [...self::CONSOLE, ...self::ACCOUNT], true);
+        return in_array($request->attributes->get('_route'), [...self::CONSOLE_ROUTES, ...self::ACCOUNT_ROUTES], true)
+            || $this->console($request);
+    }
+
+    /** Whether the request is authenticated as the console actor rather than any signed-in account. */
+    public function console(Request $request): bool
+    {
+        return in_array($request->attributes->get('_route'), self::CONSOLE_ROUTES, true)
+            || $request->attributes->get('_native_session') === self::CONSOLE;
     }
 }

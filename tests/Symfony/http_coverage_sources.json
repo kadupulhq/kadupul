@@ -78,6 +78,7 @@
     "tests/Symfony/coverage_support.py",
     "tests/Symfony/data_input_review_http.py",
     "tests/Symfony/data_input_scenarios.py",
+    "tests/Symfony/data_source_debug_scenarios.py",
     "tests/Symfony/data_source_profile_heartbeat_scenarios.py",
     "tests/Symfony/data_source_profile_scenarios.py",
     "tests/Symfony/database_failure_probe.php",

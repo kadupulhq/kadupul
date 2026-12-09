@@ -277,7 +277,7 @@ function manager_edit()
     get_filter_request_var('id');
     /* ==================================================== */
 
-    $id	= (isset_request_var('id') ? get_request_var('id') : '0');
+    $id	= (isset_request_var('id') ? (int) get_request_var('id') : 0);
 
     if ($id) {
         $manager = db_fetch_row_prepared('SELECT * FROM snmpagent_managers WHERE id = ?', array(get_request_var('id')));
@@ -301,7 +301,7 @@ function manager_edit()
             } else {
                 print "<li class='subTab'><a " . (($tab_short_name == get_request_var('tab')) ? "class='selected'" : '') .
                     " href='" . html_escape($config['url_path'] .
-                    'managers.php?action=edit&id=' . get_request_var('id') .
+                    'managers.php?action=edit&id=' . $id .
                     '&tab=' . $tab_short_name) .
                     "'>" . $tabs_manager_edit[$tab_short_name] . '</a></li>';
             }

@@ -3294,6 +3294,21 @@ Spike removal is a POST-only route that the graph page's existing request reache
 decide access behind the native session firewall. Removal of queued files stays
 with `poller_maintenance.php`. LTS is unchanged.
 
+### Data Source Troubleshooter
+
+`data_debug.php` uses Symfony routes, a Form and Twig under
+`/graphing/data-source-debug`, and is a `LegacyPageForwarder` shim. The routes
+are the first to use `#[IsGranted]` with the native session firewall: the route
+default `_native_session: console` selects console admission (realm 8), and
+`RealmVoter` decides `KADUPUL_REALM_15`. `ManagedObjectVoter` decides the
+`KADUPUL_MANAGE_*` attributes for graphs, data sources, Troubleshooter data
+sources and devices from the same `ManagementGraphScope` predicate the
+management lists use, and refuses a selection unless every id is permitted.
+Writes are POST with CSRF, recheck the account, realm and scope inside an
+audited primary-collector transaction, and the repair runs in
+`bin/legacy-data-source-repair.php`. Opening a check no longer starts one.
+See [the migration record](migrations/data-source-troubleshooter.md).
+
 ### SNMP notification receiver editor
 
 The General tab of an SNMP notification receiver (`managers.php?action=edit`)
