@@ -13,7 +13,7 @@ function do_hook($name)
     return $data;
 }
 
-function do_hook_function($name, $parm = NULL)
+function do_hook_function($name, $parm = null)
 {
     return api_plugin_hook_function($name, $parm);
 }
@@ -84,7 +84,7 @@ function api_plugin_hook($name)
 
                 if (function_exists($plugin_func)) {
                     api_plugin_run_plugin_hook($name, $plugin_name, $plugin_func, $args);
-                } else if (debounce_run_notification($debounce)) {
+                } elseif (debounce_run_notification($debounce)) {
                     cacti_log(sprintf('WARNING: Function "%s" does not exist in %s/%s for hook "%s"' . PHP_EOL, $plugin_func, $plugin_name, $plugin_file, $name), false, 'PLUGIN', POLLER_VERBOSITY_MEDIUM);
                 }
             }
@@ -96,7 +96,7 @@ function api_plugin_hook($name)
     return $args;
 }
 
-function api_plugin_hook_function($name, $parm = NULL)
+function api_plugin_hook_function($name, $parm = null)
 {
     global $config, $plugin_hooks, $plugins_integrated;
 
@@ -614,7 +614,7 @@ function api_plugin_can_install($plugin, &$message)
                 $message .= __('%s Version %s or above is required for %s. ', ucwords($dependency), $version, ucwords($plugin));
 
                 $proceed = false;
-            } else if (!api_plugin_installed($dependency)) {
+            } elseif (!api_plugin_installed($dependency)) {
                 $message .= __('%s is required for %s, and it is not installed. ', ucwords($dependency), ucwords($plugin));
 
                 $proceed = false;

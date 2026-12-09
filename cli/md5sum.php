@@ -262,7 +262,7 @@ function dirToArray($dir, $base, $ignore)
         foreach ($dir_list as $partpath) {
             $result = array_merge($result, dirToArray($partpath, $base, $ignore));
         }
-    } else if (!$quiet && ($debug || !strlen($dir))) {
+    } elseif (!$quiet && ($debug || !strlen($dir))) {
         $value = substr($dir, strlen(dirname($dir)) + 1);
         print "[           Outside Base, Ignored] $value\n";
     }
@@ -305,7 +305,7 @@ function fail($exit_value, $args = array(), $display_help = 0): never
     if (!$quiet) {
         if (!isset($args)) {
             $args = array();
-        } else if (!is_array($args)) {
+        } elseif (!is_array($args)) {
             $args = array($args);
         }
 

@@ -642,8 +642,12 @@ function dsstats_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             "' LINE NO:'" . $linenum . "'";
 
         /* let's ignore some lesser issues */
-        if (substr_count($errmsg, 'date_default_timezone')) return;
-        if (substr_count($errmsg, 'Only variables')) return;
+        if (substr_count($errmsg, 'date_default_timezone')) {
+            return;
+        }
+        if (substr_count($errmsg, 'Only variables')) {
+            return;
+        }
 
         /* log the error to the Kadupul log */
         cacti_log('PROGERR: ' . $err, false, 'DSSTATS');
@@ -966,7 +970,9 @@ function dsstats_poller_output(&$rrd_update_array)
 
                             $n++;
 
-                            if (($n % 1000) == 0) print '.';
+                            if (($n % 1000) == 0) {
+                                print '.';
+                            }
                         }
                     }
                 }
@@ -1136,7 +1142,9 @@ function dsstats_rrdtool_execute($command, &$pipes)
         }
     }
 
-    if ($command == '') return;
+    if ($command == '') {
+        return;
+    }
 
     $command .= "\r\n";
     $return_code = fwrite($pipes[0], $command);
@@ -1158,7 +1166,9 @@ function dsstats_rrdtool_execute($command, &$pipes)
         $broken = true;
     }
 
-    if (strlen($stdout)) return $stdout;
+    if (strlen($stdout)) {
+        return $stdout;
+    }
 }
 
 /**
