@@ -153,6 +153,10 @@ def verify_utilities(harness, session, user_id, check):
             if status != 200 or urlsplit(url).path != '/app.php/utilities/system/poller-cache' or after != before:
                 # check() prints only its marker; say which part differed.
                 print(f'poller cache rebuild: HTTP {status} at {url}, cache {after} (expected {before}): {body[:300]!r}', flush=True)
+                # The runner logs the worker's failing phase and source line; nothing else says why it failed.
+                logged = harness.compose('logs', '--tail', '2000', 'web')
+                lines = [line for line in ((logged['stdout'] or '') + (logged['stderr'] or '')).splitlines() if 'worker failed' in line]
+                print('poller cache rebuild web log: ' + ' | '.join(line[-300:] for line in lines[-6:]), flush=True)
             check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and after == before,
                   'System Utilities poller cache rebuild restores every data source item and opens the cache view')
         finally:
