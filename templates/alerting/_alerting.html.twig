@@ -7,11 +7,11 @@ nothing stored is marked raw.
 #}
 {% macro status_notice(status) %}
 {% if status.name == 'Disabled' %}
-<p role="status" class="notice">{{ 'Alerting is turned off (Settings > Alerting). Rules can be prepared, but none is evaluated and no notification is sent.'|trans({}, 'alerting') }}</p>
+<output class="notice">{{ 'Alerting is turned off (Settings > Alerting). Rules can be prepared, but none is evaluated and no notification is sent.'|trans({}, 'alerting') }}</output>
 {% elseif status.name == 'RateSourceUnavailable' %}
-<p role="status" class="notice">{{ 'Alerting is inactive: rate source unavailable. Turn on Data Source Statistics so rules can be evaluated.'|trans({}, 'alerting') }}</p>
+<output class="notice">{{ 'Alerting is inactive: rate source unavailable. Turn on Data Source Statistics so rules can be evaluated.'|trans({}, 'alerting') }}</output>
 {% elseif status.name == 'Unknown' %}
-<p role="status" class="notice">{{ 'The alerting status could not be read.'|trans({}, 'alerting') }}</p>
+<output class="notice">{{ 'The alerting status could not be read.'|trans({}, 'alerting') }}</output>
 {% endif %}
 {% endmacro %}
 

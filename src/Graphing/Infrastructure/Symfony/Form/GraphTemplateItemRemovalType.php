@@ -17,7 +17,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 /**
  * Confirms the removal of one graph template item: the revision of the template's items the confirmation showed.
  *
- * @extends AbstractType<array{revision: string}>
+ * @extends AbstractType<array{revision: string|null}>
  */
 final class GraphTemplateItemRemovalType extends AbstractType
 {

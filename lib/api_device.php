@@ -2567,7 +2567,7 @@ function api_clone_device_template_check_for_errors(
         }
 
         if ($clone_dt) {
-            foreach ($objects['data_templates'] AS $id => $data_template) {
+            foreach ($objects['data_templates'] as $id => $data_template) {
                 if (!is_numeric($id) && $id <= 0) {
                     $errors++;
                     $return['errors'][] = sprintf('FATAL: Data Template to be cloned %s is not numeric', $id);

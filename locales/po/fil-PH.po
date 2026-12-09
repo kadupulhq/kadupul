@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Filipino Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 11:25-0800\n"
+"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Filipino\n"
@@ -112,9 +112,9 @@ msgstr "Pagkakahanay"
 msgid "All Items"
 msgstr "Lahat ng Item"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Alinman"
@@ -127,27 +127,26 @@ msgstr "Iugnay ang mga Graph"
 msgid "Associate with Aggregate"
 msgstr "I-ugnay sa Aggregate"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "I-clear ang mga Filter"
 
@@ -183,10 +182,9 @@ msgstr "I-click ang 'Magpatuloy' para alisin ang ugnayan ng sumusunod na Graph s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "I-click ang 'Magpatuloy' para ilagay ang sumusunod na Aggregate Graph sa ilalim ng Tree Branch."
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -202,20 +200,18 @@ msgstr "I-convert sa normal na Graph"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Lumikha ng Bagong Aggregate mula sa mga Aggregate"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Karaniwan"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Burahin"
 
@@ -239,11 +235,10 @@ msgstr "Alisin ang Ugnayan ng mga Graph"
 msgid "Disassociate with Aggregate"
 msgstr "Alisin ang Ugnayan sa Aggregate"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -267,9 +262,8 @@ msgstr "Mga Graph"
 msgid "Hide Item Details"
 msgstr "Itago ang Mga Detalye ng Item"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graphs.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -307,9 +301,8 @@ msgid "New Aggregate"
 msgstr "Bagong Aggregate"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Hindi"
 
@@ -322,9 +315,8 @@ msgid "No Graphs Found"
 msgstr "Walang Nakitang Graph"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -378,27 +370,25 @@ msgid "Report Name"
 msgstr "Pangalan ng Report"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Bumalik"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Maghanap"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "I-set/I-refresh ang mga Filter"
@@ -415,9 +405,9 @@ msgstr "Ipakita ang Mga Detalye ng Item"
 msgid "Size"
 msgstr "Laki"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Template"
@@ -463,9 +453,9 @@ msgid "Turn On Graph Debug Mode"
 msgstr "I-on ang Graph Debug Mode"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Oo"
 
@@ -754,166 +744,6 @@ msgstr "Mga User Setting"
 msgid "Your Private Data has been cleared."
 msgstr "Na-clear na ang iyong Pribadong Data."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Magdagdag ng Device"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Magdagdag ng mga Device"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Paraan ng Availability"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "I-click ang 'Magpatuloy' para Burahin ang sumusunod na Natuklasang device."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "I-click ang 'Magpatuloy' para idagdag ang sumusunod na Natuklasang device."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontak"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Burahin ang Device"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Burahin ang mga Device"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Paglalarawan"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Naidagdag ang Device %s sa Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Hindi naidagdag ang Device %s sa Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Pangalan ng Device"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Mga Device"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Inalis ang mga Device sa Kadupul Automation database"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Mga Discovery Filter"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Hindi Gumagana"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "I-export"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "I-export sa isang file"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Huling Pagsusuri"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Lokasyon"
-
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
-msgid "N/A"
-msgstr "N/A"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Network"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Walang Nakitang Device"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Hindi Natukoy"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Mga Poller"
-
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "I-purge"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "I-purge ang mga Natuklasang Device"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "I-reset ang mga field sa mga default"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "Pangalan sa SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Pumili ng Template"
-
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Katayuan"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Gumagana"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Oras ng Pagtakbo"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "May tangkang magsagawa ng SQL injection sa Graph automation"
@@ -944,8 +774,8 @@ msgstr "Huwag Ipakita"
 msgid "Edit Rule Settings"
 msgstr "I-edit ang mga Setting ng Rule"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1038,6 +868,10 @@ msgstr "Pamantayan sa Paglikha ng Tree"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Pagpili ng Tree Rule [i-edit: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1182,361 +1016,6 @@ msgstr "Ang bilang ng mga Graph na gumagamit ng Kulay na ito."
 #: color.php
 msgid "Unnamed Color"
 msgstr "Walang Pangalang Kulay"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<hindi nakatakda>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktibo"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Lahat"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Lahat ng Device"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Nagtagumpay ang lahat ng pag-aayos ng RRDfile."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Ilapat ang Mga Iminungkahing Ayos"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Muling pinapatakbo ang awtomatikong debug ng Data Source pagkatapos ng pag-aayos."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Suriin"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Utos"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Data Source"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Mga Rekomendasyon sa Pag-aayos ng Data Source"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Troubleshooter ng Data Source [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Data Source Troubleshooter [ Tapos na ang Pagsusuri! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Data Source Troubleshooter [ Awtomatikong Nagre-refresh Hanggang Matapos ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Data Source Troubleshooter [ Awtomatikong Nagre-refresh Hanggang sa Pag-update ng RRDfile ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Nakatanggap ang debug ng Data Source ng di-wastong Data Source ID."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Nagsimula ang debug ng Data Source."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Tumutugma ba ang Data Source sa RRDfile?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Nakatanggap ang pag-aayos ng Data Source ng di-wastong Data Source ID."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Mga Data Source"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Nagde-debug"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Burahin ang Lahat ng Check"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Burahin ang Check"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Tinutukoy kung may Write access ang Data Collector o ang Web Site."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Tinutukoy kung Naka-enable ang Data Source."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Tinutukoy kung nasa Poller Cache ang Data Source."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Tinutukoy kung nakakakuha ng magandang kamakailang Data ang RRDfile."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Tinutukoy kung maayos na naisulat ang RRDfile."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Tinutukoy kung tumutugma ang RRDfile sa Data Source Template."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Nakatanggap ba ang poller ng wastong data?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Naka-disable"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Umiiral ba ang RRDfile?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Umiiral"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Nabigo"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "TimeStamp ng Unang Check"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Para sa attribute na '%s', may nakitang isyu na '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Maisusulat ba ng poller ang RRA Folder?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Maisusulat ba ng poller ang RRDfile?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Nakatakda bang Aktibo ang Data Source?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Isyu"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Mga Isyu"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "May nakitang mga isyu!  Naghihintay sa pag-update ng RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Walang Check"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Walang Device"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Walang nakitang Initial!  Naghihintay sa pag-update ng RRDfile"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Hindi Naaangkop"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Hindi Pa Nasusuri"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Hindi Nagde-debug"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Hindi Nakita"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Nabigo ang isa o higit pang pag-aayos ng RRDfile.  Tingnan ang Kadupul log para sa mga error."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Pumasa"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Tumatakbo ang Poller bilang"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Propayl"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Tugma sa RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "Na-update ang RRD"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "May-ari ng RRDfile"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "I-refresh"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "I-refresh Ngayon"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Mga Hakbang sa Pag-aayos [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Mga Hakbang sa Pag-aayos [ Patakbuhin ang Ayos mula sa Command Line ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Ulitin ang Pagsusuri"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Mga Resulta"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Patakbuhin Lahat"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Magpatakbo ng Check"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Magpatakbo ng mga check sa mga kasalukuyang na-filter na Data Source at panatilihin ang iba pang resulta"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Tumatakbo"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "TimeStamp ng Ikalawang Check"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Nagsimula"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Buod ng mga isyung natagpuan para sa Data Source."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Ang internal na ID ng Data Source."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Ang Data Source na I-de-debug"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Ang Petsa kung kailan Nagsimula ang Debug."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Ang Status ng Data Source Debug Check."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Ang User na humiling ng Debug."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Hindi available ang hiniling na Data Source."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Gumagamit"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Wastong Data"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Halaga"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Naghihintay na Matapos ang Data Source Check"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Naghihintay sa pagsusuri at pag-update ng RRDfile"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Babala"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Na-update ba ang RRDfile?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Tumatakbo ang Website bilang"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Nagawa ba nating i-convert ang pamagat?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Maisusulat"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1695,243 +1174,6 @@ msgstr "Nabigo ang White List Verification.  Patakbuhin ang CLI script na input_
 msgid "White List Verification Succeeded."
 msgstr "Matagumpay ang White List Verification."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Aksyon"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Idagdag"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Magdagdag ng Iminungkahing Pangalan para sa Pangalan ng Data Source"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Magdagdag ng Iminungkahing Pangalan para sa Pamagat ng Graph"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Mga Nauugnay na Data Template"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Mga Nauugnay na Graph Template"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Mga Nauugnay na Graph/Data Template [i-edit: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Mga Nauugnay na Graph/Data Template [bago]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Read Only ang Association hanggang mahanap ang XML file"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "I-click ang 'Magpatuloy' para Burahin ang sumusunod na Data Query."
-msgstr[1] "I-click ang 'Magpatuloy' para Burahin ang sumusunod na mga Data Query."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "I-click ang 'Magpatuloy' para burahin ang sumusunod na Data Query Graph Association."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "I-click ang 'Magpatuloy' para i-duplicate ang sumusunod na Data Query."
-msgstr[1] "I-click ang 'Magpatuloy' para i-duplicate ang sumusunod na mga Data Query."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Hindi mahanap ang XML file."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Data Input Method"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Mga Data Query"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Mga Data Query [i-edit: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Hindi maaaring Burahin ang mga Data Query na ginagamit. Ang ginagamit ay tumutukoy sa nire-reference ng isang Graph o ng isang Graph Template."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Pangalan ng Data Query"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Data Template - %s"
-
-#: data_queries.php data_sources.php data_templates.php
-msgid "Deletable"
-msgstr "Maaaring Burahin"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Burahin ang Nauugnay na Graph"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Burahin ang Data Query"
-msgstr[1] "Burahin ang mga Data Query"
-
-#: data_queries.php data_templates.php graphs.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "I-duplicate"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "I-duplicate ang Data Query"
-msgstr[1] "I-duplicate ang mga Data Query"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "I-edit ang mga Setting ng Data Query"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Ekwasyon"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Pangalan ng Field"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Pangalan ng Graph: %s"
-
-#: data_queries.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Pangalan ng Graph Template"
-
-#: data_queries.php
-msgid "Graphs Using"
-msgstr "Mga Graph na Gumagamit"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Kung kailangan ng Graph Template na ito ang Data Template Data Source sa kaliwa, piliin ang tamang XML output column at pagkatapos ay i-check o i-toggle dito para ma-enable ang mapping."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Read only ang mga naka-map na Graph Template na may mga Graph"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID ng Mapping"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Ibaba"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Itaas"
-
-#: data_queries.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Pangalan"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Format ng Pangalan:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Walang Nakitang Data Query"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Walang Nakatakdang Graph Template."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Walang Nakitang Iminungkahing Halaga"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Pagkakasunod-sunod"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Alisin ang Data Query Graph Template"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "Matagumpay na nahanap ang XML file"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Iminungkahing Halaga"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Mga Iminungkahing Halaga - Mga Data Source"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Mga Iminungkahing Halaga - Mga Graph"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Mga Template na Gumagamit"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Ang Data Input Method na ginagamit sa pangongolekta ng data para sa mga Data Source na nauugnay sa Data Query na ito."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Hindi umiiral ang Data Query ID [%s] na sinusubukan mong I-edit.  Patakbuhin ang repair_database.php CLI script para ayusin ang isyung ito sa database."
-
-#: data_queries.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Ang internal na ID para sa Graph Template na ito.  Kapaki-pakinabang kapag nagsasagawa ng automation o debugging."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Ang pangalan ng Data Query na ito."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Ang bilang ng mga Graph Template na gumagamit ng Data Query na ito."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Ang bilang ng mga Graph na gumagamit ng Data Query na ito."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Nag-expire na ang Data Query form na ito. Buksan muli ang data query at gamitin ang kasalukuyang form nito."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "Path ng XML"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1957,9 +1199,19 @@ msgstr "(Mula sa Device: %s)"
 msgid "1 Minute"
 msgstr "1 Minuto"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktibo"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Mga Aggregate"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Lahat"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2016,6 +1268,12 @@ msgstr "Custom na Data [data input: %s]"
 msgid "Damaged Data Source Name"
 msgstr "Sirang Pangalan ng Data Source"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Data Source"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Debug ng Data Source"
@@ -2036,6 +1294,11 @@ msgstr "Mga Field ng Data Source Item"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "Pangalan ng Data Source"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Mga Data Source"
 
 #: data_sources.php
 #, php-format
@@ -2058,6 +1321,10 @@ msgstr "Pagpili ng Data Template [i-edit: %s]"
 #: data_sources.php
 msgid "Data Template Selection [new]"
 msgstr "Pagpili ng Data Template [bago]"
+
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Maaaring Burahin"
 
 #: data_sources.php
 msgid "Delete Data Source"
@@ -2097,6 +1364,13 @@ msgstr[1] "I-disable ang mga Data Source"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "I-disable ang Data Source."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Naka-disable"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2181,6 +1455,10 @@ msgstr "Ulila"
 msgid "Poller Interval"
 msgstr "Agwat ng Poller"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Propayl"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "Impormasyon sa Tune ng RRDtool"
@@ -2198,6 +1476,13 @@ msgstr[1] "Muling Ilapat ang Iminungkahing Pagpapangalan sa mga Data Source"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Napiling Data Template"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Katayuan"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -2331,6 +1616,10 @@ msgstr "Hindi maaaring Burahin ang mga Data Template na ginagamit.  Ang ginagami
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Burahin ang mga Data Template"
+
+#: data_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "I-duplicate"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2487,7 +1776,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Real-time na Pag-graph ng Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Tinanggihan ang Pahintulot"
 
@@ -2865,7 +2154,7 @@ msgstr "Graph [i-edit: %s]"
 msgid "Graph [new]"
 msgstr "Graph [bago]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Tinanggihan ang access sa Graph"
 
@@ -3030,6 +2319,10 @@ msgstr "Mula roon ay makakakuha ka ng karagdagang impormasyon."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Batay sa Graph Template"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Pangalan ng Graph Template"
 
 #: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
 #: user_group_admin.php
@@ -3218,12 +2511,12 @@ msgstr "%d Megabyte"
 msgid "%d Min"
 msgstr "%d Min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Buwan"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Buwan"
@@ -3233,17 +2526,17 @@ msgstr "%d Buwan"
 msgid "%d Threads"
 msgstr "%d Thread"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Linggo"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d Linggo"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Taon"
@@ -3478,6 +2771,10 @@ msgstr "Abril"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "Arabe"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Mga Nauugnay na Graph Template"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3733,6 +3030,10 @@ msgstr "Na-save ang Data Input Field.  Dapat mong i-update ang mga Data Template
 msgid "Data Input Fields"
 msgstr "Mga Data Input Field"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Data Input Method"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Mga Data Input Method"
@@ -3752,6 +3053,10 @@ msgstr "Mukhang hindi naka-whitelist ang Data Input para sa method."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Mga Data Profile"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Mga Data Query"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -3845,6 +3150,11 @@ msgstr "Na-update ang Device Template.  Tandaang I-sync ang mga Device para maip
 #: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Mga Device Template"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Mga Device"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4648,7 +3958,7 @@ msgstr "May Kaugnayan sa Printer"
 msgid "RRD Check"
 msgstr "Pagsusuri ng RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD Cleaner"
 
@@ -4731,6 +4041,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5037,7 +4351,7 @@ msgstr "Mga Tree Rule Item"
 msgid "Tree Rules"
 msgstr "Mga Tree Rule"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Mga Tree"
 
@@ -5121,6 +4435,10 @@ msgstr "Walang Limitasyon"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "I-update ang Profile"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Oras ng Pagtakbo"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5826,6 +5144,11 @@ msgstr "Uri ng Data Source"
 msgid "Default Timespan"
 msgstr "Default na Timespan"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Paglalarawan"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Tinutukoy kung naka-lock ang user account."
@@ -5914,6 +5237,10 @@ msgstr "Panlabas na ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "External ID para sa pag-uugnay ng data ng Kadupul sa mga external monitoring system."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Pangalan ng Field"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6142,7 +5469,11 @@ msgstr "Posisyon ng Legend (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Lapad ng Linya (decimal)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Lokasyon"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Naka-lock"
 
@@ -6189,6 +5520,11 @@ msgstr "Maramihang Instance"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Dapat Palitan ang Password sa Susunod na Pag-login"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Pangalan"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -6814,6 +6150,10 @@ msgstr "Pinapantay ng paggamit ng Slope Mode ang hugis ng mga graph kapalit ng k
 msgid "VDEF Function"
 msgstr "Function ng VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Halaga"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Patayong Label (--vertical-label)"
@@ -6873,6 +6213,10 @@ msgstr "Lapad (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files Factor"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "Path ng XML"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9809,6 +9153,10 @@ msgstr "Status ng Device"
 msgid "Device Template Name"
 msgstr "Pangalan ng Device Template"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Hindi Gumagana"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ERROR: Hindi na sinusuportahan ang mga IP range sa anyong range1-range2."
@@ -9851,6 +9199,14 @@ msgstr "Mga Tumutugmang Object"
 msgid "Matching Objects [ %s ]"
 msgstr "Mga Tumutugmang Object [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Ibaba"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Itaas"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Walang Pamantayan sa Pagpili ng Device"
@@ -9870,6 +9226,10 @@ msgstr "Walang Tumutugmang Device"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Walang Pamantayan sa Paglikha ng Tree"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Hindi Nakita"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9927,6 +9287,10 @@ msgstr "Uri"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Hindi Alam"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Gumagana"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10220,6 +9584,10 @@ msgstr "Hindi Istatistika"
 msgid "Oldest First"
 msgstr "Pinakaluma Muna"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "I-purge"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "I-purge ang Log"
@@ -10227,6 +9595,11 @@ msgstr "I-purge ang Log"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Mga Recache"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "I-refresh"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10831,6 +10204,11 @@ msgstr "Paraan"
 msgid "Method: SMTP"
 msgstr "Paraan: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "N/A"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Hindi Query Based"
@@ -10938,6 +10316,10 @@ msgstr "Aggregated na Device"
 msgid "Damaged Graph"
 msgstr "Sirang Graph"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Hindi Naaangkop"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -10974,6 +10356,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Nabigo ang aksyon"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Idagdag"
 
 #: lib/html.php
 #, php-format
@@ -11370,6 +10756,10 @@ msgstr "Mga Timestamp"
 msgid "Use System Color"
 msgstr "Gamitin ang System Color"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Gumagamit"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "Mag-zoom In"
@@ -11413,6 +10803,10 @@ msgstr "Maglagay ng valid na directory path"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Maglagay ng valid na file path"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "I-export"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11824,6 +11218,10 @@ msgid "Multiple"
 msgstr "Marami"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Format ng Pangalan:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Bagong Report"
 
@@ -11847,7 +11245,7 @@ msgstr "Walang Nakitang Report"
 msgid "Output Formatting"
 msgstr "Pag-format ng Output"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "May-ari"
 
@@ -12880,6 +12278,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "Ang PHP ay wala sa allowlist ng installer na naka-configure sa server o hindi nagbalik ng inaasahang resulta"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Pumasa"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Hindi maisusulat ang path"
 
@@ -13292,8 +12694,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "BABALA: Hindi Nahanap ang Device Template para sa iyong Operating System.  Kakailanganin mong mag-import ng mga Device Template o Kadupul Package upang ma-monitor ang iyong Kadupul server."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Babala"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Pang-web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Maisusulat"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15208,6 +14618,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "Mga tala para sa Database ng Data Collector na ito."
 
 #: pollers.php
+msgid "Pollers"
+msgstr "Mga Poller"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "Oras ng Polling"
 
@@ -15262,6 +14676,10 @@ msgstr "SSL Key ng Remote Database"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "User ng Remote Database"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Tumatakbo"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15430,102 +14848,6 @@ msgstr "Nagamit mo na ang database hostname na '%s'.  Mangyaring maglagay ng dat
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Nagamit mo na ang hostname na '%s'.  Mangyaring maglagay ng hostname na hindi duplicate."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "I-archive"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "I-archive Lahat"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "I-archive ang Lahat ng Hindi Kilalang RRDfile"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Hindi available sa Windows ang awtomatikong local na paglilinis ng RRD. Ihinto ang lahat ng RRD writer bago ang manwal na paglilinis."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "I-clear"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Pangalan ng DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Burahin"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Burahin Lahat"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Burahin ang Lahat ng Hindi Kilalang RRDfile"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Nabura"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Pumunta"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Huling Binago"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Huling Scan:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Walang hindi nagagamit na RRD File"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Pangalan ng RRD File"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Mga RRD File"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Mga RRDfile"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "I-rescan"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Laki [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID ng Template"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Oras Mula sa Huling Update"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Kabuuang Laki [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15804,15 +15126,6 @@ msgstr "halimbawa -77.0374678"
 msgid "example 38.889488"
 msgstr "halimbawa 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Hindi Pinapayagan ang Spike Kill"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Di-wasto ang Spike Kill method na '%s'"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Ipinatupad ng iyong Kadupul administrator ang mga kumplikadong password para sa mga login at hindi tumutugma ang kasalukuyan mong password sa Kadupul sa mga bagong kinakailangan.  Samakatuwid, dapat mong palitan ang iyong password ngayon."
@@ -15949,6 +15262,10 @@ msgid "Error in Template"
 msgstr "Error sa Template"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "Umiiral"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Nabigong ma-access ang temporary folder, naka-disable ang functionality ng pag-import"
 
@@ -16001,16 +15318,8 @@ msgid "Unmet: %d"
 msgstr "Hindi Natugunan: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Dapat na naka-lock ang isang Tree upang ma-edit."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Magdagdag ng Root Branch"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Magdagdag ng Tree"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16033,42 +15342,8 @@ msgid "Branch Sorting"
 msgstr "Pag-sort ng Branch"
 
 #: tree.php
-msgid "Branches"
-msgstr "Mga Branch"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "I-click ang 'Magpatuloy' upang burahin ang sumusunod na Tree."
-msgstr[1] "I-click ang 'Magpatuloy' upang burahin ang mga sumusunod na Tree."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-publish ang sumusunod na Tree."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-publish ang mga sumusunod na Tree."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-unlock ang sumusunod na Tree."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-unlock ang mga sumusunod na Tree."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "I-click ang 'Magpatuloy' upang i-unpublish ang sumusunod na Tree."
-msgstr[1] "I-click ang 'Magpatuloy' upang i-unpublish ang mga sumusunod na Tree."
-
-#: tree.php
 msgid "Cut"
 msgstr "I-cut"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Burahin ang Tree"
-msgstr[1] "Burahin ang mga Tree"
 
 #: tree.php
 msgid "Edit"
@@ -16079,20 +15354,8 @@ msgid "Edit Tree"
 msgstr "I-edit ang Tree"
 
 #: tree.php
-msgid "Edited By"
-msgstr "In-edit Ni"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Tapusin ang Pag-edit ng Tree"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Magmana"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Huling In-edit"
 
 #: tree.php
 msgid "Manual"
@@ -16107,27 +15370,8 @@ msgid "New Node"
 msgstr "Bagong Node"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Walang Nahanap na Tree"
-
-#: tree.php
 msgid "Paste"
 msgstr "I-paste"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "I-publish"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "I-publish ang Tree"
-msgstr[1] "I-publish ang mga Tree"
-
-#: tree.php
-msgid "Published"
-msgstr "Nai-publish"
 
 #: tree.php
 msgid "Rename"
@@ -16138,48 +15382,8 @@ msgid "Site Name"
 msgstr "Pangalan ng Site"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "I-sort ang mga Tree nang Pataas"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "I-sort ang mga Tree nang Pababa"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Ang petsa kung kailan huling in-edit ang Tree na ito."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Ang internal na database ID para sa Tree na ito.  Kapaki-pakinabang kapag nagsasagawa ng automation o debugging."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Ang huling user na nagbago sa Tree na ito."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Ang pangalang tatawag sa Tree na ito."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Ang orihinal na may-akda ng Tree na ito."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ang kabuuang bilang ng mga Branch sa Tree na ito."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ang kabuuang bilang ng mga Site Branch sa Tree na ito."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ang kabuuang bilang ng mga indibidwal na Device sa Tree na ito."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ang kabuuang bilang ng mga indibidwal na Graph sa Tree na ito."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16191,10 +15395,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Upang i-edit ang tree na ito, dapat mo muna itong i-lock sa pamamagitan ng pagpindot sa button na I-edit ang Tree."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Upang baguhin ang pagkakasunod-sunod ng mga tree, mag-sort muna ayon sa column na ito, at pindutin ang mga pataas o pababang arrow kapag lumitaw ang mga ito."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Upang i-edit ang tree, dapat mo muna itong i-unlock at pagkatapos ay i-lock bilang ikaw mismo"
 
@@ -16202,48 +15402,10 @@ msgstr "Upang i-edit ang tree, dapat mo muna itong i-unlock at pagkatapos ay i-l
 msgid "Tree Items"
 msgstr "Mga Tree Item"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Pangalan ng Tree"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Mga Tree [i-edit: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Mga Tree [bago]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "I-unlock"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "I-unpublish"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "I-unlock ang Tree"
-msgstr[1] "I-unlock ang mga Tree"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "I-unpublish ang Tree"
-msgstr[1] "I-unpublish ang mga Tree"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Hindi matitingnan mula sa Graph tab ang mga Unpublished na Tree"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Wala kang pahintulot na baguhin ang tree na ito."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16587,6 +15749,10 @@ msgid "Total Graphs"
 msgstr "Kabuuang mga Graph"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Pangalan ng Tree"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Pahintulot sa Tree %s"
@@ -16739,6 +15905,11 @@ msgstr "Maglagay ng makabuluhang pangalan para sa domain na ito. Ito ang pangala
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Field na papalit sa email na kinuha mula sa LDAP. (sa windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Pumunta"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Kung may tsek ang checkbox na ito, makakapag-login ang mga user gamit ang domain na ito."
@@ -16806,6 +15977,11 @@ msgstr "Payagan ang mga User ng Group na ito na panatilihin ang custom na Settin
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "I-clear"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "I-clear"
 
@@ -17028,6 +16204,10 @@ msgid "(User Removed)"
 msgstr "(Inalis ang User)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Aksyon"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Aksyon[%s]"
@@ -17154,6 +16334,10 @@ msgid "Data Query Cache Items"
 msgstr "Mga Item ng Data Query Cache"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "Pangalan ng Data Query"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "Nilinis ang Istatistika ng Data Source."
 
@@ -17222,6 +16406,10 @@ msgstr "Error: Hindi ma-clear ang log, walang pahintulot sa pagsulat."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Tinatayang Maximum na Record:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Nabigo"
 
 #: utilities.php
 msgid "Field Value"

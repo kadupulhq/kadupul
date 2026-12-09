@@ -11,7 +11,6 @@ $files = array(
 	'graph_view.php',
 	'graph.php',
 	'sites.php',
-	'automation_devices.php',
 	'gprint_presets.php',
 	'color_templates.php',
 	'color_templates_items.php',

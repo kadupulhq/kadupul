@@ -141,23 +141,28 @@ final readonly class GraphTemplateActionController
             return $this->unavailable($translator);
         }
         $query = $request->query->all();
-        $repairs = $query['repairs'] ?? null;
+        $counts = $query['repairs'] ?? null;
         $mode = $query['mode'] ?? null;
-        $valid = is_array($repairs) && in_array($mode, ['quick', 'full'], true);
-        foreach ($valid ? $repairs : [] as $count) {
+        $valid = is_array($counts) && in_array($mode, ['quick', 'full'], true);
+        // The repair count of each template id, kept only when every count is a plain number.
+        $repairs = [];
+        foreach ($valid ? $counts : [] as $id => $count) {
             $valid = $valid && is_string($count) && preg_match('/\A(?:0|[1-9][0-9]{0,8})\z/D', $count) === 1;
+            if ($valid) {
+                $repairs[$id] = (int) $count;
+            }
         }
         if (!$valid) {
             return $this->message(self::INVALID, 400, $translator);
         }
-        $read = $this->read($request, $editing, $translator, array_map('strval', array_keys($repairs)));
+        $read = $this->read($request, $editing, $translator, array_map(strval(...), array_keys($repairs)));
         if ($read instanceof Response) {
             return $read;
         }
 
         return new Response($request->isMethod('HEAD') ? '' : $twig->render('graphing/graph_template_sync_result.html.twig', [
             'operation' => $mode === 'quick' ? 'quick-sync' : 'sync',
-            'templates' => array_map(static fn(array $template): array => ['id' => $template['id'], 'name' => $template['name'], 'repairs' => (int) $repairs[$template['id']]], $read[1]),
+            'templates' => array_map(static fn(array $template): array => ['id' => $template['id'], 'name' => $template['name'], 'repairs' => $repairs[$template['id']]], $read[1]),
         ]), 200, self::HEADERS);
     }
 
