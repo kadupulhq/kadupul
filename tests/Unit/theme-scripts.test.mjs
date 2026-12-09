@@ -486,3 +486,53 @@ test('midwinter form and graph handlers bind once across repeated theme setup', 
   $(button).trigger('change');
   assert.equal(calls.filter(call => call.method === 'text' && call.args[0] === 'fixture.xml').length, 1);
 });
+
+function functionSource(path, name) {
+  const source = read(path);
+  const start = source.indexOf(`function ${name}(`);
+  assert.ok(start >= 0, `${name}() must exist in ${path}`);
+  return source.slice(start, source.indexOf('\n}\n', start) + 2);
+}
+
+test('classic get_height stores the navigation sizes as whole numbers', () => {
+  const sizes = {
+    '#navigation': { prop: () => '120.9px', height: () => 80.4 },
+    '#navigation_right': { prop: () => '200', height: () => '45.5' },
+  };
+  const context = createContext({ $: selector => selector === window ? { height: () => 700 } : sizes[selector] });
+  const window = {};
+  context.window = window;
+  runInContext(`${functionSource('include/themes/classic/main.js', 'get_height')}; get_height();`, context);
+  assert.deepEqual([context.nsh, context.nrsh, context.nh, context.nrh, context.wht], [120, 200, 80, 45, 700]);
+});
+
+test('midwinter themeLoader starts loading unless the theme is ready and no reload is forced', () => {
+  for (const [ready, force, loads] of [[false, false, true], [false, true, true], [true, true, true], [true, false, false]]) {
+    const written = [];
+    const context = createContext({
+      getDocumentAttribute: () => (ready ? 'ready' : 'loading'),
+      setDocumentAttribute: (name, value) => written.push([name, value]),
+    });
+    runInContext(`${functionSource('include/themes/midwinter/main.js', 'themeLoader')}; themeLoader('on', ${force});`, context);
+    assert.deepEqual(written, loads ? [['theme-state', 'loading']] : [], `ready=${ready} force=${force}`);
+  }
+  const written = [];
+  const context = createContext({ getDocumentAttribute: () => 'loading', setDocumentAttribute: (name, value) => written.push([name, value]) });
+  runInContext(`${functionSource('include/themes/midwinter/main.js', 'themeLoader')}; themeLoader();`, context);
+  assert.deepEqual(written, [['theme-state', 'ready']]);
+});
+
+test('sunrise highlights the scroll-up control unless the menu is at its origin', () => {
+  const source = read('include/themes/sunrise/main.js');
+  const start = source.indexOf("$('#navigation_right').unbind().scroll(");
+  const handler = source.slice(source.indexOf('function', start), source.indexOf('\n    });', start) + '\n    }'.length);
+  for (const [x, y, color] of [[0, 0, ''], [5, 0, '#93CEFF'], [0, 5, '#93CEFF'], [3, 4, '#93CEFF']]) {
+    const css = [];
+    const context = createContext({
+      $: selector => (selector === '.bottom_scroll_up' ? { css: value => css.push(value) } : { scrollLeft: () => x, scrollTop: () => y }),
+    });
+    runInContext(`(${handler})()`, context);
+    // Objects built inside the vm context have another realm's prototype, so compare their JSON.
+    assert.equal(JSON.stringify(css), JSON.stringify([{ color }]), `x=${x} y=${y}`);
+  }
+});

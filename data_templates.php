@@ -592,7 +592,9 @@ function template_rrd_add()
             $i++;
             $dsname = 'ds (' . $i . ')';
 
-            if ($i > 100) break;
+            if ($i > 100) {
+                break;
+            }
         }
     }
 

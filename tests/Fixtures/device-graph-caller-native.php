@@ -17,7 +17,7 @@ require_once $root . '/include/global_constants.php';
 require_once $root . '/lib/html_utility.php';
 require_once $root . '/lib/auth.php';
 require_once $root . '/lib/graph_template_input.php';
-foreach (['check_changed','get_current_page'] as $function) eval(test_php_function_source(file_get_contents($root . '/lib/functions.php'), $function));
+foreach (['check_changed','get_current_page','is_urlencoded','sanitize_uri'] as $function) eval(test_php_function_source(file_get_contents($root . '/lib/functions.php'), $function));
 foreach (['html_escape_charset','html_escape','html_escape_request_var'] as $function) eval(test_php_function_source(file_get_contents($root . '/lib/html.php'), $function));
 $events = $messages = $logs = $reads = [];
 $db = new \Pdo\Sqlite('sqlite:' . $directory . '/fixture.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -128,9 +128,8 @@ function db_fetch_cell($sql)
 function db_execute_prepared($sql, $params = [])
 {
     if ($GLOBALS['scenario']['graph_handoff'] ?? false) $GLOBALS['graphHandoffWrites'][] = [$sql, $params];
-    if (preg_match("/^REPLACE INTO settings SET value = \?, name='([a-z0-9_]+)'$/D", $sql, $match)) {
-        $sql = 'REPLACE INTO settings(name,value) VALUES(?,?)';
-        $params = [$match[1],$params[0]];
+    if (preg_match('/^REPLACE INTO settings\s+SET value = \?, name = \?$/D', $sql)) {
+        $sql = 'REPLACE INTO settings(value,name) VALUES(?,?)';
     }
     $sql = str_replace('INSERT IGNORE INTO host_graph', 'INSERT OR IGNORE INTO host_graph', $sql);
     $q = $GLOBALS['db']->prepare($sql);
@@ -398,7 +397,7 @@ register_shutdown_function(static function () use ($directory, $db) {
 });
 // Controllers load their empty module ports relative to the owned cwd. Template
 // creation is an explicit persistence handoff, not an RRDtool integration claim.
-foreach (['lib/template.php' => ['create_save_graph'],'lib/html_graph.php' => ['html_graph_new_graphs']] as $file => $functions) foreach ($functions as $name) eval(test_php_function_source(file_get_contents($root . '/' . $file), $name));
+foreach (['lib/template.php' => ['create_save_graph','create_save_graph_form_values'],'lib/html_graph.php' => ['html_graph_new_graphs']] as $file => $functions) foreach ($functions as $name) eval(test_php_function_source(file_get_contents($root . '/' . $file), $name));
 
 if ($scenario['graph_handoff'] ?? false) require $root . '/tests/Fixtures/graph-save-dependent-native.php';
 

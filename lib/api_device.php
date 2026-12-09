@@ -19,7 +19,7 @@ function api_device_cache_crc_update($poller_id, $variable = 'poller_replicate_d
 {
     $hash = hash('ripemd160', date('Y-m-d H:i:s') . rand() . $poller_id);
 
-    db_execute_prepared("REPLACE INTO settings SET value = ?, name='$variable" . "_" . "$poller_id'", array($hash));
+    db_execute_prepared('REPLACE INTO settings SET value = ?, name = ?', array($hash, $variable . '_' . $poller_id));
 }
 
 /**
@@ -218,6 +218,9 @@ function api_device_purge_from_remote($device_ids, $poller_id = 0, $reviewed_ass
         $device_ids = array($device_ids);
     }
 
+    /* the ids are joined into SQL lists below */
+    $device_ids = array_map('intval', $device_ids);
+
     if ($poller_id > 1) {
         if (remote_poller_up($poller_id)) {
             if (($rcnn_id = $reviewed_connection ?? poller_push_to_remote_db_connect($poller_id, true)) !== false) {
@@ -349,6 +352,9 @@ function api_device_remove_multi($device_ids, $delete_type = 2, $reviewed_associ
                 }
             }
         }
+
+        /* the ids are joined into SQL lists below */
+        $device_ids = array_map('intval', $device_ids);
 
         if ($reviewed_associations === null) {
             $data_sources = array_rekey(
@@ -2016,7 +2022,7 @@ function api_device_ping_device($device_id, $from_remote = false)
             if ($session === false || $snmp_error != '') {
                 print "<span class='hostDown'>" . __('Session') . ' ' . __('SNMP error');
                 if ($snmp_error != '') {
-                    print " - $snmp_error";
+                    print ' - ' . html_escape($snmp_error);
                 }
                 print '</span>';
             } else {
@@ -2024,7 +2030,7 @@ function api_device_ping_device($device_id, $from_remote = false)
                 if ($snmp_system === false || $snmp_system == 'U' || $snmp_error != '') {
                     print "<span class='hostDown'>" . __('System') . ' ' . __('SNMP error');
                     if ($snmp_error != '') {
-                        print " - $snmp_error";
+                        print ' - ' . html_escape($snmp_error);
                     }
                     print '</span>';
                 } else {
@@ -2043,7 +2049,7 @@ function api_device_ping_device($device_id, $from_remote = false)
 
                         print "<span class='hostDown'>" . __('Host') . ' ' . __('SNMP error');
                         if ($snmp_error != '') {
-                            print " - $snmp_error";
+                            print ' - ' . html_escape($snmp_error);
                         }
                         '</span>';
                     } else {
@@ -2066,11 +2072,11 @@ function api_device_ping_device($device_id, $from_remote = false)
                         $hours     = intval($remainder / (60 * 60 * 100));
                         $remainder = $remainder % (60 * 60 * 100);
                         $minutes   = intval($remainder / (60 * 100));
-                        print '<strong>' . __('Uptime:') . "</strong> $snmp_uptime";
+                        print '<strong>' . __('Uptime:') . '</strong> ' . html_escape($snmp_uptime);
                         print '&nbsp;(' . $days . __('days') . ', ' . $hours . __('hours') . ', ' . $minutes . __('minutes') . ')<br>';
-                        print '<strong>' . __('Hostname:') . "</strong> $snmp_hostname<br>";
-                        print '<strong>' . __('Location:') . "</strong> $snmp_location<br>";
-                        print '<strong>' . __('Contact:') . "</strong> $snmp_contact<br>";
+                        print '<strong>' . __('Hostname:') . '</strong> ' . html_escape($snmp_hostname) . '<br>';
+                        print '<strong>' . __('Location:') . '</strong> ' . html_escape($snmp_location) . '<br>';
+                        print '<strong>' . __('Contact:') . '</strong> ' . html_escape($snmp_contact) . '<br>';
                     }
 
                 }
@@ -2561,7 +2567,7 @@ function api_clone_device_template_check_for_errors(
         }
 
         if ($clone_dt) {
-            foreach ($objects['data_templates'] AS $id => $data_template) {
+            foreach ($objects['data_templates'] as $id => $data_template) {
                 if (!is_numeric($id) && $id <= 0) {
                     $errors++;
                     $return['errors'][] = sprintf('FATAL: Data Template to be cloned %s is not numeric', $id);
