@@ -50,7 +50,9 @@ function runExportResponse(mixed $result, array $query = [], string $method = 'P
         }
         PHP);
     file_put_contents($work . '/result.json', json_encode($result, JSON_THROW_ON_ERROR));
-    file_put_contents($work . '/run.php', '<?php require ' . var_export($root . '/include/vendor/autoload.php', true)
+    // The regular and privileged suites both run this fixture. Profiler writes during
+    // kernel termination must use a cache owned by the user serving this request.
+    file_put_contents($work . '/run.php', '<?php $_SERVER["APP_CACHE_DIR"] = __DIR__ . "/cache"; require ' . var_export($root . '/include/vendor/autoload.php', true)
         . '; $GLOBALS["scenario"] = json_decode(file_get_contents(__DIR__ . "/result.json"), true); require ' . var_export($root . '/graph_xport.php', true) . ';');
     $socket = stream_socket_server('tcp://127.0.0.1:0', $errorCode, $error);
     if ($socket === false) {
@@ -79,13 +81,14 @@ function runExportResponse(mixed $result, array $query = [], string $method = 'P
         return [$body, $headers, $producer];
     } finally {
         $server->stop();
-        foreach (['include/auth.php', 'lib/rrd.php', 'run.php', 'result.json', 'producer.json'] as $file) {
-            if (is_file($work . '/' . $file)) {
-                unlink($work . '/' . $file);
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($work, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($files as $file) {
+            if ($file->isDir() && !$file->isLink()) {
+                rmdir($file->getPathname());
+            } else {
+                unlink($file->getPathname());
             }
         }
-        rmdir($work . '/include');
-        rmdir($work . '/lib');
         rmdir($work);
     }
 }
