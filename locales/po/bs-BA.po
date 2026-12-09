@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Bosnian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-09 14:53-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Bosnian\n"
@@ -112,9 +112,9 @@ msgstr "Poravnanje"
 msgid "All Items"
 msgstr "Sve stavke"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Bilo koji"
@@ -127,28 +127,26 @@ msgstr "Pridruži grafove"
 msgid "Associate with Aggregate"
 msgstr "Pridruži agregatu"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Otkaži"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Očisti"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Očisti filtere"
 
@@ -184,10 +182,9 @@ msgstr "Kliknite 'Nastavi' za odvajanje sljedećih grafova od agregata."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kliknite 'Nastavi' za postavljanje sljedećih agregatnih grafova pod granu stabla."
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Nastavi"
 
@@ -203,20 +200,19 @@ msgstr "Pretvori u obične grafove"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Kreiraj novi agregat iz agregata"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Podrazumijevano"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -240,12 +236,10 @@ msgstr "Odvoji grafove"
 msgid "Disassociate with Aggregate"
 msgstr "Odvoji od agregata"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Idi"
 
@@ -269,9 +263,8 @@ msgstr "Grafovi"
 msgid "Hide Item Details"
 msgstr "Sakrij pojedinosti stavke"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -309,9 +302,8 @@ msgid "New Aggregate"
 msgstr "Novi agregat"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -324,9 +316,8 @@ msgid "No Graphs Found"
 msgstr "Nema pronađenih grafova"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -380,28 +371,26 @@ msgid "Report Name"
 msgstr "Naziv izvještaja"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Povratak"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Traži"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Postavi/osvježi filtere"
 
@@ -413,14 +402,13 @@ msgstr "Prikaži"
 msgid "Show Item Details"
 msgstr "Prikaži pojedinosti stavke"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Veličina"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Šablon"
@@ -466,9 +454,8 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Uključi način otklanjanja pogrešaka grafa"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Yes"
 msgstr "Da"
@@ -758,166 +745,6 @@ msgstr "Korisničke postavke"
 msgid "Your Private Data has been cleared."
 msgstr "Vaši privatni podaci su očišćeni."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Dodaj uređaj"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Dodaj uređaje"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Dodano ručno putem interfejsa za automatizaciju uređaja."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Metoda dostupnosti"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Kliknite 'Nastavi' za brisanje sljedećih otkrivenih uređaja."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Kliknite 'Nastavi' za dodavanje sljedećih otkrivenih uređaja."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontakt"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Izbriši uređaj"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Izbriši uređaje"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Opis"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Uređaj %s dodan u Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Uređaj %s nije dodan u Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Naziv uređaja"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Uređaji"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Uređaji uklonjeni iz baze podataka automatizacije sistema Kadupul"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Filteri otkrivanja"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Ne radi"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Izvoz"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Izvezi u datoteku"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Zadnja provjera"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Lokacija"
-
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
-msgid "N/A"
-msgstr "N/D"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Mreža"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Nema pronađenih uređaja"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Nije otkriveno"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Polleri"
-
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Očisti"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Očisti otkrivene uređaje"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Resetuj polja na podrazumijevane vrijednosti"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP naziv"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Odaberi šablon"
-
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Status"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Radi"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Vrijeme rada"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Pokušano je izvršiti SQL injekciju u automatizaciji grafova"
@@ -948,8 +775,8 @@ msgstr "Ne prikazuj"
 msgid "Edit Rule Settings"
 msgstr "Uredi postavke pravila"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1042,6 +869,10 @@ msgstr "Kriteriji stvaranja stabla"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Odabir pravila stabla [uredi: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Dodano ručno putem interfejsa za automatizaciju uređaja."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1188,361 +1019,6 @@ msgstr "Broj grafova koji koriste ovu boju."
 #: color.php
 msgid "Unnamed Color"
 msgstr "Neimenovana boja"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<nije postavljeno>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktivno"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Sve"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Svi uređaji"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Svi popravci RRDfile datoteka uspjeli su."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Primijeni predložene ispravke"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Automatsko otklanjanje pogrešaka izvora podataka ponovno se pokreće nakon popravka."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Provjera"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Naredba"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Izvor podataka"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Preporuke za popravak izvora podataka"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Alat za rješavanje problema izvora podataka [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Alat za rješavanje problema izvora podataka [ Analiza dovršena! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Alat za rješavanje problema izvora podataka [ Automatsko osvježavanje do završetka ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Alat za rješavanje problema izvora podataka [ Automatsko osvježavanje do ažuriranja RRDfile datoteke ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Otklanjanje pogrešaka izvora podataka primilo je nevažeći ID izvora podataka."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Otklanjanje pogrešaka izvora podataka je pokrenuto."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Podudara li se izvor podataka s RRDfile datotekom?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Popravak izvora podataka primio je nevažeći ID izvora podataka."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Izvori podataka"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Otklanjanje pogrešaka"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Izbriši sve provjere"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Izbriši provjeru"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Određuje imaju li prikupljač podataka ili web-mjesto pristup za pisanje."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Određuje je li izvor podataka omogućen."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Određuje da li se izvor podataka nalazi u kešu pollera."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Određuje prima li RRDfile nedavno ispravne podatke."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Određuje je li u RRDfile ispravno zapisano."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Određuje podudara li se RRDfile s predloškom izvora podataka."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Da li je poller primio ispravne podatke?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Onemogućeno"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Postoji li RRDfile?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Postoji"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Neuspjelo"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Vremenska oznaka prve provjere"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Za atribut '%s' pronađen je problem '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Može li poller pisati u mapu RRA?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Može li poller pisati u RRDfile?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Je li izvor podataka postavljen kao aktivan?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Problem"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Problemi"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Pronađeni su problemi!  Čeka se ažuriranje RRDfile datoteke"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Nema provjera"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Nema uređaja"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Nije pronađen početni zapis!  Čeka se ažuriranje RRDfile datoteke"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Nije primjenjivo"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Još nije provjereno"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Bez otklanjanja pogrešaka"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Nije pronađeno"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Jedna ili više popravki RRDfile datoteka nije uspjela.  Pogledajte greške u Kadupul evidenciji."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Uspješno"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller se izvodi kao"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Podudaranje RRD-a"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD ažuriran"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Vlasnik RRDfile datoteke"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Osvježi"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Osvježi sada"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Koraci popravka [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Koraci popravke [ Pokrenite popravak iz komandne linije ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Ponovno pokreni analizu"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Rezultati"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Pokreni sve"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Pokreni provjeru"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Pokreni provjere na trenutno filtriranim izvorima podataka i sačuvaj ostale rezultate"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Pokrenuto"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Vremenska oznaka druge provjere"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Pokrenuto"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Sažetak problema pronađenih za izvor podataka."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Interni ID izvora podataka."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Izvor podataka za otklanjanje pogrešaka"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Datum pokretanja otklanjanja pogrešaka."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Status provjere otklanjanja pogrešaka izvora podataka."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Korisnik koji je zatražio otklanjanje pogrešaka."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Traženi izvor podataka nije dostupan."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Korisnik"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Ispravni podaci"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Vrijednost"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Čeka se završetak provjere izvora podataka"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Čeka se analiza i ažuriranje RRDfile datoteke"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Upozorenje"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Je li RRDfile ažuriran?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Web-mjesto se izvodi kao"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Jesmo li uspjeli pretvoriti naslov?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Zapisivo"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1703,249 +1179,6 @@ msgstr "Verifikacija spiska dozvoljenih nije uspjela.  Pokrenite CLI skriptu inp
 msgid "White List Verification Succeeded."
 msgstr "Verifikacija spiska dozvoljenih je uspjela."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Radnja"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Dodaj"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Dodaj predloženi naziv izvora podataka"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Dodaj predloženi naziv naslova grafikona"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Pridruženi predlošci podataka"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Pridruženi predlošci grafova"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Pridruženi predlošci grafova/podataka [uredi: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Pridruženi predlošci grafova/podataka [novi]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Pridruživanje je samo za čitanje dok se XML datoteka ne pronađe"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Kliknite 'Nastavi' da obrišete sljedeći upit podataka."
-msgstr[1] "Kliknite 'Nastavi' da obrišete sljedeće upite podataka."
-msgstr[2] "Kliknite 'Nastavi' da obrišete sljedeće upite podataka."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Kliknite 'Nastavi' za brisanje sljedeće pridruživanja grafa upita podataka."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Kliknite 'Nastavi' da biste duplirali sljedeći upit podataka."
-msgstr[1] "Kliknite 'Nastavi' da biste duplirali sljedeće upite podataka."
-msgstr[2] "Kliknite 'Nastavi' da biste duplirali sljedeće upite podataka."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Nije moguće pronaći XML datoteku."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Metoda unosa podataka"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Upiti podataka"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Upiti podataka [uredi: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Upiti podataka koji su u upotrebi ne mogu se obrisati. U upotrebi znači da na njih upućuje grafikon ili šablon grafikona."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Naziv upita podataka"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Šablon podataka - %s"
-
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-msgid "Deletable"
-msgstr "Može se izbrisati"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Izbriši pridruženi graf"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Izbriši upit podataka"
-msgstr[1] "Izbriši upite podataka"
-msgstr[2] "Izbriši upite podataka"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr "Dupliciraj"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Dupliciraj upit podataka"
-msgstr[1] "Dupliciraj upite podataka"
-msgstr[2] "Dupliciraj upite podataka"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Uredi postavke upita podataka"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Jednadžba"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Naziv polja"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Naziv grafa: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Naziv predloška grafa"
-
-#: data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafovi koji koriste"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Ako ovaj šablon grafikona zahtijeva izvor podataka šablona podataka s lijeve strane, odaberite ispravnu izlaznu kolonu XML-a, a zatim označite ili prebacite ovdje da biste omogućili mapiranje."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Mapirani predlošci grafova s grafovima samo su za čitanje"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID mapiranja"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Pomakni dolje"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Pomakni gore"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Naziv"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Format naziva:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Nema pronađenih upita podataka"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Nisu definisani šabloni grafikona."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Nisu pronađene predložene vrijednosti"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Redoslijed"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Ukloni šablon grafikona upita podataka"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML datoteka uspješno pronađena"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Predložena vrijednost"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Predložene vrijednosti - izvori podataka"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Predložene vrijednosti - grafikoni"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Predlošci koji koriste"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Metoda unosa podataka koja se koristi za prikupljanje podataka za izvore podataka pridružene ovom upitu podataka."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Upit podataka s ID-om [%s] koji pokušavate urediti ne postoji.  Pokrenite CLI skriptu repair_database.php za rješavanje ovog problema s bazom podataka."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Interni ID ovog predloška grafa.  Koristan pri automatizaciji ili otklanjanju pogrešaka."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Naziv ovog upita podataka."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Broj šablona grafikona koji koriste ovaj upit podataka."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Broj grafova koji koriste ovaj upit podataka."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Ovaj obrazac upita podataka je istekao. Ponovno otvorite upit podataka i koristite njegov trenutni obrazac."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML putanja"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1971,9 +1204,19 @@ msgstr "(S uređaja: %s)"
 msgid "1 Minute"
 msgstr "1 minuta"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktivno"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Agregati"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Sve"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2035,6 +1278,12 @@ msgstr "Prilagođeni podaci [unos podataka: %s]"
 msgid "Damaged Data Source Name"
 msgstr "Naziv oštećenog izvora podataka"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Izvor podataka"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Otklanjanje pogrešaka izvora podataka"
@@ -2055,6 +1304,11 @@ msgstr "Polja stavke izvora podataka"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "Naziv izvora podataka"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Izvori podataka"
 
 #: data_sources.php
 #, php-format
@@ -2077,6 +1331,10 @@ msgstr "Odabir predloška podataka [uredi: %s]"
 #: data_sources.php
 msgid "Data Template Selection [new]"
 msgstr "Odabir predloška podataka [novi]"
+
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Može se izbrisati"
 
 #: data_sources.php
 msgid "Delete Data Source"
@@ -2120,6 +1378,13 @@ msgstr[2] "Onemogući izvore podataka"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Onemogući izvor podataka."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Onemogućeno"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2206,6 +1471,10 @@ msgstr "Osirotjelo"
 msgid "Poller Interval"
 msgstr "Interval pollera"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profil"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "RRDtool Tune informacije"
@@ -2224,6 +1493,13 @@ msgstr[2] "Ponovo primijeni predloženo imenovanje na izvore podataka"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Odabrani šablon podataka"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Status"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -2359,6 +1635,10 @@ msgstr "Predlošci podataka koji se koriste ne mogu se izbrisati.  Korištenje z
 msgid "Delete Data Template(s)"
 msgstr "Izbriši predloške podataka"
 
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "Dupliciraj"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "Dupliciraj predloške podataka"
@@ -2428,7 +1708,7 @@ msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja i samo je za 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja ili posebnog objekta upita podataka koji prati ključne pridruživanja upita podataka."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format naslova:"
 
@@ -2514,7 +1794,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul grafikoni u realnom vremenu"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Dozvola odbijena"
 
@@ -2539,149 +1819,12 @@ msgid "Change Settings"
 msgstr "Promijeni postavke"
 
 #: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Označite ovo polje za potvrdu ako želite dozvoliti korisniku da zamijeni vrijednost s desne strane tokom kreiranja grafikona."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Kliknite 'Nastavi' da biste obrisali sljedeće šablone grafikona.  Svi grafikoni pridruženi šablonima postat će pojedinačni grafikoni."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kliknite 'Nastavi' da biste duplirali sljedeće šablone grafikona. Po želji možete promijeniti format naslova za nove šablone grafikona."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Kliknite 'Nastavi' da biste izvršili potpunu sinhronizaciju između vaših grafikona i odabranih šablona grafikona. Ako jednostavno imate situaciju u kojoj se stavke grafikona ne poklapaju sa šablonom grafikona, najprije isprobajte opciju brze sinhronizacije grafikona jer traje mnogo kraće.  Ova funkcija je važna ako imate grafikone koji postoje s više verzija šablona grafikona i želite da svi imaju ujednačen izgled."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Kliknite 'Nastavi' da biste izvršili brzu sinhronizaciju vaših grafikona za sljedeće šablone grafikona. Koristite ovu opciju ako vaši grafikoni imaju stavke grafikona koje se ne poklapaju s vašim šablonom grafikona.  Ako ova opcija ne radi, koristite opciju potpune sinhronizacije grafikona, koja traje duže."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Kliknite 'Nastavi' da biste promijenili veličinu sljedećih šablona grafikona i grafikona na visinu i širinu navedenu ispod.  Podrazumijevane vrijednosti ispod održavaju se u postavkama."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Izbriši predloške grafova"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Dupliciraj predloške grafova"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "Potpuna sinhronizacija grafikona"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Visina grafa"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Ulazi stavki grafa"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Stavke predloška grafa [uredi: %s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opcije predloška grafa"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Šablon grafikona [uredi: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Šablon grafikona [novi]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Šablon grafikona nije pronađen."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Predlošci grafova"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Predlošci grafova koji se koriste ne mogu se izbrisati.  Korištenje znači da se na njih poziva neki graf."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Širina grafa"
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "Ima grafove"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format slike"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nisu pronađeni šabloni grafikona"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Nema ulaza"
 
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "Brza sinhronizacija grafikona"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Promijeni veličinu odabranih šablona grafikona"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Sinhronizacija šablona grafikona '%s' rezultirala je sa %s popravki!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Sinhronizacija šablona grafikona '%s' nije rezultirala popravkama."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sinhronizuj grafikone sa šablonima grafikona"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Podrazumijevani format slike za dobijene grafikone."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Podrazumijevana veličina dobijenih grafikona."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Naziv ovog predloška grafa."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Broj grafikona koji koriste ovaj šablon grafikona."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Vertikalna oznaka za dobijene grafikone."
-
-#: graph_templates.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikalna oznaka"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
@@ -2862,6 +2005,10 @@ msgstr "Naslov"
 msgid "Total Rows"
 msgstr "Ukupno redova"
 
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikalna oznaka"
+
 #: graphs.php
 msgid "<graph_title> (1)"
 msgstr "<graph_title> (1)"
@@ -3033,7 +2180,7 @@ msgstr "Graf [uredi: %s]"
 msgid "Graph [new]"
 msgstr "Graf [novi]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Pristup grafu odbijen"
 
@@ -3198,6 +2345,15 @@ msgstr "Odatle možete dobiti više informacija."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Temeljeno na predlošku grafa"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Naziv predloška grafa"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Predlošci grafova"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -3381,12 +2537,12 @@ msgstr "%d megabajta"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mjesec"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mjeseci"
@@ -3396,17 +2552,17 @@ msgstr "%d mjeseci"
 msgid "%d Threads"
 msgstr "%d niti"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d sedmica"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d sedmica"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d godina"
@@ -3641,6 +2797,10 @@ msgstr "April"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "arapski"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Pridruženi predlošci grafova"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3896,6 +3056,10 @@ msgstr "Polje unosa podataka je sačuvano.  Morate ažurirati šablone podataka 
 msgid "Data Input Fields"
 msgstr "Polja unosa podataka"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Metoda unosa podataka"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Metode unosa podataka"
@@ -3915,6 +3079,10 @@ msgstr "Izgleda da unos podataka za metodu nije na spisku dozvoljenih."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Profili podataka"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Upiti podataka"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -4008,6 +3176,11 @@ msgstr "Šablon uređaja je ažuriran.  Ne zaboravite sinhronizovati uređaje ka
 #: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Predlošci uređaja"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Uređaji"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4167,6 +3340,10 @@ msgstr "njemački"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Graf"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Ulazi stavki grafa"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4807,7 +3984,7 @@ msgstr "Vezano za štampače"
 msgid "RRD Check"
 msgstr "RRD Check"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD Cleaner"
 
@@ -4890,6 +4067,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5196,7 +4377,7 @@ msgstr "Stavke pravila stabla"
 msgid "Tree Rules"
 msgstr "Pravila stabla"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Stabla"
 
@@ -5280,6 +4461,10 @@ msgstr "Neograničeno"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Ažuriraj profil"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Vrijeme rada"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5985,6 +5170,11 @@ msgstr "Vrsta izvora podataka"
 msgid "Default Timespan"
 msgstr "Podrazumijevani vremenski raspon"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Opis"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Određuje je li korisnički račun zaključan."
@@ -6073,6 +5263,10 @@ msgstr "Vanjski ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Vanjski ID za povezivanje Kadupul podataka s vanjskim sistemima za nadzor."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Naziv polja"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6301,7 +5495,11 @@ msgstr "Položaj legende (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Širina linije (decimalna)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Lokacija"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Zaključano"
 
@@ -6348,6 +5546,11 @@ msgstr "Više instanci"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Mora promijeniti lozinku pri sljedećoj prijavi"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Naziv"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -6973,6 +6176,10 @@ msgstr "Korištenje režima nagiba izglađuje oblik grafikona nauštrb dijela re
 msgid "VDEF Function"
 msgstr "VDEF funkcija"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Vrijednost"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Vertikalna oznaka (--vertical-label)"
@@ -7032,6 +6239,10 @@ msgstr "Širina (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files faktor"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML putanja"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9968,6 +9179,10 @@ msgstr "Status uređaja"
 msgid "Device Template Name"
 msgstr "Naziv predloška uređaja"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Ne radi"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "GREŠKA: IP opsezi u obliku range1-range2 više nisu podržani."
@@ -10010,6 +9225,14 @@ msgstr "Objekti koji odgovaraju"
 msgid "Matching Objects [ %s ]"
 msgstr "Objekti koji odgovaraju [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Pomakni dolje"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Pomakni gore"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Nema kriterija odabira uređaja"
@@ -10029,6 +9252,10 @@ msgstr "Nema odgovarajućih uređaja"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Nema kriterija stvaranja stabla"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Nije pronađeno"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10086,6 +9313,10 @@ msgstr "Vrsta"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Nepoznato"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Radi"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10379,6 +9610,10 @@ msgstr "Bez statistike"
 msgid "Oldest First"
 msgstr "Najstarije prvo"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Očisti"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "Očisti zapisnik"
@@ -10386,6 +9621,11 @@ msgstr "Očisti zapisnik"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Ponovna predmemoriranja"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Osvježi"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10990,6 +10230,11 @@ msgstr "Metoda"
 msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "N/D"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Ne temelji se na upitu"
@@ -11097,6 +10342,10 @@ msgstr "Agregatni uređaj"
 msgid "Damaged Graph"
 msgstr "Oštećen graf"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Nije primjenjivo"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11133,6 +10382,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Radnja nije uspjela"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Dodaj"
 
 #: lib/html.php
 #, php-format
@@ -11529,6 +10782,10 @@ msgstr "Vremenske oznake"
 msgid "Use System Color"
 msgstr "Koristi sistemske boje"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Korisnik"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "Povećaj"
@@ -11572,6 +10829,10 @@ msgstr "Unesite ispravnu putanju direktorija"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Unesite ispravnu putanju datoteke"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "Izvoz"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11918,6 +11179,10 @@ msgid "Graph Columns"
 msgstr "Kolone grafikona"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Visina grafa"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Povezani grafovi"
 
@@ -11936,6 +11201,10 @@ msgstr "Stablo grafova"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Grana stabla grafova"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Širina grafa"
 
 #: lib/html_reports.php
 #, php-format
@@ -11975,6 +11244,10 @@ msgid "Multiple"
 msgstr "Više"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Format naziva:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Novi izvještaj"
 
@@ -11998,7 +11271,7 @@ msgstr "Nisu pronađeni izvještaji"
 msgid "Output Formatting"
 msgstr "Oblikovanje izlaza"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Vlasnik"
 
@@ -13031,6 +12304,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP nije na spisku dozvoljenih instalatera koji je konfigurisan na serveru ili nije vratio očekivani rezultat"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Uspješno"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Putanja nije zapisiva"
 
@@ -13443,8 +12720,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "UPOZORENJE: Šablon uređaja za vaš operativni sistem nije pronađen.  Morat ćete uvesti šablone uređaja ili Kadupul pakete za nadzor vašeg Kadupul servera."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Upozorenje"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Zapisivo"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15371,6 +14656,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "Bilješke za bazu podataka ovog prikupljača podataka."
 
 #: pollers.php
+msgid "Pollers"
+msgstr "Polleri"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "Vrijeme prikupljanja"
 
@@ -15425,6 +14714,10 @@ msgstr "SSL ključ udaljene baze podataka"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "Korisnik udaljene baze podataka"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Pokrenuto"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15593,102 +14886,6 @@ msgstr "Već ste koristili ovaj naziv hosta baze podataka '%s'.  Unesite naziv h
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Već ste koristili ovaj naziv hosta '%s'.  Unesite naziv hosta koji nije duplikat."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arhiviraj"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arhiviraj sve"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arhiviraj sve nepoznate RRDfile datoteke"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automatsko lokalno čišćenje RRD datoteka nije dostupno na Windows sistemu. Zaustavite sve procese koji pišu u RRD prije ručnog čišćenja."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Očisti"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS-a"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Naziv DS-a"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Izbriši"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Izbriši sve"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Izbriši sve nepoznate RRDfile datoteke"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Izbrisano"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Idi"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Zadnja izmjena"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Zadnje skeniranje:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Nema nekorištenih RRD datoteka"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Naziv RRD datoteke"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD datoteke"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile datoteke"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Ponovno skeniraj"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Veličina [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID predloška"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Vrijeme od ažuriranja"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Ukupna veličina [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15971,15 +15168,6 @@ msgstr "primjer -77.0374678"
 msgid "example 38.889488"
 msgstr "primjer 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "KRITIČNO: Spike Kill nije dopušten"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "KRITIČNO: Spike Kill metoda '%s' je neispravna"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Vaš Kadupul administrator nametnuo je složene lozinke za prijave, a vaša trenutna Kadupul lozinka ne zadovoljava nove zahtjeve.  Stoga sada morate promijeniti lozinku."
@@ -16116,6 +15304,10 @@ msgid "Error in Template"
 msgstr "Greška u šablonu"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "Postoji"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Pristup privremenoj mapi nije uspio, funkcionalnost uvoza je onemogućena"
 
@@ -16168,16 +15360,8 @@ msgid "Unmet: %d"
 msgstr "Neispunjeno: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Stablo mora biti zaključano da bi se moglo uređivati."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Dodaj korijensku granu"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Dodaj stablo"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16200,47 +15384,8 @@ msgid "Branch Sorting"
 msgstr "Sortiranje grana"
 
 #: tree.php
-msgid "Branches"
-msgstr "Grane"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste obrisali sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste obrisali sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste obrisali sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste objavili sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste objavili sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste objavili sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste otključali sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste otključali sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste otključali sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste poništili objavu sljedećeg stabla."
-msgstr[1] "Kliknite 'Nastavi' da biste poništili objavu sljedećih stabala."
-msgstr[2] "Kliknite 'Nastavi' da biste poništili objavu sljedećih stabala."
-
-#: tree.php
 msgid "Cut"
 msgstr "Izreži"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Izbriši stablo"
-msgstr[1] "Izbriši stabla"
-msgstr[2] "Izbriši stabla"
 
 #: tree.php
 msgid "Edit"
@@ -16251,20 +15396,8 @@ msgid "Edit Tree"
 msgstr "Uredi stablo"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Uredio"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Završi uređivanje stabla"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Naslijedi"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Zadnje uređeno"
 
 #: tree.php
 msgid "Manual"
@@ -16279,28 +15412,8 @@ msgid "New Node"
 msgstr "Novi čvor"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Nisu pronađena stabla"
-
-#: tree.php
 msgid "Paste"
 msgstr "Zalijepi"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Objavi"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Objavi stablo"
-msgstr[1] "Objavi stabla"
-msgstr[2] "Objavi stabla"
-
-#: tree.php
-msgid "Published"
-msgstr "Objavljeno"
 
 #: tree.php
 msgid "Rename"
@@ -16311,48 +15424,8 @@ msgid "Site Name"
 msgstr "Naziv lokacije"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Sortiraj stabla rastuće"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Sortiraj stabla opadajuće"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Datum zadnjeg uređivanja ovog stabla."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Interni ID baze podataka za ovo stablo.  Koristan pri automatizaciji ili otklanjanju pogrešaka."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Zadnji korisnik koji je izmijenio ovo stablo."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Naziv pod kojim će se ovo stablo spominjati."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Izvorni autor ovog stabla."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ukupan broj grana u ovom stablu."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ukupan broj grana lokacija u ovom stablu."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ukupan broj pojedinačnih uređaja u ovom stablu."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ukupan broj pojedinačnih grafova u ovom stablu."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16364,10 +15437,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Da biste uredili ovo stablo, prvo ga morate zaključati pritiskom na dugme Uredi stablo."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Da biste promijenili redoslijed stabala, prvo sortirajte po ovoj koloni, a zatim pritisnite strelice gore ili dolje kada se pojave."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Da biste uredili stablo, prvo ga morate otključati, a zatim zaključati kao vi"
 
@@ -16375,50 +15444,10 @@ msgstr "Da biste uredili stablo, prvo ga morate otključati, a zatim zaključati
 msgid "Tree Items"
 msgstr "Stavke stabla"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Naziv stabla"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Stabla [uredi: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Stabla [novo]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Otključaj"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Poništi objavu"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Otključaj stablo"
-msgstr[1] "Otključaj stabla"
-msgstr[2] "Otključaj stabla"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Poništi objavu stabla"
-msgstr[1] "Poništi objavu stabala"
-msgstr[2] "Poništi objavu stabala"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Neobjavljena stabla ne mogu se pregledavati na kartici Graf"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Nemate dozvolu da modifikujete ovo stablo."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16762,6 +15791,10 @@ msgid "Total Graphs"
 msgstr "Ukupno grafova"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Naziv stabla"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Dozvola stabla %s"
@@ -16919,6 +15952,11 @@ msgstr "Unesite smislen naziv za ovu domenu. Ovo će biti naziv koji se prikazuj
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Polje koje će zamijeniti e-poštu preuzetu iz LDAP-a. (na Windowsima: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Idi"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ako je ovaj potvrdni okvir označen, korisnici će se moći prijavljivati pomoću ove domene."
@@ -16986,6 +16024,11 @@ msgstr "Dopusti korisnicima ove grupe da zadrže prilagođene korisničke postav
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Očisti"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Očisti"
 
@@ -17216,6 +16259,10 @@ msgid "(User Removed)"
 msgstr "(Korisnik uklonjen)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Radnja"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Radnja[%s]"
@@ -17342,6 +16389,10 @@ msgid "Data Query Cache Items"
 msgstr "Stavke keša upita podataka"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "Naziv upita podataka"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "Statistika izvora podataka očišćena."
 
@@ -17410,6 +16461,10 @@ msgstr "Greška: Nije moguće očistiti zapisnik, nema dozvola za pisanje."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Procijenjeni maksimalni broj zapisa:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Neuspjelo"
 
 #: utilities.php
 msgid "Field Value"

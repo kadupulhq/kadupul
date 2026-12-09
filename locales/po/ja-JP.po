@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 03:28-0800\n"
+"POT-Creation-Date: 2026-12-09 14:53-0800\n"
 "PO-Revision-Date: 2024-11-22 08:46+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -110,9 +110,9 @@ msgstr "整列"
 msgid "All Items"
 msgstr "すべてのアイテム"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "任意"
@@ -125,28 +125,26 @@ msgstr "グラフの関連付け"
 msgid "Associate with Aggregate"
 msgstr "集計と関連付ける"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取り消し"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "クリア"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
@@ -182,10 +180,9 @@ msgstr "[続行]をクリックして、次のグラフを集計から切り離�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "[続行]をクリックして、次の集計グラフをツリーブランチの下に配置します。"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
 #: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "続ける"
 
@@ -201,20 +198,19 @@ msgstr "LINE1グラフに変換"
 msgid "Create New Aggregate from Aggregates"
 msgstr "集合体から新しい集合体を作成する"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "デフォルト"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "削除"
 
@@ -238,12 +234,10 @@ msgstr "グラフの関連付け解除"
 msgid "Disassociate with Aggregate"
 msgstr "集約との関連付け解除"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Go"
 
@@ -267,9 +261,8 @@ msgstr "グラフ"
 msgid "Hide Item Details"
 msgstr "アイテム詳細を隠す"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -307,9 +300,8 @@ msgid "New Aggregate"
 msgstr "新しい集計"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "いいえ"
 
@@ -322,9 +314,8 @@ msgid "No Graphs Found"
 msgstr "グラフが見つかりません"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -378,28 +369,26 @@ msgid "Report Name"
 msgstr "レポート名"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "帰還"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "検索"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "フィルタの設定/更新"
 
@@ -411,14 +400,13 @@ msgstr "表示"
 msgid "Show Item Details"
 msgstr "アイテム詳細を表示"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "サイズ"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "テンプレート"
@@ -464,9 +452,8 @@ msgid "Turn On Graph Debug Mode"
 msgstr "グラフデバッグモードをオンにする"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Yes"
 msgstr "はい"
@@ -756,166 +743,6 @@ msgstr "ユーザー設定"
 msgid "Your Private Data has been cleared."
 msgstr "あなたの個人データはクリアされました。"
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "機器の追加"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "デバイスを追加"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "デバイス自動化インターフェースを介して手動で追加されました。"
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "可用性の方法"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "「続行」をクリックして、次の検出されたデバイスを削除します。"
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "[続行]をクリックして、次の検出されたデバイスを追加します。"
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "お問い合わせ"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "デバイスを削除"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "デバイスを削除"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "説明"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "デバイス%sがKadupulに追加されました"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "デバイス%sはKadupulに追加されていません"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "デバイス名"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "デバイス"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Kadupul Automationデータベースから削除されたデバイス"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "検出フィルタ"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "下"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "エクスポート"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "ファイルにエクスポート"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "最終チェック"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "場所"
-
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
-msgid "N/A"
-msgstr "該当なし"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "ネットワーク"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "デバイスが見つかりません"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "見つかりませんでした"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "収集"
-
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "粛清"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "検出されたデバイスの削除"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "フィールドをデフォルトにリセット"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP フィールド名(ドロップダウン)"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "テンプレートを選択"
-
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "状態"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "上"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "稼働時間"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "グラフ自動化で SQL インジェクションを実行しようとする試みがありました"
@@ -946,8 +773,8 @@ msgstr "非表示"
 msgid "Edit Rule Settings"
 msgstr "ルール設定を編集"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1040,6 +867,10 @@ msgstr "ツリー作成基準"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "ツリールール選択[編集：%s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "デバイス自動化インターフェースを介して手動で追加されました。"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1182,361 +1013,6 @@ msgstr "この色を使用しているグラフの数。"
 #: color.php
 msgid "Unnamed Color"
 msgstr "無名の色"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "未設定"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "アクティブ"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "すべて"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "すべてのデバイス"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "RRDファイルの修復はすべて成功しました。"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "推奨名を再適用"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "修復後に自動データソースデバッグが再実行されています。"
-
-#: data_debug.php
-msgid "Check"
-msgstr "チェック"
-
-#: data_debug.php
-msgid "Command"
-msgstr "コマンド"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "データソース"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "データソースフィールド"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "データソースのトラブルシューティング[%s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "データソースのトラブルシューティング[解析完了！%s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "データソースのトラブルシューティング[完了まで自動更新] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "データソースのトラブルシューティング[RRDファイル更新まで自動更新]%s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "データソースデバッグは無効なデータソースIDを受け取りました。"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "データソースのデバッグを開始しました。"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "データソースはRRDファイルと一致していますか？"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "データソース修復は無効なデータソースIDを受け取りました。"
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "データソース"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "デバッキング"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "チェックを削除"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "チェックを削除"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "データコレクタまたはWebサイトに書き込みアクセス権があるかどうかを確認します。"
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "データソースが有効かどうかを判断します。"
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "データソースがポーラーキャッシュにあるかどうかを確認します。"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "RRDファイルが最新のDataになっているかどうかを確認します。"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "RRDファイルが正しく書き込まれたかどうかを確認します。"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "RRDファイルがデータソーステンプレートと一致するかどうかを確認します。"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "ポーラーは有効なデータを受信しましたか？"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "無効"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "RRDファイルは存在しますか？"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "存在"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "失敗"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "ファーストチェックタイムスタンプ"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "属性'%s'の課題が見つかりました'%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "RRAフォルダーはポーラーによって書き込み可能ですか？"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "RRDfileはポーラーによって書き込み可能ですか？"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "データソースはアクティブに設定されていますか？"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "問題"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "イシュー"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "問題が見つかりました！ RRDファイルの更新待ち"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "チェックなし"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "デバイスがありません"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "頭文字が見つかりません！ RRDファイルの更新待ち"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "該当なし"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "チェックなし"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "デバッグなし"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "みつかりません"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "1つ以上のRRDファイルの修復に失敗しました。エラーについてはKadupulログを参照してください。"
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "合格"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "ポーラーの実行ユーザー"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "プロフィール"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRDマッチ"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRDが更新されました"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDファイルの所有者"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "更新"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "更新"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "修理手順 [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "修復手順[コマンドラインから修正を実行]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "再解析"
-
-#: data_debug.php
-msgid "Results"
-msgstr "結果"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "すべて実行"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "実行チェック"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "現在フィルタリングされているデータソースのチェックを実行し、他の結果を保持する"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "実行中"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "セカンドチェックタイムスタンプ"
-
-#: data_debug.php
-msgid "Started"
-msgstr "始めた"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "データソースについて見つかった要約の問題。"
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "データソースの内部ID。"
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "デバッグするデータソース"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "デバッグが開始された日付。"
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "データソースデバッグチェックのステータス。"
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "デバッグを要求したユーザー。"
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "要求されたデータソースは利用できません。"
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "ユーザー"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "有効データ"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "値"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "データソースチェックが完了するのを待機しています"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "分析および RRDfile の更新を待機中"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "警告"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "RRDファイルは更新されましたか？"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Web サイトの実行ユーザー"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "タイトルを変換できましたか？"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "書き込み可能(R)"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1693,241 +1169,6 @@ msgstr "ホワイトリストの検証に失敗しました。修正するため
 msgid "White List Verification Succeeded."
 msgstr "ホワイトリストの検証に成功しました。"
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "アクション"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "追加"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "データソース名を追加する"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "グラフタイトルを追加"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "関連データテンプレート"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "関連グラフテンプレート"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "関連するグラフ/データテンプレート[編集：%s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "関連付けられたグラフ/データテンプレート [新規]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "XMLファイルが見つかるまで関連付けは読み取り専用"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "次のデータクエリを削除するには、[続行]をクリックします。"
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "[続行]をクリックして、次のデータクエリグラフの関連付けを削除します。"
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "次のデータクエリを複製するには、[続行]をクリックします。"
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XMLファイルが見つかりませんでした。"
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "データの入力方法"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "データ問合せ"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "データクエリ[編集：%s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "使用中のデータクエリは削除できません。使用中は、グラフまたはグラフテンプレートのいずれかによって参照されていると定義されます。"
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "データ照会名"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "データテンプレート- %s"
-
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-msgid "Deletable"
-msgstr "削除可能"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "関連付けられたグラフを削除"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "データ削除クエリ"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr "複製"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "データクエリを複製"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "データクエリ設定を編集"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "等号"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "フィールド名"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "グラフ名：%s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "グラフテンプレート名"
-
-#: data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "グラフ"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "このグラフテンプレートの左側にデータテンプレートデータソースが必要な場合は、正しいXML出力列を選択してからマッピングを有効にするか、ここでチェックまたは切り替えます。"
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "グラフを含むマップグラフテンプレートは読み取り専用です"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "マッピングID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "下へ"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "上へムーブ"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "名前"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "名前の形式:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "データクエリが見つかりません"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "グラフテンプレートが定義されていません。"
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "推奨値が見つかりません"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "注文"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "データクエリグラフテンプレートを削除"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "正常に配置されたXMLファイル"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "推奨値"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "推奨値 - データソース"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "推奨値 - グラフ"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "使用しているテンプレート"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "このデータクエリに関連付けられたデータソースのデータを収集するために使用されるデータ入力メソッド。"
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "編集しようとしているデータクエリID [%s]は存在しません。このデータベースの問題を解決するには、repair_database.php CLIスクリプトを実行してください。"
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "このグラフテンプレートの内部ID。自動化またはデバッグを実行するときに役立ちます。"
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "この問い合わせの名前です。"
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "このデータクエリを使用しているグラフテンプレートの数。"
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "このデータクエリを使用しているグラフの数。"
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "このデータクエリフォームは期限切れです。データクエリを再度開き、現在のフォームを使用してください。"
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XMLパス"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1953,9 +1194,19 @@ msgstr "（デバイスから：%s）"
 msgid "1 Minute"
 msgstr "1分"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "アクティブ"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "総計"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "すべて"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2007,6 +1258,12 @@ msgstr "カスタムデータ[データ入力：%s]"
 msgid "Damaged Data Source Name"
 msgstr "データソース名"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "データソース"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "データソースのデバッグ"
@@ -2027,6 +1284,11 @@ msgstr "データソース項目のフィールド"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "データソース名"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "データソース"
 
 #: data_sources.php
 #, php-format
@@ -2049,6 +1311,10 @@ msgstr "データテンプレートの選択[編集：%s]"
 #: data_sources.php
 msgid "Data Template Selection [new]"
 msgstr "データテンプレートの選択[new]"
+
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "削除可能"
 
 #: data_sources.php
 msgid "Delete Data Source"
@@ -2084,6 +1350,13 @@ msgstr[0] "データソースを無効にする"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "データソースを無効にする。"
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "無効"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2166,6 +1439,10 @@ msgstr "孤児"
 msgid "Poller Interval"
 msgstr "ポーラー間隔"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "プロフィール"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "RRDツールチューン情報"
@@ -2182,6 +1459,13 @@ msgstr[0] "推奨される名前をデータソースに再適用する"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "選択したデータテンプレート"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "状態"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -2315,6 +1599,10 @@ msgstr "使用中のデータテンプレートは削除できません。使用
 msgid "Delete Data Template(s)"
 msgstr "データテンプレートの削除"
 
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "複製"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "データテンプレートの複製"
@@ -2384,7 +1672,7 @@ msgstr "この値はデバイスから取得され、読み取り専用である
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "この値は、デバイスから派生した値か、重要なデータデータクエリの関連付けを追跡する特別なデータクエリオブジェクトのいずれかであるため、無効になっています。"
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "題名の書式:"
 
@@ -2470,7 +1758,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul リアルタイムグラフ"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "権限がありません"
 
@@ -2495,149 +1783,12 @@ msgid "Change Settings"
 msgstr "設定を変更する"
 
 #: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "グラフ作成中にユーザーが右側の値を上書きできるようにする場合は、このチェックボックスをオンにします。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "次のグラフテンプレートを削除するには、[続行]をクリックします。テンプレートに関連付けられているグラフは、個々のグラフになります。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "次のグラフテンプレートを複製するには、[続行]をクリックします。新しいグラフテンプレートのタイトルフォーマットはオプションで変更できます。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "グラフを次のグラフテンプレートと同期させるには、[続行]をクリックします。この機能は、複数のバージョンのグラフテンプレートに存在するグラフがあり、それらをすべて外観上共通にする場合に重要です。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "グラフを次のグラフテンプレートと同期させるには、[続行]をクリックします。この機能は、複数のバージョンのグラフテンプレートに存在するグラフがあり、それらをすべて外観上共通にする場合に重要です。"
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "次のグラフテンプレートとグラフを下の高さと幅にサイズ変更するには、[続行]をクリックします。以下のデフォルトは設定で維持されています。"
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "グラフテンプレートを削除"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "グラフテンプレートの複製"
-
-#: graph_templates.php
 msgid "Full Sync Graphs"
 msgstr "グラフの同期"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "グラフの高さ"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "グラフ項目の入力"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "グラフテンプレートアイテム[編集：%s]"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "グラフテンプレートのオプション"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "グラフテンプレート[編集：%s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "グラフテンプレート [新規]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "グラフテンプレートが見つかりません。"
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "グラフテンプレート"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "使用中のグラフテンプレートは削除できません。使用中は、グラフによって参照されていると定義されます。"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "グラフ幅"
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr "グラフあり"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "画像の形式"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "グラフテンプレートが見つかりません"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "入力なし"
 
 #: graph_templates.php
 msgid "Quick Sync Graphs"
 msgstr "グラフの同期"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "選択したグラフテンプレートのサイズ変更"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "グラフテンプレート '%s'の同期により%s修復されました！"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "グラフテンプレート '%s'の同期の結果、修復は行われませんでした。"
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "グラフをグラフテンプレートに同期させる"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "結果のグラフのデフォルトの画像フォーマット。"
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "結果のグラフのデフォルトサイズ。"
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "このグラフテンプレートの名前。"
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "このグラフテンプレートを使用しているグラフの数。"
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "結果のグラフの垂直方向のラベル。"
-
-#: graph_templates.php
-msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "垂直のラベル"
 
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
@@ -2818,6 +1969,10 @@ msgstr "題名"
 msgid "Total Rows"
 msgstr "合計行"
 
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "垂直のラベル"
+
 #: graphs.php
 msgid "<graph_title> (1)"
 msgstr "<graph_title> （1）"
@@ -2989,7 +2144,7 @@ msgstr "グラフ[編集：%s]"
 msgid "Graph [new]"
 msgstr "グラフ[新規]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "グラフへのアクセスが拒否されました"
 
@@ -3154,6 +2309,15 @@ msgstr "そこからあなたはより多くの情報を得ることができま
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "グラフテンプレートベース"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "グラフテンプレート名"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "グラフテンプレート"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -3337,12 +2501,12 @@ msgstr "%d メガバイト"
 msgid "%d Min"
 msgstr "%d 分"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d ヶ月間の"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d ヶ月間の"
@@ -3352,17 +2516,17 @@ msgstr "%d ヶ月間の"
 msgid "%d Threads"
 msgstr "%d スレッド"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d 週間の"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d 週間の"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d 年間の"
@@ -3597,6 +2761,10 @@ msgstr "4月"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "アラビア語"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "関連グラフテンプレート"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3852,6 +3020,10 @@ msgstr "データ入力フィールドが保存されました。データコレ
 msgid "Data Input Fields"
 msgstr "データの入力項目"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "データの入力方法"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "データの入力方法"
@@ -3871,6 +3043,10 @@ msgstr "メソッドのデータ入力がホワイトリストに登録されて
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "データプロファイル"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "データ問合せ"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -3964,6 +3140,11 @@ msgstr "デバイステンプレートが更新されました。このデバイ
 #: include/global_arrays.php
 msgid "Device Templates"
 msgstr "デバイステンプレート"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "デバイス"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4123,6 +3304,10 @@ msgstr "ドイツ語"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "グラフ"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "グラフ項目の入力"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4763,7 +3948,7 @@ msgstr "プリンター関連"
 msgid "RRD Check"
 msgstr "RRD チェック"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRDクリーナー"
 
@@ -4846,6 +4031,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5152,7 +4341,7 @@ msgstr "ツリールール項目"
 msgid "Tree Rules"
 msgstr "ツリールール"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "木"
 
@@ -5236,6 +4425,10 @@ msgstr "無制限"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "プロフィールを更新"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "稼働時間"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5941,6 +5134,11 @@ msgstr "データソースの種類"
 msgid "Default Timespan"
 msgstr "デフォルトタイムスパン"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "説明"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "ユーザーアカウントがロックされているかどうかを確認します。"
@@ -6029,6 +5227,10 @@ msgstr "外部ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupulデータを外部の監視システムにリンクするための外部ID。"
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "フィールド名"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6257,7 +5459,11 @@ msgstr "凡例の位置（--legend-position=&lt;position&gt;）"
 msgid "Line Width (decimal)"
 msgstr "行幅（10進数）"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "場所"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "ロック中"
 
@@ -6304,6 +5510,11 @@ msgstr "複数のインスタンス"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "次回ログイン時にパスワードを変更する必要があります"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "名前"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -6929,6 +6140,10 @@ msgstr "スロープモードを使用すると、画面の解像度が多少犠
 msgid "VDEF Function"
 msgstr "VDEF機能"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "値"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "垂直ラベル（--vertical-label）"
@@ -6988,6 +6203,10 @@ msgstr "幅 (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "Xファイル係数"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XMLパス"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9924,6 +9143,10 @@ msgstr "デバイスの状態"
 msgid "Device Template Name"
 msgstr "デバイステンプレート名"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "下"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "エラー：range1-range2の形式のIP範囲はサポートされなくなりました。"
@@ -9966,6 +9189,14 @@ msgstr "一致するオブジェクト"
 msgid "Matching Objects [ %s ]"
 msgstr "一致するオブジェクト [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "下へ"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "上へムーブ"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "デバイス選択基準なし"
@@ -9985,6 +9216,10 @@ msgstr "一致するデバイスがありません"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "ツリー作成基準なし"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "みつかりません"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10042,6 +9277,10 @@ msgstr "タイプ"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "不明"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "上"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10335,6 +9574,10 @@ msgstr "言及なし"
 msgid "Oldest First"
 msgstr "古い順"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "粛清"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "パージログ"
@@ -10342,6 +9585,11 @@ msgstr "パージログ"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "一致"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "更新"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10946,6 +10194,11 @@ msgstr "方法"
 msgid "Method: SMTP"
 msgstr "方法：SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "該当なし"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "非クエリベース"
@@ -11053,6 +10306,10 @@ msgstr "集約デバイス"
 msgid "Damaged Graph"
 msgstr "破損したグラフ"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "該当なし"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11089,6 +10346,10 @@ msgstr "8倍"
 #: lib/html.php
 msgid "Action failed"
 msgstr "アクションが失敗しました"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "追加"
 
 #: lib/html.php
 #, php-format
@@ -11485,6 +10746,10 @@ msgstr "タイムスタンプ"
 msgid "Use System Color"
 msgstr "アイテムの色"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "ユーザー"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "ズームイン"
@@ -11528,6 +10793,10 @@ msgstr "有効なディレクトリパスを入力してください"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "有効なファイルパスを入力してください"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "エクスポート"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11874,6 +11143,10 @@ msgid "Graph Columns"
 msgstr "グラフ列"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "グラフの高さ"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "グラフリンク"
 
@@ -11892,6 +11165,10 @@ msgstr "グラフツリー"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "グラフ木の枝"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "グラフ幅"
 
 #: lib/html_reports.php
 #, php-format
@@ -11931,6 +11208,10 @@ msgid "Multiple"
 msgstr "複数"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "名前の形式:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "新規レポート"
 
@@ -11954,7 +11235,7 @@ msgstr "レポートが見つかりません"
 msgid "Output Formatting"
 msgstr "出力フォーマット"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "所有者"
 
@@ -12987,6 +12268,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP がサーバー設定のインストーラー許可リストにないか、期待された結果を返しませんでした"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "合格"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "パスは書き込み可能ではありません"
 
@@ -13399,8 +12684,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "警告：オペレーティングシステムのデバイステンプレートが見つかりません。 Kadupulサーバーを監視するには、デバイステンプレートまたはKadupulパッケージをインポートする必要があります。"
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "警告"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "書き込み可能(R)"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15303,6 +14596,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "このデータコレクタデータベースに関する注意事項。"
 
 #: pollers.php
+msgid "Pollers"
+msgstr "収集"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "ポーリング時間"
 
@@ -15357,6 +14654,10 @@ msgstr "リモートデータベースのSSLキー"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "リモートデータベースユーザー"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "実行中"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15525,102 +14826,6 @@ msgstr "このデータベースホスト名'%s'は既に使用されていま�
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "このホスト名'%s'は既に使用されています。重複しないホスト名を入力してください。"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "アーカイブ"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "アーカイブすべて"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "未知のRRDファイルをすべてアーカイブ"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows では自動ローカル RRD クリーンアップを利用できません。手動クリーンアップの前にすべての RRD ライターを停止してください。"
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "クリア"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS名"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "削除"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "すべてを削除"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "すべての不明なRRDファイルを削除"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "削除済み"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Go"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "最終編集日"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "前回のスキャン："
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "未使用のRRDファイルはありません"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRDファイル名"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRDファイル"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDファイル"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "再スキャン"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "サイズ[KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "テンプレート ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "更新からの経過時間"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "合計サイズ[MB]："
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15895,15 +15100,6 @@ msgstr "例-77.0374678"
 msgid "example 38.889488"
 msgstr "例38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "致命的：スパイクキルは許されない"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "致命的：スパイクキルメソッド「%s」が無効です"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Kadupul管理者がログインに複雑なパスワードを強制しているため、現在のKadupulパスワードが新しい要件に一致しません。したがって、今すぐパスワードを変更する必要があります。"
@@ -16040,6 +15236,10 @@ msgid "Error in Template"
 msgstr "テンプレートのエラー"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "存在"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "一時フォルダにアクセスできませんでした。インポート機能は無効です"
 
@@ -16092,16 +15292,8 @@ msgid "Unmet: %d"
 msgstr "未達成：%d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ツリーを編集するにはロックする必要があります。"
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "ルートブランチを追加"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ツリーを追加"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16124,37 +15316,8 @@ msgid "Branch Sorting"
 msgstr "分岐ソート"
 
 #: tree.php
-msgid "Branches"
-msgstr "ブランチ"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "次のツリーを削除するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "次のツリーを公開するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "次のツリーの公開を解除するには、[続行]をクリックしてください。"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "次のツリーの公開を解除するには、[続行]をクリックしてください。"
-
-#: tree.php
 msgid "Cut"
 msgstr "切り取り"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ツリーを削除"
 
 #: tree.php
 msgid "Edit"
@@ -16165,20 +15328,8 @@ msgid "Edit Tree"
 msgstr "ツリーを編集"
 
 #: tree.php
-msgid "Edited By"
-msgstr "編集"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "ツリーの編集を終了"
-
-#: tree.php
 msgid "Inherit"
 msgstr "継承"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "最後の編集"
 
 #: tree.php
 msgid "Manual"
@@ -16193,26 +15344,8 @@ msgid "New Node"
 msgstr "新しいノード"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "木が見つかりません"
-
-#: tree.php
 msgid "Paste"
 msgstr "貼り付け"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "公開"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ツリーを公開"
-
-#: tree.php
-msgid "Published"
-msgstr "公開済み"
 
 #: tree.php
 msgid "Rename"
@@ -16223,48 +15356,8 @@ msgid "Site Name"
 msgstr "サイト名"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ツリーを昇順に並べ替え"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "降順でツリーを並べ替える"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "このツリーが最後に編集された日付。"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "このツリーの内部データベースID。自動化またはデバッグを実行するときに役立ちます。"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "このツリーを最後に変更したユーザー。"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "このTreeが呼ばれる名前。"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "この木の原作者。"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "このツリーの枝の総数。"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "このツリー内のサイトブランチの総数。"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "このツリー内の個々のデバイスの総数。"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "このツリー内の個々のグラフの総数。"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16276,10 +15369,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "このツリーを編集するには、まず[ツリーの編集]ボタンを押してロックする必要があります。"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ツリーの順序を変更するには、まずこの列で並べ替え、上下の矢印が表示されたら押します。"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ツリーを編集するには、まずそれをアンロックしてから自分自身としてそれをロックする必要があります"
 
@@ -16287,46 +15376,10 @@ msgstr "ツリーを編集するには、まずそれをアンロックしてか
 msgid "Tree Items"
 msgstr "ツリー項目"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ツリー名"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ツリー [編集: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "木[新しい]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ロック解除"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "非公開"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ツリーのロックを解除"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ツリーの公開を解除"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "未公開のツリーは[グラフ]タブから表示できません"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "このツリーを変更する権限がありません。"
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16670,6 +15723,10 @@ msgid "Total Graphs"
 msgstr "合計グラフ"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "ツリー名"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "ツリー権限%s"
@@ -16817,6 +15874,11 @@ msgstr "このドメインのわかりやすい名前を入力してください
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAPから取得したEメールを置き換えるフィールド。 （Windowsの場合：メール） "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Go"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "このチェックボックスがチェックされている場合、ユーザーはこのドメインを使ってログインすることができます。"
@@ -16884,6 +15946,11 @@ msgstr "このグループのユーザーがカスタムのユーザー設定を
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "クリア"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "クリア"
 
@@ -17098,6 +16165,10 @@ msgid "(User Removed)"
 msgstr "（ユーザー削除）"
 
 #: utilities.php
+msgid "Action"
+msgstr "アクション"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "アクション[%s]"
@@ -17224,6 +16295,10 @@ msgid "Data Query Cache Items"
 msgstr "データクエリキャッシュ項目"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "データ照会名"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "データソースの統計情報をパージしました。"
 
@@ -17292,6 +16367,10 @@ msgstr "エラー：ログを消去できません。書き込み権限があり
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "推定最大レコード数:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "失敗"
 
 #: utilities.php
 msgid "Field Value"

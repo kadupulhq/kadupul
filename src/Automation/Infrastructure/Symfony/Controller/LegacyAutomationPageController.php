@@ -61,6 +61,56 @@ final readonly class LegacyAutomationPageController
         });
     }
 
+    /** automation_devices.php's sort columns, by the list column that shows the same value. */
+    private const array DEVICE_SORT = [
+        'hostname' => 'name', 'ip' => 'ip', 'sysName' => 'sys_name', 'sysLocation' => 'sys_location', 'sysContact' => 'sys_contact',
+        'sysDescr' => 'sys_description', 'os' => 'os', 'time' => 'last_check', 'mytime' => 'last_check', 'snmp' => 'snmp_available', 'up' => 'device_up',
+    ];
+
+    #[Route('/automation/discovered-devices/legacy', name: 'automation_discovered_devices_legacy', methods: ['GET', 'HEAD', 'POST'])]
+    public function discoveredDevices(Request $request): Response
+    {
+        $actor = $this->console->consoleActor();
+        if ($actor === null) {
+            return new Response($this->translator->trans('Access denied.', [], 'automation'), 401, self::HEADERS);
+        }
+        try {
+            $this->access->authorize();
+        } catch (AutomationTemplateAccessDenied $error) {
+            return new Response($this->translator->trans('Access denied.', [], 'automation'), $error->unauthenticated ? 401 : 403, self::HEADERS);
+        } catch (\Throwable) {
+            return new Response($this->translator->trans('Unable to load Discovered Devices. Reload before retrying.', [], 'automation'), 502, self::HEADERS);
+        }
+        $invalid = 'Invalid Discovered Device request.';
+        return $this->forward($request, 'This Discovered Device form has expired. Open the list again and use its current form.', $invalid, 'Unable to load Discovered Devices. Reload before retrying.', fn(string $action, array $query): string => match ($action) {
+            // Export and Purge now open their own pages; Purge asks before deleting. The list's Purge button sent network_id.
+            'export' => $this->urls->generate('automation_discovered_device_export', is_string($query['filter'] ?? null) && $query['filter'] !== '' ? ['filter' => $query['filter']] : []),
+            'purge' => $this->urls->generate('automation_discovered_device_purge', ($network = self::network($query['network'] ?? $query['network_id'] ?? '', $invalid)) > 0 ? ['network' => $network] : []),
+            'actions' => $this->urls->generate('admin_discovered_devices'),
+            '' => $this->urls->generate('admin_discovered_devices', self::filters(ListScreen::DiscoveredDevices, self::deviceSort($query, $invalid), $invalid)),
+            default => throw new \InvalidArgumentException($invalid),
+        });
+    }
+
+    /** The list's Network filter used -1 for any Network. */
+    private static function network(mixed $raw, string $invalid): int
+    {
+        return $raw === '-1' ? 0 : self::id($raw, $invalid);
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @return array<string, mixed>
+     */
+    private static function deviceSort(array $query, string $invalid): array
+    {
+        if (array_key_exists('sort_column', $query)) {
+            $column = $query['sort_column'];
+            $query['sort_column'] = is_string($column) && isset(self::DEVICE_SORT[$column]) ? self::DEVICE_SORT[$column] : throw new \InvalidArgumentException($invalid);
+        }
+        return $query;
+    }
+
     /**
      * @param \Closure(string, array<string, mixed>): ?string $target the page an old link opens, or null for an expired form
      */

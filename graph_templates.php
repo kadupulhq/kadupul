@@ -101,65 +101,65 @@ function form_actions()
         if ($selected_items != false) {
             if (get_request_var('drp_action') == '1') { // delete
                 db_execute('DELETE FROM graph_templates
-					WHERE ' . array_to_sql_or($selected_items, 'id'));
+                    WHERE ' . array_to_sql_or($selected_items, 'id'));
 
                 $snmp_graph_ids = array_rekey(
                     db_fetch_assoc('SELECT id
-						FROM snmp_query_graph
-						WHERE ' . array_to_sql_or($selected_items, 'graph_template_id')),
+                        FROM snmp_query_graph
+                        WHERE ' . array_to_sql_or($selected_items, 'graph_template_id')),
                     'id',
                     'id'
                 );
 
                 if (cacti_sizeof($snmp_graph_ids)) {
                     db_execute('DELETE FROM snmp_query_graph
-						WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                        WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                     db_execute('DELETE FROM snmp_query_graph_rrd
-						WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
+                        WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
 
                     db_execute('DELETE FROM snmp_query_graph_rrd_sv
-						WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
+                        WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
 
                     db_execute('DELETE FROM snmp_query_graph_sv
-						WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
+                        WHERE snmp_query_graph_id IN (' . implode(', ', $snmp_graph_ids) . ')');
                 }
 
                 $graph_template_input = db_fetch_assoc('SELECT id
-					FROM graph_template_input
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    FROM graph_template_input
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                 if (cacti_sizeof($graph_template_input) > 0) {
                     foreach ($graph_template_input as $item) {
                         db_execute_prepared('DELETE FROM graph_template_input_defs
-							WHERE graph_template_input_id = ?', array($item['id']));
+                            WHERE graph_template_input_id = ?', array($item['id']));
                     }
                 }
 
                 db_execute('DELETE FROM graph_template_input
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                 db_execute('DELETE FROM graph_templates_graph
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id') . ' AND local_graph_id=0');
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id') . ' AND local_graph_id=0');
 
                 db_execute('DELETE FROM graph_templates_item
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id') . ' AND local_graph_id=0');
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id') . ' AND local_graph_id=0');
 
                 db_execute('DELETE FROM host_template_graph
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                 /* 'undo' any graph that is currently using this template */
                 db_execute('UPDATE graph_templates_graph
-					SET local_graph_template_graph_id=0, graph_template_id=0
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    SET local_graph_template_graph_id=0, graph_template_id=0
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                 db_execute('UPDATE graph_templates_item
-					SET local_graph_template_item_id=0, graph_template_id=0
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    SET local_graph_template_item_id=0, graph_template_id=0
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
 
                 db_execute('UPDATE graph_local
-					SET graph_template_id=0
-					WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
+                    SET graph_template_id=0
+                    WHERE ' . array_to_sql_or($selected_items, 'graph_template_id'));
             } elseif (get_request_var('drp_action') == '2') { // duplicate
                 for ($i = 0;($i < cacti_count($selected_items));$i++) {
                     api_duplicate_graph(0, $selected_items[$i], get_nfilter_request_var('title_format'));
@@ -172,8 +172,8 @@ function form_actions()
                 for ($i = 0;($i < cacti_count($selected_items));$i++) {
                     db_execute_prepared(
                         'UPDATE graph_templates_graph
-						SET width = ?, height = ?, image_format_id = ?
-						WHERE graph_template_id = ?',
+                        SET width = ?, height = ?, image_format_id = ?
+                        WHERE graph_template_id = ?',
                         array(get_request_var('graph_width'),
                             get_request_var('graph_height'),
                             get_request_var('image_format_id'),
@@ -186,8 +186,8 @@ function form_actions()
 
                     $graph_template_name = db_fetch_cell_prepared(
                         'SELECT name
-						FROM graph_templates
-						WHERE id = ?',
+                        FROM graph_templates
+                        WHERE id = ?',
                         array($selected_items[$i])
                     );
 
@@ -203,8 +203,8 @@ function form_actions()
 
                     $graph_template_name = db_fetch_cell_prepared(
                         'SELECT name
-						FROM graph_templates
-						WHERE id = ?',
+                        FROM graph_templates
+                        WHERE id = ?',
                         array($selected_items[$i])
                     );
 
@@ -344,29 +344,29 @@ function item()
     } else {
         $template_item_list = db_fetch_assoc_prepared(
             "SELECT gti.id, gti.sequence, gti.text_format, gti.alpha,
-			gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, gti.textalign,
-			CONCAT(IFNULL(dt.name, ''), ' (', dtr.data_source_name, ')') AS data_source_name,
-			cdef.name AS cdef_name, vdef.name as vdef_name, colors.hex, gtgp.name as gprint_name
-			FROM graph_templates_item AS gti
-			LEFT JOIN data_template_rrd AS dtr
-			ON gti.task_item_id=dtr.id
-			LEFT JOIN data_local AS dl
-			ON dtr.local_data_id=dl.id
-			LEFT JOIN data_template AS dt
-			ON dt.id=dtr.data_template_id
-			LEFT JOIN data_template_data AS dtd
-			ON dl.id=dtd.local_data_id
-			LEFT JOIN graph_templates_gprint as gtgp
-			ON gtgp.id=gti.gprint_id
-			LEFT JOIN cdef
-			ON cdef_id=cdef.id
-			LEFT JOIN vdef
-			ON vdef_id=vdef.id
-			LEFT JOIN colors
-			ON color_id=colors.id
-			WHERE gti.graph_template_id = ?
-			AND gti.local_graph_id=0
-			ORDER BY gti.sequence",
+            gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, gti.textalign,
+            CONCAT(IFNULL(dt.name, ''), ' (', dtr.data_source_name, ')') AS data_source_name,
+            cdef.name AS cdef_name, vdef.name as vdef_name, colors.hex, gtgp.name as gprint_name
+            FROM graph_templates_item AS gti
+            LEFT JOIN data_template_rrd AS dtr
+            ON gti.task_item_id=dtr.id
+            LEFT JOIN data_local AS dl
+            ON dtr.local_data_id=dl.id
+            LEFT JOIN data_template AS dt
+            ON dt.id=dtr.data_template_id
+            LEFT JOIN data_template_data AS dtd
+            ON dl.id=dtd.local_data_id
+            LEFT JOIN graph_templates_gprint as gtgp
+            ON gtgp.id=gti.gprint_id
+            LEFT JOIN cdef
+            ON cdef_id=cdef.id
+            LEFT JOIN vdef
+            ON vdef_id=vdef.id
+            LEFT JOIN colors
+            ON color_id=colors.id
+            WHERE gti.graph_template_id = ?
+            AND gti.local_graph_id=0
+            ORDER BY gti.sequence",
             array(get_request_var('id'))
         );
 
@@ -384,9 +384,9 @@ function item()
     print '</tr>';
 
     $template_item_list = db_fetch_assoc_prepared('SELECT id, name
-		FROM graph_template_input
-		WHERE graph_template_id = ?
-		ORDER BY name', array(get_request_var('id')));
+        FROM graph_template_input
+        WHERE graph_template_id = ?
+        ORDER BY name', array(get_request_var('id')));
 
     $i = 0;
     if (cacti_sizeof($template_item_list) > 0) {
@@ -442,8 +442,8 @@ function template_edit()
     if (!isempty_request_var('id')) {
         $template = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates
-			WHERE id = ?',
+            FROM graph_templates
+            WHERE id = ?',
             array(get_request_var('id'))
         );
 
@@ -457,9 +457,9 @@ function template_edit()
 
         $template_graph = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates_graph
-			WHERE graph_template_id = ?
-			AND local_graph_id=0',
+            FROM graph_templates_graph
+            WHERE graph_template_id = ?
+            AND local_graph_id=0',
             array(get_request_var('id'))
         );
 
