@@ -265,7 +265,7 @@ final class PollerCacheBufferWriteTest extends TestCase
         $GLOBALS['database_default'] = 'fixture';
         $GLOBALS['database_sessions'] = ['owned:1:fixture' => $this->primary];
         $items = [$this->tuple(12, 1, 0, 'actual wrapper')];
-        \poller_update_poller_cache_from_buffer([12], $items);
+        self::assertTrue(\poller_update_poller_cache_from_buffer([12], $items));
         self::assertSame('actual wrapper', $this->rows($this->primary)[0]['arg1']);
         self::assertSame([], $this->rows($this->remote));
         self::assertIsInt($GLOBALS['config']['config_options_array']['time_last_change_poller_item']);
@@ -275,6 +275,32 @@ final class PollerCacheBufferWriteTest extends TestCase
         self::assertIsInt($_SESSION['sess_config_array']['time_last_change_poller_item']);
         self::assertSame($this->primary, QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'online'], [], 'unused', $this->primary));
         $this->refused(fn() => QueuedCollectorPurge::primary(['poller_id' => 3, 'connection' => 'offline'], [], 'unused', $this->remote));
+    }
+
+    public function testReindexCacheRebuildReportsSuccessToItsCallers(): void
+    {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/lib/poller.php');
+        self::assertIsString($source);
+        $library = sys_get_temp_dir() . '/reindex-return-' . bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($library, 0700));
+        file_put_contents($library . '/data_query.php', '<?php');
+        file_put_contents($library . '/snmp.php', '<?php');
+        // The function runs in its own namespace so these stubs cannot shadow the real database layer.
+        eval('namespace Kadupul\\ReindexReturnProbe { const SQL_NO_CACHE = \'\';'
+            . ' function db_fetch_row_prepared() { return []; }'
+            . ' function db_fetch_cell_prepared() { return null; }'
+            . ' function get_data_query_array() { return []; }'
+            . ' function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }'
+            . \test_php_function_source($source, 'update_reindex_cache') . ' }');
+        $GLOBALS['config'] = ['library_path' => $library];
+        try {
+            // A device with no host-query association has no index to rebuild, and the caller still sees success.
+            self::assertTrue(\Kadupul\ReindexReturnProbe\update_reindex_cache(7, 3));
+        } finally {
+            unlink($library . '/data_query.php');
+            unlink($library . '/snmp.php');
+            rmdir($library);
+        }
     }
 
     public function testDeletedHostAndMalformedPluginIdentityRefuse(): void

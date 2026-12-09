@@ -58,8 +58,8 @@ if (basename($return) != 'auth_changepassword.php') {
 
 $user = db_fetch_row_prepared(
     'SELECT *
-	FROM user_auth
-	WHERE id = ?',
+    FROM user_auth
+    WHERE id = ?',
     array($_SESSION['sess_user_id'])
 );
 
@@ -190,10 +190,10 @@ switch ($action) {
             if (read_config_option('secpass_expirepass') > 0) {
                 db_execute_prepared(
                     "UPDATE user_auth
-				SET lastchange = ?
-				WHERE id = ?
-				AND realm = 0
-				AND enabled = 'on'",
+                SET lastchange = ?
+                WHERE id = ?
+                AND realm = 0
+                AND enabled = 'on'",
                     array(time(), $user_id)
                 );
             }
@@ -202,10 +202,10 @@ switch ($action) {
             if ($history > 0) {
                 $h = db_fetch_row_prepared(
                     "SELECT password, password_history
-				FROM user_auth
-				WHERE id = ?
-				AND realm = 0
-				AND enabled = 'on'",
+                FROM user_auth
+                WHERE id = ?
+                AND realm = 0
+                AND enabled = 'on'",
                     array($user_id)
                 );
 
@@ -221,18 +221,18 @@ switch ($action) {
 
                 db_execute_prepared(
                     "UPDATE user_auth
-				SET password_history = ?
-				WHERE id = ?
-				AND realm = 0
-				AND enabled = 'on'",
+                SET password_history = ?
+                WHERE id = ?
+                AND realm = 0
+                AND enabled = 'on'",
                     array($h, $user_id)
                 );
             }
 
             db_execute_prepared(
                 'INSERT IGNORE INTO user_log
-			(username, result, time, ip)
-			VALUES (?, 3, NOW(), ?)',
+            (username, result, time, ip)
+            VALUES (?, 3, NOW(), ?)',
                 array($user['username'], get_client_addr())
             );
 
@@ -240,22 +240,22 @@ switch ($action) {
 
             db_execute_prepared(
                 "UPDATE user_auth
-			SET must_change_password = '', password = ?
-			WHERE id = ?",
+            SET must_change_password = '', password = ?
+            WHERE id = ?",
                 array(compat_password_hash($password, PASSWORD_DEFAULT), $user_id)
             );
 
             // Clear the auth cache for the user
             db_execute_prepared(
                 "DELETE FROM user_auth_cache
-			WHERE user_id = ?",
+            WHERE user_id = ?",
                 array($_SESSION['sess_user_id'])
             );
 
             // Delete any user login sessions if using database sessions
             db_execute_prepared(
                 "DELETE FROM sessions
-			WHERE user_id = ?",
+            WHERE user_id = ?",
                 array($_SESSION['sess_user_id'])
             );
 

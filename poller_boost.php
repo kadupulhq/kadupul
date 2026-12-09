@@ -376,8 +376,8 @@ if ($child == false) {
 
     db_execute_prepared(
         'INSERT INTO poller_output_boost_processes
-		(run_id, process_handler, status) VALUES (?, ?, ?)
-		ON DUPLICATE KEY UPDATE status = VALUES(status)',
+        (run_id, process_handler, status) VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE status = VALUES(status)',
         array($run_id, (int) $child, $rrd_updates)
     );
 
@@ -479,9 +479,9 @@ function boost_kill_running_processes()
 {
     $processes = db_fetch_assoc_prepared(
         'SELECT *
-		FROM processes
-		WHERE tasktype = "boost"
-		AND pid != ?',
+        FROM processes
+        WHERE tasktype = "boost"
+        AND pid != ?',
         array(getmypid())
     );
 
@@ -526,9 +526,9 @@ function boost_kill_running_processes()
 function boost_processes_running()
 {
     $running = db_fetch_cell('SELECT COUNT(*)
-		FROM processes
-		WHERE tasktype = "boost"
-		AND taskname = "child"');
+        FROM processes
+        WHERE tasktype = "boost"
+        AND taskname = "child"');
 
     return $running;
 }
@@ -744,19 +744,19 @@ function boost_prepare_process_table()
     $boost_run_arch_tables = $owned;
 
     if (db_execute('CREATE TABLE IF NOT EXISTS poller_output_boost_local_data_ids (
-		local_data_id int unsigned NOT NULL default 0,
-		process_handler int unsigned NOT NULL default 0,
-		PRIMARY KEY USING BTREE (process_handler, local_data_id))
-		ENGINE=InnoDB ROW_FORMAT=Dynamic') === false) {
+        local_data_id int unsigned NOT NULL default 0,
+        process_handler int unsigned NOT NULL default 0,
+        PRIMARY KEY USING BTREE (process_handler, local_data_id))
+        ENGINE=InnoDB ROW_FORMAT=Dynamic') === false) {
         cacti_log('ERROR: Boost could not create its data source assignment table.', true, 'BOOST');
 
         return false;
     }
 
     $progress_engine = db_fetch_cell("SELECT ENGINE
-		FROM information_schema.TABLES
-		WHERE TABLE_SCHEMA = SCHEMA()
-		AND TABLE_NAME = 'poller_output_boost_local_data_ids'");
+        FROM information_schema.TABLES
+        WHERE TABLE_SCHEMA = SCHEMA()
+        AND TABLE_NAME = 'poller_output_boost_local_data_ids'");
     if (!is_string($progress_engine) || strtoupper($progress_engine) !== 'INNODB') {
         if (db_execute('ALTER TABLE poller_output_boost_local_data_ids ENGINE=InnoDB ROW_FORMAT=Dynamic') === false) {
             cacti_log('ERROR: Boost could not make its data source assignment table durable and scalable.', true, 'BOOST');
@@ -797,8 +797,8 @@ function boost_prepare_process_table()
     }
 
     $worker_sources = db_fetch_assoc('SELECT process_handler, COUNT(*) AS data_sources
-		FROM poller_output_boost_local_data_ids
-		GROUP BY process_handler');
+        FROM poller_output_boost_local_data_ids
+        GROUP BY process_handler');
     if (!is_array($worker_sources)) {
         cacti_log('ERROR: Boost could not calculate its child data source workloads.', true, 'BOOST');
 
@@ -865,8 +865,8 @@ function boost_prune_memstats()
 
     db_execute_prepared(
         'DELETE FROM settings
-		WHERE name LIKE "boost_peak_memory%"
-		AND REPLACE(name, "boost_peak_memory_", "") > ?',
+        WHERE name LIKE "boost_peak_memory%"
+        AND REPLACE(name, "boost_peak_memory_", "") > ?',
         array($processes)
     );
 }
@@ -1243,23 +1243,23 @@ function boost_get_rrd_metadata_batch($after_id, $last_id, $child)
 {
     $rows = db_fetch_assoc_prepared(
         'SELECT bpt.local_data_id, dtr.data_source_name, pi.rrd_name, pi.rrd_path
-		FROM poller_output_boost_local_data_ids AS bpt
-		INNER JOIN data_local AS dl
-		ON dl.id = bpt.local_data_id
-		INNER JOIN data_template_rrd AS dtr
-		ON dtr.local_data_id = bpt.local_data_id
-		INNER JOIN poller_item AS pi
-		ON pi.local_data_id = dtr.local_data_id
-		AND (pi.rrd_name = dtr.data_source_name OR pi.rrd_name = ?)
-		WHERE bpt.process_handler = ?
-		AND bpt.local_data_id > ?
-		AND bpt.local_data_id <= ?
-		AND (dl.data_template_id = 0 OR EXISTS (
-			SELECT 1
-			FROM graph_templates_item AS gti
-			WHERE gti.task_item_id = dtr.id
-		))
-		ORDER BY bpt.local_data_id, dtr.data_source_name',
+        FROM poller_output_boost_local_data_ids AS bpt
+        INNER JOIN data_local AS dl
+        ON dl.id = bpt.local_data_id
+        INNER JOIN data_template_rrd AS dtr
+        ON dtr.local_data_id = bpt.local_data_id
+        INNER JOIN poller_item AS pi
+        ON pi.local_data_id = dtr.local_data_id
+        AND (pi.rrd_name = dtr.data_source_name OR pi.rrd_name = ?)
+        WHERE bpt.process_handler = ?
+        AND bpt.local_data_id > ?
+        AND bpt.local_data_id <= ?
+        AND (dl.data_template_id = 0 OR EXISTS (
+            SELECT 1
+            FROM graph_templates_item AS gti
+            WHERE gti.task_item_id = dtr.id
+        ))
+        ORDER BY bpt.local_data_id, dtr.data_source_name',
         array('', $child, $after_id, $last_id)
     );
     if ($rows === false) {
@@ -1365,8 +1365,8 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
     if (!cacti_sizeof($rrd_field_names)) {
         $rrd_field_names = array_rekey(
             db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . '
-				CONCAT(data_template_id, "_", data_name) AS keyname, data_source_names AS data_source_name
-				FROM poller_data_template_field_mappings'),
+                CONCAT(data_template_id, "_", data_name) AS keyname, data_source_names AS data_source_name
+                FROM poller_data_template_field_mappings'),
             'keyname',
             array('data_source_name')
         );
@@ -1481,11 +1481,11 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                 $unused_data_source_names = array_rekey(
                     db_fetch_assoc_prepared(
                         'SELECT DISTINCT dtr.data_source_name, dtr.data_source_name
-						FROM data_template_rrd AS dtr
-						LEFT JOIN graph_templates_item AS gti
-						ON dtr.id = gti.task_item_id
-						WHERE dtr.local_data_id = ?
-						AND gti.task_item_id IS NULL',
+                        FROM data_template_rrd AS dtr
+                        LEFT JOIN graph_templates_item AS gti
+                        ON dtr.id = gti.task_item_id
+                        WHERE dtr.local_data_id = ?
+                        AND gti.task_item_id IS NULL',
                         array($item['local_data_id'])
                     ),
                     'data_source_name',
@@ -1653,11 +1653,11 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                         $unused_data_source_names = array_rekey(
                             db_fetch_assoc_prepared(
                                 'SELECT DISTINCT dtr.data_source_name, dtr.data_source_name
-								FROM data_template_rrd AS dtr
-								LEFT JOIN graph_templates_item AS gti
-								ON dtr.id = gti.task_item_id
-								WHERE dtr.local_data_id = ?
-								AND gti.task_item_id IS NULL',
+                                FROM data_template_rrd AS dtr
+                                LEFT JOIN graph_templates_item AS gti
+                                ON dtr.id = gti.task_item_id
+                                WHERE dtr.local_data_id = ?
+                                AND gti.task_item_id IS NULL',
                                 array($item['local_data_id'])
                             ),
                             'data_source_name',
@@ -1711,12 +1711,12 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                                 $nt_rrd_field_names = array_rekey(
                                     db_fetch_assoc_prepared(
                                         'SELECT DISTINCT dtr.data_source_name, dif.data_name
-										FROM graph_templates_item AS gti
-										INNER JOIN data_template_rrd AS dtr
-										ON gti.task_item_id = dtr.id
-										INNER JOIN data_input_fields AS dif
-										ON dtr.data_input_field_id=dif.id
-										WHERE dtr.local_data_id = ?',
+                                        FROM graph_templates_item AS gti
+                                        INNER JOIN data_template_rrd AS dtr
+                                        ON gti.task_item_id = dtr.id
+                                        INNER JOIN data_input_fields AS dif
+                                        ON dtr.data_input_field_id=dif.id
+                                        WHERE dtr.local_data_id = ?',
                                         array($item['local_data_id'])
                                     ),
                                     'data_name',
@@ -1726,10 +1726,10 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                                 $nt_rrd_field_names = array_rekey(
                                     db_fetch_assoc_prepared(
                                         'SELECT DISTINCT dtr.data_source_name, dif.data_name
-										FROM data_template_rrd AS dtr
-										INNER JOIN data_input_fields AS dif
-										ON dtr.data_input_field_id=dif.id
-										WHERE dtr.local_data_id = ?',
+                                        FROM data_template_rrd AS dtr
+                                        INNER JOIN data_input_fields AS dif
+                                        ON dtr.data_input_field_id=dif.id
+                                        WHERE dtr.local_data_id = ?',
                                         array($item['local_data_id'])
                                     ),
                                     'data_name',
@@ -1783,11 +1783,11 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                         $unused_data_source_names = array_rekey(
                             db_fetch_assoc_prepared(
                                 'SELECT DISTINCT dtr.data_source_name, dtr.data_source_name
-								FROM data_template_rrd AS dtr
-								LEFT JOIN graph_templates_item AS gti
-								ON dtr.id = gti.task_item_id
-								WHERE dtr.local_data_id = ?
-								AND gti.task_item_id IS NULL',
+                                FROM data_template_rrd AS dtr
+                                LEFT JOIN graph_templates_item AS gti
+                                ON dtr.id = gti.task_item_id
+                                WHERE dtr.local_data_id = ?
+                                AND gti.task_item_id IS NULL',
                                 array($item['local_data_id'])
                             ),
                             'data_source_name',
@@ -1797,12 +1797,12 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                         $nt_rrd_field_names = array_rekey(
                             db_fetch_assoc_prepared(
                                 'SELECT DISTINCT dtr.data_source_name, dif.data_name
-								FROM graph_templates_item AS gti
-								INNER JOIN data_template_rrd AS dtr
-								ON gti.task_item_id = dtr.id
-								INNER JOIN data_input_fields AS dif
-								ON dtr.data_input_field_id=dif.id
-								WHERE dtr.local_data_id = ?',
+                                FROM graph_templates_item AS gti
+                                INNER JOIN data_template_rrd AS dtr
+                                ON gti.task_item_id = dtr.id
+                                INNER JOIN data_input_fields AS dif
+                                ON dtr.data_input_field_id=dif.id
+                                WHERE dtr.local_data_id = ?',
                                 array($item['local_data_id'])
                             ),
                             'data_name',
@@ -1814,10 +1814,10 @@ function boost_process_local_data_ids($after_id, $last_id, $child, $rrdtool_pipe
                         $nt_rrd_field_names = array_rekey(
                             db_fetch_assoc_prepared(
                                 'SELECT DISTINCT dtr.data_source_name, dif.data_name
-								FROM data_template_rrd AS dtr
-								INNER JOIN data_input_fields AS dif
-								ON dtr.data_input_field_id=dif.id
-								WHERE dtr.local_data_id = ?',
+                                FROM data_template_rrd AS dtr
+                                INNER JOIN data_input_fields AS dif
+                                ON dtr.data_input_field_id=dif.id
+                                WHERE dtr.local_data_id = ?',
                                 array($item['local_data_id'])
                             ),
                             'data_name',
@@ -2014,8 +2014,8 @@ function boost_log_statistics($rrd_updates)
     }
 
     $stats = db_fetch_assoc('SELECT value
-		FROM settings
-		WHERE name LIKE "stats_detail_boost_%"');
+        FROM settings
+        WHERE name LIKE "stats_detail_boost_%"');
 
     if (cacti_sizeof($stats)) {
         foreach ($stats as $stat) {

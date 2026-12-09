@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
     <p><a href="{{ path('admin_networks') }}">{{ 'Back to Networks'|trans({}, 'discovery_network') }}</a></p>
     <h1>{% if network %}{{ 'Network Discovery Range [edit: %name%]'|trans({'%name%': network.name}, 'discovery_network') }}{% else %}{{ 'Network Discovery Range [new]'|trans({}, 'discovery_network') }}{% endif %}</h1>
-    {% if saved %}<p role="status">{{ 'Discovery network saved.'|trans({}, 'discovery_network') }}</p>{% endif %}
+    {% if saved %}<output>{{ 'Discovery network saved.'|trans({}, 'discovery_network') }}</output>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
         <fieldset>

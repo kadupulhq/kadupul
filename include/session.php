@@ -31,9 +31,13 @@ function cacti_db_session_context(?Closure $selected = null): array|false
 // callback stays deferred and works when bootstrap is included in another scope.
 cacti_db_session_context(static function (): array|false {
     [$hostname, $port, $schema] = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::defaultTarget();
-    if (!is_string($hostname) || !is_string($schema) || (!is_string($port) && !is_int($port))) return false;
+    if (!is_string($hostname) || !is_string($schema) || (!is_string($port) && !is_int($port))) {
+        return false;
+    }
     $key = "$hostname:$port:$schema";
-    if (!\Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::hasSession($key)) return false;
+    if (!\Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::hasSession($key)) {
+        return false;
+    }
     $database = \Kadupul\Platform\Infrastructure\Legacy\LegacyConnectionRegistry::session($key);
     return $database instanceof PDO ? ['database' => $database, 'schema' => $schema, 'key' => $key] : false;
 });
@@ -43,12 +47,18 @@ function cacti_db_session_backend(bool $create = true, bool $fresh = false): Cac
     static $backend = false;
     // PHP has one active native session. Keep its original connection bound
     // through close; a changed collector role must not select another store.
-    if (!$fresh && ($backend !== false || !$create)) return $backend;
+    if (!$fresh && ($backend !== false || !$create)) {
+        return $backend;
+    }
     $backend = false;
     $context = cacti_db_session_context();
-    if ($context === false) return false;
+    if ($context === false) {
+        return false;
+    }
     $serializer = ini_get('session.serialize_handler');
-    if (!is_string($serializer)) return false;
+    if (!is_string($serializer)) {
+        return false;
+    }
     $identity = $context['key'];
     $database = $context['database'];
     $selected = static function () use ($identity, $database): PDO|false {
@@ -67,7 +77,9 @@ function cacti_db_session_write_confirmed(string $id): bool
 
 function cacti_db_session_monotonic_activity(#[SensitiveParameter] mixed $stored, #[SensitiveParameter] mixed $data): string|false
 {
-    if (!is_string($stored) || !is_string($data)) return false;
+    if (!is_string($stored) || !is_string($data)) {
+        return false;
+    }
     $serializer = ini_get('session.serialize_handler');
     return is_string($serializer) ? CactiSessionData::monotonic($stored, $data, $serializer) : false;
 }
@@ -109,13 +121,21 @@ function cacti_db_session_exists(mixed $id): bool
 
 function cacti_db_session_write(mixed $id, #[SensitiveParameter] mixed $data): bool
 {
-    if (!is_string($id) || !is_string($data)) return false;
+    if (!is_string($id) || !is_string($data)) {
+        return false;
+    }
     $backend = cacti_db_session_backend();
-    if ($backend === false) return false;
+    if ($backend === false) {
+        return false;
+    }
     $address = get_client_addr();
     // The native address helper uses false for unavailable display metadata.
-    if ($address === false) $address = '';
-    if (!is_string($address)) return false;
+    if ($address === false) {
+        $address = '';
+    }
+    if (!is_string($address)) {
+        return false;
+    }
     $agent = isset($_SERVER['HTTP_USER_AGENT']) && is_string($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Unknown';
     return $backend->write($id, $data, $address, $agent);
 }
@@ -182,7 +202,9 @@ final class CactiDatabaseSessionHandler implements SessionHandlerInterface
         // Inside a save-handler call this is PHP's own generator, so the ID
         // length, alphabet and entropy follow session.sid_* as before.
         $id = session_create_id();
-        if (!is_string($id)) throw new RuntimeException('Session ID generation failed.');
+        if (!is_string($id)) {
+            throw new RuntimeException('Session ID generation failed.');
+        }
         $this->generated[$id] = true;
         return $id;
     }
@@ -192,7 +214,9 @@ final class CactiDatabaseSessionHandler implements SessionHandlerInterface
         // PHP asks about two kinds of ID. For one it just generated, during
         // session_regenerate_id() or session_create_id(), true means the ID
         // is already taken and PHP draws another.
-        if (isset($this->generated[$id])) return cacti_db_session_exists($id);
+        if (isset($this->generated[$id])) {
+            return cacti_db_session_exists($id);
+        }
         // The other is the ID the client presented, checked at session start
         // under use_strict_mode. The store keeps no anonymous rows, so an
         // existence check here would issue a new ID on every anonymous request
