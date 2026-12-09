@@ -185,12 +185,13 @@ def has_feature_realm(entry):
     """These migrated pages require a feature grant in addition to Console."""
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
-              'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php'}
+              'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
+              'data_debug.php'}
     prefixes = ('relationships', 'graphing/gprint-presets', 'graph-definitions/vdefs',
                 'graph-definitions/cdefs', 'automation/templates', 'graphing/color-templates',
                 'graphing/color-template-items', 'aggregate-templates',
                 'inventory/device-templates', 'graphing/colors', 'links', 'data-inputs',
-                'utilities/rrd-check', 'utilities/system', 'graphing/data-source-profiles', 'graphing/graph-templates', 'management',
+                'utilities/rrd-check', 'utilities/system', 'graphing/data-source-profiles', 'graphing/data-source-debug', 'graphing/graph-templates', 'management',
                 'templates/devices', 'templates/graphs', 'templates/data-sources', 'templates/aggregates',
                 'data-collection/queries', 'automation/snmp-options', 'automation/graph-rules',
                 'automation/tree-rules', 'automation/networks', 'utilities/notification-receivers',
@@ -239,6 +240,9 @@ def route_fixtures(rig, rows, ids):
     if present('graphing/data-source-profiles'):
         parent, child = map(int, rig.sql('SELECT data_source_profile_id,id FROM data_source_profiles_rra ORDER BY id LIMIT 1').split())
         ids['graphing/data-source-profiles'] = {'id': parent, 'rraId': child}
+    if present('graphing/data-source-debug'):
+        # Every probe is refused by the realm before the controller reads the id.
+        ids['graphing/data-source-debug'] = {'id': int(rig.sql('SELECT COALESCE(MIN(id), 1) FROM data_local').strip())}
     if present('graphing/graph-templates'):
         template = int(rig.sql("INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep'),'entry-sweep'); SELECT LAST_INSERT_ID()").strip())
         graph_input = int(rig.sql(f"INSERT INTO graph_template_input (hash,graph_template_id,name,description,column_name) VALUES (MD5('entry-sweep-input'),{template},'entry-sweep','','title'); SELECT LAST_INSERT_ID()").strip())
@@ -276,6 +280,14 @@ def route_fixtures(rig, rows, ids):
     if present('inventory/device-templates'):
         template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep','general'); SELECT LAST_INSERT_ID()").strip())
         ids['inventory/device-templates'] = {'id': template}
+    if present('templates/devices/'):
+        # A task-owned device template with one linked, task-owned graph template, so the
+        # edit, link and unlink routes sample a real template and a real linked item.
+        template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep-editor','general'); SELECT LAST_INSERT_ID()").strip())
+        graph = int(rig.sql("INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep-device-template'),'entry-sweep-device-template'); SELECT LAST_INSERT_ID()").strip())
+        rig.sql(f'INSERT INTO host_template_graph (host_template_id,graph_template_id) VALUES ({template},{graph})')
+        # The requirement sampler stops at the hyphen in graph-templates, so the kind is bound here.
+        ids['templates/devices'] = {'id': template, 'kind': 'graph-templates', 'item': graph}
     if present('data-inputs'):
         method = int(rig.sql("INSERT INTO data_input (name,hash,type_id,input_string) VALUES ('entry-sweep',MD5('entry-sweep'),1,'echo <value>'); SELECT LAST_INSERT_ID()").strip())
         field = int(rig.sql(f"INSERT INTO data_input_fields (data_input_id,name,data_name,input_output,sequence) VALUES ({method},'Value','value','in',1); SELECT LAST_INSERT_ID()").strip())

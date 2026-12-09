@@ -606,7 +606,9 @@ function record_cmdphp_done($pid = '')
 {
     global $poller_id, $poller_db_cnn_id;
 
-    if ($pid == '') $pid = getmypid();
+    if ($pid == '') {
+        $pid = getmypid();
+    }
 
     db_execute_prepared(
         'UPDATE poller_time

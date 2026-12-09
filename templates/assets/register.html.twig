@@ -14,7 +14,7 @@
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
     <p><a href="{{ path('inventory_devices') }}">{{ 'Devices'|trans }}</a></p>
     {% if error %}<p role="alert">{{ error|trans }}</p>{% endif %}
-    {% if saved %}<p role="status">{{ 'Change recorded.'|trans }}</p>{% endif %}
+    {% if saved %}<output>{{ 'Change recorded.'|trans }}</output>{% endif %}
     <section aria-labelledby="asset-quality">
         <h2 id="asset-quality">{{ 'Data quality and reviews'|trans }}</h2>
         <dl>

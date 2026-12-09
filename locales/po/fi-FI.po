@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Finnish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 01:08-0800\n"
+"POT-Creation-Date: 2026-12-08 23:09-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Finnish\n"
@@ -112,7 +112,7 @@ msgstr "Tasaus"
 msgid "All Items"
 msgstr "Kaikki kohteet"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -135,7 +135,7 @@ msgstr "Liitä koontiin"
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -144,11 +144,11 @@ msgstr "Peruuta"
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -203,7 +203,7 @@ msgstr "Muunna tavallisiksi kaavioiksi"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Luo uusi koonti koonneista"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
@@ -240,7 +240,7 @@ msgstr "Irrota kaaviot"
 msgid "Disassociate with Aggregate"
 msgstr "Irrota koonnista"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -269,9 +269,9 @@ msgstr "Kaaviot"
 msgid "Hide Item Details"
 msgstr "Piilota kohteen tiedot"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -324,7 +324,7 @@ msgid "No Graphs Found"
 msgstr "Kaavioita ei löytynyt"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -387,7 +387,7 @@ msgstr "Raportin nimi"
 msgid "Return"
 msgstr "Takaisin"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -397,7 +397,7 @@ msgstr "Takaisin"
 msgid "Search"
 msgstr "Haku"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -418,9 +418,9 @@ msgstr "Näytä kohteen tiedot"
 msgid "Size"
 msgstr "Koko"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Malli"
@@ -466,10 +466,9 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Ota kaavion virheenkorjaustila käyttöön"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -853,9 +852,8 @@ msgstr "Viimeisin tarkistus"
 msgid "Location"
 msgstr "Sijainti"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Ei saatavilla"
 
@@ -879,7 +877,7 @@ msgstr "Käyttöjärjestelmä"
 msgid "Pollers"
 msgstr "Pollaajat"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Tyhjennä"
 
@@ -903,7 +901,7 @@ msgstr "SNMP-nimi"
 msgid "Select Template"
 msgstr "Valitse malli"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -948,8 +946,8 @@ msgstr "Älä näytä"
 msgid "Edit Rule Settings"
 msgstr "Muokkaa säännön asetuksia"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1187,361 +1185,6 @@ msgstr "Tätä väriä käyttävien kaavioiden määrä."
 msgid "Unnamed Color"
 msgstr "Nimeämätön väri"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<ei asetettu>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktiivinen"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Kaikki"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Kaikki laitteet"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Kaikki RRDfile-korjaukset onnistuivat."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Käytä ehdotetut korjaukset"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Tietolähteen automaattinen virheenkorjaus suoritetaan uudelleen korjauksen jälkeen."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Tarkistus"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Komento"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Tietolähde"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Tietolähteen korjaussuositukset"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Tietolähteen vianmääritys [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Tietolähteen vianmääritys [ Analyysi valmis! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Tietolähteen vianmääritys [ Päivittyy automaattisesti valmistumiseen asti ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Tietolähteen vianmääritys [ Päivittyy automaattisesti RRDfile-päivitykseen asti ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Tietolähteen virheenkorjaus sai virheellisen tietolähteen tunnuksen."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Tietolähteen virheenkorjaus käynnistetty."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Täsmääkö tietolähde RRDfilen kanssa?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Tietolähteen korjaus sai virheellisen tietolähteen tunnuksen."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Tietolähteet"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Virheenkorjauksessa"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Poista kaikki tarkistukset"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Poista tarkistus"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Määrittää, onko tiedonkerääjällä tai verkkosivustolla kirjoitusoikeus."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Määrittää, onko tietolähde otettu käyttöön."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Määrittää, sijaitseeko tietolähde pollaajan välimuistissa."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Määrittää, onko RRDfile saanut viime aikoina kelvollista dataa."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Määrittää, onko RRDfileen kirjoitettu oikein."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Määrittää, täsmääkö RRDfile tietolähteen mallin kanssa."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Saiko pollaaja kelvollista dataa?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Poistettu käytöstä"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Onko RRDfile olemassa?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "On olemassa"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Epäonnistui"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Ensimmäisen tarkistuksen aikaleima"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Attribuutin '%s' kohdalla löytyi ongelma '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Voiko pollaaja kirjoittaa RRA-kansioon?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Voiko pollaaja kirjoittaa RRDfileen?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Onko tietolähde asetettu aktiiviseksi?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Ongelma"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Ongelmat"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Ongelmia löytyi!  Odotetaan RRDfile-päivitystä"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Ei tarkistuksia"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Ei laitetta"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Alkutilaa ei löytynyt!  Odotetaan RRDfile-päivitystä"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Ei sovellettavissa"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Ei vielä tarkistettu"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Ei virheenkorjauksessa"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Ei löytynyt"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Yksi tai useampi RRDfile-korjaus epäonnistui.  Katso virheet Kadupulin lokista."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Läpäisty"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Pollaaja ajetaan käyttäjänä"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profiili"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD täsmää"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD päivitetty"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfilen omistaja"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Päivitä"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Päivitä nyt"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Korjausvaiheet [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Korjausvaiheet [ Suorita korjaus komentoriviltä ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Suorita analyysi uudelleen"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Tulokset"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Suorita kaikki"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Suorita tarkistus"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Suorita tarkistukset nykyisille suodatetuille tietolähteille ja säilytä muut tulokset"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Käynnissä"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Toisen tarkistuksen aikaleima"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Käynnistetty"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Yhteenveto tietolähteestä löydetyistä ongelmista."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Tietolähteen sisäinen tunnus."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Virheenkorjattava tietolähde"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Päivämäärä, jolloin virheenkorjaus käynnistettiin."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Tietolähteen virheenkorjaustarkistuksen tila."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Käyttäjä, joka pyysi virheenkorjausta."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Pyydetty tietolähde ei ole käytettävissä."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Käyttäjä"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Kelvollinen data"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Arvo"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Odotetaan tietolähteen tarkistuksen valmistumista"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Odotetaan analyysiä ja RRDfile-päivitystä"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Varoitus"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Päivitettiinkö RRDfile?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Verkkosivusto ajetaan käyttäjänä"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Pystyttiinkö otsikko muuntamaan?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Kirjoitettavissa"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Ei käytössä)"
@@ -1777,6 +1420,12 @@ msgstr "Käytössä olevia tietokyselyjä ei voi poistaa. Käytössä tarkoittaa
 msgid "Data Query Name"
 msgstr "Tietokyselyn nimi"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Tietolähde"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -1963,9 +1612,19 @@ msgstr "(Laitteelta: %s)"
 msgid "1 Minute"
 msgstr "1 minuutti"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktiivinen"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Koonnit"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Kaikki"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2043,6 +1702,11 @@ msgstr "Tietolähteen kohteen kentät"
 msgid "Data Source Name"
 msgstr "Tietolähteen nimi"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Tietolähteet"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2103,6 +1767,13 @@ msgstr[1] "Poista tietolähteet käytöstä"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Poista tietolähde käytöstä."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Poistettu käytöstä"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2186,6 +1857,10 @@ msgstr "Orpo"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Pollausväli"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profiili"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -6948,6 +6623,10 @@ msgstr "Kaltevuustila tasoittaa kaavioiden muotoa jonkin verran näyttötarkkuud
 msgid "VDEF Function"
 msgstr "VDEF-funktio"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Arvo"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Pystyotsikko (--vertical-label)"
@@ -10005,6 +9684,10 @@ msgstr "Ei vastaavia laitteita"
 msgid "No Tree Creation Criteria"
 msgstr "Ei puun luontiperusteita"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Ei löytynyt"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ei käynnissä"
@@ -10361,6 +10044,11 @@ msgstr "Tyhjennä loki"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Välimuistin uudelleenluonnit"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Päivitä"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11072,6 +10760,10 @@ msgstr "Koottu laite"
 msgid "Damaged Graph"
 msgstr "Vioittunut kaavio"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Ei sovellettavissa"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11503,6 +11195,10 @@ msgstr "Aikaleimat"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Käytä järjestelmän väriä"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Käyttäjä"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13006,6 +12702,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP ei ole palvelimelle määritetyssä asennusohjelman sallittujen luettelossa tai se ei palauttanut odotettua tulosta"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Läpäisty"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Polku ei ole kirjoitettavissa"
 
@@ -13418,8 +13118,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "VAROITUS: Käyttöjärjestelmääsi vastaavaa laitemallia ei löytynyt.  Sinun täytyy tuoda laitemalleja tai Kadupul-paketteja valvoaksesi Kadupul-palvelintasi."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Varoitus"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Kirjoitettavissa"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15389,6 +15097,10 @@ msgstr "Etätietokannan SSL-avain"
 msgid "Remote Database User"
 msgstr "Etätietokannan käyttäjä"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Käynnissä"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "SNMP-haut"
@@ -16073,6 +15785,10 @@ msgstr "VIRHE"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Virhe mallissa"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "On olemassa"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17348,6 +17064,10 @@ msgstr "Virhe: Lokin tyhjennys ei onnistu, ei kirjoitusoikeuksia."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Arvioitu tietueiden enimmäismäärä:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Epäonnistui"
 
 #: utilities.php
 msgid "Field Value"

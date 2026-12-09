@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 90
     name: Legacy unit coverage (${{ matrix.shard }}/6)
     needs: scope
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
     # Keep a native trust boundary even if PR-authored classification code changes.
     # Merge groups run the shards whatever SONAR_ALL_PRS says; see the scope job.
     if: >-
@@ -247,7 +247,7 @@ jobs:
     needs: [scope, legacy-unit-coverage]
     outputs:
       artifact-id: ${{ steps.coverage-artifact.outputs.artifact-id }}
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
     # Keep a native trust boundary even if PR-authored classification code changes.
     # Merge groups run the shards whatever SONAR_ALL_PRS says; see the scope job.
     if: >-
@@ -383,7 +383,9 @@ jobs:
     needs: scope
     outputs:
       artifact-id: ${{ steps.coverage-artifact.outputs.artifact-id }}
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    # GitHub-hosted only: this job can run past the two-hour maximum age of
+    # the DigitalOcean runners, which would stop it before its own timeout.
+    runs-on: ubuntu-latest
     # Keep a native trust boundary even if PR-authored classification code changes.
     if: >-
       vars.ENABLE_SONAR == 'true' && needs.scope.outputs.full_analysis == 'true' &&
@@ -548,6 +550,9 @@ jobs:
           "$RUNNER_TEMP/coverage-python/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/scripts/catalog/requirements.txt
           "$RUNNER_TEMP/coverage-python/bin/python" -m coverage run --data-file=var/offline.coverage --include='tools/build-offline.py' tools/build-offline.py
           "$RUNNER_TEMP/coverage-python/bin/python" -m coverage run --append --data-file=var/offline.coverage --include='.github/scripts/catalog/interface_catalog.py' -m unittest discover -s tests/tools -p 'test_interface_catalog.py' -v
+          for suite in test_changelog test_odc_summary test_review_risk; do
+            "$RUNNER_TEMP/coverage-python/bin/python" -m coverage run --append --data-file=var/offline.coverage --include='tools/changelog.py,tools/odc_summary.py,tools/review_risk.py' -m unittest discover -s tests/tools -p "${suite}.py" -v
+          done
           "$RUNNER_TEMP/coverage-python/bin/python" -m coverage xml --data-file=var/offline.coverage -o var/offline-coverage.xml
           mise exec python@3.12.12 -- python tests/Symfony/offline_coverage.py --archive dist/kadupul-offline.tar.gz --output "$RUNNER_TEMP/offline-tools" --image "kadupul-sonar-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-files-web:latest"
           mise exec python@3.12.12 -- python tests/Symfony/coverage_selftest.py --unit var/symfony-coverage.php --files "$RUNNER_TEMP/symfony-files" --database "$RUNNER_TEMP/symfony-database" --offline "$RUNNER_TEMP/offline-tools"
@@ -588,7 +593,7 @@ jobs:
     timeout-minutes: 15
     name: SonarQube Cloud analysis
     needs: [scope, legacy-coverage, application-coverage]
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch","merge_group"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
     # Keep a native trust boundary even if PR-authored classification code changes.
     if: >-
       vars.ENABLE_SONAR == 'true' && needs.scope.outputs.full_analysis == 'true' &&
