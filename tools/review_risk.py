@@ -79,11 +79,21 @@ def git(repo: str, *arguments: str) -> str:
     return result.stdout
 
 
+# A brace group, matched without backtracking; its arrow is split in code.
+BRACED = re.compile(r'\{([^{}]*)\}')
+
+
+def rename_side(match: re.Match[str], side: int) -> str:
+    """One side of a '{old => new}' group, split at its last arrow; other groups stay as they are."""
+    old, arrow, new = match.group(1).rpartition(' => ')
+    return (old, new)[side] if arrow else match.group(0)
+
+
 def rename_sides(path: str) -> tuple[str, str]:
     """Split a --numstat rename such as 'lib/{a => b}/c.php' or 'a.php => b.php' into (old, new)."""
     if '{' in path:
-        old = re.sub(r'\{([^{}]*) => [^{}]*\}', r'\1', path).replace('//', '/')
-        new = re.sub(r'\{[^{}]* => ([^{}]*)\}', r'\1', path).replace('//', '/')
+        old = BRACED.sub(lambda match: rename_side(match, 0), path).replace('//', '/')
+        new = BRACED.sub(lambda match: rename_side(match, 1), path).replace('//', '/')
         return old, new
     old, _, new = path.partition(' => ')
     return old, new
