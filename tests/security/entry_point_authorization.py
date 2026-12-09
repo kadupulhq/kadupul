@@ -277,6 +277,13 @@ def route_fixtures(rig, rows, ids):
         template = int(rig.sql("INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep',MIN(gt.id),'',1,0,1,'',0,1 FROM graph_templates gt JOIN graph_templates_graph g ON g.graph_template_id=gt.id WHERE g.local_graph_id=0; SELECT LAST_INSERT_ID()").strip())
         rig.sql(f'INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES ({template})')
         ids['aggregate-templates'] = {'id': template}
+    if present('templates/aggregates/'):
+        # A task-owned aggregate template and the graph template it totals, so the edit
+        # route and the create-for-graph-template route sample real rows.
+        template = int(rig.sql("INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep-editor',MIN(gt.id),'',1,0,1,'',0,1 FROM graph_templates gt JOIN graph_templates_graph g ON g.graph_template_id=gt.id WHERE g.local_graph_id=0; SELECT LAST_INSERT_ID()").strip())
+        rig.sql(f'INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES ({template})')
+        graph = int(rig.sql(f'SELECT graph_template_id FROM aggregate_graph_templates WHERE id={template}').strip())
+        ids['templates/aggregates'] = {'id': template, 'graphTemplateId': graph}
     if present('inventory/device-templates'):
         template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep','general'); SELECT LAST_INSERT_ID()").strip())
         ids['inventory/device-templates'] = {'id': template}

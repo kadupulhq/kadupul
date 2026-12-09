@@ -380,6 +380,11 @@ def verify_graph_creation(harness, session, aggregate, color, check):
             rows = harness.rows("SELECT JSON_OBJECT('id',id,'local',local_graph_id,'template',"
                                 "aggregate_template_id) FROM aggregate_graphs WHERE title_format="
                                 "'Owned HTTP aggregate " + str(action) + "'")
+            if status != 200 or len(rows) != 1 or 'creation could not be confirmed' in body:
+                # check() prints only its marker; say which part refused and what the application logged.
+                print(f'aggregation {action}: HTTP {status}, {len(rows)} aggregate rows, '
+                      f'refused={"creation could not be confirmed" in body}', flush=True)
+                print(harness.command('tail', '-n', '30', '/var/www/html/log/cacti.log')['stdout'], flush=True)
             check(status == 200 and len(rows) == 1 and 'creation could not be confirmed' not in body,
                   'installed graphs aggregation admits real rendered selection: ' + str(action))
             row = rows[0]
