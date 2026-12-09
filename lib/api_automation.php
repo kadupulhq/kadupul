@@ -4121,8 +4121,6 @@ function api_automation_is_time_to_start($network_id)
                 );
 
                 return true;
-
-                break;
             }
 
             return false;
@@ -4172,7 +4170,7 @@ function api_automation_is_time_to_start($network_id)
             break;
         case '4':
         case '5':
-            $next = calculateNextStart($net, $now);
+            $next = calculateNextStart($net);
 
             db_execute_prepared(
                 'UPDATE automation_networks
