@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'reference-details', prefix: 'reference', yes_no: ['resolved', 'item_found', 'template_found', 'palette_found', 'color_found']} %}
+{% block note %}<p>{{ 'Stored reference metadata only. Broken references remain visible; passwords and input values are excluded, and expressions are not evaluated.'|trans }}</p>{% endblock %}

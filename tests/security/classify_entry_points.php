@@ -124,7 +124,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'install/background.php' => 'e5f6566d90a88eae13d0fa05c7d818a876f968bb75a37083f570d86642bbf237',
     'install/installer-bootstrap.php' => '1dc2ba4f219239ebf06e6f1da1d0423ef1203314244cec3a27b21a013b596793',
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
-    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
+    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -139,7 +139,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => 'f88c84182e5e328d966f46e16fce5fe96b8387d42b1a0064443dce526f6dd827',
+    'config/services.yaml' => 'd29d5e0b3768b06dd67cc8a47a8c60b1403937d792ea2e6efc8f57a8efd9f4fc',
     'bin/legacy-installer.php' => 'b03baf05027f35662531c1f08721352bfcd81247c560496fbed633672d8680bf',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -173,7 +173,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => 'f88c84182e5e328d966f46e16fce5fe96b8387d42b1a0064443dce526f6dd827',
+    'config/services.yaml' => 'd29d5e0b3768b06dd67cc8a47a8c60b1403937d792ea2e6efc8f57a8efd9f4fc',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -310,7 +310,7 @@ const ABOUT_ACCESS_ADAPTER = 'Kadupul\IdentityAccess\Infrastructure\Legacy\Legac
 // service binding. A changed helper or binding must be reviewed again.
 const ABOUT_AUTHENTICATION_SOURCES = [
     'lib/session_metadata.php' => '5f6dbc41496610da1404620d84494c3833485be60ab4ec90091540d29230c5e3',
-    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
+    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -332,7 +332,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => 'f88c84182e5e328d966f46e16fce5fe96b8387d42b1a0064443dce526f6dd827',
+    'config/services.yaml' => 'd29d5e0b3768b06dd67cc8a47a8c60b1403937d792ea2e6efc8f57a8efd9f4fc',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -349,6 +349,9 @@ const PURE_METHODS = [
     'Symfony\Component\HttpFoundation\Request' => ['isMethod', 'getRequestFormat'],
     'Symfony\Contracts\Translation\TranslatorInterface' => ['trans'],
     'Symfony\Component\Routing\Generator\UrlGeneratorInterface' => ['generate'],
+    // Maps a failed management details read to its response: a translation and a Response, nothing else.
+    // Its source is pinned in every details access source list that names a details controller.
+    'Kadupul\Navigation\Infrastructure\Symfony\Controller\DetailsResponse' => ['failure'],
 ];
 // Responses whose constructor only stores its arguments. StreamedResponse
 // and BinaryFileResponse run a callback or read a file while the response is
@@ -2342,7 +2345,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '26c337f4c7870dff3a8fe508bf5afc3d3f3069fe7f4856d2ebdac6d8e6dce52b',
+    'config/packages/framework.yaml' => 'ad4f91af43e94e467eb4c297fe3d964476ad5027a993e5bcbaa293535bb70b0b',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -2351,8 +2354,8 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => 'b1281db6c041663f843acca9128954fffa334e2e315204efca6da818a20c63e0',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '79f99466f3a81db83919a1df75a9d3038061708b109ee30324c5bea7599ec4d7',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => '9aca9338880e00981350e7ce6a156aca83c9a55f733afad2cbc0ac46400640ba',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '564dd21d9af51a344d0d86c12aeace377bc198188e12f12b24fdddd5a7041a89',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
@@ -2370,7 +2373,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'lib/auth.php' => '7fca7295e64d44ad77c2f74394839614b3d57450655b4df737eb71d611ac7d72',
+    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -2383,7 +2386,7 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/IdentityAccess/Application/Port/AccountLockoutStatus.php' => '54d4a8d16b5df9320d99752c35e5173e96ceac8500eab86945115809e41c1e32',
     'src/IdentityAccess/Application/Query/IsAccountLocked.php' => 'cdf547461024111a7f55f5613717404f916a53f0c8e613a755f6a764d1492eed',
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
-    'include/layout.js' => '7724ef039ec9729830c3cb1a66d48b3120efba5749f33f6f758ae7eede9f95ef',
+    'include/layout.js' => 'd860fdeb7e2e387785e29898f39238fdcdd1fa49d765f442c157b1345c86c323',
     'include/vendor/csrf/csrf-magic.php' => '4159c4d545c18181fbda73c99d00722de5dc9138ad1e75830d45740ce09511f0',
     'include/vendor/csrf/csrf-conf.php' => '61034f42285445bda52e24bb14d53697909553c96eec7f6a9d93247b28689514',
 ];
@@ -2427,6 +2430,40 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
     'platform_about_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php', '/about/legacy'],
 ];
 
+// Routes decided by Symfony Security voters behind the native session firewall:
+// route name => [controller, path, grant]. The firewall is reviewed above; these
+// are the reviewed bytes of the controllers, their gate and the voters.
+const VOTER_ROUTES = [
+    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)'],
+    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
+    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
+    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates'],
+    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+];
+
+const VOTER_ROUTE_SOURCES = [
+    'src/Platform/Infrastructure/Symfony/RrdCleanerGate.php' => '637628b586ba29d0abf1ff8f0b1f1f9962b07766dc780306804bb614423f480f',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php' => '07e97d08893407cac34143420c775d2dfe2b81bcc204413e6aa8ccd8d0b1e162',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php' => 'edd9db011b309675505cd531ddeee2fc93d2a92c2cb08414a10b5cdc87651069',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php' => '90481d213814f188ea7545c01315b8cf3ea59b02deb1274d808a9205eefffbfc',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php' => 'afb8edf1cad2dfbad964ca323dd25c48c730d9510f817f3e3b48aaff8d51d8c9',
+    'src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php' => '05c9561d7c9ba0f7ed0773e0049251d11e69cf0a1f7478acd2ea6e6a44f5a09a',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
+];
+
+function voter_routes_reviewed(string $root): bool
+{
+    foreach (VOTER_ROUTE_SOURCES as $relative => $hash) {
+        if (!is_file($root . '/' . $relative) || hash_file('sha256', $root . '/' . $relative) !== $hash) {
+            return false;
+        }
+    }
+    return native_session_firewall_reviewed($root);
+}
+
 function native_session_firewall_reviewed(string $root): bool
 {
     foreach (NATIVE_SESSION_FIREWALL_SOURCES + ABOUT_AUTHENTICATION_SOURCES as $relative => $hash) {
@@ -2446,6 +2483,13 @@ function native_session_firewall_reviewed(string $root): bool
     }
     return true;
 }
+
+// The tree settings editor, lock, order and bulk actions check the Trees realm and each
+// tree's permissions themselves; these keys precede the list page's prefix.
+const TREE_ACCESS_SOURCES = [
+    'src/Graphing/Infrastructure/Persistence/DbalTreeAccess.php' => '8049558c1e98c23c919fbf1d28ab8d1f399e65a49174774ecadde5aaa1f72664',
+    'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+];
 
 // Reviewed list admission includes the route-to-screen-to-realm mapping.
 const ADMINISTRATION_LIST_ACCESS_SOURCES = [
@@ -2476,7 +2520,1039 @@ const RELATIONSHIP_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/RelationshipController.php' => '52fba10445f01c6127c6e9148c7cebcfb58152563171003ed102e57e98e0dfcd',
 ];
 
+// Reviewed template routes, required related grants and admission before parsing.
+const TEMPLATE_DETAILS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/TemplateView.php' => '66f4242cdbe3ed75f78b32193235e95fb53fa238147fa9f10c3a829524b0598e',
+    'src/Navigation/Application/Query/ViewTemplateDetails.php' => '2de2eba7e9b8973a7fa7ffeb19d7b6da978f9ac507c002c506044fc6cd48c816',
+    'src/Navigation/Infrastructure/Symfony/Controller/TemplateDetailsController.php' => '556f169fcc287c13b6396c2beb76b70425ec32f864007492ee4a80f94ea9925b',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredTemplateDetailsAccess.php' => 'da74a2ed34dba3fc9347aaa11b832b6811b5383ee67652c2948e067dca4b6906',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+// Reviewed configuration routes and feature grants and admission before parsing.
+const CONFIGURATION_DETAILS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/ConfigurationView.php' => '71e331a16c10abcb1d4cd31ba959ea040c87cf4fbc20fa691dce95f139c0028c',
+    'src/Navigation/Application/Query/ViewConfigurationDetails.php' => '6140cefdbb6ddaab2247740035e7d4eb96ea8967201cb66f561c49351c42d30d',
+    'src/Navigation/Infrastructure/Symfony/Controller/ConfigurationDetailsController.php' => '1c6dad8b504122f964db6425994ffc3fb886d0002b1e945f1e00c0222b4b7a8d',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredConfigurationDetailsAccess.php' => '5a0fbe7e48fd86d0145aeaf06808bee2d6d85983756c5ae96e7796e7729a614f',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+
+// Reviewed usage routes, required related grants and admission before parsing.
+const USAGE_DETAILS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/UsageView.php' => 'ede3ee801a98f6403f3c624d160fafed9d94be4c0a566e62cae33045fba780ee',
+    'src/Navigation/Application/Query/ViewUsageDetails.php' => 'da8f785bb58bbf4688a370376aa963cef36184dddb6276b9ba0d35006c881b9e',
+    'src/Navigation/Infrastructure/Symfony/Controller/UsageDetailsController.php' => 'aa610898ab56ca5eebecaf2821629508ccfe33b9a6da52e21c1dfdcc25a32359',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredUsageDetailsAccess.php' => '1efafea811691c27d8973582ac9c8642edc20a06dd16e953f64e0deabda52eee',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+
+// Report/plugin admission includes the owner predicate on both report reads.
+const REPORT_PLUGIN_ACCESS_SOURCES = [
+    'src/Navigation/Contract/ReportPluginView.php' => 'dedc4aafd83cba672790031fea7492197a3876d70c901d7552c970155b73cd23',
+    'src/Navigation/Application/Query/ViewReportPluginDetails.php' => '24a0f5e6989b91433d0f80009a4e65f6b8e7a5c783888e954688068957030d68',
+    'src/Navigation/Infrastructure/Symfony/Controller/ReportPluginDetailsController.php' => '8ce5df2e043661d4f8c8cea0d58fcb00ef91a3253aa3663b3d5425966835bac6',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Symfony/Controller/PersonalReportDetailsController.php' => '1455384eb7fd20b2833d378fdf0c17dd91559baab6e40bbcbc0fe040a16666e7',
+    'src/Navigation/Infrastructure/Persistence/RequiredReportPluginDetailsAccess.php' => 'af274bf7a67dd553080363025d39d4e7f518c3470869da219da73fa9f0c89e63',
+    'src/Navigation/Infrastructure/Persistence/DbalReportPluginDetails.php' => '74bf569ce1bf5ccc41509c1401bbbb16fe75dc85afd6872e394d263e445e5868',
+    'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php' => 'fbbf289cd99a459a124a0f966da391f23ee8137a83719afaf002d2c64cb496b0',
+    'src/Navigation/Contract/Management/CatalogScreen.php' => '679111a16bfa50907970c54fa205d8915a2ce1464589c09bf0059ad5df363010',
+];
+
+// Reviewed operational routes, required related grants and admission before parsing.
+const OPERATIONAL_STATUS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/OperationalView.php' => 'e08949b39276042f3ea64f5fb2f80314a9f18d1b27b9e42470ee417cad7eb798',
+    'src/Navigation/Application/Query/ViewOperationalStatus.php' => '2c1f7ef61462b1907d6aaec8060ff353a22b3a56586e019d75e374171b9babf7',
+    'src/Navigation/Infrastructure/Symfony/Controller/OperationalStatusController.php' => '2d1006f7537ff91a3d7452e38f0697125f4940a5fc2754e8314ab2ad35b3e551',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredOperationalStatusAccess.php' => 'fb6cda494fb3fa8db17d4dba14dcb64ef34bdc6ceaa0b2069c1e407c77224ac6',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+
+// Account and template references pin their identity/scope-enforcing reader.
+const REFERENCE_DETAILS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/ReferenceView.php' => '06f67c3447c833cc2b66595a2bcd8059862416c1900dc37629fc50c905eae503',
+    'src/Navigation/Application/Query/ViewReferenceDetails.php' => '5cb3b1b61cd2ff1cb04f3c9b58d14a2332bbfbbfbeb0df5c6e853f78cf1af7c9',
+    'src/Navigation/Infrastructure/Symfony/Controller/ReferenceDetailsController.php' => '7185b1cfdf21ad085421f4e4b668b7ad6823eff825aad6cc75d351383382d742',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredReferenceDetailsAccess.php' => 'f82aef1868f7c6650d645b0e09504a067ab3efe35c6cd3d9b5ebbf9209573eac',
+    'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php' => 'f51a0eabebfd2fc6859b9527f4958cc2008d643289f4009f1bc21c290bb937b2',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php' => 'fbbf289cd99a459a124a0f966da391f23ee8137a83719afaf002d2c64cb496b0',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+    'src/Navigation/Contract/Management/CatalogScreen.php' => '679111a16bfa50907970c54fa205d8915a2ce1464589c09bf0059ad5df363010',
+];
+
+// Profile dependencies retain the native realm-9 policy through its read contract.
+const TEMPLATE_DEPENDENCY_ACCESS_SOURCES = [
+    'src/Navigation/Contract/TemplateDependencyView.php' => '90f718c89214eaef16112d5d4b939dfc8b4fb4fe7a091255bc5ad8b265fe46a0',
+    'src/Navigation/Application/Query/ViewTemplateDependencies.php' => '57b23454a2039613679a502f67d54f676aa233f94b63c6d2ba31b1f87d9d7cfc',
+    'src/Navigation/Infrastructure/Symfony/Controller/TemplateDependenciesController.php' => '953bca63f4b005ca92da6c60db45a884225a7d5ef5406297b5f68b457b146c5a',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php' => '0bb2d5aac0afbd421b7a3192227c8555069701cf22c808f39da1d8eba68f5d2e',
+    'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php' => 'f6a37a03772211e2531b4e00980c257a22f7682c006d7ab9f3dacf84c2feeb7d',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+    'src/Graphing/Contract/ProfileReadAccess.php' => '78b46605403403a03c8e74c1c63f1b639724ad7ab738a37083ca4069b61fefe7',
+    'src/Graphing/Contract/ProfileReadDenied.php' => '893616825a1147ae94b2cda9285a037b2edc3705f0b3a90819a3685d07eccb66',
+    'src/Graphing/Infrastructure/Persistence/DbalProfileReadAccess.php' => 'b19c1f4dac0b1112311a14b82d81e364ccad57cf9f2d7b9bc625b3fc7823c0b6',
+    'src/Graphing/Application/Port/DataSourceProfileAccess.php' => '01390b890696be0feb6aee49c4960e07e28eb1bd5c9ab655951e49f2a56a8f03',
+    'src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileAccess.php' => '72b0cd8c0bd0c85e15c436fa7307065b81ad034e6f0c4f919f94589b62e3d0ca',
+    'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+];
+
+const FUNCTION_REFERENCE_ACCESS_SOURCES = [
+    'src/Navigation/Contract/FunctionReferenceView.php' => '6b53caec0320d2fcf6a1d3c8b2fa76f86702414a498e81dbb8c1a6e066f636de',
+    'src/Navigation/Application/Query/ViewFunctionReferences.php' => '54b6606531a5f0a428fc8193f0b4ba6aa91bbf6a6cfdce893e346485be0ad12e',
+    'src/Navigation/Infrastructure/Symfony/Controller/FunctionReferencesController.php' => '06833be5f6f1e1893e50311d4b3c6c36620566b5d18518583b4e9e0a50225fab',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php' => 'ac002306160d349b36b372da6d9b80a8cc8ad99f78495dade3e39b569fddce0d',
+    'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php' => '5f064739d3cd42800f0911df81a5704e513483bce40e01f3594aee16b1faceaa',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+    'src/GraphDefinition/Contract/FunctionReadAccess.php' => '74dea95032293677505111449aca12b1596bd66eb8a800f9700b8a5ca5e072e9',
+    'src/GraphDefinition/Contract/FunctionReadDenied.php' => '62354adc34353200088e69daf2788aa17496bda1b8d123b720d50cdc16d53ff6',
+    'src/GraphDefinition/Infrastructure/Persistence/DbalFunctionReadAccess.php' => '2ab3b7de66e1e8fab37f36a86f00e34de76d7bd173bea34804424830cd655243',
+    'src/GraphDefinition/Application/Port/CdefAccess.php' => 'de93093496b29d2967826dc6dc16b2d240aa45ce6e1c2d2a5616b2c003ce44e9',
+    'src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php' => 'ad213730d75148baea58377b402778de88a6bfba47e5e533aa337cb48e4671a9',
+];
+
+const COLLECTION_DETAILS_ACCESS_SOURCES = [
+    'src/Navigation/Contract/CollectionView.php' => 'c4ff76633ad4d62e0da0dfb619c50d372a82ea7ed7eba71ba6e0f260582795f1',
+    'src/Navigation/Application/Query/ViewCollectionDetails.php' => '408d7a591153f383c556bf1dd96c04b0b07cba6b21125408876f53e352ccc89f',
+    'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php' => '12829a8f74c8390e0c0463586d80ce8aa28274077aa35914263e0af9348ea4d1',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php' => 'bc37128a377fea57abfee99bb85820119c0c35a38018be8ae0dad29831f687bb',
+    'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php' => '4d979eb15347f4fc9b26911fb5316b7315c0681b2648ac07f879c3914bcdcd3f',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+const GRAPH_PRESENTATION_ACCESS_SOURCES = [
+    'src/Navigation/Contract/GraphPresentationView.php' => '35cec57e9659d9858362ef9dd0e62dae474a23124f33269b4cde656d5163e3c8',
+    'src/Navigation/Application/Query/ViewGraphPresentation.php' => '1a58564ac3def9f971114f08866a7e907c22696c8ff34ad4bd1d42848eed4563',
+    'src/Navigation/Infrastructure/Symfony/Controller/GraphPresentationController.php' => 'fc185f9c23733f0049687502487ecbcf5ef9e6d889ec641ea2e455782d8c016c',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php' => 'de8133c6a094b99155dd757863424db5c21394d47edb86edb66d52140f584787',
+    'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php' => 'd2fffe1bf7610c9c844e54d6ec04878cd4a110a94ea8c35047165b22ec98acd7',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
+const QUEUE_INSPECTION_ACCESS_SOURCES = [
+    'src/Navigation/Contract/QueueInspectionView.php' => '448c3d62d4a0495f09c16d7e835a5ec95d6614c04bc027e4d29ee341f29539ae',
+    'src/Navigation/Application/Query/ViewQueueInspection.php' => '5df061afd3f1dcfb2d5c5185c040f3c7d8532a5636f16e2a2cb1dc9b7cdb99e7',
+    'src/Navigation/Infrastructure/Symfony/Controller/QueueInspectionController.php' => 'ade6d7d178cde064e45e15ed12e652bff27d38f22e96ac53e9897e0e641d0985',
+    'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
+    'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php' => 'd9b087c7c0d48d14021dc76074e853ba083ee3320346debd5fe142eae742f03f',
+    'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php' => 'c1eb84657775db01d85c947704db4c4b92a405cfdffa954a18da11a062bf589f',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Contract/Administration/ListScreen.php' => '343dc35796f69b453c315f31a10457f38a0a62cf7809a5acc9748e0138b21f3e',
+];
+
 const REVIEWED_FEATURE_ACCESS = [
+    '/queue-inspection/collector-polling-cache' => [
+        'label' => 'queue inspection',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/queue-inspection/collector-polling-schedules' => [
+        'label' => 'queue inspection',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/queue-inspection/collector-pending-samples' => [
+        'label' => 'queue inspection',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/queue-inspection/collector-rejected-samples' => [
+        'label' => 'queue inspection',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/queue-inspection/collector-boost-backlog' => [
+        'label' => 'queue inspection',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/queue-inspection/data-template-polling-cache' => [
+        'label' => 'queue inspection',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/queue-inspection/data-template-polling-schedules' => [
+        'label' => 'queue inspection',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/queue-inspection/data-template-pending-samples' => [
+        'label' => 'queue inspection',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/queue-inspection/data-template-rejected-samples' => [
+        'label' => 'queue inspection',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/queue-inspection/data-template-boost-backlog' => [
+        'label' => 'queue inspection',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredQueueInspectionAccess',
+        'sources' => QUEUE_INSPECTION_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/graph-presentation/graph-scaling' => [
+        'label' => 'graph presentation',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/graph-grid' => [
+        'label' => 'graph presentation',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/graph-axes' => [
+        'label' => 'graph presentation',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/graph-legend' => [
+        'label' => 'graph presentation',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/graph-units' => [
+        'label' => 'graph presentation',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/aggregate-scaling' => [
+        'label' => 'graph presentation',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/aggregate-grid' => [
+        'label' => 'graph presentation',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/aggregate-axes' => [
+        'label' => 'graph presentation',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/aggregate-legend' => [
+        'label' => 'graph presentation',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/graph-presentation/aggregate-units' => [
+        'label' => 'graph presentation',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredGraphPresentationAccess',
+        'sources' => GRAPH_PRESENTATION_ACCESS_SOURCES,
+    ],
+    '/collection-references/collector-sites' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [],
+    ],
+    '/collection-references/collector-device-templates' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [12],
+    ],
+    '/collection-references/collector-query-assignments' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [13],
+    ],
+    '/collection-references/collector-data-templates' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [11],
+    ],
+    '/collection-references/collector-graph-templates' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [10, 5],
+    ],
+    '/collection-references/collector-reindex-summary' => [
+        'label' => 'collection references',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [13, 15],
+    ],
+    '/collection-references/query-reindex-summary' => [
+        'label' => 'collection references',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [3, 15],
+    ],
+    '/collection-references/tree-automation-rules' => [
+        'label' => 'collection references',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [23],
+    ],
+    '/collection-references/graph-template-automation-rules' => [
+        'label' => 'collection references',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [23, 13],
+    ],
+    '/collection-references/query-automation-rules' => [
+        'label' => 'collection references',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredCollectionDetailsAccess',
+        'sources' => COLLECTION_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [23, 10],
+    ],
+    '/function-references/graph-template-cdefs' => [
+        'label' => 'function references',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/graph-template-vdefs' => [
+        'label' => 'function references',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/device-template-cdefs' => [
+        'label' => 'function references',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/device-template-vdefs' => [
+        'label' => 'function references',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/data-template-cdefs' => [
+        'label' => 'function references',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/data-template-vdefs' => [
+        'label' => 'function references',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/query-cdefs' => [
+        'label' => 'function references',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/query-vdefs' => [
+        'label' => 'function references',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/aggregate-base-cdefs' => [
+        'label' => 'function references',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/function-references/aggregate-override-cdefs' => [
+        'label' => 'function references',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredFunctionReferenceAccess',
+        'sources' => FUNCTION_REFERENCE_ACCESS_SOURCES,
+        'additional_realms' => [10, 14],
+        'additional_contracts' => [
+            'Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalFunctionReadAccess',
+            'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess' => 'Kadupul\\GraphDefinition\\Infrastructure\\Persistence\\DbalCdefAccess',
+        ],
+    ],
+    '/template-dependencies/device-template-automation-selectors' => [
+        'label' => 'template dependencies',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [23],
+    ],
+    '/template-dependencies/data-template-profile-settings' => [
+        'label' => 'template dependencies',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [9],
+        'additional_contracts' => [
+            'Kadupul\\Graphing\\Contract\\ProfileReadAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalProfileReadAccess',
+            'Kadupul\\Graphing\\Application\\Port\\DataSourceProfileAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataSourceProfileAccess',
+        ],
+    ],
+    '/template-dependencies/data-template-consolidation-functions' => [
+        'label' => 'template dependencies',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [9],
+        'additional_contracts' => [
+            'Kadupul\\Graphing\\Contract\\ProfileReadAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalProfileReadAccess',
+            'Kadupul\\Graphing\\Application\\Port\\DataSourceProfileAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataSourceProfileAccess',
+        ],
+    ],
+    '/template-dependencies/data-template-retention' => [
+        'label' => 'template dependencies',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [9],
+        'additional_contracts' => [
+            'Kadupul\\Graphing\\Contract\\ProfileReadAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalProfileReadAccess',
+            'Kadupul\\Graphing\\Application\\Port\\DataSourceProfileAccess' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataSourceProfileAccess',
+        ],
+    ],
+    '/template-dependencies/data-template-output-mappings' => [
+        'label' => 'template dependencies',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+    ],
+    '/template-dependencies/graph-template-query-suggestions' => [
+        'label' => 'template dependencies',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [13],
+    ],
+    '/template-dependencies/graph-template-data-suggestions' => [
+        'label' => 'template dependencies',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [13, 11],
+    ],
+    '/template-dependencies/data-template-query-suggestions' => [
+        'label' => 'template dependencies',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [13],
+    ],
+    '/template-dependencies/device-template-print-formats' => [
+        'label' => 'template dependencies',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [10, 5],
+    ],
+    '/template-dependencies/device-template-source-definitions' => [
+        'label' => 'template dependencies',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDependencyAccess',
+        'sources' => TEMPLATE_DEPENDENCY_ACCESS_SOURCES,
+        'additional_realms' => [10, 11],
+    ],
+
+    '/references/domain-directory-settings' => [
+        'label' => 'reference details',
+        'realm' => 1,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/references/domain-accounts' => [
+        'label' => 'reference details',
+        'realm' => 1,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/references/user-login-history' => [
+        'label' => 'reference details',
+        'realm' => 1,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/references/user-owned-reports' => [
+        'label' => 'reference details',
+        'realm' => 1,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [21],
+    ],
+    '/references/data-template-output-fields' => [
+        'label' => 'reference details',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/references/graph-template-colors' => [
+        'label' => 'reference details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [5],
+    ],
+    '/references/graph-template-source-definitions' => [
+        'label' => 'reference details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [11],
+    ],
+    '/references/graph-template-input-bindings' => [
+        'label' => 'reference details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/references/graph-template-print-formats' => [
+        'label' => 'reference details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [5],
+    ],
+    '/references/aggregate-template-color-items' => [
+        'label' => 'reference details',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReferenceDetailsAccess',
+        'sources' => REFERENCE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [10],
+    ],
+
+    '/operations/network-notifications' => [
+        'label' => 'operational status',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+    ],
+    '/operations/network-last-run' => [
+        'label' => 'operational status',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+    ],
+    '/operations/network-scan-queue' => [
+        'label' => 'operational status',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+    ],
+    '/operations/network-processes' => [
+        'label' => 'operational status',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+    ],
+    '/operations/collector-timings' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/operations/collector-networks' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [23],
+    ],
+    '/operations/collector-discovery-processes' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [23],
+    ],
+    '/operations/collector-command-summary' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/operations/collector-polling-statistics' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+    '/operations/collector-synchronization' => [
+        'label' => 'operational status',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredOperationalStatusAccess',
+        'sources' => OPERATIONAL_STATUS_ACCESS_SOURCES,
+        'additional_realms' => [15],
+    ],
+
+    '/report-plugin/report-settings' => [
+        'label' => 'report/plugin details',
+        'realm' => 21,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/report-schedules' => [
+        'label' => 'report/plugin details',
+        'realm' => 21,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/report-items' => [
+        'label' => 'report/plugin details',
+        'realm' => 21,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/my-report-settings' => [
+        'label' => 'report/plugin details',
+        'realm' => 22,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/my-report-schedules' => [
+        'label' => 'report/plugin details',
+        'realm' => 22,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/my-report-items' => [
+        'label' => 'report/plugin details',
+        'realm' => 22,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/plugin-details' => [
+        'label' => 'report/plugin details',
+        'realm' => 101,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/plugin-hooks' => [
+        'label' => 'report/plugin details',
+        'realm' => 101,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/plugin-realms' => [
+        'label' => 'report/plugin details',
+        'realm' => 101,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+    '/report-plugin/plugin-database-changes' => [
+        'label' => 'report/plugin details',
+        'realm' => 101,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredReportPluginDetailsAccess',
+        'sources' => REPORT_PLUGIN_ACCESS_SOURCES,
+    ],
+
+    '/usage/device-template-devices' => [
+        'label' => 'usage details',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [3],
+    ],
+    '/usage/data-template-instances' => [
+        'label' => 'usage details',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [3],
+    ],
+    '/usage/graph-template-instances' => [
+        'label' => 'usage details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [5],
+    ],
+    '/usage/aggregate-template-instances' => [
+        'label' => 'usage details',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/usage/query-devices' => [
+        'label' => 'usage details',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [3],
+    ],
+    '/usage/snmp-option-networks' => [
+        'label' => 'usage details',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/usage/tree-rule-destination' => [
+        'label' => 'usage details',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+        'additional_realms' => [4],
+    ],
+    '/usage/tree-items' => [
+        'label' => 'usage details',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/usage/collector-devices' => [
+        'label' => 'usage details',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/usage/network-discoveries' => [
+        'label' => 'usage details',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredUsageDetailsAccess',
+        'sources' => USAGE_DETAILS_ACCESS_SOURCES,
+    ],
+
+    '/configuration/device-templates' => [
+        'label' => 'stored configuration',
+        'realm' => 12,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/data-queries' => [
+        'label' => 'stored configuration',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/graph-rules' => [
+        'label' => 'stored configuration',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/tree-rules' => [
+        'label' => 'stored configuration',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/discovery-settings' => [
+        'label' => 'stored configuration',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/discovery-schedules' => [
+        'label' => 'stored configuration',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/collectors' => [
+        'label' => 'stored configuration',
+        'realm' => 3,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/graph-trees' => [
+        'label' => 'stored configuration',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/authentication-domains' => [
+        'label' => 'stored configuration',
+        'realm' => 1,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+    '/configuration/notification-receivers' => [
+        'label' => 'stored configuration',
+        'realm' => 15,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredConfigurationDetailsAccess',
+        'sources' => CONFIGURATION_DETAILS_ACCESS_SOURCES,
+    ],
+
+    '/template-details/data-settings' => [
+        'label' => 'template details',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/data-input-fields' => [
+        'label' => 'template details',
+        'realm' => 11,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/data-graph-templates' => [
+        'label' => 'template details',
+        'realm' => 11,
+        'additional_realms' => [10],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/data-query-mappings' => [
+        'label' => 'template details',
+        'realm' => 11,
+        'additional_realms' => [13],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/graph-settings' => [
+        'label' => 'template details',
+        'realm' => 10,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/graph-data-sources' => [
+        'label' => 'template details',
+        'realm' => 10,
+        'additional_realms' => [11],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/graph-query-mappings' => [
+        'label' => 'template details',
+        'realm' => 10,
+        'additional_realms' => [13],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/graph-aggregate-templates' => [
+        'label' => 'template details',
+        'realm' => 10,
+        'additional_realms' => [5],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/aggregate-settings' => [
+        'label' => 'template details',
+        'realm' => 5,
+        'additional_realms' => [10],
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+    '/template-details/aggregate-graph-settings' => [
+        'label' => 'template details',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess',
+        'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\RequiredTemplateDetailsAccess',
+        'sources' => TEMPLATE_DETAILS_ACCESS_SOURCES,
+    ],
+
     '/management/graph-items' => [
         'label' => 'management catalog',
         'realm' => 5,
@@ -2855,6 +3931,43 @@ const REVIEWED_FEATURE_ACCESS = [
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
     ],
+    // Discovered Device actions, export, purge and the legacy forwarder share the reviewed automation realm check.
+    '/automation/discovered-devices/actions' => [
+        'label' => 'discovered device',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/discovered-devices/export' => [
+        'label' => 'discovered device',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/discovered-devices/purge' => [
+        'label' => 'discovered device',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
+    '/automation/discovered-devices/legacy' => [
+        'label' => 'discovered device',
+        'realm' => 23,
+        'contract' => 'Kadupul\\Automation\\Application\\Port\\AutomationTemplateAccess',
+        'adapter' => 'Kadupul\\Automation\\Infrastructure\\Persistence\\DbalAutomationTemplateAccess',
+        'sources' => [
+            'src/Automation/Infrastructure/Persistence/DbalAutomationTemplateAccess.php' => 'c6197adc65aa98d6b9419ebc4a33f6aded49874f27e9d20b9e631dc95df9f6dc',
+        ],
+    ],
     '/automation/discovered-devices' => [
         'label' => 'administration list',
         'realm' => 23,
@@ -2868,6 +3981,34 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\AdministrationListAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/new' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/{id}' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/actions' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/sort' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
     ],
     '/graphing/trees' => [
         'label' => 'administration list',
@@ -3052,6 +4193,39 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\AdministrationListAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
+    ],
+    // data_queries.php's bulk actions, Graph Template associations and legacy
+    // forwarder check the Data Queries realm through DbalRealmPolicy; these keys
+    // precede the settings editor's {id} key and the list page's prefix.
+    '/data-collection/queries/actions' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
+    ],
+    '/data-collection/queries/legacy' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
+    ],
+    '/data-collection/queries/{id}/graphs' => [
+        'label' => 'data query template',
+        'realm' => 13,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalDataQueryTemplateAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Persistence/DbalDataQueryTemplateAccess.php' => 'a7029554e1c0b31632780a2d6299e9ab4bf8fc5b484b08d10ba7bb8d06961fff',
+            'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+        ],
     ],
     // The data query settings editor checks the Data Queries realm through the
     // reviewed data input account rules; these keys precede the list page's prefix,
@@ -3441,17 +4615,68 @@ function feature_access_guard(string $root, string $class, Stmt\ClassMethod $met
             return false;
         }
     }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess') {
+        $expectedController = $feature['realm'] === 22
+            ? 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\PersonalReportDetailsController'
+            : 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\ReportPluginDetailsController';
+        if ($class !== $expectedController) {
+            return false;
+        }
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\TemplateDetailsAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\TemplateDetailsController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\FunctionReferenceAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\FunctionReferencesController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\TemplateDependencyAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\TemplateDependenciesController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\ReferenceDetailsAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\ReferenceDetailsController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\OperationalStatusAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\OperationalStatusController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\GraphPresentationAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\GraphPresentationController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\QueueInspectionAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\QueueInspectionController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\CollectionDetailsAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\CollectionDetailsController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\UsageDetailsAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\UsageDetailsController') {
+        return false;
+    }
+    if ($contract === 'Kadupul\\Navigation\\Application\\Port\\ConfigurationDetailsAccess'
+        && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\ConfigurationDetailsController') {
+        return false;
+    }
     if ($contract === 'Kadupul\\Navigation\\Application\\Port\\RelationshipAccess'
         && $class !== 'Kadupul\\Navigation\\Infrastructure\\Symfony\\Controller\\RelationshipController') {
         return false;
     }
+    $bindings = [$contract => $adapter] + ($feature['additional_contracts'] ?? []);
     foreach ($files as $path) {
         foreach (walk(parse_file($root, $path, true) ?? []) as $node) {
-            if ($node instanceof Stmt\Class_ && $node->namespacedName?->toString() !== $adapter) {
-                foreach ($node->implements as $interface) {
-                    if ($interface->toString() === $contract) {
-                        return false;
-                    }
+            if (!$node instanceof Stmt\Class_) {
+                continue;
+            }
+            foreach ($node->implements as $interface) {
+                $expected = $bindings[$interface->toString()] ?? null;
+                if ($expected !== null && $node->namespacedName?->toString() !== $expected) {
+                    return false;
                 }
             }
         }
@@ -3460,7 +4685,7 @@ function feature_access_guard(string $root, string $class, Stmt\ClassMethod $met
     $stmts = array_values($method->stmts ?? []);
     foreach ($stmts as $index => $stmt) {
         $authenticated = $feature['realm'] === 22
-            && $contract === 'Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess'
+            && in_array($contract, ['Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess', 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess'], true)
             && $stmt instanceof Stmt\Expression && $stmt->expr instanceof Expr\Assign
             && is_variable($stmt->expr->var)
             && call_target($stmt->expr->expr, $typeOf) === ['Kadupul\\IdentityAccess\\Contract\\AuthenticatedAccess', 'authenticatedActor'];
@@ -3752,6 +4977,15 @@ function symfony_routes(string $root, array $files): array
                                     : 'native session firewall handoff changed or is incomplete'];
                             continue;
                         }
+                        if (isset(VOTER_ROUTES[$route['name']])) {
+                            [$controller, $routePath, $grant] = VOTER_ROUTES[$route['name']];
+                            $valid = $path === $controller && $route['path'] === $routePath
+                                && $method->name->toString() === '__invoke' && voter_routes_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security native session; ' . $grant
+                                    : 'voter-gated route or its native session firewall changed or is incomplete'];
+                            continue;
+                        }
                         if ($route['native_session'] !== null) {
                             $realm = is_granted_realm($method);
                             $valid = $route['native_session'] === 'console' && $realm !== null
@@ -3788,7 +5022,7 @@ function symfony_routes(string $root, array $files): array
                                 // Personal reports retain realm 22 without console realm 8.
                                 // The exact controller, route defaults and enforcing sources
                                 // are pinned; arbitrary authenticated callers receive no grant.
-                                if ($feature['contract'] !== 'Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess'
+                                if (!in_array($feature['contract'], ['Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess', 'Kadupul\\Navigation\\Application\\Port\\ReportPluginDetailsAccess'], true)
                                     || $feature['realm'] !== 22 || !feature_access_guard($root, $name, $method, $sources, $feature)) {
                                     $rows[] = ['app.php' . $route['path'], 'unknown', $detail . '; no reviewed authenticated feature admission'];
                                     continue;

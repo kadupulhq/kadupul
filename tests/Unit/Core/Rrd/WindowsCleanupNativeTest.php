@@ -100,11 +100,9 @@ function db_fetch_cell(...$args) { return 1; }
 function db_execute($query, ...$args) { $GLOBALS['queries'][] = $query; return true; }
 SOURCE;
     $bootstrap .= 'require ' . var_export($root . '/lib/rrd_maintenance.php', true) . ';';
-    $bootstrap .= $script === 'rrdcleaner.php'
-        ? '$results=array(do_rrd(),remove_all_rrds());rrdclean_truncate_tables();'
-        : '$results=array(rrdfile_purge(false),remove_files(array(array("id"=>1,"name"=>"sample.rrd","action"=>"1"))));';
+    $bootstrap .= '$results=array(rrdfile_purge(false),remove_files(array(array("id"=>1,"name"=>"sample.rrd","action"=>"1"))));';
     $bootstrap .= 'echo json_encode(array($results,$queries,$messages));exit;';
-    $include = $script === 'rrdcleaner.php' ? 'auth.php' : 'cli_check.php';
+    $include = 'cli_check.php';
     file_put_contents($directory . '/include/' . $include, $bootstrap);
     try {
         $process = proc_open(array(PHP_BINARY, '-d', 'pcov.directory=/', '-d', 'pcov.exclude=~/(include/vendor|tests)/~', $directory . '/' . $script), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes, $directory);
@@ -114,8 +112,8 @@ SOURCE;
         fclose($pipes[2]);
         expect(proc_close($process))->toBe(0, $error)->and($error)->toBe('');
         list($results, $queries, $messages) = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
-        expect($results)->toBe($script === 'rrdcleaner.php' ? array(false, false) : array(true, false));
-        expect($queries)->toBe($script === 'rrdcleaner.php' ? array('TRUNCATE TABLE `data_source_purge_temp`') : array());
+        expect($results)->toBe(array(true, false));
+        expect($queries)->toBe(array());
         expect($messages)->toHaveCount(2)->and(file_get_contents($directory . '/sample.rrd'))->toBe('original');
         if ($coverage !== null) {
             $reports = glob($directory . '/*.coverage');
@@ -130,4 +128,4 @@ SOURCE;
         }
         rmdir($directory);
     }
-})->with(array('rrdcleaner.php', 'poller_maintenance.php'));
+})->with(array('poller_maintenance.php'));

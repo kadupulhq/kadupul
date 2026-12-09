@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% set titles = {device: 'Device Match Rule', graph: 'Create Graph Rule'} %}
+{% block title %}{{ (criterion ? 'Edit criterion' : 'Add criterion')|trans({}, 'automation_rule') }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and a validated numeric ID. #}
+    <p><a href="{{ path(prefix ~ '_criteria', {id: rule.id}) }}">{{ 'Back to the rule criteria'|trans({}, 'automation_rule') }}</a></p>
+    <h1>{% if criterion %}{{ 'Rule Item [edit rule item for %title%: %name%]'|trans({'%title%': titles[kind.value]|trans({}, 'automation_rule'), '%name%': rule.name}, 'automation_rule') }}{% else %}{{ 'Rule Item [new rule item for %title%: %name%]'|trans({'%title%': titles[kind.value]|trans({}, 'automation_rule'), '%name%': rule.name}, 'automation_rule') }}{% endif %}</h1>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.operation) }}
+        {{ form_row(form.field) }}
+        {{ form_row(form.operator) }}
+        {{ form_row(form.pattern) }}
+        {{ form_widget(form.revision) }}
+        {% if criterion %}<p>{{ 'Sequence'|trans({}, 'automation_rule') }}: {{ criterion.sequence }}</p>{% endif %}
+        <button type="submit">{{ 'Save'|trans({}, 'automation_rule') }}</button>
+    {{ form_end(form) }}
+</main>
+{% endblock %}
