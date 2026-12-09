@@ -46,6 +46,14 @@ $menu = ['Gestion' => ['host.php' => 'Devices', 'plugins/fixture/fixture.php' =>
 $user_auth_realm_filenames = ['host.php' => 3, 'fixture.php' => 150];
 // Output before the result proves the worker discards bootstrap noise.
 print 'bootstrap output';
+if ($consoleHandoffFixture['unremovable_buffer'] ?? false) {
+    // A plugin or included file can open a buffer that nothing may remove. The
+    // native error handler logs and swallows the notice each failed removal
+    // raises, so nothing else stops a loop that keeps retrying it.
+    set_error_handler(static fn(): bool => true, E_NOTICE);
+    ob_start(null, 0, PHP_OUTPUT_HANDLER_STDFLAGS & ~PHP_OUTPUT_HANDLER_REMOVABLE);
+    print 'unremovable output';
+}
 if ($consoleHandoffFixture['realm_denied'] ?? false) {
     throw new \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerRealmDenied();
 }
