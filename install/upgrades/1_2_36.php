@@ -37,9 +37,9 @@ function upgrade_to_1_2_36(): void
     foreach (upgrade_package_script_inputs() as $hash => [$shipped, $port]) {
         db_install_execute(
             'UPDATE data_input
-			SET input_string = ?
-			WHERE hash = ?
-			AND CAST(input_string AS BINARY) = CAST(? AS BINARY)',
+            SET input_string = ?
+            WHERE hash = ?
+            AND CAST(input_string AS BINARY) = CAST(? AS BINARY)',
             [$port, $hash, $shipped]
         );
     }

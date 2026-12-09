@@ -27,13 +27,13 @@ switch (get_request_var('action')) {
 
         $data_sources = db_fetch_assoc_prepared(
             "SELECT dtr.id,
-			CONCAT_WS('', dt.name,' - ',' (', dtr.data_source_name,')') AS name
-			FROM data_template_rrd AS dtr
-			INNER JOIN data_template AS dt
-			ON dtr.data_template_id = dt.id
-			WHERE dtr.local_data_id = 0
-			AND (dtr.data_template_id = ? OR dtr.id = ?)
-			ORDER BY dt.name, dtr.data_source_name",
+            CONCAT_WS('', dt.name,' - ',' (', dtr.data_source_name,')') AS name
+            FROM data_template_rrd AS dtr
+            INNER JOIN data_template AS dt
+            ON dtr.data_template_id = dt.id
+            WHERE dtr.local_data_id = 0
+            AND (dtr.data_template_id = ? OR dtr.id = ?)
+            ORDER BY dt.name, dtr.data_source_name",
             array($data_template_id, $task_item_id)
         );
 
@@ -125,8 +125,8 @@ function form_save()
             if (get_request_var('graph_template_item_id') > 0) {
                 $task_item_id = db_fetch_cell_prepared(
                     'SELECT task_item_id
-					FROM graph_templates_item
-					WHERE id = ?',
+                    FROM graph_templates_item
+                    WHERE id = ?',
                     array(get_request_var('graph_template_item_id'))
                 );
 
@@ -156,15 +156,15 @@ function form_save()
             if (!is_error_message()) {
                 /* Before we save the item, let's get a look at task_item_id <-> input associations */
                 $orig_data_source_graph_inputs = db_fetch_assoc_prepared("SELECT
-					gtin.id, gtin.name, gti.task_item_id
-					FROM graph_template_input AS gtin
-					INNER JOIN graph_template_input_defs AS gtid
-					ON gtin.id = gtid.graph_template_input_id
-					INNER JOIN graph_templates_item AS gti
-					ON gtid.graph_template_item_id = gti.id
-					WHERE gtin.graph_template_id = ?
-					AND gtin.column_name = 'task_item_id'
-					GROUP BY gti.task_item_id", array($save['graph_template_id']));
+                    gtin.id, gtin.name, gti.task_item_id
+                    FROM graph_template_input AS gtin
+                    INNER JOIN graph_template_input_defs AS gtid
+                    ON gtin.id = gtid.graph_template_input_id
+                    INNER JOIN graph_templates_item AS gti
+                    ON gtid.graph_template_item_id = gti.id
+                    WHERE gtin.graph_template_id = ?
+                    AND gtin.column_name = 'task_item_id'
+                    GROUP BY gti.task_item_id", array($save['graph_template_id']));
 
                 $orig_data_source_to_input = array_rekey($orig_data_source_graph_inputs, 'task_item_id', 'id');
 
@@ -179,7 +179,7 @@ function form_save()
                             /* It changed.  Delete any old associations */
                             db_execute_prepared(
                                 'DELETE FROM graph_template_input_defs
-								WHERE graph_template_item_id = ?',
+                                WHERE graph_template_item_id = ?',
                                 array($graph_template_item_id)
                             );
 
@@ -187,8 +187,8 @@ function form_save()
                             if (isset($orig_data_source_to_input[$save['task_item_id']])) {
                                 db_execute_prepared(
                                     'REPLACE INTO graph_template_input_defs
-									(graph_template_input_id, graph_template_item_id)
-									VALUES (?, ?)',
+                                    (graph_template_input_id, graph_template_item_id)
+                                    VALUES (?, ?)',
                                     array($orig_data_source_to_input[$save['task_item_id']], $graph_template_item_id)
                                 );
                             }
@@ -198,15 +198,15 @@ function form_save()
                         if (!isset($orig_data_source_to_input[$save['task_item_id']])) {
                             $ds_name = db_fetch_cell_prepared(
                                 'SELECT data_source_name
-								FROM data_template_rrd
-								WHERE id = ?',
+                                FROM data_template_rrd
+                                WHERE id = ?',
                                 array(get_nfilter_request_var('task_item_id'))
                             );
 
                             db_execute_prepared(
                                 "REPLACE INTO graph_template_input
-								(hash, graph_template_id, name, column_name)
-								VALUES (?, ?, ?, 'task_item_id')",
+                                (hash, graph_template_id, name, column_name)
+                                VALUES (?, ?, ?, 'task_item_id')",
                                 array(get_hash_graph_template(0, 'graph_template_input'), $save['graph_template_id'], "Data Source [$ds_name]")
                             );
 
@@ -214,9 +214,9 @@ function form_save()
 
                             $graph_items = db_fetch_assoc_prepared(
                                 'SELECT id
-								FROM graph_templates_item
-								WHERE graph_template_id = ?
-								AND task_item_id = ?',
+                                FROM graph_templates_item
+                                WHERE graph_template_id = ?
+                                AND task_item_id = ?',
                                 array($save['graph_template_id'], get_nfilter_request_var('task_item_id'))
                             );
 
@@ -224,8 +224,8 @@ function form_save()
                                 foreach ($graph_items as $graph_item) {
                                     db_execute_prepared(
                                         'REPLACE INTO graph_template_input_defs
-										(graph_template_input_id, graph_template_item_id)
-										VALUES (?, ?)',
+                                        (graph_template_input_id, graph_template_item_id)
+                                        VALUES (?, ?)',
                                         array($graph_template_input_id, $graph_item['id'])
                                     );
                                 }
@@ -285,8 +285,8 @@ function item_move($direction)
 
     $graph_type = db_fetch_cell_prepared(
         'SELECT graph_type_id
-		FROM graph_templates_item
-		WHERE id = ?',
+        FROM graph_templates_item
+        WHERE id = ?',
         array(get_request_var('id'))
     );
 
@@ -319,12 +319,12 @@ function item_remove()
 
     /* delete the graph item input if it is empty */
     $graph_item_inputs = db_fetch_assoc_prepared('SELECT
-		graph_template_input.id
-		FROM (graph_template_input, graph_template_input_defs)
-		WHERE graph_template_input.id = graph_template_input_defs.graph_template_input_id
-		AND graph_template_input.graph_template_id = ?
-		AND graph_template_input_defs.graph_template_item_id = ?
-		GROUP BY graph_template_input.id', array(get_request_var('graph_template_id'), get_request_var('id')));
+        graph_template_input.id
+        FROM (graph_template_input, graph_template_input_defs)
+        WHERE graph_template_input.id = graph_template_input_defs.graph_template_input_id
+        AND graph_template_input.graph_template_id = ?
+        AND graph_template_input_defs.graph_template_item_id = ?
+        GROUP BY graph_template_input.id', array(get_request_var('graph_template_id'), get_request_var('id')));
 
     if (cacti_sizeof($graph_item_inputs) > 0) {
         foreach ($graph_item_inputs as $graph_item_input) {
@@ -407,8 +407,8 @@ function item_edit()
     if (!isempty_request_var('id')) {
         $template_item = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates_item
-			WHERE id = ?',
+            FROM graph_templates_item
+            WHERE id = ?',
             array(get_request_var('id'))
         );
     }
@@ -417,10 +417,10 @@ function item_edit()
     if (!isempty_request_var('graph_template_id')) {
         $default = db_fetch_row_prepared(
             'SELECT task_item_id
-			FROM graph_templates_item
-			WHERE graph_template_id = ?
-			AND local_graph_id = 0
-			ORDER BY sequence DESC',
+            FROM graph_templates_item
+            WHERE graph_template_id = ?
+            AND local_graph_id = 0
+            ORDER BY sequence DESC',
             array(get_request_var('graph_template_id'))
         );
 

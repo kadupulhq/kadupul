@@ -325,7 +325,7 @@ function file_exists_2gb($filename)
  * @param  (int) $host_id - the id of the host to which the data query belongs
  * @param  (int) $data_query_id - the id of the data query to rebuild the reindex cache for
  *
- * @return (void)
+ * @return (bool) - true once the cache is written; a failed write throws RuntimeException
  */
 function update_reindex_cache($host_id, $data_query_id)
 {
@@ -512,6 +512,8 @@ function update_reindex_cache($host_id, $data_query_id)
     if (cacti_sizeof($recache_stack)) {
         poller_update_poller_reindex_from_buffer($host_id, $data_query_id, $recache_stack);
     }
+
+    return true;
 }
 
 function poller_update_poller_reindex_from_buffer($host_id, $data_query_id, &$recache_stack)
