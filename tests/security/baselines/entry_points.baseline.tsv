@@ -333,7 +333,7 @@ include/themes/sunrise/rrdtheme.php	anonymous-allowed	inert: declarations and li
 include/top_general_header.php	anonymous-allowed	fragment without bootstrap, reviewed at ad6496daa694; included by lib/functions.php
 include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 21ef34ca1ade; included by lib/functions.php
 include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at 3190f399bf4d; included by lib/functions.php
-include/top_header_common.php	anonymous-allowed	fragment without bootstrap, reviewed at e5962cfaa311; included by include/top_general_header.php, include/top_graph_header.php, include/top_header.php
+include/top_header_common.php	anonymous-allowed	fragment without bootstrap, reviewed at 05ae57ba56b7; included by include/top_general_header.php, include/top_graph_header.php, include/top_header.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
 install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at aaeb0a1b9f0e02bc8d25a19ba035796250fa7fec3c998d006a5687611f0977c1

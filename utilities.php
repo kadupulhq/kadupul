@@ -1666,6 +1666,25 @@ function utilities_clear_logfile()
     html_end_box();
 }
 
+/**
+ * Opens a cache view's box and filter form, up to and including the device filter.
+ *
+ * @param string $title the translated box title
+ * @param string $form  the id of the filter form, a literal chosen by the caller
+ */
+function utilities_cache_filter_open(string $title, string $form): void
+{
+    html_start_box($title, '100%', '', '3', 'center', '');
+
+    ?>
+	<tr class='even noprint'>
+		<td>
+		<form id='<?php print html_escape($form);?>' action='utilities.php'>
+			<table class='filterTable'>
+				<tr>
+					<?php html_host_filter(get_request_var('host_id'));
+}
+
 function utilities_view_snmp_cache()
 {
     global $item_rows;
@@ -1770,15 +1789,9 @@ function utilities_view_snmp_cache()
 	</script>
 	<?php
 
-    html_start_box(__('Data Query Cache Items'), '100%', '', '3', 'center', '');
+    utilities_cache_filter_open(__('Data Query Cache Items'), 'form_snmpcache');
 
     ?>
-	<tr class='even noprint'>
-		<td>
-		<form id='form_snmpcache' action='utilities.php'>
-			<table class='filterTable'>
-				<tr>
-					<?php html_host_filter(get_request_var('host_id'));?>
 					<td>
 						<?php print __('Query Name');?>
 					</td>
@@ -2083,15 +2096,9 @@ function utilities_view_poller_cache()
 	</script>
 	<?php
 
-    html_start_box(__('Poller Cache Items'), '100%', '', '3', 'center', '');
+    utilities_cache_filter_open(__('Poller Cache Items'), 'form_pollercache');
 
     ?>
-	<tr class='even noprint'>
-		<td>
-		<form id='form_pollercache' action='utilities.php'>
-			<table class='filterTable'>
-				<tr>
-					<?php html_host_filter(get_request_var('host_id'));?>
 					<td>
 						<?php print __('Template');?>
 					</td>
