@@ -261,6 +261,11 @@ def route_fixtures(rig, rows, ids):
         # Disabled, so the sweep never creates graphs from it.
         rule = int(rig.sql("INSERT INTO automation_graph_rules (name,snmp_query_id,graph_type_id,enabled) VALUES ('entry-sweep',0,0,''); SELECT LAST_INSERT_ID()").strip())
         ids['automation/graph-rules'] = {'id': rule}
+        if present('automation/graph-rules/{id}/criteria/'):
+            # One Device Selection criterion (rule_type 1) on that rule, so the edit,
+            # move and delete routes sample a real item of the rule they name.
+            item = int(rig.sql(f"INSERT INTO automation_match_rule_items (rule_id,rule_type,sequence,operation,field,operator,pattern) VALUES ({rule},1,1,0,'ht.name',1,'entry-sweep'); SELECT LAST_INSERT_ID()").strip())
+            ids['automation/graph-rules']['item'] = item
     if present('automation/tree-rules/'):
         # Disabled, so the sweep never adds items to a tree from it.
         rule = int(rig.sql("INSERT INTO automation_tree_rules (name,tree_id,tree_item_id,leaf_type,host_grouping_type,enabled) SELECT 'entry-sweep',MIN(id),0,2,1,'' FROM graph_tree; SELECT LAST_INSERT_ID()").strip())
