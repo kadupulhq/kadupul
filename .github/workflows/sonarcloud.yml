@@ -383,7 +383,9 @@ jobs:
     needs: scope
     outputs:
       artifact-id: ${{ steps.coverage-artifact.outputs.artifact-id }}
-    runs-on: ${{ vars.DO_RUNNERS_ENABLED == 'true' && github.actor != 'dependabot[bot]' && (contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && fromJSON('["self-hosted","Linux","X64","kadupul-do"]') || 'ubuntu-latest' }}
+    # GitHub-hosted only: this job can run past the two-hour maximum age of
+    # the DigitalOcean runners, which would stop it before its own timeout.
+    runs-on: ubuntu-latest
     # Keep a native trust boundary even if PR-authored classification code changes.
     if: >-
       vars.ENABLE_SONAR == 'true' && needs.scope.outputs.full_analysis == 'true' &&
