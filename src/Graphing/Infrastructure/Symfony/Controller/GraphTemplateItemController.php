@@ -129,7 +129,8 @@ final readonly class GraphTemplateItemController
             $revision = $form->isValid() ? ($form->getData()['revision'] ?? null) : null;
             if ($form->isValid() && (!is_string($revision) || !self::isRevision($revision))) {
                 $form->addError(new FormError($translator->trans(self::INVALID, [], self::DOMAIN)));
-            } elseif ($form->isValid()) {
+            } elseif (is_string($revision)) {
+                // Only a valid form yields a revision, and the branch above has refused one the worker does not issue.
                 try {
                     $editing->removeItem($id, $item, $revision);
 
