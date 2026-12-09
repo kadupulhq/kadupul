@@ -47,7 +47,8 @@ OPTIONS = {
 }
 # Values the form offers for "I do not know", which say nothing about the defect.
 UNKNOWN = {'origin': 'Not sure'}
-SECTION = re.compile(r'^###\s+(.+?)\s*$')
+# The name starts at the first non-space character; trailing space is stripped in code.
+SECTION = re.compile(r'###\s+(\S.*)')
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 
 
@@ -70,7 +71,7 @@ def sections(body: str) -> dict[str, str]:
             continue
         heading = SECTION.match(line)
         if heading:
-            name = heading.group(1).lower()
+            name = heading.group(1).rstrip().lower()
             # None marks a section seen but not yet answered; a repeated heading is ignored.
             current = None if name in found else name
             if current is not None:
