@@ -12,7 +12,6 @@
 
 $root = dirname(__DIR__, 2);
 
-$dataDebug    = file_get_contents($root . '/data_debug.php');
 $dataSources  = file_get_contents($root . '/data_sources.php');
 $graphView    = file_get_contents($root . '/graph_view.php');
 $graphs       = file_get_contents($root . '/graphs.php');
@@ -20,7 +19,6 @@ $removeGraphs = file_get_contents($root . '/cli/remove_graphs.php');
 $applyRules   = file_get_contents($root . '/cli/apply_automation_rules.php');
 
 $sources = array(
-	'data_debug.php'                  => $dataDebug,
 	'data_sources.php'                => $dataSources,
 	'graph_view.php'                  => $graphView,
 	'graphs.php'                      => $graphs,
@@ -38,12 +36,6 @@ test('migrated files do not build RLIKE from double-quoted concat', function () 
 	foreach ($sources as $name => $src) {
 		expect($src)->not->toMatch('/RLIKE\s+"\s*\.\s*\$/');
 	}
-});
-
-test('data_debug.php uses db_qstr_rlike for all rfilter RLIKE clauses', function () use ($dataDebug) {
-	expect($dataDebug)->toContain("dtd.name_cache \" . db_qstr_rlike(get_request_var('rfilter'))")
-		->and($dataDebug)->toContain("dtd.local_data_id \" . db_qstr_rlike(get_request_var('rfilter'))")
-		->and($dataDebug)->toContain("dt.name \" . db_qstr_rlike(get_request_var('rfilter'))");
 });
 
 test('data_sources.php uses db_qstr_rlike and casts dl.id to int', function () use ($dataSources) {

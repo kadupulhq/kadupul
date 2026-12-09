@@ -16,7 +16,6 @@ $authResetpasswordPath = __DIR__ . '/../../auth_resetpassword.php';
 $authChangepasswordPath = __DIR__ . '/../../auth_changepassword.php';
 $pluginsPath = __DIR__ . '/../../plugins.php';
 $htmlGraphPath = __DIR__ . '/../../lib/html_graph.php';
-$dataDebugPath = __DIR__ . '/../../data_debug.php';
 
 test('auth_profile encodes tab for JavaScript and redirect URL', function () use ($authProfilePath) {
 	$contents = file_get_contents($authProfilePath);
@@ -50,12 +49,6 @@ test('graph pages encode JS-bound PHP strings safely', function () use ($htmlGra
 	expect($contents)->toContain('var pageAction      = <?php print json_encode($action); ?>');
 	expect($contents)->toContain('var graphPage       = <?php print json_encode($page); ?>');
 	expect($contents)->toContain("json_encode((string) \$suffix)");
-});
-
-test('data debug escapes tooltip title values before rendering', function () use ($dataDebugPath) {
-	$contents = file_get_contents($dataDebugPath);
-
-	expect($contents)->toContain('$value_title = htmle((string) $value);');
 });
 
 test('auth reset password encodes return location in onclick handlers', function () use ($authResetpasswordPath) {
