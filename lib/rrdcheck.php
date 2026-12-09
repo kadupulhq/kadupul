@@ -742,8 +742,12 @@ function rrdcheck_error_handler($errno, $errmsg, $filename, $linenum, $vars = []
             "' LINE NO:'" . $linenum . "'";
 
         /* let's ignore some lesser issues */
-        if (substr_count($errmsg, 'date_default_timezone')) return;
-        if (substr_count($errmsg, 'Only variables')) return;
+        if (substr_count($errmsg, 'date_default_timezone')) {
+            return;
+        }
+        if (substr_count($errmsg, 'Only variables')) {
+            return;
+        }
 
         /* log the error to the Kadupul log */
         cacti_log('PROGERR: ' . $err, false, 'RRDCHECK');
@@ -895,7 +899,9 @@ function rrdcheck_rrdtool_execute($command, &$pipes)
 
     $stdout = '';
 
-    if ($command == '') return;
+    if ($command == '') {
+        return;
+    }
 
     $command .= "\r\n";
     $return_code = fwrite($pipes[0], $command);
