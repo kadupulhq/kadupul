@@ -127,8 +127,8 @@ if ($host_id === false) {
     $hosts = array_rekey(
         db_fetch_assoc_prepared(
             'SELECT DISTINCT SUBSTRING_INDEX(command, ":", 1) AS host_id
-			FROM poller_command
-			WHERE poller_id = ?',
+            FROM poller_command
+            WHERE poller_id = ?',
             array($poller_id),
             true,
             $poller_db_cnn_id
@@ -192,9 +192,9 @@ if ($host_id === false) {
      */
     $max_updated = db_fetch_cell_prepared(
         'SELECT MAX(UNIX_TIMESTAMP(last_updated))
-		FROM poller_command
-		WHERE poller_id = ?
-		AND SUBSTRING_INDEX(command, ":", 1) = ?',
+        FROM poller_command
+        WHERE poller_id = ?
+        AND SUBSTRING_INDEX(command, ":", 1) = ?',
         array($poller_id, $host_id),
         '',
         true,
@@ -206,11 +206,11 @@ if ($host_id === false) {
      */
     $poller_commands = db_fetch_assoc_prepared(
         'SELECT action, command, time, last_updated,
-		SUBSTRING_INDEX(command, ":", 1) AS host_id
-		FROM poller_command
-		WHERE poller_id = ?
-		AND last_updated <= FROM_UNIXTIME(?)
-		AND SUBSTRING_INDEX(command, ":", 1) = ?',
+        SUBSTRING_INDEX(command, ":", 1) AS host_id
+        FROM poller_command
+        WHERE poller_id = ?
+        AND last_updated <= FROM_UNIXTIME(?)
+        AND SUBSTRING_INDEX(command, ":", 1) = ?',
         array($poller_id, $max_updated, $host_id),
         true,
         $poller_db_cnn_id
@@ -386,9 +386,9 @@ function commands_launch_child($host_id)
 function commands_processes_running()
 {
     $running = db_fetch_cell('SELECT COUNT(*)
-		FROM processes
-		WHERE tasktype = "commands"
-		AND taskname = "child"');
+        FROM processes
+        WHERE tasktype = "commands"
+        AND taskname = "child"');
 
     if ($running == 0) {
         return 0;

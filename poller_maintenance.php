@@ -169,8 +169,8 @@ function remove_aged_row_cache()
 {
     $classes = array_rekey(
         db_fetch_assoc('SELECT REPLACE(name, "time_last_change_", "") AS name, value
-			FROM settings
-			WHERE name LIKE "time_last_change%"'),
+            FROM settings
+            WHERE name LIKE "time_last_change%"'),
         'name',
         'value'
     );
@@ -179,7 +179,7 @@ function remove_aged_row_cache()
         foreach ($classes as $name => $ts) {
             db_execute_prepared(
                 'DELETE FROM user_auth_row_cache
-				WHERE class = ? AND UNIX_TIMESTAMP(time) < ?',
+                WHERE class = ? AND UNIX_TIMESTAMP(time) < ?',
                 array($name, $ts)
             );
         }
@@ -237,7 +237,7 @@ function authcache_purge()
     if (read_config_option('auth_cache_enabled') == 'on') {
         db_execute_prepared(
             'DELETE FROM user_auth_cache
-			WHERE last_update < ?',
+            WHERE last_update < ?',
             array(date('Y-m-d H:i:s', time() - (86400 * 90)))
         );
     } else {
@@ -251,7 +251,7 @@ function rrdfile_purge($force)
 
     /* are my tables already present? */
     $purge = db_fetch_cell('SELECT COUNT(*)
-		FROM data_source_purge_action');
+        FROM data_source_purge_action');
     if (!is_numeric($purge) || $purge < 0) {
         cacti_log('ERROR: Unable to count the RRD cleanup queue; requests retained.', true, 'MAINT');
         return false;
@@ -278,10 +278,10 @@ function rrdfile_purge($force)
 
             $file_array = db_fetch_assoc_prepared(
                 'SELECT DISTINCT id, name, local_data_id, action
-				FROM data_source_purge_action
-				WHERE name > ? OR (name = ? AND id > ?)
-				ORDER BY name, id
-				LIMIT 1000',
+                FROM data_source_purge_action
+                WHERE name > ? OR (name = ? AND id > ?)
+                ORDER BY name, id
+                LIMIT 1000',
                 $after
             );
 
@@ -525,10 +525,10 @@ function secpass_check_expired()
         $t = time();
         db_execute_prepared(
             "UPDATE user_auth
-			SET lastlogin = ?
-			WHERE lastlogin = -1
-			AND realm = 0
-			AND enabled = 'on'",
+            SET lastlogin = ?
+            WHERE lastlogin = -1
+            AND realm = 0
+            AND enabled = 'on'",
             array($t)
         );
 
@@ -536,11 +536,11 @@ function secpass_check_expired()
 
         db_execute_prepared(
             "UPDATE user_auth
-			SET enabled = ''
-			WHERE realm = 0
-			AND enabled = 'on'
-			AND lastlogin < ?
-			AND id > 1",
+            SET enabled = ''
+            WHERE realm = 0
+            AND enabled = 'on'
+            AND lastlogin < ?
+            AND id > 1",
             array($t)
         );
     }
@@ -550,10 +550,10 @@ function secpass_check_expired()
         $t = time();
         db_execute_prepared(
             "UPDATE user_auth
-			SET lastchange = ?
-			WHERE lastchange = -1
-			AND realm = 0
-			AND enabled = 'on'",
+            SET lastchange = ?
+            WHERE lastchange = -1
+            AND realm = 0
+            AND enabled = 'on'",
             array($t)
         );
 
@@ -561,10 +561,10 @@ function secpass_check_expired()
 
         db_execute_prepared(
             "UPDATE user_auth
-			SET must_change_password = 'on'
-			WHERE realm = 0
-			AND enabled = 'on'
-			AND lastchange < ?",
+            SET must_change_password = 'on'
+            WHERE realm = 0
+            AND enabled = 'on'
+            AND lastchange < ?",
             array($t)
         );
     }
@@ -866,7 +866,7 @@ function remove_files($file_array, &$retained = 0)
             /* drop from data_source_purge_action table */
             db_execute_prepared(
                 'DELETE FROM `data_source_purge_action`
-			WHERE name = ?',
+            WHERE name = ?',
                 array($file['name'])
             );
 
@@ -875,14 +875,14 @@ function remove_files($file_array, &$retained = 0)
             //fetch all local_graph_id's according to this data source
             $lgis = db_fetch_assoc_prepared(
                 'SELECT DISTINCT gl.id
-			FROM graph_local AS gl
-			INNER JOIN graph_templates_item AS gti
-			ON gl.id = gti.local_graph_id
-			INNER JOIN data_template_rrd AS dtr
-			ON dtr.id=gti.task_item_id
-			INNER JOIN data_local AS dl
-			ON dtr.local_data_id=dl.id
-			WHERE (local_data_id=?)',
+            FROM graph_local AS gl
+            INNER JOIN graph_templates_item AS gti
+            ON gl.id = gti.local_graph_id
+            INNER JOIN data_template_rrd AS dtr
+            ON dtr.id=gti.task_item_id
+            INNER JOIN data_local AS dl
+            ON dtr.local_data_id=dl.id
+            WHERE (local_data_id=?)',
                 array($file['local_data_id'])
             );
 
@@ -960,8 +960,8 @@ function cleanup_ds_and_graphs()
 
     //fetch all local_data_id's which have appropriate data-sources
     $rrds = db_fetch_assoc("SELECT local_data_id, name_cache, data_source_path
-		FROM data_template_data
-		WHERE name_cache > ''");
+        FROM data_template_data
+        WHERE name_cache > ''");
 
     //filter those whose rrd files doesn't exist
     foreach ($rrds as $item) {
@@ -985,14 +985,14 @@ function cleanup_ds_and_graphs()
     maint_debug('Processing Graphs');
     //fetch all local_graph_id's according to filtered rrds
     $lgis = db_fetch_assoc('SELECT DISTINCT gl.id
-		FROM graph_local AS gl
-		INNER JOIN graph_templates_item AS gti
-		ON gl.id=gti.local_graph_id
-		INNER JOIN data_template_rrd AS dtr
-		ON dtr.id=gti.task_item_id
-		INNER JOIN data_local AS dl
-		ON dtr.local_data_id=dl.id
-		WHERE (' . array_to_sql_or($remove_ldis, 'local_data_id') . ')');
+        FROM graph_local AS gl
+        INNER JOIN graph_templates_item AS gti
+        ON gl.id=gti.local_graph_id
+        INNER JOIN data_template_rrd AS dtr
+        ON dtr.id=gti.task_item_id
+        INNER JOIN data_local AS dl
+        ON dtr.local_data_id=dl.id
+        WHERE (' . array_to_sql_or($remove_ldis, 'local_data_id') . ')');
 
     foreach ($lgis as $item) {
         $remove_lgis[] = $item['id'];

@@ -13,6 +13,10 @@ stay on GitHub-hosted runners. Explicit Windows and Ubuntu 22.04 compatibility j
 keep their existing platforms. Reusable release jobs follow the calling
 repository's event and variable.
 
+The runners are deleted after a maximum age of two hours. Jobs that can run
+longer stay on GitHub-hosted runners: the SonarQube Cloud **Application and
+browser coverage** job (180-minute timeout) always uses `ubuntu-latest`.
+
 Requested labels are `self-hosted`, `Linux`, `X64`, and `kadupul-do`. The last
 label isolates this organization's jobs from other runner pools. These are
 repository-scoped runners; changing the organization's default runner group
