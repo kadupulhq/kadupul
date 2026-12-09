@@ -101,6 +101,11 @@ test('input validation errors terminate in both response formats', function (boo
         . 'function __($message) { return $message; }'
         . 'function bottom_footer() { echo "FOOTER"; }'
         . '$_REQUEST = [];'
+        . source('lib/functions.php', 'cacti_is_sensitive_key')
+        . source('lib/functions.php', 'cacti_redact_value')
+        . source('lib/functions.php', 'cacti_redact_sensitive')
+        . source('lib/html.php', 'html_escape_charset')
+        . source('lib/html.php', 'html_escape')
         . source('lib/html_validate.php', 'die_html_input_error')
         . 'die_html_input_error("", "", "Invalid input");echo "REACHED_CALLER";';
     [$status, $output] = execute($code);

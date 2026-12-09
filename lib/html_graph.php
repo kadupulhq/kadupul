@@ -153,8 +153,8 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
         foreach ($graph_templates as $gt) {
             $found = db_fetch_cell_prepared(
                 'SELECT id
-										FROM graph_local
-										WHERE graph_template_id = ? LIMIT 1',
+                                        FROM graph_local
+                                        WHERE graph_template_id = ? LIMIT 1',
                 array($gt['id'])
             );
 
@@ -266,7 +266,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 					</td>
 					<td>
 						<span>
-							<input type='text' class='ui-state-default ui-corner-all' id='date1' size='18' value='<?php print(isset($_SESSION['sess_current_date1']) ? $_SESSION['sess_current_date1'] : '');?>'>
+							<input type='text' class='ui-state-default ui-corner-all' id='date1' size='18' value='<?php print html_escape($_SESSION['sess_current_date1'] ?? '');?>'>
 							<i id='startDate' class='calendar fa fa-calendar-alt' title='<?php print __esc('Start Date Selector');?>'></i>
 						</span>
 					</td>
@@ -275,7 +275,7 @@ function html_graph_preview_filter($page, $action, $devices_where = '', $templat
 					</td>
 					<td>
 						<span>
-							<input type='text' class='ui-state-default ui-corner-all' id='date2' size='18' value='<?php print(isset($_SESSION['sess_current_date2']) ? $_SESSION['sess_current_date2'] : '');?>'>
+							<input type='text' class='ui-state-default ui-corner-all' id='date2' size='18' value='<?php print html_escape($_SESSION['sess_current_date2'] ?? '');?>'>
 							<i id='endDate' class='calendar fa fa-calendar-alt' title='<?php print __esc('End Date Selector');?>'></i>
 						</span>
 					</td>
@@ -508,7 +508,8 @@ function html_graph_new_graphs($page, $host_id, $host_template_id, $selected_gra
 
     load_current_session_value('returnto', 'sess_grn_returnto', '');
 
-    form_save_button(get_nfilter_request_var('returnto'));
+    $returnto = get_nfilter_request_var('returnto');
+    form_save_button($returnto != '' ? validate_redirect_url($returnto, 'graphs_new.php') : '');
 
     bottom_footer();
 }
@@ -526,8 +527,8 @@ function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $fo
         $graph_template_id   = $form_id1;
         $graph_template_name = db_fetch_cell_prepared(
             'SELECT name
-			FROM graph_templates
-			WHERE id = ?',
+            FROM graph_templates
+            WHERE id = ?',
             array($graph_template_id)
         );
 
@@ -548,15 +549,15 @@ function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $fo
 
             $snmp_query = db_fetch_cell_prepared(
                 'SELECT name
-				FROM snmp_query
-				WHERE id = ?',
+                FROM snmp_query
+                WHERE id = ?',
                 array($snmp_query_id)
             );
 
             $graph_template_id = db_fetch_cell_prepared(
                 'SELECT graph_template_id
-				FROM snmp_query_graph
-				WHERE id = ?',
+                FROM snmp_query_graph
+                WHERE id = ?',
                 array($snmp_query_graph_id)
             );
         }
@@ -584,29 +585,29 @@ function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $fo
 
     $data_templates = db_fetch_assoc_prepared(
         'SELECT
-		data_template.name AS data_template_name,
-		data_template_rrd.data_source_name,
-		data_template_data.*
-		FROM (data_template, data_template_rrd, data_template_data, graph_templates_item)
-		WHERE graph_templates_item.task_item_id = data_template_rrd.id
-		AND data_template_rrd.data_template_id = data_template.id
-		AND data_template_data.data_template_id = data_template.id
-		AND data_template_rrd.local_data_id = 0
-		AND data_template_data.local_data_id = 0
-		AND graph_templates_item.local_graph_id = 0
-		AND graph_templates_item.graph_template_id = ?
-		GROUP BY data_template.id
-		ORDER BY data_template.name',
+        data_template.name AS data_template_name,
+        data_template_rrd.data_source_name,
+        data_template_data.*
+        FROM (data_template, data_template_rrd, data_template_data, graph_templates_item)
+        WHERE graph_templates_item.task_item_id = data_template_rrd.id
+        AND data_template_rrd.data_template_id = data_template.id
+        AND data_template_data.data_template_id = data_template.id
+        AND data_template_rrd.local_data_id = 0
+        AND data_template_data.local_data_id = 0
+        AND graph_templates_item.local_graph_id = 0
+        AND graph_templates_item.graph_template_id = ?
+        GROUP BY data_template.id
+        ORDER BY data_template.name',
         array($graph_template_id)
     );
 
     $graph_template = db_fetch_row_prepared(
         'SELECT gt.name AS graph_template_name, gtg.*
-		FROM graph_templates AS gt
-		INNER JOIN graph_templates_graph AS gtg
-		ON gt.id = gtg.graph_template_id
-		WHERE gt.id = ?
-		AND gtg.local_graph_id = 0',
+        FROM graph_templates AS gt
+        INNER JOIN graph_templates_graph AS gtg
+        ON gt.id = gtg.graph_template_id
+        WHERE gt.id = ?
+        AND gtg.local_graph_id = 0',
         array($graph_template_id)
     );
 
@@ -621,10 +622,10 @@ function html_graph_custom_data($host_id, $host_template_id, $snmp_query_id, $fo
 
             $data_template_items = db_fetch_assoc_prepared(
                 'SELECT
-				data_template_rrd.*
-				FROM data_template_rrd
-				WHERE data_template_rrd.data_template_id = ?
-				AND local_data_id = 0',
+                data_template_rrd.*
+                FROM data_template_rrd
+                WHERE data_template_rrd.data_template_id = ?
+                AND local_data_id = 0',
                 array($data_template['data_template_id'])
             );
 

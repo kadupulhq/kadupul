@@ -38,6 +38,14 @@ final class LegacyWorkerProcessTest extends TestCase
         self::assertSame(['output' => "before\n", 'errors' => '', 'ok' => true, 'result' => ['status' => 'ok', 'in' => '{"a":1}']], $run);
     }
 
+    public function testAnEmptyInterpreterIsLookedUpAsUnderTheModuleSapi(): void
+    {
+        $run = new LegacyWorkerProcess($this->root, '')->run('legacy-probe.php', 'PROBE', ['a' => 1], 10.0);
+
+        self::assertTrue($run['ok']);
+        self::assertSame('{"a":1}', $run['result']['in']);
+    }
+
     public function testMarkerPayloadIsReturnedEvenWhenNotOk(): void
     {
         $this->worker('legacy-probe.php', 'print "PROBE={\\"status\\":\\"stale\\",\\"rows\\":0}\\n";');
