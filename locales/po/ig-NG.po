@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Igbo Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Igbo\n"
@@ -131,7 +131,7 @@ msgstr "Jikọọ na Nchịkọta"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kagbuo"
 
@@ -140,7 +140,7 @@ msgstr "Kagbuo"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kpochaa"
 
@@ -148,8 +148,8 @@ msgstr "Kpochaa"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Kpochaa Nzacha"
 
@@ -188,7 +188,7 @@ msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese Nchịkọta ndị a n'okpuru Ngalab
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Gaa n'ihu"
@@ -210,8 +210,8 @@ msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ndabere"
 
@@ -249,7 +249,7 @@ msgstr "Wepụ njikọ na Nchịkọta"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gaa"
 
@@ -275,7 +275,7 @@ msgstr "Zoo Nkọwa Ihe"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "Nchịkọta Ọhụrụ"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Mba"
@@ -407,8 +407,8 @@ msgstr "Chọọ"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Tọọ/Megharịa Nzacha"
 
@@ -477,7 +477,7 @@ msgstr "Gbanwuo Ọnọdụ Debug Eserese"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ee"
 
@@ -1557,12 +1557,10 @@ msgid "Mapping ID"
 msgstr "ID Njikọ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Bugharia Ala"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Bugharia Elu"
 
@@ -1588,7 +1586,7 @@ msgstr "Enweghị Ndebiri Eserese Akọwapụtara."
 msgid "No Suggested Values Found"
 msgstr "Ahụghị Uru A Tụrụ Aro"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Usoro"
 
@@ -2217,7 +2215,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Eserese Oge Ezigbo Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Ajụrụ Ikike"
 
@@ -4957,7 +4955,7 @@ msgstr "Ihe Iwu Osisi"
 msgid "Tree Rules"
 msgstr "Iwu Osisi"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Osisi"
 
@@ -6054,7 +6052,7 @@ msgstr "Ọnọdụ Akụkọ (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Obosara Ahịrị (ntụpọ iri)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Akpọchiri"
 
@@ -11768,7 +11766,7 @@ msgstr "Ahụghị Akụkọ"
 msgid "Output Formatting"
 msgstr "Nhazi Mmepụta"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Onye Nwe"
 
@@ -15386,7 +15384,7 @@ msgstr "ID DS"
 msgid "DS Name"
 msgstr "Aha DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Hichapụ"
@@ -15926,16 +15924,8 @@ msgid "Unmet: %d"
 msgstr "Emezughị: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "A ga-akpọchị Osisi ka e nwee ike idezi ya."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Tinye Ngalaba Mgbọrọgwụ"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Tinye Osisi"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15958,37 +15948,8 @@ msgid "Branch Sorting"
 msgstr "Nhazi Ngalaba"
 
 #: tree.php
-msgid "Branches"
-msgstr "Ngalaba"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Pịa 'Gaa n'ihu' iji hichapụ Osisi ndị a."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Pịa 'Gaa n'ihu' iji bipụta Osisi ndị a."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Pịa 'Gaa n'ihu' iji kpọghee Osisi ndị a."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Pịa 'Gaa n'ihu' iji kwụsị mbipụta Osisi ndị a."
-
-#: tree.php
 msgid "Cut"
 msgstr "Belata"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Hichapụ Osisi"
 
 #: tree.php
 msgid "Edit"
@@ -15999,20 +15960,8 @@ msgid "Edit Tree"
 msgstr "Dezie Osisi"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Onye Deziri Ya"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Mechaa Ndezi Osisi"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Keta"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Ndezi Ikpeazụ"
 
 #: tree.php
 msgid "Manual"
@@ -16027,26 +15976,8 @@ msgid "New Node"
 msgstr "Node Ọhụrụ"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Ahụghị Osisi"
-
-#: tree.php
 msgid "Paste"
 msgstr "Tapawa"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Bipụta"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Bipụta Osisi"
-
-#: tree.php
-msgid "Published"
-msgstr "Ebipụtara"
 
 #: tree.php
 msgid "Rename"
@@ -16057,48 +15988,8 @@ msgid "Site Name"
 msgstr "Aha Saịtị"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Hazie Osisi Na-arịgo"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Hazie Osisi Na-agbada"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Ụbọchị e deziri Osisi a ikpeazụ."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID database dị n'ime maka Osisi a. Bara uru mgbe a na-eme akpaaka ma ọ bụ debugging."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Onye ọrụ ikpeazụ gbanwere Osisi a."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Aha e ji akpọ Osisi a."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Onye dere Osisi a na mbụ."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ngụkọta ọnụọgụ Alaka n'ime Osisi a."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ngụkọta ọnụọgụ Alaka Saịtị n'ime Osisi a."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ngụkọta ọnụọgụ Ngwaọrụ n'otu n'otu n'ime Osisi a."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ngụkọta ọnụọgụ Eserese n'otu n'otu n'ime Osisi a."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16110,10 +16001,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Iji Dezie osisi a, ị ga-ebu ụzọ kpọchie ya site na ịpị bọtịnụ Dezie Osisi."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Iji gbanwee usoro osisi, buru ụzọ hazie site na kọlụm a, pịa akụ elu ma ọ bụ ala ozugbo ha pụtara."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Iji dezie osisi ahụ, ị ga-ebu ụzọ kpọghee ya wee kpọchie ya dịka onwe gị"
 
@@ -16121,46 +16008,10 @@ msgstr "Iji dezie osisi ahụ, ị ga-ebu ụzọ kpọghee ya wee kpọchie ya 
 msgid "Tree Items"
 msgstr "Ihe Osisi"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Aha Osisi"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Osisi [dezie: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Osisi [ọhụrụ]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Kpọghee"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Kwụsị Mbipụta"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Kpọghee Osisi"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Kwụsị Mbipụta Osisi"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Enweghị ike ilele Osisi E bipụtaghị site na taabụ Eserese"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Ị nweghị ikike ịgbanwe osisi a."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16502,6 +16353,10 @@ msgstr "Taabụ Elu"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Ngụkọta Eserese"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Aha Osisi"
 
 #: user_admin.php user_group_admin.php
 #, php-format

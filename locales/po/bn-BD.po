@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Bengali Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Bengali\n"
@@ -131,7 +131,7 @@ msgstr "অ্যাগ্রিগেটের সাথে সংযুক্�
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "বাতিল"
 
@@ -140,7 +140,7 @@ msgstr "বাতিল"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "পরিষ্কার করুন"
 
@@ -148,8 +148,8 @@ msgstr "পরিষ্কার করুন"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ফিল্টার পরিষ্কার করুন"
 
@@ -188,7 +188,7 @@ msgstr "নিম্নলিখিত অ্যাগ্রিগেট গ্�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "চালিয়ে যান"
@@ -210,8 +210,8 @@ msgstr "অ্যাগ্রিগেটগুলো থেকে নতুন 
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ডিফল্ট"
 
@@ -249,7 +249,7 @@ msgstr "অ্যাগ্রিগেট থেকে বিচ্ছিন্�
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "যান"
 
@@ -275,7 +275,7 @@ msgstr "আইটেমের বিবরণ লুকান"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "নতুন অ্যাগ্রিগেট"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "না"
@@ -407,8 +407,8 @@ msgstr "অনুসন্ধান"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ফিল্টারসমূহ সেট/রিফ্রেশ করুন"
 
@@ -477,7 +477,7 @@ msgstr "গ্রাফ ডিবাগ মোড চালু করুন"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "হ্যাঁ"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "ম্যাপিং আইডি"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "নিচে সরান"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "উপরে সরান"
 
@@ -1596,7 +1594,7 @@ msgstr "কোনো গ্রাফ টেমপ্লেট নির্ধা
 msgid "No Suggested Values Found"
 msgstr "কোনো প্রস্তাবিত মান পাওয়া যায়নি"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ক্রম"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul রিয়েল-টাইম গ্রাফিং"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "অনুমতি প্রত্যাখ্যাত"
 
@@ -4978,7 +4976,7 @@ msgstr "ট্রি নিয়ম আইটেমসমূহ"
 msgid "Tree Rules"
 msgstr "ট্রি রুলসমূহ"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ট্রিসমূহ"
 
@@ -6075,7 +6073,7 @@ msgstr "লিজেন্ডের অবস্থান (--legend-position=&lt
 msgid "Line Width (decimal)"
 msgstr "লাইনের প্রস্থ (দশমিক)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "লককৃত"
 
@@ -11789,7 +11787,7 @@ msgstr "কোনো রিপোর্ট পাওয়া যায়নি"
 msgid "Output Formatting"
 msgstr "আউটপুট ফরম্যাটিং"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "মালিক"
 
@@ -15419,7 +15417,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS নাম"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "মুছে ফেলুন"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "অপূরণীয়: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "সম্পাদনা করার জন্য একটি ট্রি অবশ্যই লক করা থাকতে হবে।"
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "মূল ব্রাঞ্চ যোগ করুন"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ট্রি যোগ করুন"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "ব্রাঞ্চ সাজানো"
 
 #: tree.php
-msgid "Branches"
-msgstr "শাখাসমূহ"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "নিম্নলিখিত ট্রিটি মুছে ফেলতে 'Continue'-তে ক্লিক করুন।"
-msgstr[1] "নিম্নলিখিত ট্রিগুলো মুছে ফেলতে 'Continue'-তে ক্লিক করুন।"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "নিম্নলিখিত ট্রিটি প্রকাশ করতে 'Continue'-তে ক্লিক করুন।"
-msgstr[1] "নিম্নলিখিত ট্রিগুলো প্রকাশ করতে 'Continue'-তে ক্লিক করুন।"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "নিম্নলিখিত ট্রিটি আনলক করতে 'Continue'-তে ক্লিক করুন।"
-msgstr[1] "নিম্নলিখিত ট্রিগুলো আনলক করতে 'Continue'-তে ক্লিক করুন।"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "নিম্নলিখিত ট্রিটির প্রকাশনা বাতিল করতে 'Continue'-তে ক্লিক করুন।"
-msgstr[1] "নিম্নলিখিত ট্রিগুলোর প্রকাশনা বাতিল করতে 'Continue'-তে ক্লিক করুন।"
-
-#: tree.php
 msgid "Cut"
 msgstr "কাটুন"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ট্রি মুছুন"
-msgstr[1] "ট্রিসমূহ মুছুন"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "ট্রি সম্পাদনা করুন"
 
 #: tree.php
-msgid "Edited By"
-msgstr "সম্পাদনাকারী"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "ট্রি সম্পাদনা শেষ করুন"
-
-#: tree.php
 msgid "Inherit"
 msgstr "উত্তরাধিকারসূত্রে প্রাপ্ত (Inherit)"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "সর্বশেষ সম্পাদিত"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "নতুন নোড"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "কোনো ট্রি পাওয়া যায়নি"
-
-#: tree.php
 msgid "Paste"
 msgstr "পেস্ট করুন"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "প্রকাশ করুন"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ট্রি প্রকাশ করুন"
-msgstr[1] "ট্রিসমূহ প্রকাশ করুন"
-
-#: tree.php
-msgid "Published"
-msgstr "প্রকাশিত"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "সাইটের নাম"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ট্রি-সমূহ আরোহী ক্রমে সাজান"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ট্রি-সমূহ অবরোহী ক্রমে সাজান"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "এই ট্রি-টি সর্বশেষ যে তারিখে সম্পাদিত হয়েছিল।"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "এই ট্রি-র অভ্যন্তরীণ ডাটাবেস ID। অটোমেশন বা ডিবাগিং করার সময় উপকারী।"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "সর্বশেষ যে ব্যবহারকারী এই ট্রি-টি পরিবর্তন করেছেন।"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "যে নামে এই ট্রি-টিকে নির্দেশ করা হবে।"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "এই ট্রি-র মূল লেখক।"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "এই ট্রি-তে মোট শাখার সংখ্যা।"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "এই ট্রি-তে মোট সাইট শাখার সংখ্যা।"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "এই ট্রি-তে মোট স্বতন্ত্র ডিভাইসের সংখ্যা।"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "এই ট্রি-তে মোট স্বতন্ত্র গ্রাফের সংখ্যা।"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "এই ট্রি সম্পাদনা করতে, আপনাকে অবশ্যই প্রথমে Edit Tree বোতামে চেপে এটি লক করতে হবে।"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ট্রি-সমূহের ক্রম পরিবর্তন করতে, প্রথমে এই কলাম দিয়ে সাজান, তীর চিহ্নগুলো দেখা গেলে উপরে বা নিচে চাপুন।"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ট্রি-টি সম্পাদনা করতে, আপনাকে অবশ্যই প্রথমে এটি আনলক করতে হবে এবং তারপর নিজের নামে লক করতে হবে"
 
@@ -16164,48 +16045,10 @@ msgstr "ট্রি-টি সম্পাদনা করতে, আপনা�
 msgid "Tree Items"
 msgstr "ট্রি আইটেমসমূহ"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ট্রি-র নাম"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ট্রি-সমূহ [সম্পাদনা: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ট্রি-সমূহ [নতুন]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "আন-লক"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "অপ্রকাশিত করুন"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ট্রি আনলক করুন"
-msgstr[1] "ট্রিসমূহ আনলক করুন"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ট্রি-র প্রকাশনা বাতিল করুন"
-msgstr[1] "ট্রিসমূহের প্রকাশনা বাতিল করুন"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "অপ্রকাশিত ট্রি-সমূহ Graph ট্যাব থেকে দেখা যাবে না"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "এই ট্রি-টি পরিবর্তন করার অনুমতি আপনার নেই।"
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "উপরের ট্যাব"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "মোট গ্রাফ"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "ট্রি-র নাম"
 
 #: user_admin.php user_group_admin.php
 #, php-format

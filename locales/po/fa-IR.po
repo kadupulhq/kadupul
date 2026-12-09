@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Persian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Persian\n"
@@ -131,7 +131,7 @@ msgstr "پیوند با نمودار تجمیعی"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "انصراف"
 
@@ -140,7 +140,7 @@ msgstr "انصراف"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "پاک کردن"
 
@@ -148,8 +148,8 @@ msgstr "پاک کردن"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "پاک کردن فیلترها"
 
@@ -188,7 +188,7 @@ msgstr "برای قرار دادن نمودار(های) تجمیعی زیر در
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ادامه"
@@ -210,8 +210,8 @@ msgstr "ایجاد تجمیع جدید از تجمیع‌ها"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "پیش‌فرض"
 
@@ -249,7 +249,7 @@ msgstr "قطع پیوند با نمودار تجمیعی"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "برو"
 
@@ -275,7 +275,7 @@ msgstr "پنهان کردن جزئیات مورد"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "شناسه"
 
@@ -315,7 +315,7 @@ msgstr "تجمیع جدید"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "خیر"
@@ -407,8 +407,8 @@ msgstr "جستجو"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "تنظیم/تازه‌سازی فیلترها"
 
@@ -477,7 +477,7 @@ msgstr "روشن کردن حالت اشکال‌زدایی نمودار"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "بله"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "شناسه نگاشت"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "انتقال به پایین"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "انتقال به بالا"
 
@@ -1596,7 +1594,7 @@ msgstr "هیچ الگوی نموداری تعریف نشده است."
 msgid "No Suggested Values Found"
 msgstr "هیچ مقدار پیشنهادی یافت نشد"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ترتیب"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "نمودارگیری بلادرنگ Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "عدم دسترسی"
 
@@ -4978,7 +4976,7 @@ msgstr "آیتم‌های قانون درخت"
 msgid "Tree Rules"
 msgstr "قوانین درخت"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "درخت‌ها"
 
@@ -6075,7 +6073,7 @@ msgstr "موقعیت راهنما (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "عرض خط (اعشاری)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "قفل‌شده"
 
@@ -11789,7 +11787,7 @@ msgstr "هیچ گزارشی یافت نشد"
 msgid "Output Formatting"
 msgstr "قالب‌بندی خروجی"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "مالک"
 
@@ -15419,7 +15417,7 @@ msgstr "شناسه DS"
 msgid "DS Name"
 msgstr "نام DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "حذف"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "برآورده‌نشده: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "یک درخت برای ویرایش باید قفل شده باشد."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "افزودن شاخه ریشه"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "افزودن درخت"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "مرتب‌سازی شاخه"
 
 #: tree.php
-msgid "Branches"
-msgstr "شاخه‌ها"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "برای حذف درخت زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای حذف درخت‌های زیر روی «ادامه» کلیک کنید."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "برای انتشار درخت زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای انتشار درخت‌های زیر روی «ادامه» کلیک کنید."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "برای باز کردن قفل درخت زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای باز کردن قفل درخت‌های زیر روی «ادامه» کلیک کنید."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "برای لغو انتشار درخت زیر روی «ادامه» کلیک کنید."
-msgstr[1] "برای لغو انتشار درخت‌های زیر روی «ادامه» کلیک کنید."
-
-#: tree.php
 msgid "Cut"
 msgstr "برش"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "حذف درخت"
-msgstr[1] "حذف درخت‌ها"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "ویرایش درخت"
 
 #: tree.php
-msgid "Edited By"
-msgstr "ویرایش‌شده توسط"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "پایان ویرایش درخت"
-
-#: tree.php
 msgid "Inherit"
 msgstr "ارث‌بری"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "آخرین ویرایش"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "گره جدید"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "هیچ درختی یافت نشد"
-
-#: tree.php
 msgid "Paste"
 msgstr "چسباندن"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "انتشار"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "انتشار درخت"
-msgstr[1] "انتشار درخت‌ها"
-
-#: tree.php
-msgid "Published"
-msgstr "منتشرشده"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "نام سایت"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "مرتب‌سازی صعودی درخت‌ها"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "مرتب‌سازی نزولی درخت‌ها"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "تاریخی که این درخت آخرین بار ویرایش شده است."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "شناسه داخلی پایگاه داده برای این درخت. هنگام انجام خودکارسازی یا اشکال‌زدایی مفید است."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "آخرین کاربری که این درخت را ویرایش کرده است."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "نامی که این درخت با آن شناخته خواهد شد."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "نویسنده اصلی این درخت."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "تعداد کل شاخه‌ها در این درخت."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "تعداد کل شاخه‌های سایت در این درخت."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "تعداد کل دستگاه‌های منفرد در این درخت."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "تعداد کل نمودارهای منفرد در این درخت."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "برای ویرایش این درخت، ابتدا باید با فشردن دکمه ویرایش درخت آن را قفل کنید."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "برای تغییر ترتیب درخت‌ها، ابتدا بر اساس این ستون مرتب کنید و پس از ظاهر شدن فلش‌های بالا یا پایین، آن‌ها را فشار دهید."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "برای ویرایش درخت، ابتدا باید قفل آن را باز کنید و سپس به نام خود قفل نمایید"
 
@@ -16164,48 +16045,10 @@ msgstr "برای ویرایش درخت، ابتدا باید قفل آن را ب
 msgid "Tree Items"
 msgstr "آیتم‌های درخت"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "نام درخت"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "درخت‌ها [ویرایش: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "درخت‌ها [جدید]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "باز کردن قفل"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "لغو انتشار"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "باز کردن قفل درخت"
-msgstr[1] "باز کردن قفل درخت‌ها"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "لغو انتشار درخت"
-msgstr[1] "لغو انتشار درخت‌ها"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "درخت‌های منتشرنشده از زبانه نمودار قابل مشاهده نیستند"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "شما مجوز ویرایش این درخت را ندارید."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "زبانه بالا"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "مجموع نمودارها"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "نام درخت"
 
 #: user_admin.php user_group_admin.php
 #, php-format

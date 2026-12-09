@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Kannada Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Kannada\n"
@@ -131,7 +131,7 @@ msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜಿಸಿ"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ರದ್ದುಮಾಡಿ"
 
@@ -140,7 +140,7 @@ msgstr "ರದ್ದುಮಾಡಿ"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ತೆರವುಗೊಳಿಸಿ"
 
@@ -148,8 +148,8 @@ msgstr "ತೆರವುಗೊಳಿಸಿ"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
@@ -188,7 +188,7 @@ msgstr "ಕೆಳಗಿನ ಸಮುಚ್ಚಯ ಗ್ರಾಫ್(ಗಳನ್
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ಮುಂದುವರಿಸಿ"
@@ -210,8 +210,8 @@ msgstr "ಸಮುಚ್ಚಯಗಳಿಂದ ಹೊಸ ಸಮುಚ್ಚಯವ�
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ಡೀಫಾಲ್ಟ್"
 
@@ -249,7 +249,7 @@ msgstr "ಸಮುಚ್ಚಯದೊಂದಿಗೆ ಸಂಯೋಜನೆ ತೆ�
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ಹೋಗು"
 
@@ -275,7 +275,7 @@ msgstr "ಐಟಂ ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "ಹೊಸ ಸಮುಚ್ಚಯ"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "ಇಲ್ಲ"
@@ -407,8 +407,8 @@ msgstr "ಹುಡುಕಿ"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ/ರಿಫ್ರೆಶ್ ಮಾಡಿ"
 
@@ -477,7 +477,7 @@ msgstr "ಗ್ರಾಫ್ ಡೀಬಗ್ ಮೋಡ್ ಆನ್ ಮಾಡಿ"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ಹೌದು"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "ಮ್ಯಾಪಿಂಗ್ ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "ಕೆಳಗೆ ಸರಿಸಿ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "ಮೇಲೆ ಸರಿಸಿ"
 
@@ -1596,7 +1594,7 @@ msgstr "ಯಾವುದೇ ಗ್ರಾಫ್ ಟೆಂಪ್ಲೇಟ್‌ಗ�
 msgid "No Suggested Values Found"
 msgstr "ಯಾವುದೇ ಸೂಚಿತ ಮೌಲ್ಯಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ಕ್ರಮ"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul ರಿಯಲ್-ಟೈಮ್ ಗ್ರಾಫಿಂಗ್"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ"
 
@@ -4978,7 +4976,7 @@ msgstr "ಟ್ರೀ ನಿಯಮ ಐಟಂಗಳು"
 msgid "Tree Rules"
 msgstr "ಟ್ರೀ ನಿಯಮಗಳು"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ಟ್ರೀಗಳು"
 
@@ -6075,7 +6073,7 @@ msgstr "ಲೆಜೆಂಡ್ ಸ್ಥಾನ (--legend-position=&lt;position&gt
 msgid "Line Width (decimal)"
 msgstr "ರೇಖೆಯ ಅಗಲ (ದಶಮಾಂಶ)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "ಲಾಕ್ ಆಗಿದೆ"
 
@@ -11789,7 +11787,7 @@ msgstr "ಯಾವುದೇ ವರದಿಗಳು ಕಂಡುಬಂದಿಲ್�
 msgid "Output Formatting"
 msgstr "ಔಟ್‌ಪುಟ್ ಸ್ವರೂಪಣೆ"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "ಮಾಲೀಕ"
 
@@ -15419,7 +15417,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "DS ಹೆಸರು"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "ಅಳಿಸಿ"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "ಪೂರೈಸಿಲ್ಲ: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ಟ್ರೀಯನ್ನು ಸಂಪಾದಿಸಲು ಅದನ್ನು ಲಾಕ್ ಮಾಡಬೇಕು."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "ರೂಟ್ ಶಾಖೆ ಸೇರಿಸಿ"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ಟ್ರೀ ಸೇರಿಸಿ"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "ಶಾಖೆ ವಿಂಗಡಣೆ"
 
 #: tree.php
-msgid "Branches"
-msgstr "ಶಾಖೆಗಳು"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "ಕೆಳಗಿನ ಟ್ರೀಯನ್ನು ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-msgstr[1] "ಕೆಳಗಿನ ಟ್ರೀಗಳನ್ನು ಅಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "ಕೆಳಗಿನ ಟ್ರೀಯನ್ನು ಪ್ರಕಟಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-msgstr[1] "ಕೆಳಗಿನ ಟ್ರೀಗಳನ್ನು ಪ್ರಕಟಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "ಕೆಳಗಿನ ಟ್ರೀಯನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-msgstr[1] "ಕೆಳಗಿನ ಟ್ರೀಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "ಕೆಳಗಿನ ಟ್ರೀಯ ಪ್ರಕಟಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-msgstr[1] "ಕೆಳಗಿನ ಟ್ರೀಗಳ ಪ್ರಕಟಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು 'ಮುಂದುವರಿಸಿ' ಕ್ಲಿಕ್ ಮಾಡಿ."
-
-#: tree.php
 msgid "Cut"
 msgstr "ಕತ್ತರಿಸಿ"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ಟ್ರೀಯನ್ನು ಅಳಿಸಿ"
-msgstr[1] "ಟ್ರೀಗಳನ್ನು ಅಳಿಸಿ"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "ಟ್ರೀ ಸಂಪಾದಿಸಿ"
 
 #: tree.php
-msgid "Edited By"
-msgstr "ಸಂಪಾದಿಸಿದವರು"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "ಟ್ರೀ ಸಂಪಾದನೆ ಮುಗಿಸಿ"
-
-#: tree.php
 msgid "Inherit"
 msgstr "ಆನುವಂಶಿಕ"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "ಕೊನೆಯ ಸಂಪಾದನೆ"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "ಹೊಸ ನೋಡ್"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "ಯಾವುದೇ ಟ್ರೀಗಳು ಕಂಡುಬಂದಿಲ್ಲ"
-
-#: tree.php
 msgid "Paste"
 msgstr "ಅಂಟಿಸಿ"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "ಪ್ರಕಟಿಸಿ"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ಟ್ರೀಯನ್ನು ಪ್ರಕಟಿಸಿ"
-msgstr[1] "ಟ್ರೀಗಳನ್ನು ಪ್ರಕಟಿಸಿ"
-
-#: tree.php
-msgid "Published"
-msgstr "ಪ್ರಕಟಿಸಲಾಗಿದೆ"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "ಸೈಟ್ ಹೆಸರು"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ಟ್ರೀಗಳನ್ನು ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ವಿಂಗಡಿಸಿ"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ಟ್ರೀಗಳನ್ನು ಅವರೋಹಣ ಕ್ರಮದಲ್ಲಿ ವಿಂಗಡಿಸಿ"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "ಈ ಟ್ರೀಯನ್ನು ಕೊನೆಯ ಬಾರಿ ಸಂಪಾದಿಸಿದ ದಿನಾಂಕ."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ಈ ಟ್ರೀಗಾಗಿ ಆಂತರಿಕ ಡೇಟಾಬೇಸ್ ID.  ಸ್ವಯಂಚಾಲನ ಅಥವಾ ಡೀಬಗ್ಗಿಂಗ್ ನಿರ್ವಹಿಸುವಾಗ ಉಪಯುಕ್ತ."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ಈ ಟ್ರೀಯನ್ನು ಕೊನೆಯ ಬಾರಿ ಮಾರ್ಪಡಿಸಿದ ಬಳಕೆದಾರ."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "ಈ ಟ್ರೀಯನ್ನು ಉಲ್ಲೇಖಿಸಲಾಗುವ ಹೆಸರು."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "ಈ ಟ್ರೀಯ ಮೂಲ ಲೇಖಕ."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "ಈ ಟ್ರೀಯಲ್ಲಿರುವ ಶಾಖೆಗಳ ಒಟ್ಟು ಸಂಖ್ಯೆ."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "ಈ ಟ್ರೀಯಲ್ಲಿರುವ ಸೈಟ್ ಶಾಖೆಗಳ ಒಟ್ಟು ಸಂಖ್ಯೆ."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "ಈ ಟ್ರೀಯಲ್ಲಿರುವ ವೈಯಕ್ತಿಕ ಸಾಧನಗಳ ಒಟ್ಟು ಸಂಖ್ಯೆ."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "ಈ ಟ್ರೀಯಲ್ಲಿರುವ ವೈಯಕ್ತಿಕ ಗ್ರಾಫ್‌ಗಳ ಒಟ್ಟು ಸಂಖ್ಯೆ."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "ಈ ಟ್ರೀಯನ್ನು ಸಂಪಾದಿಸಲು, ನೀವು ಮೊದಲು 'ಟ್ರೀ ಸಂಪಾದಿಸಿ' ಬಟನ್ ಒತ್ತುವ ಮೂಲಕ ಅದನ್ನು ಲಾಕ್ ಮಾಡಬೇಕು."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ಟ್ರೀಗಳ ಕ್ರಮವನ್ನು ಬದಲಾಯಿಸಲು, ಮೊದಲು ಈ ಕಾಲಮ್‌ನ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ, ಮೇಲೆ ಅಥವಾ ಕೆಳಗಿನ ಬಾಣಗಳು ಕಾಣಿಸಿಕೊಂಡ ನಂತರ ಅವುಗಳನ್ನು ಒಮ್ಮೆ ಒತ್ತಿ."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ಟ್ರೀಯನ್ನು ಸಂಪಾದಿಸಲು, ನೀವು ಮೊದಲು ಅದನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ ನಂತರ ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಲಾಕ್ ಮಾಡಬೇಕು"
 
@@ -16164,48 +16045,10 @@ msgstr "ಟ್ರೀಯನ್ನು ಸಂಪಾದಿಸಲು, ನೀವು �
 msgid "Tree Items"
 msgstr "ಟ್ರೀ ಐಟಂಗಳು"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ಟ್ರೀ ಹೆಸರು"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ಟ್ರೀಗಳು [ಸಂಪಾದಿಸಿ: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ಟ್ರೀಗಳು [ಹೊಸ]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ಅನ್‌ಲಾಕ್ ಮಾಡಿ"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "ಪ್ರಕಟಣೆ ರದ್ದುಗೊಳಿಸಿ"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ಟ್ರೀಯನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ"
-msgstr[1] "ಟ್ರೀಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ಟ್ರೀಯ ಪ್ರಕಟಣೆ ರದ್ದುಗೊಳಿಸಿ"
-msgstr[1] "ಟ್ರೀಗಳ ಪ್ರಕಟಣೆ ರದ್ದುಗೊಳಿಸಿ"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "ಪ್ರಕಟಿಸದ ಟ್ರೀಗಳನ್ನು ಗ್ರಾಫ್ ಟ್ಯಾಬ್‌ನಿಂದ ವೀಕ್ಷಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ಈ ಟ್ರೀಯನ್ನು ಮಾರ್ಪಡಿಸಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "ಮೇಲಿನ ಟ್ಯಾಬ್"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "ಒಟ್ಟು ಗ್ರಾಫ್‌ಗಳು"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "ಟ್ರೀ ಹೆಸರು"
 
 #: user_admin.php user_group_admin.php
 #, php-format

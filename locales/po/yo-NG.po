@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Yoruba Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Yoruba\n"
@@ -131,7 +131,7 @@ msgstr "So pọ̀ mọ́ Àkójọpọ̀"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Fagilé"
 
@@ -140,7 +140,7 @@ msgstr "Fagilé"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nu kúrò"
 
@@ -148,8 +148,8 @@ msgstr "Nu kúrò"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Nu Àwọn Àlẹ̀mọ́ Kúrò"
 
@@ -188,7 +188,7 @@ msgstr "Tẹ 'Tẹ̀síwájú' láti fi (Àwọn) Àwòrán ìtọ́ka Àkójọ
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tẹ̀síwájú"
@@ -210,8 +210,8 @@ msgstr "Dá Àkójọpọ̀ Tuntun sílẹ̀ láti Àwọn Àkójọpọ̀"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ìpilẹ̀ṣẹ̀"
 
@@ -249,7 +249,7 @@ msgstr "Yọ ìsopọ̀ kúrò pẹ̀lú Àkójọpọ̀"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Lọ"
 
@@ -275,7 +275,7 @@ msgstr "Fi Àlàyé Ohun Èlò Pamọ́"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "Àkójọpọ̀ Tuntun"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Rárá"
@@ -407,8 +407,8 @@ msgstr "Wá"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ṣètò/Tún Àwọn Àlẹ̀mọ́ Sọ Dọ̀tun"
 
@@ -477,7 +477,7 @@ msgstr "Tan Ipò Debug Gíráfù"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Bẹ́ẹ̀ ni"
 
@@ -1557,12 +1557,10 @@ msgid "Mapping ID"
 msgstr "ID Ìbámu"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Gbe Sísàlẹ̀"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Gbe Sókè"
 
@@ -1588,7 +1586,7 @@ msgstr "Kò Sí Àwọn Àdàkọ Àtẹ àwòrán Tí A Túmọ̀."
 msgid "No Suggested Values Found"
 msgstr "Kò Rí Àwọn Ìníyelórí Àbá Kankan"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Ètò ìtẹ̀léra"
 
@@ -2217,7 +2215,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Yíyà Àtẹ àwòrán Àkókò Gidi Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "A Kọ Àṣẹ"
 
@@ -4957,7 +4955,7 @@ msgstr "Àwọn Ohun Òfin Igi"
 msgid "Tree Rules"
 msgstr "Àwọn Òfin Igi"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Àwọn Igi"
 
@@ -6054,7 +6052,7 @@ msgstr "Ipò Àlàyé (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Ìbú Ìlà (dẹ́símà)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Ti Tì Pa"
 
@@ -11768,7 +11766,7 @@ msgstr "Kò Rí Àwọn Ìjábọ̀ Kankan"
 msgid "Output Formatting"
 msgstr "Ṣíṣètò Àbájáde"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Olùní"
 
@@ -15386,7 +15384,7 @@ msgstr "ID DS"
 msgid "DS Name"
 msgstr "Orúkọ DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Pa rẹ́"
@@ -15926,16 +15924,8 @@ msgid "Unmet: %d"
 msgstr "Tí Kò Pé: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Igi kan gbọ́dọ̀ wà ní títìpa kí a tó lè ṣàtúnṣe rẹ̀."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Fi Ẹ̀ka Gbòǹgbò kún"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Fi Igi kún"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15958,37 +15948,8 @@ msgid "Branch Sorting"
 msgstr "Ìtò Ẹ̀ka"
 
 #: tree.php
-msgid "Branches"
-msgstr "Àwọn Ẹ̀ka"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti pa Igi tó tẹ̀lé e rẹ́."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti tẹ Igi tó tẹ̀lé e jáde."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti tú Igi tó tẹ̀lé e sílẹ̀."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Tẹ 'Tẹ̀síwájú' láti dá títẹ Igi tó tẹ̀lé e jáde dúró."
-
-#: tree.php
 msgid "Cut"
 msgstr "Gé"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Pa Igi Rẹ́"
 
 #: tree.php
 msgid "Edit"
@@ -15999,20 +15960,8 @@ msgid "Edit Tree"
 msgstr "Ṣàtúnṣe Igi"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Ẹni Tó Ṣàtúnṣe"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Parí Ṣíṣàtúnṣe Igi"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Jogún"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Ṣíṣàtúnṣe Ìkẹyìn"
 
 #: tree.php
 msgid "Manual"
@@ -16027,26 +15976,8 @@ msgid "New Node"
 msgstr "Nóòdù Tuntun"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Kò Rí Àwọn Igi Kankan"
-
-#: tree.php
 msgid "Paste"
 msgstr "Lẹ̀ mọ́"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Tẹ̀ jáde"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Tẹ Igi Jáde"
-
-#: tree.php
-msgid "Published"
-msgstr "Ti Tẹ̀ Jáde"
 
 #: tree.php
 msgid "Rename"
@@ -16057,48 +15988,8 @@ msgid "Site Name"
 msgstr "Orúkọ Ibùdó"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Tò Àwọn Igi Lókè-lókè"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Tò Àwọn Igi Lódì-lódì"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Ọjọ́ tí a ṣàtúnṣe Igi yìí kẹ́yìn."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID dátàbéèsì inú fún Igi yìí. Ó wúlò nígbà tí a bá ń ṣe àdáṣe tàbí ìṣàtúnṣe debug."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Olùlò tó kẹ́yìn tí ó ṣàtúnṣe Igi yìí."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Orúkọ tí a ó máa pè Igi yìí."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Olùkọ àkọ́kọ́ ti Igi yìí."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Àpapọ̀ nọ́ńbà Àwọn Ẹ̀ka nínú Igi yìí."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Àpapọ̀ nọ́ńbà Àwọn Ẹ̀ka Ibùdó nínú Igi yìí."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Àpapọ̀ nọ́ńbà Àwọn Ẹ̀rọ kọ̀ọ̀kan nínú Igi yìí."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Àpapọ̀ nọ́ńbà Àwọn Gíráfù kọ̀ọ̀kan nínú Igi yìí."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16110,10 +16001,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Láti Ṣàtúnṣe igi yìí, o gbọ́dọ̀ kọ́kọ́ tì í pa nípa títẹ bọ́tìnì Ṣàtúnṣe Igi."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Láti yí ìtòlẹ́sẹẹsẹ àwọn igi padà, kọ́kọ́ tò ó nípa ọ̀wọ̀n yìí, tẹ àwọn ọfà òkè tàbí ìsàlẹ̀ nígbà tí wọ́n bá hàn."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Láti ṣàtúnṣe igi náà, o gbọ́dọ̀ kọ́kọ́ ṣí i lẹ́yìn náà tì í pa gẹ́gẹ́ bí ìwọ fúnra rẹ"
 
@@ -16121,46 +16008,10 @@ msgstr "Láti ṣàtúnṣe igi náà, o gbọ́dọ̀ kọ́kọ́ ṣí i lẹ
 msgid "Tree Items"
 msgstr "Àwọn Ohun Igi"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Orúkọ Igi"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Àwọn Igi [ṣàtúnṣe: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Àwọn Igi [tuntun]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Ṣí Kọ́kọ́rọ́"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Dá Ìtẹ̀jáde Dúró"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Tú Igi Sílẹ̀"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Dá Títẹ Igi Jáde Dúró"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Àwọn Igi tí a kò tẹ̀ jáde kò ṣeé wò láti inú taabu Gíráfù"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "O kò ní ìyọ̀ǹda láti ṣàtúnṣe igi yìí."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16502,6 +16353,10 @@ msgstr "Taabu Òkè"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Àpapọ̀ Àwọn Gíráfù"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Orúkọ Igi"
 
 #: user_admin.php user_group_admin.php
 #, php-format

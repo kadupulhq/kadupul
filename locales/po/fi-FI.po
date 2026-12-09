@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Finnish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Finnish\n"
@@ -131,7 +131,7 @@ msgstr "Liitä koontiin"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -140,7 +140,7 @@ msgstr "Peruuta"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
@@ -148,8 +148,8 @@ msgstr "Tyhjennä"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -188,7 +188,7 @@ msgstr "Aseta seuraavat koontikaaviot puun haaran alle valitsemalla 'Jatka'."
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Jatka"
@@ -210,8 +210,8 @@ msgstr "Luo uusi koonti koonneista"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Oletus"
 
@@ -249,7 +249,7 @@ msgstr "Irrota koonnista"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Siirry"
 
@@ -275,7 +275,7 @@ msgstr "Piilota kohteen tiedot"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -315,7 +315,7 @@ msgstr "Uusi koonti"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ei"
@@ -407,8 +407,8 @@ msgstr "Haku"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Aseta/päivitä suodattimet"
 
@@ -477,7 +477,7 @@ msgstr "Ota kaavion virheenkorjaustila käyttöön"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "Kartoituksen tunnus"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Siirrä alas"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Siirrä ylös"
 
@@ -1596,7 +1594,7 @@ msgstr "Kaaviomalleja ei ole määritetty."
 msgid "No Suggested Values Found"
 msgstr "Ehdotettuja arvoja ei löytynyt"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Järjestys"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupulin reaaliaikainen kaaviointi"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Käyttö estetty"
 
@@ -4978,7 +4976,7 @@ msgstr "Puusäännön kohteet"
 msgid "Tree Rules"
 msgstr "Puusäännöt"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Puut"
 
@@ -6075,7 +6073,7 @@ msgstr "Selitteen sijainti (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Viivan leveys (desimaali)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Lukittu"
 
@@ -11789,7 +11787,7 @@ msgstr "Raportteja ei löytynyt"
 msgid "Output Formatting"
 msgstr "Tulosteen muotoilu"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Omistaja"
 
@@ -15419,7 +15417,7 @@ msgstr "DS:n tunnus"
 msgid "DS Name"
 msgstr "DS:n nimi"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Poista"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "Täyttymättä: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Puu on lukittava, jotta sitä voi muokata."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Lisää juurihaara"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Lisää puu"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "Haarojen lajittelu"
 
 #: tree.php
-msgid "Branches"
-msgstr "Haarat"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Napsauta 'Jatka' poistaaksesi seuraavan puun."
-msgstr[1] "Napsauta 'Jatka' poistaaksesi seuraavat puut."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Napsauta 'Jatka' julkaistaksesi seuraavan puun."
-msgstr[1] "Napsauta 'Jatka' julkaistaksesi seuraavat puut."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Napsauta 'Jatka' avataksesi seuraavan puun lukituksen."
-msgstr[1] "Napsauta 'Jatka' avataksesi seuraavien puiden lukituksen."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Napsauta 'Jatka' perutaksesi seuraavan puun julkaisun."
-msgstr[1] "Napsauta 'Jatka' perutaksesi seuraavien puiden julkaisun."
-
-#: tree.php
 msgid "Cut"
 msgstr "Leikkaa"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Poista puu"
-msgstr[1] "Poista puut"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "Muokkaa puuta"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Muokannut"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Lopeta puun muokkaus"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Peritty"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Viimeksi muokattu"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "Uusi solmu"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Puita ei löytynyt"
-
-#: tree.php
 msgid "Paste"
 msgstr "Liitä"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Julkaise"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Julkaise puu"
-msgstr[1] "Julkaise puut"
-
-#: tree.php
-msgid "Published"
-msgstr "Julkaistu"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "Toimipaikan nimi"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Lajittele puut nousevasti"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Lajittele puut laskevasti"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Päivämäärä, jona tätä puuta muokattiin viimeksi."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Tämän puun sisäinen tietokantatunnus.  Hyödyllinen automaatiossa tai virheenkorjauksessa."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Viimeisin käyttäjä, joka on muokannut tätä puuta."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Nimi, jolla tähän puuhun viitataan."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Tämän puun alkuperäinen tekijä."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Tämän puun haarojen kokonaismäärä."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Tämän puun toimipaikkahaarojen kokonaismäärä."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Tämän puun yksittäisten laitteiden kokonaismäärä."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Tämän puun yksittäisten kaavioiden kokonaismäärä."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Muokataksesi tätä puuta sinun on ensin lukittava se painamalla Muokkaa puuta -painiketta."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Muuttaaksesi puiden järjestystä lajittele ensin tämän sarakkeen mukaan ja paina ylös- tai alanuolia niiden ilmestyttyä."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Muokataksesi puuta sinun on ensin avattava sen lukitus ja lukittava se sitten itsellesi"
 
@@ -16164,48 +16045,10 @@ msgstr "Muokataksesi puuta sinun on ensin avattava sen lukitus ja lukittava se s
 msgid "Tree Items"
 msgstr "Puun kohteet"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Puun nimi"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Puut [muokkaa: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Puut [uusi]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Avaa lukitus"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Peru julkaisu"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Avaa puun lukitus"
-msgstr[1] "Avaa puiden lukitus"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Peru puun julkaisu"
-msgstr[1] "Peru puiden julkaisu"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Julkaisemattomia puita ei voi tarkastella Kaavio-välilehdeltä"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Sinulla ei ole oikeutta muokata tätä puuta."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "Ylävälilehti"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Kaaviot yhteensä"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Puun nimi"
 
 #: user_admin.php user_group_admin.php
 #, php-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Arabic (Egypt) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Arabic (Egypt)\n"
@@ -131,7 +131,7 @@ msgstr "ربط بالتجميع"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -140,7 +140,7 @@ msgstr "إلغاء"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
@@ -148,8 +148,8 @@ msgstr "مسح"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح الفلاتر"
 
@@ -188,7 +188,7 @@ msgstr "انقر على \"متابعة\" لوضع الرسم/الرسوم الب
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "متابعة"
@@ -210,8 +210,8 @@ msgstr "إنشاء تجميع جديد من التجميعات"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "الافتراضي"
 
@@ -249,7 +249,7 @@ msgstr "فك الارتباط بالتجميع"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "تنفيذ"
 
@@ -275,7 +275,7 @@ msgstr "إخفاء تفاصيل العنصر"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "المعرف"
 
@@ -315,7 +315,7 @@ msgstr "تجميع جديد"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "لا"
@@ -407,8 +407,8 @@ msgstr "بحث"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "تعيين/تحديث الفلاتر"
 
@@ -477,7 +477,7 @@ msgstr "تشغيل وضع تصحيح الرسم البياني"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "نعم"
 
@@ -1597,12 +1597,10 @@ msgid "Mapping ID"
 msgstr "معرف التعيين"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "تحريك للأسفل"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "تحريك للأعلى"
 
@@ -1628,7 +1626,7 @@ msgstr "لم يتم تعريف أي قوالب رسم بياني."
 msgid "No Suggested Values Found"
 msgstr "لم يتم العثور على قيم مقترحة"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "الترتيب"
 
@@ -2322,7 +2320,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "الرسم البياني الفوري ل Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "تم رفض الإذن"
 
@@ -5062,7 +5060,7 @@ msgstr "عناصر قاعدة الشجرة"
 msgid "Tree Rules"
 msgstr "قواعد الشجرة"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "الأشجار"
 
@@ -6159,7 +6157,7 @@ msgstr "موضع وسيلة الإيضاح (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "عرض الخط (عشري)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "مقفل"
 
@@ -11873,7 +11871,7 @@ msgstr "لم يتم العثور على تقارير"
 msgid "Output Formatting"
 msgstr "تنسيق الإخراج"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "المالك"
 
@@ -15551,7 +15549,7 @@ msgstr "معرف DS"
 msgid "DS Name"
 msgstr "اسم DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "حذف"
@@ -16111,16 +16109,8 @@ msgid "Unmet: %d"
 msgstr "غير مستوفاة: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "يجب قفل الشجرة لكي يتم تعديلها."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "إضافة فرع جذري"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "إضافة شجرة"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16143,62 +16133,8 @@ msgid "Branch Sorting"
 msgstr "فرز الفرع"
 
 #: tree.php
-msgid "Branches"
-msgstr "فروع"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "انقر على 'متابعة' لحذف الأشجار التالية."
-msgstr[1] "انقر على 'متابعة' لحذف الشجرة التالية."
-msgstr[2] "انقر على 'متابعة' لحذف الشجرتين التاليتين."
-msgstr[3] "انقر على 'متابعة' لحذف الأشجار التالية."
-msgstr[4] "انقر على 'متابعة' لحذف الأشجار التالية."
-msgstr[5] "انقر على 'متابعة' لحذف الأشجار التالية."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "انقر على 'متابعة' لنشر الأشجار التالية."
-msgstr[1] "انقر على 'متابعة' لنشر الشجرة التالية."
-msgstr[2] "انقر على 'متابعة' لنشر الشجرتين التاليتين."
-msgstr[3] "انقر على 'متابعة' لنشر الأشجار التالية."
-msgstr[4] "انقر على 'متابعة' لنشر الأشجار التالية."
-msgstr[5] "انقر على 'متابعة' لنشر الأشجار التالية."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "انقر على 'متابعة' لإلغاء قفل الأشجار التالية."
-msgstr[1] "انقر على 'متابعة' لإلغاء قفل الشجرة التالية."
-msgstr[2] "انقر على 'متابعة' لإلغاء قفل الشجرتين التاليتين."
-msgstr[3] "انقر على 'متابعة' لإلغاء قفل الأشجار التالية."
-msgstr[4] "انقر على 'متابعة' لإلغاء قفل الأشجار التالية."
-msgstr[5] "انقر على 'متابعة' لإلغاء قفل الأشجار التالية."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "انقر على 'متابعة' لإلغاء نشر الأشجار التالية."
-msgstr[1] "انقر على 'متابعة' لإلغاء نشر الشجرة التالية."
-msgstr[2] "انقر على 'متابعة' لإلغاء نشر الشجرتين التاليتين."
-msgstr[3] "انقر على 'متابعة' لإلغاء نشر الأشجار التالية."
-msgstr[4] "انقر على 'متابعة' لإلغاء نشر الأشجار التالية."
-msgstr[5] "انقر على 'متابعة' لإلغاء نشر الأشجار التالية."
-
-#: tree.php
 msgid "Cut"
 msgstr "قص"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "حذف الأشجار"
-msgstr[1] "حذف الشجرة"
-msgstr[2] "حذف الشجرتين"
-msgstr[3] "حذف الأشجار"
-msgstr[4] "حذف الأشجار"
-msgstr[5] "حذف الأشجار"
 
 #: tree.php
 msgid "Edit"
@@ -16209,20 +16145,8 @@ msgid "Edit Tree"
 msgstr "تعديل الشجرة"
 
 #: tree.php
-msgid "Edited By"
-msgstr "تم التعديل بواسطة"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "إنهاء تعديل الشجرة"
-
-#: tree.php
 msgid "Inherit"
 msgstr "وراثة"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "آخر تعديل"
 
 #: tree.php
 msgid "Manual"
@@ -16237,31 +16161,8 @@ msgid "New Node"
 msgstr "عقدة جديدة"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "لا توجد أشجار"
-
-#: tree.php
 msgid "Paste"
 msgstr "لصق"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "نشر"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "نشر الأشجار"
-msgstr[1] "نشر الشجرة"
-msgstr[2] "نشر الشجرتين"
-msgstr[3] "نشر الأشجار"
-msgstr[4] "نشر الأشجار"
-msgstr[5] "نشر الأشجار"
-
-#: tree.php
-msgid "Published"
-msgstr "منشور"
 
 #: tree.php
 msgid "Rename"
@@ -16272,48 +16173,8 @@ msgid "Site Name"
 msgstr "اسم الموقع"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "فرز الأشجار تصاعدياً"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "فرز الأشجار تنازلياً"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "تاريخ آخر تعديل لهذه الشجرة."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "معرف قاعدة البيانات الداخلي لهذه الشجرة. مفيد عند تنفيذ التشغيل الآلي أو التصحيح."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "آخر مستخدم قام بتعديل هذه الشجرة."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "الاسم الذي ستتم الإشارة به إلى هذه الشجرة."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "المؤلف الأصلي لهذه الشجرة."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "العدد الإجمالي للفروع في هذه الشجرة."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "إجمالي عدد فروع المواقع في هذه الشجرة."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "إجمالي عدد الأجهزة الفردية في هذه الشجرة."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "إجمالي عدد الرسوم البيانية الفردية في هذه الشجرة."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16325,10 +16186,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "لتعديل هذه الشجرة، يجب أولًا قفلها بالضغط على زر تعديل الشجرة."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "لتغيير ترتيب الأشجار، قم أولاً بالفرز حسب هذا العمود، ثم اضغط على السهمين لأعلى أو لأسفل بمجرد ظهورهما."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "لتعديل الشجرة، يجب عليك أولًا إلغاء قفلها ثم قفلها باسمك"
 
@@ -16336,56 +16193,10 @@ msgstr "لتعديل الشجرة، يجب عليك أولًا إلغاء قفل
 msgid "Tree Items"
 msgstr "عناصر الشجرة"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "اسم الشجرة"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "الأشجار [تعديل: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "الأشجار [جديد]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "إلغاء القفل"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "إلغاء النشر"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "إلغاء قفل الأشجار"
-msgstr[1] "إلغاء قفل الشجرة"
-msgstr[2] "إلغاء قفل الشجرتين"
-msgstr[3] "إلغاء قفل الأشجار"
-msgstr[4] "إلغاء قفل الأشجار"
-msgstr[5] "إلغاء قفل الأشجار"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "إلغاء نشر الأشجار"
-msgstr[1] "إلغاء نشر الشجرة"
-msgstr[2] "إلغاء نشر الشجرتين"
-msgstr[3] "إلغاء نشر الأشجار"
-msgstr[4] "إلغاء نشر الأشجار"
-msgstr[5] "إلغاء نشر الأشجار"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "لا يمكن عرض الأشجار غير المنشورة من تبويب الرسوم البيانية"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ليست لديك صلاحية تعديل هذه الشجرة."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16727,6 +16538,10 @@ msgstr "تبويب علوي"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "إجمالي الرسوم البيانية"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "اسم الشجرة"
 
 #: user_admin.php user_group_admin.php
 #, php-format

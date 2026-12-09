@@ -2342,7 +2342,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'c63ceac891dbaf2316b35ddc91721c64df0a2775b5a518bf3572d1c3c5c4ce3e',
+    'config/packages/framework.yaml' => '74cf1e8434cccae7df62084755767fea470c1680a94420c37f61d5f7bd1cc450',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -2446,6 +2446,13 @@ function native_session_firewall_reviewed(string $root): bool
     }
     return true;
 }
+
+// The tree settings editor, lock, order and bulk actions check the Trees realm and each
+// tree's permissions themselves; these keys precede the list page's prefix.
+const TREE_ACCESS_SOURCES = [
+    'src/Graphing/Infrastructure/Persistence/DbalTreeAccess.php' => '8049558c1e98c23c919fbf1d28ab8d1f399e65a49174774ecadde5aaa1f72664',
+    'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php' => '8c972a76fe79dedc7a0bade73ffbf6b7db4e0145c2770ab7ac3f47aa6816daed',
+];
 
 // Reviewed list admission includes the route-to-screen-to-realm mapping.
 const ADMINISTRATION_LIST_ACCESS_SOURCES = [
@@ -2868,6 +2875,34 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\AdministrationListAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalAdministrationListAccess',
         'sources' => ADMINISTRATION_LIST_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/new' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/{id}' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/actions' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
+    ],
+    '/graphing/trees/sort' => [
+        'label' => 'tree',
+        'realm' => 4,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\TreeAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Persistence\\DbalTreeAccess',
+        'sources' => TREE_ACCESS_SOURCES,
     ],
     '/graphing/trees' => [
         'label' => 'administration list',

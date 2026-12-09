@@ -2935,6 +2935,22 @@ MariaDB).
 Rollback: reverting the change restores the legacy list and bulk form. The
 actions store nothing new, so no data needs restoring.
 
+### Tree settings, lock, order and bulk actions
+
+The tree settings (name, sorting type, Publish) use `/graphing/trees/new` and
+`/graphing/trees/{id}/edit`; the editing lock, the list's Up and Down buttons,
+Sort Trees Ascending and Descending, and the Delete, Publish, Un-publish and
+Un-lock actions use POST routes under `/graphing/trees`. Every route requires
+console access, the Trees realm (4) and the account's tree permissions, as
+`is_tree_allowed()` computes them, before reading the tree. Writes recheck them
+inside an audited primary-collector transaction, lock the tree rows and refuse
+a changed tree with 409. A changed sorting type re-sorts inheriting branches
+through `bin/legacy-tree-save.php`. `tree.php` forwards its list to
+`/graphing/trees`, answers 409 to the moved actions and keeps the item editor,
+whose requests now check tree permissions too. See
+[the batch record](migrations/trees-batch.md) for the differences from legacy
+and the verification.
+
 ### Automation template administration
 
 Device Rules (`automation_templates.php`) use Symfony routes, Forms and Twig

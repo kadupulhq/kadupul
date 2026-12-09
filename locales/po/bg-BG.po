@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2024-04-20 18:23-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -129,7 +129,7 @@ msgstr "Свържете се със съвкупността"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -138,7 +138,7 @@ msgstr "Отказ"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Изчисти"
 
@@ -146,8 +146,8 @@ msgstr "Изчисти"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Изчистване на филтрите"
 
@@ -186,7 +186,7 @@ msgstr "Кликнете върху „Напред“, за да постави
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Продължи"
@@ -208,8 +208,8 @@ msgstr "Създайте нов агрегат от агрегати"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "По подразбиране"
 
@@ -247,7 +247,7 @@ msgstr "Отделяне с агрегат"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Търси"
 
@@ -273,7 +273,7 @@ msgstr "Скриване на детайлите на елемента"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -313,7 +313,7 @@ msgstr "Нов сбор"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Не"
@@ -405,8 +405,8 @@ msgstr "Търсене"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Задаване / опресняване на филтрите"
 
@@ -475,7 +475,7 @@ msgstr "Включете режима за отстраняване на гре�
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Да"
 
@@ -1563,12 +1563,10 @@ msgid "Mapping ID"
 msgstr "Картографски идентификатор"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Преместване надолу"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Преместване Нагоре"
 
@@ -1594,7 +1592,7 @@ msgstr "Не са определени шаблони на графиките."
 msgid "No Suggested Values Found"
 msgstr "Не са намерени предложени стойности"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Поръчка"
 
@@ -2236,7 +2234,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Графики в реално време в Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Отказано разрешение"
 
@@ -4976,7 +4974,7 @@ msgstr "Елементи от дърво правило"
 msgid "Tree Rules"
 msgstr "Правила на дървото"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Дървета"
 
@@ -6073,7 +6071,7 @@ msgstr "Позиция на легендата (--legend-position=&lt;position&g
 msgid "Line Width (decimal)"
 msgstr "Ширина на реда (десетичен)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Заключено"
 
@@ -11787,7 +11785,7 @@ msgstr "Няма намерени отчети"
 msgid "Output Formatting"
 msgstr "Форматиране на изхода"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Собственик"
 
@@ -15417,7 +15415,7 @@ msgstr "DS ID"
 msgid "DS Name"
 msgstr "Име на DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Изтрий"
@@ -15961,16 +15959,8 @@ msgid "Unmet: %d"
 msgstr "Неудовлетворени: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Дървото трябва да бъде заключено, за да се редактира."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Добавяне на кореновия клон"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Добавяне на дърво"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15993,42 +15983,8 @@ msgid "Branch Sorting"
 msgstr "Сортиране на клонове"
 
 #: tree.php
-msgid "Branches"
-msgstr "Филиали"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Кликнете върху „Напред“, за да изтриете следното Дърво."
-msgstr[1] "Кликнете върху „Напред“, за да изтриете следващите дървета."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Кликнете върху „Напред“, за да публикувате следното Дърво."
-msgstr[1] "Кликнете върху „Напред“, за да публикувате следните дървета."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Кликнете върху „Продължи“, за да отключите следното дърво."
-msgstr[1] "Кликнете върху „Продължи“, за да отключите следните дървета."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Кликнете върху „Продължи“, за да премахнете публикуването на следното дърво."
-msgstr[1] "Кликнете върху „Продължи“, за да премахнете публикуването на следните дървета."
-
-#: tree.php
 msgid "Cut"
 msgstr "Изрежи"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Изтриване на дървото"
-msgstr[1] "Изтриване на дърветата"
 
 #: tree.php
 msgid "Edit"
@@ -16039,20 +15995,8 @@ msgid "Edit Tree"
 msgstr "Редактиране на дърво"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Редактиран от"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Завършете редактирането на дървото"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Наследи"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Последно редактирано"
 
 #: tree.php
 msgid "Manual"
@@ -16067,27 +16011,8 @@ msgid "New Node"
 msgstr "Нов възел"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Не са намерени дървета"
-
-#: tree.php
 msgid "Paste"
 msgstr "Постави"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Публикувай"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Публикуване на дърво"
-msgstr[1] "Публикуване на дървета"
-
-#: tree.php
-msgid "Published"
-msgstr "Публикувана"
 
 #: tree.php
 msgid "Rename"
@@ -16098,48 +16023,8 @@ msgid "Site Name"
 msgstr "Име на сайта"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Сортиране на дървета във възходящ ред"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Сортиране на дървета по низходящ ред"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Датата, на която това дърво е последно редактирано."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ID на вътрешната база данни за това дърво. Полезно при извършване на автоматизация или отстраняване на грешки."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Последният потребител, който е променил това дърво."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Името, с което ще бъде наричано това Дърво."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Първоначалният автор на това Дърво."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Общият брой на клоновете в това дърво."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Общият брой на клоновете на сайта в това дърво."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Общият брой на отделните устройства в това дърво."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Общият брой на отделните графики в това дърво."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16151,10 +16036,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "За да редактирате това дърво, първо трябва да го заключите, като натиснете бутона Редактиране на дърво."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "За да промените реда на дърветата, първо сортирайте по тази колона, натиснете стрелките нагоре или надолу, след като се появят."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "За да редактирате дървото, първо трябва да го отключите и след това да го заключите като себе си"
 
@@ -16162,48 +16043,10 @@ msgstr "За да редактирате дървото, първо трябва
 msgid "Tree Items"
 msgstr "Елементи от дърво"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Име на дървото"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Дървета [редактиране: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Дървета [нови]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Отключване"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Отмяна на публикуването"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Отключване на дърво"
-msgstr[1] "Отключване на дървета"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Непубликувайте Дървото"
-msgstr[1] "Не публикувайте Дървета"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Непубликуваните дървета не могат да се видят от раздела Графика"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Нямате разрешение да променяте това дърво."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16545,6 +16388,10 @@ msgstr "Горен раздел"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Общо графики"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Име на дървото"
 
 #: user_admin.php user_group_admin.php
 #, php-format

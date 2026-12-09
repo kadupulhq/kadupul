@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -131,7 +131,7 @@ msgstr "เชื่อมโยงกับ Aggregate"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -140,7 +140,7 @@ msgstr "ยกเลิก"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ล้าง"
 
@@ -148,8 +148,8 @@ msgstr "ล้าง"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ล้างตัวกรอง"
 
@@ -188,7 +188,7 @@ msgstr "คลิก 'ดำเนินการต่อ' เพื่อว�
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
@@ -210,8 +210,8 @@ msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ค่าเริ่มต้น"
 
@@ -249,7 +249,7 @@ msgstr "ยกเลิกการเชื่อมโยงกับ Aggregat
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ไป"
 
@@ -275,7 +275,7 @@ msgstr "ซ่อนรายละเอียดรายการ"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "รหัส (ID)"
 
@@ -315,7 +315,7 @@ msgstr "Aggregate ใหม่"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "ไม่"
@@ -407,8 +407,8 @@ msgstr "ค้นหา"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
 
@@ -477,7 +477,7 @@ msgstr "เปิดโหมดดีบักกราฟ"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ใช่"
 
@@ -1557,12 +1557,10 @@ msgid "Mapping ID"
 msgstr "รหัสการแมป"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "เลื่อนลง"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "เลื่อนขึ้น"
 
@@ -1588,7 +1586,7 @@ msgstr "ไม่ได้กำหนด Graph Templates"
 msgid "No Suggested Values Found"
 msgstr "ไม่พบค่าที่แนะนำ"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ลำดับ"
 
@@ -2217,7 +2215,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "การสร้างกราฟแบบเรียลไทม์ของ Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "ปฏิเสธสิทธิ์การเข้าถึง"
 
@@ -4957,7 +4955,7 @@ msgstr "รายการกฎ Tree"
 msgid "Tree Rules"
 msgstr "กฎโครงสร้างต้นไม้"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "โครงสร้างต้นไม้"
 
@@ -6054,7 +6052,7 @@ msgstr "ตำแหน่งคำอธิบายกราฟ (--legend-posi
 msgid "Line Width (decimal)"
 msgstr "ความกว้างเส้น (ทศนิยม)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "ถูกล็อก"
 
@@ -11768,7 +11766,7 @@ msgstr "ไม่พบรายงาน"
 msgid "Output Formatting"
 msgstr "การจัดรูปแบบเอาต์พุต"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "เจ้าของ"
 
@@ -15386,7 +15384,7 @@ msgstr "รหัส DS"
 msgid "DS Name"
 msgstr "ชื่อ DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "ลบ"
@@ -15926,16 +15924,8 @@ msgid "Unmet: %d"
 msgstr "ไม่เป็นไปตามข้อกำหนด: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "ต้องล็อก Tree ก่อนจึงจะแก้ไขได้"
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "เพิ่มสาขาราก (Root Branch)"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "เพิ่ม Tree"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15958,37 +15948,8 @@ msgid "Branch Sorting"
 msgstr "การเรียงลำดับสาขา"
 
 #: tree.php
-msgid "Branches"
-msgstr "สาขา"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อลบ Tree ต่อไปนี้"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อเผยแพร่ Tree ต่อไปนี้"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อปลดล็อก Tree ต่อไปนี้"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "คลิก 'ดำเนินการต่อ' เพื่อยกเลิกการเผยแพร่ Tree ต่อไปนี้"
-
-#: tree.php
 msgid "Cut"
 msgstr "ตัด"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ลบ Tree"
 
 #: tree.php
 msgid "Edit"
@@ -15999,20 +15960,8 @@ msgid "Edit Tree"
 msgstr "แก้ไข Tree"
 
 #: tree.php
-msgid "Edited By"
-msgstr "แก้ไขโดย"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "เสร็จสิ้นการแก้ไข Tree"
-
-#: tree.php
 msgid "Inherit"
 msgstr "สืบทอด"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "แก้ไขล่าสุด"
 
 #: tree.php
 msgid "Manual"
@@ -16027,26 +15976,8 @@ msgid "New Node"
 msgstr "โหนดใหม่"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "ไม่พบ Tree"
-
-#: tree.php
 msgid "Paste"
 msgstr "วาง"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "เผยแพร่"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "เผยแพร่ Tree"
-
-#: tree.php
-msgid "Published"
-msgstr "เผยแพร่แล้ว"
 
 #: tree.php
 msgid "Rename"
@@ -16057,48 +15988,8 @@ msgid "Site Name"
 msgstr "ชื่อไซต์"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "เรียงลำดับ Tree จากน้อยไปมาก"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "เรียงลำดับ Tree จากมากไปน้อย"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "วันที่ที่ Tree นี้ถูกแก้ไขล่าสุด"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "รหัสฐานข้อมูลภายในสำหรับ Tree นี้ มีประโยชน์เมื่อทำระบบอัตโนมัติหรือการดีบัก"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ผู้ใช้คนล่าสุดที่แก้ไข Tree นี้"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "ชื่อที่จะใช้อ้างอิงถึง Tree นี้"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "ผู้สร้างดั้งเดิมของ Tree นี้"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "จำนวนสาขาทั้งหมดใน Tree นี้"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "จำนวนสาขาไซต์ทั้งหมดใน Tree นี้"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "จำนวนอุปกรณ์แต่ละรายการทั้งหมดใน Tree นี้"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "จำนวนกราฟแต่ละรายการทั้งหมดใน Tree นี้"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16110,10 +16001,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "หากต้องการแก้ไข Tree นี้ คุณต้องล็อกก่อนโดยกดปุ่มแก้ไข Tree"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "หากต้องการเปลี่ยนลำดับของ Tree ให้เรียงลำดับตามคอลัมน์นี้ก่อน จากนั้นกดลูกศรขึ้นหรือลงเมื่อปรากฏขึ้น"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "หากต้องการแก้ไข Tree คุณต้องปลดล็อกก่อนแล้วจึงล็อกในชื่อของคุณเอง"
 
@@ -16121,46 +16008,10 @@ msgstr "หากต้องการแก้ไข Tree คุณต้อง
 msgid "Tree Items"
 msgstr "รายการโครงสร้างต้นไม้"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ชื่อ Tree"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Tree [แก้ไข: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Tree [ใหม่]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ปลดล็อก"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "ยกเลิกการเผยแพร่"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ปลดล็อก Tree"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ยกเลิกการเผยแพร่ Tree"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "ไม่สามารถดู Tree ที่ยังไม่ได้เผยแพร่จากแท็บกราฟได้"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "คุณไม่มีสิทธิ์แก้ไข Tree นี้"
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16502,6 +16353,10 @@ msgstr "แท็บด้านบน"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "กราฟทั้งหมด"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "ชื่อ Tree"
 
 #: user_admin.php user_group_admin.php
 #, php-format

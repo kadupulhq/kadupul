@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2024-04-20 19:24-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -132,7 +132,7 @@ msgstr "Agrega ile İlişkilendir"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "İptal"
 
@@ -141,7 +141,7 @@ msgstr "İptal"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Temizle"
 
@@ -149,8 +149,8 @@ msgstr "Temizle"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
@@ -189,7 +189,7 @@ msgstr "Aşağıdaki Toplam Grafiği / Grafikleri Ağaç Dalının altına yerle
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Devam et"
@@ -211,8 +211,8 @@ msgstr "Toplamalardan Yeni Toplama Oluştur"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Varsayılan"
 
@@ -250,7 +250,7 @@ msgstr "Agrega ile Bağlantıyı Kes"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Git"
 
@@ -276,7 +276,7 @@ msgstr "Öğe Ayrıntılarını Gizle"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -316,7 +316,7 @@ msgstr "Yeni toplu"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Hayır"
@@ -408,8 +408,8 @@ msgstr "Ara"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Filtreleri Ayarla / Yenile"
 
@@ -478,7 +478,7 @@ msgstr "Grafik Hata Ayıklama Modunu Aç"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Evet"
 
@@ -1566,12 +1566,10 @@ msgid "Mapping ID"
 msgstr "Harita Kimliği"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Aşağı al"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Yukarı Taşı"
 
@@ -1597,7 +1595,7 @@ msgstr "Tanımlanmış Grafik Şablonu Yok."
 msgid "No Suggested Values Found"
 msgstr "Önerilen Değer Bulunamadı"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Sipariş"
 
@@ -2239,7 +2237,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Gerçek Zamanlı Grafikleme"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Izin reddedildi"
 
@@ -4979,7 +4977,7 @@ msgstr "Ağaç Kuralı Öğeleri"
 msgid "Tree Rules"
 msgstr "Ağaç kuralları"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Ağaç"
 
@@ -6076,7 +6074,7 @@ msgstr "Legend Konumu (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Çizgi Genişliği (ondalık)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Kilitli"
 
@@ -11790,7 +11788,7 @@ msgstr "Rapor Bulunamadı"
 msgid "Output Formatting"
 msgstr "Çıktı Biçimlendirme"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Sahibi"
 
@@ -15420,7 +15418,7 @@ msgstr "DS kimliği"
 msgid "DS Name"
 msgstr "DS Adı"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Sil"
@@ -15964,16 +15962,8 @@ msgid "Unmet: %d"
 msgstr "Karşılanmayan: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Düzenlenebilmesi için bir Ağaç kilitlenmelidir."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Kök Şube Ekle"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Ağaç ekle"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15996,42 +15986,8 @@ msgid "Branch Sorting"
 msgstr "Şube Sıralama"
 
 #: tree.php
-msgid "Branches"
-msgstr "Dallar"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Aşağıdaki Ağacı silmek için 'Devam Et'i tıklayın."
-msgstr[1] "Aşağıdaki Ağaçları silmek için 'Devam Et'i tıklayın."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Aşağıdaki Ağacı yayınlamak için 'Devam Et'i tıklayın."
-msgstr[1] "Aşağıdaki Ağaçları yayınlamak için 'Devam Et'i tıklayın."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Aşağıdaki Ağacın kilidini açmak için 'Devam Et'i tıklayın."
-msgstr[1] "Aşağıdaki Ağaçların kilidini açmak için 'Devam Et'i tıklayın."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Aşağıdaki Ağacı kaldırmak için 'Devam Et'i tıklayın."
-msgstr[1] "Aşağıdaki Ağaçları kaldırmak için 'Devam Et'i tıklayın."
-
-#: tree.php
 msgid "Cut"
 msgstr "Kes"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Ağacı Sil"
-msgstr[1] "Ağaçları Sil"
 
 #: tree.php
 msgid "Edit"
@@ -16042,20 +15998,8 @@ msgid "Edit Tree"
 msgstr "Ağacı Düzenle"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Düzenleyen"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Ağacı Düzenlemeyi Sonlandır"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Devralma"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Son Düzenlenen"
 
 #: tree.php
 msgid "Manual"
@@ -16070,27 +16014,8 @@ msgid "New Node"
 msgstr "Yeni Düğüm"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Ağaç Bulunamadı"
-
-#: tree.php
 msgid "Paste"
 msgstr "yapıştır"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Yayınla"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Ağaç Yayımla"
-msgstr[1] "Ağaçları Yayımla"
-
-#: tree.php
-msgid "Published"
-msgstr "Yayınlanan"
 
 #: tree.php
 msgid "Rename"
@@ -16101,48 +16026,8 @@ msgid "Site Name"
 msgstr "Site Adı"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Ağaçları Artan Sırayla Sırala"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Azalan Ağaçları Sırala"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Bu Ağacın en son düzenlendiği tarih."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Bu Ağaç için dahili veritabanı kimliği. Otomasyon veya hata ayıklama yaparken kullanışlıdır."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Bu Ağacı değiştiren son kullanıcı."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Bu Ağaca atıf yapılacak olan ad."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Bu ağacın asıl yazarı."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Bu Ağaçtaki Toplam Şube Sayısı."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Bu Ağaçtaki Toplam Site Şube Sayısı."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Bu Ağaçtaki bireysel Aygıtların toplam sayısı."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Bu Ağaçtaki bireysel Grafiklerin toplam sayısı."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16154,10 +16039,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Bu ağacı düzenlemek için önce Ağacı Düzenle düğmesine basarak onu kilitlemelisiniz."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Ağaçların sırasını değiştirmek için, önce bu sütuna göre sıralayın, göründüklerinde yukarı veya aşağı oklara basın."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Ağacı düzenlemek için önce kilidini açmalı ve sonra kendin gibi kilitlemelisin"
 
@@ -16165,48 +16046,10 @@ msgstr "Ağacı düzenlemek için önce kilidini açmalı ve sonra kendin gibi k
 msgid "Tree Items"
 msgstr "Ağaç Öğeleri"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Ağaç adı"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Ağaçlar [değiştir: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Ağaçlar [yeni]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Kilidi Aç"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Yayını Kaldır"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Ağacın Kilidini Aç"
-msgstr[1] "Ağaçların Kilidini Aç"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Ağacı Yayından Kaldır"
-msgstr[1] "Ağaçları Yayından Kaldır"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Yayımlanmamış Ağaçlar Grafik sekmesinden görüntülenemez"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Bu ağacı değiştirme izniniz yok."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16548,6 +16391,10 @@ msgstr "Üst Sekme"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Toplam Grafik"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Ağaç adı"
 
 #: user_admin.php user_group_admin.php
 #, php-format

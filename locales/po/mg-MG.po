@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malagasy Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malagasy\n"
@@ -131,7 +131,7 @@ msgstr "Ampifandraiso amin'ny Kisary mitambatra"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Aoka ihany"
 
@@ -140,7 +140,7 @@ msgstr "Aoka ihany"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Diovy"
 
@@ -148,8 +148,8 @@ msgstr "Diovy"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Diovy ny Sivana"
 
@@ -188,7 +188,7 @@ msgstr "Tsindrio ny 'Tohizo' raha hametraka ireto Kisary mitambatra manaraka ire
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tohizo"
@@ -210,8 +210,8 @@ msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Voafaritra mialoha"
 
@@ -249,7 +249,7 @@ msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Alefaso"
 
@@ -275,7 +275,7 @@ msgstr "Afeno ny Antsipirian'ny Singa"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "Kisary mitambatra vaovao"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Tsia"
@@ -407,8 +407,8 @@ msgstr "Fikarohana"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Apetraho/Havaozy ny Sivana"
 
@@ -477,7 +477,7 @@ msgstr "Velomy ny fomba famahana olana ho an'ny Kisary"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Eny"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "ID fampifandraisana"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Ahetsika midina"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Ahetsika miakatra"
 
@@ -1596,7 +1594,7 @@ msgstr "Tsy misy Lasitra Kisary voafaritra."
 msgid "No Suggested Values Found"
 msgstr "Tsy nahitana Sanda soso-kevitra"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Filaharana"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kisary amin'ny fotoana tena izy Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Tsy nahazo alalana"
 
@@ -4978,7 +4976,7 @@ msgstr "Singam-pitsipiky ny hazo"
 msgid "Tree Rules"
 msgstr "Fitsipiky ny hazo"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Hazo"
 
@@ -6075,7 +6073,7 @@ msgstr "Toeran'ny fanazavana (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Hatevin'ny tsipika (desimaly)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Voahidy"
 
@@ -11789,7 +11787,7 @@ msgstr "Tsy nahitana Tatitra"
 msgid "Output Formatting"
 msgstr "Fandrafetana ny vokatra"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Tompony"
 
@@ -15419,7 +15417,7 @@ msgstr "ID DS"
 msgid "DS Name"
 msgstr "Anaran'ny DS"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Fafao"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "Tsy feno: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Tsy maintsy hidiana ny Hazo mba hahafahana manova azy."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Ampio sampana fototra"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Ampio Hazo"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "Fandaharana ny sampana"
 
 #: tree.php
-msgid "Branches"
-msgstr "Sampana"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Tsindrio ny 'Tohizo' mba hamafana ity Hazo manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' mba hamafana ireto Hazo manaraka ireto."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Tsindrio ny 'Tohizo' mba hamoahana ity Hazo manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' mba hamoahana ireto Hazo manaraka ireto."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Tsindrio ny 'Tohizo' mba hamahana ny hidin'ity Hazo manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' mba hamahana ny hidin'ireto Hazo manaraka ireto."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Tsindrio ny 'Tohizo' mba hanesorana ny famoahana ity Hazo manaraka ity."
-msgstr[1] "Tsindrio ny 'Tohizo' mba hanesorana ny famoahana ireto Hazo manaraka ireto."
-
-#: tree.php
 msgid "Cut"
 msgstr "Hetezo"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Fafao ny Hazo"
-msgstr[1] "Fafao ireo Hazo"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "Ovay ny Hazo"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Novain'i"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Vitao ny fanovana ny Hazo"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Mandova"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Fanovana farany"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "Tendro vaovao"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Tsy nahitana Hazo"
-
-#: tree.php
 msgid "Paste"
 msgstr "Apetaho"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Avoahy"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Avoahy ny Hazo"
-msgstr[1] "Avoahy ireo Hazo"
-
-#: tree.php
-msgid "Published"
-msgstr "Navoaka"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "Anaran'ny Toerana"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Alaharo miakatra ny Hazo"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Alaharo midina ny Hazo"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Ny daty nanovana farany ity Hazo ity."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Ny ID anatiny ao amin'ny tahirin-kevitra ho an'ity Hazo ity.  Ilaina rehefa manao fampandehanana ho azy na fikarohana olana."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Ny mpampiasa farany nanova ity Hazo ity."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Ny anarana iantsoana ity Hazo ity."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Ny mpanoratra voalohany an'ity Hazo ity."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ny fitambaran'ny isan'ireo Sampana ato amin'ity Hazo ity."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ny fitambaran'ny isan'ireo Sampana Toerana ato amin'ity Hazo ity."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ny fitambaran'ny isan'ireo Fitaovana tsirairay ato amin'ity Hazo ity."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ny fitambaran'ny isan'ireo Kisary tsirairay ato amin'ity Hazo ity."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Raha hanova ity hazo ity dia tsy maintsy hidiana aloha izy amin'ny alalan'ny fanindriana ny bokotra Ovay ny Hazo."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Raha hanova ny filaharan'ireo hazo dia alaharo araka ity tsanganana ity aloha, ary tsindrio ny zana-tsipìka miakatra na midina rehefa miseho izy ireo."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Raha hanova ny hazo dia tsy maintsy vahanao aloha ny hidiny ary hidio amin'ny anaranao indray avy eo"
 
@@ -16164,48 +16045,10 @@ msgstr "Raha hanova ny hazo dia tsy maintsy vahanao aloha ny hidiny ary hidio am
 msgid "Tree Items"
 msgstr "Singan'ny hazo"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Anaran'ny Hazo"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Hazo [fanovana: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Hazo [vaovao]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Vahao ny hidy"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Esory ny famoahana"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Vahao ny hidin'ny Hazo"
-msgstr[1] "Vahao ny hidin'ireo Hazo"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Esory ny famoahana ny Hazo"
-msgstr[1] "Esory ny famoahana ireo Hazo"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Tsy azo jerena avy ao amin'ny kiheba Kisary ireo Hazo tsy navoaka"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Tsy manana alalana hanova ity hazo ity ianao."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "Kiheba ambony"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Totalin'ny Kisary"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Anaran'ny Hazo"
 
 #: user_admin.php user_group_admin.php
 #, php-format

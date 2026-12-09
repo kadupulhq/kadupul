@@ -119,6 +119,12 @@ app.php/graphing/graph-templates/{templateId}/inputs/new	symfony:graph_template_
 app.php/graphing/graph-templates/{templateId}/inputs/{inputId}/delete	symfony:graph_template_input_delete	methods=GET|HEAD|POST requirements=templateId=[1-9][0-9]{0,7},inputId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 10
 app.php/graphing/graph-templates/{templateId}/inputs/{inputId}/edit	symfony:graph_template_input_edit	methods=GET|HEAD|POST requirements=templateId=[1-9][0-9]{0,7},inputId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 10
 app.php/graphing/trees	symfony:admin_trees	methods=GET|HEAD; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/actions/{operation}	symfony:graph_tree_action	methods=GET|HEAD|POST requirements=operation=delete|publish|unpublish|unlock; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/new	symfony:graph_tree_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/sort/{direction}	symfony:graph_tree_sort	methods=POST requirements=direction=asc|desc; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/edit	symfony:graph_tree_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,4}; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/move/{direction}	symfony:graph_tree_move	methods=POST requirements=id=[1-9][0-9]{0,4},direction=up|down; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/{operation}	symfony:graph_tree_lock	methods=POST requirements=id=[1-9][0-9]{0,4},operation=lock|unlock; ConsoleAccess realm 8 + realm 4
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
 app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 247637cb5a12afe30738941a6395922a9fd35da2e53149656f025e30cb381543

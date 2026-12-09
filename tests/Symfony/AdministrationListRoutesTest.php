@@ -107,18 +107,26 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Networks], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Trees, ListScreen::Networks], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
             self::assertStringContainsString('filter=Router', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
-            self::assertSame(0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
+            // Only the tree list posts: its two Sort Trees buttons. Out of display order it has no move arrows.
+            self::assertSame($screen === ListScreen::Trees ? 2 : 0, $xpath->query('//form[translate(@method,"POST","post")="post"]')->length);
             $links = array_map(static fn(\DOMElement $link): string => $link->getAttribute('href'), iterator_to_array($xpath->query('//a')));
             if (in_array($screen, [ListScreen::GraphRules, ListScreen::TreeRules], true)) {
                 // A graph or tree rule opens its criteria on the PHP page; creation and the bulk actions are Symfony routes.
                 self::assertContains('/automation/' . $screen->value . '/new', $links);
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::Trees) {
+                // The tree settings are Symfony routes; the item editor is still tree.php, opened from the settings page.
+                self::assertContains('/graphing/trees/new', $links);
+                self::assertContains('/graphing/trees/7/edit', $links);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
                 continue;
             }
@@ -236,6 +244,41 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertStringNotContainsString('Changes and advanced filters use the existing administration forms.', $html);
     }
 
+    public function testTreesAreSelectedForTheSymfonyActionsAndMovedInDisplayOrder(): void
+    {
+        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/srv/monitor/app.php'];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->kernel->handle(Request::create('/monitor/app.php/graphing/trees?rows=10', server: $server))->getContent()));
+        $xpath = new \DOMXPath($dom);
+        self::assertSame(0, $xpath->query('//script[not(@src)] | //@*[starts-with(name(), "on")]')->length);
+        $form = $xpath->query('//form[.//table[@id="administration-list"]]')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $form);
+        self::assertSame(['get', '/monitor/app.php/graphing/trees/actions/delete'], [strtolower($form->getAttribute('method')), $form->getAttribute('action')]);
+        $buttons = $xpath->query('./p/following-sibling::button[@type="submit"] | ./button[@type="submit"]', $form);
+        self::assertSame(['Delete selected', 'Publish selected', 'Un-publish selected', 'Un-lock selected'], array_map(static fn(\DOMNode $button): string => trim((string) $button->textContent), iterator_to_array($buttons)));
+        self::assertSame(10, $xpath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][@value="7"]', $form)->length);
+        self::assertSame(10, $xpath->query('//a[@class="linkEditMain"][@href="/monitor/app.php/graphing/trees/7/edit"]')->length);
+        self::assertSame(1, $xpath->query('//a[@href="/monitor/app.php/graphing/trees/new"]')->length);
+        // The default order is the display order, so each row has its arrows; the first row of the first page cannot move up.
+        $arrows = $xpath->query('.//tbody//button[@form]', $form);
+        self::assertSame(19, $arrows->length);
+        self::assertSame('tree-move-7-down', $arrows->item(0) instanceof \DOMElement ? $arrows->item(0)->getAttribute('form') : null);
+        $moves = $xpath->query('//form[@id="tree-move-7-up"][@method="post"][@hidden]');
+        self::assertSame('/monitor/app.php/graphing/trees/7/move/up', $moves->item(0) instanceof \DOMElement ? $moves->item(0)->getAttribute('action') : null);
+        self::assertSame(['graph_tree_order[_token]', 'graph_tree_order[sequence]'], array_map(static fn(\DOMElement $input): string => $input->getAttribute('name'), iterator_to_array($xpath->query('.//input', $moves->item(0)))));
+        self::assertSame('example <script>alert(1)</script>', $xpath->query('.//input[@name="graph_tree_order[sequence]"]', $moves->item(0))->item(0)?->attributes?->getNamedItem('value')?->nodeValue);
+        foreach (['asc' => 'Sort Trees Ascending', 'desc' => 'Sort Trees Descending'] as $direction => $label) {
+            self::assertSame($label, trim((string) $xpath->query('//form[@method="post"][@action="/monitor/app.php/graphing/trees/sort/' . $direction . '"]/button')->item(0)?->textContent));
+        }
+        // Another order, or a later page, changes which arrows appear.
+        $sorted = (string) $this->get(ListScreen::Trees, '?sort_column=name&sort_direction=ASC')->getContent();
+        self::assertStringNotContainsString('tree-move-', $sorted);
+        self::assertStringContainsString('Publish selected', $sorted);
+        $later = new \DOMDocument();
+        self::assertTrue(@$later->loadHTML((string) $this->get(ListScreen::Trees, '?rows=10&page=2')->getContent()));
+        self::assertSame(20, (new \DOMXPath($later))->query('//tbody//button[@form]')->length);
+    }
+
     public function testAuthorizationPrecedesParsingAndCatalogAccess(): void
     {
         foreach ([null, new Actor(42, 'operator')] as $actor) {
@@ -299,6 +342,11 @@ final class AdministrationListRoutesTest extends TestCase
             } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
+                self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+                self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
+            } elseif ($screen === ListScreen::Trees) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
+                self::assertStringContainsString('Publier la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
                 self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
             } else {

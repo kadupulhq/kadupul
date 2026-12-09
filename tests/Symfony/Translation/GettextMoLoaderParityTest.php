@@ -174,7 +174,7 @@ final class GettextMoLoaderParityTest extends TestCase
         $collisions = array_values(array_filter($identities, static fn(array $identity): bool => $identity[0] !== '' && $identity[2] === '' && isset($plain[$identity[1]])));
         $messages = array_values(array_unique(array_column($collisions, 1)));
         sort($messages);
-        self::assertSame(['Archive', 'Clear', 'Delete', 'Go', 'May', 'Publish', 'Purge'], $messages);
+        self::assertSame(['Archive', 'Clear', 'Delete', 'Go', 'May', 'Purge'], $messages);
         $gettext = RenderedCorpus::shared();
         $symfony = self::symfony();
         $distinct = 0;

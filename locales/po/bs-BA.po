@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Bosnian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Bosnian\n"
@@ -131,7 +131,7 @@ msgstr "Pridruži agregatu"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Otkaži"
 
@@ -140,7 +140,7 @@ msgstr "Otkaži"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Očisti"
 
@@ -148,8 +148,8 @@ msgstr "Očisti"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Očisti filtere"
 
@@ -188,7 +188,7 @@ msgstr "Kliknite 'Nastavi' za postavljanje sljedećih agregatnih grafova pod gra
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Nastavi"
@@ -210,8 +210,8 @@ msgstr "Kreiraj novi agregat iz agregata"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Podrazumijevano"
 
@@ -249,7 +249,7 @@ msgstr "Odvoji od agregata"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Idi"
 
@@ -275,7 +275,7 @@ msgstr "Sakrij pojedinosti stavke"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "Novi agregat"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
@@ -407,8 +407,8 @@ msgstr "Traži"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Postavi/osvježi filtere"
 
@@ -477,7 +477,7 @@ msgstr "Uključi način otklanjanja pogrešaka grafa"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -1573,12 +1573,10 @@ msgid "Mapping ID"
 msgstr "ID mapiranja"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Pomakni dolje"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Pomakni gore"
 
@@ -1604,7 +1602,7 @@ msgstr "Nisu definisani šabloni grafikona."
 msgid "No Suggested Values Found"
 msgstr "Nisu pronađene predložene vrijednosti"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Redoslijed"
 
@@ -2259,7 +2257,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul grafikoni u realnom vremenu"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Dozvola odbijena"
 
@@ -4999,7 +4997,7 @@ msgstr "Stavke pravila stabla"
 msgid "Tree Rules"
 msgstr "Pravila stabla"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Stabla"
 
@@ -6096,7 +6094,7 @@ msgstr "Položaj legende (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Širina linije (decimalna)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Zaključano"
 
@@ -11810,7 +11808,7 @@ msgstr "Nisu pronađeni izvještaji"
 msgid "Output Formatting"
 msgstr "Oblikovanje izlaza"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Vlasnik"
 
@@ -15452,7 +15450,7 @@ msgstr "ID DS-a"
 msgid "DS Name"
 msgstr "Naziv DS-a"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Izbriši"
@@ -16000,16 +15998,8 @@ msgid "Unmet: %d"
 msgstr "Neispunjeno: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Stablo mora biti zaključano da bi se moglo uređivati."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Dodaj korijensku granu"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Dodaj stablo"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16032,47 +16022,8 @@ msgid "Branch Sorting"
 msgstr "Sortiranje grana"
 
 #: tree.php
-msgid "Branches"
-msgstr "Grane"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste obrisali sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste obrisali sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste obrisali sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste objavili sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste objavili sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste objavili sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste otključali sljedeće stablo."
-msgstr[1] "Kliknite 'Nastavi' da biste otključali sljedeća stabla."
-msgstr[2] "Kliknite 'Nastavi' da biste otključali sljedeća stabla."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Kliknite 'Nastavi' da biste poništili objavu sljedećeg stabla."
-msgstr[1] "Kliknite 'Nastavi' da biste poništili objavu sljedećih stabala."
-msgstr[2] "Kliknite 'Nastavi' da biste poništili objavu sljedećih stabala."
-
-#: tree.php
 msgid "Cut"
 msgstr "Izreži"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Izbriši stablo"
-msgstr[1] "Izbriši stabla"
-msgstr[2] "Izbriši stabla"
 
 #: tree.php
 msgid "Edit"
@@ -16083,20 +16034,8 @@ msgid "Edit Tree"
 msgstr "Uredi stablo"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Uredio"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Završi uređivanje stabla"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Naslijedi"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Zadnje uređeno"
 
 #: tree.php
 msgid "Manual"
@@ -16111,28 +16050,8 @@ msgid "New Node"
 msgstr "Novi čvor"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Nisu pronađena stabla"
-
-#: tree.php
 msgid "Paste"
 msgstr "Zalijepi"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Objavi"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Objavi stablo"
-msgstr[1] "Objavi stabla"
-msgstr[2] "Objavi stabla"
-
-#: tree.php
-msgid "Published"
-msgstr "Objavljeno"
 
 #: tree.php
 msgid "Rename"
@@ -16143,48 +16062,8 @@ msgid "Site Name"
 msgstr "Naziv lokacije"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Sortiraj stabla rastuće"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Sortiraj stabla opadajuće"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Datum zadnjeg uređivanja ovog stabla."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Interni ID baze podataka za ovo stablo.  Koristan pri automatizaciji ili otklanjanju pogrešaka."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Zadnji korisnik koji je izmijenio ovo stablo."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Naziv pod kojim će se ovo stablo spominjati."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Izvorni autor ovog stabla."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ukupan broj grana u ovom stablu."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ukupan broj grana lokacija u ovom stablu."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ukupan broj pojedinačnih uređaja u ovom stablu."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ukupan broj pojedinačnih grafova u ovom stablu."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16196,10 +16075,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Da biste uredili ovo stablo, prvo ga morate zaključati pritiskom na dugme Uredi stablo."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Da biste promijenili redoslijed stabala, prvo sortirajte po ovoj koloni, a zatim pritisnite strelice gore ili dolje kada se pojave."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Da biste uredili stablo, prvo ga morate otključati, a zatim zaključati kao vi"
 
@@ -16207,50 +16082,10 @@ msgstr "Da biste uredili stablo, prvo ga morate otključati, a zatim zaključati
 msgid "Tree Items"
 msgstr "Stavke stabla"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Naziv stabla"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Stabla [uredi: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Stabla [novo]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Otključaj"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Poništi objavu"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Otključaj stablo"
-msgstr[1] "Otključaj stabla"
-msgstr[2] "Otključaj stabla"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Poništi objavu stabla"
-msgstr[1] "Poništi objavu stabala"
-msgstr[2] "Poništi objavu stabala"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Neobjavljena stabla ne mogu se pregledavati na kartici Graf"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Nemate dozvolu da modifikujete ovo stablo."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16592,6 +16427,10 @@ msgstr "Gornja kartica"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Ukupno grafova"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Naziv stabla"
 
 #: user_admin.php user_group_admin.php
 #, php-format

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul German Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2024-05-25 15:08+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -139,7 +139,7 @@ msgstr "Mit Aggregat assoziieren"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -149,7 +149,7 @@ msgstr "Abbrechen"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Löschen"
 
@@ -157,8 +157,8 @@ msgstr "Löschen"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Filter löschen"
 
@@ -197,7 +197,7 @@ msgstr "Klicken Sie auf \"Weiter\", um die folgenden Aggregatdiagramme unter dem
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Fortsetzen"
@@ -219,8 +219,8 @@ msgstr "Neues Aggregat aus Aggregaten erstellen"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Voreinstellung"
 
@@ -259,7 +259,7 @@ msgstr "Von Gruppe trennen"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Los"
 
@@ -285,7 +285,7 @@ msgstr "Artikeldetails ausblenden"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -325,7 +325,7 @@ msgstr "Neues Aggregat"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nein"
@@ -417,8 +417,8 @@ msgstr "Suche"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Filter setzen/auffrischen"
 
@@ -487,7 +487,7 @@ msgstr "Einschalten des Grafik-Debug-Modus"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ja"
 
@@ -1575,12 +1575,10 @@ msgid "Mapping ID"
 msgstr "Zuordnungs-ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "Nach unten"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "Nach oben"
 
@@ -1606,7 +1604,7 @@ msgstr "Keine Graph Templates definiert."
 msgid "No Suggested Values Found"
 msgstr "Keine vorgeschlagenen Werte gefunden"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "Bestellung"
 
@@ -2249,7 +2247,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Echtzeit-Grafik"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Erlaubnis verweigert"
 
@@ -4991,7 +4989,7 @@ msgstr "Elemente der Baumregel"
 msgid "Tree Rules"
 msgstr "Baum-Regeln"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Diagramm-Bäume"
 
@@ -6088,7 +6086,7 @@ msgstr "Legendenposition (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Linienbreite (dezimal)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "Gesperrt"
 
@@ -11802,7 +11800,7 @@ msgstr "Keine Berichte gefunden"
 msgid "Output Formatting"
 msgstr "Ausgabeformatierung"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Inhaber"
 
@@ -15433,7 +15431,7 @@ msgstr "DS-ID"
 msgid "DS Name"
 msgstr "DS Name"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "Löschen"
@@ -15977,16 +15975,8 @@ msgid "Unmet: %d"
 msgstr "Nicht erfüllt: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Ein Baum muss gesperrt sein, um bearbeitet werden zu können."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Wurzelzweig hinzufügen"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Baum hinzufügen"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16009,42 +15999,8 @@ msgid "Branch Sorting"
 msgstr "Branchensortierung"
 
 #: tree.php
-msgid "Branches"
-msgstr "Branchen"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Klicken Sie auf \"Fortfahren\", um den folgenden Baum zu löschen."
-msgstr[1] "Klicken Sie auf \"Fortfahren\", um folgende Bäume zu löschen."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Klicken Sie auf \"Fortfahren\", um den folgenden Baum zu veröffentlichen."
-msgstr[1] "Klicken Sie auf \"Weiter\", um die folgenden Bäume zu veröffentlichen."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Klicken Sie auf'Weiter', um die Veröffentlichung der folgenden Struktur aufzuheben."
-msgstr[1] "Klicken Sie auf'Weiter', um die Veröffentlichung der folgenden Bäume rückgängig zu machen."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Klicken Sie auf'Weiter', um die Veröffentlichung der folgenden Struktur aufzuheben."
-msgstr[1] "Klicken Sie auf'Weiter', um die Veröffentlichung der folgenden Bäume rückgängig zu machen."
-
-#: tree.php
 msgid "Cut"
 msgstr "Ausschneiden"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Baum löschen"
-msgstr[1] "Bäume löschen"
 
 # unclear, comment required
 #: tree.php
@@ -16056,20 +16012,8 @@ msgid "Edit Tree"
 msgstr "Baum bearbeiten"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Zuletzt bearbeitet"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Bearbeitungsbaum beenden"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Vererbt"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Zuletzt bearbeitet"
 
 #: tree.php
 msgid "Manual"
@@ -16084,27 +16028,8 @@ msgid "New Node"
 msgstr "Neuer Knoten"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Keine Bäume gefunden"
-
-#: tree.php
 msgid "Paste"
 msgstr "Einfügen"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Veröffentlichen"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Baum veröffentlichen"
-msgstr[1] "Bäume veröffentlichen"
-
-#: tree.php
-msgid "Published"
-msgstr "Veröffentlicht"
 
 #: tree.php
 msgid "Rename"
@@ -16115,48 +16040,8 @@ msgid "Site Name"
 msgstr "Name des Standortes"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Bäume aufsteigend sortieren"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Bäume absteigend sortieren"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Das Datum, an dem dieser Baum zuletzt bearbeitet wurde."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Die interne Datenbank-ID für diesen Baum.  Nützlich bei der Automatisierung oder beim Debuggen."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Der letzte Benutzer, der diesen Baum geändert hat."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Der Name, unter dem dieser Baum bezeichnet wird."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Der ursprüngliche Autor dieses Baumes."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Die Gesamtzahl der Zweige in diesem Baum."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Die Gesamtzahl der Standortzweige in diesem Baum."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Die Gesamtzahl der einzelnen Geräte in dieser Struktur."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Die Gesamtzahl der einzelnen Diagramme in diesem Baum."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16168,10 +16053,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Um diesen Baum zu bearbeiten, müssen Sie ihn zunächst durch Drücken der Schaltfläche Baum bearbeiten sperren."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Um die Reihenfolge der Bäume zu ändern, sortiere zuerst nach dieser Spalte, drücke die Pfeile nach oben oder unten, sobald sie erscheinen."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Um den Baum zu bearbeiten, müssen Sie ihn zuerst entsperren und dann als Sie selbst sperren"
 
@@ -16179,48 +16060,10 @@ msgstr "Um den Baum zu bearbeiten, müssen Sie ihn zuerst entsperren und dann al
 msgid "Tree Items"
 msgstr "Bäume"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Baumname"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Bäume[bearbeiten: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Bäume[neu]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Entsperren"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Nicht veröffentlichen"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Baum entsperren"
-msgstr[1] "Bäume entsperren"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Baum nicht veröffentlichen"
-msgstr[1] "Bäume nicht veröffentlichen"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Nicht veröffentlichte Bäume können nicht über die Registerkarte Grafik angezeigt werden"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Sie haben keine Berechtigung, diesen Baum zu ändern."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16562,6 +16405,10 @@ msgstr "Obere Registerkarte"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "Gesamtgrafiken"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Baumname"
 
 #: user_admin.php user_group_admin.php
 #, php-format

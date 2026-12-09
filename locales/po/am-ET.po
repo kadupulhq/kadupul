@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Amharic Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:44-0800\n"
+"POT-Creation-Date: 2026-12-09 02:11-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Amharic\n"
@@ -131,7 +131,7 @@ msgstr "ከጥምር ጋር አቁራኝ"
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
 #: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ይቅር"
 
@@ -140,7 +140,7 @@ msgstr "ይቅር"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: plugins.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "አጽዳ"
 
@@ -148,8 +148,8 @@ msgstr "አጽዳ"
 #: graph_templates.php graph_view.php graphs.php graphs_new.php
 #: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ማጣሪያዎችን አጽዳ"
 
@@ -188,7 +188,7 @@ msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) በዛፍ ቅርንጫ
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
 #: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ቀጥል"
@@ -210,8 +210,8 @@ msgstr "ከጥምሮች አዲስ ጥምር ፍጠር"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: include/global_form.php lib/api_automation.php lib/html_reports.php
 #: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ነባሪ"
 
@@ -249,7 +249,7 @@ msgstr "ከጥምር አላቅቅ"
 #: graph_view.php graphs.php graphs_new.php host_templates.php
 #: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
 #: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ሂድ"
 
@@ -275,7 +275,7 @@ msgstr "የንጥል ዝርዝሮችን ደብቅ"
 
 #: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
 #: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -315,7 +315,7 @@ msgstr "አዲስ Aggregate"
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "አይ"
@@ -407,8 +407,8 @@ msgstr "ፈልግ"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ማጣሪያዎችን አዘጋጅ/አድስ"
 
@@ -477,7 +477,7 @@ msgstr "የግራፍ ማረም ሁነታን አብራ"
 #: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "አዎ"
 
@@ -1565,12 +1565,10 @@ msgid "Mapping ID"
 msgstr "የካርታ ስራ ID"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Down"
 msgstr "ወደ ታች ውሰድ"
 
 #: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
 msgid "Move Up"
 msgstr "ወደ ላይ ውሰድ"
 
@@ -1596,7 +1594,7 @@ msgstr "ምንም የግራፍ አብነቶች አልተገለጹም።"
 msgid "No Suggested Values Found"
 msgstr "ምንም የተጠቆሙ እሴቶች አልተገኙም"
 
-#: data_queries.php tree.php
+#: data_queries.php
 msgid "Order"
 msgstr "ቅደም ተከተል"
 
@@ -2238,7 +2236,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Real-time ግራፊንግ"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "ፈቃድ ተከልክሏል"
 
@@ -4978,7 +4976,7 @@ msgstr "የዛፍ ደንብ ንጥሎች"
 msgid "Tree Rules"
 msgstr "የዛፍ ደንቦች"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ዛፎች"
 
@@ -6075,7 +6073,7 @@ msgstr "የመግለጫ ቦታ (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "የመስመር ስፋት (አስርዮሽ)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr "ተቆልፏል"
 
@@ -11789,7 +11787,7 @@ msgstr "ምንም ሪፖርቶች አልተገኙም"
 msgid "Output Formatting"
 msgstr "የውጤት ቅርጸት አሰራር"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "ባለቤት"
 
@@ -15419,7 +15417,7 @@ msgstr "የ DS መታወቂያ"
 msgid "DS Name"
 msgstr "የ DS ስም"
 
-#: rrdcleaner.php tree.php
+#: rrdcleaner.php
 msgctxt "dropdown action"
 msgid "Delete"
 msgstr "ሰርዝ"
@@ -15963,16 +15961,8 @@ msgid "Unmet: %d"
 msgstr "ያልተሟላ: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "አንድ ዛፍ ለመታረም መቆለፍ አለበት።"
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "ዋና ቅርንጫፍ አክል"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "ዛፍ አክል"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15995,42 +15985,8 @@ msgid "Branch Sorting"
 msgstr "የቅርንጫፍ አደራደር"
 
 #: tree.php
-msgid "Branches"
-msgstr "ቅርንጫፎች"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "የሚከተለውን ዛፍ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን ዛፎች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "የሚከተለውን ዛፍ ለማተም 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን ዛፎች ለማተም 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "የሚከተለውን ዛፍ ለመክፈት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን ዛፎች ለመክፈት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "የሚከተለውን ዛፍ ከማተም ለማንሳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን ዛፎች ከማተም ለማንሳት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: tree.php
 msgid "Cut"
 msgstr "ቁረጥ"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "ዛፍ ሰርዝ"
-msgstr[1] "ዛፎችን ሰርዝ"
 
 #: tree.php
 msgid "Edit"
@@ -16041,20 +15997,8 @@ msgid "Edit Tree"
 msgstr "ዛፍ አርትዕ"
 
 #: tree.php
-msgid "Edited By"
-msgstr "አርትዖት የተደረገበት በ"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "የዛፍ አርትዖትን ጨርስ"
-
-#: tree.php
 msgid "Inherit"
 msgstr "ውረስ"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "ለመጨረሻ ጊዜ የተስተካከለ"
 
 #: tree.php
 msgid "Manual"
@@ -16069,27 +16013,8 @@ msgid "New Node"
 msgstr "አዲስ ኖድ"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "ምንም ዛፎች አልተገኙም"
-
-#: tree.php
 msgid "Paste"
 msgstr "ለጥፍ"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "አትም"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "ዛፍ አትም"
-msgstr[1] "ዛፎችን አትም"
-
-#: tree.php
-msgid "Published"
-msgstr "ታትሟል"
 
 #: tree.php
 msgid "Rename"
@@ -16100,48 +16025,8 @@ msgid "Site Name"
 msgstr "የጣቢያ ስም"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ዛፎችን በእድገት ቅደም ተከተል ደርድር"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ዛፎችን በቅናሽ ቅደም ተከተል ደርድር"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "ይህ ዛፍ ለመጨረሻ ጊዜ የተስተካከለበት ቀን።"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "ለዚህ ዛፍ ውስጣዊ የውሂብ ጎታ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "ይህን ዛፍ ለመጨረሻ ጊዜ የቀየረው ተጠቃሚ።"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "ይህ ዛፍ የሚጠራበት ስም።"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "የዚህ ዛፍ ዋና ደራሲ።"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "በዚህ ዛፍ ውስጥ ያሉ ጠቅላላ የቅርንጫፎች ብዛት።"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "በዚህ ዛፍ ውስጥ ያሉ ጠቅላላ የጣቢያ ቅርንጫፎች ብዛት።"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "በዚህ ዛፍ ውስጥ ያሉ ጠቅላላ የግለሰብ መሣሪያዎች ብዛት።"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "በዚህ ዛፍ ውስጥ ያሉ ጠቅላላ የግለሰብ ግራፎች ብዛት።"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16153,10 +16038,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "ይህን ዛፍ ለማርትዕ፣ መጀመሪያ ዛፍ አርትዕ የሚለውን ቁልፍ በመጫን መቆለፍ አለብዎት።"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "የዛፎቹን ቅደም ተከተል ለመቀየር፣ መጀመሪያ በዚህ ዓምድ ይደርድሩ፣ አንዴ ከታዩ በኋላ ወደ ላይ ወይም ወደ ታች ቀስቶችን ይጫኑ።"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ዛፉን ለማርትዕ፣ መጀመሪያ መክፈት እና ከዚያ እንደ እርስዎ መቆለፍ አለብዎት"
 
@@ -16164,48 +16045,10 @@ msgstr "ዛፉን ለማርትዕ፣ መጀመሪያ መክፈት እና ከዚ�
 msgid "Tree Items"
 msgstr "የዛፍ ንጥሎች"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "የዛፍ ስም"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ዛፎች [አርትዕ: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ዛፎች [አዲስ]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "ክፈት"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "ሕትመት አንሳ"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "ዛፍ ክፈት"
-msgstr[1] "ዛፎችን ክፈት"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "ዛፍ ከማተም አንሳ"
-msgstr[1] "ዛፎችን ከማተም አንሳ"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "ያልታተሙ ዛፎች ከግራፍ ትር ሊታዩ አይችሉም"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "ይህን ዛፍ ለመቀየር ፈቃድ የለዎትም።"
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16547,6 +16390,10 @@ msgstr "የላይኛው ትር"
 #: user_admin.php user_group_admin.php
 msgid "Total Graphs"
 msgstr "ጠቅላላ ግራፎች"
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "የዛፍ ስም"
 
 #: user_admin.php user_group_admin.php
 #, php-format
