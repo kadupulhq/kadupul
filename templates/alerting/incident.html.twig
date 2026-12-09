@@ -14,7 +14,7 @@
 <main>
     <h1>{{ 'Alert Incidents [%id%]'|trans({'%id%': detail.view.id}, 'alerting') }}</h1>
     {{ alerting.status_notice(status) }}
-    {% if acknowledged %}<p role="status">{{ 'The incident is acknowledged.'|trans({}, 'alerting') }}</p>{% endif %}
+    {% if acknowledged %}<output>{{ 'The incident is acknowledged.'|trans({}, 'alerting') }}</output>{% endif %}
     <dl>
         <dt>{{ 'Status'|trans({}, 'alerting') }}</dt><dd>{{ alerting.incident_status(detail.view) }}</dd>
         {# The rule is shown only while it exists and its current series is

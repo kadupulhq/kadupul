@@ -308,13 +308,13 @@ msgid "Matching Graphs"
 msgstr "ಹೊಂದುವ ಗ್ರಾಫ್‌ಗಳು"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ಹುಡುಕಿ"
 
@@ -326,12 +326,12 @@ msgid "Graphs"
 msgstr "ಗ್ರಾಫ್‌ಗಳು"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ಡೀಫಾಲ್ಟ್"
 
@@ -340,40 +340,28 @@ msgid "Part of Aggregate"
 msgstr "ಸಮುಚ್ಚಯದ ಭಾಗ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "ಹೋಗು"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ/ರಿಫ್ರೆಶ್ ಮಾಡಿ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ತೆರವುಗೊಳಿಸಿ"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
@@ -382,10 +370,7 @@ msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿ�
 msgid "Graph Title"
 msgstr "ಗ್ರಾಫ್ ಶೀರ್ಷಿಕೆ"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -406,11 +391,7 @@ msgstr "ಗಾತ್ರ"
 msgid "No"
 msgstr "ಇಲ್ಲ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ಹೌದು"
 
@@ -426,28 +407,15 @@ msgstr " [ ಕಸ್ಟಮ್ ಗ್ರಾಫ್‌ಗಳ ಪಟ್ಟಿ ಅನ
 msgid "Aggregate Graphs"
 msgstr "ಸಮುಚ್ಚಯ ಗ್ರಾಫ್‌ಗಳು"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "ಟೆಂಪ್ಲೇಟ್"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "ಯಾವುದಾದರೂ"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "ಯಾವುದೂ ಇಲ್ಲ"
 
@@ -919,7 +887,7 @@ msgstr "ಅಪ್‌ಟೈಮ್"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -958,7 +926,7 @@ msgstr "ರಫ್ತು ಮಾಡಿ"
 msgid "Export to a file"
 msgstr "ಫೈಲ್‌ಗೆ ರಫ್ತು ಮಾಡಿ"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "ಅಳಿಸಿಹಾಕಿ"
 
@@ -966,9 +934,8 @@ msgstr "ಅಳಿಸಿಹಾಕಿ"
 msgid "Purge Discovered Devices"
 msgstr "ಪತ್ತೆಹಚ್ಚಿದ ಸಾಧನಗಳನ್ನು ಅಳಿಸಿಹಾಕಿ"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "ಅನ್ವಯಿಸುವುದಿಲ್ಲ"
 
@@ -1023,11 +990,7 @@ msgstr "ಡೇಟಾ ಕ್ವೆರಿ"
 msgid "Graph Type"
 msgstr "ಗ್ರಾಫ್ ಪ್ರಕಾರ"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "ಸಕ್ರಿಯ"
 
@@ -1078,14 +1041,14 @@ msgstr "ಮಾಸಿಕ"
 msgid "Threads"
 msgstr "ಥ್ರೆಡ್‌ಗಳು"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "ಚಾಲನೆಯಲ್ಲಿದೆ"
 
@@ -1098,8 +1061,8 @@ msgstr "ನಿಷ್ಕ್ರಿಯ"
 msgid "Never"
 msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "ರಿಫ್ರೆಶ್"
 
@@ -1201,344 +1164,61 @@ msgstr "ಹಾರ್ಟ್‌ಬೀಟ್‌ನಿಂದಾಗಿ ಡೇಟಾ �
 msgid "Settings save to Data Collector %d Failed."
 msgstr "ಡೇಟಾ ಸಂಗ್ರಾಹಕ %d ಗೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸುವುದು ವಿಫಲವಾಯಿತು."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "ಪರಿಶೀಲನೆ ಚಲಾಯಿಸಿ"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "ಪರಿಶೀಲನೆ ಅಳಿಸಿ"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "ಡೇಟಾ ಮೂಲ ಡೀಬಗ್ ಪ್ರಾರಂಭವಾಯಿತು."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "ಡೇಟಾ ಮೂಲ ಡೀಬಗ್‌ಗೆ ಅಮಾನ್ಯ ಡೇಟಾ ಮೂಲ ID ದೊರೆತಿದೆ."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "ಎಲ್ಲಾ RRDfile ದುರಸ್ತಿಗಳು ಯಶಸ್ವಿಯಾದವು."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "ಒಂದು ಅಥವಾ ಹೆಚ್ಚು RRDfile ದುರಸ್ತಿಗಳು ವಿಫಲವಾದವು.  ದೋಷಗಳಿಗಾಗಿ Kadupul ಲಾಗ್ ನೋಡಿ."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "ದುರಸ್ತಿಯ ನಂತರ ಸ್ವಯಂಚಾಲಿತ ಡೇಟಾ ಮೂಲ ಡೀಬಗ್ ಅನ್ನು ಮರುಚಾಲನೆ ಮಾಡಲಾಗುತ್ತಿದೆ."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "ಡೇಟಾ ಮೂಲ ದುರಸ್ತಿಗೆ ಅಮಾನ್ಯ ಡೇಟಾ ಮೂಲ ID ದೊರೆತಿದೆ."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "ವಿನಂತಿಸಿದ ಡೇಟಾ ಮೂಲ ಲಭ್ಯವಿಲ್ಲ."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "ಡೇಟಾ ಮೂಲ"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "ಡೀಬಗ್ ಮಾಡಬೇಕಾದ ಡೇಟಾ ಮೂಲ"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "ಬಳಕೆದಾರ"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "ಡೀಬಗ್ ಅನ್ನು ವಿನಂತಿಸಿದ ಬಳಕೆದಾರ."
-
-#: data_debug.php
-msgid "Started"
-msgstr "ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "ಡೀಬಗ್ ಪ್ರಾರಂಭಿಸಿದ ದಿನಾಂಕ."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "ಡೇಟಾ ಮೂಲದ ಆಂತರಿಕ ID."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "ಡೇಟಾ ಮೂಲ ಡೀಬಗ್ ಪರಿಶೀಲನೆಯ ಸ್ಥಿತಿ."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "ಬರೆಯಬಹುದಾದ"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "ಡೇಟಾ ಸಂಗ್ರಾಹಕ ಅಥವಾ ವೆಬ್ ಸೈಟ್‌ಗೆ ಬರೆಯುವ ಪ್ರವೇಶವಿದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "ಡೇಟಾ ಮೂಲವು ಪೋಲರ್ ಕ್ಯಾಶ್‌ನಲ್ಲಿದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "ಸಕ್ರಿಯ"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "ಡೇಟಾ ಮೂಲ ಸಕ್ರಿಯಗೊಂಡಿದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD ಹೊಂದಾಣಿಕೆ"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "RRDfile ಡೇಟಾ ಮೂಲ ಟೆಂಪ್ಲೇಟ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "ಮಾನ್ಯ ಡೇಟಾ"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "RRDfile ಇತ್ತೀಚೆಗೆ ಉತ್ತಮ ಡೇಟಾ ಪಡೆಯುತ್ತಿದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD ನವೀಕರಿಸಲಾಗಿದೆ"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "RRDfile ಗೆ ಸರಿಯಾಗಿ ಬರೆಯಲಾಗಿದೆಯೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "ಸಮಸ್ಯೆಗಳು"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "ಡೇಟಾ ಮೂಲಕ್ಕೆ ಕಂಡುಬಂದ ಸಮಸ್ಯೆಗಳ ಸಾರಾಂಶ."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "ಡೇಟಾ ಮೂಲಗಳು"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "ಡೀಬಗ್ ಮಾಡುತ್ತಿಲ್ಲ"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "ಪರಿಶೀಲನೆಗಳಿಲ್ಲ"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "ಕಂಡುಬಂದಿಲ್ಲ"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "ಸಮಸ್ಯೆಗಳು ಕಂಡುಬಂದಿವೆ!  RRDfile ನವೀಕರಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "ಆರಂಭಿಕ ಮೌಲ್ಯ ಕಂಡುಬಂದಿಲ್ಲ!  RRDfile ನವೀಕರಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "ವಿಶ್ಲೇಷಣೆ ಮತ್ತು RRDfile ನವೀಕರಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile ಮಾಲೀಕ"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "ವೆಬ್‌ಸೈಟ್ ಚಲಿಸುವ ಬಳಕೆದಾರ"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "ಪೋಲರ್ ಚಲಿಸುವ ಬಳಕೆದಾರ"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "RRA ಫೋಲ್ಡರ್ ಅನ್ನು ಪೋಲರ್ ಬರೆಯಬಹುದೇ?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "RRDfile ಅನ್ನು ಪೋಲರ್ ಬರೆಯಬಹುದೇ?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "RRDfile ಅಸ್ತಿತ್ವದಲ್ಲಿದೆಯೇ?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "ಡೇಟಾ ಮೂಲವನ್ನು ಸಕ್ರಿಯ ಎಂದು ಹೊಂದಿಸಲಾಗಿದೆಯೇ?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "ಪೋಲರ್ ಮಾನ್ಯ ಡೇಟಾ ಪಡೆದಿದೆಯೇ?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "RRDfile ನವೀಕರಿಸಲಾಗಿದೆಯೇ?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "ಮೊದಲ ಪರಿಶೀಲನೆಯ ಸಮಯಮುದ್ರೆ"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "ಎರಡನೇ ಪರಿಶೀಲನೆಯ ಸಮಯಮುದ್ರೆ"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "ನಾವು ಶೀರ್ಷಿಕೆಯನ್ನು ಪರಿವರ್ತಿಸಲು ಸಾಧ್ಯವಾಯಿತೇ?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "ಡೇಟಾ ಮೂಲ RRDfile ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆಯೇ?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "ಡೇಟಾ ಮೂಲ ಟ್ರಬಲ್‌ಶೂಟರ್ [ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೆ ಸ್ವಯಂ ರಿಫ್ರೆಶ್ ಆಗುತ್ತಿದೆ ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "ಈಗ ರಿಫ್ರೆಶ್ ಮಾಡಿ"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "ಡೇಟಾ ಮೂಲ ಟ್ರಬಲ್‌ಶೂಟರ್ [ RRDfile ನವೀಕರಣವಾಗುವವರೆಗೆ ಸ್ವಯಂ ರಿಫ್ರೆಶ್ ಆಗುತ್ತಿದೆ ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "ಡೇಟಾ ಮೂಲ ಟ್ರಬಲ್‌ಶೂಟರ್ [ ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "ವಿಶ್ಲೇಷಣೆಯನ್ನು ಮರುಚಾಲನೆ ಮಾಡಿ"
-
-#: data_debug.php
-msgid "Check"
-msgstr "ಪರಿಶೀಲಿಸಿ"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "ಮೌಲ್ಯ"
 
-#: data_debug.php
-msgid "Results"
-msgstr "ಫಲಿತಾಂಶಗಳು"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<ಹೊಂದಿಸಿಲ್ಲ>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "ಡೇಟಾ ಮೂಲ ದುರಸ್ತಿ ಶಿಫಾರಸುಗಳು"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "ಸಮಸ್ಯೆ"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "ಗುಣಲಕ್ಷಣ '%s' ಗಾಗಿ, ಸಮಸ್ಯೆ ಕಂಡುಬಂದಿದೆ '%s'"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "ಸೂಚಿಸಿದ ಸರಿಪಡಿಕೆಗಳನ್ನು ಅನ್ವಯಿಸಿ"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "ದುರಸ್ತಿ ಹಂತಗಳು [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "ದುರಸ್ತಿ ಹಂತಗಳು [ ಕಮಾಂಡ್ ಲೈನ್‌ನಿಂದ ಸರಿಪಡಿಕೆಯನ್ನು ಚಲಾಯಿಸಿ ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "ಆದೇಶ"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "ಡೇಟಾ ಮೂಲ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳ್ಳಲು ಕಾಯಲಾಗುತ್ತಿದೆ"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "ಅನ್ವಯಿಸುವುದಿಲ್ಲ"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "ವಿಫಲವಾಯಿತು"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "ಉತ್ತೀರ್ಣವಾಯಿತು"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "ಎಚ್ಚರಿಕೆ"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "ಎಲ್ಲಾ ಸಾಧನಗಳು"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "ಡೇಟಾ ಮೂಲ ಟ್ರಬಲ್‌ಶೂಟರ್ [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "ಸಾಧನವಿಲ್ಲ"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "ಎಲ್ಲಾ ಪರಿಶೀಲನೆಗಳನ್ನು ಅಳಿಸಿ"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "ಎಲ್ಲವನ್ನೂ ಚಲಾಯಿಸಿ"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "ಪ್ರಸ್ತುತ ಫಿಲ್ಟರ್ ಮಾಡಿದ ಡೇಟಾ ಮೂಲಗಳಲ್ಲಿ ಪರಿಶೀಲನೆಗಳನ್ನು ಚಲಾಯಿಸಿ ಮತ್ತು ಇತರ ಫಲಿತಾಂಶಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "ಪ್ರೊಫೈಲ್"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "ಎಲ್ಲಾ"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "ಡೀಬಗ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
