@@ -308,13 +308,13 @@ msgid "Matching Graphs"
 msgstr "Graf yang Sepadan"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cari"
 
@@ -326,12 +326,12 @@ msgid "Graphs"
 msgstr "Graf"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Lalai"
 
@@ -340,40 +340,28 @@ msgid "Part of Aggregate"
 msgstr "Sebahagian daripada Agregat"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Pergi"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Tetapkan/Segar Semula Penapis"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kosongkan"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Kosongkan Penapis"
 
@@ -382,10 +370,7 @@ msgstr "Kosongkan Penapis"
 msgid "Graph Title"
 msgstr "Tajuk Graf"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -406,11 +391,7 @@ msgstr "Saiz"
 msgid "No"
 msgstr "Tidak"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ya"
 
@@ -426,28 +407,15 @@ msgstr " [ Senarai Graf Tersuai Digunakan - Kosongkan untuk Set Semula ]"
 msgid "Aggregate Graphs"
 msgstr "Graf Agregat"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Templat"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Mana-mana"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Tiada"
 
@@ -919,7 +887,7 @@ msgstr "Masa Hidup"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -958,7 +926,7 @@ msgstr "Eksport"
 msgid "Export to a file"
 msgstr "Eksport ke fail"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Singkir"
 
@@ -966,9 +934,8 @@ msgstr "Singkir"
 msgid "Purge Discovered Devices"
 msgstr "Singkirkan Peranti yang Ditemui"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "T/A"
 
@@ -1023,11 +990,7 @@ msgstr "Pertanyaan Data"
 msgid "Graph Type"
 msgstr "Jenis Graf"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Didayakan"
 
@@ -1078,14 +1041,14 @@ msgstr "Bulanan"
 msgid "Threads"
 msgstr "Thread"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Dilumpuhkan"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Berjalan"
 
@@ -1098,8 +1061,8 @@ msgstr "Melahu"
 msgid "Never"
 msgstr "Tidak Pernah"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Segar Semula"
 
@@ -1201,344 +1164,61 @@ msgstr "Penyimpanan tetapan ke Pengumpul Data %d dilangkau kerana degupan."
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Penyimpanan tetapan ke Pengumpul Data %d Gagal."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "Jalankan Semakan"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Padam Semakan"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Nyahpepijat Sumber Data dimulakan."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Nyahpepijat Sumber Data menerima ID Sumber Data yang tidak sah."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Semua pembaikan RRDfile berjaya."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Satu atau lebih pembaikan RRDfile gagal.  Lihat log Kadupul untuk ralat."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Nyahpepijat Sumber Data automatik dijalankan semula selepas pembaikan."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Pembaikan Sumber Data menerima ID Sumber Data yang tidak sah."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Sumber Data yang diminta tidak tersedia."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Sumber Data"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Sumber Data untuk Dinyahpepijat"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Pengguna"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Pengguna yang meminta Nyahpepijat."
-
-#: data_debug.php
-msgid "Started"
-msgstr "Dimulakan"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Tarikh Nyahpepijat Dimulakan."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "ID dalaman Sumber Data."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Status Semakan Nyahpepijat Sumber Data."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Boleh Ditulis"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Menentukan sama ada Pengumpul Data atau Laman Web mempunyai akses Tulis."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Wujud"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Menentukan sama ada Sumber Data terletak dalam Cache Poller."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Aktif"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Menentukan sama ada Sumber Data Didayakan."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Padanan RRD"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Menentukan sama ada RRDfile sepadan dengan Templat Sumber Data."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Data Sah"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Menentukan sama ada RRDfile telah menerima Data terkini yang baik."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD Dikemas Kini"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Menentukan sama ada RRDfile telah ditulis dengan betul."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Isu"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Ringkasan isu yang ditemui untuk Sumber Data."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Sumber Data"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Tidak Dinyahpepijat"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Tiada Semakan"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Tidak Ditemui"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Belum Disemak"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Isu ditemui!  Menunggu kemas kini RRDfile"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Tiada Permulaan ditemui!  Menunggu kemas kini RRDfile"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Menunggu analisis dan kemas kini RRDfile"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Pemilik RRDfile"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Laman web dijalankan sebagai"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller dijalankan sebagai"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Adakah Folder RRA boleh ditulis oleh poller?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Adakah RRDfile boleh ditulis oleh poller?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Adakah RRDfile Wujud?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Adakah Sumber Data ditetapkan sebagai Aktif?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Adakah poller menerima data yang sah?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Adakah RRDfile dikemas kini?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Cap Masa Semakan Pertama"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Cap Masa Semakan Kedua"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Adakah kita dapat menukar tajuk?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Sumber Data sepadan dengan RRDfile?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Penyelesai Masalah Sumber Data [ Segar Semula Automatik hingga Selesai ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Segar Semula Sekarang"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Penyelesai Masalah Sumber Data [ Segar Semula Automatik hingga Kemas Kini RRDfile ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Penyelesai Masalah Sumber Data [ Analisis Selesai! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Jalankan Semula Analisis"
-
-#: data_debug.php
-msgid "Check"
-msgstr "Semakan"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Nilai"
 
-#: data_debug.php
-msgid "Results"
-msgstr "Keputusan"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<tidak ditetapkan>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Cadangan Pembaikan Sumber Data"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Isu"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Untuk atribut '%s', isu ditemui '%s'"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Gunakan Pembetulan yang Dicadangkan"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Langkah Pembaikan [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Langkah Pembaikan [ Jalankan Pembetulan daripada Baris Arahan ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Arahan"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Menunggu Semakan Sumber Data Selesai"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Tidak Berkenaan"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Gagal"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Lulus"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Amaran"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Semua Peranti"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Penyelesai Masalah Sumber Data [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Tiada Peranti"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Padam Semua Semakan"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Jalankan Semua"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Jalankan semakan pada Sumber Data yang sedang ditapis dan kekalkan keputusan lain"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Profil"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Semua"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Menyahpepijat"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php

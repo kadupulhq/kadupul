@@ -184,8 +184,8 @@ function plugin_manage_install_allrealms($plugin)
 
     $admin = db_fetch_row_prepared(
         'SELECT id
-		FROM user_auth
-		WHERE id = ?',
+        FROM user_auth
+        WHERE id = ?',
         array((int) $admin_user)
     );
 
@@ -197,8 +197,8 @@ function plugin_manage_install_allrealms($plugin)
 
     $realms = db_fetch_assoc_prepared(
         'SELECT *
-		FROM plugin_realms
-		WHERE plugin = ?',
+        FROM plugin_realms
+        WHERE plugin = ?',
         array($plugin)
     );
 
@@ -208,8 +208,8 @@ function plugin_manage_install_allrealms($plugin)
         $realm_id = (int) $realm['id'] + 100;
         $granted = db_execute_prepared(
             'REPLACE INTO user_auth_realm
-			(user_id, realm_id)
-			VALUES (?, ?)',
+            (user_id, realm_id)
+            VALUES (?, ?)',
             array((int) $admin_user, $realm_id)
         );
 
@@ -222,9 +222,9 @@ function plugin_manage_install_allrealms($plugin)
 
         $verified = db_fetch_cell_prepared(
             'SELECT 1
-			FROM user_auth_realm
-			WHERE user_id = ?
-			AND realm_id = ?',
+            FROM user_auth_realm
+            WHERE user_id = ?
+            AND realm_id = ?',
             array((int) $admin_user, $realm_id)
         );
 

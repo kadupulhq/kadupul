@@ -24,14 +24,14 @@ $path_mibcache_lock = $config['base_path'] . '/cache/mibcache/mibcache.lock';
 /* check mib cache table status */
 $mibcache_changed = db_fetch_cell_prepared(
     "SHOW TABLE STATUS
-	WHERE `Name` LIKE 'snmpagent_cache'
-	AND (UNIX_TIMESTAMP(`Update_time`)) >= ?",
+    WHERE `Name` LIKE 'snmpagent_cache'
+    AND (UNIX_TIMESTAMP(`Update_time`)) >= ?",
     array($last_time)
 );
 
 if ($mibcache_changed !== null || file_exists($path_mibcache) === false) {
     $objects = db_fetch_assoc("SELECT `oid`, LOWER(type) as type, `otype`, `max-access`, `value`
-		FROM snmpagent_cache");
+        FROM snmpagent_cache");
 
     if (cacti_sizeof($objects)) {
         $oids = array();

@@ -308,13 +308,13 @@ msgid "Matching Graphs"
 msgstr "Odpovídající grafy"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Hledat"
 
@@ -326,12 +326,12 @@ msgid "Graphs"
 msgstr "Grafy"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Výchozí"
 
@@ -340,40 +340,28 @@ msgid "Part of Aggregate"
 msgstr "Součást agregace"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Přejít"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavit/obnovit filtry"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Vymazat"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr "Vymazat filtry"
 
@@ -382,10 +370,7 @@ msgstr "Vymazat filtry"
 msgid "Graph Title"
 msgstr "Název grafu"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -406,11 +391,7 @@ msgstr "Velikost"
 msgid "No"
 msgstr "Ne"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ano"
 
@@ -426,28 +407,15 @@ msgstr " [ Použit vlastní seznam grafů - vymazáním obnovíte výchozí stav
 msgid "Aggregate Graphs"
 msgstr "Agregované grafy"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Šablona"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Libovolná"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php templates_import.php utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Žádná"
 
@@ -919,7 +887,7 @@ msgstr "Doba provozu"
 msgid "SNMP"
 msgstr "SNMP"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -958,7 +926,7 @@ msgstr "Exportovat"
 msgid "Export to a file"
 msgstr "Exportovat do souboru"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Vyčistit"
 
@@ -966,9 +934,8 @@ msgstr "Vyčistit"
 msgid "Purge Discovered Devices"
 msgstr "Vyčistit objevená zařízení"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -1023,11 +990,7 @@ msgstr "Datový dotaz"
 msgid "Graph Type"
 msgstr "Typ grafu"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
-#: include/global_settings.php lib/api_automation.php lib/html_reports.php
-#: managers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Enabled"
 msgstr "Povoleno"
 
@@ -1078,14 +1041,14 @@ msgstr "Měsíčně"
 msgid "Threads"
 msgstr "Vlákna"
 
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
+#: data_sources.php data_templates.php include/global_arrays.php
 #: include/global_settings.php lib/api_automation.php lib/html.php
 #: lib/html_reports.php lib/html_utility.php managers.php pollers.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Disabled"
 msgstr "Zakázáno"
 
-#: data_debug.php pollers.php utilities.php
+#: pollers.php utilities.php
 msgid "Running"
 msgstr "Běží"
 
@@ -1098,8 +1061,8 @@ msgstr "Nečinný"
 msgid "Never"
 msgstr "Nikdy"
 
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
 msgid "Refresh"
 msgstr "Obnovit"
 
@@ -1201,344 +1164,61 @@ msgstr "Uložení nastavení do sběrače dat %d bylo přeskočeno kvůli heartb
 msgid "Settings save to Data Collector %d Failed."
 msgstr "Uložení nastavení do sběrače dat %d se nezdařilo."
 
-#: data_debug.php
-msgid "Run Check"
-msgstr "Spustit kontrolu"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Odstranit kontrolu"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Ladění zdroje dat bylo zahájeno."
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Ladění zdroje dat obdrželo neplatné ID zdroje dat."
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Všechny opravy RRDfile byly úspěšné."
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Jedna nebo více oprav RRDfile se nezdařila.  Chyby naleznete v protokolu Kadupul."
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Automatické ladění zdroje dat je po opravě spuštěno znovu."
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Oprava zdroje dat obdržela neplatné ID zdroje dat."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Požadovaný zdroj dat není dostupný."
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
+#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
 msgid "Data Source"
 msgstr "Zdroj dat"
 
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Zdroj dat k ladění"
-
-#: data_debug.php lib/html.php utilities.php
+#: lib/html.php utilities.php
 msgid "User"
 msgstr "Uživatel"
 
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Uživatel, který ladění vyžádal."
-
-#: data_debug.php
-msgid "Started"
-msgstr "Zahájeno"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Datum zahájení ladění."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Interní ID zdroje dat."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Stav kontroly ladění zdroje dat."
-
-#: data_debug.php lib/installer.php package_import.php
+#: lib/installer.php package_import.php
 msgid "Writable"
 msgstr "Zapisovatelné"
 
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Určuje, zda má sběrač dat nebo web přístup pro zápis."
-
-#: data_debug.php templates_import.php
+#: templates_import.php
 msgid "Exists"
 msgstr "Existuje"
 
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Určuje, zda se zdroj dat nachází v cache pollera."
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php plugins.php
 msgid "Active"
 msgstr "Aktivní"
 
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Určuje, zda je zdroj dat povolen."
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Shoda RRD"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Určuje, zda RRDfile odpovídá šabloně zdroje dat."
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Platná data"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Určuje, zda RRDfile v poslední době dostával platná data."
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD aktualizováno"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Určuje, zda byl do RRDfile zápis proveden správně."
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Problémy"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Souhrn problémů nalezených u zdroje dat."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
 msgid "Data Sources"
 msgstr "Zdroje dat"
 
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Neladí se"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Žádné kontroly"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php templates_import.php
 msgid "Not Found"
 msgstr "Nenalezeno"
 
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Dosud nezkontrolováno"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Byly nalezeny problémy!  Čeká se na aktualizaci RRDfile"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Nebyl nalezen počáteční stav!  Čeká se na aktualizaci RRDfile"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Čeká se na analýzu a aktualizaci RRDfile"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Vlastník RRDfile"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Web běží jako"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller běží jako"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Je složka RRA zapisovatelná pro poller?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Je RRDfile zapisovatelný pro poller?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Existuje RRDfile?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Je zdroj dat nastaven jako aktivní?"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Obdržel poller platná data?"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Byl RRDfile aktualizován?"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Časové razítko první kontroly"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Časové razítko druhé kontroly"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Podařilo se nám převést název?"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Odpovídá zdroj dat souboru RRDfile?"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Diagnostika zdroje dat [ automatické obnovování do dokončení ] %s"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Obnovit nyní"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Diagnostika zdroje dat [ automatické obnovování do aktualizace RRDfile ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Diagnostika zdroje dat [ Analýza dokončena! %s ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Spustit analýzu znovu"
-
-#: data_debug.php
-msgid "Check"
-msgstr "Kontrola"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
+#: include/global_form.php lib/rrd.php utilities.php
 msgid "Value"
 msgstr "Hodnota"
 
-#: data_debug.php
-msgid "Results"
-msgstr "Výsledky"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<nenastaveno>"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Doporučení k opravě zdroje dat"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Problém"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "U atributu '%s' byl nalezen problém '%s'"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Použít navrhované opravy"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Kroky opravy [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Kroky opravy [ Spustit opravu z příkazového řádku ]"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Příkaz"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Čeká se na dokončení kontroly zdroje dat"
-
-#: data_debug.php lib/graphs.php
+#: lib/graphs.php
 msgid "Not Applicable"
 msgstr "Nelze použít"
 
-#: data_debug.php utilities.php
+#: utilities.php
 msgid "Failed"
 msgstr "Selhalo"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Passed"
 msgstr "Úspěšné"
 
-#: data_debug.php lib/installer.php
+#: lib/installer.php
 msgid "Warning"
 msgstr "Varování"
 
-#: data_debug.php
-msgid "All Devices"
-msgstr "Všechna zařízení"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Diagnostika zdroje dat [ %s ]"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Žádné zařízení"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Odstranit všechny kontroly"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Spustit vše"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Spustit kontroly na aktuálně filtrovaných zdrojích dat a zachovat ostatní výsledky"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
+#: data_sources.php data_templates.php lib/html.php
 msgid "Profile"
 msgstr "Profil"
 
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Vše"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Ladí se"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
