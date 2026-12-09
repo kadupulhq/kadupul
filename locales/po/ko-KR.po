@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2024-04-20 19:06-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -210,9 +210,8 @@ msgstr "집계에서 새 집계 만들기"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "기본값"
 
@@ -398,9 +397,8 @@ msgstr "반환"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "검색"
 
@@ -427,7 +425,7 @@ msgstr "크기"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "템플릿"
@@ -2578,7 +2576,7 @@ msgstr "그래프 [편집 : %s]"
 msgid "Graph [new]"
 msgstr "그래프 [신규]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "그래프 접근이 거부되었습니다"
 
@@ -3010,12 +3008,12 @@ msgstr "%d 메가 바이트"
 msgid "%d Min"
 msgstr "%d 분"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d 개월"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "개월 %d 개월"
@@ -3025,17 +3023,17 @@ msgstr "개월 %d 개월"
 msgid "%d Threads"
 msgstr "스레드 %d 개"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d주의"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d 주"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d 년"
@@ -4433,7 +4431,7 @@ msgstr "프린터 관련"
 msgid "RRD Check"
 msgstr "확인 실행"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD 클리너"
 
@@ -15253,102 +15251,6 @@ msgstr "이 데이터베이스 호스트 이름 '%s'을 (를) 이미 사용했�
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "이 호스트 이름 '%s'을 (를) 이미 사용했습니다. 중복되지 않는 호스트 이름을 입력하십시오."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "아카이브"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "모두 보관"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "모든 알 수없는 RRD 파일 보관 처리"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows에서는 자동 로컬 RRD 정리를 사용할 수 없습니다. 수동으로 정리하기 전에 모든 RRD 쓰기 프로세스를 중지하세요."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "지우기"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS 이름"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "삭제"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "전부 지움"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "모든 알 수없는 RRD 파일 삭제"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "삭제됨"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "가기"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "마지막으로 수정된"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "마지막 검사 :"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "사용하지 않은 RRD 파일 없음"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD 파일 이름"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD 파일"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRD 파일"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "새로 고침"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "크기 [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "템플릿 ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "업데이트 이후 시간"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "총 크기 [MB] :"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "그래프 사용 권한 모델을 변경한 후에도 그래프를 적절히 제어할 수 있도록 사용자 및 사용자 그룹 유효 그래프 사용 권한을 감사해야 합니다. 참고: 장치 또는 그래프 템플릿 그래프 사용 권한 모델의 모든 그래프를 제한하려면 기본 그래프 정책을 '거부' 로 설정해야 합니다."
@@ -15621,15 +15523,6 @@ msgstr "보기 -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "보기 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "치명적 : 스파이크 킬 금지"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "치명적: 스파이크 킬 방법 '%s'이(가) 유효하지 않습니다"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16405,6 +16298,11 @@ msgstr "이 도메인에 의미있는 이름을 입력하십시오. 이것은 �
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAP에서 가져온 전자 메일을 대체 할 필드입니다. (창문에 : 메일) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "가기"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "이 확인란을 선택하면 사용자는이 도메인을 사용하여 로그인 할 수 있습니다."
@@ -16472,6 +16370,11 @@ msgstr "이 그룹의 사용자가 사용자 정의 사용자 설정을 유지�
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "지우기"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "지우기"
 

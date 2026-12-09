@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Romanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Romanian\n"
@@ -209,9 +209,8 @@ msgstr "Creare agregat nou din agregate"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Implicit"
 
@@ -397,9 +396,8 @@ msgstr "Revenire"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Căutare"
 
@@ -426,7 +424,7 @@ msgstr "Dimensiune"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Șablon"
@@ -2619,7 +2617,7 @@ msgstr "Grafic [editare: %s]"
 msgid "Graph [new]"
 msgstr "Grafic [nou]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Acces la grafic refuzat"
 
@@ -3051,12 +3049,12 @@ msgstr "%d megaocteți"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d lună"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d luni"
@@ -3066,17 +3064,17 @@ msgstr "%d luni"
 msgid "%d Threads"
 msgstr "%d fire de execuție"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d săptămână"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d săptămâni"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d an"
@@ -4474,7 +4472,7 @@ msgstr "Legat de imprimante"
 msgid "RRD Check"
 msgstr "Verificare RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Curățare RRD"
 
@@ -15318,102 +15316,6 @@ msgstr "Ați folosit deja acest nume de gazdă al bazei de date '%s'.  Introduce
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Ați folosit deja acest nume de gazdă '%s'.  Introduceți un nume de gazdă care nu este duplicat."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arhivare"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arhivare toate"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arhivare toate RRDfile-urile necunoscute"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Curățarea automată locală a RRD nu este disponibilă pe Windows. Opriți toți scriitorii RRD înainte de curățarea manuală."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Golire"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Nume DS"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Ștergere"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Ștergere toate"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Ștergere toate RRDfile-urile necunoscute"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Șters"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Execută"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Ultima modificare"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Ultima scanare:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Niciun fișier RRD nefolosit"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Nume fișier RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Fișiere RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile-uri"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Rescanare"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Dimensiune [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID șablon"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Timp de la actualizare"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Dimensiune totală [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "După ce schimbați modelul de permisiuni pentru grafice, ar trebui să auditați permisiunile efective pentru grafice ale utilizatorilor și grupurilor de utilizatori, pentru a vă asigura că aveți în continuare un control adecvat asupra graficelor.  NOTĂ: Dacă doriți să restricționați toate graficele la nivelul modelului de permisiuni pentru grafice al dispozitivului sau al șablonului de grafic, politica implicită pentru grafice ar trebui setată la 'Refuzare'."
@@ -15694,15 +15596,6 @@ msgstr "exemplu -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "exemplu 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill nu este permis"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Metoda Spike Kill '%s' nu este validă"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16488,6 +16381,11 @@ msgstr "Introduceți un nume semnificativ pentru acest domeniu. Acesta va fi num
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Câmpul care va înlocui adresa de e-mail preluată din LDAP. (pe windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Execută"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Dacă această casetă este bifată, utilizatorii se vor putea autentifica folosind acest domeniu."
@@ -16555,6 +16453,11 @@ msgstr "Permite utilizatorilor acestui grup să păstreze setări personalizate 
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Golire"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Golire"
 

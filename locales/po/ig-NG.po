@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Igbo Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Igbo\n"
@@ -209,9 +209,8 @@ msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Ndabere"
 
@@ -397,9 +396,8 @@ msgstr "Laghachi"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Chọọ"
 
@@ -426,7 +424,7 @@ msgstr "Nha"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Atụmatụ"
@@ -2577,7 +2575,7 @@ msgstr "Eserese [dezie: %s]"
 msgid "Graph [new]"
 msgstr "Eserese [ọhụrụ]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Ajụrụ ohere eserese"
 
@@ -3009,12 +3007,12 @@ msgstr "Megabyte %d"
 msgid "%d Min"
 msgstr "Nkeji %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "Ọnwa %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "Ọnwa %d"
@@ -3024,17 +3022,17 @@ msgstr "Ọnwa %d"
 msgid "%d Threads"
 msgstr "Thread %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "Izu %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "Izu %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "Afọ %d"
@@ -4432,7 +4430,7 @@ msgstr "Nke Metụtara Ngwa Nbipụta"
 msgid "RRD Check"
 msgstr "Nyocha RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Onye Nhichapụ RRD"
 
@@ -15252,102 +15250,6 @@ msgstr "I jirila hostname database a '%s' na mbụ. Biko tinye hostname database
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "I jirila hostname a '%s' na mbụ. Biko tinye hostname na-abụghị nke e megharịrị."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Ebe Nchekwa Ochie"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Zobe Niile"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Zobe RRDfiles A Na-amaghị Niile"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Nchacha RRD dị n'ime akpaaka adịghị na Windows. Kwụsị ndị na-ede RRD niile tupu nchacha nke aka."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Kpochaa"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Aha DS"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Hichapụ"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Hichapụ Niile"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Hichapụ RRDfiles A Na-amaghị Niile"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Ehichapụrụ"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Gaa"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Mgbanwe Ikpeazụ"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Nyocha Ikpeazụ:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Enweghị Faịlụ RRD anaghị eji eme ihe"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Aha Faịlụ RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Faịlụ RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Nyochaa Ọzọ"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Nha [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID Atụmatụ"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Oge Kemgbe Mmelite"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Ngụkọta Nha [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Mgbe ị gbanwechara Ụdị Ikike Eserese, i kwesịrị inyocha ikike Eserese Dị Irè nke Ndị Ọrụ gị na Otu Ndị Ọrụ iji hụ na ị ka nwere njikwa zuru oke nke Eserese gị. NKỌWA: Ọ bụrụ na ịchọrọ igbochi Eserese niile na Ụdị Ikike Eserese Ngwaọrụ ma ọ bụ Tẹmpletị Eserese, ekwesịrị ịtọ Ụkpụrụ Eserese ndabere ka ọ bụrụ 'Jụ'."
@@ -15620,15 +15522,6 @@ msgstr "ọmụmaatụ -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ọmụmaatụ 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "NJỌ NKE UKWUU: Ekwereghị Mgbu Spike"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "NJỌ NKE UKWUU: Ụzọ Mgbu Spike '%s' Abaghị Uru"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16404,6 +16297,11 @@ msgstr "Tinye aha bara uru maka dọmenị a. Nke a ga-abụ aha na-apụta na M
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Ubi ga-anọchi email e wetara site na LDAP. (na windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Gaa"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ọ bụrụ na enyochara igbe nlele a, ndị ọrụ ga-enwe ike ịbanye site na iji ngalaba a."
@@ -16471,6 +16369,11 @@ msgstr "Kwere Ndị Ọrụ Otu a ka ha debe Ntọala Onye Ọrụ omenala"
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Kpochaa"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Kpochaa"
 

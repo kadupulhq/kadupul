@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -209,9 +209,8 @@ msgstr "Unda Mjumuisho Mpya kutoka Mijumuisho"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Chaguomsingi"
 
@@ -397,9 +396,8 @@ msgstr "Rudi"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tafuta"
 
@@ -426,7 +424,7 @@ msgstr "Ukubwa"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Kiolezo"
@@ -2598,7 +2596,7 @@ msgstr "Grafu [hariri: %s]"
 msgid "Graph [new]"
 msgstr "Grafu [mpya]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Ufikiaji wa grafu umekataliwa"
 
@@ -3030,12 +3028,12 @@ msgstr "Megabytes %d"
 msgid "%d Min"
 msgstr "Dak %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "Mwezi %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "Miezi %d"
@@ -3045,17 +3043,17 @@ msgstr "Miezi %d"
 msgid "%d Threads"
 msgstr "Nyuzi %d"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "Wiki %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "Wiki %d"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "Mwaka %d"
@@ -4453,7 +4451,7 @@ msgstr "Inayohusiana na Printa"
 msgid "RRD Check"
 msgstr "Ukaguzi wa RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Kisafishaji cha RRD"
 
@@ -15285,102 +15283,6 @@ msgstr "Tayari umetumia jina hili la mwenyeji la hifadhidata '%s'.  Tafadhali in
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Tayari umetumia jina hili la mwenyeji '%s'.  Tafadhali ingiza jina la mwenyeji lisilorudiwa."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Hifadhi kwenye kumbukumbu"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Hifadhi Zote kwenye Kumbukumbu"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Hifadhi RRDfiles Zote Zisizojulikana kwenye Kumbukumbu"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Usafishaji otomatiki wa RRD wa ndani haupatikani kwenye Windows. Simamisha waandishi wote wa RRD kabla ya usafishaji wa mkono."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Safisha"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "Kitambulisho cha DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Jina la DS"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Futa"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Futa Zote"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Futa RRDfiles Zote Zisizojulikana"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Imefutwa"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Nenda"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Ilibadilishwa Mwisho"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Uchanganuzi wa Mwisho:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Hakuna Faili za RRD zisizotumika"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Jina la Faili ya RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Faili za RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "Faili za RRD"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Changanua Tena"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Ukubwa [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Kitambulisho cha Kiolezo"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Muda Tangu Sasisho"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Ukubwa wa Jumla [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Baada ya kubadilisha Muundo wa Ruhusa za Grafu unapaswa kukagua ruhusa fanisi za Grafu za Watumiaji na Vikundi vyako vya Watumiaji ili kuhakikisha kuwa bado una udhibiti wa kutosha wa Grafu zako. KUMBUKA: Ikiwa unataka kuzuia Grafu zote katika Muundo wa Ruhusa za Grafu za Kifaa au Kiolezo cha Grafu, Sera chaguomsingi ya Grafu inapaswa kuwekwa kuwa 'Kataa'."
@@ -15657,15 +15559,6 @@ msgstr "mfano -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "mfano 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "HATARI: Spike Kill Hairuhusiwi"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "HATARI: Mbinu ya Spike Kill '%s' ni Batili"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16446,6 +16339,11 @@ msgstr "Ingiza jina lenye maana kwa kikoa hiki. Hili litakuwa jina linaloonekana
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Uga utakaobadilisha barua pepe iliyochukuliwa kutoka LDAP. (kwenye windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Nenda"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ikiwa kisanduku hiki kimetiwa tiki, watumiaji wataweza kuingia kwa kutumia kikoa hiki."
@@ -16513,6 +16411,11 @@ msgstr "Ruhusu Watumiaji wa Kikundi hiki kuhifadhi Mipangilio maalum ya Mtumiaji
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Safisha"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Safisha"
 

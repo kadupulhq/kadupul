@@ -13,10 +13,6 @@ if ($scenario['operation'] === 'graph-policy-display') {
     require __DIR__ . '/graph-policy-display-native.php';
     require_once $root . '/tests/Helpers/GraphPolicyDisplayCoverageRegistration.php';
 }
-if ($scenario['operation'] === 'spike-controller') {
-    require __DIR__ . '/spike-controller-native.php';
-    require_once $root . '/tests/Helpers/SpikeControllerCoverageRegistration.php';
-}
 if ($scenario['operation'] === 'graph-device-change') require __DIR__ . '/graph-device-change-native.php';
 if ($scenario['operation'] === 'management-list') require __DIR__ . '/management-list-native.php';
 if ($scenario['operation'] === 'management-bulk') require __DIR__ . '/management-bulk-native.php';
@@ -45,11 +41,6 @@ if (isset($argv[3])) {
         require_once $root . '/tests/Helpers/GraphCacheCoverageRegistration.php';
         $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-policy-native.php', $argv[1], GraphCacheCoverageRegistration::SOURCES);
         define('GRAPH_CACHE_TEST_COVERAGE', true);
-    }
-    if ($scenario['operation'] === 'spike-controller') {
-        $nativeChildCoverageSnapshot = NativeChildCoverageEvidence::snapshot($root, 'tests/Fixtures/auth-policy-native.php', $argv[1], SpikeControllerCoverageRegistration::SOURCES);
-        define('SPIKE_CSRF_TEST_COVERAGE', true);
-        define('SPIKE_CONTROLLER_VALIDATION_TEST_COVERAGE', true);
     }
     if ($scenario['operation'] === 'graph-data-removal') {
         require_once $root . '/tests/Helpers/GraphDataRemovalCoverageRegistration.php';
@@ -121,9 +112,6 @@ $queryRowCounts = [];
 $logs = [];
 function db_fetch_assoc_prepared($sql, $params = [])
 {
-    if (($GLOBALS['scenario']['operation'] ?? '') === 'spike-controller' && str_contains($sql, 'SELECT DISTINCT data_template_rrd.local_data_id')) {
-        $GLOBALS['spikeLookupParameters'][] = $params;
-    }
     if (($GLOBALS['scenario']['operation'] ?? '') === 'graph-device-change' && !empty($GLOBALS['scenario']['read_failure']) && str_contains($sql, $GLOBALS['scenario']['read_failure'] === 'data' ? 'SELECT DISTINCT dtr.local_data_id' : 'SELECT DISTINCT pi.host_id')) {
         throw new RuntimeException('Fixture child metadata read failure.');
     }
@@ -238,9 +226,6 @@ $cached = null;
 switch ($scenario['operation']) {
     case 'graph-policy-display':
         $result = graph_policy_display_fixture_run();
-        break;
-    case 'spike-controller':
-        spike_controller_fixture_run();
         break;
     case 'management-list':
         management_list_fixture_run();

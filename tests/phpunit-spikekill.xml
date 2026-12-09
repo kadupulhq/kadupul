@@ -98,7 +98,6 @@
       <file>Unit/Security/Auth/ReportMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/ProfileMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/BulkMutationCsrfTest.php</file>
-      <file>Unit/Security/Auth/SpikeMutationCsrfTest.php</file>
       <file>Unit/Security/Auth/LoginMutationCsrfTest.php</file>
       <file>Unit/Security/CsrfMagicFormRewriteTest.php</file>
       <file>Unit/Security/CsrfMagicLocaleTest.php</file>

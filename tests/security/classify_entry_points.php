@@ -2345,7 +2345,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '3d053081e74f495a7321b3481638fddbef4cd9b11ac65c4266362c2081c044ad',
+    'config/packages/framework.yaml' => 'ad4f91af43e94e467eb4c297fe3d964476ad5027a993e5bcbaa293535bb70b0b',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
@@ -2354,8 +2354,8 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Controller/SessionController.php' => '01f99f2bba9cf4d2aae8bf46e92fd42cc9a7f4fd236442898d1910dcfade2c0f',
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => 'b1281db6c041663f843acca9128954fffa334e2e315204efca6da818a20c63e0',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '79f99466f3a81db83919a1df75a9d3038061708b109ee30324c5bea7599ec4d7',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => '9aca9338880e00981350e7ce6a156aca83c9a55f733afad2cbc0ac46400640ba',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '564dd21d9af51a344d0d86c12aeace377bc198188e12f12b24fdddd5a7041a89',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
@@ -2429,6 +2429,40 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
     'platform_about' => ['src/Platform/Infrastructure/Symfony/Controller/AboutController.php', '/about'],
     'platform_about_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php', '/about/legacy'],
 ];
+
+// Routes decided by Symfony Security voters behind the native session firewall:
+// route name => [controller, path, grant]. The firewall is reviewed above; these
+// are the reviewed bytes of the controllers, their gate and the voters.
+const VOTER_ROUTES = [
+    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)'],
+    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
+    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
+    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates'],
+    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+];
+
+const VOTER_ROUTE_SOURCES = [
+    'src/Platform/Infrastructure/Symfony/RrdCleanerGate.php' => '637628b586ba29d0abf1ff8f0b1f1f9962b07766dc780306804bb614423f480f',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php' => '07e97d08893407cac34143420c775d2dfe2b81bcc204413e6aa8ccd8d0b1e162',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php' => 'edd9db011b309675505cd531ddeee2fc93d2a92c2cb08414a10b5cdc87651069',
+    'src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php' => '90481d213814f188ea7545c01315b8cf3ea59b02deb1274d808a9205eefffbfc',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php' => 'afb8edf1cad2dfbad964ca323dd25c48c730d9510f817f3e3b48aaff8d51d8c9',
+    'src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php' => '05c9561d7c9ba0f7ed0773e0049251d11e69cf0a1f7478acd2ea6e6a44f5a09a',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
+    'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
+];
+
+function voter_routes_reviewed(string $root): bool
+{
+    foreach (VOTER_ROUTE_SOURCES as $relative => $hash) {
+        if (!is_file($root . '/' . $relative) || hash_file('sha256', $root . '/' . $relative) !== $hash) {
+            return false;
+        }
+    }
+    return native_session_firewall_reviewed($root);
+}
 
 function native_session_firewall_reviewed(string $root): bool
 {
@@ -4878,6 +4912,15 @@ function symfony_routes(string $root, array $files): array
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
                                 $valid ? $route['detail'] . '; Symfony Security native session; ' . $grant
                                     : 'native session firewall handoff changed or is incomplete'];
+                            continue;
+                        }
+                        if (isset(VOTER_ROUTES[$route['name']])) {
+                            [$controller, $routePath, $grant] = VOTER_ROUTES[$route['name']];
+                            $valid = $path === $controller && $route['path'] === $routePath
+                                && $method->name->toString() === '__invoke' && voter_routes_reviewed($root);
+                            $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
+                                $valid ? $route['detail'] . '; Symfony Security native session; ' . $grant
+                                    : 'voter-gated route or its native session firewall changed or is incomplete'];
                             continue;
                         }
                         if ($route['native_session'] !== null) {

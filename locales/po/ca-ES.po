@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Catalan Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Catalan\n"
@@ -209,9 +209,8 @@ msgstr "Crea un agregat nou a partir d'agregats"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Per defecte"
 
@@ -397,9 +396,8 @@ msgstr "Torna"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cerca"
 
@@ -426,7 +424,7 @@ msgstr "Mida"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Plantilla"
@@ -2598,7 +2596,7 @@ msgstr "Gràfic [edita: %s]"
 msgid "Graph [new]"
 msgstr "Gràfic [nou]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Accés al gràfic denegat"
 
@@ -3030,12 +3028,12 @@ msgstr "%d megabytes"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mes"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mesos"
@@ -3045,17 +3043,17 @@ msgstr "%d mesos"
 msgid "%d Threads"
 msgstr "%d fils"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d setmana"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d setmanes"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d any"
@@ -4453,7 +4451,7 @@ msgstr "Relacionat amb impressores"
 msgid "RRD Check"
 msgstr "Comprovació d'RRD"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Netejador d'RRD"
 
@@ -15285,102 +15283,6 @@ msgstr "Ja heu utilitzat aquest nom d'amfitrió de base de dades «%s».  Introd
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Ja heu utilitzat aquest nom d'amfitrió «%s».  Introduïu un nom d'amfitrió no duplicat."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arxiva"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arxiva-ho tot"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arxiva tots els RRDfile desconeguts"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "La neteja automàtica local d'RRD no està disponible a Windows. Atureu tots els escriptors RRD abans de la neteja manual."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Esborra"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID del DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Nom del DS"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Suprimeix"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Suprimeix-ho tot"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Suprimeix tots els RRDfile desconeguts"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Suprimit"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Vés-hi"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Última modificació"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Última exploració:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Cap fitxer RRD no utilitzat"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Nom del fitxer RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Fitxers RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Torna a explorar"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Mida [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID de plantilla"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Temps des de l'actualització"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Mida total [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Després de canviar el model de permisos de gràfics, hauríeu d'auditar els permisos efectius de gràfics dels usuaris i dels grups d'usuaris per assegurar-vos que encara teniu un control adequat dels gràfics.  NOTA: si voleu restringir tots els gràfics en el model de permisos de gràfics per dispositiu o per plantilla de gràfic, la política de gràfics per defecte s'hauria de definir a «Denega»."
@@ -15657,15 +15559,6 @@ msgstr "exemple -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "exemple 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill no està permès"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: el mètode de Spike Kill «%s» no és vàlid"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16446,6 +16339,11 @@ msgstr "Introduïu un nom significatiu per a aquest domini. Serà el nom que apa
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Camp que substituirà el correu electrònic obtingut d'LDAP. (a Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Vés-hi"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Si aquesta casella està marcada, els usuaris podran iniciar la sessió amb aquest domini."
@@ -16513,6 +16411,11 @@ msgstr "Permet als usuaris d'aquest grup conservar paràmetres d'usuari personal
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Esborra"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Esborra"
 

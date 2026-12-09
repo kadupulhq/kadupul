@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2023-03-07 13:33+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -210,9 +210,8 @@ msgstr "Tạo tập hợp mới từ tập hợp"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Mặc định"
 
@@ -398,9 +397,8 @@ msgstr "Trở về trang cài đặt bắt buộc Plugins"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -427,7 +425,7 @@ msgstr "Kích thước"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Mẫu"
@@ -2578,7 +2576,7 @@ msgstr "Biểu đồ [chỉnh sửa: %s]"
 msgid "Graph [new]"
 msgstr "Biểu đồ [mới]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Truy cập đồ thị bị từ chối"
 
@@ -3010,12 +3008,12 @@ msgstr "%d Megabyte"
 msgid "%d Min"
 msgstr "%d tối thiểu"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Tháng"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Tháng"
@@ -3025,17 +3023,17 @@ msgstr "%d Tháng"
 msgid "%d Threads"
 msgstr "%d Chủ đề"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Tuần"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d Tuần"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Năm"
@@ -4433,7 +4431,7 @@ msgstr "Liên quan đến máy in"
 msgid "RRD Check"
 msgstr "Chạy kiểm tra"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Chất tẩy rửa RRD"
 
@@ -15253,102 +15251,6 @@ msgstr "Bạn đã sử dụng tên máy chủ cơ sở dữ liệu này '%s'. V
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Bạn đã sử dụng tên máy chủ này '%s'. Vui lòng nhập tên máy chủ không trùng lặp."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Lưu trữ"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Lưu trữ tất cả"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Lưu trữ tất cả RRDfiles không xác định"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Tính năng dọn dẹp RRD cục bộ tự động không khả dụng trên Windows. Hãy dừng tất cả trình ghi RRD trước khi dọn dẹp thủ công."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Xóa"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Tên DS"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Xóa"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Xóa Tất Cả"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Xóa tất cả RRDfiles không xác định"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Đã xóa"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Đi"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Sửa đổi lần cuối"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Lần quét cuối:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Không có tệp RRD không sử dụng"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Tên tệp RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Tập tin RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Quét lại"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Kích thước [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID mẫu"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Thời gian kể từ khi cập nhật"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Tổng kích thước [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Sau khi thay đổi Mô hình quyền đồ thị, bạn nên kiểm tra lại quyền Đồ thị hiệu lực của Người dùng và Nhóm người dùng để đảm bảo bạn vẫn kiểm soát đầy đủ các Đồ thị của mình. LƯU Ý: Nếu bạn muốn hạn chế tất cả Đồ thị ở Mô hình quyền đồ thị theo Thiết bị hoặc theo Mẫu đồ thị, Chính sách đồ thị mặc định phải được đặt thành 'Từ chối' (Deny)."
@@ -15621,15 +15523,6 @@ msgstr "ví dụ -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ví dụ 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill Không được phép"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Phương pháp Spike Kill ' %s' không hợp lệ"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16405,6 +16298,11 @@ msgstr "Nhập một tên có ý nghĩa cho tên miền này. Đây sẽ là tê
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Trường sẽ thay thế email được lấy từ LDAP. (trên windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Đi"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Nếu hộp kiểm này được chọn, người dùng sẽ có thể đăng nhập bằng tên miền này."
@@ -16472,6 +16370,11 @@ msgstr "Cho phép người dùng của nhóm này giữ cài đặt người dù
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Xóa"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Xóa"
 

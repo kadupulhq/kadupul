@@ -10,7 +10,7 @@ msgstr ""
 "#-#-#-#-#  cacti.pot (Kadupul 1.2.42)  #-#-#-#-#\n"
 "Project-Id-Version: Kadupul 1.2.42\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -320,9 +320,8 @@ msgstr ""
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr ""
 
@@ -337,9 +336,8 @@ msgstr ""
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr ""
 
@@ -431,7 +429,7 @@ msgstr ""
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php utilities.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr ""
@@ -2340,7 +2338,7 @@ msgstr ""
 msgid "Graph Item Fields"
 msgstr ""
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr ""
 
@@ -3305,7 +3303,7 @@ msgstr ""
 msgid "%d Day"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr ""
@@ -3353,22 +3351,22 @@ msgstr ""
 msgid "%d Days"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr ""
@@ -4826,7 +4824,7 @@ msgstr ""
 msgid "(Remove Item)"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr ""
 
@@ -14806,102 +14804,6 @@ msgstr ""
 msgid "No Data Collectors Found"
 msgstr ""
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr ""
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr ""
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr ""
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr ""
-
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr ""
@@ -14957,15 +14859,6 @@ msgstr ""
 
 #: settings.php
 msgid "Test Email Results"
-msgstr ""
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr ""
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
 msgstr ""
 
 #: templates_export.php
@@ -15706,6 +15599,11 @@ msgstr ""
 msgid "Domains"
 msgstr ""
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr ""
+
 #: user_domains.php
 msgid "Domain Name"
 msgstr ""
@@ -15921,6 +15819,11 @@ msgstr ""
 
 #: user_group_admin.php
 msgid "User Group Management"
+msgstr ""
+
+#: user_group_admin.php
+msgctxt "filter: reset"
+msgid "Clear"
 msgstr ""
 
 #: user_group_admin.php

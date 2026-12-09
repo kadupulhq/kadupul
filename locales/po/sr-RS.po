@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Serbian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Serbian\n"
@@ -209,9 +209,8 @@ msgstr "Креирај нови агрегат из агрегата"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Подразумевано"
 
@@ -397,9 +396,8 @@ msgstr "Назад"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Претрага"
 
@@ -426,7 +424,7 @@ msgstr "Величина"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Шаблон"
@@ -2619,7 +2617,7 @@ msgstr "Графикон [измена: %s]"
 msgid "Graph [new]"
 msgstr "Графикон [нови]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Приступ графикону је одбијен"
 
@@ -3051,12 +3049,12 @@ msgstr "%d мегабајта"
 msgid "%d Min"
 msgstr "%d мин"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d месец"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d месеци"
@@ -3066,17 +3064,17 @@ msgstr "%d месеци"
 msgid "%d Threads"
 msgstr "%d нити"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d недеља"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d недеље"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d година"
@@ -4474,7 +4472,7 @@ msgstr "Везано за штампаче"
 msgid "RRD Check"
 msgstr "RRD провера"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD чистач"
 
@@ -15318,102 +15316,6 @@ msgstr "Већ сте користили ово име хоста базе по�
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Већ сте користили ово име хоста '%s'.  Унесите име хоста које није дупликат."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Архивирај"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Архивирај све"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Архивирај све непознате RRDfile датотеке"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Аутоматско локално чишћење RRD датотека није доступно на Windows-у. Зауставите све RRD писце пре ручног чишћења."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Очисти"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ИД"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Назив DS-а"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Обриши"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Обриши све"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Обриши све непознате RRDfile датотеке"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Обрисано"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Иди"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Последња измена"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Последње скенирање:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Нема некоришћених RRD датотека"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Назив RRD датотеке"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD датотеке"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile датотеке"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Поново скенирај"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Величина [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ИД шаблона"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Време од ажурирања"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Укупна величина [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Након промене модела дозвола графикона требало би да проверите ефективне дозволе графикона ваших корисника и корисничких група да бисте се уверили да и даље имате одговарајућу контролу над графиконима.  НАПОМЕНА: Ако желите да ограничите све графиконе на нивоу модела дозвола уређаја или шаблона графикона, подразумевана политика графикона треба да буде постављена на 'Одбиј'."
@@ -15694,15 +15596,6 @@ msgstr "пример -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "пример 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "КРИТИЧНО: Spike Kill није дозвољен"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "КРИТИЧНО: Spike Kill метода '%s' је неисправна"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16488,6 +16381,11 @@ msgstr "Унесите смислен назив за овај домен. Ов�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Поље које ће заменити е-пошту преузету из LDAP-а. (на Windows-у: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Иди"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ако је ово поље означено, корисници ће моћи да се пријаве коришћењем овог домена."
@@ -16555,6 +16453,11 @@ msgstr "Дозволи корисницима ове групе да задрж�
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Очисти"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Очисти"
 

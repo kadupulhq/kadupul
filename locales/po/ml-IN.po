@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malayalam Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malayalam\n"
@@ -209,9 +209,8 @@ msgstr "അഗ്രഗേറ്റുകളിൽ നിന്ന് പുത�
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "സ്ഥിരസ്ഥിതി"
 
@@ -397,9 +396,8 @@ msgstr "മടങ്ങുക"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "തിരയുക"
 
@@ -426,7 +424,7 @@ msgstr "വലുപ്പം"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "ടെംപ്ലേറ്റ്"
@@ -2598,7 +2596,7 @@ msgstr "ഗ്രാഫ് [എഡിറ്റ്: %s]"
 msgid "Graph [new]"
 msgstr "ഗ്രാഫ് [പുതിയത്]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "ഗ്രാഫ് ആക്സസ് നിഷേധിച്ചു"
 
@@ -3030,12 +3028,12 @@ msgstr "%d മെഗാബൈറ്റ്"
 msgid "%d Min"
 msgstr "%d മിനിറ്റ്"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d മാസം"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d മാസം"
@@ -3045,17 +3043,17 @@ msgstr "%d മാസം"
 msgid "%d Threads"
 msgstr "%d ത്രെഡുകൾ"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d ആഴ്ച"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d ആഴ്ച"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d വർഷം"
@@ -4453,7 +4451,7 @@ msgstr "പ്രിന്റർ സംബന്ധമായത്"
 msgid "RRD Check"
 msgstr "RRD പരിശോധന"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD ക്ലീനർ"
 
@@ -15285,102 +15283,6 @@ msgstr "നിങ്ങൾ ഈ ഡാറ്റാബേസ് ഹോസ്റ്
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "നിങ്ങൾ ഈ ഹോസ്റ്റ്നാമം '%s' ഇതിനകം ഉപയോഗിച്ചിട്ടുണ്ട്.  ദയവായി ആവർത്തനമില്ലാത്ത ഒരു ഹോസ്റ്റ്നാമം നൽകുക."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "ആർക്കൈവ് ചെയ്യുക"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "എല്ലാം ആർക്കൈവ് ചെയ്യുക"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "അജ്ഞാതമായ എല്ലാ RRDfiles-ഉം ആർക്കൈവ് ചെയ്യുക"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "ഓട്ടോമാറ്റിക് ലോക്കൽ RRD ക്ലീനപ്പ് Windows-ൽ ലഭ്യമല്ല. മാനുവൽ ക്ലീനപ്പിന് മുമ്പ് എല്ലാ RRD റൈറ്ററുകളും നിർത്തുക."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "മായ്ക്കുക"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS പേര്"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "ഇല്ലാതാക്കുക"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "എല്ലാം ഇല്ലാതാക്കുക"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "അജ്ഞാതമായ എല്ലാ RRDfiles-ഉം ഇല്ലാതാക്കുക"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "ഇല്ലാതാക്കിയത്"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "പോകുക"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "അവസാനം പരിഷ്കരിച്ചത്"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "അവസാന സ്കാൻ:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "ഉപയോഗിക്കാത്ത RRD ഫയലുകളൊന്നുമില്ല"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD ഫയൽ പേര്"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD ഫയലുകൾ"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "വീണ്ടും സ്കാൻ ചെയ്യുക"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "വലുപ്പം [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ടെംപ്ലേറ്റ് ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "അപ്ഡേറ്റിന് ശേഷമുള്ള സമയം"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "ആകെ വലുപ്പം [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "ഗ്രാഫ് അനുമതി മോഡൽ മാറ്റിയ ശേഷം, നിങ്ങളുടെ ഗ്രാഫുകളിൽ മതിയായ നിയന്ത്രണം ഇപ്പോഴും ഉണ്ടെന്ന് ഉറപ്പാക്കാൻ നിങ്ങളുടെ ഉപയോക്താക്കളുടെയും ഉപയോക്തൃ ഗ്രൂപ്പുകളുടെയും ഫലപ്രദമായ ഗ്രാഫ് അനുമതികൾ ഓഡിറ്റ് ചെയ്യണം.  ശ്രദ്ധിക്കുക: ഉപകരണം അല്ലെങ്കിൽ ഗ്രാഫ് ടെംപ്ലേറ്റ് ഗ്രാഫ് അനുമതി മോഡലിൽ എല്ലാ ഗ്രാഫുകളും നിയന്ത്രിക്കാൻ ആഗ്രഹിക്കുന്നുവെങ്കിൽ, സ്ഥിര ഗ്രാഫ് നയം 'നിരസിക്കുക' ആയി സജ്ജമാക്കണം."
@@ -15657,15 +15559,6 @@ msgstr "ഉദാഹരണം -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "ഉദാഹരണം 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "ഗുരുതരം: സ്പൈക്ക് കിൽ അനുവദനീയമല്ല"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "ഗുരുതരം: സ്പൈക്ക് കിൽ രീതി '%s' അസാധുവാണ്"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16446,6 +16339,11 @@ msgstr "ഈ ഡൊമെയ്നിന് അർത്ഥവത്തായ ഒ
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAP-ൽ നിന്ന് എടുക്കുന്ന ഇമെയിലിന് പകരം വയ്ക്കുന്ന ഫീൽഡ്. (windows-ൽ: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "പോകുക"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "ഈ ചെക്ക്ബോക്സ് ടിക്ക് ചെയ്താൽ, ഉപയോക്താക്കൾക്ക് ഈ ഡൊമെയ്ൻ ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാൻ കഴിയും."
@@ -16513,6 +16411,11 @@ msgstr "ഈ ഗ്രൂപ്പിലെ ഉപയോക്താക്കള�
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "മായ്ക്കുക"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "മായ്ക്കുക"
 

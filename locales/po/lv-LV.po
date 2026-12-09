@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul 1.2.20\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:17-0800\n"
+"POT-Creation-Date: 2026-12-09 02:21-0800\n"
 "PO-Revision-Date: 2026-05-10 08:18+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -210,9 +210,8 @@ msgstr "Izveidojiet jaunu apkopojumu no apkopojumiem"
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Noklusējuma"
 
@@ -398,9 +397,8 @@ msgstr "Atgriezties"
 #: graphs.php graphs_new.php host_templates.php lib/api_automation.php
 #: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
 #: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: rrdcleaner.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Meklēt"
 
@@ -427,7 +425,7 @@ msgstr "Izmērs"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Veidne"
@@ -2620,7 +2618,7 @@ msgstr "Grafiks [rediģēt: %s]"
 msgid "Graph [new]"
 msgstr "Grafiks [jauns]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Piekļuve grafikam liegta"
 
@@ -3052,12 +3050,12 @@ msgstr "%d megabaiti"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mēnesis"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mēneši"
@@ -3067,17 +3065,17 @@ msgstr "%d mēneši"
 msgid "%d Threads"
 msgstr "%d pavedieni"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d nedēļa"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d nedēļas"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d gads"
@@ -4475,7 +4473,7 @@ msgstr "Saistīts ar printeri"
 msgid "RRD Check"
 msgstr "Palaist pārbaudi"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD tīrītājs"
 
@@ -15319,102 +15317,6 @@ msgstr "Jūs jau esat izmantojis šo datu bāzes resursdatora nosaukumu \"%s\". 
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Jūs jau esat izmantojis šo saimniekdatora nosaukumu \"%s\". Lūdzu, ievadiet saimniekdatora nosaukumu, kas nav dublikāts."
 
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arhīvs"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arhivēt visu"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arhivējiet visus nezināmos RRD failus"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automātiskā lokālā RRD tīrīšana sistēmā Windows nav pieejama. Pirms manuālas tīrīšanas apturiet visus RRD rakstītājus."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Notīrīt"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS nosaukums"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Dzēst"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Dzēst visu"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Dzēst visus nezināmos RRD failus"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Izdzēsts"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Palaist"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Pēdējoreiz veiktas izmaiņas"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Pēdējā skenēšana:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Nav neizmantotu RRD failu"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD faila nosaukums"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD faili"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRD faili"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Pārskenēt"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Izmērs [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Veidnes ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Laiks kopš atjaunināšanas"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Kopējais izmērs [MB]:"
-
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
 msgstr "Pēc grafika atļaujas modeļa maiņas jums ir jārevidē jūsu lietotāju un lietotāju grupu faktiskā grafika atļauja, lai pārliecinātos, ka jums joprojām ir atbilstoša kontrole pār jūsu grafikiem.  PIEZĪME: Ja vēlaties ierobežot visus grafikus ierīces vai grafika veidnes grafika atļauju modelī, noklusējuma grafika politikai jābūt iestatītai uz \"Noraidīt\"."
@@ -15695,15 +15597,6 @@ msgstr "piemērs -77.0374678"
 #: sites.php
 msgid "example 38.889488"
 msgstr "piemērs 38.889488"
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Spike Kill nav atļauts"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Spike Kill metode '%s' ir nederīga"
 
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
@@ -16489,6 +16382,11 @@ msgstr "Ievadiet šim domēnam nozīmīgu nosaukumu. Šis būs vārds, kas piete
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Lauks, kas aizstās e-pastu iegūtu no LDAP. (Windows: pasts) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Palaist"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Ja šī izvēles rūtiņa ir atzīmēta, lietotāji varēs pieteikties, izmantojot šo domēnu."
@@ -16556,6 +16454,11 @@ msgstr "Atļaut šīs grupas lietotājiem saglabāt pielāgotus lietotāja iesta
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Notīrīt"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Notīrīt"
 
