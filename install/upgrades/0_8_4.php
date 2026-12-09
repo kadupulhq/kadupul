@@ -749,8 +749,8 @@ function upgrade_to_0_8_4() {
 
 	if ($item !== false) {
 		for ($i=0; $i<cacti_sizeof($item); $i++) {
-			db_install_execute("UPDATE graph_templates_gprint SET hash=? WHERE id=?");
-				array(get_hash_gprint($item[$i]["id"]),$item[$i]["id"]);
+			db_install_execute("UPDATE graph_templates_gprint SET hash=? WHERE id=?",
+				array(get_hash_gprint($item[$i]["id"]),$item[$i]["id"]));
 		}
 	}
 

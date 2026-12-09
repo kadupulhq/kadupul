@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul 1.2.20\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 21:09-0800\n"
 "PO-Revision-Date: 2026-05-10 08:18+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,7 +113,7 @@ msgstr "Izlīdzināt"
 msgid "All Items"
 msgstr "Visi elementi"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -128,28 +128,26 @@ msgstr "Sasaistīt grafiku(s)"
 msgid "Associate with Aggregate"
 msgstr "Saistīt ar apkopojumu"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atcelt"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Notīrīt"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -187,11 +185,10 @@ msgstr "Noklikšķiniet 'Turpināt', lai atsaistītu tālāk norādīto(-os) gra
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Noklikšķiniet 'Turpināt', lai zem koka zara novietotu šādu(s) apkopoto(-s) grafiku(-us)."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Turpināt"
 
@@ -208,10 +205,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Izveidojiet jaunu apkopojumu no apkopojumiem"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -219,10 +216,9 @@ msgstr "Noklusējuma"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Dzēst"
 
@@ -247,12 +243,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Atdalīt ar apkopojumu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Doties"
 
@@ -276,10 +271,9 @@ msgstr "Grafiki"
 msgid "Hide Item Details"
 msgstr "Slēpt elementa informāciju"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -318,9 +312,9 @@ msgstr "Jauns agregāts"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Nē"
 
@@ -333,7 +327,7 @@ msgid "No Graphs Found"
 msgstr "Nav atrasts neviens grafiks"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -397,22 +391,21 @@ msgid "Return"
 msgstr "Atgriezties"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Meklēt"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atlasīt/Atjaunināt filtrus"
 
@@ -429,9 +422,9 @@ msgstr "Rādīt elementa informāciju"
 msgid "Size"
 msgstr "Izmērs"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Veidne"
@@ -478,10 +471,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Iespējot grafiku atkļūdošanas režīmu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Jā"
 
@@ -532,9 +525,8 @@ msgstr "Kopsavilkuma veidnes iestatījumus nevarēja apstiprināt. Pārskatiet g
 msgid "Deletable"
 msgstr "Dzēšams"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Grafika veidne"
 
@@ -558,6 +550,10 @@ msgstr "Veidnes nosaukums"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Veidnes"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -926,9 +922,8 @@ msgstr "Pēdējā pārbaude"
 msgid "Location"
 msgstr "Atrašanās vieta"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Nav pieejams"
 
@@ -952,7 +947,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Aptaujātaji (Pollers)"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Iztīrīt"
 
@@ -976,7 +971,7 @@ msgstr "SNMP nosaukums"
 msgid "Select Template"
 msgstr "Atlasiet veidni"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1021,8 +1016,8 @@ msgstr "Nerādīt"
 msgid "Edit Rule Settings"
 msgstr "Rediģēt kārtulas iestatījumus"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1261,361 +1256,6 @@ msgstr "Diagrammas skaits, kas izmanto šo krāsu."
 #: color.php
 msgid "Unnamed Color"
 msgstr "Nenosaukta krāsa"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktīvs"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Visi"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Visas ierīces"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Visi RRDfile labojumi bija veiksmīgi."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Lietojiet ieteiktos labojumus"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Automātiskā datu avota atkļūdošana tiek atkārtota pēc remonta."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Pārbaudīt"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Komanda"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Datu avots"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Datu avotu labošanas ieteikumi"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Datu avota problēmu novēršanas rīks [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Datu avota problēmu novēršanas rīks [ Analīze pabeigta! %s]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Datu avota problēmu novēršanas rīks [ Automātiskā atsvaidzināšana līdz pabeigšanai ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Datu avota problēmu novēršanas rīks [ Automātiskā atsvaidzināšana līdz RRD faila atjaunināšanai ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Datu avota atkļūdošana saņēma nederīgu datu avota ID."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Sākta datu avota atkļūdošana."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Datu avots atbilst RRDfile?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Datu avota remonts saņēma nederīgu datu avota ID."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Datu avoti"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Atkļūdošana"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Dzēst visus čekus"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Dzēst Pārbaudi"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Nosaka, vai datu apkopotājam vai vietnei ir rakstīšanas piekļuve."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Nosaka, vai datu avots ir iespējots."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Nosaka, vai datu avots atrodas aptaujātaja kešatmiņā."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Nosaka, vai RRDfile nesen ir saņēmis labus datus."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Nosaka, vai RRDfile tika pareizi ierakstīts."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Nosaka, vai RRDfails atbilst datu avota veidnei."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Vai aptaujātajs saņēma derīgus datus?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Atspējots"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Vai RRDfile pastāv?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Pastāv"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Neizdevās"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Vispirms pārbaudiet laika zīmogu"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "'%s' atribūtam, atrasta '%s' problēma"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Vai RRA mapei ir aptaujātāja rakstīšanas tiesības?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Vai RRDfile ir aptaujātaja rakstīšanas tiesības?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Vai datu avots ir iestatīts kā iespējots?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Izdot"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Darbi"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Problēmas atrastas! Gaida RRDfile atjauninājumu"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Nav čeku"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Nav ierīces"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Sākums nav atrasts! Gaida RRDfile atjauninājumu"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Nav piemērojams"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Vēl nav pārbaudīts"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Neatkļūdošana"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Nav atrasts"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Viens vai vairāki RRDfile labojumi neizdevās. Kļūdas skatiet Kadupul žurnālā."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Nokārtots"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Aptaujātajs palaists kā"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profils"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD spēle"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD atjaunināts"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRD faila īpašnieks"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Atsvaidzināt"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Atsvaidziniet tūlīt"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Labošanas darbības [%s]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Labošanas darbības [Palaidiet labošanu no komandrindas]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Atkārtoti palaist analīzi"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Rezultāti"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Palaist visu"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Palaist pārbaudi"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Veikt pārbaudi pašreiz filtrētiem datu avotiem un saglabāt citus rezultātus"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Procesā"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Otrā pārbaude laika zīmogs"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Sācies"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Datu avotam atrasto problēmu kopsavilkums."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Datu avota iekšējais ID."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Atkļūdošanas datu avots"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Atkļūdošanas sākšanas datums."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Datu avota atkļūdošanas pārbaudes statuss."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Lietotājs, kurš pieprasīja atkļūdošanu."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Pieprasītais datu avots nav pieejams."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Lietotājs"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Derīgi dati"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Vērtība"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Gaida datu avota pārbaudes pabeigšanu"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Gaida analīzi un RRDfile atjauninājumu"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Brīdinājums"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Vai RRDfile tika atjaunināts?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Vietne darbojas kā"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Vai mums izdevās pārvērst nosaukumu?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Rakstāms"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1856,6 +1496,12 @@ msgstr "Izmantotos datu vaicājumus nevar izdzēst. Izmantošana tiek definēta 
 msgid "Data Query Name"
 msgstr "Datu vaicājuma nosaukums"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Datu avots"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2036,9 +1682,19 @@ msgstr "(No ierīces: %s)"
 msgid "1 Minute"
 msgstr "1 minūte"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktīvs"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Agregāti"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Visi"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2121,6 +1777,11 @@ msgstr "Datu avota elementa lauki"
 msgid "Data Source Name"
 msgstr "Datu avota nosaukums"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Datu avoti"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2185,6 +1846,13 @@ msgstr[2] "Atspējot datu avotus"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Atspējot datu avotu."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Atspējots"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2270,6 +1938,10 @@ msgstr "Bāreņi"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Aptaujāšanas biežums"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profils"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3327,22 +2999,6 @@ msgstr "Dokumentācijas lapu '%s' nevarēja sasniegt lokāli."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "BRĪDINĀJUMS: Kadupul lapa:%s lietotājam:%s izraisīja kritisku kļūdu %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Klasika"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Ierīces veidnes nosaukums"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Ierīču veidnes"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Nepiešķirts"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "KRITISKA KĻŪDA: Lai piekļūtu šai Kadupul sadaļai, jums ir jāpiesakās."
@@ -4068,6 +3724,10 @@ msgstr "Izgūšanas laikā netika atrasta neviena ierīces veidne.  Lūdzu, pala
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Ierīces veidne ir atjaunināta. Atcerieties sinhronizēt ierīces, lai visas izmaiņas nosūtītu ierīcēm, kurās tiek izmantota šī ierīces veidne."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Ierīču veidnes"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5321,6 +4981,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Nevar palielināt paroles lauka izmēru, lūdzu, pārbaudiet db lietotāja atļaujas"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Nepiešķirts"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Radās neparedzēta kļūda"
 
@@ -5983,6 +5647,10 @@ msgstr "Izvēlieties šī datu vaicājuma ievades metodi. Šī ievades metode no
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Izvēlieties metodi, kuru vēlaties izmantot datu vākšanai šai datu ievades metodei."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Klasika"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -7019,6 +6687,10 @@ msgstr "Izmantojot slīpuma režīmu, diagrammu forma tiek izlīdzināta uz ekr�
 #: include/global_form.php
 msgid "VDEF Function"
 msgstr "VDEF funkcija"
+
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Vērtība"
 
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
@@ -10012,6 +9684,10 @@ msgid "Device Status"
 msgstr "Ierīces statuss"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Ierīces veidnes nosaukums"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "KĻŪDA: IP diapazoni diapazonā1-diapazons2 vairs netiek atbalstīti."
 
@@ -10072,6 +9748,10 @@ msgstr "Nav atbilstošu ierīču"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Nav koku izveides kritēriju"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Nav atrasts"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10429,6 +10109,11 @@ msgstr "Tīrīt žurnālu"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Atkārtotas kešošanās"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Atsvaidzināt"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11140,6 +10825,10 @@ msgstr "Apkopotā ierīce"
 msgid "Damaged Graph"
 msgstr "Bojāts grafiks"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Nav piemērojams"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11571,6 +11260,10 @@ msgstr "Laika zīmogi"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Izmantojiet sistēmas krāsu"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Lietotājs"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13074,6 +12767,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP nav servera konfigurētajā instalētāja atļauto sarakstā vai neatgrieza gaidīto rezultātu"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Nokārtots"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Ceļš nav rakstāms"
 
@@ -13486,8 +13183,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "BRĪDINĀJUMS: Jūsu operētājsistēmas ierīces veidne nav atrasta. Lai uzraudzītu savu Kadupul serveri, būs jāimportē ierīču veidnes vai Kadupul pakotnes."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Brīdinājums"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Tīmeklis"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Rakstāms"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15469,6 +15174,10 @@ msgstr "Attālās datu bāzes SSL atslēga"
 msgid "Remote Database User"
 msgstr "Attālās datu bāzes lietotājs"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Procesā"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "SNMP saņem"
@@ -16157,6 +15866,10 @@ msgstr "Kļūda"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Kļūda veidnē"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "Pastāv"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17455,6 +17168,10 @@ msgid "Estimated Maximum Records:"
 msgstr "Paredzamie maksimālie ieraksti:"
 
 #: utilities.php
+msgid "Failed"
+msgstr "Neizdevās"
+
+#: utilities.php
 msgid "Field Value"
 msgstr "Lauka vērtība"
 
@@ -18126,7 +17843,3 @@ msgstr "VDEF [jauns]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "Izmantotos VDEF nevar izdzēst. Izmantošana tiek definēta kā atsauce uz diagrammu vai diagrammas veidni."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

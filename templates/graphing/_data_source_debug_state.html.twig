@@ -1,0 +1,10 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+One check state as the legacy debug_icon() drew it, from config/icons.json,
+with an accessible name instead of colour alone.
+#}
+{% set icons = {pass: 'check-passed', fail: 'check-failed', warn: 'check-warning', running: 'check-running', na: 'check-na'} %}
+{% set labels = {pass: 'Passed', fail: 'Failed', warn: 'Warning', running: 'Running', na: 'Not Applicable'} %}
+{% if state in icons|keys %}<i class="{{ icon_class(icons[state]) }} debugState debugState-{{ state }}" role="img" aria-label="{{ labels[state]|trans({}, 'data_source_debug') }}" title="{{ labels[state]|trans({}, 'data_source_debug') }}"></i>{% endif %}
