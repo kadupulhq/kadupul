@@ -21,8 +21,9 @@ use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
+use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
 
-final class NativeSessionAuthenticator extends AbstractAuthenticator
+final class NativeSessionAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {
     public function __construct(
         private readonly NativeSessionRoutes $routes,
@@ -38,11 +39,12 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        // /session retains console admission; only About and the guest pages
-        // may restore a Basic or remembered login. Every adapter rechecks the
-        // native credential; only the guest pages accept a guest session.
+        // /session and console routes retain console admission; only About and
+        // the guest pages may restore a Basic or remembered login. Every adapter
+        // rechecks the native credential; only the guest pages accept a guest
+        // session.
         $actor = match (true) {
-            $request->attributes->get('_route') === 'session' => ($this->currentActor)(),
+            $this->routes->console($request) => ($this->currentActor)(),
             $this->routes->admitsGuest($request) => $this->viewer->viewer(),
             default => $this->access->authenticatedActor(),
         };
@@ -63,5 +65,14 @@ final class NativeSessionAuthenticator extends AbstractAuthenticator
     {
         // Keep each route's existing localized HTML or JSON refusal contract.
         return null;
+    }
+
+    /**
+     * An #[IsGranted] route reached without a console session. The body is
+     * plain text, as the routes' own refusals are, and never cached.
+     */
+    public function start(Request $request, ?AuthenticationException $authException = null): Response
+    {
+        return new Response('Authentication required.', 401, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 }

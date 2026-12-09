@@ -687,6 +687,12 @@ services:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorAccess
     Kadupul\Graphing\Application\Port\PaletteColorPreferences:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorPreferences
+    # Data Source Troubleshooter (data_debug.php).
+    Kadupul\Graphing\Application\Query\ListDataSourceDebugChecks: ~
+    Kadupul\Graphing\Application\Query\FindDataSourceDebugReport: ~
+    Kadupul\Graphing\Application\Command\StartDataSourceDebug: ~
+    Kadupul\Graphing\Application\Command\DeleteDataSourceDebug: ~
+    Kadupul\Graphing\Application\Command\RepairDataSource: ~
     Kadupul\Navigation\Infrastructure\:
         resource: '../src/Navigation/Infrastructure/'
     Kadupul\Navigation\Application\Command\SaveLink: ~

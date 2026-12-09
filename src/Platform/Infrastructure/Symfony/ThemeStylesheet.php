@@ -19,7 +19,7 @@ final class ThemeStylesheet
 {
     private const string DEFAULT_THEME = 'modern';
 
-    private ?string $path = null;
+    private ?string $theme = null;
 
     public function __construct(
         private readonly AuthenticatedAccess $access,
@@ -32,10 +32,16 @@ final class ThemeStylesheet
     #[AsTwigFunction('theme_stylesheet')]
     public function path(): string
     {
-        return $this->path ??= 'include/themes/' . $this->theme() . '/main.css';
+        return 'include/themes/' . $this->theme() . '/main.css';
     }
 
-    private function theme(): string
+    /** The installed theme the signed-in user would get on a legacy page. */
+    public function theme(): string
+    {
+        return $this->theme ??= $this->select();
+    }
+
+    private function select(): string
     {
         // The firewall's actor comes first: a guest page's guest session is
         // not a signed-in account, and checking it as one would revoke it.

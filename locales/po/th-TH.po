@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 22:54-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -112,10 +112,10 @@ msgstr "จัดแนว"
 msgid "All Items"
 msgstr "รายการทั้งหมด"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "ใดๆ"
 
@@ -136,21 +136,20 @@ msgid "Cancel"
 msgstr "ยกเลิก"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ล้าง"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ล้างตัวกรอง"
 
@@ -207,12 +206,12 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ค่าเริ่มต้น"
 
@@ -246,12 +245,11 @@ msgid "Disassociate with Aggregate"
 msgstr "ยกเลิกการเชื่อมโยงกับ Aggregate"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "ไป"
 
@@ -275,10 +273,9 @@ msgstr "กราฟ"
 msgid "Hide Item Details"
 msgstr "ซ่อนรายละเอียดรายการ"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "รหัส (ID)"
 
@@ -332,13 +329,13 @@ msgid "No Graphs Found"
 msgstr "ไม่พบกราฟ"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "ไม่มี"
 
@@ -396,22 +393,22 @@ msgid "Return"
 msgstr "ย้อนกลับ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ค้นหา"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
 
@@ -428,10 +425,10 @@ msgstr "แสดงรายละเอียดรายการ"
 msgid "Size"
 msgstr "ขนาด"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "เทมเพลต"
 
@@ -477,7 +474,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "เปิดโหมดดีบักกราฟ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -933,9 +930,8 @@ msgstr "ตรวจสอบล่าสุด"
 msgid "Location"
 msgstr "ตำแหน่งที่ตั้ง"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "ไม่มีข้อมูล (N/A)"
 
@@ -959,7 +955,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Poller"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "ล้างข้อมูลทั้งหมด"
 
@@ -983,7 +979,7 @@ msgstr "ชื่อ SNMP"
 msgid "Select Template"
 msgstr "เลือกเทมเพลต"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1024,8 @@ msgstr "ไม่ต้องแสดง"
 msgid "Edit Rule Settings"
 msgstr "แก้ไขการตั้งค่ากฎ"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1068,83 +1064,6 @@ msgstr "ไม่พบกฎ"
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "ฟอร์มกฎกราฟนี้หมดอายุแล้ว เปิดกฎอีกครั้งและใช้ฟอร์มปัจจุบัน"
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d นาที"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d นาที"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d วินาที"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "รายวัน"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "ปิดใช้งาน"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "ปิดใช้งาน"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "เปิดใช้งาน"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "ว่าง"
-
-#: tree.php
-msgid "Manual"
-msgstr "ด้วยตนเอง"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "รายเดือน"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "เครือข่าย"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "ไม่เคย"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "รีเฟรช"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "กำลังทำงาน"
-
-#: pollers.php
-msgid "Threads"
-msgstr "เธรด"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "รายสัปดาห์"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1341,345 +1260,6 @@ msgstr "จำนวนกราฟที่ใช้สีนี้"
 #: color.php
 msgid "Unnamed Color"
 msgstr "สีไม่มีชื่อ"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "ใช้งานอยู่"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "ทั้งหมด"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "อุปกรณ์ทั้งหมด"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "การซ่อมแซม RRDfile ทั้งหมดสำเร็จแล้ว"
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "ใช้การแก้ไขที่แนะนำ"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "กำลังรันการดีบัก Data Source อัตโนมัติซ้ำหลังจากการซ่อมแซม"
-
-#: data_debug.php
-msgid "Check"
-msgstr "ตรวจสอบ"
-
-#: data_debug.php
-msgid "Command"
-msgstr "คำสั่ง"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "แหล่งข้อมูล"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "คำแนะนำการซ่อมแซม Data Source"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "ตัวช่วยแก้ไขปัญหา Data Source [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "ตัวช่วยแก้ไขปัญหา Data Source [ การวิเคราะห์เสร็จสมบูรณ์! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "ตัวช่วยแก้ไขปัญหา Data Source [ รีเฟรชอัตโนมัติจนกว่าจะเสร็จสมบูรณ์ ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "ตัวช่วยแก้ไขปัญหา Data Source [ รีเฟรชอัตโนมัติจนกว่าจะอัปเดต RRDfile ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "ดีบัก Data Source ได้รับ Data Source ID ที่ไม่ถูกต้อง"
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "เริ่มการดีบัก Data Source แล้ว"
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Data Source ตรงกับ RRDfile หรือไม่?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "การซ่อมแซม Data Source ได้รับ Data Source ID ที่ไม่ถูกต้อง"
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "แหล่งข้อมูล"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "การดีบัก"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "ลบการตรวจสอบทั้งหมด"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "ลบการตรวจสอบ"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "กำหนดว่า Data Collector หรือเว็บไซต์มีสิทธิ์เขียนหรือไม่"
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "กำหนดว่า Data Source เปิดใช้งานอยู่หรือไม่"
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "กำหนดว่า Data Source อยู่ใน Poller Cache หรือไม่"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "กำหนดว่า RRDfile ได้รับข้อมูลล่าสุดที่ถูกต้องหรือไม่"
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "กำหนดว่า RRDfile ถูกเขียนข้อมูลอย่างถูกต้องหรือไม่"
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "กำหนดว่า RRDfile ตรงกับ Data Source Template หรือไม่"
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Poller ได้รับข้อมูลที่ถูกต้องหรือไม่?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "มี RRDfile อยู่หรือไม่?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "มีอยู่"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "ล้มเหลว"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "เวลาที่ตรวจสอบครั้งแรก"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "สำหรับแอตทริบิวต์ '%s' พบปัญหา '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "โฟลเดอร์ RRA สามารถเขียนได้โดย poller หรือไม่?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "RRDfile สามารถเขียนได้โดย poller หรือไม่?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Data Source ถูกตั้งค่าเป็น Active หรือไม่?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "ปัญหา"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "ปัญหา"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "พบปัญหา! กำลังรอการอัปเดต RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "ไม่มีการตรวจสอบ"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "ไม่มีอุปกรณ์"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "ไม่พบค่าเริ่มต้น! กำลังรอการอัปเดต RRDfile"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "ไม่สามารถใช้ได้"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "ยังไม่ได้ตรวจสอบ"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "ไม่ได้ดีบัก"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "ไม่พบ"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "การซ่อมแซมไฟล์ RRD อย่างน้อยหนึ่งรายการล้มเหลว ดูข้อผิดพลาดในบันทึกของ Kadupul"
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "ผ่าน"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller ทำงานในฐานะ"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "โปรไฟล์"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD ตรงกัน"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "อัปเดต RRD แล้ว"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "เจ้าของไฟล์ RRD"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "รีเฟรชทันที"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "ขั้นตอนการซ่อมแซม [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "ขั้นตอนการซ่อมแซม [ รันการแก้ไขจากบรรทัดคำสั่ง ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "รันการวิเคราะห์อีกครั้ง"
-
-#: data_debug.php
-msgid "Results"
-msgstr "ผลลัพธ์"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "รันทั้งหมด"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "รันการตรวจสอบ"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "รันการตรวจสอบกับแหล่งข้อมูลที่กรองอยู่ในปัจจุบันและคงผลลัพธ์อื่นๆ ไว้"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "การประทับเวลาการตรวจสอบครั้งที่สอง"
-
-#: data_debug.php
-msgid "Started"
-msgstr "เริ่มแล้ว"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "สรุปปัญหาที่พบสำหรับแหล่งข้อมูล"
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "รหัสภายในของแหล่งข้อมูล"
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "แหล่งข้อมูลที่จะดีบัก"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "วันที่เริ่มการดีบัก"
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "สถานะของการตรวจสอบดีบักแหล่งข้อมูล"
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "ผู้ใช้ที่ร้องขอการดีบัก"
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "แหล่งข้อมูลที่ร้องขอไม่พร้อมใช้งาน"
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "ผู้ใช้"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "ข้อมูลที่ถูกต้อง"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "ค่า"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "กำลังรอการตรวจสอบแหล่งข้อมูลให้เสร็จสมบูรณ์"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "กำลังรอการวิเคราะห์และการอัปเดตไฟล์ RRD"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "คำเตือน"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "ไฟล์ RRD ได้รับการอัปเดตหรือไม่?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "เว็บไซต์ทำงานในฐานะ"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "เราสามารถแปลงชื่อเรื่องได้หรือไม่?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "เขียนได้"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1912,6 +1492,12 @@ msgstr "ไม่สามารถลบ Data Queries ที่กำลัง�
 msgid "Data Query Name"
 msgstr "ชื่อ Data Query"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "แหล่งข้อมูล"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2063,6 +1649,18 @@ msgstr "ฟอร์ม Data Query นี้หมดอายุแล้ว �
 msgid "XML Path"
 msgstr "เส้นทาง XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d นาที"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d วินาที"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(จาก Data Template)"
@@ -2076,9 +1674,19 @@ msgstr "(จากอุปกรณ์: %s)"
 msgid "1 Minute"
 msgstr "1 นาที"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "กราฟรวม"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "ทั้งหมด"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2151,6 +1759,11 @@ msgstr "ฟิลด์รายการ Data Source"
 msgid "Data Source Name"
 msgstr "ชื่อแหล่งข้อมูล"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "แหล่งข้อมูล"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2194,6 +1807,11 @@ msgstr[0] "ลบ <strong>Graphs</strong> ทั้งหมดที่อ้�
 msgid "Device"
 msgstr "อุปกรณ์"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "ปิดใช้งาน"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2202,6 +1820,13 @@ msgstr[0] "ปิดใช้งาน Data Source"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "ปิดใช้งาน Data Source"
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "ปิดใช้งาน"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2215,6 +1840,12 @@ msgstr "แก้ไขอุปกรณ์"
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "แก้ไขกราฟ: '%s'"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "เปิดใช้งาน"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2277,6 +1908,10 @@ msgstr "ที่ถูกทิ้งร้าง"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "ช่วงเวลา Poller"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "โปรไฟล์"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3320,11 +2955,6 @@ msgstr "Data Query นี้ส่งคืน 0 แถว อาจเกิด
 msgid "You can run this Data Query in debug mode"
 msgstr "คุณสามารถรัน Data Query นี้ในโหมดดีบักได้"
 
-#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
-#, php-format
-msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
-msgstr "คำเตือน: หน้า Kadupul:%s สำหรับผู้ใช้:%s เกิดข้อผิดพลาดร้ายแรง %d!"
-
 #: host_templates.php
 msgid "Add Data Query"
 msgstr "เพิ่มคิวรีข้อมูล"
@@ -4044,6 +3674,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - ระดับ DEBUG สำหรับนักพัฒนา"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "รายวัน"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4789,6 +4423,10 @@ msgid "Month(s), Day of Week"
 msgstr "เดือน, วันในสัปดาห์"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "รายเดือน"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "หลายโดเมน LDAP/AD"
 
@@ -4815,6 +4453,15 @@ msgstr "เราเตอร์เครือข่าย"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "สวิตช์เครือข่าย"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "เครือข่าย"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "ไม่เคย"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5581,6 +5228,10 @@ msgstr "พุธ"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "สัปดาห์"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "รายสัปดาห์"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7128,6 +6779,10 @@ msgstr "การใช้โหมดความชัน (Slope Mode) จะ�
 msgid "VDEF Function"
 msgstr "ฟังก์ชัน VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "ค่า"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "ป้ายกำกับแนวตั้ง (--vertical-label)"
@@ -7227,6 +6882,11 @@ msgstr "%d คอลัมน์"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d ตัวอย่างค่าสูงสุด/ต่ำสุด"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d นาที"
 
 #: include/global_settings.php
 #, php-format
@@ -10176,6 +9836,10 @@ msgstr "ไม่มีอุปกรณ์ที่ตรงกัน"
 msgid "No Tree Creation Criteria"
 msgstr "ไม่มีเกณฑ์การสร้าง Tree"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "ไม่พบ"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "ไม่พร้อมทำงาน"
@@ -10532,6 +10196,11 @@ msgstr "ล้างบันทึก"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "การทำแคชใหม่"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "รีเฟรช"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11243,6 +10912,10 @@ msgstr "อุปกรณ์ที่รวมกลุ่ม (Aggregated Devic
 msgid "Damaged Graph"
 msgstr "กราฟเสียหาย"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "ไม่สามารถใช้ได้"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11674,6 +11347,10 @@ msgstr "การประทับเวลา"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "ใช้สีของระบบ"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "ผู้ใช้"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13177,6 +12854,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP ไม่อยู่ในรายการที่ตัวติดตั้งอนุญาตซึ่งกำหนดค่าไว้บนเซิร์ฟเวอร์ หรือไม่ได้ส่งคืนผลลัพธ์ที่คาดหวัง"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "ผ่าน"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "พาธไม่สามารถเขียนได้"
 
@@ -13589,8 +13270,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "คำเตือน: ไม่พบเทมเพลตอุปกรณ์สำหรับระบบปฏิบัติการของคุณ คุณจะต้องนำเข้าเทมเพลตอุปกรณ์หรือแพ็กเกจ Kadupul เพื่อเฝ้าติดตามเซิร์ฟเวอร์ Kadupul ของคุณ"
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "คำเตือน"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "เว็บ"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "เขียนได้"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15451,6 +15140,10 @@ msgstr[0] "เปิดใช้งาน Data Collector"
 msgid "Full Sync"
 msgstr "ซิงค์แบบเต็ม (Full Sync)"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "ว่าง"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "หากฐานข้อมูลระยะไกลใช้ SSL ในการเชื่อมต่อ ให้ทำเครื่องหมายที่ช่องทำเครื่องหมายด้านล่าง"
@@ -15538,6 +15231,10 @@ msgstr "คีย์ SSL ฐานข้อมูลระยะไกล"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "ผู้ใช้ฐานข้อมูลระยะไกล"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "กำลังทำงาน"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15683,6 +15380,10 @@ msgstr "ชื่อผู้ใช้ที่จะใช้เชื่อม
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "รหัสผ่านผู้ใช้ที่จะใช้เชื่อมต่อกับฐานข้อมูลระยะไกล"
+
+#: pollers.php
+msgid "Threads"
+msgstr "เธรด"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16102,6 +15803,11 @@ msgstr "รหัสผ่านของคุณต้องมีตัวเ
 msgid "Your password must contain at least 1 special character!"
 msgstr "รหัสผ่านของคุณต้องมีอักขระพิเศษอย่างน้อย 1 ตัว!"
 
+#: src/Platform/Infrastructure/Legacy/HelpErrorRuntime.php
+#, php-format
+msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
+msgstr "คำเตือน: หน้า Kadupul:%s สำหรับผู้ใช้:%s เกิดข้อผิดพลาดร้ายแรง %d!"
+
 #: src/Platform/Infrastructure/Legacy/InstallerCollectorConfiguration.php
 msgid "New Poller"
 msgstr "Poller ใหม่"
@@ -16215,6 +15921,10 @@ msgstr "ข้อผิดพลาด"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "ข้อผิดพลาดในเทมเพลต"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "มีอยู่"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -16356,6 +16066,10 @@ msgstr "สืบทอด"
 #: tree.php
 msgid "Last Edited"
 msgstr "แก้ไขล่าสุด"
+
+#: tree.php
+msgid "Manual"
+msgstr "ด้วยตนเอง"
 
 #: tree.php
 msgid "Natural"
@@ -17465,6 +17179,10 @@ msgstr "ข้อผิดพลาด: ไม่สามารถล้าง�
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "จำนวนระเบียนสูงสุดโดยประมาณ:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "ล้มเหลว"
 
 #: utilities.php
 msgid "Field Value"
