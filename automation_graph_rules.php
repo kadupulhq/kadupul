@@ -24,21 +24,25 @@ switch (get_request_var('action')) {
 
         break;
     case 'item_movedown':
+        graph_rule_device_criteria_moved();
         automation_graph_rules_item_movedown();
 
         header('Location: automation_graph_rules.php?action=edit&id=' . get_filter_request_var('id'));
         break;
     case 'item_moveup':
+        graph_rule_device_criteria_moved();
         automation_graph_rules_item_moveup();
 
         header('Location: automation_graph_rules.php?action=edit&id=' . get_filter_request_var('id'));
         break;
     case 'item_remove':
+        graph_rule_device_criteria_moved();
         automation_graph_rules_item_remove();
 
         header('Location: automation_graph_rules.php?action=edit&id=' . get_filter_request_var('id'));
         break;
     case 'item_edit':
+        graph_rule_device_item_moved();
         top_header();
         automation_graph_rules_item_edit();
         bottom_footer();
@@ -145,54 +149,8 @@ function save()
             header('Location: automation_graph_rules.php?header=false&action=edit&id=' . get_request_var('id') . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_ACTION);
         }
     } elseif (isset_request_var('save_component_automation_match_item')) {
-        /* ================= input validation ================= */
-        get_filter_request_var('id');
-        get_filter_request_var('item_id');
-        /* ==================================================== */
-
-        unset($save);
-        $save['id']        = form_input_validate(get_request_var('item_id'), 'item_id', '^[0-9]+$', false, 3);
-        $save['rule_id']   = form_input_validate(get_request_var('id'), 'id', '^[0-9]+$', false, 3);
-        $save['rule_type'] = AUTOMATION_RULE_TYPE_GRAPH_MATCH;
-        $save['sequence']  = form_input_validate(get_nfilter_request_var('sequence'), 'sequence', '^[0-9]+$', false, 3);
-        $save['operation'] = form_input_validate(get_nfilter_request_var('operation'), 'operation', '^[-0-9]+$', true, 3);
-        $save['field']     = form_input_validate(((isset_request_var('field') && get_nfilter_request_var('field') != '0') ? get_nfilter_request_var('field') : ''), 'field', '', true, 3);
-        $save['operator']  = form_input_validate((isset_request_var('operator') ? get_nfilter_request_var('operator') : ''), 'operator', '^[0-9]+$', true, 3);
-        $save['pattern']   = form_input_validate((isset_request_var('pattern') ? get_nfilter_request_var('pattern') : ''), 'pattern', '', true, 3);
-
-        /* Test for SQL injections */
-        $field_name = str_replace(array('ht.', 'h.', 'gt.', 'gl.', 'gtg.'), '', $save['field']);
-        $field_name = preg_replace('/[^a-zA-Z0-9_]/', '', $field_name);
-
-        if (!db_column_exists('host', $field_name) &&
-            !db_column_exists('host_template', $field_name) &&
-            !db_column_exists('graph_templates', $field_name) &&
-            !db_column_exists('graph_local', $field_name) &&
-            !db_column_exists('graph_templates_graph', $field_name)) {
-            raise_message('sql_injection', __('An attempt was made to perform a SQL injection in Graph automation'), MESSAGE_LEVEL_ERROR);
-
-            cacti_log(sprintf('ERROR: An attempt was made to perform a SQL Injection in Graph Automation from client address \'%s\'', get_client_addr()), false, 'SECURITY');
-
-            header('Location: automation_graph_rules.php?header=false&action=edit&id=' . get_request_var('id') . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_ACTION);
-
-            exit;
-        }
-
-        if (!is_error_message()) {
-            $item_id = sql_save($save, 'automation_match_rule_items');
-
-            if ($item_id) {
-                raise_message(1);
-            } else {
-                raise_message(2);
-            }
-        }
-
-        if (is_error_message()) {
-            header('Location: automation_graph_rules.php?header=false&action=item_edit&id=' . get_request_var('id') . '&item_id=' . (empty($item_id) ? get_request_var('item_id') : $item_id) . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_MATCH);
-        } else {
-            header('Location: automation_graph_rules.php?header=false&action=edit&id=' . get_request_var('id') . '&rule_type=' . AUTOMATION_RULE_TYPE_GRAPH_MATCH);
-        }
+        // Device Selection criteria moved to Symfony; the old form must not write.
+        graph_rule_settings_expired();
     } else {
         raise_message(2);
         header('Location: automation_graph_rules.php?header=false');
@@ -235,6 +193,46 @@ function graph_rule_settings_expired()
     exit;
 }
 
+/**
+ * Refuse an old Device Selection move or removal, which Symfony now handles,
+ * without writing. Graph Creation criteria are still changed here.
+ */
+function graph_rule_device_criteria_moved()
+{
+    get_filter_request_var('rule_type');
+
+    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
+        graph_rule_settings_expired();
+    }
+}
+
+/**
+ * Send an old Device Selection item link to the Symfony editor.
+ */
+function graph_rule_device_item_moved()
+{
+    /* ================= input validation ================= */
+    get_filter_request_var('id');
+    get_filter_request_var('item_id');
+    get_filter_request_var('rule_type');
+    /* ==================================================== */
+
+    if (get_request_var('rule_type') != AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
+        return;
+    }
+
+    if (isempty_request_var('id')) {
+        $target = 'app.php/automation/graph-rules';
+    } else {
+        // Relative targets keep subdirectory installations working.
+        $target = 'app.php/automation/graph-rules/' . (int) get_request_var('id') . '/criteria/device/' . (isempty_request_var('item_id') ? 'new' : (int) get_request_var('item_id') . '/edit');
+    }
+
+    header('Location: ' . $target, true, 302);
+
+    exit;
+}
+
 /* --------------------------
  Rule Item Functions
  -------------------------- */
@@ -246,9 +244,7 @@ function automation_graph_rules_item_movedown()
     get_filter_request_var('rule_type');
     /* ==================================================== */
 
-    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
-        move_item_down('automation_match_rule_items', get_request_var('item_id'), 'rule_id=' . get_request_var('id') . ' AND rule_type=' . get_request_var('rule_type'));
-    } elseif (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
+    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
         move_item_down('automation_graph_rule_items', get_request_var('item_id'), 'rule_id=' . get_request_var('id'));
     }
 }
@@ -261,9 +257,7 @@ function automation_graph_rules_item_moveup()
     get_filter_request_var('rule_type');
     /* ==================================================== */
 
-    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
-        move_item_up('automation_match_rule_items', get_request_var('item_id'), 'rule_id=' . get_request_var('id') . ' AND rule_type=' . get_request_var('rule_type'));
-    } elseif (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
+    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
         move_item_up('automation_graph_rule_items', get_request_var('item_id'), 'rule_id=' . get_request_var('id'));
     }
 }
@@ -275,9 +269,7 @@ function automation_graph_rules_item_remove()
     get_filter_request_var('rule_type');
     /* ==================================================== */
 
-    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
-        db_execute_prepared('DELETE FROM automation_match_rule_items WHERE id = ?', array(get_request_var('item_id')));
-    } elseif (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
+    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_ACTION) {
         db_execute_prepared('DELETE FROM automation_graph_rule_items WHERE id = ?', array(get_request_var('item_id')));
     }
 
@@ -298,11 +290,7 @@ function automation_graph_rules_item_edit()
     form_hidden_box('id', (isset_request_var('id') ? get_request_var('id') : '0'), '');
     form_hidden_box('item_id', (isset_request_var('item_id') ? get_request_var('item_id') : '0'), '');
 
-    if (get_request_var('rule_type') == AUTOMATION_RULE_TYPE_GRAPH_MATCH) {
-        form_hidden_box('save_component_automation_match_item', '1', '');
-    } else {
-        form_hidden_box('save_component_automation_graph_rule_item', '1', '');
-    }
+    form_hidden_box('save_component_automation_graph_rule_item', '1', '');
 
     form_save_button('automation_graph_rules.php?action=edit&id=' . get_request_var('id') . '&rule_type=' . get_request_var('rule_type'));
 
@@ -495,13 +483,8 @@ function automation_graph_rules_edit()
         print "<td colspan='2'><a class='linkEditMain' href='" . html_escape($config['url_path'] . 'app.php/automation/graph-rules/' . $rule['id'] . '/edit') . "'>" . __esc('Edit Rule Settings') . '</a></td></tr>';
         html_end_box(true, true);
 
-        # display graph rules for host match
-        display_match_rule_items(
-            __('Device Selection Criteria'),
-            $rule['id'],
-            AUTOMATION_RULE_TYPE_GRAPH_MATCH,
-            'automation_graph_rules.php'
-        );
+        # Device Selection criteria are edited in Symfony.
+        print "<table style='width:100%;text-align:center;'><tr><td class='textInfo right'><a class='linkEditMain' href='" . html_escape($config['url_path'] . 'app.php/automation/graph-rules/' . $rule['id'] . '/criteria') . "'>" . __esc('Device Selection Criteria') . '</a></td></tr></table>';
 
         # fetch graph action rules
         display_graph_rule_items(

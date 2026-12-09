@@ -74,6 +74,8 @@ $GLOBALS['nativePresentationObserver'] = static function (array &$result) use ($
             }
         }
     }
+    // CLI keeps the status a redirect or refusal set, but not its headers.
+    $result['status'] = http_response_code() ?: 200;
     $result['tree_queries'] = $connection->queries;
     $result['tree_state'] = NativeTreePresentation::snapshot($database);
     $result['row_cache'] = $database->query('SELECT * FROM user_auth_row_cache')->fetchAll(PDO::FETCH_ASSOC);
