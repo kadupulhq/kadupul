@@ -19,7 +19,7 @@ final readonly class AutomationBulkActionSpec
 {
     /**
      * @param array<string, mixed> $formOptions AutomationBulkActionType options
-     * @param array<string, mixed> $formData initial values besides the selection and revisions
+     * @param \Closure(non-empty-list<int>): array<string, mixed> $formData the selection's initial values besides its IDs and revisions
      * @param array<string, mixed> $routeParameters
      * @param array<string, mixed> $templateParameters
      * @param \Closure(non-empty-list<int>): array<int, array{name: string, revision: string}> $find the selected rows that exist, by ID
@@ -31,7 +31,7 @@ final readonly class AutomationBulkActionSpec
         public array $routeParameters,
         public string $returnRoute,
         public array $formOptions,
-        public array $formData,
+        public \Closure $formData,
         public string $template,
         public array $templateParameters,
         public int $maxSelection,

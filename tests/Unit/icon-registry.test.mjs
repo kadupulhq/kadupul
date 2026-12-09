@@ -77,7 +77,6 @@ const notMigrated = 'legacy page, not yet drawn from config/icons.json';
 const hardCoded = new Map([
   ['auth_changepassword.php', notMigrated],
   ['auth_profile.php', notMigrated],
-  ['data_queries.php', notMigrated],
   ['data_sources.php', notMigrated],
   ['data_templates.php', notMigrated],
   ['graph_templates.php', notMigrated],
