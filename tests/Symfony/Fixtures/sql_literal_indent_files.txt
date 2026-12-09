@@ -4,7 +4,6 @@ automation_tree_rules.php
 cli/plugin_manage.php
 cli/poller_replicate.php
 graph.php
-graph_image.php
 graph_templates_items.php
 include/global_form.php
 install/upgrades/1_2_31.php
