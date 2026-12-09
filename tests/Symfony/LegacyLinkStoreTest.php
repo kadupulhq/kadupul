@@ -29,7 +29,7 @@ final class LegacyLinkStoreTest extends TestCase
         $this->db = new \PDO('sqlite::memory:', options: [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
         $this->db->exec("CREATE TABLE user_auth(id INTEGER PRIMARY KEY, reset_perms INTEGER NOT NULL DEFAULT 0 CHECK(reset_perms BETWEEN 0 AND 4294967295)); INSERT INTO user_auth(id) VALUES(1);
             CREATE TABLE external_links (id INTEGER PRIMARY KEY AUTOINCREMENT, sortorder INTEGER, title TEXT, contentfile TEXT, style TEXT, extendedstyle TEXT, enabled TEXT, refresh INTEGER);
-            CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER, PRIMARY KEY(user_id,realm_id)); CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER);
+            CREATE TABLE user_auth_realm (user_id INTEGER, realm_id INTEGER, PRIMARY KEY(user_id,realm_id)); CREATE TABLE user_auth_group_realm (group_id INTEGER, realm_id INTEGER); CREATE TABLE user_auth_group_members (group_id INTEGER, user_id INTEGER);
             CREATE TABLE settings (name TEXT, value TEXT); INSERT INTO settings VALUES ('num_rows_table','25');");
         $database = new readonly class ($this->db) implements DatabaseConnection {
             public function __construct(private \PDO $db) {} public function get(): \PDO
@@ -134,9 +134,12 @@ final class LegacyLinkStoreTest extends TestCase
         $a = $this->create();
         $b = $this->create('B');
         $this->db->exec('INSERT INTO user_auth_group_realm VALUES (4,' . ($a + 10000) . ')');
+        $this->db->exec('INSERT INTO user_auth(id) VALUES (2), (3); INSERT INTO user_auth_group_members VALUES (4, 2), (5, 3)');
         $this->store->mutate(1, [$a], 'delete', $this->store->snapshot()['revision']);
         self::assertSame(0, (int) $this->db->query('SELECT COUNT(*) FROM user_auth_group_realm')->fetchColumn());
         self::assertSame(1, (int) $this->db->query('SELECT COUNT(*) FROM user_auth_realm')->fetchColumn());
+        // The direct and group holders' cached realm answers expire; user 3 held nothing.
+        self::assertSame([1 => 3, 2 => 1, 3 => 0], array_map('intval', $this->db->query('SELECT id, reset_perms FROM user_auth ORDER BY id')->fetchAll(\PDO::FETCH_KEY_PAIR)));
         self::assertSame(2, $this->store->snapshot()['links'][0]->sortorder);
     }
     public function testMovesRepairGapAndStaleReorderFails(): void
@@ -163,6 +166,7 @@ final class LegacyLinkStoreTest extends TestCase
         }
         self::assertSame($before, $this->store->snapshot()['revision']);
         self::assertSame(2, (int) $this->db->query('SELECT COUNT(*) FROM user_auth_realm')->fetchColumn());
+        self::assertSame(2, (int) $this->db->query('SELECT reset_perms FROM user_auth WHERE id = 1')->fetchColumn());
     }
     public function testCallerTransactionIsNeverRolledBack(): void
     {

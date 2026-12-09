@@ -248,6 +248,17 @@ final class ServerTimingTest extends TestCase
         self::assertFalse($response->headers->has('Server-Timing'));
     }
 
+    /** json_encode() drops a zero fraction by default, so 17.0 would be read back as the integer 17. */
+    public function testAWholeMillisecondDurationStaysAFloat(): void
+    {
+        new RequestProfileLog($this->logPath)->append('whole', '/healthz', 17.0, 1, 1024);
+
+        $line = file_get_contents($this->logPath);
+        self::assertIsString($line);
+        self::assertStringContainsString('"ms":17.0,', $line);
+        self::assertSame(17.0, json_decode($line, true, flags: JSON_THROW_ON_ERROR)['ms']);
+    }
+
     public function testSkipsARecordItCannotEncode(): void
     {
         new RequestProfileLog($this->logPath)->append('not-finite', '/healthz', INF, 1, 1024);
