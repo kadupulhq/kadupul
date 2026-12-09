@@ -540,9 +540,9 @@ $fields_data_template_template_edit = array(
 
 if (db_table_exists('data_source_profiles')) {
     $def_profile = db_fetch_cell('SELECT id
-		FROM data_source_profiles
-		ORDER BY `default`
-		DESC LIMIT 1');
+        FROM data_source_profiles
+        ORDER BY `default`
+        DESC LIMIT 1');
 } else {
     $def_profile = '1';
 }
@@ -960,13 +960,13 @@ $struct_graph_item = array(
         'friendly_name' => __('Data Source'),
         'method' => 'drop_sql',
         'sql' => 'SELECT
-			CONCAT_WS("",case when host.description is null then "No Device" when host.description is not null then host.description end," - ",data_template_data.name," (",data_template_rrd.data_source_name,")") AS name,
-			data_template_rrd.id
-			FROM (data_template_data,data_template_rrd,data_local)
-			LEFT JOIN host ON (data_local.host_id=host.id)
-			WHERE data_template_rrd.local_data_id=data_local.id
-			AND data_template_data.local_data_id=data_local.id
-			ORDER BY name',
+            CONCAT_WS("",case when host.description is null then "No Device" when host.description is not null then host.description end," - ",data_template_data.name," (",data_template_rrd.data_source_name,")") AS name,
+            data_template_rrd.id
+            FROM (data_template_data,data_template_rrd,data_local)
+            LEFT JOIN host ON (data_local.host_id=host.id)
+            WHERE data_template_rrd.local_data_id=data_local.id
+            AND data_template_data.local_data_id=data_local.id
+            ORDER BY name',
         'default' => '0',
         'none_value' => __('None'),
         'description' => __('The data source to use for this graph item.')
@@ -1400,28 +1400,28 @@ $fields_data_query_item_edit = array(
         'description' => __('Choose the Graph Template to use for this Data Query Graph Template item.'),
         'value' => '|arg1:graph_template_id|',
         'sql' => 'SELECT DISTINCT gt.id, gt.name
-			FROM graph_templates AS gt
-			WHERE gt.id IN(
-				SELECT DISTINCT gti.graph_template_id
-				FROM (
-					SELECT DISTINCT graph_template_id, task_item_id
-					FROM graph_templates_item
-					WHERE local_graph_id=0
-				) AS gti
-				INNER JOIN (
-					SELECT id, data_template_id
-					FROM data_template_rrd AS dtr
-					WHERE dtr.local_data_id = 0
-				) AS dtr
-				ON gti.task_item_id=dtr.id
-				INNER JOIN (
-					SELECT DISTINCT data_template_id
-					FROM data_template_data AS dtd
-					WHERE local_data_id = 0
-					AND dtd.data_input_id IN (2,11,12)
-				) AS dtd
-				ON dtd.data_template_id=dtr.data_template_id
-			) ORDER BY gt.name',
+            FROM graph_templates AS gt
+            WHERE gt.id IN(
+                SELECT DISTINCT gti.graph_template_id
+                FROM (
+                    SELECT DISTINCT graph_template_id, task_item_id
+                    FROM graph_templates_item
+                    WHERE local_graph_id=0
+                ) AS gti
+                INNER JOIN (
+                    SELECT id, data_template_id
+                    FROM data_template_rrd AS dtr
+                    WHERE dtr.local_data_id = 0
+                ) AS dtr
+                ON gti.task_item_id=dtr.id
+                INNER JOIN (
+                    SELECT DISTINCT data_template_id
+                    FROM data_template_data AS dtd
+                    WHERE local_data_id = 0
+                    AND dtd.data_input_id IN (2,11,12)
+                ) AS dtd
+                ON dtd.data_template_id=dtr.data_template_id
+            ) ORDER BY gt.name',
     ),
     'name' => array(
         'method' => 'textbox',
@@ -2148,9 +2148,9 @@ $fields_automation_graph_rules_edit2 = array(
         'value' => '|arg1:graph_type_id|',
         'on_change' => 'applySNMPQueryTypeChange()',
         'sql' => 'SELECT snmp_query_graph.id, snmp_query_graph.name
-			FROM snmp_query_graph
-			WHERE snmp_query_graph.snmp_query_id=|arg1:snmp_query_id|
-			ORDER BY snmp_query_graph.name'
+            FROM snmp_query_graph
+            WHERE snmp_query_graph.snmp_query_id=|arg1:snmp_query_id|
+            ORDER BY snmp_query_graph.name'
     )
 );
 

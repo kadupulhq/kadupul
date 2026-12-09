@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hausa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 01:08-0800\n"
+"POT-Creation-Date: 2026-12-08 23:09-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hausa\n"
@@ -112,7 +112,7 @@ msgstr "Daidaita"
 msgid "All Items"
 msgstr "Duk Abubuwa"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -135,7 +135,7 @@ msgstr "Haɗa da Haɗaka"
 msgid "Cancel"
 msgstr "Soke"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -144,11 +144,11 @@ msgstr "Soke"
 msgid "Clear"
 msgstr "Share"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Share Tacewa"
 
@@ -203,7 +203,7 @@ msgstr "Juya zuwa Jadawali(Jadawalai) na yau da kullum"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
@@ -240,7 +240,7 @@ msgstr "Cire Haɗin Jadawali(Jadawalai)"
 msgid "Disassociate with Aggregate"
 msgstr "Cire haɗi da Haɗaka"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -269,9 +269,9 @@ msgstr "Jadawalai"
 msgid "Hide Item Details"
 msgstr "Ɓoye Cikakken Bayanin Abu"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -324,7 +324,7 @@ msgid "No Graphs Found"
 msgstr "Ba a Sami Jadawalai Ba"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -387,7 +387,7 @@ msgstr "Sunan Rahoto"
 msgid "Return"
 msgstr "Koma"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
@@ -397,7 +397,7 @@ msgstr "Koma"
 msgid "Search"
 msgstr "Bincika"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -418,9 +418,9 @@ msgstr "Nuna Cikakken Bayanin Abu"
 msgid "Size"
 msgstr "Girma"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Samfuri"
@@ -466,10 +466,9 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Kunna Yanayin Debug na Jadawali"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "E"
 
@@ -853,9 +852,8 @@ msgstr "Dubawa ta Ƙarshe"
 msgid "Location"
 msgstr "Wuri"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Babu / Ba Ya Aiki"
 
@@ -879,7 +877,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Pollers"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Sharewa"
 
@@ -903,7 +901,7 @@ msgstr "Sunan SNMP"
 msgid "Select Template"
 msgstr "Zaɓi Samfuri"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -948,8 +946,8 @@ msgstr "Kada a Nuna"
 msgid "Edit Rule Settings"
 msgstr "Gyara Saitunan Doka"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1187,361 +1185,6 @@ msgstr "Adadin Jadawalai da ke amfani da wannan Launi."
 msgid "Unnamed Color"
 msgstr "Launi Marar Suna"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Mai aiki"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Duka"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Duk Na'urori"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Duk gyare-gyaren RRDfile sun yi nasara."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Aiwatar da Gyare-gyaren da Aka Ba da Shawara"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Ana sake gudanar da binciken Tushen Bayanai ta atomatik bayan gyara."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Duba"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Umarni"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Tushen Bayanai"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Shawarwarin Gyaran Tushen Bayanai"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Mai Magance Matsalar Tushen Bayanai [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Mai Magance Matsalar Tushen Bayanai [ Bincike Ya Kammala! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Mai Magance Matsalar Tushen Bayanai [ Ana Sabuntawa Ta Atomatik Har Sai An Kammala ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Mai Magance Matsalar Tushen Bayanai [ Ana Sabuntawa Ta Atomatik Har Sai An Sabunta RRDfile ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Debug na Tushen Bayanai ya karɓi ID na Tushen Bayanai mara inganci."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "An fara debug na Tushen Bayanai."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Tushen Bayanai ya dace da RRDfile?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Gyaran Tushen Bayanai ya karɓi ID na Tushen Bayanai mara inganci."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Tushen Bayanai"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Gyaran Kuskure"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Goge Duk Bincike"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Goge Bincike"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Yana tantance ko Mai Tattara Bayanai ko Shafin Yanar Gizo suna da damar Rubutu."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Yana tantance ko An Kunna Tushen Bayanai."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Yana tantance ko Tushen Bayanai yana cikin Poller Cache."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Yana tantance ko RRDfile yana samun kyakkyawan Bayanai na kwanan nan."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Yana tantance ko an rubuta zuwa RRDfile yadda ya kamata."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Yana tantance ko RRDfile ya dace da Samfurin Tushen Bayanai."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Shin poller ya karɓi bayanai masu inganci?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "An Kashe"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Shin RRDfile Yana Wanzu?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Yana Wanzu"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Ya Kasa"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Lokacin Dubawa na Farko"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Ga siffar '%s', an sami matsala '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Shin Poller na Iya Rubutawa a Kundin RRA?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Shin Poller na Iya Rubutawa a RRDfile?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Shin An Saita Tushen Bayanai a Matsayin Mai Aiki?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Matsala"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Matsaloli"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "An sami matsaloli! Ana jiran sabunta RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Babu Bincike"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Babu Na'ura"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Ba a sami Na Farko ba! Ana jiran sabunta RRDfile"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Ba Ya Aiki"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Ba a Duba Tukuna Ba"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Ba A Gyara Kuskure Ba"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Ba a Samu Ba"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Gyaran RRDfile ɗaya ko fiye ya gaza. Duba rajistar Kadupul don kurakurai."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "An Wuce"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller yana gudana a matsayin"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Bayanin Tsari"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Dacewar RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "An Sabunta RRD"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Mai Mallakar RRDfile"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Sabunta"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Sabunta Yanzu"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Matakan Gyara [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Matakan Gyara [ Gudanar da Gyara daga Layin Umarni ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Sake Gudanar da Bincike"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Sakamako"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Gudanar da Duka"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Gudanar da Bincike"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Gudanar da bincike a kan Tusoshin Bayanai da aka tace a halin yanzu kuma ajiye sauran sakamakon"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Ana Gudanarwa"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Lokacin Duba Na Biyu"
-
-#: data_debug.php
-msgid "Started"
-msgstr "An Fara"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Taƙaitaccen bayanin matsalolin da aka samu ga Tushen Bayanan."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Lambar ciki ta Tushen Bayanai."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Tushen Bayanan da Za a Yi wa Debug"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Ranar da aka Fara Debug."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Matsayin Binciken Debug na Tushen Bayanai."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Mai Amfani da ya nemi Debug."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Tushen Bayanan da aka nema ba ya samuwa."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Mai Amfani"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Ingantattun Bayanai"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Ƙima"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Ana jiran Binciken Tushen Bayanai ya Kammala"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Ana jiran nazari da sabunta RRDfile"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Gargaɗi"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Shin an sabunta RRDfile?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Shafin yanar gizo yana gudana a matsayin"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Shin mun sami damar canza taken?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Yana Rubutu"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Ba a Amfani da shi)"
@@ -1777,6 +1420,12 @@ msgstr "Tambayoyin Bayanai da ke kan amfani ba za a iya Goge su ba. A kan amfani
 msgid "Data Query Name"
 msgstr "Sunan Tambayar Bayanai"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Tushen Bayanai"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -1963,9 +1612,19 @@ msgstr "(Daga Na'ura: %s)"
 msgid "1 Minute"
 msgstr "Minti 1"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Mai aiki"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Haɗaka"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Duka"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2043,6 +1702,11 @@ msgstr "Filayen Abun Tushen Bayanai"
 msgid "Data Source Name"
 msgstr "Sunan Tushen Bayanai"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Tushen Bayanai"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2103,6 +1767,13 @@ msgstr[1] "Kashe Tusoshin Bayanai"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Kashe Tushen Bayanai."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "An Kashe"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2186,6 +1857,10 @@ msgstr "Marayu"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Tazarar Poller"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Bayanin Tsari"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -6948,6 +6623,10 @@ msgstr "Amfani da Yanayin Gangara yana daidaita siffar jadawalai a madadin wani 
 msgid "VDEF Function"
 msgstr "Aikin VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Ƙima"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Alamar Tsaye (--vertical-label)"
@@ -10005,6 +9684,10 @@ msgstr "Babu Na'urori Masu Dacewa"
 msgid "No Tree Creation Criteria"
 msgstr "Babu Sharuddan Ƙirƙirar Bishiya"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Ba a Samu Ba"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Ba Ya Aiki"
@@ -10361,6 +10044,11 @@ msgstr "Share Rajista"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Sake adanawa a taska"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Sabunta"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11072,6 +10760,10 @@ msgstr "Na'ura Mai Haɗaka"
 msgid "Damaged Graph"
 msgstr "Jadawali da Ya Lalace"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Ba Ya Aiki"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11503,6 +11195,10 @@ msgstr "Alamomin Lokaci"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Yi Amfani da Launin Tsari"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Mai Amfani"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13006,6 +12702,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP ba ya cikin jerin izinin mai shigarwa da sabar ta saita ko bai dawo da sakamakon da ake tsammani ba"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "An Wuce"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Ba a iya rubutawa a hanyar"
 
@@ -13418,8 +13118,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "GARGAƊI: Ba a Sami Samfurin Na'ura don Tsarin Aikinka ba.  Za ka buƙaci shigo da Samfuran Na'ura ko Kunshin Kadupul don sa ido kan sabar Kadupul naka."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Gargaɗi"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Yanar Gizo"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Yana Rubutu"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15389,6 +15097,10 @@ msgstr "Maɓallin SSL na Rumbun Bayanai na Nesa"
 msgid "Remote Database User"
 msgstr "Mai Amfani na Rumbun Bayanai na Nesa"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Ana Gudanarwa"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "SNMP Gets"
@@ -16073,6 +15785,10 @@ msgstr "KUSKURE"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Kuskure a cikin Samfuri"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "Yana Wanzu"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17348,6 +17064,10 @@ msgstr "Kuskure: Ba a iya share log ba, babu izinin rubutu."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Kimanin Matsakaicin Rikodi:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Ya Kasa"
 
 #: utilities.php
 msgid "Field Value"

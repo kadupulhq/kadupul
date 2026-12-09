@@ -48,8 +48,10 @@ VERSION = re.compile(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?\Z')
 UNRELEASED = re.compile(r'^## \[Unreleased\][ \t]*$', re.MULTILINE)
 SECTION = re.compile(r'^## ', re.MULTILINE)
 # Paths that need no entry: CI, contributor hooks, documentation and the
-# changelog itself. Matches the gate this script replaced.
-EXEMPT = re.compile(r'(CHANGELOG\.md|\.github/.*|\.githooks/.*|docs/.*|.*\.md)\Z', re.DOTALL)
+# changelog itself (any .md file). Matches the gate this script replaced.
+EXEMPT = re.compile(r'(\.github/.*|\.githooks/.*|docs/.*|.*\.md)\Z', re.DOTALL)
+# One reference-style link definition, such as "[Unreleased]: https://...".
+LINK_DEFINITION = re.compile(r'\[[^\]\n]+\]: \S+')
 
 
 class ChangelogError(Exception):
@@ -143,9 +145,9 @@ def release(root: Path, version: str, date: str) -> list[Path]:
     # The link definitions at the end of the file stay where they are.
     links = ''
     if following is None:
-        definitions = re.search(r'\n(?:\[[^\]\n]+\]: \S+\n?)+\Z', body)
-        if definitions:
-            links, body = body[definitions.start():], body[:definitions.start()]
+        start = link_definitions_start(body)
+        if start is not None:
+            links, body = body[start:], body[:start]
     fragments = read_fragments(root)
     parts = [part for part in (body.strip('\n'), render(fragments)) if part]
     if not parts:
@@ -158,10 +160,25 @@ def release(root: Path, version: str, date: str) -> list[Path]:
     return [root / FRAGMENT_DIR / name for _, name, _ in fragments]
 
 
+def link_definitions_start(body: str) -> int | None:
+    """Index of the newline before the trailing link definitions, one per line, or None.
+
+    Scans whole lines from the end, so the cost stays linear in the body.
+    """
+    end = len(body) - 1 if body.endswith('\n') else len(body)
+    start = None
+    while (newline := body.rfind('\n', 0, end)) >= 0 and LINK_DEFINITION.fullmatch(body, newline + 1, end):
+        start = end = newline
+    return start
+
+
 def changed_files(root: Path, base: str) -> list[tuple[str, str]]:
     """(status, path) for each file the branch changes relative to base."""
+    if base.startswith('-'):
+        raise ChangelogError(f'Base must be a commit, not an option: {base}')
     output = subprocess.run(
-        ['git', '-C', str(root), 'diff', '--name-status', '-z', '--no-renames', '--no-ext-diff', base, 'HEAD', '--'],
+        ['git', '-C', str(root), 'diff', '--name-status', '-z', '--no-renames', '--no-ext-diff',
+         '--end-of-options', base, 'HEAD', '--'],
         check=True, capture_output=True,
     ).stdout.decode('utf-8', 'surrogateescape')
     fields = output.split('\0')
