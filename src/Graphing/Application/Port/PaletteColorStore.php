@@ -20,7 +20,10 @@ interface PaletteColorStore
     public function defaultRows(): int;
     public function defaultHasGraphs(): bool;
     public function find(int $id): ?PaletteColor;
-    /** @param list<int> $ids @return list<PaletteColor> */
+    /**
+     * @param list<int> $ids
+     * @return array<PaletteColor>
+     */
     public function findMany(array $ids): array;
     public function list(PaletteColorFilters $filters): PaletteColorPage;
     public function save(int $actorId, ?int $id, string $name, string $hex, ?string $revision): int;
