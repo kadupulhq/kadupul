@@ -141,6 +141,8 @@ class RequireEntry(unittest.TestCase):
 
     def test_documentation_only_change_needs_no_entry(self):
         self.repo.write('docs/guide.md', 'Guide.\n')
+        self.repo.write('docs/diagram.svg', '<svg/>\n')
+        self.repo.write('CHANGELOG.md', HEAD + '\nA note.\n')
         self.repo.write('.github/workflows/x.yml', 'name: x\n')
         self.repo.commit()
         self.assertIn('no entry needed', self.repo.require())
@@ -168,6 +170,14 @@ class RequireEntry(unittest.TestCase):
         self.repo.commit()
         with self.assertRaisesRegex(changelog.ChangelogError, 'adds no changelog entry'):
             self.repo.require()
+
+    def test_option_shaped_base_is_refused_before_git_runs(self):
+        output = self.repo.root / 'written-by-git'
+        for base in (f'--output={output}', '-p'):
+            self.repo.base = base
+            with self.assertRaisesRegex(changelog.ChangelogError, 'not an option'):
+                self.repo.require()
+        self.assertFalse(output.exists())
 
     def test_unknown_base_is_an_error(self):
         self.repo.base = '0' * 40
@@ -280,6 +290,18 @@ class Release(unittest.TestCase):
         status, _, errors = self.run_cli('release', '1.1.0', '--date', '2026-12-01')
         self.assertEqual(1, status)
         self.assertIn('no "## [Unreleased]" heading', errors)
+
+    def test_link_definitions_are_the_trailing_definition_lines(self):
+        start = changelog.link_definitions_start
+        body = '\n- Entry.\n\n[Unreleased]: https://a.invalid\n[1.0.0]: https://b.invalid\n'
+        self.assertEqual(body.index('\n[Unreleased]'), start(body))
+        self.assertEqual(body.index('\n[Unreleased]'), start(body.rstrip('\n')))
+        self.assertIsNone(start(body + '- Not a link.\n'))
+        self.assertEqual(1, start('\n\n[a]: b'))
+        for unchanged in ('', '\n- Entry.\n', '[a]: b\n', '\n[a]: b\n\n', '\n[a]: b c\n', '\n[a]:b\n'):
+            self.assertIsNone(start(unchanged), unchanged)
+        # A long near-miss is rejected in linear time rather than by backtracking.
+        self.assertIsNone(start('\n' + '[a]: b' * 50000 + ' \n'))
 
     def test_check_and_preview(self):
         self.repo.write('changelog.d/one.fixed.md', '- One.\n')

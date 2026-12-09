@@ -121,6 +121,16 @@ class ReviewRiskTest(unittest.TestCase):
         self.assertEqual(signals['low_ownership'], 1.0)        # owner@ wrote every earlier commit, four days back
         self.assertEqual(signals['minor_contributors'], 0.0)
 
+    def test_rename_sides_split_brace_groups_at_their_last_arrow(self):
+        self.assertEqual(('lib/a/c.php', 'lib/b/c.php'), review_risk.rename_sides('lib/{a => b}/c.php'))
+        self.assertEqual(('lib/c.php', 'lib/b/c.php'), review_risk.rename_sides('lib/{ => b}/c.php'))
+        self.assertEqual(('a.php', 'b.php'), review_risk.rename_sides('a.php => b.php'))
+        self.assertEqual(('dir/{p}/z', 'dir/{p}/z'), review_risk.rename_sides('dir/{p}/z'))
+        self.assertEqual(('a => b/c', 'd'), review_risk.rename_sides('{a => b/c => d}'))
+        # A long group without a closing brace is handled in linear time.
+        path = '{' + ' => ' * 50000
+        self.assertEqual(path, review_risk.rename_sides(path)[0])
+
     def test_a_renamed_file_is_sized_by_its_old_path(self):
         base = self.commit('feat: start', {'lib/old.php': ''.join(f'line {n}\n' for n in range(100))})
         self.git('mv', 'lib/old.php', 'lib/new.php')

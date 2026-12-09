@@ -1,0 +1,90 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% set status = report.status.value %}
+{% block title %}{{ 'Data Source Troubleshooter'|trans({}, 'data_source_debug') }} · Kadupul{% endblock %}
+{% block head %}
+    {{ parent() }}
+    {% if report.status.refreshes %}<meta http-equiv="refresh" content="30">{% endif %}
+{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <p><a href="{{ path('data_source_debug_list') }}">{{ 'Back to the Data Source Troubleshooter'|trans({}, 'data_source_debug') }}</a></p>
+    <h1>{{ 'Data Source Troubleshooter [ %name% ]'|trans({'%name%': report.title}, 'data_source_debug') }}</h1>
+    {% if done == 'started' %}<output>{{ 'Data Source debug started.'|trans({}, 'data_source_debug') }}</output>{% endif %}
+    {% if done == 'repaired' %}<output>{{ 'All RRDfile repairs succeeded.'|trans({}, 'data_source_debug') }} {{ 'Automatic Data Source debug being rerun after repair.'|trans({}, 'data_source_debug') }}</output>{% endif %}
+    {% if done == 'repair_failed' %}<p role="alert">{{ 'One or more RRDfile repairs failed.  See Kadupul log for errors.'|trans({}, 'data_source_debug') }} {{ 'Automatic Data Source debug being rerun after repair.'|trans({}, 'data_source_debug') }}</p>{% endif %}
+    {% if status == 'notset' %}
+        <p>{{ 'This Data Source has no check yet.'|trans({}, 'data_source_debug') }}</p>
+    {% elseif status == 'waiting' %}
+        <p>{{ 'Auto Refreshing till Complete'|trans({}, 'data_source_debug') }}</p>
+    {% elseif status == 'analysis' %}
+        <p>{{ 'Auto Refreshing till RRDfile Update'|trans({}, 'data_source_debug') }}</p>
+    {% else %}
+        <p>{{ 'Analysis Complete!'|trans({}, 'data_source_debug') }}</p>
+    {% endif %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <form method="post" action="{{ path('data_source_debug_action', {operation: 'rerun'}) }}">
+        <input type="hidden" name="{{ field_name(form._token) }}" value="{{ csrf_token('data_source_debug') }}">
+        <input type="hidden" name="{{ field_name(form.ids) }}[]" value="{{ report.dataSourceId }}">
+        <button type="submit">{{ (status == 'notset' ? 'Run Check' : 'Rerun Analysis')|trans({}, 'data_source_debug') }}</button>
+    </form>
+    {% if status != 'notset' %}
+    <table class="cactiTable">
+        <caption>{{ 'Checks'|trans({}, 'data_source_debug') }}</caption>
+        <thead><tr class="tableHeader">
+            <th scope="col">{{ 'Check'|trans({}, 'data_source_debug') }}</th>
+            <th scope="col">{{ 'Value'|trans({}, 'data_source_debug') }}</th>
+            <th scope="col">{{ 'Results'|trans({}, 'data_source_debug') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in report.rows %}
+            {% set value = row[1] in ['Yes', 'Not Checked Yet'] ? row[1]|trans({}, 'data_source_debug') : row[1] %}
+            {% if row[0] == 'Issues' %}{% set value = report.issueText|map(issue => issue in ['Issues found!  Waiting on RRDfile update', 'No Initial found!  Waiting on RRDfile update', 'Waiting on analysis and RRDfile update'] ? issue|trans({}, 'data_source_debug') : issue)|join("\n") %}{% endif %}
+            <tr id="line{{ loop.index }}">
+                <th scope="row">{{ row[0]|trans({}, 'data_source_debug') }}</th>
+                <td title="{{ value }}">{{ value|length > 100 ? value|slice(0, 100) : value }}</td>
+                <td>{% include 'graphing/_data_source_debug_state.html.twig' with {state: row[2]} only %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    <section>
+        <h2>{{ 'Data Source Repair Recommendations'|trans({}, 'data_source_debug') }}</h2>
+        {% if report.mismatches is not empty %}
+        <table class="cactiTable">
+            <thead><tr class="tableHeader">
+                <th scope="col">{{ 'Data Source'|trans({}, 'data_source_debug') }}</th>
+                <th scope="col">{{ 'Issue'|trans({}, 'data_source_debug') }}</th>
+            </tr></thead>
+            <tbody>
+            {% for name, details in report.mismatches %}
+                <tr><td>{{ name }}</td><td>{% for attribute, recommendation in details %}{{ 'For attribute \'%attribute%\', issue found \'%issue%\''|trans({'%attribute%': attribute, '%issue%': recommendation}, 'data_source_debug') }} {% endfor %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if report.tuneCommands is not empty %}
+            <h3>{{ 'Repair Steps'|trans({}, 'data_source_debug') }}</h3>
+            {% if report.repairable %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+            <form method="post" action="{{ path('data_source_debug_action', {operation: 'repair'}) }}">
+                <input type="hidden" name="{{ field_name(form._token) }}" value="{{ csrf_token('data_source_debug') }}">
+                <input type="hidden" name="{{ field_name(form.ids) }}[]" value="{{ report.dataSourceId }}">
+                <button type="submit">{{ 'Apply Suggested Fixes'|trans({}, 'data_source_debug') }}</button>
+            </form>
+            {% endif %}
+            <table class="cactiTable">
+                <thead><tr class="tableHeader"><th scope="col">{{ 'Command'|trans({}, 'data_source_debug') }}</th></tr></thead>
+                <tbody>{% for command in report.tuneCommands %}<tr><td><code>{{ command }}</code></td></tr>{% endfor %}</tbody>
+            </table>
+        {% endif %}
+        {% else %}
+        <p>{{ 'Waiting on Data Source Check to Complete'|trans({}, 'data_source_debug') }}</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

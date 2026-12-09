@@ -90,6 +90,7 @@ cmd_exec	./utilities.php:237	            $snmp_version = shell_exec(cacti_escape
 cmd_exec	./utilities.php:257	            exec(cacti_escapeshellcmd(read_config_option('path_spine')) . ' --version', $out_array);
 deserialize	./lib/functions.php:5322	            $items = unserialize($unstripped, array('allowed_classes' => false));
 deserialize	./lib/functions.php:8777	    return @unserialize($strobj, array('allowed_classes' => false));
+deserialize	./src/Graphing/Infrastructure/Persistence/DbalDataSourceDebugStore.php:440	        $info = @unserialize($serialized, ['allowed_classes' => false, 'max_depth' => 16]);
 dynamic_include	./bin/legacy-audit-upgrade.php:129	                        include_once($plugin . '/setup.php');
 dynamic_include	./bin/legacy-audit-upgrade.php:131	                            include_once($plugin . '/includes/database.php');
 dynamic_include	./bin/legacy-data-query-associate.php:21	    require_once $config['base_path'] . '/lib/' . $library . '.php';
@@ -639,14 +640,6 @@ header_redirect	./clog_user.php:27				header('Location: logout.php?action=remote
 header_redirect	./clog_user.php:30				header('Location: logout.php?action=remote');
 header_redirect	./clog_user.php:33			header('Location: permission_denied.php');
 header_redirect	./contrib/index.php:7	header("Location:../index.php");
-header_redirect	./data_debug.php:165	    header('Location: data_debug.php?header=false');
-header_redirect	./data_debug.php:265	            header('Location: data_debug.php?header=false');
-header_redirect	./data_debug.php:273	                header('Location: data_debug.php?header=false&debug=-1');
-header_redirect	./data_debug.php:276	                    header('Location: data_debug.php?header=false');
-header_redirect	./data_debug.php:278	                    header('Location: data_debug.php?header=false&debug=1');
-header_redirect	./data_debug.php:51	            header('Location: data_debug.php?action=view&id=' . get_filter_request_var('id'));
-header_redirect	./data_debug.php:80	            header('Location: data_debug.php?action=view&id=' . get_filter_request_var('id'));
-header_redirect	./data_debug.php:91	            header('Location: data_debug.php?header=false');
 header_redirect	./data_queries.php:1151	            header('Location: data_queries.php');
 header_redirect	./data_queries.php:1158	        header('Location: app.php/data-collection/queries/new', true, 302);
 header_redirect	./data_queries.php:217	        header('Location: data_queries.php?header=false&action=item_edit' . $header . '&id=' . (empty($snmp_query_graph_id) ? get_request_var('id') : $snmp_query_graph_id) . '&snmp_query_id=' . get_request_var('snmp_query_id'));
