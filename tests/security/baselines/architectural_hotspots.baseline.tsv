@@ -11,7 +11,7 @@ cmd_exec	./cli/push_out_hosts.php:51	    passthru($command, $exit_code);
 cmd_exec	./cli/splice_rrd.php:227	$response = shell_exec($rrdtool);
 cmd_exec	./cli/update_heartbeat.php:272	            $result = exec($command, $output, $return_code);
 cmd_exec	./lib/database.php:2796	    $process = proc_open(trim($cmd_string), $descriptors, $pipes, null, $env);
-cmd_exec	./lib/dsstats.php:1105	    $process = proc_open($command, $fds, $pipes);
+cmd_exec	./lib/dsstats.php:1111	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/functions.php:2600	                $output = shell_exec($script_path);
 cmd_exec	./lib/functions.php:2618	                    $output = shell_exec($php . ' -q ' . $script);
 cmd_exec	./lib/functions.php:2938	                        $output = shell_exec($script_path);
@@ -44,7 +44,7 @@ cmd_exec	./lib/poller.php:131	            $output = shell_exec($command);
 cmd_exec	./lib/poller.php:173	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
 cmd_exec	./lib/poller.php:175	                pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
 cmd_exec	./lib/poller.php:178	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
-cmd_exec	./lib/poller.php:1782	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
+cmd_exec	./lib/poller.php:1784	                                        $process = proc_open(array($php_path, '-l', $tmpfile), $descriptors, $pipes);
 cmd_exec	./lib/poller.php:180	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
 cmd_exec	./lib/poller.php:184	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' > /dev/null 2>&1 &');
 cmd_exec	./lib/poller.php:186	            exec(cacti_escapeshellarg($filename) . ' ' . $args . ' ' . $redirect_args . ' &');
@@ -58,19 +58,19 @@ cmd_exec	./lib/poller.php:79	 * @param  (array)    $pipes - the array of r/w pip
 cmd_exec	./lib/poller.php:80	 * @param  (resource) $proc_fd - the file descriptor returned from proc_open()
 cmd_exec	./lib/rrd.php:257	    return proc_open(array(read_config_option('path_rrdtool'), '-'), $descriptors, $streams);
 cmd_exec	./lib/rrd_maintenance.php:287	                    // RRD pipes may come from proc_open(), which pclose() does not wait for.
-cmd_exec	./lib/rrdcheck.php:852	    $process = proc_open($command, $fds, $pipes);
+cmd_exec	./lib/rrdcheck.php:856	    $process = proc_open($command, $fds, $pipes);
 cmd_exec	./lib/snmpagent.php:642		/* add pollers of a distributed system (future) */
-cmd_exec	./lib/utility.php:1676	                        $nproc = system('nproc');
-cmd_exec	./lib/utility.php:1799	        exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
-cmd_exec	./lib/utility.php:1800	        exec('wmic os get FreeSpaceInPagingFiles', $memInfo['FreeSpaceInPagingFiles']);
-cmd_exec	./lib/utility.php:1801	        exec('wmic os get FreeVirtualMemory', $memInfo['FreeVirtualMemory']);
-cmd_exec	./lib/utility.php:1802	        exec('wmic os get SizeStoredInPagingFiles', $memInfo['SizeStoredInPagingFiles']);
-cmd_exec	./lib/utility.php:1803	        exec('wmic os get TotalVirtualMemorySize', $memInfo['TotalVirtualMemorySize']);
-cmd_exec	./lib/utility.php:1804	        exec('wmic os get TotalVisibleMemorySize', $memInfo['TotalVisibleMemorySize']);
-cmd_exec	./lib/utility.php:1836	            exec('/usr/bin/free', $output, $exit_code);
-cmd_exec	./lib/utility.php:1889	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:1959	    $json     = shell_exec($php . ' -q ' . $php_file);
-cmd_exec	./lib/utility.php:2095	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:1679	                        $nproc = system('nproc');
+cmd_exec	./lib/utility.php:1802	        exec('wmic os get FreePhysicalMemory', $memInfo['FreePhysicalMemory']);
+cmd_exec	./lib/utility.php:1803	        exec('wmic os get FreeSpaceInPagingFiles', $memInfo['FreeSpaceInPagingFiles']);
+cmd_exec	./lib/utility.php:1804	        exec('wmic os get FreeVirtualMemory', $memInfo['FreeVirtualMemory']);
+cmd_exec	./lib/utility.php:1805	        exec('wmic os get SizeStoredInPagingFiles', $memInfo['SizeStoredInPagingFiles']);
+cmd_exec	./lib/utility.php:1806	        exec('wmic os get TotalVirtualMemorySize', $memInfo['TotalVirtualMemorySize']);
+cmd_exec	./lib/utility.php:1807	        exec('wmic os get TotalVisibleMemorySize', $memInfo['TotalVisibleMemorySize']);
+cmd_exec	./lib/utility.php:1839	            exec('/usr/bin/free', $output, $exit_code);
+cmd_exec	./lib/utility.php:1892	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:1962	    $json     = shell_exec($php . ' -q ' . $php_file);
+cmd_exec	./lib/utility.php:2098	    $json     = shell_exec($php . ' -q ' . $php_file);
 cmd_exec	./poller_boost.php:950	        $process = proc_open($arguments, $descriptors, $pipes);
 cmd_exec	./poller_spikekill.php:235				$response = exec(cacti_escapeshellcmd(read_config_option('path_php_binary')) . ' -q ' .
 cmd_exec	./remote_agent.php:497	                                        $cactiphp = @proc_open(array(
@@ -270,9 +270,9 @@ dynamic_include	./install/upgrades/0_8_6.php:11	include_once($config["base_path"
 dynamic_include	./install/upgrades/0_8_6.php:9	include_once($config['base_path'] . "/lib/data_query.php");
 dynamic_include	./install/upgrades/0_8_7h.php:12	    require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./install/upgrades/1_2_20.php:13	    include_once($config['base_path'] . '/lib/data_query.php');
-dynamic_include	./lib/aggregate.php:1118	    include_once($config['base_path'] . '/lib/api_graph.php');
-dynamic_include	./lib/aggregate.php:828	    include_once($config['base_path'] . '/lib/cdef.php');
-dynamic_include	./lib/aggregate.php:924	    include_once($config['base_path'] . '/lib/cdef.php');
+dynamic_include	./lib/aggregate.php:1177	    include_once($config['base_path'] . '/lib/api_graph.php');
+dynamic_include	./lib/aggregate.php:881	    include_once($config['base_path'] . '/lib/cdef.php');
+dynamic_include	./lib/aggregate.php:981	    include_once($config['base_path'] . '/lib/cdef.php');
 dynamic_include	./lib/api_aggregate.php:1142	        include_once($config['base_path'] . '/lib/api_aggregate.php');
 dynamic_include	./lib/api_aggregate.php:2296	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/api_aggregate.php:485	        include_once($config['base_path'] . '/lib/api_aggregate.php');
@@ -285,11 +285,11 @@ dynamic_include	./lib/api_device.php:1313	    include_once($config['base_path'] 
 dynamic_include	./lib/api_device.php:1314	    include_once($config['base_path'] . '/lib/variables.php');
 dynamic_include	./lib/api_device.php:1315	    include_once($config['base_path'] . '/lib/data_query.php');
 dynamic_include	./lib/api_device.php:1316	    include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/boost.php:1515	    include($config['include_path'] . '/global_arrays.php');
-dynamic_include	./lib/boost.php:1792	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:371	        include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:503	    include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/boost.php:877	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/boost.php:1519	    include($config['include_path'] . '/global_arrays.php');
+dynamic_include	./lib/boost.php:1796	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:375	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:507	    include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/boost.php:881	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/data_query.php:2209	    include_once($config['library_path'] . '/sort.php');
 dynamic_include	./lib/data_query.php:2663	    include_once($config['library_path'] . '/variables.php');
 dynamic_include	./lib/data_query.php:713	    include_once($config['library_path'] . '/xml.php');
@@ -298,8 +298,8 @@ dynamic_include	./lib/data_query.php:94	    include_once($config['library_path']
 dynamic_include	./lib/data_query.php:95	    include_once($config['library_path'] . '/utility.php');
 dynamic_include	./lib/data_query.php:970	    include_once($config['library_path'] . '/snmp.php');
 dynamic_include	./lib/database.php:291	        include($config['base_path'] . '/include/config.php');
-dynamic_include	./lib/dsstats.php:1008	        include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/dsstats.php:1052	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/dsstats.php:1014	        include_once($config['base_path'] . '/lib/rrd.php');
+dynamic_include	./lib/dsstats.php:1058	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/export.php:447		include_once($config['library_path'] . '/vdef.php');
 dynamic_include	./lib/functions.php:5469	    include_once($config['base_path'] . '/include/global_session.php');
 dynamic_include	./lib/functions.php:5472	        include_once($config['base_path'] . '/include/bottom_footer.php');
@@ -335,7 +335,7 @@ dynamic_include	./lib/plugins.php:897	    include_once($config['base_path'] . '/
 dynamic_include	./lib/plugins.php:925	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./lib/poller.php:334	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/poller.php:335	    include_once($config['library_path'] . '/snmp.php');
-dynamic_include	./lib/poller.php:924	    include_once($config['library_path'] . '/rrd.php');
+dynamic_include	./lib/poller.php:926	    include_once($config['library_path'] . '/rrd.php');
 dynamic_include	./lib/reports.php:1084	    include($config['include_path'] . '/global_arrays.php');
 dynamic_include	./lib/reports.php:1085	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/reports.php:1086	    include_once($config['library_path'] . '/html_tree.php');
@@ -363,8 +363,8 @@ dynamic_include	./lib/rrd.php:4042	        include($rrdtheme);
 dynamic_include	./lib/rrd.php:4112	    include($rrdtheme);
 dynamic_include	./lib/rrd.php:4719	    include_once($config['library_path'] . '/time.php');
 dynamic_include	./lib/rrd.php:5628	        include($themefile);
-dynamic_include	./lib/rrdcheck.php:767	        include_once($config['base_path'] . '/lib/rrd.php');
-dynamic_include	./lib/rrdcheck.php:798	        include_once($config['library_path'] . '/poller.php');
+dynamic_include	./lib/rrdcheck.php:771	        include_once($config['base_path'] . '/lib/rrd.php');
+dynamic_include	./lib/rrdcheck.php:802	        include_once($config['library_path'] . '/poller.php');
 dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/vendor/phpsnmp/extension.php');
 dynamic_include	./lib/snmp.php:35	    include_once($config['include_path'] . '/vendor/phpsnmp/classSNMP.php');
 dynamic_include	./lib/snmpagent.php:316			include_once($config['base_path'] . '/plugins/maint/functions.php');
@@ -375,7 +375,7 @@ dynamic_include	./lib/utility.php:118	    include_once($config['library_path'] .
 dynamic_include	./lib/utility.php:189	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/utility.php:190	    include_once($config['library_path'] . '/api_poller.php');
 dynamic_include	./lib/utility.php:34	    include_once($config['library_path'] . '/api_data_source.php');
-dynamic_include	./lib/utility.php:788	    include_once($config['library_path'] . '/api_data_source.php');
+dynamic_include	./lib/utility.php:791	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./link.php:75	                include_once($file);
 dynamic_include	./poller.php:1191	    include_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./poller.php:1370	    include_once($config['base_path'] . '/lib/poller.php');
@@ -477,7 +477,7 @@ dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config
 host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
 host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
 sort_order_input	./data_queries.php:896						ORDER BY field_name, sequence', array(get_request_var('id'), $data_template['id']));
-sort_order_input	./graph_templates.php:505			ORDER BY name', array(get_request_var('id')));
+sort_order_input	./graph_templates.php:505	        ORDER BY name', array(get_request_var('id')));
 sort_order_input	./graphs.php:1365				ORDER BY gti.sequence", array(get_request_var('id')));
 sort_order_input	./host_templates.php:474				ORDER BY graph_templates.name', array(get_request_var('id')));
 sort_order_input	./host_templates.php:512									ORDER BY gt.name', array(get_request_var('id'))), 'name', 'id', '', '', '');?>
