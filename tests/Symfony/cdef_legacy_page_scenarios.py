@@ -378,6 +378,11 @@ def verify_graph_creation(harness, session, aggregate, color, check):
             rows = harness.rows("SELECT JSON_OBJECT('id',id,'local',local_graph_id,'template',"
                                 "aggregate_template_id) FROM aggregate_graphs WHERE title_format="
                                 "'Owned HTTP aggregate " + str(action) + "'")
+            if status != 200 or len(rows) != 1 or 'creation could not be confirmed' in body:
+                # check() prints only its marker; say which part refused and what the application logged.
+                print(f'aggregation {action}: HTTP {status}, {len(rows)} aggregate rows, '
+                      f'refused={"creation could not be confirmed" in body}', flush=True)
+                print(harness.command('tail', '-n', '30', '/var/www/html/log/cacti.log')['stdout'], flush=True)
             check(status == 200 and len(rows) == 1 and 'creation could not be confirmed' not in body,
                   'installed graphs aggregation admits real rendered selection: ' + str(action))
             row = rows[0]
@@ -579,9 +584,11 @@ def verify_cdef_legacy_pages(harness, session, check):
         check(int(harness.sql('SELECT COUNT(*) FROM graph_templates_item WHERE local_graph_id=0 '
                               'AND graph_template_id=4').strip()) > 1,
               'installed graph template fixture uses actual member-compatible items')
+        # The settings are the ones the editor saves for "keep graph type, no totals, no reordering";
+        # values outside the editor's choices make graph generation build an incomplete statement.
         harness.sql(f"INSERT INTO aggregate_graph_templates(id,name,graph_template_id,gprint_prefix,"
                     f"graph_type,total,total_type,total_prefix,order_type,user_id) VALUES "
-                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',1,0,0,'',0,1);"
+                    f"({aggregate},'Owned HTTP aggregate',{graph_template},'',0,1,1,'',1,1);"
                     f"INSERT INTO aggregate_graph_templates_graph(aggregate_template_id) VALUES ({aggregate});")
         # The graph item cache the editor's save writes is seeded here, nothing skipped; the editor and its refusals are proved by the route tests and the native worker test.
         harness.sql(f"INSERT INTO aggregate_graph_templates_item(aggregate_template_id,graph_templates_item_id,sequence,color_template,item_skip,item_total) "

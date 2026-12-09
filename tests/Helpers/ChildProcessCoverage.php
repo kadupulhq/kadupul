@@ -113,7 +113,7 @@ if (!function_exists('child_coverage_command')) {
             'src/Platform/Infrastructure/Symfony/NativeLogoutPage.php',
             'src/Platform/Infrastructure/Symfony/Controller/LogoutMessageController.php',
             'templates/platform/logout_message.html.twig', 'config/services.yaml',
-            'logout.php', 'data_debug.php', 'managers.php', 'utilities.php', 'rrdcleaner.php',
+            'logout.php', 'managers.php', 'utilities.php', 'rrdcleaner.php',
             'cli/refresh_csrf.php', 'lib/csrf_rotation.php', 'lib/html_utility.php',
             'auth_changepassword.php', 'lib/ldap.php', 'install/functions.php', 'install/upgrades/1_2_31.php', 'install/upgrades/1_2_35.php', 'install/upgrades/1_2_36.php', 'install/upgrades/1_2_37.php', 'lib/schema_repair_integrity.php', 'include/vendor/csrf/csrf-magic.php',
             'include/vendor/csrf/csrf-conf.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php',
