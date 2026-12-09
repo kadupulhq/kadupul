@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Finnish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 23:09-0800\n"
+"POT-Creation-Date: 2026-12-09 14:41-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Finnish\n"
@@ -112,9 +112,9 @@ msgstr "Tasaus"
 msgid "All Items"
 msgstr "Kaikki kohteet"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Mikä tahansa"
@@ -127,28 +127,26 @@ msgstr "Liitä kaaviot"
 msgid "Associate with Aggregate"
 msgstr "Liitä koontiin"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -184,10 +182,10 @@ msgstr "Irrota seuraavat kaaviot koonnista valitsemalla 'Jatka'."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Aseta seuraavat koontikaaviot puun haaran alle valitsemalla 'Jatka'."
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Jatka"
 
@@ -203,20 +201,19 @@ msgstr "Muunna tavallisiksi kaavioiksi"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Luo uusi koonti koonneista"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Oletus"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Poista"
 
@@ -240,11 +237,10 @@ msgstr "Irrota kaaviot"
 msgid "Disassociate with Aggregate"
 msgstr "Irrota koonnista"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: user_admin.php
 msgid "Go"
 msgstr "Siirry"
@@ -269,9 +265,9 @@ msgstr "Kaaviot"
 msgid "Hide Item Details"
 msgstr "Piilota kohteen tiedot"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -309,8 +305,8 @@ msgid "New Aggregate"
 msgstr "Uusi koonti"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ei"
@@ -324,9 +320,8 @@ msgid "No Graphs Found"
 msgstr "Kaavioita ei löytynyt"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -380,28 +375,27 @@ msgid "Report Name"
 msgstr "Raportin nimi"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Takaisin"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Haku"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Aseta/päivitä suodattimet"
 
@@ -420,7 +414,7 @@ msgstr "Koko"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Malli"
@@ -466,9 +460,9 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Ota kaavion virheenkorjaustila käyttöön"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_sources.php data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -757,165 +751,6 @@ msgstr "Käyttäjäasetukset"
 msgid "Your Private Data has been cleared."
 msgstr "Yksityiset tietosi on tyhjennetty."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Lisää laite"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Lisää laitteet"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Lisätty manuaalisesti laitteiden automaatiokäyttöliittymän kautta."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Tavoitettavuuden tarkistustapa"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Poista seuraavat löydetyt laitteet valitsemalla 'Jatka'."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Lisää seuraavat löydetyt laitteet valitsemalla 'Jatka'."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Yhteyshenkilö"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Poista laite"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Poista laitteet"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Kuvaus"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Laite %s lisätty Kadupuliin"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Laitetta %s ei lisätty Kadupuliin"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Laitteen nimi"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Laitteet"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Laitteet poistettu Kadupulin automaatiotietokannasta"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Etsinnän suodattimet"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Alhaalla"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Vie"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Vie tiedostoon"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Viimeisin tarkistus"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Sijainti"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "Ei saatavilla"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Verkko"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Laitteita ei löytynyt"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Ei havaittu"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "Käyttöjärjestelmä"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Pollaajat"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Tyhjennä"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Tyhjennä löydetyt laitteet"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Palauta kentät oletusarvoihin"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP-nimi"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Valitse malli"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Tila"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Käynnissä"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Käyntiaika"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Kaavioautomaatiossa yritettiin SQL-injektiota"
@@ -1040,6 +875,10 @@ msgstr "Puun luontiehdot"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Puusäännön valinta [muokkaa: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Lisätty manuaalisesti laitteiden automaatiokäyttöliittymän kautta."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1342,251 +1181,6 @@ msgstr "Sallittujen luettelon varmennus epäonnistui.  Korjaa suorittamalla CLI-
 msgid "White List Verification Succeeded."
 msgstr "Sallittujen luettelon varmennus onnistui."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Toiminto"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Lisää"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Lisää tietolähteen nimen ehdotettu nimi"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Lisää kaavion otsikon ehdotettu nimi"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Liitetyt tietomallit"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Liitetyt kaaviomallit"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Liitetyt kaavio-/tietomallit [muokkaa: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Liitetyt kaavio-/tietomallit [uusi]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Liitos on vain luku, kunnes XML-tiedosto löytyy"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Poista seuraava tietokysely valitsemalla 'Jatka'."
-msgstr[1] "Poista seuraavat tietokyselyt valitsemalla 'Jatka'."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Poista seuraava tietokyselyn ja kaavion liitos valitsemalla 'Jatka'."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Monista seuraava tietokysely valitsemalla 'Jatka'."
-msgstr[1] "Monista seuraavat tietokyselyt valitsemalla 'Jatka'."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XML-tiedostoa ei löytynyt."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Tiedonsyöttömenetelmä"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Tietokyselyt"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Tietokyselyt [muokkaa: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Käytössä olevia tietokyselyjä ei voi poistaa. Käytössä tarkoittaa, että kaavio tai kaaviomalli viittaa niihin."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Tietokyselyn nimi"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Tietolähde"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Tietomalli - %s"
-
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-msgid "Deletable"
-msgstr "Poistettavissa"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Poista liitetty kaavio"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Poista tietokysely"
-msgstr[1] "Poista tietokyselyt"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr "Monista"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Monista tietokysely"
-msgstr[1] "Monista tietokyselyt"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Muokkaa tietokyselyn asetuksia"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Yhtälö"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Kentän nimi"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Kaavion nimi: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Kaaviomallin nimi"
-
-#: data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Käyttävät kaaviot"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Jos tämä kaaviomalli vaatii vasemmalla olevan tietomallin tietolähteen, valitse oikea XML-tulostussarake ja ota kartoitus käyttöön valitsemalla tai kytkemällä tästä."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Kaavioita sisältävät kartoitetut kaaviomallit ovat vain luku -tilassa"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "Kartoituksen tunnus"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Siirrä alas"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Siirrä ylös"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Nimi"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Nimen muoto:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Tietokyselyjä ei löytynyt"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Kaaviomalleja ei ole määritetty."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Ehdotettuja arvoja ei löytynyt"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Järjestys"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Poista tietokyselyn kaaviomalli"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML-tiedosto löytyi"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Ehdotettu arvo"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Ehdotetut arvot - tietolähteet"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Ehdotetut arvot - kaaviot"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Käyttävät mallit"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Tiedonsyöttömenetelmä, jolla kerätään data tähän tietokyselyyn liitetyille tietolähteille."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Tietokysely [%s], jota yrität muokata, ei ole olemassa.  Suorita repair_database.php-komentorivikomentosarja tämän tietokantaongelman korjaamiseksi."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Tämän kaaviomallin sisäinen tunnus.  Hyödyllinen automaatiossa tai virheenkorjauksessa."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Tämän tietokyselyn nimi."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Tätä tietokyselyä käyttävien kaaviomallien määrä."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Tätä tietokyselyä käyttävien kaavioiden määrä."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Tämä tietokyselyn lomake on vanhentunut. Avaa tietokysely uudelleen ja käytä sen nykyistä lomaketta."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML-polku"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1681,6 +1275,12 @@ msgstr "Mukautettu data [tiedonsyöttö: %s]"
 msgid "Damaged Data Source Name"
 msgstr "Vahingoittuneen tietolähteen nimi"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Tietolähde"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Tietolähteen virheenkorjaus"
@@ -1728,6 +1328,10 @@ msgstr "Tietomallin valinta [muokkaa: %s]"
 #: data_sources.php
 msgid "Data Template Selection [new]"
 msgstr "Tietomallin valinta [uusi]"
+
+#: data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Poistettavissa"
 
 #: data_sources.php
 msgid "Delete Data Source"
@@ -1880,6 +1484,13 @@ msgstr[1] "Käytä ehdotettua nimeämistä uudelleen tietolähteisiin"
 msgid "Selected Data Template"
 msgstr "Valittu tietomalli"
 
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Tila"
+
 #: data_sources.php
 msgid "Supplemental Data Template Data"
 msgstr "Tietomallin lisätiedot"
@@ -2012,6 +1623,10 @@ msgstr "Käytössä olevia tietomalleja ei voi poistaa.  Käytössä tarkoittaa,
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Poista tietomallit"
+
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "Monista"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2168,7 +1783,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupulin reaaliaikainen kaaviointi"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Käyttö estetty"
 
@@ -2241,6 +1856,10 @@ msgstr "Kaavion kohteiden syötteet"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Kaaviomallin kohteet [muokkaa: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Kaaviomallin nimi"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Kaaviomallin asetukset"
@@ -2272,12 +1891,21 @@ msgid "Graph Width"
 msgstr "Kaavion leveys"
 
 #: graph_templates.php
+msgid "Graphs Using"
+msgstr "Käyttävät kaaviot"
+
+#: graph_templates.php
 msgid "Has Graphs"
 msgstr "Sisältää kaavioita"
 
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Kuvamuoto"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Nimi"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2316,6 +1944,10 @@ msgstr "Syntyvien kaavioiden oletuskuvamuoto."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Syntyvien kaavioiden oletuskoko."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Tämän kaaviomallin sisäinen tunnus.  Hyödyllinen automaatiossa tai virheenkorjauksessa."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2683,7 +2315,7 @@ msgstr "Kaavio [muokkaa: %s]"
 msgid "Graph [new]"
 msgstr "Kaavio [uusi]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Kaavion käyttö estetty"
 
@@ -3031,12 +2663,12 @@ msgstr "%d megatavua"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d kuukausi"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d kuukautta"
@@ -3046,17 +2678,17 @@ msgstr "%d kuukautta"
 msgid "%d Threads"
 msgstr "%d säiettä"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d viikko"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d viikkoa"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d vuosi"
@@ -3291,6 +2923,10 @@ msgstr "Huhtikuu"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "Arabia"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Liitetyt kaaviomallit"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3546,6 +3182,10 @@ msgstr "Tiedonsyöttökenttä tallennettu.  Sinun täytyy päivittää tähän t
 msgid "Data Input Fields"
 msgstr "Tiedonsyöttökentät"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Tiedonsyöttömenetelmä"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Tiedonsyöttömenetelmät"
@@ -3565,6 +3205,10 @@ msgstr "Menetelmän tiedonsyöttö ei näytä olevan sallittujen luettelossa."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Dataprofiilit"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Tietokyselyt"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -3658,6 +3302,11 @@ msgstr "Laitemalli päivitetty.  Muista synkronoida laitteet, jotta kaikki muuto
 #: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Laitemallit"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Laitteet"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4457,7 +4106,7 @@ msgstr "Tulostimiin liittyvät"
 msgid "RRD Check"
 msgstr "RRD-tarkistus"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD-siivooja"
 
@@ -4540,6 +4189,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -4846,7 +4499,7 @@ msgstr "Puusäännön kohteet"
 msgid "Tree Rules"
 msgstr "Puusäännöt"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Puut"
 
@@ -4930,6 +4583,10 @@ msgstr "Rajoittamaton"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Päivitä profiili"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Käyntiaika"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5635,6 +5292,11 @@ msgstr "Tietolähteen tyyppi"
 msgid "Default Timespan"
 msgstr "Oletusaikaväli"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Kuvaus"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Määrittää, onko käyttäjätili lukittu."
@@ -5723,6 +5385,10 @@ msgstr "Ulkoinen tunnus"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Ulkoinen tunnus, jolla Kadupulin tiedot yhdistetään ulkoisiin valvontajärjestelmiin."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Kentän nimi"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -5951,7 +5617,11 @@ msgstr "Selitteen sijainti (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Viivan leveys (desimaali)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Sijainti"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Lukittu"
 
@@ -6686,6 +6356,10 @@ msgstr "Leveys (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files-kerroin"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML-polku"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9622,6 +9296,10 @@ msgstr "Laitteen tila"
 msgid "Device Template Name"
 msgstr "Laitemallin nimi"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Alhaalla"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "VIRHE: Muodon range1-range2 mukaisia IP-alueita ei enää tueta."
@@ -9663,6 +9341,14 @@ msgstr "Vastaavat objektit"
 #, php-format
 msgid "Matching Objects [ %s ]"
 msgstr "Vastaavat objektit [ %s ]"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Siirrä alas"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Siirrä ylös"
 
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
@@ -9744,6 +9430,10 @@ msgstr "Tyyppi"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Tuntematon"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Käynnissä"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10036,6 +9726,10 @@ msgstr "Ei-tilastot"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Vanhin ensin"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Tyhjennä"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10653,6 +10347,11 @@ msgstr "Menetelmä"
 msgid "Method: SMTP"
 msgstr "Menetelmä: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "Ei saatavilla"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Ei kyselypohjainen"
@@ -10800,6 +10499,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Toiminto epäonnistui"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Lisää"
 
 #: lib/html.php
 #, php-format
@@ -11245,6 +10948,10 @@ msgid "Enter a valid file path"
 msgstr "Anna kelvollinen tiedostopolku"
 
 #: lib/html_form.php
+msgid "Export"
+msgstr "Vie"
+
+#: lib/html_form.php
 msgid "File Found"
 msgstr "Tiedosto löytyi"
 
@@ -11646,6 +11353,10 @@ msgid "Multiple"
 msgstr "Useita"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Nimen muoto:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Uusi raportti"
 
@@ -11669,7 +11380,7 @@ msgstr "Raportteja ei löytynyt"
 msgid "Output Formatting"
 msgstr "Tulosteen muotoilu"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Omistaja"
 
@@ -15042,6 +14753,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "Muistiinpanoja tämän tiedonkerääjän tietokannasta."
 
 #: pollers.php
+msgid "Pollers"
+msgstr "Pollaajat"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "Pollausaika"
 
@@ -15268,102 +14983,6 @@ msgstr "Olet jo käyttänyt tätä tietokannan isäntänimeä '%s'.  Anna tietok
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Olet jo käyttänyt tätä isäntänimeä '%s'.  Anna isäntänimi, joka ei ole kaksoiskappale."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Arkistoi"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Arkistoi kaikki"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Arkistoi kaikki tuntemattomat RRDfile-tiedostot"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automaattinen paikallinen RRD-siivous ei ole käytettävissä Windowsissa. Pysäytä kaikki RRD-kirjoittajat ennen manuaalista siivousta."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Tyhjennä"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS:n tunnus"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS:n nimi"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Poista"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Poista kaikki"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Poista kaikki tuntemattomat RRDfile-tiedostot"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Poistettu"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Siirry"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Viimeksi muokattu"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Viimeisin skannaus:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Ei käyttämättömiä RRD-tiedostoja"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD-tiedoston nimi"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD-tiedostot"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile-tiedostot"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Skannaa uudelleen"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Koko [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Mallin tunnus"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Aika viime päivityksestä"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Kokonaiskoko [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15642,15 +15261,6 @@ msgstr "esimerkki -77.0374678"
 msgid "example 38.889488"
 msgstr "esimerkki 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "KRIITTINEN: Spike Kill ei ole sallittu"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "KRIITTINEN: Spike Kill -menetelmä '%s' on virheellinen"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Kadupul-ylläpitäjäsi on pakottanut monimutkaiset salasanat kirjautumisiin, eikä nykyinen Kadupul-salasanasi täytä uusia vaatimuksia.  Siksi sinun on vaihdettava salasanasi nyt."
@@ -15843,16 +15453,8 @@ msgid "Unmet: %d"
 msgstr "Täyttymättä: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Puu on lukittava, jotta sitä voi muokata."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Lisää juurihaara"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Lisää puu"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15875,42 +15477,8 @@ msgid "Branch Sorting"
 msgstr "Haarojen lajittelu"
 
 #: tree.php
-msgid "Branches"
-msgstr "Haarat"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Napsauta 'Jatka' poistaaksesi seuraavan puun."
-msgstr[1] "Napsauta 'Jatka' poistaaksesi seuraavat puut."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Napsauta 'Jatka' julkaistaksesi seuraavan puun."
-msgstr[1] "Napsauta 'Jatka' julkaistaksesi seuraavat puut."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Napsauta 'Jatka' avataksesi seuraavan puun lukituksen."
-msgstr[1] "Napsauta 'Jatka' avataksesi seuraavien puiden lukituksen."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Napsauta 'Jatka' perutaksesi seuraavan puun julkaisun."
-msgstr[1] "Napsauta 'Jatka' perutaksesi seuraavien puiden julkaisun."
-
-#: tree.php
 msgid "Cut"
 msgstr "Leikkaa"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Poista puu"
-msgstr[1] "Poista puut"
 
 #: tree.php
 msgid "Edit"
@@ -15921,20 +15489,8 @@ msgid "Edit Tree"
 msgstr "Muokkaa puuta"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Muokannut"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Lopeta puun muokkaus"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Peritty"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Viimeksi muokattu"
 
 #: tree.php
 msgid "Manual"
@@ -15949,27 +15505,8 @@ msgid "New Node"
 msgstr "Uusi solmu"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Puita ei löytynyt"
-
-#: tree.php
 msgid "Paste"
 msgstr "Liitä"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Julkaise"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Julkaise puu"
-msgstr[1] "Julkaise puut"
-
-#: tree.php
-msgid "Published"
-msgstr "Julkaistu"
 
 #: tree.php
 msgid "Rename"
@@ -15980,48 +15517,8 @@ msgid "Site Name"
 msgstr "Toimipaikan nimi"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Lajittele puut nousevasti"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Lajittele puut laskevasti"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Päivämäärä, jona tätä puuta muokattiin viimeksi."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Tämän puun sisäinen tietokantatunnus.  Hyödyllinen automaatiossa tai virheenkorjauksessa."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Viimeisin käyttäjä, joka on muokannut tätä puuta."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Nimi, jolla tähän puuhun viitataan."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Tämän puun alkuperäinen tekijä."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Tämän puun haarojen kokonaismäärä."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Tämän puun toimipaikkahaarojen kokonaismäärä."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Tämän puun yksittäisten laitteiden kokonaismäärä."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Tämän puun yksittäisten kaavioiden kokonaismäärä."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16033,10 +15530,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Muokataksesi tätä puuta sinun on ensin lukittava se painamalla Muokkaa puuta -painiketta."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Muuttaaksesi puiden järjestystä lajittele ensin tämän sarakkeen mukaan ja paina ylös- tai alanuolia niiden ilmestyttyä."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Muokataksesi puuta sinun on ensin avattava sen lukitus ja lukittava se sitten itsellesi"
 
@@ -16044,48 +15537,10 @@ msgstr "Muokataksesi puuta sinun on ensin avattava sen lukitus ja lukittava se s
 msgid "Tree Items"
 msgstr "Puun kohteet"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Puun nimi"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Puut [muokkaa: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Puut [uusi]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Avaa lukitus"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Peru julkaisu"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Avaa puun lukitus"
-msgstr[1] "Avaa puiden lukitus"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Peru puun julkaisu"
-msgstr[1] "Peru puiden julkaisu"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Julkaisemattomia puita ei voi tarkastella Kaavio-välilehdeltä"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Sinulla ei ole oikeutta muokata tätä puuta."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16429,6 +15884,10 @@ msgid "Total Graphs"
 msgstr "Kaaviot yhteensä"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Puun nimi"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Puiden käyttöoikeudet %s"
@@ -16581,6 +16040,11 @@ msgstr "Anna tälle toimialueelle kuvaava nimi. Tämä on nimi, joka näkyy kirj
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Kenttä, joka korvaa LDAPista otetun sähköpostiosoitteen. (Windowsissa: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Siirry"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Jos tämä valintaruutu on valittu, käyttäjät voivat kirjautua sisään tätä toimialuetta käyttäen."
@@ -16648,6 +16112,11 @@ msgstr "Salli tämän ryhmän käyttäjien säilyttää mukautetut käyttäjäas
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Tyhjennä"
 
@@ -16870,6 +16339,10 @@ msgid "(User Removed)"
 msgstr "(Käyttäjä poistettu)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Toiminto"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Toiminto[%s]"
@@ -16994,6 +16467,10 @@ msgstr "Datan pituus"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Tietokyselyn välimuistin kohteet"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Tietokyselyn nimi"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

@@ -71,19 +71,19 @@ final class LegacySymfonyHandlerTest extends TestCase
         // Spot checks, so an oracle that broke would not make both sides agree on nothing.
         self::assertSame('Zielsysteme', $warm->result('de-DE', '__gettext', 'Devices')['value']);
         self::assertSame('Zurücksetzen', $warm->result('de-DE', '__x', 'filter: reset', 'Clear')['value']);
-        self::assertSame(['Удалить запрос данных', 'Удалить запросы данных', 'Удалить запросы данных'], array_map(static fn(int $n): mixed => $warm->result('ru-RU', '__n', 'Delete Data Query', 'Delete Data Queries', $n)['value'], [1, 2, 5]));
+        self::assertSame(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных'], array_map(static fn(int $n): mixed => $warm->result('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n)['value'], [1, 2, 5]));
         self::assertSame('Sondengeräte', $warm->result('de-DE', '__', 'Devices', 'i18nprobe')['value']);
         self::assertSame('Sonde entfernen', $warm->result('de-DE', '__x', 'probe', 'Delete', 'i18nprobe')['value']);
         self::assertSame('Devices', $warm->result('de-DE', '__gettext', 'Devices', 'absent')['value']);
         self::assertSame('Wert 0', $warm->result('de-DE', '__', 'Plain value', 'i18nprobe')['value']);
-        self::assertSame('InvalidArgumentException', $warm->result('de-DE', '__n', 'Delete Data Query', 'Delete Data Queries', '2')['error']);
+        self::assertSame('InvalidArgumentException', $warm->result('de-DE', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', '2')['error']);
         self::assertStringStartsWith('Project-Id-Version: ', (string) $warm->result('de-DE', '__', '')['value']);
     }
 
     public function testASavedHandlerIsStillSelected(): void
     {
         $root = RenderedCorpus::root();
-        $calls = [['__gettext', ['Devices']], ['__n', ['Delete Data Query', 'Delete Data Queries', 2]]];
+        $calls = [['__gettext', ['Devices']], ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', 2]]];
         $locales = ['en-US', 'de-DE'];
 
         // php-gettext, as the settings page stores it. The shared corpus is rendered this way.

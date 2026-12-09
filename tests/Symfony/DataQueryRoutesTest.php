@@ -108,7 +108,7 @@ final class DataQueryRoutesTest extends TestCase
         self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
         $page = (string) $response->getContent();
         foreach (['Data Queries [edit: Interfaces &lt;b&gt;]', 'value="Stored &lt;i&gt;"', 'Script &lt;u&gt;', 'Could not locate XML file.',
-            'data_queries.php?action=edit&amp;id=7', 'value="&lt;path_cacti&gt;/resource/snmp_queries/interface.xml"'] as $text) {
+            'href="/data-collection/queries/7/graphs"', 'value="&lt;path_cacti&gt;/resource/snmp_queries/interface.xml"'] as $text) {
             self::assertStringContainsString($text, $page);
         }
         self::assertStringNotContainsString('Interfaces <b>', $page);
@@ -211,12 +211,5 @@ final class DataQueryRoutesTest extends TestCase
     private function post(string $uri, array $fields): Response
     {
         return $this->kernel->handle(Request::create($uri, 'POST', ['data_query' => $fields], server: ['HTTP_ORIGIN' => 'http://localhost']));
-    }
-
-    public function testLegacyListAddsThroughTheSymfonyCreatePage(): void
-    {
-        // An XHR-loaded legacy link would follow the redirect into a page without #main.
-        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/data_queries.php');
-        self::assertStringContainsString("html_start_box(__('Data Queries'), '100%', '', '3', 'center', 'app.php/data-collection/queries/new');", $source);
     }
 }
