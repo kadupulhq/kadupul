@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hungarian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 21:04-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hungarian\n"
@@ -112,7 +112,7 @@ msgstr "Igazítás"
 msgid "All Items"
 msgstr "Minden elem"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -129,26 +129,24 @@ msgstr "Társítás aggregátumhoz"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Mégse"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Törlés"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -188,9 +186,9 @@ msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Folytatás"
 
@@ -207,10 +205,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Új aggregátum létrehozása aggregátumokból"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +216,9 @@ msgstr "Alapértelmezett"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Törlés"
 
@@ -246,12 +243,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Társítás megszüntetése aggregátumtól"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Indítás"
 
@@ -275,10 +271,9 @@ msgstr "Grafikonok"
 msgid "Hide Item Details"
 msgstr "Elemrészletek elrejtése"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Azonosító"
 
@@ -317,9 +312,9 @@ msgstr "Új aggregátum"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Nem"
 
@@ -332,7 +327,7 @@ msgid "No Graphs Found"
 msgstr "Nem található grafikon"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -396,22 +391,21 @@ msgid "Return"
 msgstr "Vissza"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Keresés"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Szűrők beállítása/frissítése"
 
@@ -428,9 +422,9 @@ msgstr "Elemrészletek megjelenítése"
 msgid "Size"
 msgstr "Méret"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Sablon"
@@ -477,10 +471,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Grafikon hibakeresési mód bekapcsolása"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Igen"
 
@@ -539,9 +533,8 @@ msgstr "Törölhető"
 msgid "Delete Color Template(s)"
 msgstr "Színsablon(ok) törlése"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Grafikonsablon"
 
@@ -933,9 +926,8 @@ msgstr "Utolsó ellenőrzés"
 msgid "Location"
 msgstr "Hely"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -959,7 +951,7 @@ msgstr "Operációs rendszer"
 msgid "Pollers"
 msgstr "Pollerek"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Kiürítés"
 
@@ -983,7 +975,7 @@ msgstr "SNMP-név"
 msgid "Select Template"
 msgstr "Sablon kiválasztása"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1020,8 @@ msgstr "Ne jelenjen meg"
 msgid "Edit Rule Settings"
 msgstr "Szabálybeállítások szerkesztése"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1267,361 +1259,6 @@ msgstr "A színt használó grafikonok száma."
 msgid "Unnamed Color"
 msgstr "Név nélküli szín"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<nincs beállítva>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktív"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Összes"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Minden eszköz"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Az összes RRDfile-javítás sikeres volt."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Javasolt javítások alkalmazása"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Az automatikus adatforrás-hibakeresés a javítás után újra fut."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Ellenőrzés"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Parancs"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Adatforrás"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Adatforrás-javítási javaslatok"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Adatforrás-hibaelhárító [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Adatforrás-hibaelhárító [ Az elemzés befejeződött! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Adatforrás-hibaelhárító [ Automatikus frissítés a befejezésig ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Adatforrás-hibaelhárító [ Automatikus frissítés az RRDfile frissítéséig ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Az adatforrás hibakeresése érvénytelen adatforrás-azonosítót kapott."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Az adatforrás hibakeresése elindult."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Az adatforrás megfelel az RRDfile-nak?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Az adatforrás-javítás érvénytelen adatforrás-azonosítót kapott."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Adatforrások"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Hibakeresés"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Minden ellenőrzés törlése"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Ellenőrzés törlése"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Meghatározza, hogy az adatgyűjtő vagy a webhely rendelkezik-e írási hozzáféréssel."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Meghatározza, hogy az adatforrás engedélyezve van-e."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Meghatározza, hogy az adatforrás szerepel-e a poller gyorsítótárában."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Meghatározza, hogy az RRDfile kap-e jó, friss adatokat."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Meghatározza, hogy az RRDfile írása megfelelően megtörtént-e."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Meghatározza, hogy az RRDfile megfelel-e az adatforrás-sablonnak."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Kapott a poller érvényes adatot?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Letiltva"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Létezik az RRDfile?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Létezik"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Sikertelen"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Első ellenőrzés időbélyege"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "A(z) „%s” attribútumnál a következő probléma található: „%s”"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Írhatja a poller az RRA mappát?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Írhatja a poller az RRDfile-t?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Aktívra van állítva az adatforrás?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Probléma"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Problémák"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Problémák találhatók!  Várakozás az RRDfile frissítésére"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Nincs ellenőrzés"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Nincs eszköz"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Nem található kezdeti érték!  Várakozás az RRDfile frissítésére"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Nem alkalmazható"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Még nincs ellenőrizve"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Nincs hibakeresés"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Nem található"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Egy vagy több RRDfile-javítás sikertelen volt.  A hibákat lásd a Kadupul naplójában."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Sikeres"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "A poller futtató felhasználója"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD egyezés"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD frissítve"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile tulajdonosa"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Frissítés"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Frissítés most"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Javítási lépések [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Javítási lépések [ Javítás futtatása parancssorból ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Elemzés újrafuttatása"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Eredmények"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Összes futtatása"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Ellenőrzés futtatása"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Ellenőrzések futtatása a jelenleg szűrt adatforrásokon, a többi eredmény megőrzésével"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Fut"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Második ellenőrzés időbélyege"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Elindítva"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Az adatforrásnál talált problémák összefoglalása."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Az adatforrás belső azonosítója."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "A hibakeresendő adatforrás"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "A hibakeresés indításának dátuma."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Az adatforrás-hibakeresési ellenőrzés állapota."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "A hibakeresést kérő felhasználó."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "A kért adatforrás nem érhető el."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Felhasználó"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Érvényes adat"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Érték"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Várakozás az adatforrás-ellenőrzés befejezésére"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Várakozás az elemzésre és az RRDfile frissítésére"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Figyelmeztetés"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Frissült az RRDfile?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "A webhely futtató felhasználója"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Sikerült átalakítani a címet?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Írható"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Nincs használatban)"
@@ -1857,6 +1494,12 @@ msgstr "A használatban lévő adatlekérdezések nem törölhetők. Használatb
 msgid "Data Query Name"
 msgstr "Adatlekérdezés neve"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Adatforrás"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2035,9 +1678,19 @@ msgstr "(Eszközből: %s)"
 msgid "1 Minute"
 msgstr "1 perc"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktív"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Aggregátumok"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Összes"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2115,6 +1768,11 @@ msgstr "Adatforrás-elemmezők"
 msgid "Data Source Name"
 msgstr "Adatforrás neve"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Adatforrások"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2175,6 +1833,13 @@ msgstr[1] "Adatforrások letiltása"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Adatforrás letiltása."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Letiltva"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2258,6 +1923,10 @@ msgstr "Árva"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Poller-intervallum"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profil"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3313,22 +2982,6 @@ msgstr "A(z) „%s” dokumentumoldal helyben nem érhető el."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "FIGYELMEZTETÉS: A(z) %s Kadupul oldal súlyos hibát okozott a következő felhasználónál: %s (%d)!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Osztály"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Eszközsablon neve"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Eszközsablonok"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Nincs hozzárendelve"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "VÉGZETES: A Kadupul ezen területének eléréséhez be kell jelentkeznie."
@@ -4054,6 +3707,10 @@ msgstr "Az eszközsablon nem található az exportálás során.  Az azonosítá
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Az eszközsablon frissítve.  Ne felejtse el szinkronizálni az eszközöket, hogy az összes módosítás eljusson az eszközsablont használó eszközökre."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Eszközsablonok"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5307,6 +4964,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "A jelszómező mérete nem növelhető, kérjük, ellenőrizze az adatbázis-felhasználó engedélyeit"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Nincs hozzárendelve"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Váratlan hiba történt"
 
@@ -5969,6 +5630,10 @@ msgstr "Válassza ki az adatlekérdezés bemeneti módszerét.  Ez a bemeneti m�
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Válassza ki az adatbeviteli módszerhez használni kívánt adatgyűjtési módszert."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Osztály"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -7005,6 +6670,10 @@ msgstr "A lejtési mód használata kiegyenlíti a grafikonok alakját a képern
 #: include/global_form.php
 msgid "VDEF Function"
 msgstr "VDEF függvény"
+
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Érték"
 
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
@@ -9998,6 +9667,10 @@ msgid "Device Status"
 msgstr "Eszköz állapota"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Eszközsablon neve"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "HIBA: A range1-range2 formátumú IP-tartományok már nem támogatottak."
 
@@ -10058,6 +9731,10 @@ msgstr "Nincsenek egyező eszközök"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Nincs fa-létrehozási feltétel"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Nem található"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10415,6 +10092,11 @@ msgstr "Napló törlése"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Újragyorsítótárazások"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Frissítés"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11126,6 +10808,10 @@ msgstr "Összesített eszköz"
 msgid "Damaged Graph"
 msgstr "Sérült grafikon"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Nem alkalmazható"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11557,6 +11243,10 @@ msgstr "Időbélyegek"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Rendszerszín használata"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Felhasználó"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13060,6 +12750,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "A PHP nincs a kiszolgálón beállított telepítői engedélyezési listán, vagy nem a várt eredményt adta"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Sikeres"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Az útvonal nem írható"
 
@@ -13472,8 +13166,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "FIGYELEM: Az operációs rendszeréhez tartozó eszközsablon nem található.  A Kadupul kiszolgáló megfigyeléséhez eszközsablonokat vagy Kadupul csomagokat kell importálnia."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Írható"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15443,6 +15145,10 @@ msgstr "Távoli adatbázis SSL-kulcsa"
 msgid "Remote Database User"
 msgstr "Távoli adatbázis felhasználója"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Fut"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "SNMP Get-ek"
@@ -16127,6 +15833,10 @@ msgstr "HIBA"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Hiba a sablonban"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "Létezik"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17402,6 +17112,10 @@ msgstr "Hiba: A napló nem törölhető, nincs írási jogosultság."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Becsült maximális rekordszám:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Sikertelen"
 
 #: utilities.php
 msgid "Field Value"

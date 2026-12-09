@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Gujarati Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 21:04-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Gujarati\n"
@@ -112,7 +112,7 @@ msgstr "ગોઠવણી"
 msgid "All Items"
 msgstr "બધી આઇટમ્સ"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -129,26 +129,24 @@ msgstr "એગ્રીગેટ સાથે સાંકળો"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "રદ કરો"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "સાફ કરો"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -188,9 +186,9 @@ msgstr "નીચેના એગ્રીગેટ ગ્રાફને ટ્
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
 #: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "ચાલુ રાખો"
 
@@ -207,10 +205,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "એગ્રીગેટમાંથી નવું એગ્રીગેટ બનાવો"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +216,9 @@ msgstr "મૂળભૂત"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "કાઢી નાખો"
 
@@ -246,12 +243,11 @@ msgid "Disassociate with Aggregate"
 msgstr "એગ્રીગેટ સાથેનું જોડાણ દૂર કરો"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "જાઓ"
 
@@ -275,10 +271,9 @@ msgstr "ગ્રાફ"
 msgid "Hide Item Details"
 msgstr "આઇટમની વિગતો છુપાવો"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +312,9 @@ msgstr "નવું એગ્રીગેટ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "ના"
 
@@ -332,7 +327,7 @@ msgid "No Graphs Found"
 msgstr "કોઈ ગ્રાફ મળ્યા નથી"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -396,22 +391,21 @@ msgid "Return"
 msgstr "પાછા જાઓ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "શોધો"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ફિલ્ટર સેટ/રિફ્રેશ કરો"
 
@@ -428,9 +422,9 @@ msgstr "આઇટમની વિગતો બતાવો"
 msgid "Size"
 msgstr "કદ"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "ટેમ્પ્લેટ"
@@ -477,10 +471,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "ગ્રાફ ડિબગ મોડ ચાલુ કરો"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "હા"
 
@@ -539,9 +533,8 @@ msgstr "કાઢી શકાય તેવું"
 msgid "Delete Color Template(s)"
 msgstr "કલર ટેમ્પ્લેટ કાઢી નાખો"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "ગ્રાફ ટેમ્પ્લેટ"
 
@@ -933,9 +926,8 @@ msgstr "છેલ્લી તપાસ"
 msgid "Location"
 msgstr "સ્થાન"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "લાગુ નથી"
 
@@ -959,7 +951,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "પોલર"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "શુદ્ધ કરો"
 
@@ -983,7 +975,7 @@ msgstr "SNMP નામ"
 msgid "Select Template"
 msgstr "ટેમ્પ્લેટ પસંદ કરો"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1020,8 @@ msgstr "બતાવશો નહીં"
 msgid "Edit Rule Settings"
 msgstr "નિયમ સેટિંગ્સ સંપાદિત કરો"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1267,361 +1259,6 @@ msgstr "આ રંગ વાપરતા ગ્રાફની સંખ્ય�
 msgid "Unnamed Color"
 msgstr "નામ વગરનો રંગ"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<સેટ નથી>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "સક્રિય"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "બધા"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "બધા ઉપકરણો"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "બધા RRDfile સમારકામ સફળ થયા."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "સૂચવેલા સુધારા લાગુ કરો"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "સમારકામ પછી સ્વચાલિત ડેટા સ્રોત ડિબગ ફરીથી ચલાવાઈ રહ્યું છે."
-
-#: data_debug.php
-msgid "Check"
-msgstr "તપાસ"
-
-#: data_debug.php
-msgid "Command"
-msgstr "આદેશ"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "ડેટા સ્રોત"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "ડેટા સ્રોત સમારકામ ભલામણો"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "ડેટા સ્રોત ટ્રબલશૂટર [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "ડેટા સ્રોત ટ્રબલશૂટર [ વિશ્લેષણ પૂર્ણ! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "ડેટા સ્રોત ટ્રબલશૂટર [ પૂર્ણ થાય ત્યાં સુધી આપોઆપ રિફ્રેશ થાય છે ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "ડેટા સ્રોત ટ્રબલશૂટર [ RRDfile અપડેટ થાય ત્યાં સુધી આપોઆપ રિફ્રેશ થાય છે ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "ડેટા સ્રોત ડિબગને અમાન્ય ડેટા સ્રોત ID મળ્યો."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "ડેટા સ્રોત ડિબગ શરૂ થયું."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "શું ડેટા સ્રોત RRDfile સાથે મેળ ખાય છે?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "ડેટા સ્રોત સમારકામને અમાન્ય ડેટા સ્રોત ID મળ્યો."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "ડેટા સ્રોત"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "ડિબગિંગ"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "બધી તપાસ કાઢી નાખો"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "તપાસ કાઢી નાખો"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "ડેટા કલેક્ટર અથવા વેબ સાઇટ પાસે લખવાની ઍક્સેસ છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "ડેટા સ્રોત સક્ષમ છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "ડેટા સ્રોત પોલર કેશમાં સ્થિત છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "RRDfile ને તાજેતરમાં સારો ડેટા મળી રહ્યો છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "RRDfile માં યોગ્ય રીતે લખાયું છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "RRDfile ડેટા સ્રોત ટેમ્પ્લેટ સાથે મેળ ખાય છે કે નહીં તે નક્કી કરે છે."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "શું પોલરને માન્ય ડેટા મળ્યો?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "અક્ષમ"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "શું RRDfile અસ્તિત્વમાં છે?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "અસ્તિત્વમાં છે"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "નિષ્ફળ"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "પ્રથમ તપાસનો ટાઇમસ્ટેમ્પ"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "એટ્રિબ્યુટ '%s' માટે, સમસ્યા મળી '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "શું પોલર દ્વારા RRA ફોલ્ડરમાં લખી શકાય છે?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "શું પોલર દ્વારા RRDfile માં લખી શકાય છે?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "શું ડેટા સ્રોત સક્રિય તરીકે સેટ કરેલો છે?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "સમસ્યા"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "સમસ્યાઓ"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "સમસ્યાઓ મળી!  RRDfile અપડેટની રાહ જોવાઈ રહી છે"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "કોઈ તપાસ નથી"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "કોઈ ઉપકરણ નથી"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "કોઈ પ્રારંભિક મળ્યું નથી!  RRDfile અપડેટની રાહ જોવાઈ રહી છે"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "લાગુ નથી"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "હજી તપાસાયું નથી"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "ડિબગ થઈ રહ્યું નથી"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "મળ્યું નથી"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "એક અથવા વધુ RRDfile સમારકામ નિષ્ફળ ગયા.  ભૂલો માટે Kadupul લૉગ જુઓ."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "પાસ થયું"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "પોલર આ તરીકે ચાલે છે"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "પ્રોફાઇલ"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD મેળ"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD અપડેટ થયું"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile માલિક"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "રિફ્રેશ કરો"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "હમણાં રિફ્રેશ કરો"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "સમારકામ પગલાં [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "સમારકામ પગલાં [ કમાન્ડ લાઇનથી સુધારો ચલાવો ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "વિશ્લેષણ ફરી ચલાવો"
-
-#: data_debug.php
-msgid "Results"
-msgstr "પરિણામો"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "બધું ચલાવો"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "તપાસ ચલાવો"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "હાલમાં ફિલ્ટર કરેલા ડેટા સ્રોત પર તપાસ ચલાવો અને અન્ય પરિણામો જાળવી રાખો"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "ચાલુ છે"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "બીજી તપાસનો ટાઇમસ્ટેમ્પ"
-
-#: data_debug.php
-msgid "Started"
-msgstr "શરૂ થયું"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "ડેટા સ્રોત માટે મળેલી સમસ્યાઓનો સારાંશ."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "ડેટા સ્રોતનો આંતરિક ID."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "ડિબગ કરવા માટેનો ડેટા સ્રોત"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "ડિબગ શરૂ થયાની તારીખ."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "ડેટા સ્રોત ડિબગ તપાસની સ્થિતિ."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "ડિબગની વિનંતી કરનાર વપરાશકર્તા."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "વિનંતી કરેલો ડેટા સ્રોત ઉપલબ્ધ નથી."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "વપરાશકર્તા"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "માન્ય ડેટા"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "મૂલ્ય"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "ડેટા સ્રોત તપાસ પૂર્ણ થવાની રાહ જોવાઈ રહી છે"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "વિશ્લેષણ અને RRDfile અપડેટની રાહ જોવાઈ રહી છે"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "ચેતવણી"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "શું RRDfile અપડેટ થયું?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "વેબસાઇટ આ તરીકે ચાલે છે"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "શું આપણે શીર્ષકને રૂપાંતરિત કરી શક્યા?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "લખી શકાય તેવું"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(ઉપયોગમાં નથી)"
@@ -1857,6 +1494,12 @@ msgstr "ઉપયોગમાં હોય તેવી ડેટા ક્વ�
 msgid "Data Query Name"
 msgstr "ડેટા ક્વેરીનું નામ"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "ડેટા સ્રોત"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2035,9 +1678,19 @@ msgstr "(ઉપકરણમાંથી: %s)"
 msgid "1 Minute"
 msgstr "1 મિનિટ"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "સક્રિય"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "એગ્રીગેટ"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "બધા"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2115,6 +1768,11 @@ msgstr "ડેટા સ્રોત આઇટમ ફીલ્ડ"
 msgid "Data Source Name"
 msgstr "ડેટા સ્રોતનું નામ"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "ડેટા સ્રોત"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2175,6 +1833,13 @@ msgstr[1] "ડેટા સ્રોત અક્ષમ કરો"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "ડેટા સ્રોત અક્ષમ કરો."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "અક્ષમ"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2258,6 +1923,10 @@ msgstr "અનાથ"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "પોલર અંતરાલ"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "પ્રોફાઇલ"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3313,22 +2982,6 @@ msgstr "દસ્તાવેજ પૃષ્ઠ '%s' સ્થાનિક ર�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ચેતવણી: Kadupul પૃષ્ઠ:%s એ વપરાશકર્તા:%s માટે ગંભીર ભૂલ %d ઉત્પન્ન કરી!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "વર્ગ"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "ઉપકરણ ટેમ્પ્લેટનું નામ"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "ઉપકરણ ટેમ્પ્લેટ"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "અસોંપાયેલ"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "ગંભીર: Kadupul ના આ વિસ્તારની ઍક્સેસ માટે તમારે લૉગ ઇન હોવું આવશ્યક છે."
@@ -4054,6 +3707,10 @@ msgstr "નિકાસ દરમિયાન ઉપકરણ ટેમ્પ્
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "ઉપકરણ ટેમ્પ્લેટ અપડેટ થયું.  આ ઉપકરણ ટેમ્પ્લેટનો ઉપયોગ કરતા ઉપકરણોમાં બધા ફેરફારો પહોંચાડવા માટે ઉપકરણો સિંક કરવાનું યાદ રાખો."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "ઉપકરણ ટેમ્પ્લેટ"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5307,6 +4964,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "પાસવર્ડ ફીલ્ડનું કદ વધારી શકાતું નથી, કૃપા કરીને db વપરાશકર્તાની પરવાનગીઓ તપાસો"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "અસોંપાયેલ"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "અણધારી ભૂલ થઈ"
 
@@ -5969,6 +5630,10 @@ msgstr "આ ડેટા ક્વેરી માટે ઇનપુટ પદ�
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "આ ડેટા ઇનપુટ પદ્ધતિ માટે ડેટા એકત્ર કરવા જે પદ્ધતિનો ઉપયોગ કરવા માંગો છો તે પસંદ કરો."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "વર્ગ"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -7005,6 +6670,10 @@ msgstr "સ્લોપ મોડનો ઉપયોગ કરવાથી સ�
 #: include/global_form.php
 msgid "VDEF Function"
 msgstr "VDEF ફંક્શન"
+
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "મૂલ્ય"
 
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
@@ -9998,6 +9667,10 @@ msgid "Device Status"
 msgstr "ઉપકરણ સ્થિતિ"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "ઉપકરણ ટેમ્પ્લેટનું નામ"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ભૂલ: range1-range2 સ્વરૂપમાં IP શ્રેણીઓ હવે સમર્થિત નથી."
 
@@ -10058,6 +9731,10 @@ msgstr "કોઈ મેળ ખાતા ઉપકરણો નથી"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "કોઈ ટ્રી રચના માપદંડ નથી"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "મળ્યું નથી"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10415,6 +10092,11 @@ msgstr "લૉગ દૂર કરો"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "રીકેશ"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "રિફ્રેશ કરો"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11126,6 +10808,10 @@ msgstr "એકત્રિત ઉપકરણ"
 msgid "Damaged Graph"
 msgstr "ક્ષતિગ્રસ્ત ગ્રાફ"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "લાગુ નથી"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11557,6 +11243,10 @@ msgstr "ટાઇમસ્ટેમ્પ"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "સિસ્ટમ રંગનો ઉપયોગ કરો"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "વપરાશકર્તા"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13060,6 +12750,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP સર્વર-રૂપરેખાંકિત ઇન્સ્ટોલર મંજૂરીસૂચિમાં નથી અથવા અપેક્ષિત પરિણામ પરત કર્યું નથી"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "પાસ થયું"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "પાથ લખી શકાય તેવો નથી"
 
@@ -13472,8 +13166,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "ચેતવણી: તમારી ઓપરેટિંગ સિસ્ટમ માટે ઉપકરણ ટેમ્પ્લેટ મળ્યું નથી.  તમારા Kadupul સર્વરનું મોનિટર કરવા માટે તમારે ઉપકરણ ટેમ્પ્લેટ અથવા Kadupul પેકેજ આયાત કરવા પડશે."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "ચેતવણી"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "વેબ"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "લખી શકાય તેવું"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15443,6 +15145,10 @@ msgstr "રિમોટ ડેટાબેઝ SSL કી"
 msgid "Remote Database User"
 msgstr "રિમોટ ડેટાબેઝ વપરાશકર્તા"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "ચાલુ છે"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "SNMP Gets"
@@ -16127,6 +15833,10 @@ msgstr "ભૂલ"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "ટેમ્પ્લેટમાં ભૂલ"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "અસ્તિત્વમાં છે"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17402,6 +17112,10 @@ msgstr "ભૂલ: લૉગ સાફ કરવામાં અસમર્થ,
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "અંદાજિત મહત્તમ રેકોર્ડ:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "નિષ્ફળ"
 
 #: utilities.php
 msgid "Field Value"

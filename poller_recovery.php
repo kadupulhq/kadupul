@@ -294,8 +294,8 @@ if ($run) {
 
     db_execute_prepared(
         'REPLACE INTO settings
-		(name, value)
-		VALUES ("recovery_pid", ?)',
+        (name, value)
+        VALUES ("recovery_pid", ?)',
         array($my_pid),
         true,
         $local_db_cnn_id
@@ -304,8 +304,8 @@ if ($run) {
     /* let the console know you are in recovery mode */
     db_execute_prepared(
         'UPDATE poller
-		SET status = "5"
-		WHERE id = ?',
+        SET status = "5"
+        WHERE id = ?',
         array($poller_id),
         true,
         $remote_db_cnn_id
@@ -381,8 +381,8 @@ if ($run) {
 
     /* let the console know you are in online mode */
     db_execute_prepared('UPDATE poller
-		SET status="2"
-		WHERE id= ?', array($poller_id), false, $remote_db_cnn_id);
+        SET status="2"
+        WHERE id= ?', array($poller_id), false, $remote_db_cnn_id);
 } else {
     debug('Recovery process still running, exiting');
     cacti_log('RECOVERY: Recovery process still running for Poller ' . $poller_id . '.  PID is ' . $recovery_pid, false, 'POLLER');

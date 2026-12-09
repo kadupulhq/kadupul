@@ -107,19 +107,25 @@ memory during an import.
 
 ## Data Source Troubleshooter actions
 
-In the Data Source Troubleshooter (`data_debug.php`), **Apply Suggested
-Fixes** and **Rerun Analysis** submit a POST with the page's CSRF token. The
-server enforces this for the `run_repair` and `run_debug` actions:
+The Data Source Troubleshooter runs in Symfony under
+`app.php/graphing/data-source-debug`; `data_debug.php` only forwards to it.
+Every change (Run Check, Delete Check, Rerun Analysis, Apply Suggested Fixes,
+Purge and Run All) is a POST with the page's CSRF token:
 
 | Request | Response |
 | --- | --- |
-| GET | 405, with `Allow: POST` |
-| POST without a valid CSRF token | 403 |
+| GET or HEAD to an action route | 405 |
+| POST without a valid CSRF token, or with unexpected fields | 422 |
+| A selection with a data source on a device the account may not manage | 403, and nothing is written |
+| A write on a remote collector, or one whose outcome is unknown | 502 |
+| A form posted to `data_debug.php` | 409 |
 
-Both responses are sent before any repair or rerun work starts. The read-only
-refresh link is still a GET. A bookmark or script that requested
-`data_debug.php?action=run_repair` or `action=run_debug` by GET stopped
-working with #1365; use the buttons on the page instead.
+Every refusal is sent before any repair, rerun or delete starts. Opening a
+check page no longer starts a check. A bookmark or script that requested
+`data_debug.php?action=run_repair`, `action=run_debug`, `purge=1` or
+`action=runall` must use the buttons instead; `data_debug.php?purge=1` and
+`action=runall` now open the list. See
+[the migration record](migrations/data-source-troubleshooter.md).
 
 ## SNMP walks
 
