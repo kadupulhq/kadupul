@@ -162,7 +162,7 @@ PHP;
 // Inventory actions use Symfony; DeviceActionCsrfTest exercises every rendered association
 // and maintenance action, CSRF rejection before mutation, and authorized writes.
 // External-link actions are covered by the Symfony Link presentation tests.
-// Data Input Methods, Palette and VDEF now use Symfony. Their presentation and authorization tests
+// Data Input Methods, Palette, VDEF and Data Queries now use Symfony. Their presentation and authorization tests
 // cover legacy URL rejection, GET editors, POST mutations and CSRF failures.
 // SNMP Option Sets use Symfony too; SnmpOptionRoutesTest checks that the
 // legacy actions answer 409 without writing.
@@ -175,13 +175,6 @@ function itemActionCases()
         array('automation_tree_rules.php', 'item_moveup', array()),
         array('automation_tree_rules.php', 'item_movedown', array()),
         array('automation_tree_rules.php', 'item_remove', array()),
-        array('data_queries.php', 'item_moveup_gsv', array()),
-        array('data_queries.php', 'item_movedown_gsv', array()),
-        array('data_queries.php', 'item_remove_gsv', array()),
-        array('data_queries.php', 'item_moveup_dssv', array()),
-        array('data_queries.php', 'item_movedown_dssv', array()),
-        array('data_queries.php', 'item_remove_dssv', array()),
-        array('data_queries.php', 'item_remove', array()),
         array('data_sources.php', 'rrd_add', array()),
         array('data_sources.php', 'rrd_remove', array()),
         array('data_templates.php', 'rrd_add', array()),
@@ -240,7 +233,6 @@ test('item editors and lists still open by GET', function ($controller, $action)
     expect(runItemActionRequest($this, $controller, 'GET', 'missing', $action))->toBe('READSTATUS:200');
 })->with(array(
     array('automation_graph_rules.php', 'item_edit'), array('automation_tree_rules.php', 'item_edit'),
-    array('data_queries.php', 'item_edit'),
     array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
     array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
     array('tree.php', 'edit'),

@@ -79,8 +79,16 @@ app.php/console	symfony:platform_console	methods=GET|HEAD; ConsoleAccess realm 8
 app.php/console	symfony:platform_console_login_post	methods=POST; anonymous-allowed: compatibility POST uses a fixed installation login URL and preserves the body with 307; no request-selected destination; reviewed at 3f7cb40d65c0
 app.php/data-collection/collectors	symfony:admin_collectors	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/data-collection/queries	symfony:admin_data_queries	methods=GET|HEAD; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/actions/{operation}	symfony:data_query_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/legacy	symfony:data_query_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/new	symfony:data_query_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/{id}/edit	symfony:data_query_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs	symfony:data_query_graphs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/new	symfony:data_query_graph_create	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/delete	symfony:data_query_graph_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/edit	symfony:data_query_graph_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{template}/new	symfony:data_query_suggestion_add	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,template=0|[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{valueId}/{operation}	symfony:data_query_suggestion_change	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,valueId=[1-9][0-9]{0,7},operation=up|down|delete; ConsoleAccess realm 8 + realm 13
 app.php/data-inputs	symfony:data_inputs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 55539f0a80ef and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/actions/{operation}	symfony:data_input_bulk	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 9476a4e7c18d and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/legacy	symfony:data_input_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action af73f4343625 and controller e011435a3fdf and workflow b0abc0295d4c: feature realm 2
@@ -392,7 +400,7 @@ contrib/	web-server-denied	nginx; apache .htaccess
 csp_report.php	anonymous-allowed	CSP violation report sink; browsers post reports without credentials; reviewed at efe610420705
 data_debug.php	symfony:forward	forwards to app.php/graphing/data-source-debug/legacy
 data_input.php	symfony:forward	forwards to app.php/data-inputs/legacy
-data_queries.php	realm:13	include/auth.php
+data_queries.php	symfony:forward	forwards to app.php/data-collection/queries/legacy
 data_source_profiles.php	symfony:forward	forwards to app.php/graphing/data-source-profiles/legacy
 data_sources.php	realm:3	include/auth.php
 data_templates.php	realm:11	include/auth.php

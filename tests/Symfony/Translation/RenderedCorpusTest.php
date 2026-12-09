@@ -78,7 +78,7 @@ final class RenderedCorpusTest extends TestCase
         self::assertSame(['Löschen', 'Zurücksetzen'], [$value('de-DE', '__gettext', 'Clear'), $value('de-DE', '__x', 'filter: reset', 'Clear')]);
         // gettext's own Plural-Forms choose the form: Russian has three.
         self::assertSame([0, 1, 2], array_map(static fn(int $n): int => (int) $corpus->renderings['ru-RU']['plural_index']['cacti'][$n], [1, 2, 5]));
-        self::assertSame(['Удалить запрос данных', 'Удалить запросы данных', 'Удалить запросы данных'], array_map(static fn(int $n): mixed => $value('ru-RU', '__n', 'Delete Data Query', 'Delete Data Queries', $n), [1, 2, 5]));
+        self::assertSame(['Удалить метод ввода данных', 'Удалить методы ввода данных', 'Удалить методы ввода данных'], array_map(static fn(int $n): mixed => $value('ru-RU', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', $n), [1, 2, 5]));
         // An empty compiled plural form renders as an empty string.
         self::assertSame('', $value('de-DE', '__n', '%d slot', '%d slots', 2, 'i18nprobe'));
         self::assertSame('%d Platz', $value('de-DE', '__n', '%d slot', '%d slots', 1, 'i18nprobe'));
@@ -90,8 +90,8 @@ final class RenderedCorpusTest extends TestCase
         self::assertSame('Wert 0', $value('de-DE', '__', 'Plain value', 'i18nprobe'));
         self::assertSame('ValueError', $corpus->result('de-DE', '__', 'Usage %d%%', 50, 'i18nprobe')['error']);
         // php-gettext refuses a non-int count once a catalog is loaded.
-        self::assertSame('InvalidArgumentException', $corpus->result('de-DE', '__n', 'Delete Data Query', 'Delete Data Queries', '2')['error']);
-        self::assertSame('Delete Data Queries', $value('en-US', '__n', 'Delete Data Query', 'Delete Data Queries', '2'));
+        self::assertSame('InvalidArgumentException', $corpus->result('de-DE', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', '2')['error']);
+        self::assertSame('Delete Data Input Methods', $value('en-US', '__n', 'Delete Data Input Method', 'Delete Data Input Methods', '2'));
         // __xn prefixes the plural with the context too, so php-gettext never
         // finds a contextual plural entry.
         self::assertSame('Items', $value('de-DE', '__xn', 'probe', 'Item', 'Items', 2, 'i18nprobe'));

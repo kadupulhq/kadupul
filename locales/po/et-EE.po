@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Estonian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:21-0800\n"
+"POT-Creation-Date: 2026-12-09 02:24-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Estonian\n"
@@ -127,27 +127,26 @@ msgstr "Seosta graafikud"
 msgid "Associate with Aggregate"
 msgstr "Seosta koondgraafikuga"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Loobu"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,11 +184,10 @@ msgstr "Järgmiste graafikute seose eemaldamiseks koondgraafikust klõpsa nuppu 
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Järgmiste koondgraafikute paigutamiseks puuharu alla klõpsa nuppu 'Jätka'."
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Jätka"
 
@@ -205,21 +203,20 @@ msgstr "Teisenda tavalisteks graafikuteks"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Loo koondgraafikutest uus koondgraafik"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Vaikimisi"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Kustuta"
 
@@ -243,12 +240,11 @@ msgstr "Eemalda graafikute seos"
 msgid "Disassociate with Aggregate"
 msgstr "Eemalda seos koondgraafikuga"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Mine"
 
@@ -272,9 +268,9 @@ msgstr "Graafikud"
 msgid "Hide Item Details"
 msgstr "Peida kirje üksikasjad"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -312,10 +308,9 @@ msgid "New Aggregate"
 msgstr "Uus koondgraafik"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ei"
 
@@ -328,9 +323,8 @@ msgid "No Graphs Found"
 msgstr "Graafikuid ei leitud"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -384,26 +378,26 @@ msgid "Report Name"
 msgstr "Aruande nimi"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Tagasi"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Otsing"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -471,10 +465,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Lülita graafiku silumisrežiim sisse"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Jah"
 
@@ -524,7 +518,7 @@ msgstr "Koondmalli seadeid ei õnnestunud kinnitada. Vaata graafiku seaded enne 
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Järgmiste koondgraafiku mallide kustutamiseks klõpsa nuppu 'Jätka'."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Kustutatav"
@@ -539,7 +533,7 @@ msgstr "Kustuta värvimallid"
 msgid "Graph Template"
 msgstr "Graafikumall"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Kasutavad graafikud"
 
@@ -1262,246 +1256,6 @@ msgstr "Lubatud nimekirja kontroll ebaõnnestus.  Parandamiseks käivita CLI skr
 msgid "White List Verification Succeeded."
 msgstr "Lubatud nimekirja kontroll õnnestus."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Tegevus"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Lisa"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Lisa andmeallika nime soovitatud nimi"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Lisa graafiku pealkirja soovitatud nimi"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Seotud andmemallid"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Seotud graafikumallid"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Seotud graafiku-/andmemallid [muuda: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Seotud graafiku-/andmemallid [uus]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Seos on kirjutuskaitstud, kuni XML-fail on leitud"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Järgmise andmepäringu kustutamiseks klõpsa nuppu 'Jätka'."
-msgstr[1] "Järgmiste andmepäringute kustutamiseks klõpsa nuppu 'Jätka'."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Järgmise andmepäringu ja graafiku seose kustutamiseks klõpsa nuppu 'Jätka'."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Järgmise andmepäringu dubleerimiseks klõpsa nuppu 'Jätka'."
-msgstr[1] "Järgmiste andmepäringute dubleerimiseks klõpsa nuppu 'Jätka'."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XML-faili ei leitud."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Andmesisendi meetod"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Andmepäringud"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Andmepäringud [muuda: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Kasutusel olevaid andmepäringuid ei saa kustutada. Kasutusel olemine tähendab, et neile viitab kas graafik või graafikumall."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Andmepäringu nimi"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Andmeallikas"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Andmemall - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Kustuta seotud graafik"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Kustuta andmepäring"
-msgstr[1] "Kustuta andmepäringud"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: lib/installer.php managers.php user_admin.php user_group_admin.php
-msgid "Description"
-msgstr "Kirjeldus"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Dubleeri"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Dubleeri andmepäring"
-msgstr[1] "Dubleeri andmepäringud"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Muuda andmepäringu seadeid"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Võrrand"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Välja nimi"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Graafiku nimi: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Graafikumalli nimi"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Kui see graafikumall vajab vasakpoolset andmemalli andmeallikat, vali õige XML-väljundi veerg ja seejärel lülita vastendus sisse, märkides või lülitades siin."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Graafikutega vastendatud graafikumallid on kirjutuskaitstud"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "Vastenduse ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Down"
-msgstr "Liiguta alla"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Up"
-msgstr "Liiguta üles"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Nimi"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Nimevorming:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Andmepäringuid ei leitud"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Graafikumalle pole määratud."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Soovitatud väärtusi ei leitud"
-
-#: data_queries.php
-msgid "Order"
-msgstr "Järjekord"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Eemalda andmepäringu graafikumall"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML-fail leiti edukalt"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Soovitatud väärtus"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Soovitatud väärtused - andmeallikad"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Soovitatud väärtused - graafikud"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Kasutavad mallid"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Andmesisendi meetod, mida kasutatakse selle andmepäringuga seotud andmeallikate andmete kogumiseks."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Andmepäring ID-ga [%s], mida proovid muuta, ei eksisteeri.  Selle andmebaasi probleemi lahendamiseks käivita CLI skript repair_database.php."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Selle graafikumalli sisemine ID.  Kasulik automatiseerimisel või silumisel."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Selle andmepäringu nimi."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Seda andmepäringut kasutavate graafikumallide arv."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Seda andmepäringut kasutavate graafikute arv."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "See andmepäringu vorm on aegunud. Ava andmepäring uuesti ja kasuta selle praegust vormi."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML-i tee"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1595,6 +1349,12 @@ msgstr "Kohandatud andmed [andmesisend: %s]"
 #: data_sources.php
 msgid "Damaged Data Source Name"
 msgstr "Kahjustatud andmeallika nimi"
+
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Andmeallikas"
 
 #: data_sources.php
 msgid "Data Source Debug"
@@ -1935,6 +1695,11 @@ msgstr "Kasutusel olevaid andmemalle ei saa kustutada.  Kasutusel olemine tähen
 msgid "Delete Data Template(s)"
 msgstr "Kustuta andmemallid"
 
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Dubleeri"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "Dubleeri andmemallid"
@@ -2163,6 +1928,10 @@ msgstr "Graafiku kirje sisendid"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Graafikumalli kirjed [muuda: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Graafikumalli nimi"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Graafikumalli valikud"
@@ -2196,6 +1965,11 @@ msgstr "Graafiku laius"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Pildivorming"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Nimi"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2234,6 +2008,10 @@ msgstr "Tekkivate graafikute vaikimisi pildivorming."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Tekkivate graafikute vaikimisi suurus."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Selle graafikumalli sisemine ID.  Kasulik automatiseerimisel või silumisel."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3286,6 +3064,10 @@ msgid "Arabic"
 msgstr "Araabia"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Seotud graafikumallid"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "Manustatud GIF-pilt"
 
@@ -3539,6 +3321,10 @@ msgstr "Andmesisendi väli salvestatud.  Enne kui andmekogujad hakkavad kasutama
 msgid "Data Input Fields"
 msgstr "Andmesisendi väljad"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Andmesisendi meetod"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Andmesisendi meetodid"
@@ -3558,6 +3344,10 @@ msgstr "Meetodi andmesisend ei paista olevat lubatud nimekirjas."
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Andmeprofiilid"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Andmepäringud"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -5624,6 +5414,11 @@ msgstr "Andmeallika tüüp"
 msgid "Default Timespan"
 msgstr "Vaikimisi ajavahemik"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Kirjeldus"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Määrab, kas kasutajakonto on lukustatud."
@@ -5712,6 +5507,10 @@ msgstr "Väline ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Väline ID Kadupuli andmete sidumiseks väliste seiresüsteemidega."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Välja nimi"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6679,6 +6478,10 @@ msgstr "Laius (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files'i tegur"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML-i tee"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9657,6 +9460,14 @@ msgstr "Sobivad objektid"
 msgid "Matching Objects [ %s ]"
 msgstr "Sobivad objektid [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Liiguta alla"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Liiguta üles"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Seadme valiku kriteeriume pole"
@@ -10807,6 +10618,10 @@ msgstr "8x"
 msgid "Action failed"
 msgstr "Tegevus ebaõnnestus"
 
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Lisa"
+
 #: lib/html.php
 #, php-format
 msgid "All %d %s"
@@ -11654,6 +11469,10 @@ msgstr "Viimane käitus"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Mitu"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Nimevorming:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -16638,6 +16457,10 @@ msgid "(User Removed)"
 msgstr "(Kasutaja eemaldatud)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Tegevus"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Toiming[%s]"
@@ -16762,6 +16585,10 @@ msgstr "Andmete pikkus"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Andmepäringu vahemälu üksused"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Andmepäringu nimi"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

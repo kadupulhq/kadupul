@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Georgian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:21-0800\n"
+"POT-Creation-Date: 2026-12-09 02:24-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Georgian\n"
@@ -127,27 +127,26 @@ msgstr "გრაფიკ(ებ)ის ასოცირება"
 msgid "Associate with Aggregate"
 msgstr "აგრეგატთან ასოცირება"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "გაუქმება"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "გასუფთავება"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,11 +184,10 @@ msgstr "დააჭირეთ „გაგრძელებას“ შე�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი აგრეგატული გრაფიკ(ებ)ის ხის ტოტში განსათავსებლად."
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "გაგრძელება"
 
@@ -205,21 +203,20 @@ msgstr "ჩვეულებრივ გრაფიკ(ებ)ად გა�
 msgid "Create New Aggregate from Aggregates"
 msgstr "ახალი აგრეგატის შექმნა აგრეგატებიდან"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ნაგულისხმევი"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -243,12 +240,11 @@ msgstr "გრაფიკ(ებ)ის ასოცირების გა�
 msgid "Disassociate with Aggregate"
 msgstr "აგრეგატთან ასოცირების გაუქმება"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "გადასვლა"
 
@@ -272,9 +268,9 @@ msgstr "გრაფიკები"
 msgid "Hide Item Details"
 msgstr "ელემენტის დეტალების დამალვა"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -312,10 +308,9 @@ msgid "New Aggregate"
 msgstr "ახალი აგრეგატი"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "არა"
 
@@ -328,9 +323,8 @@ msgid "No Graphs Found"
 msgstr "გრაფიკები ვერ მოიძებნა"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -384,26 +378,26 @@ msgid "Report Name"
 msgstr "ანგარიშის სახელი"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "უკან დაბრუნება"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ძებნა"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -471,10 +465,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "გრაფიკის გამართვის რეჟიმის ჩართვა"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "დიახ"
 
@@ -524,7 +518,7 @@ msgstr "აგრეგატის შაბლონის პარამე�
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი აგრეგატული გრაფიკის შაბლონ(ებ)ის წასაშლელად."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "წაშლადი"
@@ -539,7 +533,7 @@ msgstr "ფერის შაბლონ(ებ)ის წაშლა"
 msgid "Graph Template"
 msgstr "გრაფიკის შაბლონი"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "გამოიყენებს გრაფიკები"
 
@@ -1262,246 +1256,6 @@ msgstr "თეთრი სიის გადამოწმება ვერ
 msgid "White List Verification Succeeded."
 msgstr "თეთრი სიის გადამოწმება წარმატებით დასრულდა."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "მოქმედება"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "დამატება"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "მონაცემთა წყაროს სახელის შემოთავაზებული სახელის დამატება"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "გრაფიკის სათაურის შემოთავაზებული სახელის დამატება"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "ასოცირებული მონაცემთა შაბლონები"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "ასოცირებული გრაფიკის შაბლონები"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "ასოცირებული გრაფიკის/მონაცემთა შაბლონები [რედაქტირება: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "ასოცირებული გრაფიკის/მონაცემთა შაბლონები [ახალი]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "ასოციაცია მხოლოდ კითხვადია XML ფაილის პოვნამდე"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "დააჭირეთ „გაგრძელებას“ შემდეგი მონაცემთა მოთხოვნის წასაშლელად."
-msgstr[1] "დააჭირეთ „გაგრძელებას“ შემდეგი მონაცემთა მოთხოვნების წასაშლელად."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "დააჭირეთ „გაგრძელებას“ შემდეგი მონაცემთა მოთხოვნისა და გრაფიკის ასოციაციის წასაშლელად."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "დააჭირეთ „გაგრძელებას“ შემდეგი მონაცემთა მოთხოვნის დასადუბლირებლად."
-msgstr[1] "დააჭირეთ „გაგრძელებას“ შემდეგი მონაცემთა მოთხოვნების დასადუბლირებლად."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XML ფაილი ვერ მოიძებნა."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "მონაცემთა შეყვანის მეთოდი"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "მონაცემთა მოთხოვნები"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "მონაცემთა მოთხოვნები [რედაქტირება: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "გამოყენებაში მყოფი მონაცემთა მოთხოვნების წაშლა შეუძლებელია. გამოყენებაში ნიშნავს, რომ მათზე მიუთითებს გრაფიკი ან გრაფიკის შაბლონი."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "მონაცემთა მოთხოვნის სახელი"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "მონაცემთა წყარო"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "მონაცემთა შაბლონი - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "ასოცირებული გრაფიკის წაშლა"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "მონაცემთა მოთხოვნის წაშლა"
-msgstr[1] "მონაცემთა მოთხოვნების წაშლა"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: lib/installer.php managers.php user_admin.php user_group_admin.php
-msgid "Description"
-msgstr "აღწერა"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "დუბლირება"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "მონაცემთა მოთხოვნის დუბლირება"
-msgstr[1] "მონაცემთა მოთხოვნების დუბლირება"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "მონაცემთა მოთხოვნის პარამეტრების რედაქტირება"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "განტოლება"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "ველის სახელი"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "გრაფიკის სახელი: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "გრაფიკის შაბლონის სახელი"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "თუ ეს გრაფიკის შაბლონი მარცხნივ მოცემული მონაცემთა შაბლონის მონაცემთა წყაროს საჭიროებს, აირჩიეთ სწორი XML გამომავალი სვეტი და შემდეგ მიბმის ასამოქმედებლად მონიშნეთ ან გადართეთ აქ."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "მიბმული გრაფიკის შაბლონები გრაფიკებით მხოლოდ კითხვადია"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "მიბმის ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Down"
-msgstr "ქვემოთ გადატანა"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Up"
-msgstr "ზემოთ გადატანა"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "სახელი"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "სახელის ფორმატი:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "მონაცემთა მოთხოვნები ვერ მოიძებნა"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "გრაფიკის შაბლონები განსაზღვრული არ არის."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "შემოთავაზებული მნიშვნელობები ვერ მოიძებნა"
-
-#: data_queries.php
-msgid "Order"
-msgstr "რიგითობა"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "მონაცემთა მოთხოვნის გრაფიკის შაბლონის წაშლა"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML ფაილი წარმატებით მოიძებნა"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "შემოთავაზებული მნიშვნელობა"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "შემოთავაზებული მნიშვნელობები - მონაცემთა წყაროები"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "შემოთავაზებული მნიშვნელობები - გრაფიკები"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "გამოიყენებს შაბლონები"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "მონაცემთა შეყვანის მეთოდი, რომელიც გამოიყენება ამ მონაცემთა მოთხოვნასთან ასოცირებული მონაცემთა წყაროებისთვის მონაცემების შესაგროვებლად."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "მონაცემთა მოთხოვნა ID-ით [%s], რომლის რედაქტირებასაც ცდილობთ, არ არსებობს.  ამ მონაცემთა ბაზის პრობლემის გადასაჭრელად გაუშვით CLI სკრიპტი repair_database.php."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ამ გრაფიკის შაბლონის შიდა ID.  სასარგებლოა ავტომატიზაციის ან გამართვის დროს."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "ამ მონაცემთა მოთხოვნის სახელი."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "ამ მონაცემთა მოთხოვნის გამომყენებელი გრაფიკის შაბლონების რაოდენობა."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "ამ მონაცემთა მოთხოვნის გამომყენებელი გრაფიკების რაოდენობა."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "მონაცემთა მოთხოვნის ეს ფორმა ვადაგასულია. ხელახლა გახსენით მონაცემთა მოთხოვნა და გამოიყენეთ მისი მიმდინარე ფორმა."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML გზა"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1595,6 +1349,12 @@ msgstr "მორგებული მონაცემები [მონა
 #: data_sources.php
 msgid "Damaged Data Source Name"
 msgstr "დაზიანებული მონაცემთა წყაროს სახელი"
+
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "მონაცემთა წყარო"
 
 #: data_sources.php
 msgid "Data Source Debug"
@@ -1935,6 +1695,11 @@ msgstr "გამოყენებაში მყოფი მონაცე�
 msgid "Delete Data Template(s)"
 msgstr "მონაცემთა შაბლონ(ებ)ის წაშლა"
 
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "დუბლირება"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "მონაცემთა შაბლონ(ებ)ის დუბლირება"
@@ -2163,6 +1928,10 @@ msgstr "გრაფიკის ელემენტის შეყვან�
 msgid "Graph Template Items [edit: %s]"
 msgstr "გრაფიკის შაბლონის ელემენტები [რედაქტირება: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "გრაფიკის შაბლონის სახელი"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "გრაფიკის შაბლონის პარამეტრები"
@@ -2196,6 +1965,11 @@ msgstr "გრაფიკის სიგანე"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "გამოსახულების ფორმატი"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "სახელი"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2234,6 +2008,10 @@ msgstr "შედეგად მიღებული გრაფიკებ�
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "შედეგად მიღებული გრაფიკების ნაგულისხმევი ზომა."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "ამ გრაფიკის შაბლონის შიდა ID.  სასარგებლოა ავტომატიზაციის ან გამართვის დროს."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3286,6 +3064,10 @@ msgid "Arabic"
 msgstr "არაბული"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "ასოცირებული გრაფიკის შაბლონები"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "მიმაგრებული GIF გამოსახულება"
 
@@ -3539,6 +3321,10 @@ msgstr "მონაცემთა შეყვანის ველი შე
 msgid "Data Input Fields"
 msgstr "მონაცემთა შეყვანის ველები"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "მონაცემთა შეყვანის მეთოდი"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "მონაცემთა შეყვანის მეთოდები"
@@ -3558,6 +3344,10 @@ msgstr "როგორც ჩანს, მეთოდის მონაც�
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "მონაცემთა პროფილები"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "მონაცემთა მოთხოვნები"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -5624,6 +5414,11 @@ msgstr "მონაცემთა წყაროს ტიპი"
 msgid "Default Timespan"
 msgstr "ნაგულისხმევი დროის შუალედი"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "აღწერა"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "განსაზღვრავს, დაბლოკილია თუ არა მომხმარებლის ანგარიში."
@@ -5712,6 +5507,10 @@ msgstr "გარე ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "გარე ID Kadupul-ის მონაცემების გარე მონიტორინგის სისტემებთან დასაკავშირებლად."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "ველის სახელი"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6679,6 +6478,10 @@ msgstr "სიგანე (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files Factor"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML გზა"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9657,6 +9460,14 @@ msgstr "შესაბამისი ობიექტები"
 msgid "Matching Objects [ %s ]"
 msgstr "შესაბამისი ობიექტები [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "ქვემოთ გადატანა"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "ზემოთ გადატანა"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "მოწყობილობის შერჩევის კრიტერიუმები არ არის"
@@ -10807,6 +10618,10 @@ msgstr "8x"
 msgid "Action failed"
 msgstr "მოქმედება ვერ შესრულდა"
 
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "დამატება"
+
 #: lib/html.php
 #, php-format
 msgid "All %d %s"
@@ -11654,6 +11469,10 @@ msgstr "ბოლო გაშვება"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "მრავალი"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "სახელის ფორმატი:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -16638,6 +16457,10 @@ msgid "(User Removed)"
 msgstr "(მომხმარებელი ამოშლილია)"
 
 #: utilities.php
+msgid "Action"
+msgstr "მოქმედება"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "მოქმედება[%s]"
@@ -16762,6 +16585,10 @@ msgstr "მონაცემთა სიგრძე"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "მონაცემთა მოთხოვნის ქეშის ელემენტები"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "მონაცემთა მოთხოვნის სახელი"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

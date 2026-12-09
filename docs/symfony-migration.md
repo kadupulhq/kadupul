@@ -3329,8 +3329,8 @@ LTS is unchanged.
 The settings of a data query (`data_queries.php?action=edit`: name,
 description, XML path and Data Input Method) use Symfony routes, Forms and Twig
 at `/data-collection/queries/new` and `/data-collection/queries/{id}/edit`. The
-list, its bulk actions and the Associated Graph Templates stay on the legacy
-page, which now shows the settings read-only and links to the new editor. Both
+list's bulk actions and the Associated Graph Templates moved later; see
+[Data query actions and associations](#data-query-actions-and-associations). Both
 routes require console access and the Data Queries realm (13) through
 `DataQueryAccess`, which applies the reviewed data input account and realm
 rules, before anything is read.
@@ -3365,6 +3365,21 @@ Differences from legacy:
 - `data_queries.php?action=edit` without an ID redirects to the new editor, and
   an old settings form posted again answers 409 with
   `Cache-Control: private, no-store` without saving.
+
+### Data query actions and associations
+
+The rest of `data_queries.php` uses Symfony routes, Forms and Twig under
+`/data-collection/queries`: the bulk Delete and Duplicate actions, the
+Associated Graph Templates page, the association editor with its data source
+mappings, and the graph and data source suggested values. `data_queries.php` is
+a `LegacyPageForwarder` shim; old links redirect and a posted legacy form gets
+409. Every route requires console realm 8 and the Data Queries realm (13)
+through `DataQueryTemplateAccess` before any read. Writes are POST with CSRF,
+carry revisions, run in one audited transaction on the primary collector, and
+refuse to delete a data query or association that graphs use. The XML output
+columns come from the unchanged `get_data_query_array()` through
+`bin/legacy-data-query-fields.php`. Scope, outcome codes, behaviour differences
+and rollback are in [data query templates](migrations/data-query-templates.md).
 
 ## System Utilities diagnostic views
 

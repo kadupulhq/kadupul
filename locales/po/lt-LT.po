@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:21-0800\n"
+"POT-Creation-Date: 2026-12-09 02:24-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -127,27 +127,26 @@ msgstr "Susieti grafikus"
 msgid "Associate with Aggregate"
 msgstr "Susieti su agregatu"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,11 +184,10 @@ msgstr "Spustelėkite „Tęsti“, kad šie grafikai būtų atsieti nuo agregat
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Spustelėkite „Tęsti“, kad šie agregato grafikai būtų įdėti po medžio šaka."
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -205,21 +203,20 @@ msgstr "Konvertuoti į įprastus grafikus"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Sukurti naują agregatą iš agregatų"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Numatytasis"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ištrinti"
 
@@ -243,12 +240,11 @@ msgstr "Atsieti grafikus"
 msgid "Disassociate with Aggregate"
 msgstr "Atsieti nuo agregato"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -272,9 +268,9 @@ msgstr "Grafikai"
 msgid "Hide Item Details"
 msgstr "Slėpti elemento informaciją"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -312,10 +308,9 @@ msgid "New Aggregate"
 msgstr "Naujas agregatas"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -328,9 +323,8 @@ msgid "No Graphs Found"
 msgstr "Grafikų nerasta"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -384,26 +378,26 @@ msgid "Report Name"
 msgstr "Ataskaitos pavadinimas"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Grįžti"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ieškoti"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -471,10 +465,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Įjungti grafiko derinimo režimą"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Taip"
 
@@ -524,7 +518,7 @@ msgstr "Nepavyko patvirtinti agregato šablono nustatymų. Prieš bandydami dar 
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos agregato grafikų šablonus."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Ištrinamas"
@@ -539,7 +533,7 @@ msgstr "Ištrinti spalvų šablonus"
 msgid "Graph Template"
 msgstr "Grafiko šablonas"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Naudoja grafikai"
 
@@ -1266,250 +1260,6 @@ msgstr "Baltojo sąrašo patikra nepavyko.  Vykdykite CLI scenarijų input_white
 msgid "White List Verification Succeeded."
 msgstr "Baltojo sąrašo patikra pavyko."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Veiksmas"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Pridėti"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Pridėti siūlomą duomenų šaltinio pavadinimą"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Pridėti siūlomą grafiko pavadinimą"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Susieti duomenų šablonai"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Susieti grafikų šablonai"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Susieti grafikų / duomenų šablonai [redaguoti: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Susieti grafikų / duomenų šablonai [nauji]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Susiejimas tik skaitomas, kol bus rastas XML failas"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šią duomenų užklausą."
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte šias duomenų užklausas."
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte šias duomenų užklausas."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šį duomenų užklausos ir grafiko susiejimą."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Spustelėkite „Tęsti“, kad dubliuotumėte šią duomenų užklausą."
-msgstr[1] "Spustelėkite „Tęsti“, kad dubliuotumėte šias duomenų užklausas."
-msgstr[2] "Spustelėkite „Tęsti“, kad dubliuotumėte šias duomenų užklausas."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Nepavyko rasti XML failo."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Duomenų įvesties metodas"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Duomenų užklausos"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Duomenų užklausos [redaguoti: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Naudojamų duomenų užklausų ištrinti negalima. Naudojama reiškia, kad į ją nurodo grafikas arba grafiko šablonas."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Duomenų užklausos pavadinimas"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Duomenų šaltinis"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Duomenų šablonas – %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Ištrinti susietą grafiką"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Ištrinti duomenų užklausą"
-msgstr[1] "Ištrinti duomenų užklausas"
-msgstr[2] "Ištrinti duomenų užklausas"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: lib/installer.php managers.php user_admin.php user_group_admin.php
-msgid "Description"
-msgstr "Aprašas"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Dubliuoti"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Dubliuoti duomenų užklausą"
-msgstr[1] "Dubliuoti duomenų užklausas"
-msgstr[2] "Dubliuoti duomenų užklausas"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Redaguoti duomenų užklausos nustatymus"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Lygtis"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Lauko pavadinimas"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Grafiko pavadinimas: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafiko šablono pavadinimas"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Jei šiam grafiko šablonui reikalingas kairėje nurodytas duomenų šablono duomenų šaltinis, pasirinkite tinkamą XML išvesties stulpelį, o norėdami įjungti susiejimą, pažymėkite arba perjunkite čia."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Susieti grafikų šablonai su grafikais yra tik skaitomi"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "Susiejimo ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Down"
-msgstr "Perkelti žemyn"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Up"
-msgstr "Perkelti aukštyn"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Pavadinimas"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Pavadinimo formatas:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Duomenų užklausų nerasta"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Grafikų šablonų neapibrėžta."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Siūlomų reikšmių nerasta"
-
-#: data_queries.php
-msgid "Order"
-msgstr "Eilės tvarka"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Pašalinti duomenų užklausos grafiko šabloną"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML failas sėkmingai rastas"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Siūloma reikšmė"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Siūlomos reikšmės – duomenų šaltiniai"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Siūlomos reikšmės – grafikai"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Naudoja šablonai"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Duomenų įvesties metodas, naudojamas duomenims rinkti šios duomenų užklausos susietiems duomenų šaltiniams."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Duomenų užklausa, kurios ID [%s], kurią bandote redaguoti, neegzistuoja.  Paleiskite CLI scenarijų repair_database.php, kad išspręstumėte šią duomenų bazės problemą."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Vidinis šio grafiko šablono ID.  Naudingas atliekant automatizavimą ar derinimą."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Šios duomenų užklausos pavadinimas."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Šią duomenų užklausą naudojančių grafikų šablonų skaičius."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Šią duomenų užklausą naudojančių grafikų skaičius."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Šios duomenų užklausos forma nebegalioja. Iš naujo atidarykite duomenų užklausą ir naudokite jos dabartinę formą."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML kelias"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1608,6 +1358,12 @@ msgstr "Pasirinktiniai duomenys [duomenų įvestis: %s]"
 #: data_sources.php
 msgid "Damaged Data Source Name"
 msgstr "Sugadintas duomenų šaltinio pavadinimas"
+
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Duomenų šaltinis"
 
 #: data_sources.php
 msgid "Data Source Debug"
@@ -1956,6 +1712,11 @@ msgstr "Naudojamų duomenų šablonų ištrinti negalima.  Naudojamas reiškia, 
 msgid "Delete Data Template(s)"
 msgstr "Ištrinti duomenų šablonus"
 
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Dubliuoti"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "Dubliuoti duomenų šablonus"
@@ -2184,6 +1945,10 @@ msgstr "Grafiko elementų įvestys"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Grafiko šablono elementai [redaguoti: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafiko šablono pavadinimas"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Grafiko šablono parinktys"
@@ -2217,6 +1982,11 @@ msgstr "Grafiko plotis"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Vaizdo formatas"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Pavadinimas"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2255,6 +2025,10 @@ msgstr "Numatytasis gautų grafikų vaizdo formatas."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Numatytasis gautų grafikų dydis."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Vidinis šio grafiko šablono ID.  Naudingas atliekant automatizavimą ar derinimą."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3307,6 +3081,10 @@ msgid "Arabic"
 msgstr "Arabų"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Susieti grafikų šablonai"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "Pridėtas GIF vaizdas"
 
@@ -3560,6 +3338,10 @@ msgstr "Duomenų įvesties laukas išsaugotas.  Turite atnaujinti duomenų šabl
 msgid "Data Input Fields"
 msgstr "Duomenų įvesties laukai"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Duomenų įvesties metodas"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Duomenų įvesties metodai"
@@ -3579,6 +3361,10 @@ msgstr "Atrodo, kad šio metodo duomenų įvestis nėra įtraukta į baltąjį s
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Duomenų profiliai"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Duomenų užklausos"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -5645,6 +5431,11 @@ msgstr "Duomenų šaltinio tipas"
 msgid "Default Timespan"
 msgstr "Numatytasis laikotarpis"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Aprašas"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Nustato, ar naudotojo paskyra užrakinta."
@@ -5733,6 +5524,10 @@ msgstr "Išorinis ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Išorinis ID, skirtas susieti Kadupul duomenis su išorinėmis stebėsenos sistemomis."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Lauko pavadinimas"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6700,6 +6495,10 @@ msgstr "Plotis (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files faktorius"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML kelias"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9678,6 +9477,14 @@ msgstr "Atitinkantys objektai"
 msgid "Matching Objects [ %s ]"
 msgstr "Atitinkantys objektai [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Perkelti žemyn"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Perkelti aukštyn"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Nėra įrenginių atrankos kriterijų"
@@ -10828,6 +10635,10 @@ msgstr "8x"
 msgid "Action failed"
 msgstr "Veiksmas nepavyko"
 
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Pridėti"
+
 #: lib/html.php
 #, php-format
 msgid "All %d %s"
@@ -11675,6 +11486,10 @@ msgstr "Paskutinis vykdymas"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "Keli"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Pavadinimo formatas:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -16688,6 +16503,10 @@ msgid "(User Removed)"
 msgstr "(Naudotojas pašalintas)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Veiksmas"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Veiksmas[%s]"
@@ -16812,6 +16631,10 @@ msgstr "Duomenų ilgis"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Duomenų užklausos talpyklos elementai"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Duomenų užklausos pavadinimas"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

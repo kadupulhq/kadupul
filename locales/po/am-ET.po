@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Amharic Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:21-0800\n"
+"POT-Creation-Date: 2026-12-09 02:24-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Amharic\n"
@@ -127,27 +127,26 @@ msgstr "ግራፍ(ፎች) አቁራኝ"
 msgid "Associate with Aggregate"
 msgstr "ከጥምር ጋር አቁራኝ"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ይቅር"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "አጽዳ"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,11 +184,10 @@ msgstr "የሚከተሉትን ግራፍ(ፎች) ከጥምሩ ለማላቀቅ '�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) በዛፍ ቅርንጫፉ ስር ለማስቀመጥ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ቀጥል"
 
@@ -205,21 +203,20 @@ msgstr "ወደ መደበኛ ግራፍ(ፎች) ቀይር"
 msgid "Create New Aggregate from Aggregates"
 msgstr "ከጥምሮች አዲስ ጥምር ፍጠር"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ነባሪ"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "ሰርዝ"
 
@@ -243,12 +240,11 @@ msgstr "ግራፍ(ፎች) አላቅቅ"
 msgid "Disassociate with Aggregate"
 msgstr "ከጥምር አላቅቅ"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ሂድ"
 
@@ -272,9 +268,9 @@ msgstr "ግራፎች"
 msgid "Hide Item Details"
 msgstr "የንጥል ዝርዝሮችን ደብቅ"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -312,10 +308,9 @@ msgid "New Aggregate"
 msgstr "አዲስ Aggregate"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "አይ"
 
@@ -328,9 +323,8 @@ msgid "No Graphs Found"
 msgstr "ምንም ግራፎች አልተገኙም"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -384,26 +378,26 @@ msgid "Report Name"
 msgstr "የሪፖርት ስም"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "ተመለስ"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ፈልግ"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -471,10 +465,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "የግራፍ ማረም ሁነታን አብራ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "አዎ"
 
@@ -524,7 +518,7 @@ msgstr "የጥምር አብነት ቅንብሮች ሊረጋገጡ አልቻሉ�
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "የሚከተሉትን የጥምር ግራፍ አብነት(ቶች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "ሊሰረዝ የሚችል"
@@ -539,7 +533,7 @@ msgstr "የቀለም አብነት(ቶች) ሰርዝ"
 msgid "Graph Template"
 msgstr "የግራፍ አብነት"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "የሚጠቀሙ ግራፎች"
 
@@ -1262,246 +1256,6 @@ msgstr "የተፈቀደ ዝርዝር ማረጋገጫ አልተሳካም። ለ�
 msgid "White List Verification Succeeded."
 msgstr "የተፈቀደ ዝርዝር ማረጋገጫ ተሳክቷል።"
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "ድርጊት"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "አክል"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "የውሂብ ምንጭ ስም የተጠቆመ ስም አክል"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "የግራፍ ርዕስ የተጠቆመ ስም አክል"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "የተቆራኙ የውሂብ አብነቶች"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "የተቆራኙ የግራፍ አብነቶች"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "የተቆራኙ የግራፍ/ውሂብ አብነቶች [አርትዕ: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "የተቆራኙ የግራፍ/ውሂብ አብነቶች [አዲስ]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "የ XML ፋይሉ እስኪገኝ ድረስ ቁርኝቱ ለንባብ ብቻ ነው"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "የሚከተለውን የውሂብ መጠይቅ ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ መጠይቆች ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "የሚከተለውን የውሂብ መጠይቅ ግራፍ ቁርኝት ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "የሚከተለውን የውሂብ መጠይቅ ለማባዛት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-msgstr[1] "የሚከተሉትን የውሂብ መጠይቆች ለማባዛት 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "የ XML ፋይል ማግኘት አልተቻለም።"
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "የውሂብ ግቤት ዘዴ"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "የውሂብ መጠይቆች"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "የውሂብ መጠይቆች [አርትዕ: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "ጥቅም ላይ የዋሉ የውሂብ መጠይቆች ሊሰረዙ አይችሉም። ጥቅም ላይ የዋለ ማለት በግራፍ ወይም በግራፍ አብነት የተጠቀሰ ማለት ነው።"
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "የውሂብ መጠይቅ ስም"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "የውሂብ ምንጭ"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "የውሂብ አብነት - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "የተቆራኘ ግራፍ ሰርዝ"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "የውሂብ መጠይቅ ሰርዝ"
-msgstr[1] "የውሂብ መጠይቆችን ሰርዝ"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: lib/installer.php managers.php user_admin.php user_group_admin.php
-msgid "Description"
-msgstr "መግለጫ"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "አባዛ"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "የውሂብ መጠይቅ አባዛ"
-msgstr[1] "የውሂብ መጠይቆችን አባዛ"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "የውሂብ መጠይቅ ቅንብሮችን አርትዕ"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "እኩልታ"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "የመስክ ስም"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "የግራፍ ስም: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "የግራፍ አብነት ስም"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "ይህ የግራፍ አብነት በስተግራ ያለውን የውሂብ አብነት የውሂብ ምንጭ የሚፈልግ ከሆነ፣ ትክክለኛውን የXML ውጤት ዓምድ ይምረጡ እና ከዚያ ካርታውን ለማንቃት እዚህ ይምረጡ ወይም ይቀይሩ።"
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "ግራፎች ያሏቸው የተቀረጹ የግራፍ አብነቶች ተነባቢ ብቻ ናቸው"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "የካርታ ስራ ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Down"
-msgstr "ወደ ታች ውሰድ"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Up"
-msgstr "ወደ ላይ ውሰድ"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "ስም"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "የስም ቅርጸት:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "ምንም የውሂብ መጠይቆች አልተገኙም"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "ምንም የግራፍ አብነቶች አልተገለጹም።"
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "ምንም የተጠቆሙ እሴቶች አልተገኙም"
-
-#: data_queries.php
-msgid "Order"
-msgstr "ቅደም ተከተል"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "የውሂብ መጠይቅ ግራፍ አብነትን አስወግድ"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "የXML ፋይሉን በተሳካ ሁኔታ አግኝቷል"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "የተጠቆመ እሴት"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "የተጠቆሙ እሴቶች - የውሂብ ምንጮች"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "የተጠቆሙ እሴቶች - ግራፎች"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "የሚጠቀሙ አብነቶች"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "ከዚህ የውሂብ መጠይቅ ጋር ለተያያዙ የውሂብ ምንጮች ውሂብ ለመሰብሰብ የሚያገለግለው የውሂብ ግቤት ዘዴ።"
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "ለማርትዕ እየሞከሩ ያሉት የውሂብ መጠይቅ መለያ [%s] የለም። ይህን የውሂብ ጎታ ችግር ለመፍታት እባክዎ የrepair_database.php CLI ስክሪፕትን ያሂዱ።"
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ለዚህ የግራፍ አብነት ውስጣዊ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "የዚህ የውሂብ መጠይቅ ስም።"
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "ይህን የውሂብ መጠይቅ የሚጠቀሙ የግራፍ አብነቶች ብዛት።"
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "ይህን የውሂብ መጠይቅ የሚጠቀሙ ግራፎች ብዛት።"
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "ይህ የውሂብ መጠይቅ ቅጽ ጊዜው አልፎበታል። የውሂብ መጠይቁን እንደገና ይክፈቱ እና የአሁኑን ቅጽ ይጠቀሙ።"
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "የXML ዱካ"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1595,6 +1349,12 @@ msgstr "ብጁ ውሂብ [የውሂብ ግቤት: %s]"
 #: data_sources.php
 msgid "Damaged Data Source Name"
 msgstr "የተጎዳ የውሂብ ምንጭ ስም"
+
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "የውሂብ ምንጭ"
 
 #: data_sources.php
 msgid "Data Source Debug"
@@ -1935,6 +1695,11 @@ msgstr "ጥቅም ላይ የዋሉ የውሂብ አብነቶች ሊሰረዙ አ
 msgid "Delete Data Template(s)"
 msgstr "የውሂብ አብነት(ቶች) ሰርዝ"
 
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "አባዛ"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "የውሂብ አብነት(ቶች) አባዛ"
@@ -2163,6 +1928,10 @@ msgstr "የግራፍ ንጥል ግቤቶች"
 msgid "Graph Template Items [edit: %s]"
 msgstr "የግራፍ አብነት ንጥሎች [አርትዕ: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "የግራፍ አብነት ስም"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "የግራፍ አብነት አማራጮች"
@@ -2196,6 +1965,11 @@ msgstr "የግራፍ ስፋት"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "የምስል ቅርጸት"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "ስም"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2234,6 +2008,10 @@ msgstr "ለሚፈጠሩት ግራፎች ነባሪ የምስል ቅርጸት።"
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "ለሚፈጠሩት ግራፎች ነባሪ መጠን።"
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "ለዚህ የግራፍ አብነት ውስጣዊ መለያ። ራስ-ሰር ማድረግ ወይም ማረም ሲሰሩ ጠቃሚ ነው።"
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3286,6 +3064,10 @@ msgid "Arabic"
 msgstr "አረብኛ"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "የተቆራኙ የግራፍ አብነቶች"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "የተያያዘ GIF ምስል"
 
@@ -3539,6 +3321,10 @@ msgstr "የውሂብ ግቤት መስክ ተቀምጧል። የውሂብ ሰብ�
 msgid "Data Input Fields"
 msgstr "የውሂብ ግቤት መስኮች"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "የውሂብ ግቤት ዘዴ"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "የውሂብ ግቤት ዘዴዎች"
@@ -3558,6 +3344,10 @@ msgstr "ለዘዴው የውሂብ ግቤት በተፈቀደው ዝርዝር ው�
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "የውሂብ መገለጫዎች"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "የውሂብ መጠይቆች"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -5624,6 +5414,11 @@ msgstr "የውሂብ ምንጭ ዓይነት"
 msgid "Default Timespan"
 msgstr "ነባሪ የጊዜ ገደብ"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "መግለጫ"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "የተጠቃሚ መለያው የተቆለፈ መሆኑን ይወስናል።"
@@ -5712,6 +5507,10 @@ msgstr "ውጫዊ መታወቂያ"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "የ Kadupul ውሂብን ከውጫዊ የክትትል ስርዓቶች ጋር ለማገናኘት የሚውል ውጫዊ መታወቂያ።"
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "የመስክ ስም"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6679,6 +6478,10 @@ msgstr "ስፋት (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files ፋክተር"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "የXML ዱካ"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9657,6 +9460,14 @@ msgstr "የሚዛመዱ ነገሮች"
 msgid "Matching Objects [ %s ]"
 msgstr "የሚዛመዱ ነገሮች [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "ወደ ታች ውሰድ"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "ወደ ላይ ውሰድ"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "ምንም የመሣሪያ መምረጫ መስፈርቶች የሉም"
@@ -10807,6 +10618,10 @@ msgstr "8x"
 msgid "Action failed"
 msgstr "ድርጊቱ አልተሳካም"
 
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "አክል"
+
 #: lib/html.php
 #, php-format
 msgid "All %d %s"
@@ -11654,6 +11469,10 @@ msgstr "የመጨረሻ ሩጫ"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "ብዙ"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "የስም ቅርጸት:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -16638,6 +16457,10 @@ msgid "(User Removed)"
 msgstr "(ተጠቃሚው ተወግዷል)"
 
 #: utilities.php
+msgid "Action"
+msgstr "ድርጊት"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "ድርጊት[%s]"
@@ -16762,6 +16585,10 @@ msgstr "የውሂብ ርዝመት"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "የውሂብ መጠይቅ መሸጎጫ ንጥሎች"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "የውሂብ መጠይቅ ስም"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

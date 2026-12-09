@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:21-0800\n"
+"POT-Creation-Date: 2026-12-09 02:24-0800\n"
 "PO-Revision-Date: 2024-05-25 11:07-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,27 +128,26 @@ msgstr "الرسم البياني المرادفة (ق)"
 msgid "Associate with Aggregate"
 msgstr "مشارك مع التجميع"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -186,11 +185,10 @@ msgstr "انقر فوق \"متابعة\" لفصل الرسم البياني ال
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "انقر فوق \"متابعة\" لوضع التالي (الإجمالي) Graph (s) تحت فرع شجرة."
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "إستمرار"
 
@@ -206,21 +204,20 @@ msgstr "تحويل إلى رسم (رسوم) بيانية عادية"
 msgid "Create New Aggregate from Aggregates"
 msgstr "إنشاء تجميع جديد من التجميعات"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
 #: lib/api_automation.php lib/html_reports.php managers.php plugins.php
 #: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "الافتراضي"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف"
 
@@ -244,12 +241,11 @@ msgstr "إلغاء ربط الرسم البياني (الرسوم البياني
 msgid "Disassociate with Aggregate"
 msgstr "فك الارتباط بالتجميع"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "أذهب"
 
@@ -273,9 +269,9 @@ msgstr "الرسوم"
 msgid "Hide Item Details"
 msgstr "إخفاء تفاصيل البند"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "المعرف"
 
@@ -313,10 +309,9 @@ msgid "New Aggregate"
 msgstr "مجموعة جديدة"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "لا"
 
@@ -329,9 +324,8 @@ msgid "No Graphs Found"
 msgstr "لا توجد الرسوم البيانية"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -385,26 +379,26 @@ msgid "Report Name"
 msgstr "اسم التقرير"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "عودة"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
-#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
-#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -472,10 +466,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "بدوره على وضع التصحيح الرسم البياني"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "نعم"
 
@@ -525,7 +519,7 @@ msgstr "تعذر تأكيد إعدادات القالب المجمّع. راجع
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "انقر فوق \"متابعة\" لحذف قالب (نماذج) الرسم البياني الكلي التالي."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "قابل للحذف"
@@ -540,7 +534,7 @@ msgstr "حذف لون القالب (ق)"
 msgid "Graph Template"
 msgstr "قالب الرسم البياني"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "الرسوم البيانية عن طريق"
 
@@ -1279,262 +1273,6 @@ msgstr "فشل التحقق من القائمة البيضاء. قم بتشغي�
 msgid "White List Verification Succeeded."
 msgstr "التحقق من القائمة البيضاء نجحت."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "الإجراء"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "إضافة"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "إضافة اسم مصدر البيانات الاسم المقترح"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "إضافة عنوان الرسم البياني الاسم المقترح"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "قوالب البيانات المرتبطة"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "قوالب الرسم البياني المرتبطة"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "قوالب الرسم البياني / البيانات المرتبطة [عدل: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "قوالب الرسوم البيانية / البيانات المرتبطة [جديد]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "الاقتران للقراءة فقط حتى تحديد موقع ملف XML"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "انقر على 'متابعة' لحذف استعلامات البيانات التالية."
-msgstr[1] "انقر على 'متابعة' لحذف استعلام البيانات التالي."
-msgstr[2] "انقر على 'متابعة' لحذف استعلامَي البيانات التاليين."
-msgstr[3] "انقر على 'متابعة' لحذف استعلامات البيانات التالية."
-msgstr[4] "انقر على 'متابعة' لحذف استعلامات البيانات التالية."
-msgstr[5] "انقر على 'متابعة' لحذف استعلامات البيانات التالية."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "انقر فوق \"متابعة\" لحذف رابطة رسومات الاستعلام عن البيانات التالية."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "انقر على 'متابعة' لتكرار استعلامات البيانات التالية."
-msgstr[1] "انقر على 'متابعة' لتكرار استعلام البيانات التالي."
-msgstr[2] "انقر على 'متابعة' لتكرار استعلامَي البيانات التاليين."
-msgstr[3] "انقر على 'متابعة' لتكرار استعلامات البيانات التالية."
-msgstr[4] "انقر على 'متابعة' لتكرار استعلامات البيانات التالية."
-msgstr[5] "انقر على 'متابعة' لتكرار استعلامات البيانات التالية."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "لا يمكن تحديد موقع ملف XML."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "طريقة إدخال البيانات"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "استعلامات البيانات"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "استعلامات البيانات [عدل: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "لا يمكن حذف \"استعلامات البيانات\" قيد الاستخدام. يتم تعريف الاستخدام على أنه يتم الرجوع إليه إما من خلال الرسم البياني أو قالب الرسم البياني."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "اسم استعلام البيانات"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "مصدر البيانات"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "قالب البيانات - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "حذف الرسم البياني المرتبط"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "حذف استعلامات البيانات"
-msgstr[1] "حذف استعلام البيانات"
-msgstr[2] "حذف استعلامَي البيانات"
-msgstr[3] "حذف استعلامات البيانات"
-msgstr[4] "حذف استعلامات البيانات"
-msgstr[5] "حذف استعلامات البيانات"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: lib/installer.php managers.php user_admin.php user_group_admin.php
-msgid "Description"
-msgstr "الوصف"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "تكرار"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "تكرار استعلامات البيانات"
-msgstr[1] "تكرار استعلام البيانات"
-msgstr[2] "تكرار استعلامَي البيانات"
-msgstr[3] "تكرار استعلامات البيانات"
-msgstr[4] "تكرار استعلامات البيانات"
-msgstr[5] "تكرار استعلامات البيانات"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "تعديل إعدادات استعلام البيانات"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "معادلة"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "اسم الحقل"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "اسم الرسم البياني: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "اسم قالب الرسم البياني"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "إذا كان قالب الرسم البياني هذا يتطلب مصدر بيانات قالب البيانات إلى اليسار ، فاختر عمود الإخراج الصحيح ل XML ثم قم بتمكين التعيين إما بالتحقق أو التبديل هنا."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "يتم قراءة قوالب Graph المعنونة مع الرسومات البيانية فقط"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "معرف التعيين"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Down"
-msgstr "تحريك للأسفل"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-msgid "Move Up"
-msgstr "تحرك للأعلى"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "الاسم"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "تنسيق الاسم:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "لم يتم العثور على استعلامات البيانات"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "لا توجد قوالب الرسم البياني محددة."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "لم يتم العثور على قيم مقترحة"
-
-#: data_queries.php
-msgid "Order"
-msgstr "طلب"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "إزالة قالب الرسم البياني لاستعلام البيانات"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "تم العثور على ملف XML بنجاح"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "القيمة المقترحة"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "القيم المقترحة - مصادر البيانات"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "القيم المقترحة - الرسوم البيانية"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "قوالب باستخدام"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "طريقة إدخال البيانات المستخدمة لجمع البيانات لمصادر البيانات المرتبطة بطلب البيانات هذا."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "معرف استعلام البيانات [%s] الذي تحاول تحريره غير موجود.  الرجاء تشغيل البرنامج النصي CLI repair_database.php لحل مشكلة قاعدة البيانات هذه."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "المعرف الداخلي لهذا القالب الرسم البياني. مفيد عند تنفيذ التشغيل الآلي أو التصحيح."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "اسم هذا الاستعلام عن البيانات."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "عدد قوالب الرسومات البيانية التي تستخدم هذا الاستعلام عن البيانات."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "عدد الرسوم البيانية باستخدام هذا الاستعلام البيانات."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "انتهت صلاحية نموذج استعلام البيانات هذا. افتح استعلام البيانات مرة أخرى واستخدم نموذجه الحالي."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "مسار XML"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1648,6 +1386,12 @@ msgstr "البيانات المخصصة [إدخال البيانات: %s]"
 #: data_sources.php
 msgid "Damaged Data Source Name"
 msgstr "اسم مصدر البيانات"
+
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "مصدر البيانات"
 
 #: data_sources.php
 msgid "Data Source Debug"
@@ -2020,6 +1764,11 @@ msgstr "لا يمكن حذف قوالب البيانات المستخدمة. ي�
 msgid "Delete Data Template(s)"
 msgstr "حذف قالب (نماذج) البيانات"
 
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "تكرار"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "قالب (ملفات) بيانات مكررة"
@@ -2248,6 +1997,10 @@ msgstr "مدخلات البند الرسم البياني"
 msgid "Graph Template Items [edit: %s]"
 msgstr "عناصر قالب الرسم البياني [عدل: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "اسم قالب الرسم البياني"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "خيارات قالب الرسم البياني"
@@ -2281,6 +2034,11 @@ msgstr "عرض الرسم البياني"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "تنسيق الصورة"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "الاسم"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2319,6 +2077,10 @@ msgstr "تنسيق الصورة الافتراضي للرسم البياني ا�
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "الحجم الافتراضي للرسم البياني الناتج."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "المعرف الداخلي لهذا القالب الرسم البياني. مفيد عند تنفيذ التشغيل الآلي أو التصحيح."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -3371,6 +3133,10 @@ msgid "Arabic"
 msgstr "Arabic"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "قوالب الرسم البياني المرتبطة"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "صورة GIF المرفقة"
 
@@ -3624,6 +3390,10 @@ msgstr "تم حفظ حقل إدخال البيانات. يجب عليك تحدي
 msgid "Data Input Fields"
 msgstr "حقول إدخال البيانات"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "طريقة إدخال البيانات"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "طرق إدخال البيانات"
@@ -3643,6 +3413,10 @@ msgstr "يبدو أن إدخال البيانات للأسلوب غير مدرج
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "ملفات تعريف البيانات"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "استعلامات البيانات"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -5709,6 +5483,11 @@ msgstr "نوع مصدر البيانات"
 msgid "Default Timespan"
 msgstr "Default Timespan"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "الوصف"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "يحدد ما إذا كان حساب المستخدم مقفلًا."
@@ -5797,6 +5576,10 @@ msgstr "معرف خارجي"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "معرف خارجي لربط بيانات Kadupul بأنظمة المراقبة الخارجية."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "اسم الحقل"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6764,6 +6547,10 @@ msgstr "العرض (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files Factor"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "مسار XML"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9742,6 +9529,14 @@ msgstr "كائنات مطابقة"
 msgid "Matching Objects [ %s ]"
 msgstr "مطابقة الكائنات [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "تحريك للأسفل"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "تحرك للأعلى"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "لا توجد معايير اختيار الأجهزة"
@@ -10892,6 +10687,10 @@ msgstr "8X"
 msgid "Action failed"
 msgstr "العمل: فشل"
 
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "إضافة"
+
 #: lib/html.php
 #, php-format
 msgid "All %d %s"
@@ -11739,6 +11538,10 @@ msgstr "التشغيل الماضي"
 #: lib/html_reports.php
 msgid "Multiple"
 msgstr "متعدد"
+
+#: lib/html_reports.php
+msgid "Name Format:"
+msgstr "تنسيق الاسم:"
 
 #: lib/html_reports.php
 msgid "New Report"
@@ -16839,6 +16642,10 @@ msgid "(User Removed)"
 msgstr "(تمت إزالة المستخدم)"
 
 #: utilities.php
+msgid "Action"
+msgstr "الإجراء"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "العمل[%s]"
@@ -16963,6 +16770,10 @@ msgstr "طول البيانات"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "عناصر ذاكرة استعلام البيانات"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "اسم استعلام البيانات"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

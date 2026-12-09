@@ -287,7 +287,7 @@ def main():
         'vdef.php',
         'rrdcleaner.php', 'spikekill.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
-        'automation_devices.php', 'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'bin/legacy-discovered-device-add.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php',
+        'automation_devices.php', 'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'bin/legacy-discovered-device-add.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php', 'data_queries.php', 'bin/legacy-data-query-fields.php',
         'data_debug.php', 'bin/legacy-data-source-repair.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php',

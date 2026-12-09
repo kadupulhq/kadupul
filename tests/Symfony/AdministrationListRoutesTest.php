@@ -107,7 +107,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::Trees, ListScreen::Networks, ListScreen::DiscoveredDevices], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
@@ -137,6 +137,14 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('>Create</a>', $html);
                 self::assertStringContainsString('aria-label="Select Router &lt;img', $html);
+                continue;
+            }
+            if ($screen === ListScreen::DataQueries) {
+                // A data query opens its associations; creation and the bulk actions are Symfony routes too.
+                self::assertContains('/data-collection/queries/new', $links);
+                self::assertContains('/data-collection/queries/7/graphs', $links);
+                self::assertStringNotContainsString($screen->legacyScript(), $html);
+                self::assertStringContainsString('formaction="/data-collection/queries/actions/duplicate"', $html);
                 continue;
             }
             if ($native) {
@@ -258,7 +266,7 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(5000, $devicesPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
         self::assertSame(1, $devicesPath->query('//a[@href="/monitor/app.php/automation/discovered-devices/purge"]')->length);
 
-        $other = (string) $this->get(ListScreen::DataQueries)->getContent();
+        $other = (string) $this->get(ListScreen::DeviceTemplates)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
@@ -364,7 +372,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
-            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules], true)) {
+            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
@@ -398,10 +406,9 @@ final class AdministrationListRoutesTest extends TestCase
             $selected = $xpath->query('//select[@name="rows"]/option[@selected]')->item(0);
             self::assertSame('-1', $selected?->getAttribute('value'));
             self::assertSame('Default (40)', trim((string) $selected?->textContent));
-            // Pagination and the legacy form both keep asking for the configured size.
+            // Pagination keeps asking for the configured size.
             self::assertStringContainsString('rows=-1', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
-            $links = array_map(static fn(\DOMElement $link): string => $link->getAttribute('href'), iterator_to_array($xpath->query('//a')));
-            self::assertContains('/monitor/data_queries.php?filter=&rows=-1', $links);
+            self::assertSame('/data-collection/queries/actions/delete', $xpath->query('//form[@aria-describedby="administration-list-selection"]')->item(0)?->getAttribute('action'));
         }
         self::assertSame(200, $this->get(ListScreen::DataQueries, '?rows=5000')->getStatusCode());
         self::assertSame(5000, $this->lastFilters?->rows);
