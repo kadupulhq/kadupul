@@ -74,5 +74,7 @@ test('viewer paths ask for an enabled tree', function () {
         'lib/api_tree.php' => array('$tree_id'),
         'lib/auth.php' => array('$h[\'tree_id\'], 0, true'),
         'lib/reports.php' => array('$item[\'tree_id\'], $report[\'user_id\'], true'),
+        // The item editor, which also edits unpublished trees.
+        'tree.php' => array('$tree_id'),
     ));
 });

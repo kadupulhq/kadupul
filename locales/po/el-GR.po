@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 23:09-0800\n"
+"POT-Creation-Date: 2026-12-09 14:41-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,9 +113,9 @@ msgstr "Στοίχιση"
 msgid "All Items"
 msgstr "Όλα τα Είδη"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Οποιοδήποτε"
@@ -128,28 +128,26 @@ msgstr "Συνεργάτης Γράφημα"
 msgid "Associate with Aggregate"
 msgstr "Συνεργάστηκε με το Σύνολο"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Καθαρισμός"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
@@ -185,10 +183,10 @@ msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να τοποθετήσετε τον ακόλουθο συγκεντρωτικό γραφή (α) κάτω από τον κλάδο δέντρων."
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Συνέχεια"
 
@@ -204,20 +202,19 @@ msgstr "Μετατροπή σε γράφημα LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -241,11 +238,10 @@ msgstr "Αποσυνδεδεμένος Γράφος (ες)"
 msgid "Disassociate with Aggregate"
 msgstr "Διαχωρίστε το με το Σύνολο"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
@@ -270,9 +266,9 @@ msgstr "Γραφήματα"
 msgid "Hide Item Details"
 msgstr "Απόκρυψη λεπτομερειών στοιχείου"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
-#: user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,8 +306,8 @@ msgid "New Aggregate"
 msgstr "Νέα συνάθροιση"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
+#: data_sources.php data_templates.php graph_templates.php
+#: include/global_settings.php lib/api_automation.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Όχι"
@@ -325,9 +321,8 @@ msgid "No Graphs Found"
 msgstr "Δεν βρέθηκαν γραφήματα"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
@@ -381,28 +376,27 @@ msgid "Report Name"
 msgstr "Όνομα αναφοράς"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Επιστροφή"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
 #: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Ρύθμιση / Ανανέωση φίλτρων"
 
@@ -421,7 +415,7 @@ msgstr "Μέγεθος"
 
 #: aggregate_graphs.php data_sources.php graph_view.php graphs.php
 #: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: lib/html_graph.php lib/html_tree.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Πρότυπο"
@@ -467,9 +461,9 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Ενεργοποίηση λειτουργίας εντοπισμού σφαλμάτων γραφήματος"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: data_sources.php data_templates.php graph_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ναι"
 
@@ -758,165 +752,6 @@ msgstr "Ρυθμίσεις Χρήστη"
 msgid "Your Private Data has been cleared."
 msgstr "Τα ιδιωτικά σας δεδομένα έχουν εκκαθαριστεί."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Προσθήκη συσκευής"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Προσθήκη συσκευών"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Προστέθηκε χειροκίνητα μέσω διεπαφής αυτοματισμού συσκευών."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Διαθεσιμότητα Μέθοδος"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Κάντε κλικ στο 'Συνέχεια' για να διαγράψετε τις ακόλουθες συσκευές που εντοπίστηκαν."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να προσθέσετε τις ακόλουθες συσκευές που έχουν ανακαλυφθεί."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Επικοινωνία"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Διαγραφή συσκευών"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Διαγραφή συσκευών"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Περιγραφή"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Η συσκευή %s προστέθηκε στο Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Η συσκευή %s δεν προστέθηκε στο Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Όνομα συσκευής"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Τύπος Συσκευής"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Οι συσκευές αφαιρέθηκαν από τη βάση δεδομένων Kadupul Automation"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Φίλτρα Ανακάλυψης"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Πεσμένος"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Εξαγωγή"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Εξαγωγή σε αρχείο"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Τελευταία Έλεγχος"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Τοποθεσία"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "Μη Διαθέσιμο"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Δίκτυο"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Δεν βρέθηκαν συσκευές"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Δεν εντοπίστηκε"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Συλλέκτες"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Διαγραφή"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Εκκαθάριση εντοπισμένων συσκευών"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Επαναφέρετε τα πεδία στις προεπιλογές"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP (απλό πρωτόκολλο διαχείρισης δικτύου)"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "Όνομα SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Επιλογή Πρότυπου"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Κατάσταση"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Πάνω"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Χρόνος λειτουργίας"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Έγινε απόπειρα εκτέλεσης SQL injection στον αυτοματισμό γραφημάτων"
@@ -1041,6 +876,10 @@ msgstr "Κριτήρια δημιουργίας δέντρου"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Επιλογή κανόνας δέντρου [επεξεργασία: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Προστέθηκε χειροκίνητα μέσω διεπαφής αυτοματισμού συσκευών."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1343,251 +1182,6 @@ msgstr "Η επαλήθευση λευκής λίστας απέτυχε. Εκτ
 msgid "White List Verification Succeeded."
 msgstr "Επαλήθευση λευκής λίστας πέτυχε."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Ενέργεια"
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Προσθήκη"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Προσθέστε το όνομα πηγής δεδομένων Προτεινόμενο όνομα"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Προσθήκη τίτλου γραφήματος Προτεινόμενο όνομα"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Συσχετισμένα πρότυπα δεδομένων"
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Σχετικά πρότυπα γραφήματος"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Σχετικά πρότυπα γραφήματος / δεδομένων [επεξεργασία: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Συσχετισμένα πρότυπα γραφημάτων/δεδομένων [νέο]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Σύνδεση μόνο για ανάγνωση έως ότου εντοπιστεί το αρχείο XML"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε το ακόλουθο ερώτημα δεδομένων."
-msgstr[1] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να διαγράψετε τα ακόλουθα ερωτήματα δεδομένων."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε την ακόλουθη Σύνδεση του ερωτήματος δεδομένων."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Κάντε κλικ στο 'Συνέχεια' για να δημιουργήσετε αντίγραφο του ακόλουθου Ερωτήματος Δεδομένων."
-msgstr[1] "Κάντε κλικ στο 'Συνέχεια' για να δημιουργήσετε αντίγραφα των ακόλουθων Ερωτημάτων Δεδομένων."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Δεν ήταν δυνατή η εύρεση αρχείου XML."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Μέθοδος εισαγωγής δεδομένων"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Ερωτήματα δεδομένων"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Ερωτήματα δεδομένων [επεξεργασία: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Τα ερωτήματα δεδομένων που χρησιμοποιούνται δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από ένα γράφημα ή ένα πρότυπο γραφήματος."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Όνομα ερωτήματος δεδομένων"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Ανεπεξέργαστη πηγή"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Πρότυπο δεδομένων - %s"
-
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-msgid "Deletable"
-msgstr "Δυνατότητα διαγραφής"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Διαγράψτε το σχετικό γράφημα"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Διαγραφή ερωτήματος δεδομένων"
-msgstr[1] "Διαγραφή ερωτημάτων δεδομένων"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr "Αντιγραφή"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Δημιουργία αντιγράφου Ερωτήματος Δεδομένων"
-msgstr[1] "Δημιουργία αντιγράφων Ερωτημάτων Δεδομένων"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Επεξεργασία ρυθμίσεων ερωτήματος δεδομένων"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Εξίσωση"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Όνομα Πεδίου"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Όνομα γραφήματος: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Όνομα προτύπου γραφήματος"
-
-#: data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Χρήση γραφημάτων"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Εάν αυτό το πρότυπο γραφήματος απαιτεί την προέλευση δεδομένων προτύπου δεδομένων στα αριστερά, επιλέξτε τη σωστή στήλη εξόδου XML και, στη συνέχεια, για να ενεργοποιήσετε τη χαρτογράφηση, ελέγξτε ή εναλλαγή εδώ."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Τα χαρτογραφημένα πρότυπα γραφημάτων με γραφήματα διαβάζονται μόνο"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID χαρτογράφησης"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Προς τα κάτω"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Προς τα πάνω"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Όνομα"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Μορφή ονόματος:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Δεν βρέθηκαν ερωτήματα δεδομένων"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Δεν έχουν οριστεί πρότυπα γραφήματος."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Δεν βρέθηκαν προτεινόμενες τιμές"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Παραγγελία"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Αφαίρεση προτύπου γραφήματος ερωτήματος δεδομένων"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "Αρχείο XML με επιτυχία"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Προτεινόμενη τιμή"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Προτεινόμενες τιμές - Πηγές δεδομένων"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Προτεινόμενες τιμές - Γραφήματα"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Χρήση προτύπων"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Η μέθοδος εισαγωγής δεδομένων που χρησιμοποιείται για τη συλλογή δεδομένων για τις Πηγές δεδομένων που σχετίζονται με αυτό το ερώτημα δεδομένων."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Το αναγνωριστικό ερωτήματος δεδομένων [%s] που προσπαθείτε να επεξεργαστείτε δεν υπάρχει.  Εκτελέστε τη δέσμη ενεργειών repair_database.php CLI για να επιλύσετε αυτό το ζήτημα της βάσης δεδομένων."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Το εσωτερικό αναγνωριστικό για αυτό το πρότυπο γραφήματος. Χρήσιμη κατά την εκτέλεση αυτοματοποίησης ή εντοπισμού σφαλμάτων."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Το όνομα αυτού του ερωτήματος δεδομένων."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Ο αριθμός των προτύπων γραφημάτων που χρησιμοποιούν αυτό το ερώτημα δεδομένων."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Ο αριθμός των γραφημάτων που χρησιμοποιούν αυτό το ερώτημα δεδομένων."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Αυτή η φόρμα ερωτήματος δεδομένων έχει λήξει. Ανοίξτε ξανά το ερώτημα δεδομένων και χρησιμοποιήστε την τρέχουσα φόρμα του."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML Path"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1682,6 +1276,12 @@ msgstr "Προσαρμοσμένα δεδομένα [εισαγωγή δεδομ
 msgid "Damaged Data Source Name"
 msgstr "Όνομα πηγής δεδομένων"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Ανεπεξέργαστη πηγή"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Αντιμετώπιση προβλημάτων πηγής δεδομένων"
@@ -1729,6 +1329,10 @@ msgstr "Επιλογή προτύπου δεδομένων [επεξεργασί
 #: data_sources.php
 msgid "Data Template Selection [new]"
 msgstr "Επιλογή προτύπου δεδομένων [νέο]"
+
+#: data_sources.php data_templates.php graph_templates.php
+msgid "Deletable"
+msgstr "Δυνατότητα διαγραφής"
 
 #: data_sources.php
 msgid "Delete Data Source"
@@ -1881,6 +1485,13 @@ msgstr[1] "Επαναπροσδιορισμός προτεινόμενου ορ�
 msgid "Selected Data Template"
 msgstr "Επιλεγμένο πρότυπο δεδομένων"
 
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Κατάσταση"
+
 #: data_sources.php
 msgid "Supplemental Data Template Data"
 msgstr "Συμπληρωματικά δεδομένα προτύπου δεδομένων"
@@ -2013,6 +1624,10 @@ msgstr "Τα πρότυπα δεδομένων που χρησιμοποιούν
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Διαγραφή προτύπου δεδομένων"
+
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "Αντιγραφή"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2169,7 +1784,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul Graphing σε πραγματικό χρόνο"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Δεν επιτρέπεται η πρόσβαση"
 
@@ -2242,6 +1857,10 @@ msgstr "Στοιχείο γραφήματος Εισαγωγές"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Στοιχεία πρότυπου γραφήματος [επεξεργασία: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Όνομα προτύπου γραφήματος"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Επιλογές προτύπου γραφήματος"
@@ -2273,12 +1892,21 @@ msgid "Graph Width"
 msgstr "Πλάτος γραφήματος"
 
 #: graph_templates.php
+msgid "Graphs Using"
+msgstr "Χρήση γραφημάτων"
+
+#: graph_templates.php
 msgid "Has Graphs"
 msgstr "Έχει γραφήματα"
 
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Μορφότυπος εικόνας (Image format)"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Όνομα"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2317,6 +1945,10 @@ msgstr "Η προεπιλεγμένη μορφή εικόνας για τα πρ
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Το προεπιλεγμένο μέγεθος των γραφημάτων που προκύπτουν."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Το εσωτερικό αναγνωριστικό για αυτό το πρότυπο γραφήματος. Χρήσιμη κατά την εκτέλεση αυτοματοποίησης ή εντοπισμού σφαλμάτων."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2684,7 +2316,7 @@ msgstr "Γράφημα [επεξεργασία: %s]"
 msgid "Graph [new]"
 msgstr "Γράφημα [νέο]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Άρνηση πρόσβασης στο γράφημα"
 
@@ -3032,12 +2664,12 @@ msgstr "%d Megabytes"
 msgid "%d Min"
 msgstr "%d Ελάχ"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Μήνα"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Μήνας"
@@ -3047,17 +2679,17 @@ msgstr "%d Μήνας"
 msgid "%d Threads"
 msgstr "%d Νήματα"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Εβδομάδα"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d εβδομάδες"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Έτος"
@@ -3292,6 +2924,10 @@ msgstr "Απρίλιος"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "Αραβικά"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Σχετικά πρότυπα γραφήματος"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3547,6 +3183,10 @@ msgstr "Το πεδίο εισαγωγής δεδομένων αποθηκεύτ
 msgid "Data Input Fields"
 msgstr "Πεδία εισαγωγής δεδομένων"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Μέθοδος εισαγωγής δεδομένων"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Μέθοδοι εισαγωγής δεδομένων"
@@ -3566,6 +3206,10 @@ msgstr "Η εισαγωγή δεδομένων για τη μέθοδο δεν �
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Προφίλ δεδομένων"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Ερωτήματα δεδομένων"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -3659,6 +3303,11 @@ msgstr "Το πρότυπο συσκευής ενημερώθηκε. Θυμηθ�
 #: include/global_arrays.php
 msgid "Device Templates"
 msgstr "Πρότυπα συσκευών"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Τύπος Συσκευής"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4458,7 +4107,7 @@ msgstr "Σχετικά με εκτυπωτή"
 msgid "RRD Check"
 msgstr "Εκτέλεση ελέγχου"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD Cleaner"
 
@@ -4541,6 +4190,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP (απλό πρωτόκολλο διαχείρισης δικτύου)"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -4847,7 +4500,7 @@ msgstr "Στοιχεία κανόνα δέντρου"
 msgid "Tree Rules"
 msgstr "Κανόνες δέντρων"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Δέντρα"
 
@@ -4931,6 +4584,10 @@ msgstr "Απεριόριστα"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Ενημέρωση Προφίλ"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5636,6 +5293,11 @@ msgstr "Τύπος πηγής δεδομένων"
 msgid "Default Timespan"
 msgstr "Προεπιλεγμένο χρονικό διάστημα"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Περιγραφή"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Προσδιορίζει εάν ο λογαριασμός χρήστη είναι κλειδωμένος."
@@ -5724,6 +5386,10 @@ msgstr "Εξωτερικό αναγνωριστικό (ID)"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Εξωτερικό αναγνωριστικό για τη σύνδεση δεδομένων Kadupul με εξωτερικά συστήματα παρακολούθησης."
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Όνομα Πεδίου"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -5952,7 +5618,11 @@ msgstr "Θέση υπομνήματος (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Πλάτος γραμμής (δεκαδική)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Κλειδωμένο"
 
@@ -6687,6 +6357,10 @@ msgstr "Πλάτος (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files Factor"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML Path"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9623,6 +9297,10 @@ msgstr "Κατάσταση συσκευών"
 msgid "Device Template Name"
 msgstr "Όνομα προτύπου συσκευής"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Πεσμένος"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ΣΦΑΛΜΑ: Τα εύρη IP με τη μορφή εύρους1-εύρος2 δεν υποστηρίζονται πλέον."
@@ -9664,6 +9342,14 @@ msgstr "Αντιστοιχία αντικειμένων"
 #, php-format
 msgid "Matching Objects [ %s ]"
 msgstr "Αντιστοιχία αντικειμένων [ %s]"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Προς τα κάτω"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Προς τα πάνω"
 
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
@@ -9745,6 +9431,10 @@ msgstr "Τύπος"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Άγνωστο"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Πάνω"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10037,6 +9727,10 @@ msgstr "Χωρίς στατιστικά"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Τα παλαιότερα πρώτα"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Διαγραφή"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10654,6 +10348,11 @@ msgstr "Μέθοδος"
 msgid "Method: SMTP"
 msgstr "Μέθοδος: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "Μη Διαθέσιμο"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Μη βασισμένο σε ερωτήματα"
@@ -10801,6 +10500,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Η ενέργεια απέτυχε"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Προσθήκη"
 
 #: lib/html.php
 #, php-format
@@ -11246,6 +10949,10 @@ msgid "Enter a valid file path"
 msgstr "Εισαγάγετε μια έγκυρη διαδρομή αρχείου"
 
 #: lib/html_form.php
+msgid "Export"
+msgstr "Εξαγωγή"
+
+#: lib/html_form.php
 msgid "File Found"
 msgstr "Αρχείο που βρέθηκε"
 
@@ -11647,6 +11354,10 @@ msgid "Multiple"
 msgstr "Πολλαπλό"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Μορφή ονόματος:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Νέα αναφορά"
 
@@ -11670,7 +11381,7 @@ msgstr "Δεν βρέθηκαν αναφορές"
 msgid "Output Formatting"
 msgstr "Μορφοποίηση εξόδου"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Ιδιοκτήτης"
 
@@ -15043,6 +14754,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "Σημειώσεις για αυτή τη βάση δεδομένων συλλογής δεδομένων."
 
 #: pollers.php
+msgid "Pollers"
+msgstr "Συλλέκτες"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "Χρόνος συλλογής"
 
@@ -15269,102 +14984,6 @@ msgstr "Έχετε ήδη χρησιμοποιήσει αυτό το όνομα 
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Έχετε ήδη χρησιμοποιήσει αυτό το όνομα κεντρικού υπολογιστή '%s'. Εισαγάγετε ένα μη διπλό όνομα κεντρικού υπολογιστή."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Αρχείο"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Αρχειοθέτηση όλων"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Αρχειοθέτηση όλων των Άγνωστων αρχείων RRD"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Η αυτόματη τοπική εκκαθάριση RRD δεν είναι διαθέσιμη στα Windows. Σταματήστε όλες τις διεργασίες εγγραφής RRD πριν από τη μη αυτόματη εκκαθάριση."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Καθαρισμός"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Όνομα DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Διαγραφή"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Διαγραφή Όλων"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Διαγραφή όλων των άγνωστων αρχείων RRD"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Διαγραμμένο"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Πήγαινε"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Τελευταία τροποποίηση"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Τελευταία σάρωση:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Δεν υπάρχουν μη χρησιμοποιημένα αρχεία RRD"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Όνομα αρχείου RRD"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "Αρχεία RRD"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Εκ νέου Σάρωση"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Μέγεθος [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID προτύπου"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Χρόνος από την ενημέρωση"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Συνολικό μέγεθος [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15643,15 +15262,6 @@ msgstr "παράδειγμα -77.0374678"
 msgid "example 38.889488"
 msgstr "παράδειγμα 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: Ο Spike Kill δεν επιτρέπεται"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: Η μέθοδος Spike Kill ' %s' είναι Μη έγκυρη"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Ο διαχειριστής του Kadupul έχει επιβάλει σύνθετους κωδικούς πρόσβασης για σύνδεση και ο τρέχων κωδικός πρόσβασης Kadupul δεν ταιριάζει με τις νέες απαιτήσεις. Επομένως, πρέπει να αλλάξετε τον κωδικό πρόσβασής σας τώρα."
@@ -15844,16 +15454,8 @@ msgid "Unmet: %d"
 msgstr "Ανεκπλήρωτο: %d"
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Ένα δέντρο πρέπει να κλειδωθεί για να επεξεργαστεί."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Προσθήκη κλάδου ρίζας"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Προσθήκη δέντρου"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15876,42 +15478,8 @@ msgid "Branch Sorting"
 msgstr "Ταξινόμηση υποκαταστημάτων"
 
 #: tree.php
-msgid "Branches"
-msgstr "Υποκαταστήματα"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να διαγράψετε το παρακάτω δέντρο."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τα παρακάτω δέντρα."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να δημοσιεύσετε το ακόλουθο δέντρο."
-msgstr[1] "Κάντε κλικ στο κουμπί 'Συνέχεια' για να δημοσιεύσετε τα παρακάτω δέντρα."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Κάντε κλικ στο 'Συνέχεια' για να ξεκλειδώσετε το ακόλουθο Δέντρο."
-msgstr[1] "Κάντε κλικ στο 'Συνέχεια' για να ξεκλειδώσετε τα ακόλουθα Δέντρα."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να απενεργοποιήσετε την ακόλουθη δέντρο."
-msgstr[1] "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να καταργήσετε τη δημοσίευση των ακόλουθων Δέντρων."
-
-#: tree.php
 msgid "Cut"
 msgstr "Αποκοπή"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Διαγραφή δέντρου"
-msgstr[1] "Διαγραφή των δέντρων"
 
 #: tree.php
 msgid "Edit"
@@ -15922,20 +15490,8 @@ msgid "Edit Tree"
 msgstr "Επεξεργασία δέντρου"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Επεξεργάστηκε από"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Ολοκλήρωση δέντρου επεξεργασίας"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Κληρονομώ"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Διορθώθηκε"
 
 #: tree.php
 msgid "Manual"
@@ -15950,27 +15506,8 @@ msgid "New Node"
 msgstr "Νέος κόμβος"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Δεν βρέθηκαν δέντρα"
-
-#: tree.php
 msgid "Paste"
 msgstr "Επικόλληση"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Δημοσίευση"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Δημοσίευση δέντρου"
-msgstr[1] "Δημοσιεύστε δέντρα"
-
-#: tree.php
-msgid "Published"
-msgstr "Δημοσιευμένη"
 
 #: tree.php
 msgid "Rename"
@@ -15981,48 +15518,8 @@ msgid "Site Name"
 msgstr "Ορίστε Όνομα"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Ταξινόμηση Δέντρα Αύξουσα"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Ταξινόμηση των δέντρων φθίνουσα"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Η ημερομηνία επεξεργασίας του τελευταίου αυτού δέντρου."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Το αναγνωριστικό εσωτερικής βάσης δεδομένων για αυτό το δέντρο. Χρήσιμη κατά την εκτέλεση αυτοματοποίησης ή εντοπισμού σφαλμάτων."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Ο τελευταίος χρήστης έχει τροποποιήσει αυτό το δέντρο."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Το όνομα με το οποίο αυτό το δέντρο θα αναφέρεται ως."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Ο αρχικός συγγραφέας αυτού του δέντρου."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Ο συνολικός αριθμός υποκαταστημάτων σε αυτό το δέντρο."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Ο συνολικός αριθμός υποκαταστημάτων ιστότοπων σε αυτό το δέντρο."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Ο συνολικός αριθμός των επιμέρους συσκευών σε αυτό το δέντρο."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Ο συνολικός αριθμός των μεμονωμένων γραφημάτων σε αυτό το δέντρο."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16034,10 +15531,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Για να επεξεργαστείτε αυτό το δέντρο, πρέπει πρώτα να το κλειδώσετε πιέζοντας το κουμπί επεξεργασίας δέντρου."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Για να αλλάξετε τη σειρά των δέντρων, ταξινομήστε πρώτα τη στήλη αυτή, πατήστε τα πάνω ή κάτω βελάκια μόλις εμφανιστούν."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Για να επεξεργαστείτε το δέντρο, πρέπει πρώτα να το ξεκλειδώσετε και στη συνέχεια να το κλειδώσετε ως τον εαυτό σας"
 
@@ -16045,48 +15538,10 @@ msgstr "Για να επεξεργαστείτε το δέντρο, πρέπει
 msgid "Tree Items"
 msgstr "Είδη Δένδρου"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Όνομα δέντρου"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Δέντρα [επεξεργασία: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Δέντρα [νέο]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Ξεκλείδωμα"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Αναίρεση δημοσίευσης"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Απελευθερώστε το Δέντρο"
-msgstr[1] "Απελευθερώστε τα δέντρα"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Απελευθερώστε το Δέντρο"
-msgstr[1] "Απελευθερώστε τα δέντρα"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Τα αδημοσίευτα δέντρα δεν μπορούν να προβληθούν από την καρτέλα Graph"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Δεν έχετε άδεια να τροποποιήσετε αυτό το δέντρο."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16430,6 +15885,10 @@ msgid "Total Graphs"
 msgstr "Σύνολο γραφημάτων"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Όνομα δέντρου"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Άδεια δέντρου %s"
@@ -16582,6 +16041,11 @@ msgstr "Εισαγάγετε ένα σημαντικό όνομα για αυτ�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Πεδίο που θα αντικαταστήσει το μήνυμα ηλεκτρονικού ταχυδρομείου που λαμβάνεται από το LDAP. (στα παράθυρα: ταχυδρομείο) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Πήγαινε"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Εάν το πλαίσιο ελέγχου είναι ενεργοποιημένο, οι χρήστες θα μπορούν να συνδεθούν χρησιμοποιώντας αυτόν τον τομέα."
@@ -16649,6 +16113,11 @@ msgstr "Να επιτρέπεται στους χρήστες αυτής της 
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Καθαρισμός"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Καθαρισμός"
 
@@ -16871,6 +16340,10 @@ msgid "(User Removed)"
 msgstr "(Ο χρήστης αφαιρέθηκε)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Ενέργεια"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Ενέργεια[%s]"
@@ -16995,6 +16468,10 @@ msgstr "Μήκος δεδομένων"
 #: utilities.php
 msgid "Data Query Cache Items"
 msgstr "Στοιχεία προσωρινής αποθήκευσης ερωτημάτων δεδομένων"
+
+#: utilities.php
+msgid "Data Query Name"
+msgstr "Όνομα ερωτήματος δεδομένων"
 
 #: utilities.php
 msgid "Data Source Statistics Purged."

@@ -716,6 +716,17 @@ services:
     Kadupul\Navigation\Application\Query\ViewAdministrationList:
         arguments:
             $catalogs: !tagged_iterator kadupul.administration_catalog
+    Kadupul\Navigation\Application\Query\ViewTemplateDetails: ~
+    Kadupul\Navigation\Application\Query\ViewConfigurationDetails: ~
+    Kadupul\Navigation\Application\Query\ViewUsageDetails: ~
+    Kadupul\Navigation\Application\Query\ViewCollectionDetails: ~
+    Kadupul\Navigation\Application\Query\ViewQueueInspection: ~
+    Kadupul\Navigation\Application\Query\ViewGraphPresentation: ~
+    Kadupul\Navigation\Application\Query\ViewTemplateDependencies: ~
+    Kadupul\Navigation\Application\Query\ViewFunctionReferences: ~
+    Kadupul\Navigation\Application\Query\ViewReferenceDetails: ~
+    Kadupul\Navigation\Application\Query\ViewOperationalStatus: ~
+    Kadupul\Navigation\Application\Query\ViewReportPluginDetails: ~
 
     Kadupul\Navigation\Application\Port\LinkAccess:
         alias: Kadupul\Navigation\Infrastructure\Legacy\LegacyLinkAccess

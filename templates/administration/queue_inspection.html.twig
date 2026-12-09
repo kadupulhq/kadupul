@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'queue-inspection', prefix: 'queue'} %}
+{% block note %}<p>{{ 'Stored polling records and queue counts only. Sample payloads and commands are excluded; collector attribution may differ from recorded cache ownership.'|trans }}</p>{% endblock %}

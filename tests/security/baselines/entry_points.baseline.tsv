@@ -16,11 +16,20 @@ app.php/alerting/rules	symfony:alerting_rule_list	methods=GET|HEAD; ConsoleAcces
 app.php/alerting/rules/new	symfony:alerting_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/delete	symfony:alerting_rule_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/edit	symfony:alerting_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
-app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at 4b6734dd7ebedf6af0dd48d219e5a2afbe116efcc5512ec5032f8fa836036926
+app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at a556a093f72d9c463e4dea35d591e20dc71d34bdd46edcb1b6ea7f1a287ba40f
 app.php/automation/discovered-devices	symfony:admin_discovered_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
+app.php/automation/discovered-devices/actions/{operation}	symfony:automation_discovered_device_action	methods=GET|HEAD|POST requirements=operation=add|delete; ConsoleAccess realm 8 + realm 23
+app.php/automation/discovered-devices/export	symfony:automation_discovered_device_export	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
+app.php/automation/discovered-devices/legacy	symfony:automation_discovered_devices_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
+app.php/automation/discovered-devices/purge	symfony:automation_discovered_device_purge	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules	symfony:admin_graph_rules	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/actions/{operation}	symfony:automation_graph_rule_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|enable|disable; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/new	symfony:automation_graph_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria	symfony:automation_graph_rule_criteria	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/new	symfony:automation_graph_rule_criterion_create	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/delete	symfony:automation_graph_rule_criterion_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/edit	symfony:automation_graph_rule_criterion_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/move/{direction}	symfony:automation_graph_rule_criterion_move	methods=POST requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9},direction=up|down; ConsoleAccess realm 8 + realm 23
 app.php/automation/graph-rules/{id}/edit	symfony:automation_graph_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks	symfony:admin_networks	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/networks/actions/{operation}	symfony:automation_network_action	methods=GET|HEAD|POST requirements=operation=delete|enable|disable|discover|cancel; ConsoleAccess realm 8 + realm 23
@@ -46,12 +55,40 @@ app.php/automation/tree-rules	symfony:admin_tree_rules	methods=GET|HEAD; Console
 app.php/automation/tree-rules/actions/{operation}	symfony:automation_tree_rule_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|enable|disable; ConsoleAccess realm 8 + realm 23
 app.php/automation/tree-rules/new	symfony:automation_tree_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 23
 app.php/automation/tree-rules/{id}/edit	symfony:automation_tree_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/collection-references/collector-data-templates/{id}	symfony:collection_collector_data_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 11
+app.php/collection-references/collector-device-templates/{id}	symfony:collection_collector_device_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 12
+app.php/collection-references/collector-graph-templates/{id}	symfony:collection_collector_graph_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 10 + realm 5
+app.php/collection-references/collector-query-assignments/{id}	symfony:collection_collector_query_assignments	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 13
+app.php/collection-references/collector-reindex-summary/{id}	symfony:collection_collector_reindex_summary	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 13 + realm 15
+app.php/collection-references/collector-sites/{id}	symfony:collection_collector_sites	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3
+app.php/collection-references/graph-template-automation-rules/{id}	symfony:collection_graph_template_automation_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 23 + realm 13
+app.php/collection-references/query-automation-rules/{id}	symfony:collection_query_automation_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13 + realm 23 + realm 10
+app.php/collection-references/query-reindex-summary/{id}	symfony:collection_query_reindex_summary	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13 + realm 3 + realm 15
+app.php/collection-references/tree-automation-rules/{id}	symfony:collection_tree_automation_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4 + realm 23
+app.php/configuration/authentication-domains/{id}	symfony:configuration_authentication_domains	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
+app.php/configuration/collectors/{id}	symfony:configuration_collectors	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3
+app.php/configuration/data-queries/{id}	symfony:configuration_data_queries	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13
+app.php/configuration/device-templates/{id}	symfony:configuration_device_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12
+app.php/configuration/discovery-schedules/{id}	symfony:configuration_discovery_schedules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/configuration/discovery-settings/{id}	symfony:configuration_discovery_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/configuration/graph-rules/{id}	symfony:configuration_graph_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/configuration/graph-trees/{id}	symfony:configuration_graph_trees	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4
+app.php/configuration/notification-receivers/{id}	symfony:configuration_notification_receivers	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 15
+app.php/configuration/tree-rules/{id}	symfony:configuration_tree_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/console	symfony:platform_console	methods=GET|HEAD; ConsoleAccess realm 8
 app.php/console	symfony:platform_console_login_post	methods=POST; anonymous-allowed: compatibility POST uses a fixed installation login URL and preserves the body with 307; no request-selected destination; reviewed at 3f7cb40d65c0
 app.php/data-collection/collectors	symfony:admin_collectors	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/data-collection/queries	symfony:admin_data_queries	methods=GET|HEAD; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/actions/{operation}	symfony:data_query_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/legacy	symfony:data_query_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/new	symfony:data_query_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/{id}/edit	symfony:data_query_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs	symfony:data_query_graphs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/new	symfony:data_query_graph_create	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/delete	symfony:data_query_graph_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/edit	symfony:data_query_graph_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{template}/new	symfony:data_query_suggestion_add	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,template=0|[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 13
+app.php/data-collection/queries/{id}/graphs/{graphId}/suggestions/{kind}/{valueId}/{operation}	symfony:data_query_suggestion_change	methods=POST requirements=id=[1-9][0-9]{0,7},graphId=[1-9][0-9]{0,7},kind=graph|data,valueId=[1-9][0-9]{0,7},operation=up|down|delete; ConsoleAccess realm 8 + realm 13
 app.php/data-inputs	symfony:data_inputs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 55539f0a80ef and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/actions/{operation}	symfony:data_input_bulk	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 9476a4e7c18d and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/legacy	symfony:data_input_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action af73f4343625 and controller e011435a3fdf and workflow b0abc0295d4c: feature realm 2
@@ -59,6 +96,16 @@ app.php/data-inputs/new	symfony:data_input_create	methods=GET|HEAD|POST; Console
 app.php/data-inputs/{id}/edit	symfony:data_input_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action f5da79ca881e and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/{id}/fields/{field}	symfony:data_input_field	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},field=[0-9]{1,8}; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action 3aa289802227 and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
 app.php/data-inputs/{id}/{operation}	symfony:data_input_action	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},operation=delete|duplicate|field_delete|propagate|whitelist; ConsoleAccess realm 8 + realm 2; reviewed DataInputAccess at fe2ac9c2d54f and action a702b2b7d9a2 and controller 66a22835b84f and workflow b0abc0295d4c: feature realm 2
+app.php/function-references/aggregate-base-cdefs/{id}	symfony:function_reference_aggregate_base_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10 + realm 14
+app.php/function-references/aggregate-override-cdefs/{id}	symfony:function_reference_aggregate_override_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10 + realm 14
+app.php/function-references/data-template-cdefs/{id}	symfony:function_reference_data_template_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 10 + realm 14
+app.php/function-references/data-template-vdefs/{id}	symfony:function_reference_data_template_vdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 10 + realm 14
+app.php/function-references/device-template-cdefs/{id}	symfony:function_reference_device_template_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 10 + realm 14
+app.php/function-references/device-template-vdefs/{id}	symfony:function_reference_device_template_vdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 10 + realm 14
+app.php/function-references/graph-template-cdefs/{id}	symfony:function_reference_graph_template_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 14
+app.php/function-references/graph-template-vdefs/{id}	symfony:function_reference_graph_template_vdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 14
+app.php/function-references/query-cdefs/{id}	symfony:function_reference_query_cdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13 + realm 10 + realm 14
+app.php/function-references/query-vdefs/{id}	symfony:function_reference_query_vdefs	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13 + realm 10 + realm 14
 app.php/graph-definitions/cdefs	symfony:graph_cdefs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 14
 app.php/graph-definitions/cdefs/actions/{operation}	symfony:graph_cdef_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 14
 app.php/graph-definitions/cdefs/legacy	symfony:graph_cdef_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 14
@@ -75,6 +122,16 @@ app.php/graph-definitions/vdefs/{id<\d+>}/edit	symfony:graph_vdef_edit	methods=G
 app.php/graph-definitions/vdefs/{vdefId<\d+>}/items/reorder	symfony:graph_vdef_item_reorder	methods=POST requirements=vdefId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 14
 app.php/graph-definitions/vdefs/{vdefId<\d+>}/items/{itemId<\d+>}	symfony:graph_vdef_item_edit	methods=GET|HEAD|POST requirements=vdefId=[1-9][0-9]{0,7},itemId=0|[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 14
 app.php/graph-definitions/vdefs/{vdefId<\d+>}/items/{itemId<\d+>}/delete	symfony:graph_vdef_item_delete	methods=GET|HEAD|POST requirements=vdefId=[1-9][0-9]{0,7},itemId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 14
+app.php/graph-presentation/aggregate-axes/{id}	symfony:presentation_aggregate_axes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/graph-presentation/aggregate-grid/{id}	symfony:presentation_aggregate_grid	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/graph-presentation/aggregate-legend/{id}	symfony:presentation_aggregate_legend	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/graph-presentation/aggregate-scaling/{id}	symfony:presentation_aggregate_scaling	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/graph-presentation/aggregate-units/{id}	symfony:presentation_aggregate_units	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/graph-presentation/graph-axes/{id}	symfony:presentation_graph_axes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/graph-presentation/graph-grid/{id}	symfony:presentation_graph_grid	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/graph-presentation/graph-legend/{id}	symfony:presentation_graph_legend	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/graph-presentation/graph-scaling/{id}	symfony:presentation_graph_scaling	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/graph-presentation/graph-units/{id}	symfony:presentation_graph_units	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/graphing/color-templates	symfony:color_template_list	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/graphing/color-templates/actions	symfony:color_template_action	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
 app.php/graphing/color-templates/items/legacy	symfony:color_template_items_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
@@ -113,10 +170,18 @@ app.php/graphing/graph-templates/inputs/legacy	symfony:graph_template_input_lega
 app.php/graphing/graph-templates/{templateId}/inputs/new	symfony:graph_template_input_create	methods=GET|HEAD|POST requirements=templateId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 10
 app.php/graphing/graph-templates/{templateId}/inputs/{inputId}/delete	symfony:graph_template_input_delete	methods=GET|HEAD|POST requirements=templateId=[1-9][0-9]{0,7},inputId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 10
 app.php/graphing/graph-templates/{templateId}/inputs/{inputId}/edit	symfony:graph_template_input_edit	methods=GET|HEAD|POST requirements=templateId=[1-9][0-9]{0,7},inputId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 10
+app.php/graphing/spike-removal	symfony:graphing_spike_removal	methods=POST; Symfony Security native session; AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation
+app.php/graphing/spike-removal/legacy	symfony:graphing_spike_removal_legacy	methods=POST; Symfony Security native session; AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation
 app.php/graphing/trees	symfony:admin_trees	methods=GET|HEAD; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/actions/{operation}	symfony:graph_tree_action	methods=GET|HEAD|POST requirements=operation=delete|publish|unpublish|unlock; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/new	symfony:graph_tree_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/sort/{direction}	symfony:graph_tree_sort	methods=POST requirements=direction=asc|desc; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/edit	symfony:graph_tree_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,4}; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/move/{direction}	symfony:graph_tree_move	methods=POST requirements=id=[1-9][0-9]{0,4},direction=up|down; ConsoleAccess realm 8 + realm 4
+app.php/graphing/trees/{id}/{operation}	symfony:graph_tree_lock	methods=POST requirements=id=[1-9][0-9]{0,4},operation=lock|unlock; ConsoleAccess realm 8 + realm 4
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
-app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 6845cea88559e378c6720c23bbe35105360db7a504d05025831edd191d62f59d
+app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at a3709c186d5f4b2156ec68ef2fd7427900102932a899abce1212aa9db1ecdee2
 app.php/inventory/devices	symfony:inventory_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.csv	symfony:inventory_devices_csv	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.json	symfony:inventory_devices_json	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
@@ -175,7 +240,37 @@ app.php/management/report-items/{id}	symfony:management_report_items	methods=GET
 app.php/management/reports	symfony:management_reports	methods=GET|HEAD; ConsoleAccess realm 8 + realm 21
 app.php/management/snmp-mibs	symfony:management_snmp_mibs	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/management/tree-items/{id}	symfony:management_tree_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4
+app.php/operations/collector-command-summary/{id}	symfony:operational_collector_command_summary	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/operations/collector-discovery-processes/{id}	symfony:operational_collector_discovery_processes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 23
+app.php/operations/collector-networks/{id}	symfony:operational_collector_networks	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 23
+app.php/operations/collector-polling-statistics/{id}	symfony:operational_collector_polling_statistics	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/operations/collector-synchronization/{id}	symfony:operational_collector_synchronization	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/operations/collector-timings/{id}	symfony:operational_collector_timings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/operations/network-last-run/{id}	symfony:operational_network_last_run	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/operations/network-notifications/{id}	symfony:operational_network_notifications	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/operations/network-processes/{id}	symfony:operational_network_processes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/operations/network-scan-queue/{id}	symfony:operational_network_scan_queue	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/permission-denied	symfony:platform_permission_denied	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
+app.php/queue-inspection/collector-boost-backlog/{id}	symfony:queue_collector_boost_backlog	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/queue-inspection/collector-pending-samples/{id}	symfony:queue_collector_pending_samples	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/queue-inspection/collector-polling-cache/{id}	symfony:queue_collector_polling_cache	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/queue-inspection/collector-polling-schedules/{id}	symfony:queue_collector_polling_schedules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/queue-inspection/collector-rejected-samples/{id}	symfony:queue_collector_rejected_samples	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3 + realm 15
+app.php/queue-inspection/data-template-boost-backlog/{id}	symfony:queue_data_template_boost_backlog	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3 + realm 15
+app.php/queue-inspection/data-template-pending-samples/{id}	symfony:queue_data_template_pending_samples	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3 + realm 15
+app.php/queue-inspection/data-template-polling-cache/{id}	symfony:queue_data_template_polling_cache	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3 + realm 15
+app.php/queue-inspection/data-template-polling-schedules/{id}	symfony:queue_data_template_polling_schedules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3 + realm 15
+app.php/queue-inspection/data-template-rejected-samples/{id}	symfony:queue_data_template_rejected_samples	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3 + realm 15
+app.php/references/aggregate-template-color-items/{id}	symfony:reference_aggregate_template_color_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10
+app.php/references/data-template-output-fields/{id}	symfony:reference_data_template_output_fields	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11
+app.php/references/domain-accounts/{id}	symfony:reference_domain_accounts	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
+app.php/references/domain-directory-settings/{id}	symfony:reference_domain_directory_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
+app.php/references/graph-template-colors/{id}	symfony:reference_graph_template_colors	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 5
+app.php/references/graph-template-input-bindings/{id}	symfony:reference_graph_template_input_bindings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/references/graph-template-print-formats/{id}	symfony:reference_graph_template_print_formats	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 5
+app.php/references/graph-template-source-definitions/{id}	symfony:reference_graph_template_source_definitions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 11
+app.php/references/user-login-history/{id}	symfony:reference_user_login_history	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1 + realm 15
+app.php/references/user-owned-reports/{id}	symfony:reference_user_owned_reports	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1 + realm 21
 app.php/relationships/aggregate-template-items/{id}	symfony:relationships_aggregate_template_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
 app.php/relationships/data-template-definitions/{id}	symfony:relationships_data_template_definitions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11
 app.php/relationships/device-template-queries/{id}	symfony:relationships_device_template_queries	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12
@@ -206,7 +301,37 @@ app.php/relationships/user-realm-grants/{id}	symfony:relationships_user_realm_gr
 app.php/relationships/user-templates-permissions/{id}	symfony:relationships_user_templates_permissions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
 app.php/relationships/user-time-preferences/{id}	symfony:relationships_user_time_preferences	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
 app.php/relationships/user-trees-permissions/{id}	symfony:relationships_user_trees_permissions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 1
+app.php/report-plugin/my-report-items/{id}	symfony:report_plugin_my_report_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; AuthenticatedAccess signed-in account + realm 22
+app.php/report-plugin/my-report-schedules/{id}	symfony:report_plugin_my_report_schedules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; AuthenticatedAccess signed-in account + realm 22
+app.php/report-plugin/my-report-settings/{id}	symfony:report_plugin_my_report_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; AuthenticatedAccess signed-in account + realm 22
+app.php/report-plugin/plugin-database-changes/{id}	symfony:report_plugin_plugin_database_changes	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 101
+app.php/report-plugin/plugin-details/{id}	symfony:report_plugin_plugin_details	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 101
+app.php/report-plugin/plugin-hooks/{id}	symfony:report_plugin_plugin_hooks	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 101
+app.php/report-plugin/plugin-realms/{id}	symfony:report_plugin_plugin_realms	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 101
+app.php/report-plugin/report-items/{id}	symfony:report_plugin_report_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 21
+app.php/report-plugin/report-schedules/{id}	symfony:report_plugin_report_schedules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 21
+app.php/report-plugin/report-settings/{id}	symfony:report_plugin_report_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 21
 app.php/session	symfony:session	methods=GET|HEAD; Symfony Security native session; ConsoleAccess realm 8
+app.php/template-dependencies/data-template-consolidation-functions/{id}	symfony:template_dependency_data_template_consolidation_functions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 9
+app.php/template-dependencies/data-template-output-mappings/{id}	symfony:template_dependency_data_template_output_mappings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11
+app.php/template-dependencies/data-template-profile-settings/{id}	symfony:template_dependency_data_template_profile_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 9
+app.php/template-dependencies/data-template-query-suggestions/{id}	symfony:template_dependency_data_template_query_suggestions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 13
+app.php/template-dependencies/data-template-retention/{id}	symfony:template_dependency_data_template_retention	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 9
+app.php/template-dependencies/device-template-automation-selectors/{id}	symfony:template_dependency_device_template_automation_selectors	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 23
+app.php/template-dependencies/device-template-print-formats/{id}	symfony:template_dependency_device_template_print_formats	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 10 + realm 5
+app.php/template-dependencies/device-template-source-definitions/{id}	symfony:template_dependency_device_template_source_definitions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 10 + realm 11
+app.php/template-dependencies/graph-template-data-suggestions/{id}	symfony:template_dependency_graph_template_data_suggestions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 13 + realm 11
+app.php/template-dependencies/graph-template-query-suggestions/{id}	symfony:template_dependency_graph_template_query_suggestions	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 13
+app.php/template-details/aggregate-graph-settings/{id}	symfony:template_view_aggregate_graph_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/template-details/aggregate-settings/{id}	symfony:template_view_aggregate_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5 + realm 10
+app.php/template-details/data-graph-templates/{id}	symfony:template_view_data_graph_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 10
+app.php/template-details/data-input-fields/{id}	symfony:template_view_data_input_fields	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11
+app.php/template-details/data-query-mappings/{id}	symfony:template_view_data_query_mappings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 13
+app.php/template-details/data-settings/{id}	symfony:template_view_data_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11
+app.php/template-details/graph-aggregate-templates/{id}	symfony:template_view_graph_aggregate_templates	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 5
+app.php/template-details/graph-data-sources/{id}	symfony:template_view_graph_data_sources	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 11
+app.php/template-details/graph-query-mappings/{id}	symfony:template_view_graph_query_mappings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 13
+app.php/template-details/graph-settings/{id}	symfony:template_view_graph_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/templates/aggregates	symfony:admin_aggregate_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/actions/{operation}	symfony:aggregate_template_action	methods=GET|HEAD|POST requirements=operation=delete; ConsoleAccess realm 8 + realm 5
 app.php/templates/aggregates/legacy	symfony:aggregate_template_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
@@ -222,6 +347,16 @@ app.php/templates/devices/{id}/edit	symfony:device_template_edit	methods=GET|HEA
 app.php/templates/devices/{id}/{kind}/add	symfony:device_template_link	methods=POST requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/{id}/{kind}/{item}/remove	symfony:device_template_unlink	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries,item=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 12
 app.php/templates/graphs	symfony:admin_graph_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 10
+app.php/usage/aggregate-template-instances/{id}	symfony:usage_aggregate_template_instances	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 5
+app.php/usage/collector-devices/{id}	symfony:usage_collector_devices	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 3
+app.php/usage/data-template-instances/{id}	symfony:usage_data_template_instances	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 11 + realm 3
+app.php/usage/device-template-devices/{id}	symfony:usage_device_template_devices	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 12 + realm 3
+app.php/usage/graph-template-instances/{id}	symfony:usage_graph_template_instances	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 5
+app.php/usage/network-discoveries/{id}	symfony:usage_network_discoveries	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/usage/query-devices/{id}	symfony:usage_query_devices	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 13 + realm 3
+app.php/usage/snmp-option-networks/{id}	symfony:usage_snmp_option_networks	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
+app.php/usage/tree-items/{id}	symfony:usage_tree_items	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 4
+app.php/usage/tree-rule-destination/{id}	symfony:usage_tree_rule_destination	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23 + realm 4
 app.php/utilities/login-history	symfony:admin_login_history	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/notification-receivers	symfony:admin_notification_receivers	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/notification-receivers/new	symfony:notification_receiver_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 15
@@ -230,6 +365,10 @@ app.php/utilities/rrd-candidates	symfony:admin_rrd_candidates	methods=GET|HEAD; 
 app.php/utilities/rrd-check	symfony:platform_rrd_checks	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/rrd-check/legacy	symfony:platform_rrd_check_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 15
 app.php/utilities/rrd-check/purge	symfony:platform_rrd_check_purge	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 15
+app.php/utilities/rrd-cleaner	symfony:platform_rrd_cleaner	methods=GET|HEAD; Symfony Security native session; ConsoleAccess realm 8 + realm 15 (voter)
+app.php/utilities/rrd-cleaner/actions/{operation}	symfony:platform_rrd_cleaner_action	methods=GET|HEAD|POST requirements=operation=delete|archive; Symfony Security native session; ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation
+app.php/utilities/rrd-cleaner/legacy	symfony:platform_rrd_cleaner_legacy	methods=GET|HEAD|POST; Symfony Security native session; ConsoleAccess realm 8 + realm 15 (voter); never mutates
+app.php/utilities/rrd-cleaner/rescan	symfony:platform_rrd_cleaner_rescan	methods=GET|HEAD|POST; Symfony Security native session; ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation
 app.php/utilities/snmp-notifications	symfony:admin_snmp_notifications	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/snmp-objects	symfony:admin_snmp_objects	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
 app.php/utilities/system	symfony:platform_diagnostics_menu	methods=GET|HEAD; ConsoleAccess realm 8 + realm 15
@@ -245,7 +384,7 @@ app.php/utilities/system/summary	symfony:platform_diagnostics_summary	methods=GE
 auth_changepassword.php	authenticated	own session check; action=checkpass answers anonymously with the password policy verdict; reviewed at ff7ac6fa6c55
 auth_login.php	anonymous-allowed	login handler; include/auth.php includes it after bootstrap, so a direct request stops at the first undefined function; reviewed at d43449d19ec2
 auth_profile.php	realm:20	include/auth.php; guest_account withdrawn from anonymous and guest callers
-automation_devices.php	realm:23	include/auth.php
+automation_devices.php	symfony:forward	forwards to app.php/automation/discovered-devices/legacy
 automation_graph_rules.php	realm:23	include/auth.php
 automation_networks.php	symfony:forward	forwards to app.php/automation/networks/legacy
 automation_snmp.php	symfony:forward	forwards to app.php/automation/snmp-options/legacy
@@ -268,7 +407,7 @@ contrib/	web-server-denied	nginx; apache .htaccess
 csp_report.php	anonymous-allowed	CSP violation report sink; browsers post reports without credentials; reviewed at efe610420705
 data_debug.php	symfony:forward	forwards to app.php/graphing/data-source-debug/legacy
 data_input.php	symfony:forward	forwards to app.php/data-inputs/legacy
-data_queries.php	realm:13	include/auth.php
+data_queries.php	symfony:forward	forwards to app.php/data-collection/queries/legacy
 data_source_profiles.php	symfony:forward	forwards to app.php/graphing/data-source-profiles/legacy
 data_sources.php	realm:3	include/auth.php
 data_templates.php	realm:11	include/auth.php
@@ -346,13 +485,13 @@ include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, revie
 include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at c0c89d4bbbdb; included by lib/functions.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
-install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 6845cea88559e378c6720c23bbe35105360db7a504d05025831edd191d62f59d
+install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at a3709c186d5f4b2156ec68ef2fd7427900102932a899abce1212aa9db1ecdee2
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
-install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 6845cea88559e378c6720c23bbe35105360db7a504d05025831edd191d62f59d
-install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 6845cea88559e378c6720c23bbe35105360db7a504d05025831edd191d62f59d
+install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at a3709c186d5f4b2156ec68ef2fd7427900102932a899abce1212aa9db1ecdee2
+install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at a3709c186d5f4b2156ec68ef2fd7427900102932a899abce1212aa9db1ecdee2
 install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only
@@ -460,7 +599,7 @@ resource/script_server/index.php	anonymous-allowed	redirect-only
 resource/snmp_queries/index.php	anonymous-allowed	redirect-only
 rra/	web-server-denied	nginx; apache .htaccess
 rrdcheck.php	symfony:forward	forwards to app.php/utilities/rrd-check/legacy
-rrdcleaner.php	realm:15	include/auth.php
+rrdcleaner.php	symfony:forward	forwards to app.php/utilities/rrd-cleaner/legacy
 script_server.php	cli-only	guard: php_sapi_name() check
 scripts/	web-server-denied	nginx; apache .htaccess
 service/index.php	anonymous-allowed	redirect-only
@@ -470,7 +609,7 @@ sites.php	symfony:forward	forwards to app.php/inventory/sites/legacy
 snmpagent_mibcache.php	cli-only	guard: include/cli_check.php
 snmpagent_mibcachechild.php	cli-only	guard: include/cli_check.php
 snmpagent_persist.php	cli-only	guard: include/cli_check.php
-spikekill.php	realm:1043	include/auth.php
+spikekill.php	symfony:forward	forwards to app.php/graphing/spike-removal/legacy
 src/	web-server-denied	nginx; apache .htaccess
 templates/	web-server-denied	nginx; apache .htaccess
 templates_export.php	realm:16	include/auth.php
