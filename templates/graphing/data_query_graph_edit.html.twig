@@ -1,0 +1,93 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'data_query' %}
+{% block title %}{{ (graph ? 'Associated Graph/Data Templates [edit: %name%]' : 'Associated Graph/Data Templates [new]')|trans({'%name%': query.name}) }} · Kadupul{% endblock %}
+{% macro values(query, graph, kind, template, values, form) %}
+    {% if values is empty %}
+        <p><em>{{ 'No Suggested Values Found'|trans({}, 'data_query') }}</em></p>
+    {% else %}
+        {# Each button posts this form's token to its own value's route. #}
+        <form method="post" action="{{ path('data_query_graph_edit', {id: query.id, graphId: graph.id}) }}">
+            <input type="hidden" name="data_query_change[_token]" value="{{ csrf_token('data_query_graph_change') }}">
+            <table class="cactiTable">
+                <thead><tr class="tableHeader">
+                    <th scope="col">{{ 'Name'|trans({}, 'data_query') }}</th>
+                    <th scope="col">{{ 'Equation'|trans({}, 'data_query') }}</th>
+                    <th scope="col">{{ 'Order'|trans({}, 'data_query') }}</th>
+                </tr></thead>
+                <tbody>
+                {% for value in values %}
+                    {% set first = loop.first or values[loop.index0 - 1].field != value.field %}
+                    {% set last = loop.last or values[loop.index0 + 1].field != value.field %}
+                    <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                        <td>{{ value.field }}</td>
+                        <td>{{ value.text }}</td>
+                        <td>
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs and an enum value. #}
+                            {% if not last %}<button type="submit" formaction="{{ path('data_query_suggestion_change', {id: query.id, graphId: graph.id, kind: kind, valueId: value.id, operation: 'down'}) }}">{{ 'Move Down'|trans({}, 'data_query') }}</button>{% endif %}
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs and an enum value. #}
+                            {% if not first %}<button type="submit" formaction="{{ path('data_query_suggestion_change', {id: query.id, graphId: graph.id, kind: kind, valueId: value.id, operation: 'up'}) }}">{{ 'Move Up'|trans({}, 'data_query') }}</button>{% endif %}
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs and an enum value. #}
+                            <button type="submit" formaction="{{ path('data_query_suggestion_change', {id: query.id, graphId: graph.id, kind: kind, valueId: value.id, operation: 'delete'}) }}">{{ 'Delete'|trans({}, 'data_query') }}</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </form>
+    {% endif %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs and an enum value. #}
+    {{ form_start(form, {action: path('data_query_suggestion_add', {id: query.id, graphId: graph.id, kind: kind, template: template})}) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.field) }}
+        {{ form_row(form.text) }}
+        <button type="submit">{{ 'Add'|trans({}, 'data_query') }}</button>
+    {{ form_end(form) }}
+{% endmacro %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric data query ID. #}
+    <p><a href="{{ path('data_query_graphs', {id: query.id}) }}">{{ 'Back to %name%'|trans({'%name%': query.name}) }}</a></p>
+    <h1>{{ (graph ? 'Associated Graph/Data Templates [edit: %name%]' : 'Associated Graph/Data Templates [new]')|trans({'%name%': query.name}) }}</h1>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.graph_template_id) }}
+        {{ form_row(form.name) }}
+        {{ form_widget(form.revision) }}
+        {% if graph %}
+            <h2>{{ 'Associated Data Templates'|trans }}</h2>
+            {% if graph and data_templates is empty %}<p>{{ 'Your Graph Template has no Data Templates in use.  Please correct your Graph Template'|trans }}</p>{% endif %}
+            {% for template in data_templates %}
+                <fieldset>
+                    <legend>{{ 'Data Template - %name%'|trans({'%name%': template.name}) }}</legend>
+                    {% for source in template.sources %}
+                        {% set row = form.mappings['s' ~ template.id ~ '_' ~ source.id] %}
+                        <p>{{ 'Data Source'|trans }}: {{ source.name }}</p>
+                        {{ form_row(row.field) }}
+                        {{ form_row(row.enabled) }}
+                    {% endfor %}
+                </fieldset>
+            {% endfor %}
+        {% else %}
+            {% do form.mappings.setRendered() %}
+        {% endif %}
+        <button type="submit">{{ 'Save'|trans }}</button>
+    {{ form_end(form) }}
+    {% if graph %}
+        <section aria-labelledby="graph-suggestions">
+            <h2 id="graph-suggestions">{{ 'Suggested Values - Graphs'|trans }}</h2>
+            {{ _self.values(query, graph, 'graph', 0, suggestions.graph, suggestion_forms.suggestion_graph) }}
+        </section>
+        <section aria-labelledby="data-suggestions">
+            <h2 id="data-suggestions">{{ 'Suggested Values - Data Sources'|trans }}</h2>
+            {% for template in data_templates %}
+                <h3>{{ template.name }}</h3>
+                {{ _self.values(query, graph, 'data', template.id, suggestions.data[template.id] ?? [], suggestion_forms['suggestion_data_' ~ template.id]) }}
+            {% endfor %}
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

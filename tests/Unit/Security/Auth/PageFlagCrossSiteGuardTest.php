@@ -7,8 +7,8 @@ require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
 /*
  * Some pages change data because of a request variable other than 'action',
- * which the central guard in include/global.php can not see: the RRD Cleaner
- * rescan, the SNMP notification receiver log purge, the Data Debug check purge,
+ * which the central guard in include/global.php can not see: the SNMP
+ * notification receiver log purge, the Data Debug check purge,
  * the SNMP Agent notification log purge and the Kadupul log purge.
  */
 
@@ -118,31 +118,6 @@ PHP;
     }
 }
 
-test('a cross-site GET cannot start an RRD Cleaner rescan', function (array $headers) {
-    expect(page_flag_guard_run('rrdcleaner.php', 'GET', 'rescan=1&clear=1', $headers))->toBe('STATUS:405');
-})->with(array(
-    'Sec-Fetch-Site cross-site' => array(array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-    'foreign Referer' => array(array('HTTP_REFERER' => 'https://attacker.example.net/page')),
-));
-
-test('an RRD Cleaner rescan by a method other than GET or POST is refused', function (string $method) {
-    expect(page_flag_guard_run('rrdcleaner.php', $method, 'rescan=1'))->toBe('STATUS:405');
-})->with(array('HEAD', 'PUT'));
-
-test('the RRD Cleaner page still rescans from its own button', function (string $method, array $headers) {
-    expect(page_flag_guard_run('rrdcleaner.php', $method, 'header=false&rescan=1&clear=1', $headers))
-        ->toBe('DISPATCHED:restartSTATUS:200');
-})->with(array(
-    'same-origin XHR' => array('GET', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
-    'script without headers' => array('GET', array()),
-    'POST' => array('POST', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-));
-
-test('a cross-site RRD Cleaner listing without a rescan still renders', function () {
-    expect(page_flag_guard_run('rrdcleaner.php', 'GET', '', array('HTTP_SEC_FETCH_SITE' => 'cross-site')))
-        ->toBe('DISPATCHED:STATUS:200');
-});
-
 test('the notification log purge needs a POST with a valid token', function (string $method, string $token, array $headers, string $expected) {
     expect(page_flag_guard_run('managers.php', $method, 'action=edit&tab=logs&id=3&purge=1', $headers, $token))
         ->toBe($expected);
@@ -162,32 +137,8 @@ test('viewing the notification log without a purge is unchanged', function () {
 // Browser coverage executes the rendered button and shipped POST helper in
 // tests/e2e/notification-purge.spec.js.
 
-test('a cross-site GET cannot purge the Data Debug checks', function (array $headers) {
-    expect(page_flag_guard_run('data_debug.php', 'GET', 'purge=1&debug=-1&header=false', $headers))->toBe('STATUS:405');
-})->with(array(
-    'Sec-Fetch-Site cross-site' => array(array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-    'foreign Origin' => array(array('HTTP_ORIGIN' => 'https://attacker.example.net')),
-    'foreign Referer' => array(array('HTTP_REFERER' => 'https://attacker.example.net/page')),
-    'lookalike Referer host' => array(array('HTTP_REFERER' => 'https://kadupul.example.com.attacker.example.net/')),
-));
-
-test('a Data Debug purge by a method other than GET or POST is refused', function (string $method) {
-    expect(page_flag_guard_run('data_debug.php', $method, 'purge=1'))->toBe('STATUS:405');
-})->with(array('HEAD', 'PUT', 'DELETE'));
-
-test('the Data Debug Purge button still purges', function (string $method, array $headers) {
-    expect(page_flag_guard_run('data_debug.php', $method, 'purge=1&debug=-1&header=false', $headers))
-        ->toBe('DISPATCHED:STATUS:200');
-})->with(array(
-    'same-origin XHR' => array('GET', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
-    'script without headers' => array('GET', array()),
-    'POST' => array('POST', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-));
-
-test('a cross-site Data Debug listing without a purge still renders', function () {
-    expect(page_flag_guard_run('data_debug.php', 'GET', 'debug=-1', array('HTTP_SEC_FETCH_SITE' => 'cross-site')))
-        ->toBe('DISPATCHED:STATUS:200');
-});
+// data_debug.php forwards to Symfony, whose Purge is a POST with a CSRF
+// token; tests/Symfony/DataSourceDebugRoutesTest.php covers it.
 
 test('the SNMP Agent notification log purge needs a POST with a valid token', function (string $method, string $token, array $headers, string $expected) {
     expect(page_flag_guard_run('utilities.php', $method, 'action=view_snmpagent_events&purge=1&header=false', $headers, $token))

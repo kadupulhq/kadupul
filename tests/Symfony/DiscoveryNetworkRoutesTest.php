@@ -131,7 +131,7 @@ final class DiscoveryNetworkRoutesTest extends TestCase
         self::assertStringContainsString('Network Discovery Range [new]', $new);
         self::assertStringNotContainsString('Total IP Addresses', $new);
         self::assertSame(200, $this->get('/automation/networks/7/edit?saved[]=1')->getStatusCode());
-        self::assertStringContainsString('Discovery network saved.', (string) $this->get('/automation/networks/7/edit?saved=1')->getContent());
+        self::assertStringContainsString('<output>Discovery network saved.</output>', (string) $this->get('/automation/networks/7/edit?saved=1')->getContent());
     }
 
     public function testInvalidSubmissionsAreRefusedBeforeTheStore(): void

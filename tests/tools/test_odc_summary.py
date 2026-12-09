@@ -105,6 +105,12 @@ class OdcSummaryTest(unittest.TestCase):
         # An empty first section is still the answer; a repeat cannot fill it.
         self.assertEqual(odc_summary.classify('### Defect type\n\n### Defect type\n\nInterface')['type'], odc_summary.UNCLASSIFIED)
 
+    def test_heading_names_ignore_surrounding_space(self):
+        self.assertEqual('Interface', odc_summary.classify('###   Defect type \t\n\nInterface')['type'])
+        self.assertEqual({}, odc_summary.sections('###    \n\nInterface'))
+        # A long run of spaces after the marker is parsed in linear time.
+        self.assertEqual({}, odc_summary.sections('###' + ' ' * 50000 + '\n'))
+
     def test_not_sure_origin_is_unclassified(self):
         self.assertEqual(odc_summary.classify('### Origin\n\nNot sure')['origin'], odc_summary.UNCLASSIFIED)
 

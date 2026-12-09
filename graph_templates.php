@@ -110,29 +110,29 @@ function item()
     } else {
         $template_item_list = db_fetch_assoc_prepared(
             "SELECT gti.id, gti.sequence, gti.text_format, gti.alpha,
-			gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, gti.textalign,
-			CONCAT(IFNULL(dt.name, ''), ' (', dtr.data_source_name, ')') AS data_source_name,
-			cdef.name AS cdef_name, vdef.name as vdef_name, colors.hex, gtgp.name as gprint_name
-			FROM graph_templates_item AS gti
-			LEFT JOIN data_template_rrd AS dtr
-			ON gti.task_item_id=dtr.id
-			LEFT JOIN data_local AS dl
-			ON dtr.local_data_id=dl.id
-			LEFT JOIN data_template AS dt
-			ON dt.id=dtr.data_template_id
-			LEFT JOIN data_template_data AS dtd
-			ON dl.id=dtd.local_data_id
-			LEFT JOIN graph_templates_gprint as gtgp
-			ON gtgp.id=gti.gprint_id
-			LEFT JOIN cdef
-			ON cdef_id=cdef.id
-			LEFT JOIN vdef
-			ON vdef_id=vdef.id
-			LEFT JOIN colors
-			ON color_id=colors.id
-			WHERE gti.graph_template_id = ?
-			AND gti.local_graph_id=0
-			ORDER BY gti.sequence",
+            gti.value, gti.hard_return, gti.graph_type_id, gti.consolidation_function_id, gti.textalign,
+            CONCAT(IFNULL(dt.name, ''), ' (', dtr.data_source_name, ')') AS data_source_name,
+            cdef.name AS cdef_name, vdef.name as vdef_name, colors.hex, gtgp.name as gprint_name
+            FROM graph_templates_item AS gti
+            LEFT JOIN data_template_rrd AS dtr
+            ON gti.task_item_id=dtr.id
+            LEFT JOIN data_local AS dl
+            ON dtr.local_data_id=dl.id
+            LEFT JOIN data_template AS dt
+            ON dt.id=dtr.data_template_id
+            LEFT JOIN data_template_data AS dtd
+            ON dl.id=dtd.local_data_id
+            LEFT JOIN graph_templates_gprint as gtgp
+            ON gtgp.id=gti.gprint_id
+            LEFT JOIN cdef
+            ON cdef_id=cdef.id
+            LEFT JOIN vdef
+            ON vdef_id=vdef.id
+            LEFT JOIN colors
+            ON color_id=colors.id
+            WHERE gti.graph_template_id = ?
+            AND gti.local_graph_id=0
+            ORDER BY gti.sequence",
             array(get_request_var('id'))
         );
 
@@ -150,9 +150,9 @@ function item()
     print '</tr>';
 
     $template_item_list = db_fetch_assoc_prepared('SELECT id, name
-		FROM graph_template_input
-		WHERE graph_template_id = ?
-		ORDER BY name', array(get_request_var('id')));
+        FROM graph_template_input
+        WHERE graph_template_id = ?
+        ORDER BY name', array(get_request_var('id')));
 
     $i = 0;
     if (cacti_sizeof($template_item_list) > 0) {
@@ -208,8 +208,8 @@ function template_edit()
     if (!isempty_request_var('id')) {
         $template = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates
-			WHERE id = ?',
+            FROM graph_templates
+            WHERE id = ?',
             array(get_request_var('id'))
         );
 
@@ -223,9 +223,9 @@ function template_edit()
 
         $template_graph = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates_graph
-			WHERE graph_template_id = ?
-			AND local_graph_id=0',
+            FROM graph_templates_graph
+            WHERE graph_template_id = ?
+            AND local_graph_id=0',
             array(get_request_var('id'))
         );
 

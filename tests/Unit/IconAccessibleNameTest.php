@@ -139,41 +139,6 @@ final class IconAccessibleNameTest extends TestCase
         self::assertSame('Console', $tab->getAttribute('aria-label'), 'themes hide .text_tab-console');
     }
 
-    public function testTroubleshooterStatusIconsCarryTheirMeaning(): void
-    {
-        $output = $this->render(
-            array('is_hexadecimal', 'strip_alpha', 'prepare_validate_result', 'debug_icon_valid_result', 'debug_icon'),
-            'print json_encode(array('
-            . 'debug_icon(1), debug_icon("on"), debug_icon(0), debug_icon("off"),'
-            . 'debug_icon(""), debug_icon(false), debug_icon("-"), debug_icon("blah"),'
-            . 'debug_icon_valid_result("42"), debug_icon_valid_result("abc"),'
-            . 'debug_icon_valid_result(array("in" => "1", "out" => "2")),'
-            . 'debug_icon_valid_result(array("in" => "1", "out" => "x")),'
-            . 'debug_icon_valid_result(""), debug_icon_valid_result("-")'
-            . '));'
-        );
-
-        $labels = array();
-        foreach (json_decode($output, true, flags: JSON_THROW_ON_ERROR) as $icon) {
-            $element = $this->document($icon)->getElementsByTagName('i')->item(0);
-            self::assertInstanceOf(DOMElement::class, $element);
-            self::assertSame('img', $element->getAttribute('role'), $icon);
-            $labels[] = $element->getAttribute('aria-label');
-        }
-
-        self::assertSame(
-            array(
-                'Passed', 'Passed', 'Failed', 'Failed',
-                'Running', 'Running', 'Not Applicable', 'Warning',
-                'Passed', 'Failed',
-                'Passed',
-                'Failed',
-                'Running', 'Not Applicable',
-            ),
-            $labels
-        );
-    }
-
     /** @param list<string> $functions */
     private function render(array $functions, string $call): string
     {
@@ -187,11 +152,6 @@ final class IconAccessibleNameTest extends TestCase
             'html_icon_registry' => 'lib/html.php',
             'html_icon_class' => 'lib/html.php',
             'html_icon' => 'lib/html.php',
-            'is_hexadecimal' => 'lib/functions.php',
-            'strip_alpha' => 'lib/functions.php',
-            'prepare_validate_result' => 'lib/functions.php',
-            'debug_icon_valid_result' => 'data_debug.php',
-            'debug_icon' => 'data_debug.php',
         );
 
         // html_icon() reads config/icons.json through the Composer autoloader.

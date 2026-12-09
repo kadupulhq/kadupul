@@ -699,6 +699,12 @@ services:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorAccess
     Kadupul\Graphing\Application\Port\PaletteColorPreferences:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyPaletteColorPreferences
+    # Data Source Troubleshooter (data_debug.php).
+    Kadupul\Graphing\Application\Query\ListDataSourceDebugChecks: ~
+    Kadupul\Graphing\Application\Query\FindDataSourceDebugReport: ~
+    Kadupul\Graphing\Application\Command\StartDataSourceDebug: ~
+    Kadupul\Graphing\Application\Command\DeleteDataSourceDebug: ~
+    Kadupul\Graphing\Application\Command\RepairDataSource: ~
     Kadupul\Navigation\Infrastructure\:
         resource: '../src/Navigation/Infrastructure/'
     Kadupul\Navigation\Application\Command\SaveLink: ~
@@ -714,6 +720,17 @@ services:
     Kadupul\Navigation\Application\Query\ViewAdministrationList:
         arguments:
             $catalogs: !tagged_iterator kadupul.administration_catalog
+    Kadupul\Navigation\Application\Query\ViewTemplateDetails: ~
+    Kadupul\Navigation\Application\Query\ViewConfigurationDetails: ~
+    Kadupul\Navigation\Application\Query\ViewUsageDetails: ~
+    Kadupul\Navigation\Application\Query\ViewCollectionDetails: ~
+    Kadupul\Navigation\Application\Query\ViewQueueInspection: ~
+    Kadupul\Navigation\Application\Query\ViewGraphPresentation: ~
+    Kadupul\Navigation\Application\Query\ViewTemplateDependencies: ~
+    Kadupul\Navigation\Application\Query\ViewFunctionReferences: ~
+    Kadupul\Navigation\Application\Query\ViewReferenceDetails: ~
+    Kadupul\Navigation\Application\Query\ViewOperationalStatus: ~
+    Kadupul\Navigation\Application\Query\ViewReportPluginDetails: ~
 
     Kadupul\Navigation\Application\Port\LinkAccess:
         alias: Kadupul\Navigation\Infrastructure\Legacy\LegacyLinkAccess

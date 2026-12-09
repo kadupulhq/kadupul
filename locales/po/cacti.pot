@@ -10,7 +10,7 @@ msgstr ""
 "#-#-#-#-#  cacti.pot (Kadupul 1.2.42)  #-#-#-#-#\n"
 "Project-Id-Version: Kadupul 1.2.42\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 10:20-0800\n"
+"POT-Creation-Date: 2026-12-09 15:06-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,11 +24,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php include/global_arrays.php include/global_settings.php
+#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php pollers.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Delete"
 msgstr ""
 
@@ -81,18 +81,16 @@ msgstr ""
 msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr ""
 
@@ -109,8 +107,8 @@ msgid "In order to migrate the Aggregate Graphs below to a Template based Aggreg
 msgstr ""
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
@@ -312,13 +310,12 @@ msgstr ""
 msgid "Matching Graphs"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr ""
 
@@ -329,11 +326,10 @@ msgstr ""
 msgid "Graphs"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr ""
@@ -342,36 +338,31 @@ msgstr ""
 msgid "Part of Aggregate"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr ""
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Clear Filters"
 msgstr ""
@@ -381,9 +372,8 @@ msgstr ""
 msgid "Graph Title"
 msgstr ""
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr ""
 
@@ -391,22 +381,19 @@ msgstr ""
 msgid "Included in Aggregate"
 msgstr ""
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr ""
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr ""
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php tree.php user_admin.php user_domains.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Yes"
 msgstr ""
@@ -423,24 +410,23 @@ msgstr ""
 msgid "Aggregate Graphs"
 msgstr ""
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr ""
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates_items.php graphs.php graphs_items.php
-#: include/global_arrays.php include/global_form.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
 #: templates_import.php utilities.php
@@ -740,166 +726,6 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr ""
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr ""
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr ""
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr ""
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr ""
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr ""
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr ""
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr ""
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr ""
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr ""
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr ""
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr ""
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr ""
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr ""
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr ""
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr ""
-
-#: automation_devices.php
-msgid "IP"
-msgstr ""
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr ""
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr ""
-
-#: automation_devices.php
-msgid "Contact"
-msgstr ""
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr ""
-
-#: automation_devices.php
-msgid "OS"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr ""
-
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr ""
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr ""
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr ""
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr ""
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr ""
-
-#: automation_devices.php
-msgid "Network"
-msgstr ""
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr ""
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr ""
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr ""
-
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr ""
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr ""
-
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
-msgid "N/A"
-msgstr ""
-
 #: automation_graph_rules.php automation_tree_rules.php
 msgid "Rule not found."
 msgstr ""
@@ -951,8 +777,8 @@ msgstr ""
 msgid "Graph Type"
 msgstr ""
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1025,6 +851,10 @@ msgstr ""
 msgid "Tree Creation Criteria"
 msgstr ""
 
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr ""
+
 #: cactid.php help.php lib/functions.php poller.php poller_automation.php
 #: poller_boost.php
 msgid "Kadupul System Warning"
@@ -1050,600 +880,6 @@ msgstr ""
 #: cli/refresh_csrf.php lib/functions.php settings.php
 #, php-format
 msgid "Settings save to Data Collector %d Failed."
-msgstr ""
-
-#: data_debug.php
-msgid "Run Check"
-msgstr ""
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr ""
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr ""
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr ""
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr ""
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr ""
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr ""
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr ""
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr ""
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr ""
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr ""
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr ""
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr ""
-
-#: data_debug.php
-msgid "Started"
-msgstr ""
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr ""
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr ""
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr ""
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr ""
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr ""
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr ""
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr ""
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr ""
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr ""
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr ""
-
-#: data_debug.php
-msgid "Issues"
-msgstr ""
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr ""
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr ""
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr ""
-
-#: data_debug.php
-msgid "No Checks"
-msgstr ""
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr ""
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr ""
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr ""
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr ""
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr ""
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr ""
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr ""
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr ""
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr ""
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr ""
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr ""
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr ""
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr ""
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr ""
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr ""
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr ""
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr ""
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr ""
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr ""
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr ""
-
-#: data_debug.php
-msgid "Check"
-msgstr ""
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr ""
-
-#: data_debug.php
-msgid "Results"
-msgstr ""
-
-#: data_debug.php
-msgid "<not set>"
-msgstr ""
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr ""
-
-#: data_debug.php
-msgid "Issue"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr ""
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr ""
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr ""
-
-#: data_debug.php
-msgid "Command"
-msgstr ""
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr ""
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr ""
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr ""
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr ""
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr ""
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr ""
-
-#: data_debug.php
-msgid "All Devices"
-msgstr ""
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr ""
-
-#: data_debug.php
-msgid "No Device"
-msgstr ""
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr ""
-
-#: data_debug.php
-msgid "Run All"
-msgstr ""
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr ""
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr ""
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr ""
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr ""
-
-#: data_debug.php
-msgid "Debugging"
-msgstr ""
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr ""
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php
-msgid "Duplicate"
-msgstr ""
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr ""
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] ""
-msgstr[1] ""
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] ""
-msgstr[1] ""
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] ""
-msgstr[1] ""
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr ""
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] ""
-msgstr[1] ""
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr ""
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr ""
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr ""
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr ""
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr ""
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr ""
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr ""
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr ""
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr ""
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr ""
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr ""
-
-#: data_queries.php
-msgid "Equation"
-msgstr ""
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr ""
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr ""
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr ""
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr ""
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr ""
-
-#: data_queries.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr ""
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr ""
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr ""
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr ""
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr ""
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr ""
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr ""
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr ""
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr ""
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr ""
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr ""
-
-#: data_queries.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr ""
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr ""
-
-#: data_queries.php graph_templates.php
-msgid "Graphs Using"
-msgstr ""
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr ""
-
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr ""
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr ""
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr ""
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr ""
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr ""
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr ""
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr ""
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr ""
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr ""
-
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-msgid "Deletable"
-msgstr ""
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr ""
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr ""
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr ""
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr ""
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr ""
-
-#: data_queries.php
-msgid "No Data Queries Found"
 msgstr ""
 
 #: data_sources.php graphs.php
@@ -1849,6 +1085,12 @@ msgstr ""
 msgid "Custom Data"
 msgstr ""
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr ""
+
 #: data_sources.php
 #, php-format
 msgid "Data Source Item %s"
@@ -1899,6 +1141,30 @@ msgstr ""
 msgid "Data Sources [ %s ]"
 msgstr ""
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr ""
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr ""
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr ""
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr ""
+
 #: data_sources.php
 msgid "Bad Indexes"
 msgstr ""
@@ -1909,6 +1175,11 @@ msgstr ""
 
 #: data_sources.php graphs.php
 msgid "Orphaned"
+msgstr ""
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
 msgstr ""
 
 #: data_sources.php utilities.php
@@ -1935,8 +1206,16 @@ msgstr ""
 msgid "The frequency that data is collected for this Data Source."
 msgstr ""
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr ""
+
 #: data_sources.php
 msgid "If this Data Source is no longer in use by Graphs, it can be Deleted."
+msgstr ""
+
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
 msgstr ""
 
 #: data_sources.php
@@ -1970,6 +1249,10 @@ msgstr ""
 
 #: data_sources.php
 msgid "No Aggregates"
+msgstr ""
+
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
 msgstr ""
 
 #: data_templates.php
@@ -2187,7 +1470,7 @@ msgstr ""
 msgid "The Kadupul Poller has not run yet."
 msgstr ""
 
-#: graph_realtime.php include/auth.php lib/functions.php
+#: graph_realtime.php include/auth.php lib/functions.php tree.php
 #: templates/platform/permission_denied.html.twig
 msgid "Permission Denied"
 msgstr ""
@@ -2235,85 +1518,6 @@ msgstr ""
 
 #: graph_templates.php
 msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
-msgstr ""
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr ""
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr ""
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr ""
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr ""
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr ""
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr ""
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr ""
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr ""
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr ""
-
-#: graph_templates.php
-msgid "Has Graphs"
-msgstr ""
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr ""
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr ""
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr ""
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr ""
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr ""
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr ""
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr ""
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr ""
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
 msgstr ""
 
 #: graph_templates_items.php
@@ -2433,6 +1637,10 @@ msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
+msgstr ""
+
+#: graph_xport.php
+msgid "Vertical Label"
 msgstr ""
 
 #: graph_xport.php
@@ -2696,7 +1904,7 @@ msgstr ""
 msgid "Graph Item Fields"
 msgstr ""
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr ""
 
@@ -2816,6 +2024,15 @@ msgstr ""
 
 #: graphs_new.php include/global_arrays.php lib/html_form.php tree.php
 msgid "Create"
+msgstr ""
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr ""
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
 msgstr ""
 
 #: graphs_new.php lib/html.php user_admin.php user_group_admin.php
@@ -3320,6 +2537,10 @@ msgid "Script Server Query"
 msgstr ""
 
 #: include/global_arrays.php
+msgid "Uptime"
+msgstr ""
+
+#: include/global_arrays.php
 msgid "Index Count"
 msgstr ""
 
@@ -3578,7 +2799,7 @@ msgstr ""
 msgid "%d Day"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr ""
@@ -3626,22 +2847,22 @@ msgstr ""
 msgid "%d Days"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr ""
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr ""
@@ -3845,11 +3066,16 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr ""
+
 #: include/global_arrays.php tree.php
 msgid "Sites"
 msgstr ""
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr ""
 
@@ -3867,6 +3093,10 @@ msgstr ""
 
 #: include/global_arrays.php pollers.php
 msgid "Data Collectors"
+msgstr ""
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
 msgstr ""
 
 #: include/global_arrays.php
@@ -3917,6 +3147,10 @@ msgstr ""
 
 #: include/global_arrays.php
 msgid "Data Profiles"
+msgstr ""
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
 msgstr ""
 
 #: include/global_arrays.php
@@ -4190,6 +3424,10 @@ msgstr ""
 
 #: include/global_arrays.php
 msgid "GPRINT Preset"
+msgstr ""
+
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
 msgstr ""
 
 #: include/global_arrays.php
@@ -5092,6 +4330,10 @@ msgid "Graph Template Items"
 msgstr ""
 
 #: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr ""
+
+#: include/global_arrays.php
 msgid "Round Robin Archives"
 msgstr ""
 
@@ -5103,7 +4345,11 @@ msgstr ""
 msgid "(Remove Item)"
 msgstr ""
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr ""
+
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr ""
 
@@ -5398,6 +4644,11 @@ msgstr ""
 
 #: include/global_form.php
 msgid "The maximum number of attempts to reach a device via an SNMP readstring prior to giving up."
+msgstr ""
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
 msgstr ""
 
 #: include/global_form.php
@@ -6025,6 +5276,10 @@ msgstr ""
 msgid "Offset your data on the time axis (x-axis) by the amount specified in the 'value' field."
 msgstr ""
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr ""
+
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr ""
@@ -6105,6 +5360,11 @@ msgstr ""
 msgid "Enter a name for this graph item input, make sure it is something you recognize."
 msgstr ""
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr ""
+
 #: include/global_form.php
 msgid "Enter a description for this graph item input to describe what this input is used for."
 msgstr ""
@@ -6132,6 +5392,10 @@ msgstr ""
 
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
+msgstr ""
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
 msgstr ""
 
 #: include/global_form.php
@@ -6263,6 +5527,10 @@ msgid "A description for this data query."
 msgstr ""
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr ""
+
+#: include/global_form.php
 msgid "The full path to the XML file containing definitions for this data query."
 msgstr ""
 
@@ -6310,7 +5578,7 @@ msgstr ""
 msgid "Determines if user is able to log in."
 msgstr ""
 
-#: include/global_form.php tree.php
+#: include/global_form.php
 msgid "Locked"
 msgstr ""
 
@@ -6560,6 +5828,10 @@ msgstr ""
 
 #: include/global_form.php
 msgid "Logical operation to combine rules."
+msgstr ""
+
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
 msgstr ""
 
 #: include/global_form.php
@@ -9537,6 +8809,14 @@ msgstr ""
 msgid "Not Up"
 msgstr ""
 
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr ""
+
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr ""
+
 #: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
 msgid "Recovering"
 msgstr ""
@@ -9574,6 +8854,10 @@ msgstr ""
 
 #: lib/api_automation.php
 msgid "Objects"
+msgstr ""
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
 msgstr ""
 
 #: lib/api_automation.php
@@ -9624,6 +8908,14 @@ msgstr ""
 #: lib/api_automation.php
 #, php-format
 msgid "Item#%d"
+msgstr ""
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr ""
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
 msgstr ""
 
 #: lib/api_automation.php
@@ -9894,6 +9186,10 @@ msgstr ""
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
 msgstr ""
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr ""
+
 #: lib/clog_webapi.php
 msgid "Click 'Continue' to purge the Log File.<br><br><br>Note: If logging is set to both Kadupul and Syslog, the log information will remain in Syslog."
 msgstr ""
@@ -9998,6 +9294,11 @@ msgstr ""
 
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
+msgstr ""
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
 msgstr ""
 
 #: lib/clog_webapi.php
@@ -10632,6 +9933,11 @@ msgstr ""
 msgid "Message Not Sent due to ping failure."
 msgstr ""
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr ""
+
 #: lib/functions.php
 #, php-format
 msgid "Kadupul disabled plugin %s due to the following error: %s!  See the Kadupul logfile for more details."
@@ -10695,7 +10001,15 @@ msgid "Aggregated Device"
 msgstr ""
 
 #: lib/graphs.php
+msgid "Not Applicable"
+msgstr ""
+
+#: lib/graphs.php
 msgid "Damaged Graph"
+msgstr ""
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
 msgstr ""
 
 #: lib/html.php
@@ -10908,6 +10222,10 @@ msgstr ""
 
 #: lib/html.php
 msgid "Kadupul Project Page"
+msgstr ""
+
+#: lib/html.php utilities.php
+msgid "User"
 msgstr ""
 
 #: lib/html.php
@@ -11205,6 +10523,10 @@ msgstr ""
 
 #: lib/html_form.php
 msgid "Import"
+msgstr ""
+
+#: lib/html_form.php
+msgid "Export"
 msgstr ""
 
 #: lib/html_form.php
@@ -11525,6 +10847,10 @@ msgid "Click 'Continue' to duplicate the following Report(s).  You may optionall
 msgstr ""
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr ""
+
+#: lib/html_reports.php
 msgid "Click 'Continue' to enable the following Report(s)."
 msgstr ""
 
@@ -11766,7 +11092,7 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr ""
 
@@ -12259,6 +11585,14 @@ msgid "Update the path_php_binary value in the settings table."
 msgstr ""
 
 #: lib/installer.php
+msgid "Passed"
+msgstr ""
+
+#: lib/installer.php
+msgid "Warning"
+msgstr ""
+
+#: lib/installer.php
 msgid "Restart Required"
 msgstr ""
 
@@ -12503,6 +11837,10 @@ msgstr ""
 
 #: lib/installer.php
 msgid "Required Writable at Install Time Only"
+msgstr ""
+
+#: lib/installer.php package_import.php
+msgid "Writable"
 msgstr ""
 
 #: lib/installer.php package_import.php
@@ -14700,6 +14038,10 @@ msgid "New/Idle"
 msgstr ""
 
 #: pollers.php utilities.php
+msgid "Running"
+msgstr ""
+
+#: pollers.php utilities.php
 msgid "Idle"
 msgstr ""
 
@@ -14938,6 +14280,10 @@ msgid "Collectors"
 msgstr ""
 
 #: pollers.php
+msgid "Pollers"
+msgstr ""
+
+#: pollers.php
 msgid "Collector Name"
 msgstr ""
 
@@ -15037,102 +14383,6 @@ msgstr ""
 msgid "No Data Collectors Found"
 msgstr ""
 
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr ""
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr ""
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr ""
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr ""
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr ""
-
 #: settings.php
 msgid "NOTE: Path Settings on this Tab are only saved locally!"
 msgstr ""
@@ -15188,15 +14438,6 @@ msgstr ""
 
 #: settings.php
 msgid "Test Email Results"
-msgstr ""
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr ""
-
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
 msgstr ""
 
 #: templates_export.php
@@ -15279,6 +14520,10 @@ msgid "File Name"
 msgstr ""
 
 #: templates_import.php
+msgid "Exists"
+msgstr ""
+
+#: templates_import.php
 msgid "Not Readable"
 msgstr ""
 
@@ -15317,18 +14562,7 @@ msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr ""
 
 #: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr ""
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr ""
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
+msgid "This Tree form has expired. Open the tree again and use its current form."
 msgstr ""
 
 #: tree.php
@@ -15357,64 +14591,8 @@ msgid "numeric"
 msgstr ""
 
 #: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr ""
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] ""
-msgstr[1] ""
-
-#: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
-msgstr ""
-
-#: tree.php
-msgid "Trees [new]"
 msgstr ""
 
 #: tree.php
@@ -15422,15 +14600,11 @@ msgid "Edit Tree"
 msgstr ""
 
 #: tree.php
-msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
-msgstr ""
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr ""
 
 #: tree.php
-msgid "Finish Editing Tree"
+msgid "To Edit this tree, you must first lock it by pressing the Edit Tree button."
 msgstr ""
 
 #: tree.php
@@ -15500,90 +14674,6 @@ msgstr ""
 
 #: tree.php
 msgid "Paste"
-msgstr ""
-
-#: tree.php
-msgid "Add Tree"
-msgstr ""
-
-#: tree.php
-msgid "Sort Trees Ascending"
-msgstr ""
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr ""
-
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr ""
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr ""
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr ""
-
-#: tree.php
-msgid "Published"
-msgstr ""
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr ""
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr ""
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr ""
-
-#: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr ""
-
-#: tree.php
-msgid "Last Edited"
-msgstr ""
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr ""
-
-#: tree.php
-msgid "Edited By"
-msgstr ""
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr ""
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr ""
-
-#: tree.php
-msgid "Branches"
-msgstr ""
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr ""
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr ""
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr ""
-
-#: tree.php
-msgid "No Trees Found"
 msgstr ""
 
 #: user_admin.php
@@ -15804,6 +14894,10 @@ msgstr ""
 
 #: user_admin.php
 msgid "Default Tree Policy for this User"
+msgstr ""
+
+#: user_admin.php user_group_admin.php
+msgid "Tree Name"
 msgstr ""
 
 #: user_admin.php user_group_admin.php
@@ -16084,6 +15178,11 @@ msgstr ""
 msgid "Domains"
 msgstr ""
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr ""
+
 #: user_domains.php
 msgid "Domain Name"
 msgstr ""
@@ -16299,6 +15398,11 @@ msgstr ""
 
 #: user_group_admin.php
 msgid "User Group Management"
+msgstr ""
+
+#: user_group_admin.php
+msgctxt "filter: reset"
+msgid "Clear"
 msgstr ""
 
 #: user_group_admin.php
@@ -16604,6 +15708,10 @@ msgid "Success - Password Change"
 msgstr ""
 
 #: utilities.php
+msgid "Failed"
+msgstr ""
+
+#: utilities.php
 msgid "Attempts"
 msgstr ""
 
@@ -16685,6 +15793,10 @@ msgid "Include Index"
 msgstr ""
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr ""
+
+#: utilities.php
 msgid "Field Value"
 msgstr ""
 
@@ -16694,6 +15806,10 @@ msgstr ""
 
 #: utilities.php
 msgid "Poller Cache Items"
+msgstr ""
+
+#: utilities.php
+msgid "Action"
 msgstr ""
 
 #: utilities.php

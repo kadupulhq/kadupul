@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Kadupul\Graphing\Infrastructure\Persistence;
 
 use Doctrine\DBAL\Connection;
+use Kadupul\Graphing\Domain\ManagedObjectKind;
 use Kadupul\Navigation\Contract\ManagementCatalog;
 use Kadupul\Navigation\Contract\Management\CatalogFilters;
 use Kadupul\Navigation\Contract\Management\CatalogPage;
@@ -52,14 +53,14 @@ final readonly class DbalGraphingManagementCatalog implements ManagementCatalog
                 CONCAT(gtg.height, 'x', gtg.width) AS size, gl.snmp_query_id AS query_id, gl.snmp_index
                 FROM graph_local gl INNER JOIN graph_templates_graph gtg ON gtg.local_graph_id = gl.id
                 LEFT JOIN host h ON h.id = gl.host_id LEFT JOIN graph_templates gt ON gt.id = gl.graph_template_id
-                WHERE gl.id IN ({$scope['graphs']}) AND (gl.host_id = 0 OR gl.host_id IN ({$scope['devices']}))
+                WHERE " . ManagementGraphScope::predicate(ManagedObjectKind::Graph, 'gl', $scope) . "
                 AND NOT EXISTS (SELECT 1 FROM aggregate_graphs ag WHERE ag.local_graph_id = gl.id)",
             CatalogScreen::DataSources => "SELECT dl.id, dtd.name_cache AS name, h.description AS device, dt.name AS template,
                 dtd.active, dtd.rrd_step, dsp.name AS profile FROM data_local dl
                 INNER JOIN data_template_data dtd ON dtd.local_data_id = dl.id
                 LEFT JOIN data_template dt ON dt.id = dl.data_template_id LEFT JOIN host h ON h.id = dl.host_id
                 LEFT JOIN data_source_profiles dsp ON dsp.id = dtd.data_source_profile_id
-                WHERE dl.host_id = 0 OR dl.host_id IN ({$scope['devices']})",
+                WHERE " . ManagementGraphScope::predicate(ManagedObjectKind::DataSource, 'dl', $scope),
             CatalogScreen::Aggregates => "SELECT ag.id, gtg.title_cache AS name, agt.name AS template, ag.local_graph_id AS graph_id,
                 CONCAT(gtg.height, 'x', gtg.width) AS size, COALESCE(m.members, 0) AS members
                 FROM aggregate_graphs ag INNER JOIN graph_local gl ON gl.id = ag.local_graph_id
