@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'report-plugin-details', prefix: 'report-plugin'} %}
+{% block edit_link %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and URL-encoded action and validated template identity. #}
+<p><a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery(parentId)|url_encode }}">{{ 'Editing, actions and advanced filters'|trans }}</a></p>
+{% endblock %}
+{% block note %}<p>{{ 'Recorded definitions only. Reports are not rendered or sent; plugin files and callbacks are not executed.'|trans }}</p>{% endblock %}

@@ -465,15 +465,17 @@ final class AuthPolicyNativeCoverageTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('revokedCases')]
-    public function testActualStalePermissionExitPreservesForeignTokensAndClearsStaleSession(bool $disabled): void
+    public function testActualStalePermissionExitPreservesForeignTokensAndClearsStaleSession(string $change): void
     {
-        $state = $this->runPolicy(['operation' => 'revoked-account','disabled' => $disabled]);
-        self::assertStringContainsString($disabled ? 'cactiLoginSuspend' : 'cactiRedirect', $state['output']);
-        self::assertSame(5, $state['session']['sess_user_perms_key']);
+        $state = $this->runPolicy(['operation' => 'revoked-account','disabled' => $change === 'disabled','deleted' => $change === 'deleted']);
+        $suspended = $change !== 'epoch';
+        self::assertStringContainsString($suspended ? 'cactiLoginSuspend' : 'cactiRedirect', $state['output']);
+        // A removed account stores no epoch that a later request could match.
+        self::assertSame($change === 'deleted' ? false : 5, $state['session']['sess_user_perms_key']);
         foreach (['sess_user_realms','sess_user_config_array','sess_config_array','sess_auth_names','sess_tree_perms','sess_simple_perms','sess_simple_template_perms'] as $key) {
             self::assertArrayNotHasKey($key, $state['session']);
         }
-        if ($disabled) {
+        if ($suspended) {
             self::assertArrayNotHasKey('sess_user_id', $state['session']);
             self::assertSame([['user_id' => 43,'token' => 'foreign']], $state['tokens']);
         } else {
@@ -484,7 +486,8 @@ final class AuthPolicyNativeCoverageTest extends TestCase
 
     public static function revokedCases(): array
     {
-        return [[true],[false]];
+        // The deleted account's session and row both hold the default epoch 0.
+        return ['disabled' => ['disabled'],'epoch changed' => ['epoch'],'deleted' => ['deleted']];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('managementMaximumCases')]

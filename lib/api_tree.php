@@ -1348,3 +1348,56 @@ function api_tree_sort_branch($leaf_id, $tree_id = 0, $lock = true)
         //api_tree_release_lock('tree-lock');
     }
 }
+
+/* api_tree_sort_recursive - sorts the child branches of a tree's header
+ * branches after its sorting type changed, as the tree editor's save does.
+ * Shared by tree.php and the tree save worker.
+ * @arg $branch - the branch to start from, 0 for the root
+ * @arg $tree_id - the tree id
+ * @returns - null */
+function api_tree_sort_recursive($branch, $tree_id)
+{
+    $leaves = db_fetch_assoc_prepared(
+        'SELECT *
+		FROM graph_tree_items
+		WHERE graph_tree_id = ?
+		AND parent = ?
+		AND local_graph_id = 0
+		AND host_id = 0',
+        array($tree_id, $branch)
+    );
+
+    if (cacti_sizeof($leaves)) {
+        foreach ($leaves as $leaf) {
+            if ($leaf['sort_children_type'] == TREE_ORDERING_INHERIT) {
+                $first_child = db_fetch_cell_prepared(
+                    'SELECT id
+					FROM graph_tree_items
+					WHERE parent = ?',
+                    array($leaf['id'])
+                );
+
+                if (!empty($first_child)) {
+                    api_tree_sort_branch($first_child, $tree_id);
+
+                    if (api_tree_leaves_exist($leaf['id'], $tree_id)) {
+                        api_tree_sort_recursive($first_child, $tree_id);
+                    }
+                }
+            }
+        }
+    }
+}
+
+function api_tree_leaves_exist($parent, $tree_id)
+{
+    return db_fetch_assoc_prepared(
+        'SELECT COUNT(*)
+		FROM graph_tree_items
+		WHERE graph_tree_id = ?
+		AND parent = ?
+		AND local_graph_id = 0
+		AND host_id = 0',
+        array($tree_id, $parent)
+    );
+}
