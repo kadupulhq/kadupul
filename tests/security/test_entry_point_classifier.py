@@ -1911,6 +1911,371 @@ final class FeatureAction {
             count += 1
             if rows.get('app.php/management/' + route, ('missing',))[0] != 'unknown':
                 failures.append('An unpinned management controller inherited a feature grant: ' + route)
+    # Template detail views pin both their primary and related feature grants.
+    template_sources = [
+        'src/Navigation/Contract/TemplateView.php',
+        'src/Navigation/Application/Query/ViewTemplateDetails.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/TemplateDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
+        'src/Navigation/Infrastructure/Persistence/RequiredTemplateDetailsAccess.php',
+        'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
+        'src/Navigation/Contract/Administration/ListScreen.php',
+    ]
+    template_routes = {'data-settings': [11], 'data-input-fields': [11], 'data-graph-templates': [11, 10],
+                       'data-query-mappings': [11, 13], 'graph-settings': [10], 'graph-data-sources': [10, 11],
+                       'graph-query-mappings': [10, 13], 'graph-aggregate-templates': [10, 5],
+                       'aggregate-settings': [5, 10], 'aggregate-graph-settings': [5]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in template_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in template_routes.items():
+            count += 1
+            row = rows.get('app.php/template-details/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:template_view_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in template_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in template_routes:
+                count += 1
+                if rows.get('app.php/template-details/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    # Template detail views pin both their primary and related feature grants.
+    dependency_sources = ['src/Navigation/Contract/TemplateDependencyView.php', 'src/Navigation/Application/Query/ViewTemplateDependencies.php', 'src/Navigation/Infrastructure/Symfony/Controller/TemplateDependenciesController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Graphing/Contract/ProfileReadAccess.php', 'src/Graphing/Contract/ProfileReadDenied.php', 'src/Graphing/Infrastructure/Persistence/DbalProfileReadAccess.php', 'src/Graphing/Application/Port/DataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalDataSourceProfileAccess.php', 'src/Graphing/Infrastructure/Persistence/DbalRealmPolicy.php']
+    dependency_routes = {'device-template-automation-selectors': [12, 23], 'data-template-profile-settings': [11, 9], 'data-template-consolidation-functions': [11, 9], 'data-template-retention': [11, 9], 'data-template-output-mappings': [11], 'graph-template-query-suggestions': [10, 13], 'graph-template-data-suggestions': [10, 13, 11], 'data-template-query-suggestions': [11, 13], 'device-template-print-formats': [12, 10, 5], 'device-template-source-definitions': [12, 10, 11]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in dependency_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in dependency_routes.items():
+            count += 1
+            row = rows.get('app.php/template-dependencies/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:template_dependency_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in dependency_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in dependency_routes:
+                count += 1
+                if rows.get('app.php/template-dependencies/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+        unexpected = root / 'src/Graphing/Infrastructure/Persistence/UnexpectedProfileAccess.php'
+        for contract in ['Kadupul\\Graphing\\Contract\\ProfileReadAccess', 'Kadupul\\Graphing\\Application\\Port\\DataSourceProfileAccess']:
+            actor = chr(92) + 'Kadupul' + chr(92) + 'IdentityAccess' + chr(92) + 'Contract' + chr(92) + 'Actor'
+            methods = 'public function authorize(): void {}' if contract.endswith('ProfileReadAccess') else (
+                'public function authorize(): ' + actor + ' { throw new ' + chr(92) + 'RuntimeException(); } '
+                'public function assertCurrent(int $actorId): void {}')
+            unexpected.write_text('<?php namespace ScopeFixture; final class UnexpectedProfileAccess implements ' + chr(92) + contract + ' { ' + methods + ' }')
+            rows = run(root, [])
+            for route in ['data-template-profile-settings', 'data-template-consolidation-functions', 'data-template-retention']:
+                count += 1
+                if rows.get('app.php/template-dependencies/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Alternate profile access implementation was certified: ' + route)
+            unexpected.unlink()
+    function_sources = ['src/Navigation/Contract/FunctionReferenceView.php', 'src/Navigation/Application/Query/ViewFunctionReferences.php', 'src/Navigation/Infrastructure/Symfony/Controller/FunctionReferencesController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/GraphDefinition/Contract/FunctionReadAccess.php', 'src/GraphDefinition/Contract/FunctionReadDenied.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalFunctionReadAccess.php', 'src/GraphDefinition/Application/Port/CdefAccess.php', 'src/GraphDefinition/Infrastructure/Persistence/DbalCdefAccess.php']
+    function_routes = {'graph-template-cdefs': [10, 14], 'graph-template-vdefs': [10, 14], 'device-template-cdefs': [12, 10, 14], 'device-template-vdefs': [12, 10, 14], 'data-template-cdefs': [11, 10, 14], 'data-template-vdefs': [11, 10, 14], 'query-cdefs': [13, 10, 14], 'query-vdefs': [13, 10, 14], 'aggregate-base-cdefs': [5, 10, 14], 'aggregate-override-cdefs': [5, 10, 14]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in function_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in function_routes.items():
+            count += 1
+            row = rows.get('app.php/function-references/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:function_reference_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in function_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in function_routes:
+                count += 1
+                if rows.get('app.php/function-references/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+        unexpected = root / 'src/GraphDefinition/Infrastructure/Persistence/UnexpectedFunctionAccess.php'
+        for contract in ['Kadupul\\GraphDefinition\\Contract\\FunctionReadAccess', 'Kadupul\\GraphDefinition\\Application\\Port\\CdefAccess']:
+            actor = chr(92) + 'Kadupul' + chr(92) + 'IdentityAccess' + chr(92) + 'Contract' + chr(92) + 'Actor'
+            methods = 'public function authorize(): void {}' if contract.endswith('FunctionReadAccess') else (
+                'public function authorize(): ' + actor + ' { throw new ' + chr(92) + 'RuntimeException(); } '
+                'public function assertCurrent(int $actorId): void {}')
+            unexpected.write_text('<?php namespace ScopeFixture; final class UnexpectedFunctionAccess implements ' + chr(92) + contract + ' { ' + methods + ' }')
+            rows = run(root, [])
+            for route in function_routes:
+                count += 1
+                if rows.get('app.php/function-references/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Alternate function access implementation was certified: ' + route)
+            unexpected.unlink()
+    # Template detail views pin both their primary and related feature grants.
+    reference_sources = ['src/Navigation/Contract/ReferenceView.php', 'src/Navigation/Application/Query/ViewReferenceDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReferenceDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredReferenceDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
+    reference_routes = {'domain-directory-settings': [1], 'domain-accounts': [1], 'user-login-history': [1, 15], 'user-owned-reports': [1, 21], 'data-template-output-fields': [11], 'graph-template-colors': [10, 5], 'graph-template-source-definitions': [10, 11], 'graph-template-input-bindings': [10], 'graph-template-print-formats': [10, 5], 'aggregate-template-color-items': [5, 10]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in reference_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in reference_routes.items():
+            count += 1
+            row = rows.get('app.php/references/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:reference_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in reference_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in reference_routes:
+                count += 1
+                if rows.get('app.php/references/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    # Template detail views pin both their primary and related feature grants.
+    operational_sources = [
+        'src/Navigation/Contract/OperationalView.php',
+        'src/Navigation/Application/Query/ViewOperationalStatus.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/OperationalStatusController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
+        'src/Navigation/Infrastructure/Persistence/RequiredOperationalStatusAccess.php',
+        'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
+        'src/Navigation/Contract/Administration/ListScreen.php',
+    ]
+    operational_routes = {'network-notifications': [23], 'network-last-run': [23], 'network-scan-queue': [23], 'network-processes': [23], 'collector-timings': [3, 15], 'collector-networks': [3, 23], 'collector-discovery-processes': [3, 23], 'collector-command-summary': [3, 15], 'collector-polling-statistics': [3, 15], 'collector-synchronization': [3, 15]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in operational_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in operational_routes.items():
+            count += 1
+            row = rows.get('app.php/operations/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:operational_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in operational_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in operational_routes:
+                count += 1
+                if rows.get('app.php/operations/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    # Template detail views pin both their primary and related feature grants.
+    report_plugin_sources = ['src/Navigation/Contract/ReportPluginView.php', 'src/Navigation/Application/Query/ViewReportPluginDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/ReportPluginDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Symfony/Controller/PersonalReportDetailsController.php', 'src/Navigation/Infrastructure/Persistence/RequiredReportPluginDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalReportPluginDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php', 'src/Navigation/Contract/Management/CatalogScreen.php']
+    report_plugin_routes = {'report-settings': [21], 'report-schedules': [21], 'report-items': [21], 'my-report-settings': [22], 'my-report-schedules': [22], 'my-report-items': [22], 'plugin-details': [101], 'plugin-hooks': [101], 'plugin-realms': [101], 'plugin-database-changes': [101]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-template-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in report_plugin_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in report_plugin_routes.items():
+            count += 1
+            row = rows.get('app.php/report-plugin/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:report_plugin_') or not row[1].endswith(suffix) or (realms == [22] and ('ConsoleAccess' in row[1] or 'realm 8' in row[1])):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in report_plugin_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in report_plugin_routes:
+                count += 1
+                if rows.get('app.php/report-plugin/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    # Template detail views pin both their primary and related feature grants.
+    presentation_sources = ['src/Navigation/Contract/GraphPresentationView.php', 'src/Navigation/Application/Query/ViewGraphPresentation.php', 'src/Navigation/Infrastructure/Symfony/Controller/GraphPresentationController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    presentation_routes = {'graph-scaling': [10], 'graph-grid': [10], 'graph-axes': [10], 'graph-legend': [10], 'graph-units': [10], 'aggregate-scaling': [5], 'aggregate-grid': [5], 'aggregate-axes': [5], 'aggregate-legend': [5], 'aggregate-units': [5]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-presentation-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in presentation_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in presentation_routes.items():
+            count += 1
+            row = rows.get('app.php/graph-presentation/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:presentation_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in presentation_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in presentation_routes:
+                count += 1
+                if rows.get('app.php/graph-presentation/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    queue_sources = ['src/Navigation/Contract/QueueInspectionView.php', 'src/Navigation/Application/Query/ViewQueueInspection.php', 'src/Navigation/Infrastructure/Symfony/Controller/QueueInspectionController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    queue_routes = {'collector-polling-cache': [3, 15], 'collector-polling-schedules': [3, 15], 'collector-pending-samples': [3, 15], 'collector-rejected-samples': [3, 15], 'collector-boost-backlog': [3, 15], 'data-template-polling-cache': [11, 3, 15], 'data-template-polling-schedules': [11, 3, 15], 'data-template-pending-samples': [11, 3, 15], 'data-template-rejected-samples': [11, 3, 15], 'data-template-boost-backlog': [11, 3, 15]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-queue-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in queue_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in queue_routes.items():
+            count += 1
+            row = rows.get('app.php/queue-inspection/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:queue_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in queue_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in queue_routes:
+                count += 1
+                if rows.get('app.php/queue-inspection/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    collection_sources = ['src/Navigation/Contract/CollectionView.php', 'src/Navigation/Application/Query/ViewCollectionDetails.php', 'src/Navigation/Infrastructure/Symfony/Controller/CollectionDetailsController.php', 'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php', 'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php']
+    collection_routes = {'collector-sites': [3], 'collector-device-templates': [3, 12], 'collector-query-assignments': [3, 13], 'collector-data-templates': [3, 11], 'collector-graph-templates': [3, 10, 5], 'collector-reindex-summary': [3, 13, 15], 'query-reindex-summary': [13, 3, 15], 'tree-automation-rules': [4, 23], 'graph-template-automation-rules': [10, 23, 13], 'query-automation-rules': [13, 23, 10]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-collection-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in collection_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in collection_routes.items():
+            count += 1
+            row = rows.get('app.php/collection-references/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:collection_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in collection_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in collection_routes:
+                count += 1
+                if rows.get('app.php/collection-references/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    usage_sources = [
+        'src/Navigation/Contract/UsageView.php',
+        'src/Navigation/Application/Query/ViewUsageDetails.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/UsageDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
+        'src/Navigation/Infrastructure/Persistence/RequiredUsageDetailsAccess.php',
+        'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
+        'src/Navigation/Contract/Administration/ListScreen.php',
+    ]
+    usage_routes = {'device-template-devices': [12, 3], 'data-template-instances': [11, 3], 'graph-template-instances': [10, 5], 'aggregate-template-instances': [5], 'query-devices': [13, 3], 'snmp-option-networks': [23], 'tree-rule-destination': [23, 4], 'tree-items': [4], 'collector-devices': [3], 'network-discoveries': [23]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-usage-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in usage_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in usage_routes.items():
+            count += 1
+            row = rows.get('app.php/usage/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:usage_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in usage_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in usage_routes:
+                count += 1
+                if rows.get('app.php/usage/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
+    # Template detail views pin both their primary and related feature grants.
+    configuration_sources = [
+        'src/Navigation/Contract/ConfigurationView.php',
+        'src/Navigation/Application/Query/ViewConfigurationDetails.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/ConfigurationDetailsController.php',
+        'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php',
+        'src/Navigation/Infrastructure/Persistence/RequiredConfigurationDetailsAccess.php',
+        'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php',
+        'src/Navigation/Contract/Administration/ListScreen.php',
+    ]
+    configuration_routes = {'device-templates': [12], 'data-queries': [13], 'graph-rules': [23], 'tree-rules': [23], 'discovery-settings': [23], 'discovery-schedules': [23], 'collectors': [3], 'graph-trees': [4], 'authentication-domains': [1], 'notification-receivers': [15]}
+    with tempfile.TemporaryDirectory(prefix='entry-classifier-configuration-') as directory:
+        root = Path(directory)
+        (root / 'include').mkdir()
+        (root / 'include/global_arrays.php').write_text(REALMS)
+        for path in configuration_sources:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_text((project / path).read_text())
+        session = root / 'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php'
+        session.parent.mkdir(parents=True, exist_ok=True)
+        session.write_text(SESSION)
+        rows = run(root, [])
+        for route, realms in configuration_routes.items():
+            count += 1
+            row = rows.get('app.php/configuration/' + route + '/{id}', ('missing', ''))
+            suffix = ''.join(' + realm %d' % realm for realm in realms)
+            if not row[0].startswith('symfony:configuration_') or not row[1].endswith(suffix):
+                failures.append('Template details %s: unexpected classification %s' % (route, row))
+        for path in configuration_sources:
+            (root / path).write_text((project / path).read_text() + '\n// Unreviewed admission change.\n')
+            rows = run(root, [])
+            for route in configuration_routes:
+                count += 1
+                if rows.get('app.php/configuration/' + route + '/{id}', ('missing',))[0] != 'unknown':
+                    failures.append('Template view %s still certified after changing %s' % (route, path))
+            (root / path).write_text((project / path).read_text())
     # Parent-scoped admission is pinned to the complete screen/parent mapping.
     relationship_sources = ['src/Navigation/Infrastructure/Persistence/ParentRelationshipAccess.php', 'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php', 'src/Navigation/Contract/Administration/ListScreen.php', 'src/Navigation/Contract/Relationships/RelationshipScreen.php', 'src/Navigation/Application/Query/ViewRelationships.php', 'src/Navigation/Infrastructure/Symfony/Controller/RelationshipController.php']
     relationship_routes = {'device-template-queries': 12, 'data-template-definitions': 11, 'aggregate-template-items': 5, 'snmp-option-entries': 23, 'graph-rule-device-criteria': 23, 'graph-rule-query-criteria': 23, 'tree-rule-device-criteria': 23, 'tree-rule-steps': 23, 'receiver-subscriptions': 15, 'receiver-history': 15, 'user-group-memberships': 1, 'group-members': 1, 'user-graphs-permissions': 1, 'user-devices-permissions': 1, 'user-templates-permissions': 1, 'user-trees-permissions': 1, 'group-graphs-permissions': 1, 'group-devices-permissions': 1, 'group-templates-permissions': 1, 'group-trees-permissions': 1, 'user-realm-grants': 1, 'user-display-preferences': 1, 'user-graph-preferences': 1, 'user-time-preferences': 1, 'user-login-options': 1, 'group-realm-grants': 1, 'group-display-preferences': 1, 'group-graph-preferences': 1, 'group-time-preferences': 1, 'group-login-options': 1}

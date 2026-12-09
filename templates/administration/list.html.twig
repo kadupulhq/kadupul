@@ -126,6 +126,70 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <a href="{{ path(metadataRoutes[screen.value], {id: record.id}) }}">{{ 'Device Templates'|trans({}, 'management') }}</a>
                 {% endif %}
 
+                {% set queueRoutes = {"collectors": {"queue_collector_polling_cache": "Collector Polling Cache Records", "queue_collector_polling_schedules": "Collector Polling Schedule Summary", "queue_collector_pending_samples": "Collector Pending Sample Summary", "queue_collector_rejected_samples": "Collector Rejected Sample Summary", "queue_collector_boost_backlog": "Collector Boost Backlog Summary"}, "data-templates": {"queue_data_template_polling_cache": "Data Template Polling Cache Records", "queue_data_template_polling_schedules": "Data Template Polling Schedule Summary", "queue_data_template_pending_samples": "Data Template Pending Sample Summary", "queue_data_template_rejected_samples": "Data Template Rejected Sample Summary", "queue_data_template_boost_backlog": "Data Template Boost Backlog Summary"}} %}
+                {% for destination, label in queueRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed queue routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set presentationRoutes = {"graph-templates": {"presentation_graph_scaling": "Graph Template Scaling Settings", "presentation_graph_grid": "Graph Template Grid Settings", "presentation_graph_axes": "Graph Template Axes Settings", "presentation_graph_legend": "Graph Template Legend Settings", "presentation_graph_units": "Graph Template Units Settings"}, "aggregate-templates": {"presentation_aggregate_scaling": "Aggregate Template Scaling Settings", "presentation_aggregate_grid": "Aggregate Template Grid Settings", "presentation_aggregate_axes": "Aggregate Template Axes Settings", "presentation_aggregate_legend": "Aggregate Template Legend Settings", "presentation_aggregate_units": "Aggregate Template Units Settings"}} %}
+                {% for destination, label in presentationRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed presentation routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set collectionRoutes = {"collectors": {"collection_collector_sites": "Collector Site Summary", "collection_collector_device_templates": "Collector Device Template Summary", "collection_collector_query_assignments": "Collector Query Assignments", "collection_collector_data_templates": "Collector Data Template Summary", "collection_collector_graph_templates": "Collector Graph Template Summary", "collection_collector_reindex_summary": "Collector Reindex Summary"}, "data-queries": {"collection_query_reindex_summary": "Data Query Reindex Summary", "collection_query_automation_rules": "Data Query Automation Rule References"}, "trees": {"collection_tree_automation_rules": "Tree Automation Rule References"}, "graph-templates": {"collection_graph_template_automation_rules": "Graph Template Automation Rule References"}} %}
+                {% for destination, label in collectionRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed collection routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set functionRoutes = {"graph-templates": {"function_reference_graph_template_cdefs": "Graph Template CDEF References", "function_reference_graph_template_vdefs": "Graph Template VDEF References"}, "device-templates": {"function_reference_device_template_cdefs": "Device Template CDEF References", "function_reference_device_template_vdefs": "Device Template VDEF References"}, "data-templates": {"function_reference_data_template_cdefs": "Data Template CDEF References", "function_reference_data_template_vdefs": "Data Template VDEF References"}, "data-queries": {"function_reference_query_cdefs": "Data Query CDEF References", "function_reference_query_vdefs": "Data Query VDEF References"}, "aggregate-templates": {"function_reference_aggregate_base_cdefs": "Aggregate Base CDEF References", "function_reference_aggregate_override_cdefs": "Aggregate Override CDEF References"}} %}
+                {% for destination, label in functionRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed function routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set dependencyRoutes = {'device-templates': {'template_dependency_device_template_automation_selectors': 'Device Template Automation Selectors', 'template_dependency_device_template_print_formats': 'Device Template Print Formats', 'template_dependency_device_template_source_definitions': 'Device Template Source Definitions'}, 'data-templates': {'template_dependency_data_template_profile_settings': 'Data Template Profile Settings', 'template_dependency_data_template_consolidation_functions': 'Data Template Consolidation Functions', 'template_dependency_data_template_retention': 'Data Template Retention Definitions', 'template_dependency_data_template_output_mappings': 'Data Template Output Mappings', 'template_dependency_data_template_query_suggestions': 'Data Template Query Suggestions'}, 'graph-templates': {'template_dependency_graph_template_query_suggestions': 'Graph Template Query Suggestions', 'template_dependency_graph_template_data_suggestions': 'Graph Template Data Suggestions'}} %}
+                {% for destination, label in dependencyRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed template dependency routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set referenceRoutes = {'user-domains': {'reference_domain_directory_settings': 'Domain Directory Settings', 'reference_domain_accounts': 'Accounts in Authentication Domain'}, 'users': {'reference_user_login_history': 'Account Login History', 'reference_user_owned_reports': 'Reports Owned by Account'}, 'data-templates': {'reference_data_template_output_fields': 'Data Template Output Fields'}, 'graph-templates': {'reference_graph_template_colors': 'Graph Template Colors', 'reference_graph_template_source_definitions': 'Graph Template Source Definitions', 'reference_graph_template_input_bindings': 'Graph Template Input Bindings', 'reference_graph_template_print_formats': 'Graph Template Print Formats'}, 'aggregate-templates': {'reference_aggregate_template_color_items': 'Aggregate Template Color Items'}} %}
+                {% for destination, label in referenceRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed reference routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set operationalRoutes = {'networks': {'operational_network_notifications': 'Discovery Notifications', 'operational_network_last_run': 'Discovery Last Run', 'operational_network_scan_queue': 'Discovery Scan Queue', 'operational_network_processes': 'Discovery Process Records'}, 'collectors': {'operational_collector_timings': 'Collector Timing History', 'operational_collector_networks': 'Collector Discovery Networks', 'operational_collector_discovery_processes': 'Collector Discovery Processes', 'operational_collector_command_summary': 'Collector Command Summary', 'operational_collector_polling_statistics': 'Collector Polling Statistics', 'operational_collector_synchronization': 'Collector Synchronization State'}} %}
+                {% for destination, label in operationalRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed operational routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set usageRoutes = {'device-templates': {'usage_device_template_devices': 'Devices Using Device Template'}, 'data-templates': {'usage_data_template_instances': 'Data Template Instances'}, 'graph-templates': {'usage_graph_template_instances': 'Graph Template Instances'}, 'aggregate-templates': {'usage_aggregate_template_instances': 'Aggregate Template Instances'}, 'data-queries': {'usage_query_devices': 'Devices Using Data Query'}, 'snmp-options': {'usage_snmp_option_networks': 'Networks Using SNMP Option Set'}, 'tree-rules': {'usage_tree_rule_destination': 'Tree Rule Destination'}, 'trees': {'usage_tree_items': 'Stored Tree Items'}, 'collectors': {'usage_collector_devices': 'Collector Devices'}, 'networks': {'usage_network_discoveries': 'Network Discoveries'}} %}
+                {% for destination, label in usageRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed usage routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set configurationRoutes = {'device-templates': 'configuration_device_templates', 'data-queries': 'configuration_data_queries', 'graph-rules': 'configuration_graph_rules', 'tree-rules': 'configuration_tree_rules', 'networks': 'configuration_discovery_settings', 'collectors': 'configuration_collectors', 'trees': 'configuration_graph_trees', 'user-domains': 'configuration_authentication_domains', 'notification-receivers': 'configuration_notification_receivers'} %}
+                {% if configurationRoutes[screen.value] is defined %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed configuration route and the row's numeric primary key. #}
+                    <a href="{{ path(configurationRoutes[screen.value], {id: record.id}) }}">{{ 'Stored configuration'|trans({}, 'management') }}</a>
+                {% endif %}
+                {% if screen.value == 'networks' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed discovery schedule route and the network's numeric primary key. #}
+                    <a href="{{ path('configuration_discovery_schedules', {id: record.id}) }}">{{ 'Discovery Schedule'|trans({}, 'management') }}</a>
+                {% endif %}
+
+                {% set templateDetails = {'data-templates': {'template_view_data_settings': 'Data Template Settings', 'template_view_data_input_fields': 'Data Template Input Fields', 'template_view_data_graph_templates': 'Data Template Graph References', 'template_view_data_query_mappings': 'Data Template Query Mappings'}, 'graph-templates': {'template_view_graph_settings': 'Graph Template Settings', 'template_view_graph_data_sources': 'Graph Template Data Source References', 'template_view_graph_query_mappings': 'Graph Template Query Mappings', 'template_view_graph_aggregate_templates': 'Graph Template Aggregate References'}, 'aggregate-templates': {'template_view_aggregate_settings': 'Aggregate Template Settings', 'template_view_aggregate_graph_settings': 'Aggregate Template Graph Overrides'}} %}
+                {% for destination, label in templateDetails[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed template routes and numeric database primary key. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
                 {% set related = {
                     'users': {'relationships_user_realm_grants': 'User Realm Grants', 'relationships_user_display_preferences': 'User Display Preferences', 'relationships_user_graph_preferences': 'User Graph Preferences', 'relationships_user_time_preferences': 'User Time Preferences', 'relationships_user_login_options': 'User Login Options', 'relationships_user_group_memberships': 'User Group Memberships', 'relationships_user_graphs_permissions': 'User Graph Permission Exceptions', 'relationships_user_devices_permissions': 'User Device Permission Exceptions', 'relationships_user_templates_permissions': 'User Template Permission Exceptions', 'relationships_user_trees_permissions': 'User Tree Permission Exceptions'},
                     'user-groups': {'relationships_group_realm_grants': 'Group Realm Grants', 'relationships_group_display_preferences': 'Group Display Preferences', 'relationships_group_graph_preferences': 'Group Graph Preferences', 'relationships_group_time_preferences': 'Group Time Preferences', 'relationships_group_login_options': 'Group Login Options', 'relationships_group_members': 'Group Members', 'relationships_group_graphs_permissions': 'Group Graph Permission Exceptions', 'relationships_group_devices_permissions': 'Group Device Permission Exceptions', 'relationships_group_templates_permissions': 'Group Template Permission Exceptions', 'relationships_group_trees_permissions': 'Group Tree Permission Exceptions'},

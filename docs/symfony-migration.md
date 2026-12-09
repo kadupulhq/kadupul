@@ -3465,6 +3465,22 @@ views for stored user/group grants, preferences and login options. It extends
 the identity relationship reader without changing preference inheritance,
 plugin settings, authorization evaluation or legacy writes.
 
+Eleven further sets of ten read-only views extend the existing catalogs with
+stored details: [template details](migrations/template-details-batch-10.md),
+[stored configuration](migrations/configuration-details-batch-10.md),
+[usage and topology](migrations/usage-topology-batch-10.md),
+[report and plugin definitions](migrations/report-plugin-details-batch-10.md),
+[discovery and collector status](migrations/operational-status-batch-10.md),
+[account and template references](migrations/account-template-references-batch-10.md),
+[template dependencies](migrations/template-dependencies-batch-10.md),
+[function references](migrations/function-references-batch-10.md),
+[collection references](migrations/collection-references-batch-10.md),
+[graph presentation settings](migrations/graph-presentation-batch-10.md) and
+[polling and queue inspection](migrations/queue-inspection-batch-10.md). Each view
+checks console access and every realm its data needs before parsing filters or
+reading, uses the shared list filters and configured page size, and links back to
+the existing PHP editor, which stays the only write path.
+
 The [RRDtool web-context input boundary](migrations/rrd-web-context-input.md)
 passes viewer state explicitly to the local-process adapter. The procedural
 caller still owns cookie/configuration integration; session release and timezone
