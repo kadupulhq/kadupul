@@ -280,6 +280,14 @@ def route_fixtures(rig, rows, ids):
     if present('inventory/device-templates'):
         template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep','general'); SELECT LAST_INSERT_ID()").strip())
         ids['inventory/device-templates'] = {'id': template}
+    if present('templates/devices/'):
+        # A task-owned device template with one linked, task-owned graph template, so the
+        # edit, link and unlink routes sample a real template and a real linked item.
+        template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep-editor','general'); SELECT LAST_INSERT_ID()").strip())
+        graph = int(rig.sql("INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep-device-template'),'entry-sweep-device-template'); SELECT LAST_INSERT_ID()").strip())
+        rig.sql(f'INSERT INTO host_template_graph (host_template_id,graph_template_id) VALUES ({template},{graph})')
+        # The requirement sampler stops at the hyphen in graph-templates, so the kind is bound here.
+        ids['templates/devices'] = {'id': template, 'kind': 'graph-templates', 'item': graph}
     if present('data-inputs'):
         method = int(rig.sql("INSERT INTO data_input (name,hash,type_id,input_string) VALUES ('entry-sweep',MD5('entry-sweep'),1,'echo <value>'); SELECT LAST_INSERT_ID()").strip())
         field = int(rig.sql(f"INSERT INTO data_input_fields (data_input_id,name,data_name,input_output,sequence) VALUES ({method},'Value','value','in',1); SELECT LAST_INSERT_ID()").strip())

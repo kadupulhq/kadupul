@@ -19,6 +19,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
     'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
+{# Screens whose editor is a Symfony route while their bulk actions are still the PHP form. #}
+{% set editor = {
+    'device-templates': {create: 'device_template_create', edit: 'device_template_edit'}
+}[screen.value] ?? null %}
 <h1>{{ screen.title|trans }}</h1>
 {% if not native %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
@@ -28,7 +32,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <a href="{{ path(native.create) }}">{{ 'Create'|trans }}</a>
     {% else %}
-    {% if screen.creatable %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.editQuery|url_encode }}">{{ 'Create'|trans }}</a>{% endif %}
+    {% if editor %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path(editor.create) }}">{{ 'Create'|trans }}</a>
+    {% elseif screen.creatable %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}
+    <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.editQuery|url_encode }}">{{ 'Create'|trans }}</a>
+    {% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script; query values are URL encoded then attribute escaped. #}
     <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>
     {% endif %}
@@ -89,7 +99,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
             {% set value = record[column] %}
             <td>{% if column == 'name' and screen.editable %}
                 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Script/action are enum constants or a fixed route, ID is read from its numeric primary key, and the query is URL encoded. #}
-                <a class="linkEditMain" href="{{ (native.edit ?? null) ? path(native.edit, {id: record.id}) : installation_path(screen.legacyScript) ~ '?' ~ screen.editQuery(record.id)|url_encode }}">{{ value is same as('') or value is null ? 'Unnamed'|trans : value }}</a>
+                <a class="linkEditMain" href="{{ (native.edit ?? editor.edit ?? null) ? path(native.edit ?? editor.edit, {id: record.id}) : installation_path(screen.legacyScript) ~ '?' ~ screen.editQuery(record.id)|url_encode }}">{{ value is same as('') or value is null ? 'Unnamed'|trans : value }}</a>
             {% if screen.value == 'graph-templates' %}
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed child route and numeric template identity. #}
                     <a href="{{ path('management_graph_template_items', {id: record.id}) }}">{{ 'Graph Items'|trans({}, 'management') }}</a>

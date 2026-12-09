@@ -186,10 +186,6 @@ function itemActionCases()
         array('graph_templates_items.php', 'item_moveup', array()),
         array('graph_templates_items.php', 'item_movedown', array()),
         array('graph_templates_items.php', 'item_remove', array()),
-        array('host_templates.php', 'item_add_gt', array()),
-        array('host_templates.php', 'item_remove_gt', array()),
-        array('host_templates.php', 'item_add_dq', array()),
-        array('host_templates.php', 'item_remove_dq', array()),
         array('tree.php', 'tree_up', array()),
         array('tree.php', 'tree_down', array()),
         array('tree.php', 'sortasc', array()),
@@ -239,9 +235,25 @@ test('item editors and lists still open by GET', function ($controller, $action)
     array('data_queries.php', 'item_edit'),
     array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
     array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
-    array('host_templates.php', 'edit'), array('tree.php', 'edit'),
+    array('tree.php', 'edit'),
     array('utilities.php', 'view_user_log'),
 ));
+
+// The device template editor is a Symfony page (DeviceTemplateEditorRoutesTest); the old page forwards
+// its URLs and never applies a posted form. The page's own token check still runs first.
+test('old device template forms expire without writing and their URLs forward to Symfony', function () {
+    foreach (array('item_add_gt', 'item_remove_gt', 'item_add_dq', 'item_remove_dq') as $action) {
+        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', $action))
+            ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409', $action);
+        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'missing', $action))->toBe('STATUS:403', $action);
+    }
+    expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', 'save', array('save_component_template' => '1')))
+        ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409');
+    foreach (array('edit', 'item_remove_gt_confirm', 'item_remove_dq_confirm') as $action) {
+        expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', $action))->toBe('STATUS:302', $action);
+    }
+    expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', 'edit', array('id' => '0')))->toBe('STATUS:302');
+});
 
 test('no page links an item action by GET', function () {
     $root = dirname(__DIR__, 4);

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:44-0800\n"
 "PO-Revision-Date: 2024-04-20 19:06-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,7 +113,10 @@ msgstr "정렬"
 msgid "All Items"
 msgstr "모든 항목"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
+#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "일부"
 
@@ -142,7 +145,12 @@ msgstr "취소"
 msgid "Clear"
 msgstr "지우기"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "필터 지우기"
 
@@ -266,7 +274,9 @@ msgstr "그래프"
 msgid "Hide Item Details"
 msgstr "상품 세부 정보 숨기기"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -319,7 +329,14 @@ msgstr "누적 된 그래프 없음"
 msgid "No Graphs Found"
 msgstr "그래프가 없습니다"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php
+#: graph_templates_items.php graphs.php graphs_items.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "없음"
 
@@ -387,7 +404,12 @@ msgstr "반환"
 msgid "Search"
 msgstr "검색"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "필터 설정 / 새로 고침"
 
@@ -404,7 +426,10 @@ msgstr "항목 세부 정보 표시"
 msgid "Size"
 msgstr "크기"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "템플릿"
 
@@ -449,7 +474,11 @@ msgstr "그래프 디버그 모드 끄기"
 msgid "Turn On Graph Debug Mode"
 msgstr "그래프 디버그 모드 켜기"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php host_templates.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "예"
 
@@ -996,7 +1025,11 @@ msgstr "보이지 않기"
 msgid "Edit Rule Settings"
 msgstr "규칙 설정 편집"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "활성화"
 
@@ -1032,83 +1065,6 @@ msgstr "규칙을 찾을 수 없습니다."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "이 그래프 규칙 양식이 만료되었습니다. 규칙을 다시 열고 현재 양식을 사용하세요."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d 분"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d 분"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d 초"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "매일"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "비활성화"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "비활성화"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "활성화"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "게으른"
-
-#: tree.php
-msgid "Manual"
-msgstr "수동"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "매월"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "네트워크"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "안함"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "새로고침"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "실행 중"
-
-#: pollers.php
-msgid "Threads"
-msgstr "참여글"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "매주"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1306,62 +1262,6 @@ msgstr "이 색상을 사용하는 그래프의 수입니다."
 msgid "Unnamed Color"
 msgstr "이름없는 색"
 
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "활성화"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "모두"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "데이터 원본"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "데이터 원본"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "기존"
-
-#: utilities.php
-msgid "Failed"
-msgstr "실패"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "적용 할 수 없ㅇ"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "찾을 수 없습니다"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "통과됨"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "프로필"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "사용자"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "값"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "경고"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "쓰기 가능"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(사용되지 않음)"
@@ -1521,7 +1421,7 @@ msgstr "화이트리스트 확인이 성공했습니다."
 msgid "Action"
 msgstr "실행"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: data_queries.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "추가"
 
@@ -1537,7 +1437,7 @@ msgstr "그래프 제목 제안 이름 추가"
 msgid "Associated Data Templates"
 msgstr "연결된 데이터 템플릿"
 
-#: data_queries.php host_templates.php include/global_arrays.php
+#: data_queries.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "연결된 그래프 템플릿"
 
@@ -1592,6 +1492,12 @@ msgstr "사용 중인 데이터 쿼리는 삭제할 수 없습니다. 사용 중
 #: data_queries.php utilities.php
 msgid "Data Query Name"
 msgstr "데이터 쿼리 이름"
+
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "데이터 원본"
 
 #: data_queries.php
 #, php-format
@@ -1744,6 +1650,18 @@ msgstr "이 데이터 쿼리 양식이 만료되었습니다. 데이터 쿼리�
 msgid "XML Path"
 msgstr "XML 경로"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d 분"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d 초"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(데이터 템플릿에서)"
@@ -1757,9 +1675,19 @@ msgstr "(장치에서 : %s)"
 msgid "1 Minute"
 msgstr "1분"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "활성화"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "집합"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "모두"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1832,6 +1760,11 @@ msgstr "데이터 소스 항목 필드"
 msgid "Data Source Name"
 msgstr "데이터 원본 이름"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "데이터 원본"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -1875,6 +1808,11 @@ msgstr[0] "이 데이터 소스를 참조하는 모든 <strong>그래프</strong
 msgid "Device"
 msgstr "장치"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "비활성화"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1883,6 +1821,13 @@ msgstr[0] "데이터 원본 사용 안 함"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "데이터 원본 사용 안 함."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "비활성화"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1896,6 +1841,12 @@ msgstr "장치 편집."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "그래프 편집: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "활성화"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1958,6 +1909,10 @@ msgstr "고아"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "폴러 간격"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "프로필"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3011,37 +2966,9 @@ msgstr "문서 페이지 '%s'에 로컬로 연결할 수 없습니다."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "경고: Kadupul 페이지:%s(사용자:%s)에서 치명적 오류 %d이(가) 발생했습니다!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "데이터 쿼리 추가"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "장치 템플릿에 데이터 쿼리 추가"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "그래프 템플릿 추가"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "장치 템플릿에 그래프 템플릿 추가"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "관련 데이터 쿼리"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "클래식"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "'계속'을 클릭하여 다음 데이터를 삭제하면 장치 템플릿에서 쿼리가 분리됩니다."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "다음 그래프 템플리트를 삭제하려면 '계속'을 클릭하고 장치 템플리트에서 연결 해제됩니다."
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -3056,21 +2983,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "다음 장치 템플릿을 복제하려면 '계속'을 클릭하십시오. 새 장치 템플릿의 제목을 변경하십시오 (선택 사항)."
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "데이터 쿼리 이름 : %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "기본 제출 버튼"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "장치 템플릿 삭제"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "장치 템플릿에서 항목 삭제"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3085,15 +2999,6 @@ msgid "Device Templates"
 msgstr "장치 템플릿"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "장치 템플릿 [편집 : %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "기기 템플릿 [신규]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "사용중인 장치 템플릿은 삭제할 수 없습니다. 사용중은 장치에 의해 참조되는 것으로 정의됩니다."
 
@@ -3106,29 +3011,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "중복 된 장치 템플릿"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "그래프 템플릿 이름 : %s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "장치 있음"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "장치 템플릿을 찾을 수 없음"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "관련 데이터 쿼리가 없습니다."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "연관된 그래프 템플릿이 없습니다."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "데이터 입력 필드 제거"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3153,6 +3041,10 @@ msgstr "이 장치 템플릿의 이름입니다."
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "이 장치 템플릿을 사용하는 장치 수입니다."
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -3730,6 +3622,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - 개발자 DEBUG 레벨"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "매일"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4475,6 +4371,10 @@ msgid "Month(s), Day of Week"
 msgstr "월, 요일"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "매월"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "여러 LDAP / AD 도메인"
 
@@ -4501,6 +4401,15 @@ msgstr "네트워크 라우터"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "네트워크 스위치"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "네트워크"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "안함"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5267,6 +5176,10 @@ msgstr "수요일"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "주"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "매주"
 
 #: include/global_arrays.php
 msgid "West"
@@ -6814,6 +6727,10 @@ msgstr "기울기 모드를 사용하면 그래프의 모양이 균일 해지고
 msgid "VDEF Function"
 msgstr "VDEF 기능"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "값"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "세로 레이블 (--vertical-label)"
@@ -6913,6 +6830,11 @@ msgstr "%d 열"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d 높음 / 낮음 샘플"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d 분"
 
 #: include/global_settings.php
 #, php-format
@@ -9862,6 +9784,10 @@ msgstr "일치하는 장치 없음"
 msgid "No Tree Creation Criteria"
 msgstr "트리 생성 기준 없음"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "찾을 수 없습니다"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "작동 중이 아님"
@@ -10218,6 +10144,11 @@ msgstr "로그 제거"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "일치"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "새로고침"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10929,6 +10860,10 @@ msgstr "집계 된 장치"
 msgid "Damaged Graph"
 msgstr "손상된 그래프"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "적용 할 수 없ㅇ"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11360,6 +11295,10 @@ msgstr "타임스탬프"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "시스템 색상 사용"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "사용자"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -12863,6 +12802,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP가 서버에 구성된 설치 프로그램 허용 목록에 없거나 예상된 결과를 반환하지 않았습니다"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "통과됨"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "경로에 쓸 수 없습니다"
 
@@ -13275,8 +13218,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "경고 : 운영 체제의 장치 템플릿을 찾을 수 없습니다. Kadupul 서버를 모니터하려면 디바이스 템플리트 또는 Kadupul 패키지를 가져와야합니다."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "경고"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "웹"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "쓰기 가능"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15142,6 +15093,10 @@ msgstr[0] "데이터 수집기 사용"
 msgid "Full Sync"
 msgstr "전체 동기화"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "게으른"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "원격 데이터베이스가 SSL을 사용하여 연결하는 경우, 아래의 확인란을 선택하십시오."
@@ -15229,6 +15184,10 @@ msgstr "원격 데이터베이스 SSL 키"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "원격 데이터베이스 사용자"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "실행 중"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15374,6 +15333,10 @@ msgstr "원격 데이터베이스에 연결할 때 사용할 사용자 이름입
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "원격 데이터베이스에 연결하는 데 사용할 사용자 암호."
+
+#: pollers.php
+msgid "Threads"
+msgstr "참여글"
 
 #: pollers.php
 msgid "TimeZone"
@@ -15908,6 +15871,10 @@ msgid "Error in Template"
 msgstr "템플릿 오류"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "기존"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "임시 폴더에 액세스하지 못했습니다. 가져오기 기능을 사용할 수 없습니다"
 
@@ -16047,6 +16014,10 @@ msgstr "상속"
 #: tree.php
 msgid "Last Edited"
 msgstr "마지막으로 수정 된 항목"
+
+#: tree.php
+msgid "Manual"
+msgstr "수동"
 
 #: tree.php
 msgid "Natural"
@@ -17156,6 +17127,10 @@ msgstr "오류 : 로그를 지울 수없고 쓰기 권한도 없습니다."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "예상 최대 레코드 수 :"
+
+#: utilities.php
+msgid "Failed"
+msgstr "실패"
 
 #: utilities.php
 msgid "Field Value"

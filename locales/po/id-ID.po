@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Indonesian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 20:44-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Indonesian\n"
@@ -112,7 +112,10 @@ msgstr "Ratakan"
 msgid "All Items"
 msgstr "Semua Item"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
+#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Apa pun"
 
@@ -141,7 +144,12 @@ msgstr "Batal"
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Bersihkan Filter"
 
@@ -265,7 +273,9 @@ msgstr "Grafik"
 msgid "Hide Item Details"
 msgstr "Sembunyikan Detail Item"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -318,7 +328,14 @@ msgstr "Tidak Ada Grafik Agregat Ditemukan"
 msgid "No Graphs Found"
 msgstr "Tidak Ada Grafik Ditemukan"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_queries.php data_sources.php data_templates.php
+#: graph_templates_items.php graphs.php graphs_items.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php package_import.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "Tidak Ada"
 
@@ -386,7 +403,12 @@ msgstr "Kembali"
 msgid "Search"
 msgstr "Cari"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Atur/Segarkan Filter"
 
@@ -403,7 +425,10 @@ msgstr "Tampilkan Detail Item"
 msgid "Size"
 msgstr "Ukuran"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Templat"
 
@@ -448,7 +473,11 @@ msgstr "Matikan Mode Debug Grafik"
 msgid "Turn On Graph Debug Mode"
 msgstr "Nyalakan Mode Debug Grafik"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php host_templates.php
+#: include/global_settings.php lib/api_automation.php lib/installer.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ya"
 
@@ -995,7 +1024,11 @@ msgstr "Jangan Tampilkan"
 msgid "Edit Rule Settings"
 msgstr "Edit Pengaturan Aturan"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "Diaktifkan"
 
@@ -1031,83 +1064,6 @@ msgstr "Aturan tidak ditemukan."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Formulir Aturan Grafik ini telah kedaluwarsa. Buka kembali aturan dan gunakan formulirnya yang terbaru."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d Menit"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Menit"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d Detik"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Harian"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Nonaktifkan"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Dinonaktifkan"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Aktifkan"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Menganggur"
-
-#: tree.php
-msgid "Manual"
-msgstr "Manual"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "Bulanan"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Jaringan"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Tidak Pernah"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "Segarkan"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Berjalan"
-
-#: pollers.php
-msgid "Threads"
-msgstr "Thread"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "Mingguan"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1305,62 +1261,6 @@ msgstr "Jumlah Grafik yang menggunakan Warna ini."
 msgid "Unnamed Color"
 msgstr "Warna Tanpa Nama"
 
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Aktif"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Semua"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Sumber Data"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Sumber Data"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Ada"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Gagal"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "Tidak Berlaku"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Tidak Ditemukan"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "Lulus"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Profil"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "Pengguna"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Nilai"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "Peringatan"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Dapat Ditulis"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Tidak Digunakan)"
@@ -1520,7 +1420,7 @@ msgstr "Verifikasi Daftar Putih Berhasil."
 msgid "Action"
 msgstr "Tindakan"
 
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
+#: data_queries.php lib/html.php lib/html_filter.php
 msgid "Add"
 msgstr "Tambah"
 
@@ -1536,7 +1436,7 @@ msgstr "Tambahkan Nama yang Disarankan untuk Judul Grafik"
 msgid "Associated Data Templates"
 msgstr "Templat Data Terkait"
 
-#: data_queries.php host_templates.php include/global_arrays.php
+#: data_queries.php include/global_arrays.php
 msgid "Associated Graph Templates"
 msgstr "Templat Grafik Terkait"
 
@@ -1591,6 +1491,12 @@ msgstr "Kueri Data yang sedang digunakan tidak dapat Dihapus. Sedang digunakan b
 #: data_queries.php utilities.php
 msgid "Data Query Name"
 msgstr "Nama Kueri Data"
+
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Sumber Data"
 
 #: data_queries.php
 #, php-format
@@ -1743,6 +1649,18 @@ msgstr "Formulir Kueri Data ini telah kedaluwarsa. Buka kembali kueri data dan g
 msgid "XML Path"
 msgstr "Jalur XML"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d Menit"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d Detik"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(Dari Templat Data)"
@@ -1756,9 +1674,19 @@ msgstr "(Dari Perangkat: %s)"
 msgid "1 Minute"
 msgstr "1 Menit"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Aktif"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Agregat"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Semua"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1831,6 +1759,11 @@ msgstr "Bidang Item Sumber Data"
 msgid "Data Source Name"
 msgstr "Nama Sumber Data"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Sumber Data"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -1874,6 +1807,11 @@ msgstr[0] "Hapus semua <strong>Grafik</strong> yang merujuk ke Sumber Data ini."
 msgid "Device"
 msgstr "Perangkat"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Nonaktifkan"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1882,6 +1820,13 @@ msgstr[0] "Nonaktifkan Sumber Data"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Nonaktifkan Sumber Data."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Dinonaktifkan"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1895,6 +1840,12 @@ msgstr "Edit Perangkat."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Edit Grafik: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Aktifkan"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1957,6 +1908,10 @@ msgstr "Yatim Piatu"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Interval Poller"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Profil"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3010,37 +2965,9 @@ msgstr "Halaman dokumen '%s' tidak dapat dijangkau secara lokal."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "PERINGATAN: Halaman Kadupul:%s untuk Pengguna:%s Menghasilkan Kesalahan Fatal %d!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "Tambah Kueri Data"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "Tambahkan Kueri Data ke Templat Perangkat"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "Tambahkan Templat Grafik"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "Tambahkan Templat Grafik ke Templat Perangkat"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "Kueri Data Terkait"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "Kelas"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "Klik 'Continue' untuk menghapus Kueri Data berikut yang akan dilepaskan kaitannya dari Templat Perangkat."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "Klik 'Continue' untuk menghapus Templat Grafik berikut yang akan dilepaskan kaitannya dari Templat Perangkat."
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -3055,21 +2982,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "Klik 'Continue' untuk menduplikasi Templat Perangkat berikut. Secara opsional ubah judul untuk Templat Perangkat baru."
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "Nama Kueri Data: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "Tombol Kirim Default"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "Hapus Templat Perangkat"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "Hapus Item dari Templat Perangkat"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3084,15 +2998,6 @@ msgid "Device Templates"
 msgstr "Templat Perangkat"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "Templat Perangkat [edit: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "Templat Perangkat [baru]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "Templat Perangkat yang sedang digunakan tidak dapat Dihapus. Sedang digunakan berarti dirujuk oleh Perangkat."
 
@@ -3105,29 +3010,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "Duplikasi Templat Perangkat"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "Nama Templat Grafik: %s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "Memiliki Perangkat"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "Tidak Ada Templat Perangkat Ditemukan"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "Tidak ada kueri data terkait."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "Tidak ada templat grafik terkait."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "Hapus Kolom Input Data"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3152,6 +3040,10 @@ msgstr "Nama Templat Perangkat ini."
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "Jumlah Perangkat yang menggunakan Templat Perangkat ini."
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -3729,6 +3621,10 @@ msgstr "DES"
 #: include/global_arrays.php
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - Tingkat DEBUG Pengembang"
+
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Harian"
 
 #: include/global_arrays.php
 msgid "Dark"
@@ -4474,6 +4370,10 @@ msgid "Month(s), Day of Week"
 msgstr "Bulan, Hari dalam Minggu"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Bulanan"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Beberapa Domain LDAP/AD"
 
@@ -4500,6 +4400,15 @@ msgstr "Router Jaringan"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Switch Jaringan"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Jaringan"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Tidak Pernah"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5266,6 +5175,10 @@ msgstr "Rabu"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "Minggu"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "Mingguan"
 
 #: include/global_arrays.php
 msgid "West"
@@ -6813,6 +6726,10 @@ msgstr "Menggunakan Mode Kemiringan menghaluskan bentuk grafik dengan mengorbank
 msgid "VDEF Function"
 msgstr "Fungsi VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Nilai"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Label Vertikal (--vertical-label)"
@@ -6912,6 +6829,11 @@ msgstr "%d Kolom"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d Sampel Tinggi/Rendah"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d Menit"
 
 #: include/global_settings.php
 #, php-format
@@ -9861,6 +9783,10 @@ msgstr "Tidak Ada Perangkat yang Cocok"
 msgid "No Tree Creation Criteria"
 msgstr "Tidak Ada Kriteria Pembuatan Pohon"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Tidak Ditemukan"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Tidak Aktif"
@@ -10217,6 +10143,11 @@ msgstr "Bersihkan Log"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Cache Ulang"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Segarkan"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10928,6 +10859,10 @@ msgstr "Perangkat Teragregasi"
 msgid "Damaged Graph"
 msgstr "Grafik Rusak"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Tidak Berlaku"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11359,6 +11294,10 @@ msgstr "Stempel Waktu"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Gunakan Warna Sistem"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Pengguna"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -12862,6 +12801,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP tidak ada dalam daftar izin penginstal yang dikonfigurasi server atau tidak mengembalikan hasil yang diharapkan"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Lulus"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Jalur tidak dapat ditulis"
 
@@ -13274,8 +13217,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "PERINGATAN: Templat Perangkat untuk Sistem Operasi Anda Tidak Ditemukan.  Anda perlu mengimpor Templat Perangkat atau Paket Kadupul untuk memantau server Kadupul Anda."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Peringatan"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Dapat Ditulis"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15141,6 +15092,10 @@ msgstr[0] "Aktifkan Pengumpul Data"
 msgid "Full Sync"
 msgstr "Sinkronisasi Penuh"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Menganggur"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Jika basis data jarak jauh menggunakan SSL untuk terhubung, centang kotak di bawah."
@@ -15228,6 +15183,10 @@ msgstr "Kunci SSL Basis Data Jarak Jauh"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "Pengguna Basis Data Jarak Jauh"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Berjalan"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15373,6 +15332,10 @@ msgstr "Nama pengguna yang digunakan untuk terhubung ke basis data jarak jauh."
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "Kata sandi pengguna yang digunakan untuk terhubung ke basis data jarak jauh."
+
+#: pollers.php
+msgid "Threads"
+msgstr "Thread"
 
 #: pollers.php
 msgid "TimeZone"
@@ -15907,6 +15870,10 @@ msgid "Error in Template"
 msgstr "Kesalahan dalam Templat"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "Ada"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "Gagal mengakses folder sementara, fungsionalitas impor dinonaktifkan"
 
@@ -16046,6 +16013,10 @@ msgstr "Warisi"
 #: tree.php
 msgid "Last Edited"
 msgstr "Terakhir Diedit"
+
+#: tree.php
+msgid "Manual"
+msgstr "Manual"
 
 #: tree.php
 msgid "Natural"
@@ -17155,6 +17126,10 @@ msgstr "Kesalahan: Tidak dapat membersihkan log, tidak ada izin tulis."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Perkiraan Rekaman Maksimum:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Gagal"
 
 #: utilities.php
 msgid "Field Value"

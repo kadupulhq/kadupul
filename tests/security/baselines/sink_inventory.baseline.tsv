@@ -716,13 +716,9 @@ header_redirect	./graphs_new.php:190	        header('Location: graphs_new.php?ho
 header_redirect	./graphs_new.php:197	            header('Location: graphs_new.php?host_id=' . graphs_new_default_host_id() . '&header=false');
 header_redirect	./graphs_new.php:203	        header('Location: graphs_new.php?host_id=' . $host_id . '&header=false');
 header_redirect	./graphs_new.php:33	        header('Location: graphs_new.php?host_id=' . get_request_var('host_id') . '&header=false');
-header_redirect	./host_templates.php:112	        header('Location: host_templates.php?header=false&action=edit&id=' . (empty($host_template_id) ? get_nfilter_request_var('id') : $host_template_id));
-header_redirect	./host_templates.php:185	        header('Location: host_templates.php?header=false');
-header_redirect	./host_templates.php:251	        header('Location: host_templates.php?header=false');
-header_redirect	./host_templates.php:42	        header('Location: host_templates.php?header=false&action=edit&id=' . get_filter_request_var('host_template_id'));
-header_redirect	./host_templates.php:51	        header('Location: host_templates.php?header=false&action=edit&id=' . get_filter_request_var('host_template_id'));
-header_redirect	./host_templates.php:56	        header('Location: host_templates.php?header=false&action=edit&id=' . get_filter_request_var('host_template_id'));
-header_redirect	./host_templates.php:65	        header('Location: host_templates.php?header=false&action=edit&id=' . get_filter_request_var('host_template_id'));
+header_redirect	./host_templates.php:102	    header('Location: ' . device_template_symfony_target($kind, $template_id, $item_id), true, 302);
+header_redirect	./host_templates.php:153	        header('Location: host_templates.php?header=false');
+header_redirect	./host_templates.php:219	        header('Location: host_templates.php?header=false');
 header_redirect	./images/index.php:7	header("Location:../index.php");
 header_redirect	./include/auth.php:34	    header('Location: ' . $config['url_path'] . 'install/');
 header_redirect	./include/auth.php:65	            header('Location: ' . $config['url_path'] . 'auth_changepassword.php?ref=' . rawurlencode(validate_redirect_url($_SERVER['HTTP_REFERER'] ?? '', 'index.php')));
