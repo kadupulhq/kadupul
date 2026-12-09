@@ -325,45 +325,16 @@ function dsdebug_poller_bottom()
 }
 
 /**
- * Return whether the current user may inspect or modify a data source.
+ * Apply a check's recorded rrdtool tune recommendations to its RRDfile.
  *
- * Data source visibility follows the visibility of its assigned device.
+ * The caller authorizes the data source: the Troubleshooter's Symfony route
+ * checks the account's device permission before it starts the repair worker.
  *
  * @param int $id Local data source ID
- * @return bool
+ * @return bool true when every recommended command succeeded
  */
-function dsdebug_is_data_source_allowed($id)
+function dsdebug_apply_repair($id)
 {
-    $host_id = db_fetch_cell_prepared(
-        'SELECT host_id
-		FROM data_local
-		WHERE id = ?',
-        array((int) $id)
-    );
-
-    return $host_id !== false && $host_id !== null && (int) $host_id > 0 && is_device_allowed((int) $host_id);
-}
-
-/** @param list<mixed> $selection @return list<mixed>|null */
-function dsdebug_authorize_data_source_selection(array $selection): ?array
-{
-    try {
-        return get_allowed_management_selection('debug', $selection);
-    } catch (RuntimeException $error) {
-        cacti_log('ERROR: Data Source debug selection denied because current permissions could not be confirmed.', false, 'DSDEBUG');
-        raise_message('debug_access_denied', __('The requested Data Source is not available.'), MESSAGE_LEVEL_ERROR);
-
-        return null;
-    }
-}
-
-function dsdebug_run_repair($id)
-{
-    if (!dsdebug_is_data_source_allowed($id)) {
-        cacti_log("ERROR: RRDfile Repair denied for Data Source [$id] because the current user cannot access its device.", false, 'DSDEBUG');
-        return false;
-    }
-
     $check = db_fetch_row_prepared(
         'SELECT *
 		FROM data_debug

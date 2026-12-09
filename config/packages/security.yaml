@@ -30,5 +30,7 @@ security:
             stateless: true
             custom_authenticators:
                 - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
+            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
+            access_denied_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAccessDenied
     access_control:
         - { path: ^/v1(?:/|$), roles: IS_AUTHENTICATED_FULLY }
