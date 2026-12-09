@@ -180,7 +180,13 @@ final readonly class LegacyLinkStore implements LinkStore
                 throw new \RuntimeException('Link transaction unavailable.');
             }
             $started = true;
-            if ($action === 'save') {
+            // Link writers queue on the link rows before any account lock, so a
+            // delete that advances other holders' generations cannot meet another
+            // link write holding those accounts' locks in the opposite order.
+            if ($db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'mysql') {
+                $db->prepare('SELECT id FROM external_links FOR UPDATE')->execute();
+            }
+            if ($action === 'save' || $action === 'delete') {
                 // Acquire the actor's exclusive lock before authorization's
                 // shared reads, avoiding a shared-to-exclusive lock upgrade.
                 $this->realmGrants->lockActorForGrant($actorId);

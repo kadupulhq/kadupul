@@ -254,7 +254,6 @@ foreach ($parms as $parameter) {
             }
             break;
 
-        case '--version':
         case '-V':
         case '-v':
             display_version();
@@ -265,10 +264,6 @@ foreach ($parms as $parameter) {
         case '-h':
             display_help();
             exit(0);
-
-        case '--quiet':
-            $quietMode = true;
-            break;
 
         default:
             print "ERROR: Invalid Argument: ($arg)\n\n";

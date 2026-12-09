@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'graph-presentation', prefix: 'presentation'} %}
+{% block note %}<p>{{ 'Stored graph settings and flags only. Defaults, inheritance and RRDtool output are not calculated.'|trans }}</p>{% endblock %}
+{% block cell %}{% if column == 'name' %}{{ (screen.fields[value] ?? value)|trans }} <code>{{ value }}</code>
+{% elseif value is null %}{{ 'Not set'|trans }}
+{% elseif value is same as('') %}{{ 'Empty'|trans }}
+{% else %}{{ value }}{% endif %}{% endblock %}

@@ -129,9 +129,9 @@ anywhere but the dedicated baseline, if an ignore without an identifier
 matches a message the rule emits, or if any path is excluded from `src/`. A change that fixes a violation removes
 its baseline entry in the same commit.
 
-At adoption the baselines hold 230 string-built SQL findings in 104 files,
-13 escape bypasses in 4 files, and 218 routes with imperative checks. Three
-routes are public: the health probe, the console login compatibility POST
+At adoption the baselines hold 295 string-built SQL findings in 123 files,
+13 escape bypasses in 4 files, and 363 routes with imperative checks. Four
+routes declare their authorization and three are public: the health probe, the console login compatibility POST
 and the logout message.
 
 ## Consequences
@@ -140,11 +140,16 @@ New SQL, templates and routes start in the safe form, and the size of each
 legacy backlog is visible in a single file. Reviews can then focus on
 whether a fix is correct.
 
-None of the 230 SQL findings is a confirmed injection. They are fragments
+None of the 230 SQL findings surveyed when this decision was drafted is a
+confirmed injection. They are fragments
 passed through parameters, placeholder lists, wrapper methods, column maps
 built by a private method, and PDO calls chosen through callable arrays. Rewriting
 them as constants or bound values is migration work and is not part of this
 decision.
+
+The 67 findings that arrived with migrations merged before adoption were
+not surveyed one by one; the baseline lists them so that they are reviewed
+as they are migrated.
 
 Until the native-session firewall covers the migrated routes, a route cannot
 use `#[IsGranted]` with a session. Until then a new route may be added to the
