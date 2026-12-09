@@ -7,6 +7,7 @@
 
 namespace Kadupul\Tests;
 
+use Doctrine\DBAL\DriverManager;
 use Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyResourceAccess;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use PHPUnit\Framework\TestCase;
@@ -42,5 +43,30 @@ final class ResourceAccessTest extends TestCase
         $pdo->exec("UPDATE user_auth_group SET enabled='on'; DELETE FROM user_auth_group_realm WHERE realm_id = 21");
         self::assertFalse($access->canManageTree(42, 99), 'Group-only realm 1 must not grant administrator access');
         self::assertFalse($access->canManageReport(42, 99), 'Group-only realm 1 must not grant administrator access');
+    }
+
+    public function testGraphVisibilityIsEvaluatedOnTheProjectionsConnection(): void
+    {
+        $graphs = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        foreach (['CREATE TABLE user_auth (id INT, policy_graphs INT, policy_hosts INT, policy_graph_templates INT)',
+            'CREATE TABLE user_auth_group (id INT, enabled TEXT, policy_graphs INT, policy_hosts INT, policy_graph_templates INT)',
+            'CREATE TABLE user_auth_group_members (group_id INT, user_id INT)', 'CREATE TABLE user_auth_perms (user_id INT, item_id INT, type INT)',
+            'CREATE TABLE settings (name TEXT, value TEXT)', 'CREATE TABLE host (id INT)', 'CREATE TABLE graph_local (id INT, host_id INT)',
+            'CREATE TABLE graph_templates_graph (local_graph_id INT)', 'INSERT INTO user_auth VALUES (42, 1, 1, 1)',
+            'INSERT INTO graph_local VALUES (5, 0)', 'INSERT INTO graph_templates_graph VALUES (5)'] as $statement) {
+            $graphs->executeStatement($statement);
+        }
+        // The legacy connection holds none of these tables: a query sent there would fail closed.
+        $legacy = $this->createMock(DatabaseConnection::class);
+        $legacy->expects(self::never())->method('get');
+        $access = new LegacyResourceAccess($legacy, $graphs);
+        self::assertTrue($access->canViewGraph(42, 5));
+        self::assertFalse($access->canViewGraph(42, 6), 'A graph that does not exist is not visible');
+        self::assertFalse($access->canViewGraph(404, 5), 'An unknown account fails closed');
+        self::assertFalse($access->canViewGraph(0, 5));
+        self::assertFalse($access->canViewGraph(42, 0));
+        self::assertFalse((new LegacyResourceAccess($legacy))->canViewGraph(42, 5), 'Without a connection nothing is visible');
+        $graphs->executeStatement('DROP TABLE user_auth_perms');
+        self::assertFalse($access->canViewGraph(42, 5), 'An unreadable policy fails closed');
     }
 }

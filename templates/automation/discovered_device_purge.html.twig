@@ -1,0 +1,23 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Confirms Purge on the Discovered Device list. automation_devices.php deleted
+the results of the filtered Network, or all of them, without asking.
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'automation' %}
+{% block title %}{{ 'Purge Discovered Devices'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Purge Discovered Devices'|trans }}</h1>
+    <p>{{ 'Click Continue to delete the discovery results of the chosen Network. Devices already added are not changed.'|trans }}</p>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.network) }}
+        <button type="submit">{{ 'Continue'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route. #}
+        <a href="{{ path('admin_discovered_devices') }}">{{ 'Cancel'|trans }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

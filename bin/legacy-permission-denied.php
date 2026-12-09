@@ -15,7 +15,6 @@ if (PHP_SAPI !== 'cli') {
 // The page has no realm (permission_denied.php is -1 in
 // $user_auth_realm_filenames), so include/auth.php admits any eligible account
 // and nothing more is checked.
-define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'permission_denied.php',
     'path' => 'page_path',

@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'collection-details', prefix: 'collection', yes_no: ['resolved', 'device_found', 'query_found', 'branch_found', 'mapping_found', 'graph_found']} %}
+{% block note %}<p>{{ 'Stored collection and rule references only. Reindex arguments are excluded and automation matches are not evaluated.'|trans }}</p>{% endblock %}

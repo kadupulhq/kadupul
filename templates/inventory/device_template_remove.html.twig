@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'device_template' %}
+{% block title %}{{ 'Delete Item from Device Template'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Delete Item from Device Template'|trans }}</h1>
+    <p>{{ (kind == 'graph-templates' ? 'The following Graph Template will be disassociated from the Device Template.' : 'The following Data Query will be disassociated from the Device Template.')|trans }}</p>
+    <p>{{ (kind == 'graph-templates' ? 'Graph Template Name: %name%' : 'Data Query Name: %name%')|trans({'%name%': name}) }}</p>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <button type="submit">{{ 'Continue'|trans }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with the numeric template identity. #}
+        <a href="{{ path('device_template_edit', {id: template.id}) }}">{{ 'Cancel'|trans }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

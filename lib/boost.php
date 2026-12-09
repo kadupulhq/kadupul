@@ -188,8 +188,12 @@ function boost_error_handler($errno, $errmsg, $filename, $linenum, $vars = [])
             "' LINE NO:'" . $linenum . "'";
 
         /* let's ignore some lesser issues */
-        if (substr_count($errmsg, 'date_default_timezone')) return;
-        if (substr_count($errmsg, 'Only variables')) return;
+        if (substr_count($errmsg, 'date_default_timezone')) {
+            return;
+        }
+        if (substr_count($errmsg, 'Only variables')) {
+            return;
+        }
 
         /* log the error to the Kadupul log */
         cacti_log('PROGERR: ' . $err, false, 'BOOST');

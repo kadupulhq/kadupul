@@ -54,9 +54,9 @@ final readonly class InstallerAutomationRepair
             $exists = $this->native->call(
                 'db_fetch_row_prepared',
                 'SELECT *
-			FROM automation_graph_rules
-			WHERE id = ?
-			AND name = ?',
+            FROM automation_graph_rules
+            WHERE id = ?
+            AND name = ?',
                 array(
                     $item['automation_id'],
                     $item['name']
@@ -70,8 +70,8 @@ final readonly class InstallerAutomationRepair
                 $exists_snmp_query_id = $this->native->call(
                     'db_fetch_cell_prepared',
                     'SELECT id
-				FROM snmp_query
-				WHERE hash = ?',
+                FROM snmp_query
+                WHERE hash = ?',
                     array($item['snmp_query_hash'])
                 );
                 if ((bool) $this->native->call('db_error')) {
@@ -81,8 +81,8 @@ final readonly class InstallerAutomationRepair
                 $exists_snmp_query_graph_id = $this->native->call(
                     'db_fetch_cell_prepared',
                     'SELECT id
-				FROM snmp_query_graph
-				WHERE hash = ?',
+                FROM snmp_query_graph
+                WHERE hash = ?',
                     array($item['snmp_query_graph_hash'])
                 );
 
@@ -97,8 +97,8 @@ final readonly class InstallerAutomationRepair
                 $updated = $this->native->call(
                     'db_execute_prepared',
                     'UPDATE automation_graph_rules
-				SET snmp_query_id = ?, graph_type_id = ?
-				WHERE id = ?',
+                SET snmp_query_id = ?, graph_type_id = ?
+                WHERE id = ?',
                     array(
                         $exists_snmp_query_id,
                         $exists_snmp_query_graph_id,
