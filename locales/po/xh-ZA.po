@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Xhosa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Xhosa\n"
@@ -112,9 +112,9 @@ msgstr "Lungelelanisa"
 msgid "All Items"
 msgstr "Zonke iZinto"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Nayiphi na"
@@ -127,20 +127,20 @@ msgstr "Nxulumanisa iiGrafu"
 msgid "Associate with Aggregate"
 msgstr "Nxulumanisa neDibaniso"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Rhoxisa"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Coca"
 
@@ -185,11 +185,11 @@ msgstr "Cofa u-'Qhubeka' ukukhulula ezi Grafu zilandelayo kwiDibaniso."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Cofa u-'Qhubeka' ukubeka ezi Grafu zeDibaniso zilandelayo phantsi kweSebe loMthi."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -205,11 +205,11 @@ msgstr "Guqulela kwiGrafu eQhelekileyo"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Yila iDibaniso eNtsha kwiiDibaniso"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +244,12 @@ msgstr "Khulula iiGrafu"
 msgid "Disassociate with Aggregate"
 msgstr "Khulula kwiDibaniso"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -392,21 +392,20 @@ msgstr "Igama leNgxelo"
 msgid "Return"
 msgstr "Buyela"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Khangela"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -835,165 +834,6 @@ msgstr "Iisetingi zomsebenzisi"
 msgid "Your Private Data has been cleared."
 msgstr "Idatha yakho yaBucala icinyiwe."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Yongeza iSixhobo"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Yongeza iZixhobo"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Yongezwe ngesandla ngokusebenzisa isijongano sozenzekelo sesixhobo."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Indlela yokuFumaneka"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Cofa u-'Qhubeka' ukucima ezi zixhobo ziFunyenweyo zilandelayo."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Cofa u-'Qhubeka' ukongeza ezi zixhobo ziFunyenweyo zilandelayo."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Umfowunelwa"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Cima iSixhobo"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Cima iZixhobo"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Inkcazelo"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "ISixhobo %s siYongeziwe kwi-Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "ISixhobo %s aSongezwanga kwi-Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Igama leSixhobo"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Izixhobo"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Izixhobo ziSusiwe kwisiseko sedatha soZenzekelo lwe-Kadupul"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Izihluzo zoFumaniso"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Phantsi"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Thumela ngaphandle"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Thumela ngaphandle kwifayili"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "UkuJonga kokugqibela"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Indawo"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "N/A"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Inethiwekhi"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Akukho ziXhobo ziFunyenweyo"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "AyiBhaqwanga"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Ii-Poller"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Coca ngokupheleleyo"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Coca iziXhobo eziFunyenweyo"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Seta kwakhona imihlaba kwizinto ezisisiseko"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "Igama le-SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Khetha itempleyithi"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Imeko"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Phezulu"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Ixesha lokusebenza"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Kwenziwe umzamo wokwenza utofelo lwe-SQL kuZenzekelo lweGrafu"
@@ -1118,6 +958,10 @@ msgstr "Imiqathango yokudala umthi"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Ukhetho lomgaqo womthi [hlela: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Yongezwe ngesandla ngokusebenzisa isijongano sozenzekelo sesixhobo."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1518,6 +1362,11 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Cima uMbuzo weDatha"
 msgstr[1] "Cima iMibuzo yeDatha"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Inkcazelo"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1947,6 +1796,13 @@ msgstr[1] "Sebenzisa kwakhona iGama eliCetyiswayo kwiMithombo yeDatha"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Itempleyithi yedatha ekhethiweyo"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Imeko"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3794,6 +3650,11 @@ msgstr "ISakhelo seSixhobo asifunyanwanga ngexesha lokuThumela ngaphandle. Nceda
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "ISakhelo seSixhobo sihlaziyiwe. Khumbula ukuNgqamanisa iZixhobo ukutyhalela lonke utshintsho kwiZixhobo ezisebenzisa esi Sakhelo seSixhobo."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Izixhobo"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "Ikhubaziwe/Ngesandla"
@@ -4676,6 +4537,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "Inkcazelo ye-SNMP"
@@ -5056,6 +4921,10 @@ msgstr "Akukho mda"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Hlaziya iProfayile"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Ixesha lokusebenza"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6072,6 +5941,10 @@ msgstr "Indawo ye-Legend (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "Ububanzi boMgca (idesimali)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Indawo"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9740,6 +9613,10 @@ msgstr "UMgaqo wokuFana kweSixhobo"
 msgid "Device Status"
 msgstr "Isimo seSixhobo"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Phantsi"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ERROR: Uluhlu lwee-IP ngohlobo lwe-range1-range2 alusaxhaswa."
@@ -9862,6 +9739,10 @@ msgstr "Uhlobo"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Ayaziwa"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Phezulu"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10154,6 +10035,10 @@ msgstr "Engesiyo eyeNkcukacha-manani"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Ezindala kuQala"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Coca ngokupheleleyo"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10771,6 +10656,11 @@ msgstr "Indlela"
 msgid "Method: SMTP"
 msgstr "Indlela: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "N/A"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Engasekelwanga kuMbuzo"
@@ -11361,6 +11251,10 @@ msgstr "Faka umendo wovimba weefayili osebenzayo"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Faka umendo wefayili osebenzayo"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "Thumela ngaphandle"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15158,6 +15052,10 @@ msgstr "Akukho Baqokeleli beDatha baFunyenweyo"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "Amanqaku alo Mqokeleli weDatha weSiseko seDatha."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Ii-Poller"
 
 #: pollers.php
 msgid "Polling Time"

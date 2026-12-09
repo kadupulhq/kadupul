@@ -405,3 +405,110 @@ def verify_discovery_networks(harness, session, user_id, check):
             harness.sql(f'DELETE FROM automation_processes WHERE network_id={ident}')
             harness.sql(f'DELETE FROM automation_devices WHERE network_id={ident}')
             harness.sql(f'DELETE FROM automation_networks WHERE id={ident}')
+
+
+def verify_discovered_devices(harness, session, user_id, check):
+    """automation_devices.php and the Discovered Device list's Add, Delete, Export and Purge, through the real entry points."""
+    base = '/app.php/automation/discovered-devices'
+    action = base + '/actions/'
+    networks, templates, hosts = [], [], []
+
+    def fetch(path, fields=None, client=None):
+        data = None if fields is None else urlencode(fields, doseq=True).encode()
+        request = Request(harness.base + path, data=data, headers={'Origin': harness.base})
+        try:
+            response = (client or session).opener.open(request)
+        except HTTPError as error:
+            response = error
+        with response:
+            return response.status, response.read().decode(), response.url
+
+    def scalar(query):
+        return harness.sql(query).strip()
+
+    def results():
+        ids = ','.join(map(str, networks))
+        return scalar(f"SELECT COALESCE(GROUP_CONCAT(ip ORDER BY ip), '') FROM automation_devices WHERE network_id IN ({ids})")
+
+    def confirm(path, prefix):
+        status, body, _ = fetch(path)
+        parser = Inputs()
+        parser.feed(body)
+        fields = {name: value for name, value in parser.fields.items() if name.startswith(prefix + '[')}
+        check(status == 200 and prefix + '[_token]' in fields, f'{path} renders a CSRF token: status={status}')
+        return fields, body
+
+    try:
+        marker = 'symfony-discovered-' + scalar('SELECT COALESCE(MAX(id),0)+100 FROM automation_networks')
+        for suffix in (' core', ' edge'):
+            networks.append(int(scalar(f"INSERT INTO automation_networks (poller_id, site_id, name, subnet_range) "
+                                       f"VALUES (1, 1, '{marker}{suffix}', '192.0.2.0/30'); SELECT LAST_INSERT_ID()")))
+        core, edge = networks
+        templates.append(int(scalar(f"INSERT INTO host_template (hash, name) VALUES (MD5('{marker}'), '{marker} template'); SELECT LAST_INSERT_ID()")))
+        harness.sql(f"INSERT INTO automation_devices (network_id, ip, hostname, sysName, sysDescr, snmp, up) VALUES "
+                    f"({core}, '198.51.100.211', '{marker}-<b>a</b>', '=cmd|calc', 'core router', 1, 1), "
+                    f"({core}, '198.51.100.212', '', '', '', 0, 0), ({edge}, '198.51.100.213', '{marker}-c', '', '', 0, 1)")
+        first, second, third = (int(scalar(f"SELECT id FROM automation_devices WHERE ip='198.51.100.21{n}'")) for n in (1, 2, 3))
+
+        anonymous = Session(harness.base)
+        for path in ('/automation_devices.php', '/automation_devices.php?action=purge', f'{action}delete?ids[]={first}', base + '/export', base + '/purge'):
+            check(fetch(path, client=anonymous)[0] == 401, 'Discovered Device anonymous refusal: ' + path)
+        status, _, url = fetch('/automation_devices.php?header=false')
+        check(status == 200 and urlsplit(url).path == base, 'legacy automation_devices.php GET forwards to the Symfony Discovered Device list')
+        # The legacy Purge button deleted on a GET; the old link now only opens the confirmation.
+        before = results()
+        status, body, url = fetch(f'/automation_devices.php?header=false&action=purge&network_id={core}')
+        check(status == 200 and urlsplit(url).path == base + '/purge' and results() == before and 'Purge Discovered Devices' in body,
+              'the legacy purge link opens the confirmation and deletes nothing')
+        status, _, _ = fetch('/automation_devices.php', {'action': 'actions', 'drp_action': '2', 'chk_' + str(first): 'on',
+                                                         'selected_items': 'a:1:{i:0;s:%d:"%d";}' % (len(str(first)), first), '__csrf_magic': session.token})
+        check(status == 409 and results() == before, 'legacy Discovered Device delete post answers 409 and writes nothing: status=%d' % status)
+
+        status, csv, _ = fetch(base + '/export?filter=' + marker)
+        check(status == 200 and csv.startswith('Host,IP,"System Name"') and f"{marker}-<b>a</b>,198.51.100.211,'=cmd|calc," in csv
+              and '198.51.100.212' not in csv and f'{marker}-c,198.51.100.213' in csv,
+              'Export writes the searched results as formula-safe CSV: status=%d %r' % (status, csv[:600]))
+
+        status, body, _ = fetch(f'{action}delete?ids[]={first}&ids[]={second}')
+        check(status == 200 and '&lt;b&gt;a&lt;/b&gt;' in body and '<b>a</b>' not in body and 'unknown (198.51.100.212)' in body,
+              'Discovered Device labels are escaped on the confirmation')
+        fields, _ = confirm(f'{action}delete?ids[]={second}', 'automation_bulk_action')
+        check(fetch(f'{action}delete?ids[]={second}', {k: v for k, v in fields.items() if not k.endswith('[_token]')})[0] == 422 and results() == before,
+              'a Discovered Device confirmation posted without its token is refused without writing')
+        status, _, url = fetch(f'{action}delete?ids[]={second}', fields)
+        check(status == 200 and urlsplit(url).path == base and results() == '198.51.100.211,198.51.100.213', 'Delete removes only the selected result')
+        check(fetch(f'{action}delete?ids[]={second}', fields)[0] == 404, 'a replayed delete is refused once the result is gone')
+
+        fields, body = confirm(f'{action}add?ids[]={first}', 'automation_bulk_action')
+        check('Click Continue to add the following Discovered Devices.' in body and f'{marker} template' in body, 'Add Device offers the Device Templates')
+        fields.update({'automation_bulk_action[poller_id]': '1', 'automation_bulk_action[host_template]': str(templates[0]),
+                       'automation_bulk_action[availability_method]': '0'})
+        status, body, _ = fetch(f'{action}add?ids[]={first}', fields)
+        host = scalar("SELECT COALESCE(MAX(id), 0) FROM host WHERE hostname='198.51.100.211'")
+        if host != '0':
+            hosts.append(int(host))
+        check(status == 200 and 'Added to Kadupul' in body and host != '0'
+              and scalar(f'SELECT host_template_id FROM host WHERE id={host}') == str(templates[0])
+              and results() == '198.51.100.213', 'Add Device creates the device through the legacy path and removes its result: status=%d' % status)
+
+        fields, body = confirm(f'{base}/purge?network={edge}', 'automation_discovered_device_purge')
+        harness.sql(f'DELETE FROM user_auth_realm WHERE user_id={user_id} AND realm_id=23')
+        try:
+            current = results()
+            check(fetch(base + '/purge', fields)[0] == 403 and fetch('/automation_devices.php')[0] == 403 and fetch(base + '/export')[0] == 403
+                  and results() == current, 'Automation realm revocation refuses Purge, Export and the legacy page')
+        finally:
+            harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 23)')
+        check(fetch(base + '/purge', {k: v for k, v in fields.items() if not k.endswith('[_token]')})[0] == 422 and results() == current,
+              'a purge posted without its token is refused without writing')
+        status, _, url = fetch(base + '/purge', fields)
+        check(status == 200 and urlsplit(url).path == base and results() == '', 'Purge deletes the chosen Network\'s results')
+    finally:
+        harness.sql(f'REPLACE INTO user_auth_realm (user_id, realm_id) VALUES ({user_id}, 23)')
+        for ident in hosts:
+            harness.sql(f'DELETE FROM host_graph WHERE host_id={ident}; DELETE FROM host_snmp_query WHERE host_id={ident}; DELETE FROM host WHERE id={ident}')
+        for ident in networks:
+            harness.sql(f'DELETE FROM automation_devices WHERE network_id={ident}')
+            harness.sql(f'DELETE FROM automation_networks WHERE id={ident}')
+        for ident in templates:
+            harness.sql(f'DELETE FROM host_template WHERE id={ident}')

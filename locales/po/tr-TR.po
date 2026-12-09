@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2024-04-20 19:24-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,9 +113,9 @@ msgstr "Hizalama"
 msgid "All Items"
 msgstr "Tüm Öğeler"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Herhangi"
@@ -128,20 +128,20 @@ msgstr "Ortak Grafikleri"
 msgid "Associate with Aggregate"
 msgstr "Agrega ile İlişkilendir"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "İptal"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Temizle"
 
@@ -186,11 +186,11 @@ msgstr "Aşağıdaki Grafik (ler) i Toplamdan ayırmak için 'Devam Et'i tıklay
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Aşağıdaki Toplam Grafiği / Grafikleri Ağaç Dalının altına yerleştirmek için 'Devam Et'i tıklayın."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Devam et"
 
@@ -206,11 +206,11 @@ msgstr "LINE1 Grafiğine Dönüştür"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Toplamalardan Yeni Toplama Oluştur"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -245,12 +245,12 @@ msgstr "Grafik(ler)in İlişkisini Kaldır"
 msgid "Disassociate with Aggregate"
 msgstr "Agrega ile Bağlantıyı Kes"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "Git"
 
@@ -393,21 +393,20 @@ msgstr "Rapor Adı"
 msgid "Return"
 msgstr "Dönüş"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ara"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -836,165 +835,6 @@ msgstr "Kullanıcı Ayarları"
 msgid "Your Private Data has been cleared."
 msgstr "Özel Verileriniz temizlendi."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Aygıt Ekle"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Cihaz ekle"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Cihaz otomasyon arayüzü ile manuel olarak eklenir."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Kullanılabilirlik Yöntemi"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Aşağıdaki Keşfedilen aygıt(lar)ı silmek için 'Devam Et'e tıklayın."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Aşağıdaki Keşfedilen cihazları eklemek için 'Devam Et'i tıklayın."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "İletişim"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Aygıtları Sil"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Aygıtları Sil"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Açıklama"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "%s Cihazı Kadupul'a Eklendi"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "%s Cihazı Kadupul'a Eklenmedi"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Aygıt Adı"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Cihazlar"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Kadupul Automation veritabanından kaldırılan cihazlar"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Keşif Filtreleri"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Aşağı"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Dışa Aktar"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Bir dosyaya ver"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Son kontrol"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Konum"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "Yok"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Ağ"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Hiç Aygıtı Bulunamadı"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Tespit Edilmedi"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Pollers"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Temizle"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Keşfedilen Cihazları Temizle"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Alanları varsayılanlara sıfırla"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP Adı"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Şablonu Seç"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Durum"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Yukarı"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Çalışma Süresi"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Grafik otomasyonunda SQL enjeksiyonu gerçekleştirme girişiminde bulunuldu"
@@ -1119,6 +959,10 @@ msgstr "Ağaç Yaratma Kriterleri"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Ağaç Kuralı Seçimi [değiştir: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Cihaz otomasyon arayüzü ile manuel olarak eklenir."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1519,6 +1363,11 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Veri Sorgusunu Sil"
 msgstr[1] "Veri Sorgularını Sil"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Açıklama"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1948,6 +1797,13 @@ msgstr[1] "Veri Kaynaklarına Önerilen Adlandırmayı Yeniden Uygulayın"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Seçilmiş Veri Şablonu"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Durum"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3795,6 +3651,11 @@ msgstr "Dışa Aktarma sırasında Aygıt Şablonu bulunamadı. Lütfen tanımla
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Cihaz Şablonu güncellendi. Tüm değişiklikleri, bu Cihaz Şablonunu kullanan Cihazlara göndermek için Şablonları Senkronize Etmeyi unutmayın."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Cihazlar"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "Engelli / Manuel"
@@ -4677,6 +4538,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "SNMP Desc"
@@ -5057,6 +4922,10 @@ msgstr "Sınırsız"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Profili Güncelle"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Çalışma Süresi"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6073,6 +5942,10 @@ msgstr "Legend Konumu (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "Çizgi Genişliği (ondalık)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Konum"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9741,6 +9614,10 @@ msgstr "Cihaz Eşleştirme Kuralı"
 msgid "Device Status"
 msgstr "Cihaz durumu"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Aşağı"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "HATA: Aralık1-aralık2 biçimindeki IP aralıkları artık desteklenmiyor."
@@ -9863,6 +9740,10 @@ msgstr "Tip"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Bilinmeyen"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Yukarı"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10155,6 +10036,10 @@ msgstr "Belirtilmeyen"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Eskiden Yeniye"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Temizle"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10772,6 +10657,11 @@ msgstr "Yöntem"
 msgid "Method: SMTP"
 msgstr "Yöntem: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "Yok"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Sorgu Tabanlı Olmayan"
@@ -11362,6 +11252,10 @@ msgstr "Geçerli bir dizin yolu girin"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Geçerli bir dosya yolu girin"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "Dışa Aktar"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15159,6 +15053,10 @@ msgstr "Veri Toplayıcı Bulunamadı"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "Bu Veri Toplayıcı Veritabanına İlişkin Notlar."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Pollers"
 
 #: pollers.php
 msgid "Polling Time"

@@ -33,7 +33,6 @@ test('terminating production functions expose the never contract', function (str
     $reflection = new \ReflectionFunction($namespace . '\\' . $function);
     expect((string) $reflection->getReturnType())->toBe('never');
 })->with([
-    ['automation_devices.php', 'purge_discovery_results'],
     ['cli/md5sum.php', 'fail'],
     ['graphs.php', 'form_save'],
     ['include/csrf.php', 'csrf_error_callback'],

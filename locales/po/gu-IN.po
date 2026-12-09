@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Gujarati Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Gujarati\n"
@@ -112,9 +112,9 @@ msgstr "ગોઠવણી"
 msgid "All Items"
 msgstr "બધી આઇટમ્સ"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "કોઈપણ"
@@ -127,20 +127,20 @@ msgstr "ગ્રાફ સાંકળો"
 msgid "Associate with Aggregate"
 msgstr "એગ્રીગેટ સાથે સાંકળો"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "રદ કરો"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "સાફ કરો"
 
@@ -185,11 +185,11 @@ msgstr "નીચેના ગ્રાફને એગ્રીગેટમા�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "નીચેના એગ્રીગેટ ગ્રાફને ટ્રી શાખા હેઠળ મૂકવા માટે 'ચાલુ રાખો' પર ક્લિક કરો."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "ચાલુ રાખો"
 
@@ -205,11 +205,11 @@ msgstr "સામાન્ય ગ્રાફમાં રૂપાંતરિ�
 msgid "Create New Aggregate from Aggregates"
 msgstr "એગ્રીગેટમાંથી નવું એગ્રીગેટ બનાવો"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +244,12 @@ msgstr "ગ્રાફ અલગ કરો"
 msgid "Disassociate with Aggregate"
 msgstr "એગ્રીગેટ સાથેનું જોડાણ દૂર કરો"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "જાઓ"
 
@@ -392,21 +392,20 @@ msgstr "રિપોર્ટનું નામ"
 msgid "Return"
 msgstr "પાછા જાઓ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "શોધો"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -835,165 +834,6 @@ msgstr "વપરાશકર્તા સેટિંગ્સ"
 msgid "Your Private Data has been cleared."
 msgstr "તમારો ખાનગી ડેટા સાફ કરવામાં આવ્યો છે."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "ઉપકરણ ઉમેરો"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "ઉપકરણ ઉમેરો"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "ઉપકરણ ઑટોમેશન ઇન્ટરફેસ દ્વારા જાતે ઉમેરાયું."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "ઉપલબ્ધતા પદ્ધતિ"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "નીચેના શોધાયેલા ઉપકરણ કાઢી નાખવા માટે 'ચાલુ રાખો' પર ક્લિક કરો."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "નીચેના શોધાયેલા ઉપકરણ ઉમેરવા માટે 'ચાલુ રાખો' પર ક્લિક કરો."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "સંપર્ક"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "ઉપકરણ કાઢી નાખો"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "ઉપકરણ કાઢી નાખો"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "વર્ણન"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "ઉપકરણ %s Kadupul માં ઉમેરાયું"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "ઉપકરણ %s Kadupul માં ઉમેરાયું નથી"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "ઉપકરણનું નામ"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "ઉપકરણો"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "ઉપકરણો Kadupul ઑટોમેશન ડેટાબેઝમાંથી દૂર કરાયા"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "શોધ ફિલ્ટર"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "ડાઉન"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "નિકાસ કરો"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "ફાઇલમાં નિકાસ કરો"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "છેલ્લી તપાસ"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "સ્થાન"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "લાગુ નથી"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "નેટવર્ક"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "કોઈ ઉપકરણ મળ્યા નથી"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "શોધાયું નથી"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "પોલર"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "શુદ્ધ કરો"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "શોધાયેલા ઉપકરણો શુદ્ધ કરો"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "ફીલ્ડને મૂળભૂત પર રીસેટ કરો"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP નામ"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "ટેમ્પ્લેટ પસંદ કરો"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "સ્થિતિ"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "અપ"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "અપટાઇમ"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "ગ્રાફ ઑટોમેશનમાં SQL ઇન્જેક્શન કરવાનો પ્રયાસ કરવામાં આવ્યો"
@@ -1118,6 +958,10 @@ msgstr "ટ્રી નિર્માણના માપદંડ"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "ટ્રી નિયમ પસંદગી [સંપાદિત કરો: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "ઉપકરણ ઑટોમેશન ઇન્ટરફેસ દ્વારા જાતે ઉમેરાયું."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1518,6 +1362,11 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "ડેટા ક્વેરી કાઢી નાખો"
 msgstr[1] "ડેટા ક્વેરી કાઢી નાખો"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "વર્ણન"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1947,6 +1796,13 @@ msgstr[1] "ડેટા સ્રોત પર સૂચવેલું ના�
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "પસંદ કરેલ ડેટા ટેમ્પ્લેટ"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "સ્થિતિ"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3794,6 +3650,11 @@ msgstr "નિકાસ દરમિયાન ઉપકરણ ટેમ્પ્
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "ઉપકરણ ટેમ્પ્લેટ અપડેટ થયું.  આ ઉપકરણ ટેમ્પ્લેટનો ઉપયોગ કરતા ઉપકરણોમાં બધા ફેરફારો પહોંચાડવા માટે ઉપકરણો સિંક કરવાનું યાદ રાખો."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "ઉપકરણો"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "અક્ષમ/મેન્યુઅલ"
@@ -4676,6 +4537,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "SNMP વર્ણન"
@@ -5056,6 +4921,10 @@ msgstr "અમર્યાદિત"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "પ્રોફાઇલ અપડેટ કરો"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "અપટાઇમ"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6072,6 +5941,10 @@ msgstr "લેજન્ડ સ્થાન (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "રેખાની પહોળાઈ (દશાંશ)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "સ્થાન"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9740,6 +9613,10 @@ msgstr "ઉપકરણ મેળ નિયમ"
 msgid "Device Status"
 msgstr "ઉપકરણ સ્થિતિ"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "ડાઉન"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ભૂલ: range1-range2 સ્વરૂપમાં IP શ્રેણીઓ હવે સમર્થિત નથી."
@@ -9862,6 +9739,10 @@ msgstr "પ્રકાર"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "અજ્ઞાત"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "અપ"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10154,6 +10035,10 @@ msgstr "બિન-આંકડા"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "સૌથી જૂનું પહેલા"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "શુદ્ધ કરો"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10771,6 +10656,11 @@ msgstr "પદ્ધતિ"
 msgid "Method: SMTP"
 msgstr "પદ્ધતિ: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "લાગુ નથી"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "ક્વેરી આધારિત નથી"
@@ -11361,6 +11251,10 @@ msgstr "માન્ય ડિરેક્ટરી પાથ દાખલ ક�
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "માન્ય ફાઇલ પાથ દાખલ કરો"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "નિકાસ કરો"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15158,6 +15052,10 @@ msgstr "કોઈ ડેટા કલેક્ટર મળ્યા નથી"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "આ ડેટા કલેક્ટરના ડેટાબેઝ માટે નોંધો."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "પોલર"
 
 #: pollers.php
 msgid "Polling Time"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Igbo Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Igbo\n"
@@ -112,9 +112,9 @@ msgstr "Nhazi ahịrị"
 msgid "All Items"
 msgstr "Ihe Niile"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Ọ bụla"
@@ -127,20 +127,20 @@ msgstr "Jikọọ Eserese"
 msgid "Associate with Aggregate"
 msgstr "Jikọọ na Nchịkọta"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kagbuo"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kpochaa"
 
@@ -185,11 +185,11 @@ msgstr "Pịa 'Gaa n'ihu' iji wepụ njikọ Eserese ndị a na Nchịkọta ah�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese Nchịkọta ndị a n'okpuru Ngalaba Osisi ahụ."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Gaa n'ihu"
 
@@ -205,11 +205,11 @@ msgstr "Tụgharịa ka ọ bụrụ Eserese nkịtị"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +244,12 @@ msgstr "Wepụ Njikọ Eserese"
 msgid "Disassociate with Aggregate"
 msgstr "Wepụ njikọ na Nchịkọta"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "Gaa"
 
@@ -392,21 +392,20 @@ msgstr "Aha Akụkọ"
 msgid "Return"
 msgstr "Laghachi"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Chọọ"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -835,165 +834,6 @@ msgstr "Ntọala Onye Ọrụ"
 msgid "Your Private Data has been cleared."
 msgstr "Ekpochapụla Data Nzuzo gị."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Tinye Ngwaọrụ"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Tinye Ngwaọrụ"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Ejiri aka tinye ya site na njikwa nhazi akpaaka ngwaọrụ."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Ụzọ Nnweta"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Pịa 'Gaa n'ihu' iji Hichapụ ngwaọrụ achọpụtara ndị a."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Pịa 'Gaa n'ihu' iji tinye ngwaọrụ achọpụtara ndị a."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kọntaktị"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Hichapụ Ngwaọrụ"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Hichapụ Ngwaọrụ"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Nkọwa"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Etinyere Ngwaọrụ %s na Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Etinyeghị Ngwaọrụ %s na Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Aha Ngwaọrụ"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Ngwaọrụ"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Ewepụrụ Ngwaọrụ na nchekwa data Nhazi Akpaaka Kadupul"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Nzacha Nchọpụta"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Dara"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Bupụ"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Bupụ gaa na faịlụ"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Nyocha Ikpeazụ"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Ebe"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "Ọ dịghị"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Netwọk"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Ahụghị Ngwaọrụ"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Achọpụtaghị"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Pollers"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Kpochapụ"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Kpochapụ Ngwaọrụ Achọpụtara"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Tọgharịa ubi gaa na ndabara"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "Aha SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Họrọ Atụmatụ"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Ọnọdụ"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Elu (Up)"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Oge Ọrụ (Uptime)"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "E mere mgbalị ime SQL injection na nhazi akpaaka Eserese"
@@ -1118,6 +958,10 @@ msgstr "Ụkpụrụ Imepụta Osisi"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Nhọrọ Iwu Osisi [dezie: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Ejiri aka tinye ya site na njikwa nhazi akpaaka ngwaọrụ."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1511,6 +1355,11 @@ msgstr "Hichapụ Eserese Jikọtara Ọnụ"
 msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Hichapụ Ajụjụ Data"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Nkọwa"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1927,6 +1776,13 @@ msgstr[0] "Tinyegharịa Aha Atụrụ Aro na Isi Data"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Atụmatụ Data Ahọpụtara"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Ọnọdụ"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3773,6 +3629,11 @@ msgstr "Ahụghị Tẹmpletị Ngwaọrụ n'oge Mbupụ. Biko gbaa skripụt n
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Emelitela Tẹmpletị Ngwaọrụ. Cheta Ịmekọrịta Ngwaọrụ iji zigaa mgbanwe niile na Ngwaọrụ na-eji Tẹmpletị Ngwaọrụ a."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Ngwaọrụ"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "Agbanyụrụ/Nke Aka"
@@ -4655,6 +4516,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "Nkọwa SNMP"
@@ -5035,6 +4900,10 @@ msgstr "Enweghị Oke"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Melite Profaịlụ"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Oge Ọrụ (Uptime)"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6051,6 +5920,10 @@ msgstr "Ọnọdụ Akụkọ (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "Obosara Ahịrị (ntụpọ iri)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Ebe"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9719,6 +9592,10 @@ msgstr "Iwu N dakọrịta Ngwaọrụ"
 msgid "Device Status"
 msgstr "Ọnọdụ Ngwaọrụ"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Dara"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "NJEHIE: Akwadoghị oke IP n'ụdị range1-range2 ọzọ."
@@ -9841,6 +9718,10 @@ msgstr "Ụdị"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Amaghị"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Elu (Up)"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10133,6 +10014,10 @@ msgstr "Abụghị Ndekọ Ọnụọgụgụ"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Nke Kacha Ochie Mbụ"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Kpochapụ"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10750,6 +10635,11 @@ msgstr "Ụzọ"
 msgid "Method: SMTP"
 msgstr "Ụzọ: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "Ọ dịghị"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Abụghị Dabere na Ajụjụ"
@@ -11340,6 +11230,10 @@ msgstr "Tinye ụzọ ndekọ faịlụ ziri ezi"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Tinye ụzọ faịlụ ziri ezi"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "Bupụ"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15125,6 +15019,10 @@ msgstr "Ahụghị Ndị Nchịkọta Data"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "Ndetu maka Nchekwa Data Ndị Nchịkọta Data a."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Pollers"
 
 #: pollers.php
 msgid "Polling Time"

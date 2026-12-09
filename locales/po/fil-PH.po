@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Filipino Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Filipino\n"
@@ -112,9 +112,9 @@ msgstr "Pagkakahanay"
 msgid "All Items"
 msgstr "Lahat ng Item"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Alinman"
@@ -127,20 +127,20 @@ msgstr "Iugnay ang mga Graph"
 msgid "Associate with Aggregate"
 msgstr "I-ugnay sa Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kanselahin"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "I-clear"
 
@@ -185,11 +185,11 @@ msgstr "I-click ang 'Magpatuloy' para alisin ang ugnayan ng sumusunod na Graph s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "I-click ang 'Magpatuloy' para ilagay ang sumusunod na Aggregate Graph sa ilalim ng Tree Branch."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Magpatuloy"
 
@@ -205,11 +205,11 @@ msgstr "I-convert sa normal na Graph"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Lumikha ng Bagong Aggregate mula sa mga Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +244,12 @@ msgstr "Alisin ang Ugnayan ng mga Graph"
 msgid "Disassociate with Aggregate"
 msgstr "Alisin ang Ugnayan sa Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "Pumunta"
 
@@ -392,21 +392,20 @@ msgstr "Pangalan ng Report"
 msgid "Return"
 msgstr "Bumalik"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Maghanap"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -835,165 +834,6 @@ msgstr "Mga User Setting"
 msgid "Your Private Data has been cleared."
 msgstr "Na-clear na ang iyong Pribadong Data."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Magdagdag ng Device"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Magdagdag ng mga Device"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Paraan ng Availability"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "I-click ang 'Magpatuloy' para Burahin ang sumusunod na Natuklasang device."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "I-click ang 'Magpatuloy' para idagdag ang sumusunod na Natuklasang device."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontak"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Burahin ang Device"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Burahin ang mga Device"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Paglalarawan"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Naidagdag ang Device %s sa Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Hindi naidagdag ang Device %s sa Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Pangalan ng Device"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Mga Device"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Inalis ang mga Device sa Kadupul Automation database"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Mga Discovery Filter"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Hindi Gumagana"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "I-export"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "I-export sa isang file"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Huling Pagsusuri"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Lokasyon"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "N/A"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Network"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Walang Nakitang Device"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Hindi Natukoy"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Mga Poller"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "I-purge"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "I-purge ang mga Natuklasang Device"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "I-reset ang mga field sa mga default"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "Pangalan sa SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Pumili ng Template"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Katayuan"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Gumagana"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Oras ng Pagtakbo"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "May tangkang magsagawa ng SQL injection sa Graph automation"
@@ -1118,6 +958,10 @@ msgstr "Pamantayan sa Paglikha ng Tree"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Pagpili ng Tree Rule [i-edit: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Idinagdag nang mano-mano sa pamamagitan ng device automation interface."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1518,6 +1362,11 @@ msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "Burahin ang Data Query"
 msgstr[1] "Burahin ang mga Data Query"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Paglalarawan"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1947,6 +1796,13 @@ msgstr[1] "Muling Ilapat ang Iminungkahing Pagpapangalan sa mga Data Source"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Napiling Data Template"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Katayuan"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3794,6 +3650,11 @@ msgstr "Hindi nakita ang Device Template habang nag-e-export.  Patakbuhin ang da
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Na-update ang Device Template.  Tandaang I-sync ang mga Device para maipasa ang lahat ng pagbabago sa mga Device na gumagamit ng Device Template na ito."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Mga Device"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "Naka-disable/Manual"
@@ -4676,6 +4537,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "Paglalarawan sa SNMP"
@@ -5056,6 +4921,10 @@ msgstr "Walang Limitasyon"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "I-update ang Profile"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Oras ng Pagtakbo"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6072,6 +5941,10 @@ msgstr "Posisyon ng Legend (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "Lapad ng Linya (decimal)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Lokasyon"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9740,6 +9613,10 @@ msgstr "Panuntunan sa Pagtutugma ng Device"
 msgid "Device Status"
 msgstr "Status ng Device"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Hindi Gumagana"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ERROR: Hindi na sinusuportahan ang mga IP range sa anyong range1-range2."
@@ -9862,6 +9739,10 @@ msgstr "Uri"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "Hindi Alam"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Gumagana"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10154,6 +10035,10 @@ msgstr "Hindi Istatistika"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "Pinakaluma Muna"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "I-purge"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10771,6 +10656,11 @@ msgstr "Paraan"
 msgid "Method: SMTP"
 msgstr "Paraan: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "N/A"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Hindi Query Based"
@@ -11361,6 +11251,10 @@ msgstr "Maglagay ng valid na directory path"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Maglagay ng valid na file path"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "I-export"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15158,6 +15052,10 @@ msgstr "Walang Nahanap na Data Collector"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "Mga tala para sa Database ng Data Collector na ito."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Mga Poller"
 
 #: pollers.php
 msgid "Polling Time"

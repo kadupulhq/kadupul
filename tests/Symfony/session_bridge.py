@@ -289,9 +289,10 @@ def cdefs(fixture):
 
 
 def automation_templates(fixture):
-    from automation_template_scenarios import verify_automation_templates, verify_discovery_networks
+    from automation_template_scenarios import verify_automation_templates, verify_discovered_devices, verify_discovery_networks
     verify_automation_templates(fixture.harness, fixture.session, fixture.user_id, check)
     verify_discovery_networks(fixture.harness, fixture.session, fixture.user_id, check)
+    verify_discovered_devices(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def trees(fixture):

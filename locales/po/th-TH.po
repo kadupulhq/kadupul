@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -112,9 +112,9 @@ msgstr "จัดแนว"
 msgid "All Items"
 msgstr "รายการทั้งหมด"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "ใดๆ"
@@ -127,20 +127,20 @@ msgstr "เชื่อมโยงกราฟ"
 msgid "Associate with Aggregate"
 msgstr "เชื่อมโยงกับ Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ล้าง"
 
@@ -185,11 +185,11 @@ msgstr "คลิก 'ดำเนินการต่อ' เพื่อย�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "คลิก 'ดำเนินการต่อ' เพื่อวาง Aggregate Graph ต่อไปนี้ไว้ใต้ Tree Branch"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
 
@@ -205,11 +205,11 @@ msgstr "แปลงเป็นกราฟปกติ"
 msgid "Create New Aggregate from Aggregates"
 msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -244,12 +244,12 @@ msgstr "ยกเลิกการเชื่อมโยงกราฟ"
 msgid "Disassociate with Aggregate"
 msgstr "ยกเลิกการเชื่อมโยงกับ Aggregate"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "ไป"
 
@@ -392,21 +392,20 @@ msgstr "ชื่อรายงาน"
 msgid "Return"
 msgstr "ย้อนกลับ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ค้นหา"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -835,165 +834,6 @@ msgstr "การตั้งค่าผู้ใช้"
 msgid "Your Private Data has been cleared."
 msgstr "ข้อมูลส่วนตัวของคุณถูกล้างแล้ว"
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "เพิ่มอุปกรณ์"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "เพิ่มอุปกรณ์"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "เพิ่มด้วยตนเองผ่านอินเทอร์เฟซการทำงานอัตโนมัติของอุปกรณ์"
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "วิธีการตรวจสอบความพร้อมใช้งาน"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อลบอุปกรณ์ที่ค้นพบต่อไปนี้"
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "คลิก 'ดำเนินการต่อ' เพื่อเพิ่มอุปกรณ์ที่ค้นพบต่อไปนี้"
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "ผู้ติดต่อ"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "ลบอุปกรณ์"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "ลบอุปกรณ์"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "คำอธิบาย"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "เพิ่มอุปกรณ์ %s ไปยัง Kadupul แล้ว"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "ไม่ได้เพิ่มอุปกรณ์ %s ไปยัง Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "ชื่ออุปกรณ์"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "อุปกรณ์"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "ลบอุปกรณ์ออกจากฐานข้อมูลระบบอัตโนมัติของ Kadupul แล้ว"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "ตัวกรองการค้นหา"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "หยุดทำงาน (Down)"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "ส่งออก"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "ส่งออกไปยังไฟล์"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "ตรวจสอบล่าสุด"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "ตำแหน่งที่ตั้ง"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "ไม่มีข้อมูล (N/A)"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "เครือข่าย"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "ไม่พบอุปกรณ์"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "ตรวจไม่พบ"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Poller"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "ล้างข้อมูลทั้งหมด"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "ล้างอุปกรณ์ที่ค้นพบ"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "รีเซ็ตฟิลด์เป็นค่าเริ่มต้น"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "ชื่อ SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "เลือกเทมเพลต"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "สถานะ"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "ทำงานปกติ (Up)"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "เวลาทำงานต่อเนื่อง (Uptime)"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "มีความพยายามทำการโจมตี SQL injection ในระบบอัตโนมัติของกราฟ"
@@ -1118,6 +958,10 @@ msgstr "เกณฑ์การสร้าง Tree"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "การเลือกกฎ Tree [แก้ไข: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "เพิ่มด้วยตนเองผ่านอินเทอร์เฟซการทำงานอัตโนมัติของอุปกรณ์"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1511,6 +1355,11 @@ msgstr "ลบกราฟที่เชื่อมโยง"
 msgid "Delete Data Query"
 msgid_plural "Delete Data Queries"
 msgstr[0] "ลบ Data Query"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "คำอธิบาย"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -1927,6 +1776,13 @@ msgstr[0] "นำการตั้งชื่อที่แนะนำมา
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "เทมเพลตข้อมูลที่เลือก"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "สถานะ"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3773,6 +3629,11 @@ msgstr "ไม่พบ Device Template ระหว่างการส่ง�
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "อัปเดต Device Template แล้ว อย่าลืมซิงค์อุปกรณ์เพื่อส่งการเปลี่ยนแปลงทั้งหมดไปยังอุปกรณ์ที่ใช้ Device Template นี้"
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "อุปกรณ์"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "ปิดใช้งาน/ทำด้วยตนเอง"
@@ -4655,6 +4516,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "คำอธิบาย SNMP"
@@ -5035,6 +4900,10 @@ msgstr "ไม่จำกัด"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "อัปเดตโปรไฟล์"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "เวลาทำงานต่อเนื่อง (Uptime)"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6051,6 +5920,10 @@ msgstr "ตำแหน่งคำอธิบายกราฟ (--legend-posi
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "ความกว้างเส้น (ทศนิยม)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "ตำแหน่งที่ตั้ง"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9719,6 +9592,10 @@ msgstr "กฎการจับคู่อุปกรณ์"
 msgid "Device Status"
 msgstr "สถานะอุปกรณ์"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "หยุดทำงาน (Down)"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ข้อผิดพลาด: ช่วง IP ในรูปแบบ range1-range2 ไม่รองรับอีกต่อไป"
@@ -9841,6 +9718,10 @@ msgstr "ประเภท"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "ไม่ทราบ"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "ทำงานปกติ (Up)"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10133,6 +10014,10 @@ msgstr "ไม่ใช่สถิติ"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "เก่าที่สุดก่อน"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "ล้างข้อมูลทั้งหมด"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10750,6 +10635,11 @@ msgstr "วิธีการ"
 msgid "Method: SMTP"
 msgstr "วิธีการ: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "ไม่มีข้อมูล (N/A)"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "ไม่ได้อิงตามคิวรี"
@@ -11340,6 +11230,10 @@ msgstr "ป้อนพาธไดเรกทอรีที่ถูกต้
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "ป้อนพาธไฟล์ที่ถูกต้อง"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "ส่งออก"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15125,6 +15019,10 @@ msgstr "ไม่พบ Data Collectors"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "หมายเหตุสำหรับฐานข้อมูลตัวเก็บข้อมูลนี้"
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Poller"
 
 #: pollers.php
 msgid "Polling Time"

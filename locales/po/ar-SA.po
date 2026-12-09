@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: 2024-05-25 11:07-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,9 +113,9 @@ msgstr "محاذاة"
 msgid "All Items"
 msgstr "كل العناصر"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "الجميع"
@@ -128,20 +128,20 @@ msgstr "الرسم البياني المرادفة (ق)"
 msgid "Associate with Aggregate"
 msgstr "مشارك مع التجميع"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
@@ -186,11 +186,11 @@ msgstr "انقر فوق \"متابعة\" لفصل الرسم البياني ال
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "انقر فوق \"متابعة\" لوضع التالي (الإجمالي) Graph (s) تحت فرع شجرة."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "إستمرار"
 
@@ -206,11 +206,11 @@ msgstr "تحويل إلى رسم (رسوم) بيانية عادية"
 msgid "Create New Aggregate from Aggregates"
 msgstr "إنشاء تجميع جديد من التجميعات"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -245,12 +245,12 @@ msgstr "إلغاء ربط الرسم البياني (الرسوم البياني
 msgid "Disassociate with Aggregate"
 msgstr "فك الارتباط بالتجميع"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr "أذهب"
 
@@ -393,21 +393,20 @@ msgstr "اسم التقرير"
 msgid "Return"
 msgstr "عودة"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -836,165 +835,6 @@ msgstr "إعدادات المستخدم"
 msgid "Your Private Data has been cleared."
 msgstr "تم مسح بياناتك الخاصة."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "أضف جهاز"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "إضافة جهاز (أجهزة)"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "يضاف يدويا من خلال واجهة التشغيل الآلي للجهاز."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "طريقة التوفر"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "انقر فوق 'متابعة' لحذف الجهاز (الأجهزة) المكتشفة التالية."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "انقر فوق \"متابعة\" لإضافة الأجهزة (الأجهزة) المكتشفة التالية."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "جهة الاتصال"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "حذف الجهاز (الأجهزة)"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "حذف الجهاز (الأجهزة)"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "الوصف"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "تمت إضافة %s الجهاز إلى Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "لم %s إضافة الجهاز إلى Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "اسم الجهاز"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "الأجهزة"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "تمت إزالة الأجهزة من قاعدة بيانات Kadupul Automation"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "مرشحات ديسكفري"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "متوقف"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "تصدير"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "تصدير إلى ملف"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "الآيبي"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "اخر فحص"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "الموقع"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "N/A"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "الشبكة"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "لم تجد الأجهزة"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "لم يتم الكشف عن"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Pollers"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "إفراغ"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "أجهزة تطهير اكتشفت"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "إعادة تعيين الحقول الافتراضية"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "اسم SNMP"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "تحديد قالب"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "الحالة"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "أعلى"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "مدة التشغيل"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "تمت محاولة تنفيذ حقن SQL في أتمتة الرسم البياني"
@@ -1119,6 +959,10 @@ msgstr "معايير إنشاء الشجرة"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "اختيار قاعدة الشجرة [عدل: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "يضاف يدويا من خلال واجهة التشغيل الآلي للجهاز."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1547,6 +1391,11 @@ msgstr[2] "حذف استعلامَي البيانات"
 msgstr[3] "حذف استعلامات البيانات"
 msgstr[4] "حذف استعلامات البيانات"
 msgstr[5] "حذف استعلامات البيانات"
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "الوصف"
 
 #: data_queries.php data_templates.php graph_templates.php graphs.php
 #: host_templates.php include/global_arrays.php
@@ -2028,6 +1877,13 @@ msgstr[5] "إعادة تطبيق التسمية المقترحة على مصاد
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "قالب البيانات المحدد"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
+msgstr "الحالة"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -3879,6 +3735,11 @@ msgstr "لم يتم العثور على قالب الجهاز أثناء الت�
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "تم تحديث قالب الجهاز. تذكر أن تقوم قوالب المزامنة بدفع جميع التغييرات إلى الأجهزة التي تستخدم قالب الجهاز هذا."
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "الأجهزة"
+
 #: include/global_arrays.php
 msgid "Disabled/Manual"
 msgstr "تعطيل / دليل"
@@ -4761,6 +4622,10 @@ msgstr "SHA-384"
 msgid "SHA-512"
 msgstr "SHA-512"
 
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
+
 #: include/global_arrays.php
 msgid "SNMP Desc"
 msgstr "SNMP Desc"
@@ -5141,6 +5006,10 @@ msgstr "غير محدود"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "تحديث الملف الشخصي"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "مدة التشغيل"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -6157,6 +6026,10 @@ msgstr "موقف الأسطورة (--legend-position=&lt;position&gt;)"
 #: include/global_form.php
 msgid "Line Width (decimal)"
 msgstr "عرض الخط (عشري)"
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "الموقع"
 
 #: include/global_form.php
 msgid "Locked"
@@ -9825,6 +9698,10 @@ msgstr "قاعدة مطابقة الجهاز"
 msgid "Device Status"
 msgstr "حالة الجهاز"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "متوقف"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "خطأ: لم تعد نطاقات IP في شكل range1-range2 مدعومة."
@@ -9947,6 +9824,10 @@ msgstr "النوع"
 #: package_import.php utilities.php
 msgid "Unknown"
 msgstr "غير معروف"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "أعلى"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10239,6 +10120,10 @@ msgstr "غير احصائيات"
 #: lib/clog_webapi.php utilities.php
 msgid "Oldest First"
 msgstr "الأقدم أولاً"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "إفراغ"
 
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
@@ -10856,6 +10741,11 @@ msgstr "طريقة"
 msgid "Method: SMTP"
 msgstr "الطريقة: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "N/A"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "غير الاستفسار القائمة"
@@ -11446,6 +11336,10 @@ msgstr "أدخل مسار دليل صالح"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "أدخل مسار ملف صالح"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "تصدير"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -15291,6 +15185,10 @@ msgstr "لا توجد جامعي البيانات"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "ملاحظات لقاعدة بيانات جامعي البيانات هذه."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Pollers"
 
 #: pollers.php
 msgid "Polling Time"

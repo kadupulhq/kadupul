@@ -10,7 +10,7 @@ msgstr ""
 "#-#-#-#-#  cacti.pot (Kadupul 1.2.42)  #-#-#-#-#\n"
 "Project-Id-Version: Kadupul 1.2.42\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:11-0800\n"
+"POT-Creation-Date: 2026-12-09 02:17-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -82,19 +82,19 @@ msgstr ""
 msgid "Click 'Continue' to delete the following Aggregate Graph(s)."
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr ""
 
@@ -315,13 +315,13 @@ msgstr ""
 msgid "Matching Graphs"
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Search"
 msgstr ""
@@ -333,12 +333,12 @@ msgstr ""
 msgid "Graphs"
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php user_admin.php user_domains.php
+#: user_group_admin.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Default"
 msgstr ""
@@ -347,29 +347,29 @@ msgstr ""
 msgid "Part of Aggregate"
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php
 msgid "Go"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Set/Refresh Filters"
 msgstr ""
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php graphs_new.php host_templates.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: user_admin.php user_domains.php
 msgid "Clear"
 msgstr ""
 
@@ -436,9 +436,9 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
-#: aggregate_graphs.php automation_devices.php data_sources.php
-#: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr ""
@@ -815,165 +815,6 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr ""
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr ""
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr ""
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr ""
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr ""
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr ""
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr ""
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr ""
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr ""
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr ""
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr ""
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr ""
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr ""
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr ""
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr ""
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr ""
-
-#: automation_devices.php
-msgid "IP"
-msgstr ""
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr ""
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr ""
-
-#: automation_devices.php
-msgid "Contact"
-msgstr ""
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr ""
-
-#: automation_devices.php
-msgid "OS"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr ""
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr ""
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr ""
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr ""
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr ""
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr ""
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr ""
-
-#: automation_devices.php
-msgid "Network"
-msgstr ""
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr ""
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr ""
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr ""
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr ""
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr ""
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr ""
-
 #: automation_graph_rules.php automation_tree_rules.php
 msgid "Rule not found."
 msgstr ""
@@ -1097,6 +938,10 @@ msgstr ""
 
 #: automation_tree_rules.php
 msgid "Tree Creation Criteria"
+msgstr ""
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
 msgstr ""
 
 #: cactid.php help.php lib/functions.php poller.php poller_automation.php
@@ -1267,6 +1112,11 @@ msgstr ""
 #: data_queries.php
 #, php-format
 msgid "Data Queries [edit: %s]"
+msgstr ""
+
+#: data_queries.php include/global_form.php lib/api_automation.php
+#: lib/installer.php managers.php user_admin.php user_group_admin.php
+msgid "Description"
 msgstr ""
 
 #: data_queries.php include/global_form.php
@@ -1622,6 +1472,13 @@ msgstr ""
 #: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
 #: plugins.php settings.php tree.php user_admin.php utilities.php
 msgid "All"
+msgstr ""
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php package_import.php
+#: plugins.php pollers.php templates_import.php user_admin.php
+#: user_group_admin.php utilities.php
+msgid "Status"
 msgstr ""
 
 #: data_sources.php data_templates.php include/global_arrays.php
@@ -3186,6 +3043,10 @@ msgid "Script Server Query"
 msgstr ""
 
 #: include/global_arrays.php
+msgid "Uptime"
+msgstr ""
+
+#: include/global_arrays.php
 msgid "Index Count"
 msgstr ""
 
@@ -3711,6 +3572,11 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr ""
+
 #: include/global_arrays.php tree.php
 msgid "Sites"
 msgstr ""
@@ -3778,6 +3644,10 @@ msgstr ""
 
 #: include/global_arrays.php
 msgid "Data Profiles"
+msgstr ""
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
 msgstr ""
 
 #: include/global_arrays.php
@@ -5985,6 +5855,10 @@ msgstr ""
 
 #: include/global_form.php
 msgid "Fully qualified hostname or IP address for this device."
+msgstr ""
+
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
 msgstr ""
 
 #: include/global_form.php
@@ -9386,6 +9260,14 @@ msgstr ""
 msgid "Not Up"
 msgstr ""
 
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr ""
+
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr ""
+
 #: lib/api_automation.php lib/html.php lib/html_utility.php pollers.php
 msgid "Recovering"
 msgstr ""
@@ -9741,6 +9623,10 @@ msgstr ""
 #: lib/clog_webapi.php utilities.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
+msgstr ""
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
 msgstr ""
 
 #: lib/clog_webapi.php
@@ -10486,6 +10372,11 @@ msgstr ""
 msgid "Message Not Sent due to ping failure."
 msgstr ""
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr ""
+
 #: lib/functions.php
 #, php-format
 msgid "Kadupul disabled plugin %s due to the following error: %s!  See the Kadupul logfile for more details."
@@ -11067,6 +10958,10 @@ msgstr ""
 
 #: lib/html_form.php
 msgid "Import"
+msgstr ""
+
+#: lib/html_form.php
+msgid "Export"
 msgstr ""
 
 #: lib/html_form.php
@@ -14805,6 +14700,10 @@ msgstr ""
 
 #: pollers.php
 msgid "Collectors"
+msgstr ""
+
+#: pollers.php
+msgid "Pollers"
 msgstr ""
 
 #: pollers.php

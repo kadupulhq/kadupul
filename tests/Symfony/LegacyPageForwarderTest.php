@@ -47,6 +47,7 @@ final class LegacyPageForwarderTest extends TestCase
         return [
             ['about.php', '/about/legacy'],
             ['automation_networks.php', '/automation/networks/legacy'],
+            ['automation_devices.php', '/automation/discovered-devices/legacy'],
             ['automation_snmp.php', '/automation/snmp-options/legacy'],
             ['automation_templates.php', '/automation/templates/legacy'],
             ['cdef.php', '/graph-definitions/cdefs/legacy'],
