@@ -104,11 +104,11 @@ final class BrowserRealmDenialNativeTest extends TestCase
         yield 'database' => [true];
     }
 
-    private function environment(bool $databaseSessions, string $mode = 'normal', bool $optIn = true): array
+    private function environment(bool $databaseSessions, string $mode = 'normal', bool $optIn = true, int $realm = 1): array
     {
         return ['KADUPUL_BROWSER_DENIAL_SOURCE_ROOT' => dirname(__DIR__, 2),'KADUPUL_BROWSER_DENIAL_WORKER_DSN' => $this->dsn,
             'KADUPUL_BROWSER_DENIAL_SESSION_BACKEND' => $databaseSessions ? 'database' : 'files','KADUPUL_BROWSER_DENIAL_HOOK' => $mode,
-            'KADUPUL_BROWSER_DENIAL_OPT_IN' => $optIn ? '1' : '0'];
+            'KADUPUL_BROWSER_DENIAL_OPT_IN' => $optIn ? '1' : '0','KADUPUL_BROWSER_DENIAL_REALM' => (string) $realm];
     }
 
     private function packet(array $environment, bool $databaseSessions): array
@@ -162,6 +162,45 @@ final class BrowserRealmDenialNativeTest extends TestCase
             unlink($reports[0]);
         }
         return $child;
+    }
+
+    /**
+     * The worker's own realm check reads the session's cached realms. After an
+     * administrator changes the account, the next worker must answer from the
+     * stored grants in place, as a native page reload would, for both a grant
+     * and a revocation. Realm 15 is not the page's realm 1, so only that check
+     * decides the outcome.
+     */
+    #[DataProvider('backends')]
+    public function testChangedRealmsAreReadAnewBeforeTheWorkerAuthorizes(bool $databaseSessions): void
+    {
+        $environment = $this->environment($databaseSessions, realm: 15);
+        $packet = $this->packet($environment, $databaseSessions);
+        // reset_perms advances as PermissionMutation and InstallationRealmGrantManager advance it.
+        $epoch = 'UPDATE user_auth SET reset_perms = (reset_perms % 4294967295) + 1 WHERE id = 42';
+        $refused = function () use ($packet, $environment): void {
+            $child = $this->worker($packet, $environment);
+            self::assertSame(['status' => 'failed'], json_decode($child->getOutput(), true, 8), $child->getOutput());
+            self::assertSame(1, $child->getExitCode());
+            self::assertSame('identity', json_decode($child->getErrorOutput(), true, 8, JSON_THROW_ON_ERROR)['phase']);
+        };
+        $admitted = function () use ($packet, $environment): void {
+            $child = $this->worker($packet, $environment);
+            self::assertSame(['status' => 'ok','actor' => 42,'outcome' => 'admitted'], json_decode($child->getOutput(), true, 8), $child->getOutput() . $child->getErrorOutput());
+            self::assertSame(0, $child->getExitCode());
+        };
+
+        // Realm 15 is not held yet.
+        $refused();
+        $this->database->exec('INSERT INTO user_auth_realm (user_id, realm_id) VALUES (42, 15)');
+        $this->database->exec($epoch);
+        $admitted();
+        // The session now caches realm 15 as held.
+        $admitted();
+        $this->database->exec('DELETE FROM user_auth_realm WHERE user_id = 42 AND realm_id = 15');
+        $this->database->exec($epoch);
+        $refused();
+        $refused();
     }
 
     #[DataProvider('backends')]

@@ -11,7 +11,7 @@
 <main>
     <h1>{{ 'Alert Rules'|trans({}, 'alerting') }}</h1>
     {{ alerting.status_notice(status) }}
-    {% if deleted %}<p role="status">{{ 'The alert rule was deleted.'|trans({}, 'alerting') }}</p>{% endif %}
+    {% if deleted %}<output>{{ 'The alert rule was deleted.'|trans({}, 'alerting') }}</output>{% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
     <p><a href="{{ path('alerting_rule_create') }}">{{ 'Create alert rule'|trans({}, 'alerting') }}</a>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes parameters; no supplied URI. #}
