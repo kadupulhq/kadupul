@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Somali Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 21:25-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Somali\n"
@@ -112,7 +112,7 @@ msgstr "Toosi"
 msgid "All Items"
 msgstr "Dhammaan Shayyada"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -127,28 +127,26 @@ msgstr "Ku xir Jaantuska/Jaantusyada"
 msgid "Associate with Aggregate"
 msgstr "Ku xir Isugeynta"
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Jooji"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Nadiifi"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -186,11 +184,10 @@ msgstr "Guji 'Sii wad' si aad uga furto Jaantuska/Jaantusyada soo socda Isugeynt
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Guji 'Sii wad' si aad u dhigto Jaantuska/Jaantusyada Isugeynta ee soo socda Laanta Geedka hoosteeda."
 
-#: aggregate_graphs.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
+#: data_sources.php data_templates.php graph_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Sii wad"
 
@@ -207,10 +204,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Ka abuur Isugeyn Cusub Isugeynno kale"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -218,10 +215,9 @@ msgstr "Caadi ah"
 
 #: aggregate_graphs.php aggregate_templates.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graphs.php
-#: include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Tirtir"
 
@@ -246,12 +242,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Ka fur Isugeynta"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: tree.php user_admin.php
 msgid "Go"
 msgstr "Soco"
 
@@ -275,10 +270,9 @@ msgstr "Jaantusyada"
 msgid "Hide Item Details"
 msgstr "Qari Faahfaahinta Shayga"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +311,9 @@ msgstr "Isugeyn Cusub"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php tree.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "No"
 msgstr "Maya"
 
@@ -332,7 +326,7 @@ msgid "No Graphs Found"
 msgstr "Jaantusyo Lama Helin"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -396,22 +390,21 @@ msgid "Return"
 msgstr "Ku noqo"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/api_automation.php
+#: lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php
+#: lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php
+#: rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Raadi"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Deji/Cusboonaysii Miirayaasha"
 
@@ -428,9 +421,9 @@ msgstr "Muuji Faahfaahinta Shayga"
 msgid "Size"
 msgstr "Cabbirka"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Qaab-dhismeed"
@@ -477,10 +470,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Shid Habka Cilad-saarista Jaantuska"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_queries.php data_sources.php
+#: data_templates.php graph_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php tree.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Haa"
 
@@ -531,9 +524,8 @@ msgstr "Dejinta qaabka wadajirka ah lama xaqiijin karin. Dib u eeg dejinta jaant
 msgid "Deletable"
 msgstr "La tirtiri karo"
 
-#: aggregate_templates.php graphs.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Qaab-dhismeedka Jaantuska"
 
@@ -557,6 +549,10 @@ msgstr "Cinwaanka Qaab-dhismeedka"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Qaab-dhismeedyada"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -925,9 +921,8 @@ msgstr "Hubintii Ugu Dambeysay"
 msgid "Location"
 msgstr "Goobta"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Ma khuseyso"
 
@@ -951,7 +946,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Xog-ururiyeyaasha"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Nadiifi"
 
@@ -975,7 +970,7 @@ msgstr "Magaca SNMP"
 msgid "Select Template"
 msgstr "Dooro Qaab-dhismeedka"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1020,8 +1015,8 @@ msgstr "Ha Tusin"
 msgid "Edit Rule Settings"
 msgstr "Wax ka beddel Dejinta Xeerka"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1259,361 +1254,6 @@ msgstr "Tirada Jaantusyada isticmaalaya Midabkan."
 msgid "Unnamed Color"
 msgstr "Midab Aan Magac Lahayn"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Shaqaynaya"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Dhammaan"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Dhammaan Qalabka"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Dhammaan hagaajinta RRDfile way guuleysteen."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Dabaq Xallinta La Soo Jeediyay"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Cilad-saarista tooska ah ee Isha Xogta dib ayaa loo wadaa hagaajinta ka dib."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Baaritaan"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Amarka"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Isha Xogta"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Talooyinka Dayactirka Isha Xogta"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Cillad-baadhaha Isha Xogta [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Cillad-baadhaha Isha Xogta [ Falanqayntu Way Dhammaystirantay! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Cillad-baadhaha Isha Xogta [ Si Toos ah ayuu u Cusboonaysiinayaa ilaa uu Dhammaystirmo ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Cillad-baadhaha Isha Xogta [ Si Toos ah ayuu u Cusboonaysiinayaa ilaa Faylka RRD la Cusboonaysiiyo ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Cilad-saarista Isha Xogta waxay heshay Aqoonsi Isha Xogta oo aan sax ahayn."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Cilad-saarista Isha Xogta waa la bilaabay."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Isha Xogta ma la mid tahay Faylka RRD?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Hagaajinta Isha Xogta waxay heshay Aqoonsi Isha Xogta oo aan sax ahayn."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Ilaha Xogta"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Khalad-saaris"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Tirtir Dhammaan Baaritaannada"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Tirtir Hubinta"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Waxay go'aamisaa haddii Ururiyaha Xogta ama Bogga Webku ay leeyihiin rukhsadda wax-ku-qorista."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Waxay go'aamisaa haddii Isha Xogta la hawlgeliyay."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Waxay go'aamisaa haddii Isha Xogta ay ku jirto Kaydka Poller-ka."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Waxay go'aamisaa haddii Faylka RRD uu helayay xog wanaagsan dhowaan."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Waxay go'aamisaa haddii Faylka RRD si sax ah loogu qoray."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Waxay go'aamisaa haddii Faylka RRD uu la mid yahay Qaabka Isha Xogta."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Poller-ku ma helay xog sax ah?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Hawlgab"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Faylka RRD ma jiraa?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Waa jiraa"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Fashilmay"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Waqtiga Baaritaanka Koowaad"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Sifada '%s', waxaa laga helay cilladda '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Galka RRA ma u furan yahay wax-ku-qorista poller-ka?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Faylka RRD ma u furan yahay wax-ku-qorista poller-ka?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Isha Xogta ma u dejisan tahay Shaqaynaya?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Cillad"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Cillado"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Cillado ayaa la helay! Waxaa la sugayaa cusboonaysiinta Faylka RRD"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Baaritaanno Ma Jiraan"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Qalab Ma Jiro"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Bilow lama helin! Waxaa la sugayaa cusboonaysiinta Faylka RRD"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Ma Khuseyso"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Weli Lama Baarin"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Khalad-saaris Ma Socoto"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Lama Helin"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Mid ama ka badan oo ah hagaajinta RRDfile way fashilmeen.  Eeg diiwaanka Kadupul si aad u aragto khaladaadka."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Gudbay"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "Poller-ku wuxuu ku shaqeeyaa"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Astaanta"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Isku-habboonaanta RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD La Cusboonaysiiyay"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Milkiilaha Faylka RRD"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Cusboonaysii"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Hadda Cusboonaysii"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Tallaabooyinka Dayactirka [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Tallaabooyinka Dayactirka [ Ka Wado Xallinta Khadka Taliska ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Dib u Samee Falanqaynta"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Natiijooyin"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Wada Wado"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Samee Hubinta"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Ku samee baaritaanno Ilaha Xogta ee hadda la sifeeyay oo xafid natiijooyinka kale"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Socda"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Waqtiga Baaritaanka Labaad"
-
-#: data_debug.php
-msgid "Started"
-msgstr "La bilaabay"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Soo koobidda cilladaha laga helay Isha Xogta."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "Aqoonsiga gudaha ee Isha Xogta."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Isha Xogta ee La Cilad-saarayo"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Taariikhda la Bilaabay Cilad-saarista."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Xaaladda Hubinta Cilad-saarista Isha Xogta."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Isticmaalaha codsaday Cilad-saarista."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Isha Xogta ee la codsaday lama heli karo."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Isticmaale"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Xog Sax ah"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Qiime"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Waxaa la sugayaa in Baaritaanka Isha Xogta uu Dhammaystirmo"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Waxaa la sugayaa falanqaynta iyo cusboonaysiinta Faylka RRD"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Digniin"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Faylka RRD ma la cusboonaysiiyay?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Bogga webku wuxuu ku shaqeeyaa"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Ma awoodnay inaan beddelno cinwaanka?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "La qori karo"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Lama Isticmaalo)"
@@ -1849,6 +1489,12 @@ msgstr "Weydiimaha Xogta ee la isticmaalayo lama tirtiri karo. La isticmaalayo w
 msgid "Data Query Name"
 msgstr "Magaca Weydiinta Xogta"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Isha Xogta"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2027,9 +1673,19 @@ msgstr "(Ka socda Qalabka: %s)"
 msgid "1 Minute"
 msgstr "1 Daqiiqo"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Shaqaynaya"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Isugeynno"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Dhammaan"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2107,6 +1763,11 @@ msgstr "Goobaha Shayga Isha Xogta"
 msgid "Data Source Name"
 msgstr "Magaca Isha Xogta"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Ilaha Xogta"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2167,6 +1828,13 @@ msgstr[1] "Hawlgab ka dhig Ilaha Xogta"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Hawl-gab ka dhig Isha Xogta."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Hawlgab"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2250,6 +1918,10 @@ msgstr "Go'doonsan"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Muddada Xog-ururiyaha"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Astaanta"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -3305,22 +2977,6 @@ msgstr "Bogga dukumeentiga '%s' lagama gaari karin gudaha."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "DIGNIIN: Bogga Kadupul:%s ee Isticmaalaha:%s wuxuu soo saaray Khalad Halis ah %d!"
 
-#: include/global_form.php
-msgid "Class"
-msgstr "Nooca"
-
-#: lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Magaca Qaab-dhismeedka Qalabka"
-
-#: include/global_arrays.php
-msgid "Device Templates"
-msgstr "Qaab-dhismeedyada Qalabka"
-
-#: include/global_arrays.php
-msgid "Unassigned"
-msgstr "Aan la meelayn"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "HALIS: Waa inaad gashaa si aad u hesho qaybtan Kadupul."
@@ -4046,6 +3702,10 @@ msgstr "Qaab-dhismeedka Qalabka lama helin intii lagu jiray Dhoofinta. Fadlan or
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Qaab-dhismeedka Qalabka waa la cusboonaysiiyay. Xasuusnow inaad Isku-duwdo Qalabka si aad dhammaan isbeddellada ugu dirto Qalabka isticmaala Qaab-dhismeedka Qalabka kan."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Qaab-dhismeedyada Qalabka"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -5299,6 +4959,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Lama kordhin karo cabbirka meesha erayga sirta ah, fadlan hubi oggolaanshaha isticmaalaha db"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Aan la meelayn"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Khalad lama filaan ah ayaa dhacay"
 
@@ -5961,6 +5625,10 @@ msgstr "Dooro habka galinta ee Weydiintan Xogta. Habkan galintu wuxuu qeexaa sid
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Dooro habka aad rabto inaad u adeegsato ururinta xogta habkan Gelinta Xogta."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Nooca"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -6997,6 +6665,10 @@ msgstr "Isticmaalka Habka Jiirada wuxuu simaa qaabka jaantusyada iyadoo wax yar 
 #: include/global_form.php
 msgid "VDEF Function"
 msgstr "Hawl-qabadka VDEF"
+
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Qiime"
 
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
@@ -9990,6 +9662,10 @@ msgid "Device Status"
 msgstr "Xaaladda Qalabka"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Magaca Qaab-dhismeedka Qalabka"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "QALAD: Xadadka IP ee qaabka range1-range2 hadda lama taageero."
 
@@ -10050,6 +9726,10 @@ msgstr "Ma jiro Qalab is-waafaqaya"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Shuruudaha Abuurista Geedka Ma Jiraan"
+
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Lama Helin"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -10407,6 +10087,11 @@ msgstr "Nadiifi Diiwaanka"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Dib-u-kaydinta"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Cusboonaysii"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11118,6 +10803,10 @@ msgstr "Qalab La Isku Daray"
 msgid "Damaged Graph"
 msgstr "Jaantus Waxyeelloobay"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Ma Khuseyso"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11549,6 +11238,10 @@ msgstr "Summadaha Waqtiga"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Isticmaal Midabka Nidaamka"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Isticmaale"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13052,6 +12745,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP kuma jiro liiska oggolaanshaha rakibaha ee adeegaha u habaysan ama ma uusan soo celin natiijadii la filayay"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Gudbay"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Dariiqa lama qori karo"
 
@@ -13464,8 +13161,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "DIGNIIN: Qaabka Qalabka ee Nidaamkaaga Hawlgalka Lama Helin. Waxaad u baahan doontaa inaad soo dejiso Qaababka Qalabka ama Xidhmooyinka Kadupul si aad ula socoto seerferkaaga Kadupul."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Digniin"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Web"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "La qori karo"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15435,6 +15140,10 @@ msgstr "Furaha SSL ee Kaydka Xogta Fog"
 msgid "Remote Database User"
 msgstr "Isticmaalaha Kaydka Xogta Fog"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Socda"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "Helitaannada SNMP"
@@ -16119,6 +15828,10 @@ msgstr "KHALAD"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Khalad ayaa ku jira Qaab-dhismeedka"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "Waa jiraa"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17396,6 +17109,10 @@ msgid "Estimated Maximum Records:"
 msgstr "Qiyaasta Diiwaannada Ugu Badan:"
 
 #: utilities.php
+msgid "Failed"
+msgstr "Fashilmay"
+
+#: utilities.php
 msgid "Field Value"
 msgstr "Qiimaha Goobta"
 
@@ -18063,7 +17780,3 @@ msgstr "VDEF-yada [cusub]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF-yada la isticmaalayo lama tirtiri karo. La isticmaalayo waxaa loola jeedaa inuu tixraacayo Jaantus ama Qaab-jaantus."
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""

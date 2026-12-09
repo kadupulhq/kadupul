@@ -63,8 +63,8 @@ class MibCache
                 if ($object_params['otype'] != 'TEXTUAL-CONVENTION') {
                     db_execute_prepared(
                         'INSERT IGNORE INTO `snmpagent_cache`
-						(`oid`, `name`, `mib`, `type`, `otype`, `kind`, `max-access`, `description`)
-						VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                        (`oid`, `name`, `mib`, `type`, `otype`, `kind`, `max-access`, `description`)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                         array($object_params['oid'], $object_name, $object_params['mib'], $object_params['syntax'],
                             $object_params['otype'], $object_params['kind'], $object_params['max-access'],
                             str_replace("\r\n", '<br>', trim($object_params['description'])))
@@ -74,8 +74,8 @@ class MibCache
                         foreach ($object_params['objects'] as $notification_object_index => $notification_object) {
                             db_execute_prepared(
                                 'INSERT INTO `snmpagent_cache_notifications`
-								(`name`, `mib`, `attribute`, `sequence_id`)
-								VALUES (?, ?, ?, ?)',
+                                (`name`, `mib`, `attribute`, `sequence_id`)
+                                VALUES (?, ?, ?, ?)',
                                 array($object_name, $object_params['mib'], $notification_object, $notification_object_index)
                             );
                         }
@@ -83,8 +83,8 @@ class MibCache
                 } else {
                     db_execute_prepared(
                         'INSERT INTO `snmpagent_cache_textual_conventions`
-						(`name`, `mib`, `type`, `description`)
-						VALUES (?, ?, ?, ?)',
+                        (`name`, `mib`, `type`, `description`)
+                        VALUES (?, ?, ?, ?)',
                         array($object_name, $object_params['mib'], $object_params['syntax'], nl2br($object_params['description']))
                     );
                 }
@@ -118,10 +118,10 @@ class MibCache
             if (!isset($this->cache__tables[$this->active_mib][$table])) {
                 $oid_table = db_fetch_cell_prepared(
                     'SELECT oid
-					FROM `snmpagent_cache`
-					WHERE `mib` = ?
-					AND `name` = ?
-					AND `type` = "SEQUENCE OF"',
+                    FROM `snmpagent_cache`
+                    WHERE `mib` = ?
+                    AND `name` = ?
+                    AND `type` = "SEQUENCE OF"',
                     array($this->active_mib, $table)
                 );
 
@@ -163,9 +163,9 @@ class MibCache
     {
         return db_execute_prepared(
             'UPDATE `snmpagent_cache`
-			SET `value` = ?
-			WHERE `mib` = ?
-			AND `name` = ?',
+            SET `value` = ?
+            WHERE `mib` = ?
+            AND `name` = ?',
             array(is_string($value) ? str_replace(array("\r", "\n"), ' ', $value) : $value, $this->active_mib, $this->active_object)
         );
     }
@@ -174,9 +174,9 @@ class MibCache
     {
         return db_fetch_row_prepared(
             'SELECT *
-			FROM snmpagent_cache
-			WHERE name = ?
-			AND mib = ?',
+            FROM snmpagent_cache
+            WHERE name = ?
+            AND mib = ?',
             array($this->active_object, $this->active_mib)
         );
     }
@@ -185,11 +185,11 @@ class MibCache
     {
         return db_execute_prepared(
             'UPDATE snmpagent_cache
-			SET `value` = CASE
-			WHEN `type`="Counter32" AND `value`= 4294967295 THEN 0
-			WHEN `type`="Counter64" AND `value`= 18446744073709551615 THEN 0
-			ELSE `value`+1 END
-			WHERE `mib` = ? AND `name` = ?',
+            SET `value` = CASE
+            WHEN `type`="Counter32" AND `value`= 4294967295 THEN 0
+            WHEN `type`="Counter64" AND `value`= 18446744073709551615 THEN 0
+            ELSE `value`+1 END
+            WHERE `mib` = ? AND `name` = ?',
             array($this->active_mib, $this->active_object)
         );
     }
@@ -210,11 +210,11 @@ class MibCache
 
                     db_execute_prepared(
                         'INSERT INTO `snmpagent_cache`
-						(`oid`, `name`, `mib`, `type`, `otype`, `kind`, `max-access`, `value`)
-						VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-						ON DUPLICATE KEY UPDATE `name`=VALUES(`name`), `mib`=VALUES(`mib`),
-						`type`=VALUES(`type`), `otype`=VALUES(`otype`), `kind`=VALUES(`kind`),
-						`max-access`=VALUES(`max-access`), `value`=VALUES(`value`)',
+                        (`oid`, `name`, `mib`, `type`, `otype`, `kind`, `max-access`, `value`)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        ON DUPLICATE KEY UPDATE `name`=VALUES(`name`), `mib`=VALUES(`mib`),
+                        `type`=VALUES(`type`), `otype`=VALUES(`otype`), `kind`=VALUES(`kind`),
+                        `max-access`=VALUES(`max-access`), `value`=VALUES(`value`)',
                         array($column_params['oid'], $column_params['name'], $column_params['mib'],
                             $column_params['type'], $column_params['otype'], 'Column Data',
                             $column_params['max-access'], str_replace(array("\r", "\n"), ' ', trim((string) $column_params['value']))
@@ -240,10 +240,10 @@ class MibCache
 
                     $entries =  db_fetch_assoc_prepared(
                         'SELECT name, value
-						FROM snmpagent_cache
-						WHERE oid LIKE ?
-						GROUP BY name
-						ORDER BY oid',
+                        FROM snmpagent_cache
+                        WHERE oid LIKE ?
+                        GROUP BY name
+                        ORDER BY oid',
                         array($filter)
                     );
 
@@ -259,10 +259,10 @@ class MibCache
 
                     return db_fetch_cell_prepared(
                         'SELECT value
-						FROM snmpagent_cache
-						WHERE name = ?
-						AND oid LIKE ?
-						LIMIT 1',
+                        FROM snmpagent_cache
+                        WHERE name = ?
+                        AND oid LIKE ?
+                        LIMIT 1',
                         array($column, $filter)
                     );
                 } elseif (is_array($column) && cacti_sizeof($column) > 0) {
@@ -271,8 +271,8 @@ class MibCache
                     /* fetch all values of specific columns given for that MIB table row */
                     $entries = db_fetch_assoc_prepared(
                         "SELECT name, value
-						FROM snmpagent_cache
-						WHERE name IN ('" . implode("','", $column) . "')
+                        FROM snmpagent_cache
+                        WHERE name IN ('" . implode("','", $column) . "')
 						AND oid LIKE ?
 						GROUP BY name
 						ORDER BY oid",
@@ -298,9 +298,9 @@ class MibCache
 
                 $entries = db_fetch_assoc_prepared(
                     'SELECT name, value
-					FROM snmpagent_cache
-					WHERE oid LIKE ?
-					ORDER BY oid',
+                    FROM snmpagent_cache
+                    WHERE oid LIKE ?
+                    ORDER BY oid',
                     array($filter)
                 );
 
@@ -334,8 +334,8 @@ class MibCache
                 $filter = $oid_entry . '.%.%';
 
                 $entries = db_fetch_assoc_prepared("SELECT name, value
-					FROM snmpagent_cache
-					WHERE name IN ('" . implode("','", $column) . "')
+                    FROM snmpagent_cache
+                    WHERE name IN ('" . implode("','", $column) . "')
 					AND oid LIKE ?
 					ORDER BY oid", array($filter));
 
@@ -395,9 +395,9 @@ class MibCache
 
                 if (cacti_sizeof($sql)) {
                     db_execute('INSERT INTO `snmpagent_cache`
-						(name, value, oid, mib)
-						VALUES ' . implode(', ', $sql) . '
-						ON DUPLICATE KEY UPDATE value=VALUES(value)', $sql);
+                        (name, value, oid, mib)
+                        VALUES ' . implode(', ', $sql) . '
+                        ON DUPLICATE KEY UPDATE value=VALUES(value)', $sql);
                 }
 
                 return true;
@@ -418,9 +418,9 @@ class MibCache
         $oid_entry = $this->cache__tables[$this->active_mib][$this->active_table] . '.1.%';
         db_execute_prepared(
             'DELETE FROM `snmpagent_cache`
-			WHERE `mib` = ?
-			AND `otype` = "DATA"
-			AND `oid` LIKE ?',
+            WHERE `mib` = ?
+            AND `otype` = "DATA"
+            AND `oid` LIKE ?',
             array($this->active_mib, $oid_entry)
         );
 
@@ -435,10 +435,10 @@ class MibCache
 
         return db_fetch_assoc_prepared(
             'SELECT *
-			FROM `snmpagent_cache`
-			WHERE `oid` LIKE ?
-			GROUP BY name
-			ORDER BY oid',
+            FROM `snmpagent_cache`
+            WHERE `oid` LIKE ?
+            GROUP BY name
+            ORDER BY oid',
             array($filter)
         );
     }

@@ -186,6 +186,31 @@ PHP;
         self::assertSame(['status' => 'failed'], json_decode($run['stdout'], true, 8, JSON_THROW_ON_ERROR));
     }
 
+    /** @return iterable<string, array{bool, string, string}> */
+    public static function unremovableBuffers(): iterable
+    {
+        yield 'result' => [false, 'session', "throw new RuntimeException('Console output buffer could not be discarded.');"];
+        yield 'typed realm denial' => [true, 'denial-session', "throw new RuntimeException('Console denial output buffer could not be discarded.');"];
+    }
+
+    #[DataProvider('unremovableBuffers')]
+    public function testAnUnremovableOutputBufferFailsClosedInsteadOfHanging(bool $realmDenied, string $phase, string $statement): void
+    {
+        if ($realmDenied) {
+            $this->realmDenialOptIn();
+        }
+        // The drain loops used to retry the failing ob_end_clean() forever, so
+        // the short timeout turns a regression into an error, not a stalled run.
+        $run = $this->worker('bin/legacy-console-menu.php', $this->command(), realmDenied: $realmDenied, unremovableBuffer: true, timeout: 10);
+
+        self::assertSame(1, $run['exit']);
+        // The buffer is flushed at exit; the runner ignores stdout after a failure.
+        self::assertStringEndsWith('{"status":"failed"}', $run['stdout']);
+        self::assertStringNotContainsString('"status":"ok"', $run['stdout']);
+        $diagnostic = json_decode($run['stderr'], true, 4, JSON_THROW_ON_ERROR);
+        self::assertSame([$phase, 'RuntimeException', basename(self::HANDOFF), $this->line($statement)], array_values($diagnostic));
+    }
+
     public function testCommandCannotSelectTheNativeRealmDenialMode(): void
     {
         $command = $this->command();
@@ -421,16 +446,16 @@ PHP;
      * @param list<int> $realms
      * @return array{exit: ?int, stdout: string, stderr: string, state: ?list<mixed>}
      */
-    private function worker(string $script, array|string $input, ?array $session = null, array $realms = [8], bool $hookClosesSession = false, string $measured = self::HANDOFF, bool $settingsProbe = false, bool $realmDenied = false, bool $closeWriteFailure = false): array
+    private function worker(string $script, array|string $input, ?array $session = null, array $realms = [8], bool $hookClosesSession = false, string $measured = self::HANDOFF, bool $settingsProbe = false, bool $realmDenied = false, bool $closeWriteFailure = false, bool $unremovableBuffer = false, float $timeout = 30): array
     {
         $session ??= ['sess_user_id' => 7, 'sess_user_credential' => str_repeat('a', 64)];
-        $scenario = ['autoload' => $this->root . '/include/vendor/autoload.php', 'hook_closes_session' => $hookClosesSession, 'settings_probe' => $settingsProbe, 'realm_denied' => $realmDenied, 'close_write_failure' => $closeWriteFailure, 'session' => $session, 'realms' => $realms];
+        $scenario = ['autoload' => $this->root . '/include/vendor/autoload.php', 'hook_closes_session' => $hookClosesSession, 'settings_probe' => $settingsProbe, 'realm_denied' => $realmDenied, 'close_write_failure' => $closeWriteFailure, 'unremovable_buffer' => $unremovableBuffer, 'session' => $session, 'realms' => $realms];
         file_put_contents($this->directory . '/scenario.json', json_encode($scenario, JSON_THROW_ON_ERROR));
         $label = hash('sha256', $script . ' ' . (is_string($input) ? $input : json_encode($input, JSON_THROW_ON_ERROR)) . ' ' . json_encode($scenario, JSON_THROW_ON_ERROR));
         [$options, $environment] = $this->coverageOptions($measured, true, $label);
         $process = new Process([PHP_BINARY, ...$options, $this->directory . '/' . $script], $this->directory, $environment);
         $process->setInput(is_string($input) ? $input : json_encode($input, JSON_THROW_ON_ERROR));
-        $process->setTimeout(30);
+        $process->setTimeout($timeout);
         $process->run();
         $this->mergeCoverage($measured, $label);
         $state = is_file($this->directory . '/state.json')

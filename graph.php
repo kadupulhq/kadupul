@@ -43,8 +43,8 @@ if (get_request_var('rra_id') == 'all' || isempty_request_var('rra_id')) {
 
 $exists = db_fetch_cell_prepared(
     'SELECT local_graph_id
-	FROM graph_templates_graph
-	WHERE local_graph_id = ?',
+    FROM graph_templates_graph
+    WHERE local_graph_id = ?',
     array(get_request_var('local_graph_id'))
 );
 
@@ -73,10 +73,10 @@ if (get_request_var('action') === 'zoom') {
         get_request_var('rra_id'),
         static function ($selected_rra_id) {
             return db_fetch_row_prepared('SELECT dspr.id, step, steps, dspr.name, `rows`
-			FROM data_source_profiles_rra AS dspr
-			INNER JOIN data_source_profiles AS dsp
-			ON dsp.id=dspr.data_source_profile_id
-			WHERE dspr.id = ?', array($selected_rra_id));
+            FROM data_source_profiles_rra AS dspr
+            INNER JOIN data_source_profiles AS dsp
+            ON dsp.id=dspr.data_source_profile_id
+            WHERE dspr.id = ?', array($selected_rra_id));
         },
         static function () use ($graph_no_data_message): never {
             raise_message('graph_no_data', $graph_no_data_message, MESSAGE_LEVEL_ERROR);
@@ -89,12 +89,12 @@ if (get_request_var('action') === 'zoom') {
 if (in_array(get_request_var('action'), array('view', 'zoom'), true)) {
     $graph = db_fetch_row_prepared(
         'SELECT gtg.local_graph_id, width, height, title_cache, gtg.graph_template_id, h.id AS host_id, h.disabled
-		FROM graph_templates_graph AS gtg
-		INNER JOIN graph_local AS gl
-		ON gtg.local_graph_id = gl.id
-		LEFT JOIN host AS h
-		ON gl.host_id = h.id
-		WHERE gtg.local_graph_id = ?',
+        FROM graph_templates_graph AS gtg
+        INNER JOIN graph_local AS gl
+        ON gtg.local_graph_id = gl.id
+        LEFT JOIN host AS h
+        ON gl.host_id = h.id
+        WHERE gtg.local_graph_id = ?',
         array(get_request_var('local_graph_id'))
     );
 
@@ -319,12 +319,12 @@ switch (get_request_var('action')) {
 
         /* find the step and how often this graph is updated with new data */
         $ds_step = db_fetch_cell_prepared('SELECT
-		data_template_data.rrd_step
-		FROM (data_template_data, data_template_rrd, graph_templates_item)
-		WHERE graph_templates_item.task_item_id = data_template_rrd.id
-		AND data_template_rrd.local_data_id = data_template_data.local_data_id
-		AND graph_templates_item.local_graph_id = ?
-		LIMIT 0,1', array(get_request_var('local_graph_id')));
+        data_template_data.rrd_step
+        FROM (data_template_data, data_template_rrd, graph_templates_item)
+        WHERE graph_templates_item.task_item_id = data_template_rrd.id
+        AND data_template_rrd.local_data_id = data_template_data.local_data_id
+        AND graph_templates_item.local_graph_id = ?
+        LIMIT 0,1', array(get_request_var('local_graph_id')));
         $ds_step = empty($ds_step) ? 300 : $ds_step;
         $seconds_between_graph_updates = ($ds_step * $rra['steps']);
 
