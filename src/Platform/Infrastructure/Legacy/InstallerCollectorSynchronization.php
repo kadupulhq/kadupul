@@ -32,9 +32,9 @@ final readonly class InstallerCollectorSynchronization
         $timeout   = array();
 
         $pollers = $this->native->call('db_fetch_assoc', 'SELECT id, status, UNIX_TIMESTAMP() - UNIX_TIMESTAMP(last_update) AS gap
-		FROM poller
-		WHERE id > 1
-		AND disabled = ""');
+        FROM poller
+        WHERE id > 1
+        AND disabled = ""');
 
         if (!is_array($pollers)) {
             throw new \RuntimeException('Collector synchronization inventory is unavailable.');
@@ -65,8 +65,8 @@ final readonly class InstallerCollectorSynchronization
                         $confirmed = $this->native->call(
                             'db_execute_prepared',
                             'UPDATE poller
-						SET last_sync = NOW()
-						WHERE id = ?',
+                        SET last_sync = NOW()
+                        WHERE id = ?',
                             [$poller['id']]
                         );
                         if ($confirmed === false) {

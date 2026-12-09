@@ -69,6 +69,7 @@ function symfony_integration_required_paths(string $handler, array $legacyCaller
         'src/Graphing/Domain/PaletteCsv.php',
         'src/Graphing/Infrastructure/Legacy/LegacyPaletteColorStore.php',
         'src/Graphing/Infrastructure/Legacy/PaletteSql.php',
+        'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php',
         'src/Graphing/Infrastructure/Legacy/LegacyPaletteColorAccess.php',
         'src/Graphing/Infrastructure/Legacy/LegacyPaletteColorPreferences.php',
         'src/Graphing/Infrastructure/Symfony/Controller/PaletteColorCsvController.php',

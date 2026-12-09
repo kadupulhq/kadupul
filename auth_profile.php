@@ -122,7 +122,7 @@ function api_auth_clear_user_settings()
         if (isset_request_var('tab') && get_nfilter_request_var('tab') == 'general') {
             db_execute_prepared(
                 'DELETE FROM settings_user
-				WHERE user_id = ? AND name != \'auth_credential_generation\'',
+                WHERE user_id = ? AND name != \'auth_credential_generation\'',
                 array($user)
             );
 
@@ -153,8 +153,8 @@ function api_auth_clear_user_setting($name)
         if (isset_request_var('tab') && get_nfilter_request_var('tab') == 'general') {
             db_execute_prepared(
                 'DELETE FROM settings_user
-				WHERE user_id = ?
-				AND name = ?',
+                WHERE user_id = ?
+                AND name = ?',
                 array($user, $name)
             );
 
@@ -163,8 +163,8 @@ function api_auth_clear_user_setting($name)
                     if (isset($settings[$name]['default'])) {
                         db_execute_prepared(
                             'INSERT INTO settings_user
-							(name, value, user_id)
-							VALUES (?, ?, ?)',
+                            (name, value, user_id)
+                            VALUES (?, ?, ?)',
                             array($name, $settings[$name]['default'], $user)
                         );
 
@@ -214,8 +214,8 @@ function api_auth_update_user_setting($name, $value)
 
                     db_execute_prepared(
                         'REPLACE INTO settings_user
-						(name, value, user_id)
-						VALUES (?, ?, ?)',
+                        (name, value, user_id)
+                        VALUES (?, ?, ?)',
                         array($name, $value, $user)
                     );
 
@@ -238,8 +238,8 @@ function form_save()
     if (isset_request_var('full_name') && isset_request_var('email_address') && isset($_SESSION['sess_user_id'])) {
         db_execute_prepared(
             "UPDATE user_auth
-			SET full_name = ?, email_address = ?
-			WHERE id = ?",
+            SET full_name = ?, email_address = ?
+            WHERE id = ?",
             array(
                 get_nfilter_request_var('full_name'),
                 get_nfilter_request_var('email_address'),
@@ -298,8 +298,8 @@ function settings()
 
     $current_user = db_fetch_row_prepared(
         'SELECT *
-		FROM user_auth
-		WHERE id = ?',
+        FROM user_auth
+        WHERE id = ?',
         array($_SESSION['sess_user_id'])
     );
 
@@ -415,9 +415,9 @@ function settings()
 
                         $form_array[$field_name]['items'][$sub_field_name]['value'] =  db_fetch_cell_prepared(
                             'SELECT value
-							FROM settings_user
-							WHERE name = ?
-							AND user_id = ?',
+                            FROM settings_user
+                            WHERE name = ?
+                            AND user_id = ?',
                             array($sub_field_name, $_SESSION['sess_user_id'])
                         );
                     }
@@ -428,9 +428,9 @@ function settings()
 
                     $user_row = db_fetch_row_prepared(
                         'SELECT value
-						FROM settings_user
-						WHERE name = ?
-						AND user_id = ?',
+                        FROM settings_user
+                        WHERE name = ?
+                        AND user_id = ?',
                         array($field_name, $_SESSION['sess_user_id'])
                     );
 
