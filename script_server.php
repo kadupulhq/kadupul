@@ -430,7 +430,9 @@ function parseArgs($string, &$str_list, $debug = false)
     $delimited  = false;
     $str_list   = array();
 
-    if ($debug) echo "String: '" . $string . "'\n";
+    if ($debug) {
+        echo "String: '" . $string . "'\n";
+    }
 
     foreach ($delimiters as $delimiter) {
         if (strpos($string, $delimiter) !== false) {
@@ -443,7 +445,9 @@ function parseArgs($string, &$str_list, $debug = false)
     if (!$delimited) {
         $str_list = explode(' ', $string);
 
-        if ($debug) echo "Output: '" . implode(",", $str_list) . "'\n";
+        if ($debug) {
+            echo "Output: '" . implode(",", $str_list) . "'\n";
+        }
 
         return true;
     }
@@ -530,7 +534,9 @@ function parseArgs($string, &$str_list, $debug = false)
         $str_list[] = $curstr;
     }
 
-    if ($debug) echo "Output: '" . implode(",", $str_list) . "'\n";
+    if ($debug) {
+        echo "Output: '" . implode(",", $str_list) . "'\n";
+    }
 
     return $parse_ok;
 }

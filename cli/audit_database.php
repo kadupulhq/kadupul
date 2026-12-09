@@ -732,7 +732,7 @@ function make_column_props(&$dbc)
     if ($dbc['table_null'] == 'YES') {
         if ($dbc['table_default'] == 'NULL') {
             // Ignore
-        } elseif ($dbc['table_default'] === NULL) {
+        } elseif ($dbc['table_default'] === null) {
             // Ignore
         } elseif ($dbc['table_default'] === '') {
             // Ignore
@@ -741,7 +741,7 @@ function make_column_props(&$dbc)
         } else {
             $alter_cmd .= ' DEFAULT CURRENT_TIMESTAMP';
         }
-    } elseif ($dbc['table_default'] !== 'NULL' && $dbc['table_default'] !== NULL) {
+    } elseif ($dbc['table_default'] !== 'NULL' && $dbc['table_default'] !== null) {
         if ($dbc['table_default'] == 'CURRENT_TIMESTAMP') {
             $alter_cmd .= ' DEFAULT CURRENT_TIMESTAMP';
         } elseif ($dbc['table_extra'] != 'auto_increment') {
