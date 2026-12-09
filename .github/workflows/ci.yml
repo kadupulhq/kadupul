@@ -319,11 +319,12 @@ jobs:
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/profile-store-phpunit.cache" Symfony/DataSourceProfileStoreDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/debug-store-phpunit.cache" Symfony/DataSourceDebugStoreDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/session-revocation-phpunit.cache" Symfony/NativeSessionRevocationDatabaseTest.php
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/removed-account-cache-phpunit.cache" Symfony/RemovedAccountPermissionCacheNativeTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/login-parity-phpunit.cache" Symfony/LocalLoginParityTest.php Symfony/BasicLoginParityTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/graph-template-input-phpunit.cache" Symfony/GraphTemplateInputEditorDatabaseTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/administration-list-phpunit.cache" Symfony/AdministrationCatalogNativeTest.php Symfony/RelationshipCatalogNativeTest.php Symfony/IdentityRelationshipsNativeTest.php Symfony/IdentitySettingsNativeTest.php Symfony/NativeAdministrativeActorPolicyTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/system-diagnostics-phpunit.cache" Symfony/SystemDiagnosticsDatabaseTest.php
-        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/management-catalog-phpunit.cache" Symfony/ManagementCatalogNativeTest.php Symfony/MappingMetadataNativeTest.php Symfony/InstanceCatalogNativeTest.php
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/management-catalog-phpunit.cache" Symfony/ManagementCatalogNativeTest.php Symfony/MappingMetadataNativeTest.php Symfony/InstanceCatalogNativeTest.php Symfony/TemplateDetailsNativeTest.php Symfony/ConfigurationDetailsNativeTest.php Symfony/UsageDetailsNativeTest.php Symfony/ReportPluginDetailsNativeTest.php Symfony/OperationalStatusNativeTest.php Symfony/ReferenceDetailsNativeTest.php Symfony/TemplateDependenciesNativeTest.php Symfony/FunctionReferencesNativeTest.php Symfony/CollectionDetailsNativeTest.php Symfony/GraphPresentationNativeTest.php Symfony/QueueInspectionNativeTest.php
         php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/group-settings-presence-phpunit.cache" Symfony/GroupSettingsPresenceNativeTest.php
         # The data query worker test loads cacti.sql into its own random schema,
         # which needs the disposable server's administrator identity.
@@ -349,6 +350,9 @@ jobs:
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           RRDTOOL_TEST_BINARY=/usr/bin/rrdtool \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/boost-application-phpunit.cache" Symfony/BoostApplicationNativeTest.php
+        KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
+          KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
+          php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-query-fields-phpunit.cache" Symfony/DataQueryFieldsWorkerNativeTest.php
         # Use the disposable matrix server's existing administrator identity;
         # the probe creates/drops only its own random schema in a finally block.
         KADUPUL_REFERENCE_TEST_DSN="$KADUPUL_TEST_MYSQL_DSN" \
@@ -837,6 +841,8 @@ jobs:
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/gprint_preset_http.py
       - name: Verify RRD check through HTTP and MariaDB
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/rrdcheck_http.py
+      - name: Verify the RRD Cleaner and spike removal through HTTP and MariaDB
+        run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/rrd_cleaner_http.py
       - name: Verify CDEFs through HTTP and MariaDB
         run: mise exec "php@$KADUPUL_OFFLINE_FIXTURE_PHP_VERSION" python@3.12.12 -- python tests/Symfony/cdef_http.py
       - name: Verify color templates through HTTP and MariaDB

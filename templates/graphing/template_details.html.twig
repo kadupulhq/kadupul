@@ -1,0 +1,13 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'template-details', prefix: 'template'} %}
+{% block note %}<p>{{ 'Stored template metadata only. Overrides and expressions are shown as recorded; effective runtime values are not calculated.'|trans }}</p>{% endblock %}
+{% block cell %}{% if column starts with 't_' %}{{ (value == 'on' ? 'Yes' : 'No')|trans }}
+{% elseif column == 'active' %}{{ (value == 'on' ? 'Enabled' : 'Disabled')|trans }}
+{% elseif column == 'image_format' %}{{ {1: 'PNG', 2: 'GIF', 3: 'SVG'}[value] ?? value }}
+{% elseif value is null or value is same as('') %}{{ (column == 'name' ? 'Unnamed' : 'None')|trans }}
+{% else %}{{ value }}{% endif %}{% endblock %}

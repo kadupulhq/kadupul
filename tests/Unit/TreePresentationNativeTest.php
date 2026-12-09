@@ -44,6 +44,7 @@ test('tree presentation retains persisted ordering selections and edit controls'
             libxml_use_internal_errors($prior);
         }
         $xpath = new \DOMXPath($document);
+        expect($result['status'])->toBe($expected['status'] ?? 200);
         if (isset($expected['response'])) {
             expect($result['html'])->toBe($expected['response']);
         } elseif (isset($expected['confirm'])) {
@@ -63,14 +64,16 @@ test('tree presentation retains persisted ordering selections and edit controls'
             expect((int) $cache['total_rows'])->toBe($expected['total'] ?? count($expected['ids']));
             expect($result['count_hashes'])->toBe([$cache['hash']]);
         } else {
-            expect($xpath->query('//form[@id="tree_edit" and @action="tree.php" and @method="post"]')->length)->toBe(1);
-            expect($xpath->evaluate('string(//input[@name="id"]/@value)'))->toBe((string) $expected['id']);
-            if ($expected['id'] > 0) expect($xpath->evaluate('string(//input[@name="name"]/@value)'))->toBe('Tree & alpha');
+            // The settings form and the lock moved to Symfony; the item editor links there.
+            expect($xpath->query('//form[@id="tree_edit"]')->length)->toBe(0);
+            expect($xpath->query('//a[@href="app.php/graphing/trees/' . $expected['id'] . '/edit"]')->length)->toBe(1);
+            expect($document->textContent)->toContain('Trees [edit: Tree & alpha]');
         }
         foreach ($expected['attributes'] ?? [] as $selector => $count) expect($xpath->query($selector)->length)->toBe($count);
         foreach ($expected['text'] ?? [] as $text) expect($document->textContent)->toContain($text);
         expect(count($result['tree_queries']))->toBeLessThanOrEqual(15);
-        if (isset($expected['id']) && $expected['id'] > 0) {
+        // The item editor page and the device search count devices through the shared row cache.
+        if ((isset($expected['id']) && $expected['id'] > 0) || isset($expected['device_total'])) {
             expect($result['row_cache'])->toHaveCount(1);
             $cache = $result['row_cache'][0];
             expect((int) $cache['user_id'])->toBe(1)->and($cache['class'])->toBe('device');
@@ -81,10 +84,10 @@ test('tree presentation retains persisted ordering selections and edit controls'
             $sources = \NativeTreePresentation::sources();
             $markers = \NativeTreePresentation::markers();
             $report = $directory . '/tree.coverage';
-            // Lookup/write endpoints do not render a form. Their real controller
-            // execution remains mandatory; rendering scenarios also require the
-            // physical form helper rather than an included-but-unused file.
-            $hitSources = isset($expected['response']) ? ['tree.php'] : ['tree.php', 'lib/html_form.php'];
+            // Lookup/write endpoints render nothing. Their real controller execution
+            // remains mandatory; the item editor page also draws its boxes through
+            // the physical HTML helpers rather than an included-but-unused file.
+            $hitSources = isset($expected['response']) ? ['tree.php'] : ['tree.php', 'lib/html.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources);
             if (!empty($expected['controls'])) expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/tree-presentation-native.php', $input, $sources, $markers, $hitSources, 'cli/refresh_csrf.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
@@ -98,28 +101,28 @@ test('tree presentation retains persisted ordering selections and edit controls'
     $tree = ['id' => 7, 'name' => 'Tree & alpha', 'sequence' => 1, 'sort_type' => 'TREE_ORDERING_NONE', 'enabled' => 'on'];
     $rows = ['graph_tree' => [$tree, array_replace($tree, ['id' => 8, 'name' => 'Beta', 'sequence' => 2, 'enabled' => '']),
         array_replace($tree, ['id' => 9, 'name' => 'Gamma', 'sequence' => 3])]];
-    $cases = ['empty tree list' => [['request' => []], ['ids' => [], 'text' => ['No Trees Found']]],
-        'new tree editor' => [['request' => ['action' => 'edit']], ['id' => 0]],
-        'existing unlocked editor' => [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $rows], ['id' => 7, 'attributes' => ['//input[@id="lock"]' => 1]]],
-        'three persisted ordered trees' => [['request' => [], 'rows' => $rows], ['ids' => [7, 8, 9], 'controls' => true,
-            'attributes' => ['//a[contains(concat(" ",normalize-space(@class)," ")," cactiPostAction ") and @href="#" and contains(@data-url,"action=tree_down") and contains(@data-url,"id=7")]' => 1, '//a[contains(concat(" ",normalize-space(@class)," ")," cactiPostAction ") and @href="#" and contains(@data-url,"action=tree_up") and contains(@data-url,"id=9")]' => 1]]],
-        'tree name search' => [['request' => ['filter' => 'alpha'], 'rows' => $rows], ['ids' => [7]]],
-        'second tree page' => [['request' => ['rows' => 1, 'page' => 2], 'rows' => $rows], ['ids' => [8], 'total' => 3]],
-        'reverse tree order' => [['request' => ['sort_column' => 'name', 'sort_direction' => 'DESC'], 'rows' => $rows], ['ids' => [7, 9, 8]]]];
-    foreach ([1, 2, 3, 4] as $action) $cases['tree bulk confirmation ' . $action] = [['request' => ['action' => 'actions', 'drp_action' => (string) $action], 'post' => ['chk_7' => 'on', 'chk_8' => 'on'], 'rows' => $rows], ['confirm' => $action]];
+    // The list, its bulk actions and order, and the settings form are Symfony routes; their tests cover them.
+    $cases = ['existing unlocked editor' => [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $rows], ['id' => 7, 'controls' => true,
+        'attributes' => ['//span[@id="lock"]' => 1, '//span[@id="unlock"]' => 0, '//input[@id="addbranch"]' => 0, '//input[@id="lock" or @id="unlock"]' => 0],
+        'text' => ['To Edit this tree, you must first lock it by pressing the Edit Tree button.']]]];
+    // Opening another tree than the one last edited resets the editor's remembered selection.
+    $cases['editor after another tree'] = [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $rows, 'session' => ['sess_tree_id' => 8]], ['id' => 7, 'text' => ['var reset=true;']]];
+    $cases['existing unlocked editor'][1]['text'][] = 'var reset=false;';
     $locked = $rows;
     $locked['graph_tree'][0]['locked'] = 1;
     $locked['graph_tree'][0]['modified_by'] = 1;
     $locked['graph_tree'][0]['locked_date'] = '2026-01-01 12:00:00';
-    $cases['owned locked tree editor'] = [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $locked], ['id' => 7, 'attributes' => ['//input[@id="unlock"]' => 1, '//input[@id="addbranch"]' => 1]]];
-    foreach (['tree_down' => 7, 'tree_up' => 8] as $action => $id) {
-        $cases[$action . ' preserves adjacent tree metadata'] = [['request' => ['action' => $action, 'id' => $id], 'post' => [], 'mode' => 'sequence', 'rows' => $rows,
-            'changes' => ['graph_tree' => [7 => ['sequence' => 2], 8 => ['sequence' => 1]]]], ['response' => '']];
-    }
+    $cases['owned locked tree editor'] = [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $locked], ['id' => 7, 'attributes' => ['//span[@id="unlock"]' => 1, '//input[@id="addbranch"]' => 1]]];
+    // Another account's lock leaves the items read-only, as legacy intended but its script did not do.
+    $other = $locked;
+    $other['graph_tree'][0]['modified_by'] = 5;
+    $cases['tree locked by another account'] = [['request' => ['action' => 'edit', 'id' => 7], 'rows' => $other], ['id' => 7,
+        'attributes' => ['//span[@id="lock"]' => 1, '//input[@id="addbranch"]' => 0], 'text' => ['To edit the tree, you must first unlock it and then lock it as yourself']]];
     $branches = $rows + ['graph_tree_items' => [['id' => 21, 'graph_tree_id' => 7, 'title' => 'Branch & alpha', 'host_grouping_type' => 'HOST_GROUPING_GRAPH_TEMPLATE'],
         ['id' => 22, 'graph_tree_id' => 8, 'title' => 'Adjacent branch', 'host_grouping_type' => 'HOST_GROUPING_GRAPH_TEMPLATE']]];
     $cases['actual host grouping lookup'] = [['request' => ['action' => 'get_host_sort', 'nodeid' => 'tbranch:21'], 'rows' => $branches], ['response' => 'hsgt']];
-    $cases['missing host grouping lookup'] = [['request' => ['action' => 'get_host_sort', 'nodeid' => 'tbranch:999'], 'rows' => $branches], ['response' => '']];
+    // A branch that does not exist names no tree, so the tree permission check refuses it before the lookup.
+    $cases['missing host grouping lookup'] = [['request' => ['action' => 'get_host_sort', 'nodeid' => 'tbranch:999'], 'rows' => $branches], ['response' => 'Permission Denied']];
     $cases['persisted host grouping change'] = [['request' => ['action' => 'set_host_sort', 'nodeid' => 'tbranch:21', 'type' => 'hsdq'], 'post' => [], 'mode' => 'host-sort', 'rows' => $branches,
         'changes' => ['graph_tree_items' => [21 => ['host_grouping_type' => 'HOST_GROUPING_DATA_QUERY_INDEX']]]], ['response' => '']];
     foreach (['inherit' => 'TREE_ORDERING_INHERIT', 'manual' => 'TREE_ORDERING_NONE', 'alpha' => 'TREE_ORDERING_ALPHABETIC',
@@ -130,5 +133,38 @@ test('tree presentation retains persisted ordering selections and edit controls'
         $lookup['graph_tree_items'][0]['sort_children_type'] = $value;
         $cases['actual branch sort lookup ' . $type] = [['request' => ['action' => 'get_branch_sort', 'nodeid' => 'tbranch:21'], 'rows' => $lookup], ['response' => $type]];
     }
+    $cases['missing host grouping lookup'][1]['status'] = 403;
+    // Forms and links for what moved to Symfony expire without writing; the list and a new tree redirect there.
+    foreach (['actions', 'lock', 'unlock', 'sortasc', 'tree_up', 'ajax_dnd'] as $action) {
+        $cases['moved ' . $action . ' request'] = [['request' => ['action' => $action, 'id' => 7], 'post' => [], 'rows' => $rows],
+            ['status' => 409, 'response' => 'This Tree form has expired. Open the tree again and use its current form.']];
+    }
+    $cases['new tree editor'] = [['request' => ['action' => 'edit'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['deleted tree editor'] = [['request' => ['action' => 'edit', 'id' => 99], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['tree list bookmark'] = [['request' => ['filter' => 'alpha', 'rows' => '50', 'page' => '2'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    $cases['cleared tree list bookmark'] = [['request' => ['clear' => 'true', 'filter' => 'alpha'], 'rows' => $rows], ['status' => 302, 'response' => '']];
+    // The item editor's own requests check the tree they name.
+    $roots = $branches;
+    foreach ($roots['graph_tree_items'] as &$item) $item += ['parent' => 0, 'position' => 1];
+    unset($item);
+    $cases['item request in a permitted tree'] = [['request' => ['action' => 'get_node', 'tree_id' => 7, 'id' => '#'], 'rows' => $roots],
+        ['response' => "\t\t\t<ul>\n\t\t\t\t<li class='jstree-closed' id='tbranch:21'>Branch &amp; alpha</li>\n\t\t\t</ul>\n"]];
+    $cases['item request without a tree'] = [['request' => ['action' => 'rename_node', 'tree_id' => 0, 'id' => 'tbranch:21', 'text' => 'x'], 'post' => [], 'rows' => $branches], ['status' => 403, 'response' => 'Permission Denied']];
+    $cases['sort request naming no branch'] = [['request' => ['action' => 'get_branch_sort', 'nodeid' => 'thost:5'], 'rows' => $branches], ['status' => 403, 'response' => 'Permission Denied']];
+    // The item editor's search boxes: a site limits both name matches, and the ID lists select only what they name.
+    $inventory = $rows + ['sites' => [['id' => 1, 'name' => 'North'], ['id' => 2, 'name' => 'South']],
+        'host' => [['id' => 31, 'site_id' => 1, 'hostname' => 'a.example', 'description' => 'core-a'],
+            ['id' => 32, 'site_id' => 2, 'hostname' => 'core-b.example', 'description' => 'edge'],
+            ['id' => 33, 'site_id' => 1, 'hostname' => 'c.example', 'description' => 'access']],
+        'graph_local' => [['id' => 41, 'host_id' => 31], ['id' => 42, 'host_id' => 32], ['id' => 43, 'host_id' => 33]],
+        'graph_templates_graph' => [['id' => 51, 'local_graph_id' => 41, 'title_cache' => 'Traffic core-a'],
+            ['id' => 52, 'local_graph_id' => 42, 'title_cache' => 'Traffic edge'], ['id' => 53, 'local_graph_id' => 43, 'title_cache' => 'Traffic access']]];
+    $settings = ['autocomplete_rows' => '30'];
+    $cases['device search within a site'] = [['request' => ['action' => 'hosts', 'filter' => 'core', 'site_id' => '1'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='thost:31' data-jstree='{ \"type\" : \"device\"}'>core-a (a.example)</li></ul>\n", 'device_total' => 1]];
+    $cases['graph search within a site'] = [['request' => ['action' => 'graphs', 'site_id' => '1'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='tgraph:43' data-jstree='{ \"type\": \"graph\" }'>Traffic access</li></ul><ul><li id='tgraph:41' data-jstree='{ \"type\": \"graph\" }'>Traffic core-a</li></ul>"]];
+    $cases['graph search for devices'] = [['request' => ['action' => 'graphs', 'host_id' => '32,33'], 'rows' => $inventory, 'settings' => $settings],
+        ['response' => "<ul><li id='tgraph:43' data-jstree='{ \"type\": \"graph\" }'>Traffic access</li></ul><ul><li id='tgraph:42' data-jstree='{ \"type\": \"graph\" }'>Traffic edge</li></ul>"]];
     return $cases;
 });
