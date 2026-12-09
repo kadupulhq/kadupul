@@ -425,9 +425,9 @@ function poll_for_data()
             foreach ($local_data_ids as $local_data_id) {
                 $items = db_fetch_assoc_prepared(
                     'SELECT *
-				FROM poller_item
-				WHERE host_id = ?
-				AND local_data_id = ?',
+                FROM poller_item
+                WHERE host_id = ?
+                AND local_data_id = ?',
                     array($host_id, $local_data_id)
                 );
 

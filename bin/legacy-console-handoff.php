@@ -30,6 +30,12 @@ if (PHP_SAPI !== 'cli') {
 // plugin-owned exits retain their native behavior. A source-owned query Closure
 // may overlay validated native page context before bootstrap. These settings
 // are never command input.
+//
+// After an administrator changes the account, native realm checks would print
+// a reload marker and exit, which a worker cannot follow. Refresh the session's
+// cached grants in place, as link.php does, so every realm check that follows
+// reads the stored grants anew.
+defined('CACTI_LINK_SYNC_PERMISSIONS') || define('CACTI_LINK_SYNC_PERMISSIONS', true);
 define('KADUPUL_BROWSER_COMPATIBILITY', true);
 define('KADUPUL_REDACT_DATABASE_LOGS', true);
 define('KADUPUL_THROW_DATABASE_ERRORS', true);
@@ -127,7 +133,11 @@ try {
     $phase = 'session';
     \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
     while (ob_get_level() > 0) {
-        ob_end_clean();
+        // A buffer opened without PHP_OUTPUT_HANDLER_REMOVABLE never closes, and
+        // PHP flushes it to stdout at exit, so no clean result can be written.
+        if (!ob_end_clean()) {
+            throw new RuntimeException('Console output buffer could not be discarded.');
+        }
     }
     echo json_encode(['status' => 'ok', 'actor' => $command['actor']] + $result, JSON_THROW_ON_ERROR | $consoleHandoff['json']);
 } catch (Throwable $error) {
@@ -147,7 +157,9 @@ try {
             $phase = 'denial-session';
             \Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerSession::close();
             while (ob_get_level() > 0) {
-                ob_end_clean();
+                if (!ob_end_clean()) {
+                    throw new RuntimeException('Console denial output buffer could not be discarded.');
+                }
             }
             echo json_encode(['status' => 'ok', 'actor' => $command['actor'], 'outcome' => 'denied'], JSON_THROW_ON_ERROR);
             return;
@@ -155,8 +167,9 @@ try {
             $error = $denialError;
         }
     }
-    while (ob_get_level() > 0) {
-        ob_end_clean();
+    // Stop at a buffer that cannot be removed. Its content still reaches stdout
+    // at exit, which the runner never parses after a nonzero exit status.
+    while (ob_get_level() > 0 && ob_end_clean()) {
     }
     // Only fixed diagnostic fields cross stderr. Never emit exception messages,
     // arguments, captured HTML, plugin output, session data or credentials.

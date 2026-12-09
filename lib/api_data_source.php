@@ -21,8 +21,11 @@ function api_data_source_cache_crc_update($poller_id, $variable = 'poller_replic
 		SET value = ?, name = ?',
         array($hash, $variable . '_' . $poller_id)
     );
-    if ($web_scope === null) $write();
-    else $web_scope->checked($write);
+    if ($web_scope === null) {
+        $write();
+    } else {
+        $web_scope->checked($write);
+    }
 }
 
 /* api_data_source_deletable - tells you if a data source can be removed

@@ -12,8 +12,6 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-// Refresh native permission caches in place, as the migrated link viewer does.
-define('CACTI_LINK_SYNC_PERMISSIONS', true);
 $consoleHandoff = [
     'page' => 'index.php',
     'path' => 'index_path',
