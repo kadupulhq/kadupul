@@ -294,7 +294,7 @@ include/csrf.php	anonymous-allowed	fragment without bootstrap, reviewed at bc25f
 include/global.php	web-server-denied	nginx; apache .htaccess
 include/global_arrays.php	anonymous-allowed	fragment without bootstrap, reviewed at ac29aeddf690; included by include/global.php, lib/api_aggregate.php, lib/boost.php
 include/global_constants.php	anonymous-allowed	fragment without bootstrap, reviewed at 44950e59dd15; included by include/global.php
-include/global_form.php	anonymous-allowed	fragment without bootstrap, reviewed at a090a2ffe3fc; included by include/global.php
+include/global_form.php	anonymous-allowed	fragment without bootstrap, reviewed at 68011fc3b2dc; included by include/global.php
 include/global_languages.php	anonymous-allowed	fragment without bootstrap, reviewed at 251fe2830232; included by include/global.php
 include/global_session.php	anonymous-allowed	fragment without bootstrap, reviewed at e66eb6f808d1; included by auth_changepassword.php, auth_login.php, graph_realtime.php
 include/global_settings.php	anonymous-allowed	fragment without bootstrap, reviewed at e78c0ea5155a; included by include/global.php

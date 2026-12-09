@@ -8,9 +8,10 @@ declare(strict_types=1);
  */
 
 // Fixed private fixture descriptor. No command field selects the script or mode.
+// The test environment may name an extra realm other than the page's realm 1.
 $consoleHandoff=[
     'page'=>'user_group_admin.php','path'=>'page_path','suffix'=>'/user_group_admin.php',
-    'keys'=>[], 'valid'=>static fn(array $command):bool=>true, 'realm'=>1,
+    'keys'=>[], 'valid'=>static fn(array $command):bool=>true, 'realm'=>(int) (getenv('KADUPUL_BROWSER_DENIAL_REALM') ?: 1),
     'run'=>static fn(array $command):array=>['outcome'=>'admitted'], 'json'=>0,
     'realm_denial'=>getenv('KADUPUL_BROWSER_DENIAL_OPT_IN')==='1',
 ];

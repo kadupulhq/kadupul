@@ -11,11 +11,16 @@ namespace Kadupul\Graphing\Application\Query;
 
 use Kadupul\Graphing\Application\Port\PaletteColorAccess;
 use Kadupul\Graphing\Application\Port\PaletteColorStore;
+use Kadupul\Graphing\Domain\PaletteColor;
 
 final readonly class FindPaletteColors
 {
     public function __construct(private PaletteColorAccess $access, private PaletteColorStore $presets) {}
 
+    /**
+     * @param list<int> $ids
+     * @return array<PaletteColor>
+     */
     public function __invoke(array $ids): array
     {
         $this->access->authorize();
