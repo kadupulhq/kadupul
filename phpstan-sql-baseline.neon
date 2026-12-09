@@ -382,13 +382,7 @@ parameters:
 			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
 			identifier: kadupul.dynamicSql
 			count: 1
-			path: src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php
-
-		-
-			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
-			identifier: kadupul.dynamicSql
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/GprintPresetSql.php
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
 			message: '#^SQL passed to PDO\:\:query\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
@@ -401,12 +395,6 @@ parameters:
 			identifier: kadupul.dynamicSql
 			count: 1
 			path: src/Graphing/Infrastructure/Legacy/LegacyDeviceTreePlacement.php
-
-		-
-			message: '#^SQL passed to PDO\:\:prepare\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'
-			identifier: kadupul.dynamicSql
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/PaletteSql.php
 
 		-
 			message: '#^SQL passed to Doctrine\\DBAL\\Connection\:\:fetchNumeric\(\) is built from a runtime value\. Bind values as parameters \(ArrayParameterType for IN lists\) and take identifiers from a literal allowlist\.$#'

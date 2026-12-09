@@ -14,9 +14,9 @@ function update_data_source_title_cache_from_template($data_template_id)
 {
     $data = db_fetch_assoc_prepared(
         'SELECT ' . SQL_NO_CACHE . ' local_data_id
-		FROM data_template_data
-		WHERE data_template_id = ?
-		AND local_data_id > 0',
+        FROM data_template_data
+        WHERE data_template_id = ?
+        AND local_data_id > 0',
         array($data_template_id)
     );
 
@@ -35,9 +35,9 @@ function update_data_source_title_cache_from_query($snmp_query_id, $snmp_index)
 {
     $data = db_fetch_assoc_prepared(
         'SELECT ' . SQL_NO_CACHE . ' id
-		FROM data_local
-		WHERE snmp_query_id = ?
-		AND snmp_index = ?',
+        FROM data_local
+        WHERE snmp_query_id = ?
+        AND snmp_index = ?',
         array($snmp_query_id, $snmp_index)
     );
 
@@ -56,25 +56,25 @@ function update_data_source_title_cache_from_host($host_id, $query_id = 0, $ids 
     if ($query_id > 0 && !cacti_sizeof($ids)) {
         $data = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-		FROM data_local
-			WHERE host_id = ?
-			AND snmp_query_id = ?',
+        FROM data_local
+            WHERE host_id = ?
+            AND snmp_query_id = ?',
             array($host_id, $query_id)
         );
     } elseif ($query_id > 0) {
         $data = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM data_local
-			WHERE host_id = ?
-			AND snmp_query_id = ?
-			AND id IN (?)',
+            FROM data_local
+            WHERE host_id = ?
+            AND snmp_query_id = ?
+            AND id IN (?)',
             array($host_id, $query_id, implode(',', $ids))
         );
     } else {
         $data = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM data_local
-			WHERE host_id = ?',
+            FROM data_local
+            WHERE host_id = ?',
             array($host_id)
         );
     }
@@ -92,8 +92,8 @@ function update_data_source_title_cache($local_data_id)
 {
     $old_title = db_fetch_cell_prepared(
         'SELECT name_cache
-		FROM data_template_data
-		WHERE local_data_id = ?',
+        FROM data_template_data
+        WHERE local_data_id = ?',
         array($local_data_id)
     );
 
@@ -103,8 +103,8 @@ function update_data_source_title_cache($local_data_id)
         if ($old_title == '') {
             db_execute_prepared(
                 'UPDATE data_template_data
-				SET name_cache = ?
-				WHERE local_data_id = ?',
+                SET name_cache = ?
+                WHERE local_data_id = ?',
                 array($data_source, $local_data_id)
             );
 
@@ -113,8 +113,8 @@ function update_data_source_title_cache($local_data_id)
     } else {
         db_execute_prepared(
             'UPDATE data_template_data
-			SET name_cache = ?
-			WHERE local_data_id = ?',
+            SET name_cache = ?
+            WHERE local_data_id = ?',
             array($data_source, $local_data_id)
         );
 
@@ -129,9 +129,9 @@ function update_graph_title_cache_from_template($graph_template_id)
 {
     $graphs = db_fetch_assoc_prepared(
         'SELECT ' . SQL_NO_CACHE . ' local_graph_id
-		FROM graph_templates_graph
-		WHERE graph_template_id = ?
-		AND local_graph_id > 0',
+        FROM graph_templates_graph
+        WHERE graph_template_id = ?
+        AND local_graph_id > 0',
         array($graph_template_id)
     );
 
@@ -150,9 +150,9 @@ function update_graph_title_cache_from_query($snmp_query_id, $snmp_index)
 {
     $graphs = db_fetch_assoc_prepared(
         'SELECT ' . SQL_NO_CACHE . ' id
-		FROM graph_local
-		WHERE snmp_query_id = ?
-		AND snmp_index = ?',
+        FROM graph_local
+        WHERE snmp_query_id = ?
+        AND snmp_index = ?',
         array($snmp_query_id, $snmp_index)
     );
 
@@ -171,29 +171,29 @@ function update_graph_title_cache_from_host($host_id, $query_id = 0, $ids = arra
     if ($query_id > 0 && !cacti_sizeof($ids)) {
         $graphs = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-		FROM graph_local
-			WHERE host_id = ?
-			AND snmp_query_id = ?',
+        FROM graph_local
+            WHERE host_id = ?
+            AND snmp_query_id = ?',
             array($host_id, $query_id)
         );
     } elseif ($query_id > 0) {
         $graphs = db_fetch_assoc_prepared(
             'SELECT DISTINCT ' . SQL_NO_CACHE . ' gl.id
-			FROM graph_local AS gl
-			INNER JOIN graph_templates_item AS gti
-			ON gti.local_graph_id = gl.id
-			INNER JOIN data_template_rrd AS dtr
-			ON gti.task_item_id = dtr.id
-			WHERE host_id = ?
-			AND snmp_query_id = ?
-			AND dtr.local_data_id IN(?)',
+            FROM graph_local AS gl
+            INNER JOIN graph_templates_item AS gti
+            ON gti.local_graph_id = gl.id
+            INNER JOIN data_template_rrd AS dtr
+            ON gti.task_item_id = dtr.id
+            WHERE host_id = ?
+            AND snmp_query_id = ?
+            AND dtr.local_data_id IN(?)',
             array($host_id, $query_id, implode(',', $ids))
         );
     } else {
         $graphs = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM graph_local
-			WHERE host_id = ?',
+            FROM graph_local
+            WHERE host_id = ?',
             array($host_id)
         );
     }
@@ -211,8 +211,8 @@ function update_graph_title_cache($local_graph_id)
 {
     $old_title = db_fetch_cell_prepared(
         'SELECT title_cache
-		FROM graph_templates_graph
-		WHERE local_graph_id = ?',
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
@@ -222,16 +222,16 @@ function update_graph_title_cache($local_graph_id)
         if ($old_title == '') {
             db_execute_prepared(
                 'UPDATE graph_templates_graph
-				SET title_cache = ?
-				WHERE local_graph_id = ?',
+                SET title_cache = ?
+                WHERE local_graph_id = ?',
                 array($graph_title, $local_graph_id)
             );
         }
     } else {
         db_execute_prepared(
             'UPDATE graph_templates_graph
-			SET title_cache = ?
-			WHERE local_graph_id = ?',
+            SET title_cache = ?
+            WHERE local_graph_id = ?',
             array($graph_title, $local_graph_id)
         );
     }
@@ -306,10 +306,10 @@ function substitute_host_data($string, $l_escape_string, $r_escape_string, $host
 {
     if (!empty($host_id)) {
         $host = db_fetch_row_prepared('SELECT ' . SQL_NO_CACHE . ' h.*, s.name AS site_name
-			FROM host AS h
-			LEFT JOIN sites AS s
-			ON h.site_id = s.id
-			WHERE h.id = ?', array($host_id));
+            FROM host AS h
+            LEFT JOIN sites AS s
+            ON h.site_id = s.id
+            WHERE h.id = ?', array($host_id));
 
         if (!cacti_sizeof($host)) {
             return $string;
@@ -345,19 +345,19 @@ function substitute_snmp_query_data($string, $host_id, $snmp_query_id, $snmp_ind
     if ($host_id > 0) {
         $snmp_cache_data = db_fetch_assoc_prepared(
             'SELECT ' . SQL_NO_CACHE . ' field_name, field_value
-			FROM host_snmp_cache
-			WHERE host_id = ?
-			AND snmp_query_id = ?
-			AND snmp_index = ?',
+            FROM host_snmp_cache
+            WHERE host_id = ?
+            AND snmp_query_id = ?
+            AND snmp_index = ?',
             array($host_id, $snmp_query_id, $snmp_index)
         );
     } else {
         $snmp_cache_data = db_fetch_assoc_prepared(
             'SELECT DISTINCT ' . SQL_NO_CACHE . ' field_name, field_value
-			FROM host_snmp_cache
-			WHERE snmp_query_id = ?
-			AND snmp_index = ?
-			AND host_id = 0',
+            FROM host_snmp_cache
+            WHERE snmp_query_id = ?
+            AND snmp_index = ?
+            AND host_id = 0',
             array($snmp_query_id, $snmp_index)
         );
     }
@@ -391,15 +391,15 @@ function substitute_data_input_data($string, $graph, $local_data_id, $max_chars 
     if (empty($local_data_id)) {
         if (isset($graph['local_graph_id'])) {
             $local_data_ids = array_rekey(db_fetch_assoc_prepared('SELECT ' . SQL_NO_CACHE . ' DISTINCT local_data_id
-				FROM data_template_rrd
-				INNER JOIN graph_templates_item
-				ON data_template_rrd.id = graph_templates_item.task_item_id
-				WHERE local_graph_id = ?', array($graph['local_graph_id'])), 'local_data_id', 'local_data_id');
+                FROM data_template_rrd
+                INNER JOIN graph_templates_item
+                ON data_template_rrd.id = graph_templates_item.task_item_id
+                WHERE local_graph_id = ?', array($graph['local_graph_id'])), 'local_data_id', 'local_data_id');
 
             if (cacti_sizeof($local_data_ids)) {
                 $data_template_data_id = db_fetch_cell('SELECT ' . SQL_NO_CACHE . ' id
-					FROM data_template_data
-					WHERE local_data_id IN (' . implode(',', $local_data_ids) . ')');
+                    FROM data_template_data
+                    WHERE local_data_id IN (' . implode(',', $local_data_ids) . ')');
             } else {
                 $data_template_data_id = 0;
             }
@@ -409,8 +409,8 @@ function substitute_data_input_data($string, $graph, $local_data_id, $max_chars 
     } else {
         $data_template_data_id = db_fetch_cell_prepared(
             'SELECT ' . SQL_NO_CACHE . ' id
-			FROM data_template_data
-			WHERE local_data_id = ?',
+            FROM data_template_data
+            WHERE local_data_id = ?',
             array($local_data_id)
         );
     }
@@ -418,12 +418,12 @@ function substitute_data_input_data($string, $graph, $local_data_id, $max_chars 
     if (!empty($data_template_data_id)) {
         $data = db_fetch_assoc_prepared(
             "SELECT " . SQL_NO_CACHE . "
-			dif.data_name, did.value
-			FROM data_input_fields AS dif
-			INNER JOIN data_input_data AS did
-			ON dif.id = did.data_input_field_id
-			WHERE data_template_data_id = ?
-			AND input_output = 'in'",
+            dif.data_name, did.value
+            FROM data_input_fields AS dif
+            INNER JOIN data_input_data AS did
+            ON dif.id = did.data_input_field_id
+            WHERE data_template_data_id = ?
+            AND input_output = 'in'",
             array($data_template_data_id)
         );
 
