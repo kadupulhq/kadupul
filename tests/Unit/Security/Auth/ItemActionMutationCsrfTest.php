@@ -183,9 +183,10 @@ function itemActionCases()
         array('graphs_items.php', 'item_moveup', array()),
         array('graphs_items.php', 'item_movedown', array()),
         array('graphs_items.php', 'item_remove', array()),
-        array('graph_templates_items.php', 'item_moveup', array()),
-        array('graph_templates_items.php', 'item_movedown', array()),
-        array('graph_templates_items.php', 'item_remove', array()),
+        // The Symfony editor moves and removes graph template items; the old page refuses a tokened POST without running a handler.
+        array('graph_templates_items.php', 'item_moveup', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_movedown', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_remove', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
         array('tree.php', 'tree_up', array()),
         array('tree.php', 'tree_down', array()),
         array('tree.php', 'sortasc', array()),
@@ -224,8 +225,8 @@ test('item actions refuse a GET or an untokened POST before the handler runs', f
     }
 })->with(itemActionCases());
 
-test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER') {
-    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:200');
+test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER', $status = 200) {
+    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:' . $status);
 })->with(itemActionCases());
 
 test('item editors and lists still open by GET', function ($controller, $action) {
