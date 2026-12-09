@@ -112,6 +112,40 @@ def verify_automation_templates(harness, session, user_id, check):
                                                              'selected_items': 'a:1:{i:0;s:%d:"%s";}' % (len(rule), rule), '__csrf_magic': token})
         check(status == 409 and scalar("SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, name, enabled) ORDER BY id), '') FROM automation_graph_rules") == rules,
               'legacy Graph Rule bulk post answers 409 and writes nothing: status=%d' % status)
+        # Device Selection criteria (rule type 1) moved to Symfony: an old move, removal or item save
+        # answers 409 and writes nothing, and an old item link lands on the Symfony criteria editor.
+        selection = "SELECT COALESCE(GROUP_CONCAT(CONCAT_WS(':', id, sequence) ORDER BY id), '') FROM automation_match_rule_items WHERE rule_id=%s AND rule_type=1" % rule
+        selected = scalar(selection)
+        for action in ('item_movedown', 'item_moveup', 'item_remove'):
+            status, _, _ = fetch('/automation_graph_rules.php', {'action': action, 'id': rule, 'item_id': '1', 'rule_type': '1', '__csrf_magic': token})
+            check(status == 409 and scalar(selection) == selected,
+                  'legacy Graph Rule Device Selection %s answers 409 and writes nothing: status=%d' % (action, status))
+        status, _, _ = fetch('/automation_graph_rules.php', {'action': 'save', 'save_component_automation_match_item': '1', 'id': rule,
+                                                             'item_id': '0', 'rule_type': '1', '__csrf_magic': token})
+        check(status == 409 and scalar(selection) == selected,
+              'legacy Graph Rule Device Selection item save answers 409 and writes nothing: status=%d' % status)
+        _, _, url = fetch('/automation_graph_rules.php?action=item_edit&rule_type=1')
+        check(urlsplit(url).path == '/app.php/automation/graph-rules', 'legacy Device Selection item link without a rule opens the Graph Rule list: ' + url)
+        _, _, url = fetch('/automation_graph_rules.php?action=item_edit&rule_type=1&id=' + rule)
+        check(urlsplit(url).path == '/app.php/automation/graph-rules/%s/criteria/device/new' % rule,
+              'legacy new Device Selection item link opens the Symfony criteria editor: ' + url)
+        # Graph Creation criteria (rule type 2) are still moved and removed by the legacy page.
+        pattern = marker + '-graph-criteria'
+        creation = "SELECT COALESCE(GROUP_CONCAT(id ORDER BY sequence, id), '') FROM automation_graph_rule_items WHERE rule_id=%s AND pattern='%s'" % (rule, pattern)
+        try:
+            top = int(scalar('SELECT COALESCE(MAX(sequence),0) FROM automation_graph_rule_items WHERE rule_id=' + rule))
+            for offset in (1, 2):
+                harness.sql("INSERT INTO automation_graph_rule_items (rule_id, sequence, operation, field, operator, pattern) VALUES (%s, %d, 1, 'ifDescr', 1, '%s')"
+                            % (rule, top + offset, pattern))
+            first, second = scalar(creation).split(',')
+            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_movedown', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
+            check(status == 200 and scalar(creation) == second + ',' + first, 'legacy Graph Creation criterion moves down: status=%d' % status)
+            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_moveup', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
+            check(status == 200 and scalar(creation) == first + ',' + second, 'legacy Graph Creation criterion moves up: status=%d' % status)
+            status, _, _ = fetch('/automation_graph_rules.php', {'action': 'item_remove', 'id': rule, 'item_id': first, 'rule_type': '2', '__csrf_magic': token})
+            check(status == 200 and scalar(creation) == second, 'legacy Graph Creation criterion is removed alone: status=%d' % status)
+        finally:
+            harness.sql("DELETE FROM automation_graph_rule_items WHERE pattern='%s'" % pattern)
         # automation_tree_rules.php does the same for the Tree Rule list and its old bulk form.
         status, body, url = fetch('/automation_tree_rules.php', client=anonymous)
         check(status in (200, 401) and 'login_password' in body and 'administration-list' not in body
