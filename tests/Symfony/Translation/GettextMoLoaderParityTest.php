@@ -134,7 +134,7 @@ final class GettextMoLoaderParityTest extends TestCase
     public function testMessagesWithALiteralPipeKeepTheirText(): void
     {
         $identities = array_values(array_filter(RenderedCorpus::identities(RenderedCorpus::root()), static fn(array $identity): bool => str_contains($identity[1] . $identity[2], '|')));
-        self::assertCount(8, $identities);
+        self::assertCount(9, $identities);
         $gettext = RenderedCorpus::shared();
         $symfony = self::symfony();
         $translator = self::translator();

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Telugu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
+"POT-Creation-Date: 2026-12-08 23:24-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Telugu\n"
@@ -112,10 +112,10 @@ msgstr "అమరిక"
 msgid "All Items"
 msgstr "అన్ని అంశాలు"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
-#: lib/auth.php lib/html.php lib/html_reports.php managers.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: lib/auth.php lib/html.php lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "ఏదైనా"
 
@@ -136,21 +136,20 @@ msgid "Cancel"
 msgstr "రద్దు చేయి"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "తుడిచివేయి"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ఫిల్టర్లను క్లియర్ చేయి"
 
@@ -207,12 +206,12 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "అగ్రిగేట్‌ల నుండి కొత్త అగ్రిగేట్‌ను సృష్టించు"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "డిఫాల్ట్"
 
@@ -246,12 +245,11 @@ msgid "Disassociate with Aggregate"
 msgstr "అగ్రిగేట్ నుండి వేరు చేయి"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "వెళ్ళు"
 
@@ -275,10 +273,9 @@ msgstr "గ్రాఫ్‌లు"
 msgid "Hide Item Details"
 msgstr "అంశం వివరాలను దాచు"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -332,13 +329,13 @@ msgid "No Graphs Found"
 msgstr "గ్రాఫ్‌లేవీ కనుగొనబడలేదు"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
 #: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: templates_import.php utilities.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: templates_import.php utilities.php
 msgid "None"
 msgstr "ఏదీ లేదు"
 
@@ -396,22 +393,22 @@ msgid "Return"
 msgstr "తిరిగి వెళ్లు"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php tree.php user_admin.php user_domains.php user_group_admin.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "శోధించు"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php utilities.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ఫిల్టర్‌లను సెట్/రిఫ్రెష్ చేయి"
 
@@ -428,10 +425,10 @@ msgstr "అంశం వివరాలను చూపు"
 msgid "Size"
 msgstr "పరిమాణం"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
-#: utilities.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "టెంప్లేట్"
 
@@ -477,7 +474,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "గ్రాఫ్ డీబగ్ మోడ్‌ను ఆన్ చేయి"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -933,9 +930,8 @@ msgstr "చివరి తనిఖీ"
 msgid "Location"
 msgstr "స్థానం"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "వర్తించదు (N/A)"
 
@@ -959,7 +955,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "పోలర్లు"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "పూర్తిగా తొలగించు"
 
@@ -983,7 +979,7 @@ msgstr "SNMP పేరు"
 msgid "Select Template"
 msgstr "టెంప్లేట్‌ను ఎంచుకో"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1024,8 @@ msgstr "చూపవద్దు"
 msgid "Edit Rule Settings"
 msgstr "నియమం సెట్టింగ్‌లను సవరించు"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1068,83 +1064,6 @@ msgstr "నియమం కనుగొనబడలేదు."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "ఈ గ్రాఫ్ నియమం ఫారమ్ గడువు ముగిసింది. నియమాన్ని మళ్లీ తెరిచి దాని ప్రస్తుత ఫారమ్‌ను ఉపయోగించండి."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d నిమిషం"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d నిమిషాలు"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d సెకన్లు"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "రోజువారీ"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "నిలిపివేయి"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "నిలిపివేయబడింది"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "ప్రారంభించు"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "నిష్క్రియం"
-
-#: tree.php
-msgid "Manual"
-msgstr "మాన్యువల్"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "నెలవారీ"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "నెట్‌వర్క్‌లు"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "ఎప్పుడూ కాదు"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "రిఫ్రెష్"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "నడుస్తోంది"
-
-#: pollers.php
-msgid "Threads"
-msgstr "థ్రెడ్‌లు"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "వారపు"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1343,345 +1262,6 @@ msgstr "ఈ రంగును ఉపయోగించే గ్రాఫ్‌
 #: color.php
 msgid "Unnamed Color"
 msgstr "పేరులేని రంగు"
-
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "సక్రియం"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "అన్నీ"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "అన్ని పరికరాలు"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "అన్ని RRDfile మరమ్మతులు విజయవంతమయ్యాయి."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "సూచించిన పరిష్కారాలను వర్తింపజేయి"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "మరమ్మతు తర్వాత స్వయంచాలక డేటా సోర్స్ డీబగ్ మళ్లీ అమలు చేయబడుతోంది."
-
-#: data_debug.php
-msgid "Check"
-msgstr "తనిఖీ చేయి"
-
-#: data_debug.php
-msgid "Command"
-msgstr "ఆదేశం"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "డేటా మూలం"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "డేటా సోర్స్ మరమ్మతు సిఫార్సులు"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "డేటా సోర్స్ ట్రబుల్‌షూటర్ [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "డేటా సోర్స్ ట్రబుల్‌షూటర్ [ విశ్లేషణ పూర్తయింది! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "డేటా సోర్స్ ట్రబుల్‌షూటర్ [ పూర్తయ్యే వరకు స్వయంచాలక రిఫ్రెష్ ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "డేటా సోర్స్ ట్రబుల్‌షూటర్ [ RRDfile నవీకరణ వరకు స్వయంచాలక రిఫ్రెష్ ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "డేటా సోర్స్ డీబగ్‌కు చెల్లని డేటా సోర్స్ ID అందింది."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "డేటా సోర్స్ డీబగ్ ప్రారంభమైంది."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "డేటా సోర్స్ RRDfile తో సరిపోలుతుందా?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "డేటా సోర్స్ మరమ్మతుకు చెల్లని డేటా సోర్స్ ID అందింది."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "డేటా మూలాలు"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "డీబగ్గింగ్"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "అన్ని తనిఖీలను తొలగించు"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "తనిఖీని తొలగించు"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "డేటా కలెక్టర్ లేదా వెబ్‌సైట్‌కు వ్రాయడానికి యాక్సెస్ ఉందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "డేటా సోర్స్ ప్రారంభించబడిందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "డేటా సోర్స్ పోలర్ క్యాష్‌లో ఉందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "RRDfile మంచి ఇటీవలి డేటాను పొందుతుందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "RRDfile సరిగ్గా వ్రాయబడిందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "RRDfile డేటా సోర్స్ టెంప్లేట్‌తో సరిపోలుతుందో లేదో నిర్ణయిస్తుంది."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "పోలర్‌కు చెల్లుబాటు అయ్యే డేటా అందిందా?"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "RRDfile ఉనికిలో ఉందా?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "ఉంది"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "విఫలమైంది"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "మొదటి తనిఖీ టైమ్‌స్టాంప్"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "ఆట్రిబ్యూట్ '%s' కోసం, సమస్య కనుగొనబడింది '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "RRA ఫోల్డర్ పోలర్ ద్వారా వ్రాయదగినదా?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "RRDfile పోలర్ ద్వారా వ్రాయదగినదా?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "డేటా సోర్స్ సక్రియంగా సెట్ చేయబడిందా?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "సమస్య"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "సమస్యలు"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "సమస్యలు కనుగొనబడ్డాయి! RRDfile నవీకరణ కోసం వేచి ఉంది"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "తనిఖీలు లేవు"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "పరికరం లేదు"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "ప్రారంభం కనుగొనబడలేదు! RRDfile నవీకరణ కోసం వేచి ఉంది"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "వర్తించదు"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "ఇంకా తనిఖీ చేయబడలేదు"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "డీబగ్గింగ్ చేయబడటం లేదు"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "కనుగొనబడలేదు"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "ఒకటి లేదా అంతకంటే ఎక్కువ RRDfile మరమ్మతులు విఫలమయ్యాయి. లోపాల కోసం Kadupul లాగ్ చూడండి."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "ఉత్తీర్ణత"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "పోలర్ దీనిగా అమలవుతుంది"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "ప్రొఫైల్"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "RRD సరిపోలిక"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "RRD నవీకరించబడింది"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "RRDfile యజమాని"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "ఇప్పుడే రిఫ్రెష్ చేయి"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "మరమ్మతు దశలు [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "మరమ్మతు దశలు [ కమాండ్ లైన్ నుండి పరిష్కారాన్ని అమలు చేయి ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "విశ్లేషణను మళ్లీ అమలు చేయి"
-
-#: data_debug.php
-msgid "Results"
-msgstr "ఫలితాలు"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "అన్నింటినీ అమలు చేయి"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "తనిఖీని అమలు చేయి"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "ప్రస్తుతం ఫిల్టర్ చేయబడిన డేటా సోర్స్‌లపై తనిఖీలను అమలు చేసి, ఇతర ఫలితాలను భద్రపరచండి"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "రెండవ తనిఖీ టైమ్‌స్టాంప్"
-
-#: data_debug.php
-msgid "Started"
-msgstr "ప్రారంభమైంది"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "డేటా సోర్స్ కోసం కనుగొనబడిన సమస్యల సారాంశం."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "డేటా సోర్స్ అంతర్గత ID."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "డీబగ్ చేయవలసిన డేటా సోర్స్"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "డీబగ్ ప్రారంభమైన తేదీ."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "డేటా సోర్స్ డీబగ్ తనిఖీ స్థితి."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "డీబగ్‌ను అభ్యర్థించిన వినియోగదారు."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "అభ్యర్థించిన డేటా సోర్స్ అందుబాటులో లేదు."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "వినియోగదారు"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "చెల్లుబాటు అయ్యే డేటా"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "విలువ"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "డేటా సోర్స్ తనిఖీ పూర్తయ్యే వరకు వేచి ఉంది"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "విశ్లేషణ మరియు RRDfile నవీకరణ కోసం వేచి ఉంది"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "హెచ్చరిక"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "RRDfile నవీకరించబడిందా?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "వెబ్‌సైట్ దీనిగా అమలవుతుంది"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "మేము శీర్షికను మార్చగలిగామా?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "రాయడానికి వీలైనది"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1918,6 +1498,12 @@ msgstr "వాడుకలో ఉన్న డేటా క్వెరీలన
 msgid "Data Query Name"
 msgstr "డేటా క్వెరీ పేరు"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "డేటా మూలం"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2071,6 +1657,18 @@ msgstr "ఈ డేటా క్వెరీ ఫారమ్ గడువు మ�
 msgid "XML Path"
 msgstr "XML మార్గం"
 
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Minutes"
+msgstr "%d నిమిషాలు"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
+#, php-format
+msgid "%d Seconds"
+msgstr "%d సెకన్లు"
+
 #: data_sources.php
 msgid "(From Data Template)"
 msgstr "(డేటా టెంప్లేట్ నుండి)"
@@ -2084,9 +1682,19 @@ msgstr "(పరికరం నుండి: %s)"
 msgid "1 Minute"
 msgstr "1 నిమిషం"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "సక్రియం"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "అగ్రిగేట్‌లు"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "అన్నీ"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2164,6 +1772,11 @@ msgstr "డేటా సోర్స్ అంశం ఫీల్డ్‌లు
 msgid "Data Source Name"
 msgstr "డేటా మూలం పేరు"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "డేటా మూలాలు"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2210,6 +1823,11 @@ msgstr[1] "ఈ డేటా సోర్స్‌లను సూచించే
 msgid "Device"
 msgstr "పరికరం"
 
+#: data_sources.php include/global_arrays.php managers.php plugins.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "నిలిపివేయి"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -2219,6 +1837,13 @@ msgstr[1] "డేటా సోర్స్‌లను నిలిపివే�
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "డేటా సోర్స్‌ను నిలిపివేయి."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "నిలిపివేయబడింది"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2232,6 +1857,12 @@ msgstr "పరికరాన్ని సవరించండి."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "గ్రాఫ్‌ను సవరించండి: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "ప్రారంభించు"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -2296,6 +1927,10 @@ msgstr "అనాథగా మారినవి"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "పోలర్ విరామం"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "ప్రొఫైల్"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -4071,6 +3706,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - డెవలపర్ DEBUG స్థాయి"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "రోజువారీ"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "చీకటి"
@@ -4815,6 +4454,10 @@ msgid "Month(s), Day of Week"
 msgstr "నెల(లు), వారం రోజు"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "నెలవారీ"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "బహుళ LDAP/AD డొమైన్లు"
 
@@ -4841,6 +4484,15 @@ msgstr "నెట్‌వర్క్ రూటర్"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "నెట్‌వర్క్ స్విచ్"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "నెట్‌వర్క్‌లు"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "ఎప్పుడూ కాదు"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -5607,6 +5259,10 @@ msgstr "బుధవారం"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "వారం(లు)"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "వారపు"
 
 #: include/global_arrays.php
 msgid "West"
@@ -7154,6 +6810,10 @@ msgstr "స్లోప్ మోడ్‌ను ఉపయోగించడం 
 msgid "VDEF Function"
 msgstr "VDEF ఫంక్షన్"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "విలువ"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "నిలువు లేబుల్ (--vertical-label)"
@@ -7253,6 +6913,11 @@ msgstr "%d నిలువు వరుసలు"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d హై/లో నమూనాలు"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d నిమిషం"
 
 #: include/global_settings.php
 #, php-format
@@ -8475,6 +8140,10 @@ msgid "Log Viewer Settings"
 msgstr "లాగ్ వీక్షకుని సెట్టింగ్‌లు"
 
 #: include/global_settings.php
+msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
+msgstr ""
+
+#: include/global_settings.php
 msgid "Logging"
 msgstr "లాగింగ్"
 
@@ -8841,10 +8510,6 @@ msgstr "అన్ని పరికరాల షెడ్యూల్‌ను 
 #: include/global_settings.php
 msgid "Re-index Method for Data Queries"
 msgstr "డేటా క్వెరీల కోసం రీ-ఇండెక్స్ పద్ధతి"
-
-#: include/global_settings.php
-msgid "Log lines that match this regular expression are hidden from users who are not log administrators. Write it with delimiters. <strong>For example, to hide all log lines that include the words 'Admin' or 'Login', enter '/(Admin|Login)/'</strong>"
-msgstr ""
 
 #: include/global_settings.php
 msgid "Real-time Graphs"
@@ -10202,6 +9867,10 @@ msgstr "సరిపోలే పరికరాలు లేవు"
 msgid "No Tree Creation Criteria"
 msgstr "ట్రీ సృష్టి ప్రమాణాలు లేవు"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "కనుగొనబడలేదు"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "అప్‌లో లేదు"
@@ -10472,10 +10141,6 @@ msgstr " - అడ్మిన్ ఫిల్టర్ చేయబడలేద�
 msgid " - Admin view"
 msgstr " - అడ్మిన్ వీక్షణ"
 
-#: lib/html_utility.php
-msgid "The expression is not valid."
-msgstr ""
-
 #: lib/clog_webapi.php utilities.php
 #, php-format
 msgid "%s - WEBUI NOTE: Kadupul Log Cleared from Web Management Interface."
@@ -10562,6 +10227,11 @@ msgstr "లాగ్ ప్రక్షాళన చేయి"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "రీకాష్‌లు"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "రిఫ్రెష్"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11273,6 +10943,10 @@ msgstr "అగ్రిగేటెడ్ పరికరం"
 msgid "Damaged Graph"
 msgstr "దెబ్బతిన్న గ్రాఫ్"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "వర్తించదు"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11704,6 +11378,10 @@ msgstr "టైమ్‌స్టాంప్‌లు"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "సిస్టమ్ రంగును ఉపయోగించు"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "వినియోగదారు"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -12430,10 +12108,6 @@ msgid "Bad UTF-8 offset error!"
 msgstr "చెడు UTF-8 ఆఫ్‌సెట్ లోపం!"
 
 #: lib/html_utility.php
-msgid "The expression could not be compiled as it is applied."
-msgstr ""
-
-#: lib/html_utility.php
 msgid "Down (Thold)"
 msgstr "డౌన్ (Thold)"
 
@@ -12456,6 +12130,14 @@ msgstr "రికర్షన్ పరిమితి అయిపోయిం�
 #: lib/html_utility.php
 msgid "Selected"
 msgstr "ఎంచుకోబడింది"
+
+#: lib/html_utility.php
+msgid "The expression could not be compiled as it is applied."
+msgstr ""
+
+#: lib/html_utility.php
+msgid "The expression is not valid."
+msgstr ""
 
 #: lib/html_utility.php
 #, php-format
@@ -13211,6 +12893,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "PHP సర్వర్-కాన్ఫిగర్ చేసిన ఇన్‌స్టాలర్ అనుమతి జాబితాలో లేదు లేదా ఆశించిన ఫలితాన్ని తిరిగి ఇవ్వలేదు"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "ఉత్తీర్ణత"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "మార్గం రాయడానికి వీలులేదు"
 
@@ -13623,8 +13309,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "హెచ్చరిక: మీ ఆపరేటింగ్ సిస్టమ్ కోసం పరికర టెంప్లేట్ కనుగొనబడలేదు. మీ Kadupul సర్వర్‌ను పర్యవేక్షించడానికి మీరు పరికర టెంప్లేట్‌లు లేదా Kadupul ప్యాకేజీలను దిగుమతి చేయాల్సి ఉంటుంది."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "హెచ్చరిక"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "వెబ్"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "రాయడానికి వీలైనది"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15506,6 +15200,10 @@ msgstr[1] "డేటా కలెక్టర్లను ప్రారంభ�
 msgid "Full Sync"
 msgstr "పూర్తి సమకాలీకరణ"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "నిష్క్రియం"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "రిమోట్ డేటాబేస్ కనెక్ట్ చేయడానికి SSL ఉపయోగిస్తుంటే, దిగువ ఉన్న చెక్‌బాక్స్‌ను తనిఖీ చేయండి."
@@ -15593,6 +15291,10 @@ msgstr "రిమోట్ డేటాబేస్ SSL కీ"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "రిమోట్ డేటాబేస్ వినియోగదారు"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "నడుస్తోంది"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15738,6 +15440,10 @@ msgstr "రిమోట్ డేటాబేస్‌కు కనెక్ట�
 #: pollers.php
 msgid "The user password to use to connect to the remote database."
 msgstr "రిమోట్ డేటాబేస్‌కు కనెక్ట్ చేయడానికి ఉపయోగించాల్సిన వినియోగదారు పాస్‌వర్డ్."
+
+#: pollers.php
+msgid "Threads"
+msgstr "థ్రెడ్‌లు"
 
 #: pollers.php
 msgid "TimeZone"
@@ -16276,6 +15982,10 @@ msgid "Error in Template"
 msgstr "టెంప్లేట్‌లో లోపం"
 
 #: templates_import.php
+msgid "Exists"
+msgstr "ఉంది"
+
+#: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
 msgstr "తాత్కాలిక ఫోల్డర్‌ను యాక్సెస్ చేయడం విఫలమైంది, దిగుమతి కార్యాచరణ నిలిపివేయబడింది"
 
@@ -16310,20 +16020,12 @@ msgid "See the cacti.log for more information, and review the XML file for prope
 msgstr "మరింత సమాచారం కోసం cacti.log చూడండి మరియు సరైన వాక్యనిర్మాణం కోసం XML ఫైల్‌ను సమీక్షించండి. లోపం వివరాలు క్రింద చూపబడ్డాయి.<br><br><b>లోపాలు:</b><br>%s"
 
 #: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "ఎగుమతి లోపం కారణంగా కొన్ని CDEF అంశాలు దిగుమతి చేయబడవు! నవీకరించబడిన ఎగుమతి కోసం టెంప్లేట్ ప్రదాతను సంప్రదించండి."
-
-#: templates_import.php
-msgid "The uploaded template file could not be read."
-msgstr ""
-
-#: templates_import.php
-msgid "The template file was not uploaded completely. Select the file and try again."
-msgstr ""
-
-#: templates_import.php
 msgid "Select a template file to import."
 msgstr ""
+
+#: templates_import.php
+msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
+msgstr "ఎగుమతి లోపం కారణంగా కొన్ని CDEF అంశాలు దిగుమతి చేయబడవు! నవీకరించబడిన ఎగుమతి కోసం టెంప్లేట్ ప్రదాతను సంప్రదించండి."
 
 #: templates_import.php
 msgid "The Template Import Succeeded."
@@ -16333,6 +16035,14 @@ msgstr "టెంప్లేట్ దిగుమతి విజయవంత�
 #, php-format
 msgid "The Template XML file \"%s\" validation failed"
 msgstr "టెంప్లేట్ XML ఫైల్ \"%s\" ధృవీకరణ విఫలమైంది"
+
+#: templates_import.php
+msgid "The template file was not uploaded completely. Select the file and try again."
+msgstr ""
+
+#: templates_import.php
+msgid "The uploaded template file could not be read."
+msgstr ""
 
 #: templates_import.php
 #, php-format
@@ -16432,6 +16142,10 @@ msgstr "వారసత్వంగా పొందు"
 #: tree.php
 msgid "Last Edited"
 msgstr "చివరిగా సవరించినది"
+
+#: tree.php
+msgid "Manual"
+msgstr "మాన్యువల్"
 
 #: tree.php
 msgid "Natural"
@@ -17005,6 +16719,10 @@ msgid "Choose what type of domain this is."
 msgstr "ఇది ఏ రకమైన డొమైన్ అని ఎంచుకోండి."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "కింది యూజర్ డొమైన్‌ను తొలగించడానికి 'Continue' పై క్లిక్ చేయండి."
@@ -17093,6 +16811,10 @@ msgstr "ఏదీ ఎంచుకోబడలేదు"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "సర్వర్ మద్దతు ఇచ్చే ప్రోటోకాల్ వెర్షన్."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
@@ -17557,6 +17279,10 @@ msgstr "లోపం: లాగ్ క్లియర్ చేయలేకప�
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "అంచనా వేసిన గరిష్ట రికార్డులు:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "విఫలమైంది"
 
 #: utilities.php
 msgid "Field Value"
@@ -18226,11 +17952,3 @@ msgstr "VDEFలు [కొత్తది]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "ఉపయోగంలో ఉన్న VDEFలను తొలగించలేరు. ఉపయోగంలో ఉండటం అంటే గ్రాఫ్ లేదా గ్రాఫ్ టెంప్లేట్ ద్వారా సూచించబడటం."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""

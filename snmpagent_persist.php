@@ -158,7 +158,7 @@ function cache_refresh()
                 sleep(1);
                 clearstatcache();
             }
-            $cache = NULL;
+            $cache = null;
             gc_collect_cycles();
             $cache_last_refresh = $cache_refresh_time;
             include($path_mibcache);

@@ -22,9 +22,9 @@ function push_out_data_source_custom_data($data_template_id)
     /* get data_input_id from template */
     $data_template_data = db_fetch_row_prepared(
         'SELECT id, data_input_id
-		FROM data_template_data
-		WHERE data_template_id = ?
-		AND local_data_id = 0',
+        FROM data_template_data
+        WHERE data_template_id = ?
+        AND local_data_id = 0',
         array($data_template_id)
     );
 
@@ -35,9 +35,9 @@ function push_out_data_source_custom_data($data_template_id)
 
     /* get a list of data sources using this template */
     $data_sources = db_fetch_assoc_prepared('SELECT data_template_data.id
-		FROM data_template_data
-		WHERE data_template_id = ?
-		AND local_data_id > 0', array($data_template_id));
+        FROM data_template_data
+        WHERE data_template_id = ?
+        AND local_data_id > 0', array($data_template_id));
 
     /* get data query custom index fields to ignore */
     $data_query_field_index_ids = data_input_field_always_checked(0, true);
@@ -258,9 +258,9 @@ function data_input_field_always_checked($data_input_field_id = 0, $return_ids =
         $always_checked = array_rekey(
             db_fetch_assoc_prepared(
                 'SELECT id
-				FROM data_input_fields
-				WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?, ?)
-				OR (type_code IN("index_type", "index_value", "output_type"))',
+                FROM data_input_fields
+                WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                OR (type_code IN("index_type", "index_value", "output_type"))',
                 $always_checked_hashes
             ),
             'id',
@@ -290,15 +290,15 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
     /* always update tables to new data template (or no data template) */
     db_execute_prepared(
         'UPDATE data_local
-		SET data_template_id = ? WHERE id = ?',
+        SET data_template_id = ? WHERE id = ?',
         array($data_template_id, $local_data_id)
     );
 
     /* get data about the template and the data source */
     $data = db_fetch_row_prepared(
         'SELECT *
-		FROM data_template_data
-		WHERE local_data_id = ?',
+        FROM data_template_data
+        WHERE local_data_id = ?',
         array($local_data_id)
     );
 
@@ -307,9 +307,9 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
     } else {
         $template_data = db_fetch_row_prepared(
             'SELECT *
-			FROM data_template_data
-			WHERE local_data_id = 0
-			AND data_template_id = ?',
+            FROM data_template_data
+            WHERE local_data_id = 0
+            AND data_template_id = ?',
             array($data_template_id)
         );
     }
@@ -317,8 +317,8 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
     /* determine if we are here for the first time, or coming back */
     $exists = db_fetch_cell_prepared(
         'SELECT local_data_template_data_id
-		FROM data_template_data
-		WHERE local_data_id = ?',
+        FROM data_template_data
+        WHERE local_data_id = ?',
         array($local_data_id)
     );
 
@@ -356,8 +356,8 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
 
     $data_rrds_list = db_fetch_assoc_prepared(
         'SELECT *
-		FROM data_template_rrd
-		WHERE local_data_id = ?',
+        FROM data_template_rrd
+        WHERE local_data_id = ?',
         array($local_data_id)
     );
 
@@ -366,9 +366,9 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
     } else {
         $template_rrds_list = db_fetch_assoc_prepared(
             'SELECT *
-			FROM data_template_rrd
-			WHERE local_data_id = 0
-			AND data_template_id = ?',
+            FROM data_template_rrd
+            WHERE local_data_id = 0
+            AND data_template_id = ?',
             array($data_template_id)
         );
     }
@@ -404,8 +404,8 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
     /* make sure to copy down script data (data_input_data) as well */
     $data_input_data = db_fetch_assoc_prepared(
         'SELECT data_input_field_id, t_value, value
-		FROM data_input_data
-		WHERE data_template_data_id = ?',
+        FROM data_input_data
+        WHERE data_template_data_id = ?',
         array($template_data['id'])
     );
 
@@ -420,8 +420,8 @@ function change_data_template($local_data_id, $data_template_id, $profile = arra
             if ($new_save == true || (empty($item['t_value']) && !data_input_field_always_checked($item['data_input_field_id']))) {
                 db_execute_prepared(
                     'REPLACE INTO data_input_data
-					(data_input_field_id, data_template_data_id, t_value, value)
-					VALUES (?, ?, ?, ?)',
+                    (data_input_field_id, data_template_data_id, t_value, value)
+                    VALUES (?, ?, ?, ?)',
                     array($item['data_input_field_id'], $data_template_data_id, $item['t_value'], $item['value'])
                 );
             }
@@ -442,8 +442,8 @@ function push_out_graph($graph_template_graph_id, $push_title = true)
 
     /* get information about this graph template */
     $graph_template_graph = db_fetch_row_prepared('SELECT *
-		FROM graph_templates_graph
-		WHERE id = ?', array($graph_template_graph_id));
+        FROM graph_templates_graph
+        WHERE id = ?', array($graph_template_graph_id));
 
     /* must be a graph template */
     if ($graph_template_graph['graph_template_id'] == 0) {
@@ -453,8 +453,8 @@ function push_out_graph($graph_template_graph_id, $push_title = true)
     /* don't push out if you have no graphs */
     $has_graphs = db_fetch_cell_prepared(
         'SELECT COUNT(id)
-		FROM graph_local
-		WHERE graph_template_id = ?',
+        FROM graph_local
+        WHERE graph_template_id = ?',
         array($graph_template_graph['graph_template_id'])
     );
 
@@ -492,8 +492,8 @@ function push_out_graph($graph_template_graph_id, $push_title = true)
 function push_out_graph_input($graph_template_input_id, $graph_template_item_id, $session_members)
 {
     $graph_input = db_fetch_row_prepared('SELECT graph_template_id, column_name
-		FROM graph_template_input
-		WHERE id = ?', array($graph_template_input_id));
+        FROM graph_template_input
+        WHERE id = ?', array($graph_template_input_id));
 
     $column = graph_template_input_column($graph_input['column_name'] ?? null);
     if ($column === null) {
@@ -502,8 +502,8 @@ function push_out_graph_input($graph_template_input_id, $graph_template_item_id,
     }
 
     $graph_input_items = db_fetch_assoc_prepared('SELECT graph_template_item_id
-		FROM graph_template_input_defs
-		WHERE graph_template_input_id = ?', array($graph_template_input_id));
+        FROM graph_template_input_defs
+        WHERE graph_template_input_id = ?', array($graph_template_input_id));
 
     $i = 0;
     if (cacti_sizeof($graph_input_items)) {
@@ -523,8 +523,8 @@ function push_out_graph_input($graph_template_input_id, $graph_template_item_id,
 
     if (cacti_sizeof($session_members) == 0) {
         $values_to_apply = db_fetch_assoc_prepared('SELECT local_graph_id,`' . $column . '`
-			FROM graph_templates_item
-			WHERE graph_template_id = ? ' . "$sql_include_items
+            FROM graph_templates_item
+            WHERE graph_template_id = ? ' . "$sql_include_items
 			AND local_graph_id>0
 			GROUP BY local_graph_id", array($graph_input['graph_template_id']));
     } else {
@@ -535,10 +535,10 @@ function push_out_graph_input($graph_template_input_id, $graph_template_item_id,
         }
 
         $values_to_apply = db_fetch_assoc_prepared('SELECT local_graph_id,`' . $column . '`
-			FROM graph_templates_item
-			WHERE graph_template_id = ?
-			AND local_graph_id>0
-			AND !(' . array_to_sql_or($new_session_members, 'local_graph_template_item_id') . ") $sql_include_items GROUP BY local_graph_id", array($graph_input['graph_template_id']));
+            FROM graph_templates_item
+            WHERE graph_template_id = ?
+            AND local_graph_id>0
+            AND !(' . array_to_sql_or($new_session_members, 'local_graph_template_item_id') . ") $sql_include_items GROUP BY local_graph_id", array($graph_input['graph_template_id']));
     }
 
     if (cacti_sizeof($values_to_apply)) {
@@ -555,9 +555,9 @@ function push_out_graph_input($graph_template_input_id, $graph_template_item_id,
             /* this is just an extra check that i threw in to prevent users' graphs from getting really messed up */
             if (!(($column == 'task_item_id') && (empty($value[$column])))) {
                 db_execute_prepared('UPDATE graph_templates_item
-					SET `' . $column . '` = ?
-					WHERE local_graph_id = ?
-					AND local_graph_template_item_id = ?', array($value[$column], $value['local_graph_id'], $graph_template_item_id));
+                    SET `' . $column . '` = ?
+                    WHERE local_graph_id = ?
+                    AND local_graph_template_item_id = ?', array($value[$column], $value['local_graph_id'], $graph_template_item_id));
             }
         }
     }
@@ -578,8 +578,8 @@ function push_out_graph_item($graph_template_item_id, $task_item_changed = false
     /* get information about this graph template */
     $graph_template_item = db_fetch_row_prepared(
         'SELECT *
-		FROM graph_templates_item
-		WHERE id = ?',
+        FROM graph_templates_item
+        WHERE id = ?',
         array($graph_template_item_id)
     );
 
@@ -593,8 +593,8 @@ function push_out_graph_item($graph_template_item_id, $task_item_changed = false
     /* don't push out if you have no graphs */
     $has_graphs = db_fetch_cell_prepared(
         'SELECT COUNT(id)
-		FROM graph_local
-		WHERE graph_template_id = ?',
+        FROM graph_local
+        WHERE graph_template_id = ?',
         array($graph_template_item['graph_template_id'])
     );
 
@@ -609,15 +609,15 @@ function update_graph_data_source_output_type($local_graph_id, $output_type_id)
 {
     $graph_local = db_fetch_row_prepared(
         'SELECT *
-		FROM graph_local
-		WHERE id = ?',
+        FROM graph_local
+        WHERE id = ?',
         array($local_graph_id)
     );
 
     $task_items = db_fetch_cell_prepared(
         'SELECT GROUP_CONCAT(DISTINCT task_item_id) AS items
-		FROM graph_templates_item
-		WHERE local_graph_id = ?',
+        FROM graph_templates_item
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
@@ -632,44 +632,44 @@ function update_graph_data_source_output_type($local_graph_id, $output_type_id)
     if ($local_data_id > 0) {
         $data = db_fetch_row_prepared(
             'SELECT id, data_input_id, data_template_id, name, local_data_id
-			FROM data_template_data
-			WHERE local_data_id = ?',
+            FROM data_template_data
+            WHERE local_data_id = ?',
             array($local_data_id)
         );
 
         /* get each INPUT field for this data input source */
         $output_type_field_id = db_fetch_cell_prepared(
             'SELECT id
-			FROM data_input_fields
-			WHERE data_input_id = ?
-			AND input_output = "in"
-			AND type_code="output_type"
-			ORDER BY sequence',
+            FROM data_input_fields
+            WHERE data_input_id = ?
+            AND input_output = "in"
+            AND type_code="output_type"
+            ORDER BY sequence',
             array($data['data_input_id'])
         );
 
         $snmp_query_graph_id = db_fetch_cell_prepared(
             'SELECT value
-			FROM data_input_data
-			WHERE data_template_data_id = ?
-			AND data_input_field_id = ?',
+            FROM data_input_data
+            WHERE data_template_data_id = ?
+            AND data_input_field_id = ?',
             array($data['id'], $output_type_field_id)
         );
 
         if ($snmp_query_graph_id != $output_type_id && $output_type_id > 0) {
             db_execute_prepared(
                 'UPDATE data_input_data
-				SET value = ?
-				WHERE data_template_data_id = ?
-				AND data_input_field_id = ?',
+                SET value = ?
+                WHERE data_template_data_id = ?
+                AND data_input_field_id = ?',
                 array($output_type_id, $data['id'], $output_type_field_id)
             );
 
             db_execute_prepared(
                 'UPDATE graph_local
-				SET snmp_query_graph_id = ?
-				WHERE graph_template_id = ?
-				AND id = ?',
+                SET snmp_query_graph_id = ?
+                WHERE graph_template_id = ?
+                AND id = ?',
                 array($output_type_id, $graph_local['graph_template_id'], $local_graph_id)
             );
 
@@ -697,9 +697,9 @@ function graph_template_has_override($graph_template_id)
 {
     $graph_template = db_fetch_row_prepared(
         'SELECT *
-		FROM graph_templates_graph
-		WHERE graph_template_id = ?
-		AND local_graph_id = 0',
+        FROM graph_templates_graph
+        WHERE graph_template_id = ?
+        AND local_graph_id = 0',
         array($graph_template_id)
     );
 
@@ -717,15 +717,15 @@ function graph_template_has_override($graph_template_id)
     // Next let's check it's source Data Templates
     $data_templates = db_fetch_assoc_prepared(
         'SELECT DISTINCT dtd.*
-		FROM data_template_data AS dtd
-		INNER JOIN data_template_rrd AS dtr
-		ON dtd.data_template_id = dtr.data_template_id
-		INNER JOIN graph_templates_item AS gti
-		ON dtr.id = gti.task_item_id
-		WHERE gti.graph_template_id = ?
-		AND dtd.local_data_id = 0
-		AND dtr.local_data_id = 0
-		AND gti.hash != ""',
+        FROM data_template_data AS dtd
+        INNER JOIN data_template_rrd AS dtr
+        ON dtd.data_template_id = dtr.data_template_id
+        INNER JOIN graph_templates_item AS gti
+        ON dtr.id = gti.task_item_id
+        WHERE gti.graph_template_id = ?
+        AND dtd.local_data_id = 0
+        AND dtr.local_data_id = 0
+        AND gti.hash != ""',
         array($graph_template_id)
     );
 
@@ -742,18 +742,18 @@ function graph_template_has_override($graph_template_id)
             // Lastly check the data input fields
             $input_fields = db_fetch_assoc_prepared(
                 'SELECT dif.data_input_id, did.t_value, did.value, dtd.name
-				FROM data_template_data AS dtd
-				INNER JOIN data_template AS dt
-				ON dt.id = dtd.data_template_id
-				INNER JOIN data_input_data AS did
-				ON did.data_template_data_id = dtd.id
-				INNER JOIN data_input_fields AS dif
-				ON dif.id = did.data_input_field_id
-				WHERE dt.hash != ""
-				AND dtd.id = ?
-				AND dtd.local_data_id = 0
-				AND dif.input_output = "in"
-				AND did.t_value = "on"',
+                FROM data_template_data AS dtd
+                INNER JOIN data_template AS dt
+                ON dt.id = dtd.data_template_id
+                INNER JOIN data_input_data AS did
+                ON did.data_template_data_id = dtd.id
+                INNER JOIN data_input_fields AS dif
+                ON dif.id = did.data_input_field_id
+                WHERE dt.hash != ""
+                AND dtd.id = ?
+                AND dtd.local_data_id = 0
+                AND dif.input_output = "in"
+                AND did.t_value = "on"',
                 array($dtd['id'])
             );
 
@@ -765,9 +765,9 @@ function graph_template_has_override($graph_template_id)
 
     $graph_template_inputs = db_fetch_cell_prepared(
         'SELECT COUNT(*)
-		FROM graph_template_input
-		WHERE graph_template_id = ?
-		AND column_name != "task_item_id"',
+        FROM graph_template_input
+        WHERE graph_template_id = ?
+        AND column_name != "task_item_id"',
         array($graph_template_id)
     );
 
@@ -797,10 +797,10 @@ function resequence_graphs_simple($graph_template_id)
 {
     $template_items = db_fetch_assoc_prepared(
         'SELECT *
-		FROM graph_templates_item
-		WHERE graph_template_id = ?
-		AND local_graph_id = 0
-		ORDER BY id',
+        FROM graph_templates_item
+        WHERE graph_template_id = ?
+        AND local_graph_id = 0
+        ORDER BY id',
         array($graph_template_id)
     );
 
@@ -808,8 +808,8 @@ function resequence_graphs_simple($graph_template_id)
         foreach ($template_items as $item) {
             db_execute_prepared(
                 'UPDATE graph_templates_item
-				SET sequence = ?
-				WHERE local_graph_template_item_id = ?',
+                SET sequence = ?
+                WHERE local_graph_template_item_id = ?',
                 array($item['sequence'], $item['id'])
             );
         }
@@ -823,10 +823,10 @@ function resequence_graphs($graph_template_id, $local_graph_id = 0, $force = fal
 
     $template_items = db_fetch_assoc_prepared(
         'SELECT *
-		FROM graph_templates_item
-		WHERE graph_template_id = ?
-		AND local_graph_id = 0
-		ORDER BY id',
+        FROM graph_templates_item
+        WHERE graph_template_id = ?
+        AND local_graph_id = 0
+        ORDER BY id',
         array($graph_template_id)
     );
 
@@ -839,8 +839,8 @@ function resequence_graphs($graph_template_id, $local_graph_id = 0, $force = fal
         $local_graphs = array_rekey(
             db_fetch_assoc_prepared(
                 'SELECT id
-				FROM graph_local
-				WHERE graph_template_id = ?',
+                FROM graph_local
+                WHERE graph_template_id = ?',
                 array($graph_template_id)
             ),
             'id',
@@ -860,9 +860,9 @@ function resequence_graphs($graph_template_id, $local_graph_id = 0, $force = fal
             if ($local_graph_id > 0 && $force) {
                 $graph_items = db_fetch_assoc_prepared(
                     'SELECT *
-					FROM graph_templates_item
-					WHERE local_graph_id = ?
-					ORDER BY sequence, id',
+                    FROM graph_templates_item
+                    WHERE local_graph_id = ?
+                    ORDER BY sequence, id',
                     array($local_graph_id)
                 );
 
@@ -906,7 +906,7 @@ function resequence_graphs($graph_template_id, $local_graph_id = 0, $force = fal
                     if (cacti_sizeof($deletes)) {
                         db_execute_prepared(
                             'DELETE FROM graph_templates_item
-							WHERE id IN (' . implode(',', $deletes) . ')
+                            WHERE id IN (' . implode(',', $deletes) . ')
 							AND local_graph_id = ?',
                             array($local_graph_id)
                         );
@@ -922,29 +922,29 @@ function resequence_graphs($graph_template_id, $local_graph_id = 0, $force = fal
                 // Everything including the template
                 db_execute_prepared(
                     'UPDATE graph_templates_item
-					SET sequence = ?
-					WHERE graph_template_id = ?
-					AND local_graph_template_item_id = ?',
+                    SET sequence = ?
+                    WHERE graph_template_id = ?
+                    AND local_graph_template_item_id = ?',
                     array($item['sequence'], $graph_template_id, $item['id'])
                 );
             } elseif ($local_graph_id == 0) {
                 // Everything except the template
                 db_execute_prepared(
                     'UPDATE graph_templates_item
-					SET sequence = ?
-					WHERE graph_template_id = ?
-					AND local_graph_id > 0
-					AND local_graph_template_item_id = ?',
+                    SET sequence = ?
+                    WHERE graph_template_id = ?
+                    AND local_graph_id > 0
+                    AND local_graph_template_item_id = ?',
                     array($item['sequence'], $graph_template_id, $item['id'])
                 );
             } else {
                 // Just the graph itself
                 db_execute_prepared(
                     'UPDATE graph_templates_item
-					SET sequence = ?
-					WHERE graph_template_id = ?
-					AND local_graph_id = ?
-					AND local_graph_template_item_id = ?',
+                    SET sequence = ?
+                    WHERE graph_template_id = ?
+                    AND local_graph_id = ?
+                    AND local_graph_template_item_id = ?',
                     array($item['sequence'], $graph_template_id, $local_graph_id, $item['id'])
                 );
             }
@@ -971,16 +971,16 @@ function retemplate_graphs($graph_template_id, $local_graph_id = 0, $sequence_on
         if ($local_graph_id == 0) {
             $graphs = db_fetch_assoc_prepared(
                 'SELECT id
-				FROM graph_local
-				WHERE graph_template_id = ?',
+                FROM graph_local
+                WHERE graph_template_id = ?',
                 array($graph_template_id)
             );
         } else {
             $graphs = db_fetch_assoc_prepared(
                 'SELECT id
-				FROM graph_local
-				WHERE graph_template_id = ?
-				AND id = ?',
+                FROM graph_local
+                WHERE graph_template_id = ?
+                AND id = ?',
                 array($graph_template_id, $local_graph_id)
             );
         }
@@ -993,20 +993,20 @@ function retemplate_graphs($graph_template_id, $local_graph_id = 0, $sequence_on
     } else {
         $items = db_fetch_cell_prepared(
             'SELECT COUNT(*)
-			FROM graph_templates_item
-			WHERE local_graph_id = 0
-			AND graph_template_id = ?',
+            FROM graph_templates_item
+            WHERE local_graph_id = 0
+            AND graph_template_id = ?',
             array($graph_template_id)
         );
 
         $graphs = array_rekey(
             db_fetch_assoc_prepared(
                 'SELECT local_graph_id, COUNT(*) AS items
-				FROM graph_templates_item
-				WHERE graph_template_id = ?
-				AND local_graph_id > 0
-				GROUP BY local_graph_id
-				HAVING items != ?',
+                FROM graph_templates_item
+                WHERE graph_template_id = ?
+                AND local_graph_id > 0
+                GROUP BY local_graph_id
+                HAVING items != ?',
                 array($graph_template_id, $items)
             ),
             'local_graph_id',
@@ -1044,8 +1044,8 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
     /* get information about both the graph and the graph template we're using */
     $graph_list = db_fetch_row_prepared(
         'SELECT *
-		FROM graph_templates_graph
-		WHERE local_graph_id = ?',
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
@@ -1054,9 +1054,9 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
     } else {
         $template_graph_list = db_fetch_row_prepared(
             'SELECT *
-			FROM graph_templates_graph
-			WHERE local_graph_id = 0
-			AND graph_template_id = ?',
+            FROM graph_templates_graph
+            WHERE local_graph_id = 0
+            AND graph_template_id = ?',
             array($graph_template_id)
         );
     }
@@ -1074,16 +1074,16 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
 
     $snmp_query_id = db_fetch_cell_prepared(
         'SELECT snmp_query_id
-		FROM graph_local
-		WHERE id = ?',
+        FROM graph_local
+        WHERE id = ?',
         array($local_graph_id)
     );
 
     /* always update tables to new graph template (or no graph template) */
     db_execute_prepared(
         'UPDATE graph_local
-		SET graph_template_id = ?
-		WHERE id = ?',
+        SET graph_template_id = ?
+        WHERE id = ?',
         array($graph_template_id, $local_graph_id)
     );
 
@@ -1100,8 +1100,8 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
     /* determine if we are here for the first time, or coming back */
     $exists = db_fetch_cell_prepared(
         'SELECT local_graph_template_graph_id
-		FROM graph_templates_graph
-		WHERE local_graph_id = ?',
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
@@ -1134,9 +1134,9 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
 
     $graph_items_list = db_fetch_assoc_prepared(
         'SELECT *
-		FROM graph_templates_item
-		WHERE local_graph_id = ?
-		ORDER BY id',
+        FROM graph_templates_item
+        WHERE local_graph_id = ?
+        ORDER BY id',
         array($local_graph_id)
     );
 
@@ -1145,10 +1145,10 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
     } else {
         $template_items_list = db_fetch_assoc_prepared(
             'SELECT *
-			FROM graph_templates_item
-			WHERE local_graph_id = 0
-			AND graph_template_id = ?
-			ORDER BY id',
+            FROM graph_templates_item
+            WHERE local_graph_id = 0
+            AND graph_template_id = ?
+            ORDER BY id',
             array($graph_template_id)
         );
     }
@@ -1211,28 +1211,28 @@ function change_graph_template($local_graph_id, $graph_template_id, $force = fal
                 /* attempt to discover the task_item_id */
                 $local_data_ids = db_fetch_cell_prepared(
                     'SELECT
-					GROUP_CONCAT(DISTINCT local_data_id) AS ids
-					FROM data_template_rrd
-					WHERE id IN (
-						SELECT DISTINCT task_item_id
-						FROM graph_templates_item
-						WHERE local_graph_id = ?
-					)',
+                    GROUP_CONCAT(DISTINCT local_data_id) AS ids
+                    FROM data_template_rrd
+                    WHERE id IN (
+                        SELECT DISTINCT task_item_id
+                        FROM graph_templates_item
+                        WHERE local_graph_id = ?
+                    )',
                     array($local_graph_id)
                 );
 
                 $data_source_name = db_fetch_cell_prepared(
                     'SELECT data_source_name
-					FROM data_template_rrd WHERE id = ?',
+                    FROM data_template_rrd WHERE id = ?',
                     array($template_item['task_item_id'])
                 );
 
                 if ($data_source_name != '' && $local_data_ids != '') {
                     $task_item_id = db_fetch_cell_prepared('SELECT DISTINCT id
-						FROM data_template_rrd
-						WHERE local_data_id IN (' . $local_data_ids . ')
-						AND data_source_name = ?
-						LIMIT 1', array($data_source_name));
+                        FROM data_template_rrd
+                        WHERE local_data_id IN (' . $local_data_ids . ')
+                        AND data_source_name = ?
+                        LIMIT 1', array($data_source_name));
 
                     if (!empty($task_item_id)) {
                         $save['task_item_id'] = $task_item_id;
@@ -1309,11 +1309,11 @@ function update_graph_template_items($graph_template_id, $graph_template_item_id
 
     $template_items_list = db_fetch_assoc_prepared(
         'SELECT *
-		FROM graph_templates_item
-		WHERE local_graph_id = 0
-		AND graph_template_id = ?
-		AND id = ?
-		ORDER BY id',
+        FROM graph_templates_item
+        WHERE local_graph_id = 0
+        AND graph_template_id = ?
+        AND id = ?
+        ORDER BY id',
         array($graph_template_id, $graph_template_item_id)
     );
 
@@ -1358,8 +1358,8 @@ function update_graph_template_items($graph_template_id, $graph_template_item_id
         $graphs = array_rekey(
             db_fetch_assoc_prepared(
                 'SELECT id
-				FROM graph_local
-				WHERE graph_template_id = ?',
+                FROM graph_local
+                WHERE graph_template_id = ?',
                 array($graph_template_id)
             ),
             'id',
@@ -1370,9 +1370,9 @@ function update_graph_template_items($graph_template_id, $graph_template_item_id
             foreach ($graphs as $local_graph_id) {
                 $graph_items_list = db_fetch_assoc_prepared(
                     'SELECT *
-					FROM graph_templates_item
-					WHERE local_graph_id = ?
-					ORDER BY id',
+                    FROM graph_templates_item
+                    WHERE local_graph_id = ?
+                    ORDER BY id',
                     array($local_graph_id)
                 );
 
@@ -1430,28 +1430,28 @@ function update_graph_template_items($graph_template_id, $graph_template_item_id
                             /* attempt to discover the task_item_id */
                             $local_data_ids = db_fetch_cell_prepared(
                                 'SELECT
-								GROUP_CONCAT(DISTINCT local_data_id) AS ids
-								FROM data_template_rrd
-								WHERE id IN (
-									SELECT DISTINCT task_item_id
-									FROM graph_templates_item
-									WHERE local_graph_id = ?
-								)',
+                                GROUP_CONCAT(DISTINCT local_data_id) AS ids
+                                FROM data_template_rrd
+                                WHERE id IN (
+                                    SELECT DISTINCT task_item_id
+                                    FROM graph_templates_item
+                                    WHERE local_graph_id = ?
+                                )',
                                 array($local_graph_id)
                             );
 
                             $data_source_name = db_fetch_cell_prepared(
                                 'SELECT data_source_name
-								FROM data_template_rrd WHERE id = ?',
+                                FROM data_template_rrd WHERE id = ?',
                                 array($template_item['task_item_id'])
                             );
 
                             if ($data_source_name != '' && $local_data_ids != '') {
                                 $task_item_id = db_fetch_cell_prepared('SELECT DISTINCT id
-									FROM data_template_rrd
-									WHERE local_data_id IN (' . $local_data_ids . ')
-									AND data_source_name = ?
-									LIMIT 1', array($data_source_name));
+                                    FROM data_template_rrd
+                                    WHERE local_data_id IN (' . $local_data_ids . ')
+                                    AND data_source_name = ?
+                                    LIMIT 1', array($data_source_name));
 
                                 if (!empty($task_item_id)) {
                                     $save['task_item_id'] = $task_item_id;
@@ -1507,46 +1507,46 @@ function graph_to_graph_template($local_graph_id, $graph_title)
     /* create a new graph template entry */
     $title_template = db_fetch_cell_prepared(
         'SELECT title
-		FROM graph_templates_graph WHERE local_graph_id = ?',
+        FROM graph_templates_graph WHERE local_graph_id = ?',
         array($local_graph_id)
     );
 
     $title = str_replace('<graph_title>', $title_template, $graph_title);
 
     db_execute_prepared('INSERT INTO graph_templates
-		(id, name, hash)
-		VALUES (0, ?, ?)', array($title, get_hash_graph_template(0)));
+        (id, name, hash)
+        VALUES (0, ?, ?)', array($title, get_hash_graph_template(0)));
 
     $graph_template_id = db_fetch_insert_id();
 
     /* update graph to point to the new template */
     db_execute_prepared(
         'UPDATE graph_templates_graph
-		SET local_graph_id=0, local_graph_template_graph_id=0, graph_template_id = ?
-		WHERE local_graph_id = ?',
+        SET local_graph_id=0, local_graph_template_graph_id=0, graph_template_id = ?
+        WHERE local_graph_id = ?',
         array($graph_template_id, $local_graph_id)
     );
 
     db_execute_prepared(
         'UPDATE graph_templates_item
-		SET local_graph_id=0, local_graph_template_item_id=0, graph_template_id = ?, task_item_id=0
-		WHERE local_graph_id = ?',
+        SET local_graph_id=0, local_graph_template_item_id=0, graph_template_id = ?, task_item_id=0
+        WHERE local_graph_id = ?',
         array($graph_template_id, $local_graph_id)
     );
 
     /* create hashes for the graph template items */
     $items = db_fetch_assoc_prepared(
         'SELECT id
-		FROM graph_templates_item
-		WHERE graph_template_id = ?
-		AND local_graph_id=0',
+        FROM graph_templates_item
+        WHERE graph_template_id = ?
+        AND local_graph_id=0',
         array($graph_template_id)
     );
 
     for ($j = 0; $j < cacti_count($items); $j++) {
         db_execute_prepared(
             'UPDATE graph_templates_item
-			SET hash = ? WHERE id= ?',
+            SET hash = ? WHERE id= ?',
             array(get_hash_graph_template($items[$j]['id'], 'graph_template_item'), $items[$j]['id'])
         );
     }
@@ -1565,8 +1565,8 @@ function data_source_to_data_template($local_data_id, $data_source_title)
     /* create a new graph template entry */
     $title_template = db_fetch_cell_prepared(
         'SELECT name
-		FROM data_template_data
-		WHERE local_data_id = ?',
+        FROM data_template_data
+        WHERE local_data_id = ?',
         array($local_data_id)
     );
 
@@ -1574,8 +1574,8 @@ function data_source_to_data_template($local_data_id, $data_source_title)
 
     db_execute_prepared(
         'INSERT INTO data_template
-		(id, name, hash)
-		VALUES (0, ?, ?)',
+        (id, name, hash)
+        VALUES (0, ?, ?)',
         array($title, get_hash_data_template(0))
     );
 
@@ -1584,31 +1584,31 @@ function data_source_to_data_template($local_data_id, $data_source_title)
     /* update graph to point to the new template */
     db_execute_prepared(
         'UPDATE data_template_data
-		SET local_data_id=0, local_data_template_data_id=0, data_template_id = ?
-		WHERE local_data_id = ?',
+        SET local_data_id=0, local_data_template_data_id=0, data_template_id = ?
+        WHERE local_data_id = ?',
         array($data_template_id, $local_data_id)
     );
 
     db_execute_prepared(
         'UPDATE data_template_rrd
-		SET local_data_id=0, local_data_template_rrd_id=0, data_template_id = ?
-		WHERE local_data_id = ?',
+        SET local_data_id=0, local_data_template_rrd_id=0, data_template_id = ?
+        WHERE local_data_id = ?',
         array($data_template_id, $local_data_id)
     );
 
     /* create hashes for the data template items */
     $items = db_fetch_assoc_prepared(
         'SELECT id
-		FROM data_template_rrd
-		WHERE data_template_id = ?
-		AND local_data_id=0',
+        FROM data_template_rrd
+        WHERE data_template_id = ?
+        AND local_data_id=0',
         array($data_template_id)
     );
 
     for ($j = 0; $j < cacti_count($items); $j++) {
         db_execute_prepared(
             'UPDATE data_template_rrd
-			SET hash = ? WHERE id =?',
+            SET hash = ? WHERE id =?',
             array(get_hash_data_template($items[$j]['id'], 'data_template_item'), $items[$j]['id'])
         );
     }
@@ -1660,8 +1660,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
     /* don't create a graph from a remove template */
     $gt = db_fetch_cell_prepared(
         'SELECT id
-		FROM graph_templates
-		WHERE id = ?',
+        FROM graph_templates
+        WHERE id = ?',
         array($graph_template_id)
     );
 
@@ -1729,9 +1729,9 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
             foreach ($field_array as $field_name => $field_value) {
                 $graph_item_id = db_fetch_cell_prepared(
                     'SELECT id
-					FROM graph_templates_item
-					WHERE local_graph_template_item_id = ?
-					AND local_graph_id = ?',
+                    FROM graph_templates_item
+                    WHERE local_graph_template_item_id = ?
+                    AND local_graph_id = ?',
                     array($graph_template_item_id, $cache_array['local_graph_id'])
                 );
 
@@ -1748,16 +1748,16 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
     /* create each data source, but don't duplicate */
     $data_templates = db_fetch_assoc_prepared(
         'SELECT dt.id, dt.name, dtr.data_source_name
-		FROM data_template AS dt
-		INNER JOIN data_template_rrd AS dtr
-		ON dtr.data_template_id=dt.id
-		INNER JOIN graph_templates_item AS gti
-		ON gti.task_item_id=dtr.id
-		WHERE dtr.local_data_id = 0
-		AND gti.local_graph_id = 0
-		AND gti.graph_template_id = ?
-		GROUP BY dt.id
-		ORDER BY dt.name',
+        FROM data_template AS dt
+        INNER JOIN data_template_rrd AS dtr
+        ON dtr.data_template_id=dt.id
+        INNER JOIN graph_templates_item AS gti
+        ON gti.task_item_id=dtr.id
+        WHERE dtr.local_data_id = 0
+        AND gti.local_graph_id = 0
+        AND gti.graph_template_id = ?
+        GROUP BY dt.id
+        ORDER BY dt.name',
         array($graph_template_id)
     );
 
@@ -1819,8 +1819,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                     if ($profile_id != 0) {
                         $profile = db_fetch_row_prepared(
                             'SELECT *
-							FROM data_source_profiles
-							WHERE id = ?',
+                            FROM data_source_profiles
+                            WHERE id = ?',
                             array($profile_id)
                         );
                     }
@@ -1828,9 +1828,9 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                     /* default to the default profile if the one given is invalid */
                     if (!cacti_sizeof($profile)) {
                         $profile = db_fetch_row('SELECT *
-							FROM data_source_profiles
-							ORDER BY `default`
-							DESC LIMIT 1');
+                            FROM data_source_profiles
+                            ORDER BY `default`
+                            DESC LIMIT 1');
                     }
                 } else {
                     $profile_id = 0;
@@ -1841,8 +1841,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
 
                 $data_template_data_id = db_fetch_cell_prepared(
                     'SELECT id
-					FROM data_template_data
-					WHERE local_data_id = ?',
+                    FROM data_template_data
+                    WHERE local_data_id = ?',
                     array($cache_array['local_data_id'][$data_template['id']])
                 );
 
@@ -1850,25 +1850,25 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                 if (cacti_sizeof($snmp_query_array)) {
                     $data_input_fields = array_rekey(db_fetch_assoc_prepared(
                         'SELECT dif.id, dif.type_code
-						FROM snmp_query AS sq
-						INNER JOIN data_input AS di
-						ON sq.data_input_id = di.id
-						INNER JOIN data_input_fields AS dif
-						ON di.id = dif.data_input_id
-						WHERE (dif.type_code = "index_type"
-						OR dif.type_code = "index_value"
-						OR dif.type_code = "output_type")
-						AND sq.id = ?',
+                        FROM snmp_query AS sq
+                        INNER JOIN data_input AS di
+                        ON sq.data_input_id = di.id
+                        INNER JOIN data_input_fields AS dif
+                        ON di.id = dif.data_input_id
+                        WHERE (dif.type_code = "index_type"
+                        OR dif.type_code = "index_value"
+                        OR dif.type_code = "output_type")
+                        AND sq.id = ?',
                         array($snmp_query_array['snmp_query_id'])
                     ), 'type_code', 'id');
 
                     $snmp_cache_value = db_fetch_cell_prepared(
                         'SELECT field_value
-						FROM host_snmp_cache
-						WHERE host_id = ?
-						AND snmp_query_id = ?
-						AND field_name = ?
-						AND snmp_index = ?',
+                        FROM host_snmp_cache
+                        WHERE host_id = ?
+                        AND snmp_query_id = ?
+                        AND field_name = ?
+                        AND snmp_index = ?',
                         array($host_id, $snmp_query_array['snmp_query_id'],
                             $snmp_query_array['snmp_index_on'], $snmp_query_array['snmp_index'])
                     );
@@ -1882,8 +1882,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                                     /* save the value to index on (ie. ifindex, ifip, etc) */
                                     db_execute_prepared(
                                         'REPLACE INTO data_input_data
-										(data_input_field_id, data_template_data_id, t_value, value)
-										VALUES (?, ?, ?, ?)',
+                                        (data_input_field_id, data_template_data_id, t_value, value)
+                                        VALUES (?, ?, ?, ?)',
                                         array($id, $data_template_data_id, $checked, $snmp_query_array['snmp_index_on'])
                                     );
 
@@ -1892,8 +1892,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                                     /* save the actual value (ie. 3, 192.168.1.101, etc) */
                                     db_execute_prepared(
                                         'REPLACE INTO data_input_data
-										(data_input_field_id, data_template_data_id, t_value, value)
-										VALUES (?, ?, ?, ?)',
+                                        (data_input_field_id, data_template_data_id, t_value, value)
+                                        VALUES (?, ?, ?, ?)',
                                         array($id, $data_template_data_id, $checked, $snmp_cache_value)
                                     );
 
@@ -1902,8 +1902,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                                     /* set the expected output type (ie. bytes, errors, packets) */
                                     db_execute_prepared(
                                         'REPLACE INTO data_input_data
-										(data_input_field_id, data_template_data_id, t_value, value)
-										VALUES (?, ?, ?, ?)',
+                                        (data_input_field_id, data_template_data_id, t_value, value)
+                                        VALUES (?, ?, ?, ?)',
                                         array($id, $data_template_data_id, $checked, $snmp_query_array['snmp_query_graph_id'])
                                     );
                                     break;
@@ -1935,9 +1935,9 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                         foreach ($field_array as $field_name => $field_value) {
                             $data_source_item_id = db_fetch_cell_prepared(
                                 'SELECT id
-								FROM data_template_rrd
-								WHERE local_data_template_rrd_id = ?
-								AND local_data_id = ?',
+                                FROM data_template_rrd
+                                WHERE local_data_template_rrd_id = ?
+                                AND local_data_id = ?',
                                 array($data_template_item_id, $cache_array['local_data_id'][$data_template['id']])
                             );
 
@@ -1956,8 +1956,8 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
                     foreach ($suggested_vals[$graph_template_id]['custom_data'][$data_template['id']] as $data_input_field_id => $field_value) {
                         db_execute_prepared(
                             'REPLACE INTO data_input_data
-							(data_input_field_id, data_template_data_id, t_value, value)
-							VALUES (?, ?, "", ?)',
+                            (data_input_field_id, data_template_data_id, t_value, value)
+                            VALUES (?, ?, "", ?)',
                             array($data_input_field_id, $data_template_data_id, $field_value)
                         );
                     }
@@ -1971,13 +1971,13 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
     /* connect the dots: graph -> data source(s) */
     $template_item_list = db_fetch_assoc_prepared(
         'SELECT
-		gti.id, dtr.id AS data_template_rrd_id, dtr.data_template_id
-		FROM graph_templates_item AS gti
-		INNER JOIN data_template_rrd AS dtr
-		ON gti.task_item_id=dtr.id
-		WHERE gti.graph_template_id = ?
-		AND local_graph_id=0
-		AND task_item_id>0',
+        gti.id, dtr.id AS data_template_rrd_id, dtr.data_template_id
+        FROM graph_templates_item AS gti
+        INNER JOIN data_template_rrd AS dtr
+        ON gti.task_item_id=dtr.id
+        WHERE gti.graph_template_id = ?
+        AND local_graph_id=0
+        AND task_item_id>0',
         array($graph_template_id)
     );
 
@@ -1989,25 +1989,25 @@ function create_complete_graph_from_template($graph_template_id, $host_id, $snmp
 
                 $graph_template_item_id = db_fetch_cell_prepared(
                     'SELECT id
-					FROM graph_templates_item
-					WHERE local_graph_template_item_id = ?
-					AND local_graph_id = ?',
+                    FROM graph_templates_item
+                    WHERE local_graph_template_item_id = ?
+                    AND local_graph_id = ?',
                     array( $template_item['id'], $cache_array['local_graph_id'])
                 );
 
                 $data_template_rrd_id = db_fetch_cell_prepared(
                     'SELECT id
-					FROM data_template_rrd
-					WHERE local_data_template_rrd_id = ?
-					AND local_data_id = ?',
+                    FROM data_template_rrd
+                    WHERE local_data_template_rrd_id = ?
+                    AND local_data_id = ?',
                     array($template_item['data_template_rrd_id'], $local_data_id)
                 );
 
                 if (!empty($data_template_rrd_id)) {
                     db_execute_prepared(
                         'UPDATE graph_templates_item
-						SET task_item_id = ?
-						WHERE id = ?',
+                        SET task_item_id = ?
+                        WHERE id = ?',
                         array($data_template_rrd_id, $graph_template_item_id)
                     );
                 }
@@ -2159,17 +2159,17 @@ function create_graph_custom_data_compatible($suggested_vals, $previous_data_sou
 
                                 $data_template_data_id = db_fetch_cell_prepared(
                                     'SELECT id
-									FROM data_template_data
-									WHERE local_data_id = ?',
+                                    FROM data_template_data
+                                    WHERE local_data_id = ?',
                                     array($previous_data_source['id'])
                                 );
 
                                 $previous_value = db_fetch_cell_prepared(
                                     "SELECT value
-									FROM data_input_data
-									WHERE data_template_data_id = ?
-									AND data_input_field_id = ?
-									AND value = ?",
+                                    FROM data_input_data
+                                    WHERE data_template_data_id = ?
+                                    AND data_input_field_id = ?
+                                    AND value = ?",
                                     array($data_template_data_id, $vkey, $vvalue)
                                 );
 
@@ -2269,17 +2269,17 @@ function create_graph_custom_data_compatible($suggested_vals, $previous_data_sou
 
                                             $data_template_data_id = db_fetch_cell_prepared(
                                                 'SELECT id
-												FROM data_template_data
-												WHERE local_data_id = ?',
+                                                FROM data_template_data
+                                                WHERE local_data_id = ?',
                                                 array($previous_data_source['id'])
                                             );
 
                                             $previous_value = db_fetch_cell_prepared(
                                                 "SELECT value
-												FROM data_input_data
-												WHERE data_template_data_id = ?
-												AND data_input_field_id = ?
-												AND value = ?",
+                                                FROM data_input_data
+                                                WHERE data_template_data_id = ?
+                                                AND data_input_field_id = ?
+                                                AND value = ?",
                                                 array($data_template_data_id, $vkey, $vvalue)
                                             );
 
@@ -2342,9 +2342,9 @@ function create_save_graph_form_values($graph_template_id, $sections)
         } elseif ($section === 'graph_template') {
             $template = db_fetch_row_prepared(
                 'SELECT *
-				FROM graph_templates_graph
-				WHERE graph_template_id = ?
-				AND local_graph_id = 0',
+                FROM graph_templates_graph
+                WHERE graph_template_id = ?
+                AND local_graph_id = 0',
                 array($graph_template_id)
             );
 
@@ -2361,12 +2361,12 @@ function create_save_graph_form_values($graph_template_id, $sections)
 
                     if ($field_name !== null && db_fetch_cell_prepared(
                         'SELECT COUNT(*)
-						FROM graph_template_input AS gti
-						INNER JOIN graph_template_input_defs AS gtid
-						ON gtid.graph_template_input_id = gti.id
-						WHERE gti.graph_template_id = ?
-						AND gtid.graph_template_item_id = ?
-						AND gti.column_name = ?',
+                        FROM graph_template_input AS gti
+                        INNER JOIN graph_template_input_defs AS gtid
+                        ON gtid.graph_template_input_id = gti.id
+                        WHERE gti.graph_template_id = ?
+                        AND gtid.graph_template_item_id = ?
+                        AND gti.column_name = ?',
                         array($graph_template_id, $item_id, $field_name)
                     ) > 0) {
                         $allowed[$section][$item_id][$field_name] = $value;
@@ -2377,9 +2377,9 @@ function create_save_graph_form_values($graph_template_id, $sections)
             foreach ($entries as $data_template_id => $fields) {
                 $template = db_fetch_row_prepared(
                     'SELECT *
-					FROM data_template_data
-					WHERE data_template_id = ?
-					AND local_data_id = 0',
+                    FROM data_template_data
+                    WHERE data_template_id = ?
+                    AND local_data_id = 0',
                     array($data_template_id)
                 );
 
@@ -2393,9 +2393,9 @@ function create_save_graph_form_values($graph_template_id, $sections)
             foreach ($entries as $data_template_rrd_id => $fields) {
                 $template = db_fetch_row_prepared(
                     'SELECT *
-					FROM data_template_rrd
-					WHERE id = ?
-					AND local_data_id = 0',
+                    FROM data_template_rrd
+                    WHERE id = ?
+                    AND local_data_id = 0',
                     array($data_template_rrd_id)
                 );
 
@@ -2440,8 +2440,8 @@ function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $value
 
         $graph_template_id = db_fetch_cell_prepared(
             'SELECT graph_template_id
-			FROM snmp_query_graph
-			WHERE id = ?',
+            FROM snmp_query_graph
+            WHERE id = ?',
             array($snmp_query_array['snmp_query_graph_id'])
         );
     }
@@ -2492,8 +2492,8 @@ function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $value
 
                 db_execute_prepared(
                     'INSERT IGNORE INTO host_graph
-					(host_id, graph_template_id)
-					VALUES(?, ?)',
+                    (host_id, graph_template_id)
+                    VALUES(?, ?)',
                     array($host_id, $graph_template_id)
                 );
             } else {
@@ -2502,8 +2502,8 @@ function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $value
         } else {
             $name = db_fetch_cell_prepared(
                 'SELECT name
-				FROM graph_templates
-				WHERE id = ?',
+                FROM graph_templates
+                WHERE id = ?',
                 array($graph_template_id)
             );
 
@@ -2533,8 +2533,8 @@ function create_save_graph($host_id, $form_type, $form_id1, $form_array2, $value
             } else {
                 $name = db_fetch_cell_prepared(
                     'SELECT name
-					FROM snmp_query
-					WHERE id = ?',
+                    FROM snmp_query
+                    WHERE id = ?',
                     array($snmp_query_array['snmp_query_id'])
                 );
 
@@ -2549,20 +2549,20 @@ function data_source_exists($graph_template_id, $host_id, &$data_template, &$snm
     if (cacti_sizeof($snmp_query_array)) {
         $input_fields = db_fetch_cell_prepared(
             'SELECT
-			GROUP_CONCAT(DISTINCT snmp_field_name ORDER BY snmp_field_name) AS input_fields
-			FROM snmp_query_graph_rrd
-			WHERE snmp_query_graph_id = ?',
+            GROUP_CONCAT(DISTINCT snmp_field_name ORDER BY snmp_field_name) AS input_fields
+            FROM snmp_query_graph_rrd
+            WHERE snmp_query_graph_id = ?',
             array($snmp_query_array['snmp_query_graph_id'])
         );
 
         $find_data_source_names = db_fetch_cell_prepared(
             'SELECT
-			GROUP_CONCAT(DISTINCT data_source_name ORDER BY data_source_name) AS data_source_names
-			FROM data_template_rrd AS dtr
-			INNER JOIN snmp_query_graph_rrd AS sqgr
-			ON sqgr.data_template_id = dtr.data_template_id
-			WHERE dtr.data_template_id = ?
-			AND dtr.local_data_id = 0',
+            GROUP_CONCAT(DISTINCT data_source_name ORDER BY data_source_name) AS data_source_names
+            FROM data_template_rrd AS dtr
+            INNER JOIN snmp_query_graph_rrd AS sqgr
+            ON sqgr.data_template_id = dtr.data_template_id
+            WHERE dtr.data_template_id = ?
+            AND dtr.local_data_id = 0',
             array($data_template['id'])
         );
 
@@ -2627,17 +2627,17 @@ function data_source_exists($graph_template_id, $host_id, &$data_template, &$snm
         /* create each data source, but don't duplicate */
         $data_source = db_fetch_row_prepared(
             'SELECT dl.*
-			FROM data_local AS dl
-			INNER JOIN data_template_rrd AS dtr
-			ON dtr.data_template_id = dl.data_template_id
-			AND dtr.local_data_id = dl.id
-			INNER JOIN graph_templates_item AS gti
-			ON gti.task_item_id = dtr.id
-			WHERE dl.host_id = ?
-			AND dl.data_template_id = ?
-			AND dtr.data_source_name = ?
-			AND gti.graph_template_id = ?
-			LIMIT 1',
+            FROM data_local AS dl
+            INNER JOIN data_template_rrd AS dtr
+            ON dtr.data_template_id = dl.data_template_id
+            AND dtr.local_data_id = dl.id
+            INNER JOIN graph_templates_item AS gti
+            ON gti.task_item_id = dtr.id
+            WHERE dl.host_id = ?
+            AND dl.data_template_id = ?
+            AND dtr.data_source_name = ?
+            AND gti.graph_template_id = ?
+            LIMIT 1',
             array($host_id, $data_template['id'], $data_template['data_source_name'], $graph_template_id)
         );
 
@@ -2649,8 +2649,8 @@ function verify_data_input($hash, $input_string)
 {
     $input = db_fetch_row_prepared(
         'SELECT *
-		FROM data_input
-		WHERE hash = ?',
+        FROM data_input
+        WHERE hash = ?',
         array($hash)
     );
 
@@ -2716,13 +2716,13 @@ function graph_template_whitelist_check($graph_template_id)
 
     $data_input_ids = db_fetch_assoc_prepared(
         'SELECT DISTINCT dtd.data_input_id
-		FROM data_template_rrd AS dtr
-		INNER JOIN data_template_data AS dtd
-		ON dtr.data_template_id=dtd.data_template_id
-		INNER JOIN graph_templates_item AS gti
-		ON gti.task_item_id=dtr.id
-		WHERE gti.graph_template_id = ?
-		AND gti.local_graph_id = 0',
+        FROM data_template_rrd AS dtr
+        INNER JOIN data_template_data AS dtd
+        ON dtr.data_template_id=dtd.data_template_id
+        INNER JOIN graph_templates_item AS gti
+        ON gti.task_item_id=dtr.id
+        WHERE gti.graph_template_id = ?
+        AND gti.local_graph_id = 0',
         array($graph_template_id)
     );
 
@@ -2731,8 +2731,8 @@ function graph_template_whitelist_check($graph_template_id)
             $found = false;
             $data_input = db_fetch_row_prepared(
                 'SELECT *
-				FROM data_input
-				WHERE id = ?',
+                FROM data_input
+                WHERE id = ?',
                 array($dii['data_input_id'])
             );
 

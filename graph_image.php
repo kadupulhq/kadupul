@@ -42,8 +42,8 @@ if (isset($_SESSION['sess_user_id'])) {
 if (!isset_request_var('image_format')) {
     $type   = db_fetch_cell_prepared(
         'SELECT image_format_id
-		FROM graph_templates_graph
-		WHERE local_graph_id = ?',
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
         array(get_request_var('local_graph_id'))
     );
 
