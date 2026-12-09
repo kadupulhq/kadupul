@@ -10,12 +10,13 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security;
 
 use Kadupul\IdentityAccess\Contract\Actor;
+use Kadupul\IdentityAccess\Contract\ActorIdentity;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /** Request identity only: application policies still decide realm/resource access. */
 #[Exclude]
-final readonly class SessionIdentity implements UserInterface
+final readonly class SessionIdentity implements ActorIdentity, UserInterface
 {
     public function __construct(public Actor $actor) {}
 

@@ -30,6 +30,8 @@ security:
             stateless: true
             custom_authenticators:
                 - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
+            entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
+            access_denied_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAccessDenied
         # ADR 0015 stage b: sign-in, logout, password change and the second
         # factor on a session firewall. It matches nothing until
         # kadupul.security.session_firewall is true, which only the test

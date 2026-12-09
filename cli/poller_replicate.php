@@ -77,16 +77,16 @@ if ($poller_id < 0) {
     exit(1);
 } elseif ($poller_id == 0) {
     $pollers = db_fetch_assoc('SELECT id
-		FROM poller
-		WHERE id > 1
-		AND disabled=""');
+        FROM poller
+        WHERE id > 1
+        AND disabled=""');
 } else {
     $pollers = db_fetch_assoc_prepared(
         'SELECT id
-		FROM poller
-		WHERE id != 1
-		AND id = ?
-		AND disabled=""',
+        FROM poller
+        WHERE id != 1
+        AND id = ?
+        AND disabled=""',
         array($poller_id)
     );
 }

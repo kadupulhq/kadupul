@@ -30,14 +30,13 @@ if ($encodedScenario === '--scenario-stdin') {
 $scenario = json_decode($encodedScenario, true, 512, JSON_THROW_ON_ERROR);
 if (isset($scenario['utility_policy'])) $scenario['debug_purge_policy'] = $scenario['utility_policy'];
 $managerView = $scenario['view'] === 'manager';
-$debugView = in_array($scenario['view'], array('debug', 'debug-icons'), true);
 $cleanerView = $scenario['view'] === 'cleaner';
 $directory = $argv[2];
 mkdir($directory . '/include', 0700, true);
 file_put_contents($directory . '/include/auth.php', '<?php');
 symlink($root . '/lib', $directory . '/lib');
 chdir($directory);
-$_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : ($debugView ? 'data_debug.php' : ($cleanerView ? 'rrdcleaner.php' : 'utilities.php'));
+$_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : ($cleanerView ? 'rrdcleaner.php' : 'utilities.php');
 $_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'];
 $_SERVER['REQUEST_METHOD'] = $scenario['method'] ?? 'GET';
 $_SERVER['REQUEST_URI'] = '/' . $_SERVER['PHP_SELF'] . '?' . http_build_query($scenario['request']);
@@ -56,7 +55,7 @@ $item_rows = $scenario['choices'] ?? array(1 => 'One', 2 => 'Two & more', 10 => 
 $auth_realms = array(0 => 'Local & trusted');
 $poller_actions = array(0 => 'SNMP', 1 => 'Script', 2 => 'Script Server');
 $_REQUEST = array_merge(array('action' => 'native_fixture', 'header' => 'false'), $scenario['request']);
-if ($managerView || $debugView || $cleanerView) {
+if ($managerView || $cleanerView) {
     $_REQUEST['action'] = $scenario['request']['action'] ?? '';
     $config['config_options_array']['auth_cache_enabled'] = '';
     $config['config_options_array']['user_auto_logout_time'] = 0;
@@ -144,7 +143,7 @@ INSERT INTO snmpagent_managers_notifications VALUES(1,'Name & <script>','','MIB-
     }
 }
 $tables = array('user_auth', 'user_log', 'host', 'snmp_query', 'host_snmp_cache', 'data_template', 'data_local', 'data_template_data', 'poller_item', 'settings_user', 'snmpagent_cache', 'snmpagent_managers', 'snmpagent_notifications_log');
-if ($debugView || $cleanerView || isset($scenario['utility_policy'])) {
+if ($cleanerView || isset($scenario['utility_policy'])) {
     require __DIR__ . '/data-debug-records.php';
 }
 if ($managerView) {
@@ -181,7 +180,6 @@ INSERT INTO processes VALUES('boost','child',1,NOW()),('other','child',2,NOW());
 if (isset($scenario['debug_purge_policy'])) {
     require __DIR__ . '/debug-purge-policy.php';
 }
-if ($debugView && isset($scenario['debug_purge_policy']) && $_SERVER['REQUEST_METHOD'] === 'POST') $_POST = array_merge($_POST ?? [], $_REQUEST);
 $before = array();
 foreach ($tables as $table) {
     $before[$table] = $db->query('SELECT * FROM ' . $table)->fetchAll(PDO::FETCH_ASSOC);
@@ -231,7 +229,7 @@ function db_fetch_row($sql)
 }
 function db_table_exists($table)
 {
-    if ($GLOBALS['managerView'] || $GLOBALS['debugView'] || $GLOBALS['cleanerView'] || isset($GLOBALS['scenario']['utility_policy'])) {
+    if ($GLOBALS['managerView'] || $GLOBALS['cleanerView'] || isset($GLOBALS['scenario']['utility_policy'])) {
         return (bool) db_fetch_cell_prepared("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?", array($table));
     }
     return (bool) db_fetch_cell_prepared('SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA=SCHEMA() AND TABLE_NAME=?', array($table));
@@ -239,10 +237,6 @@ function db_table_exists($table)
 function db_execute($sql)
 {
     $GLOBALS['queries'][] = array($sql, array());
-    if ($GLOBALS['debugView'] && str_starts_with($sql, 'DELETE dd')) {
-        // SQLite dialect only: preserve the actual join and filter predicate.
-        $sql = 'DELETE FROM data_debug WHERE datasource IN (SELECT dl.id ' . substr($sql, strpos($sql, 'FROM data_debug AS dd')) . ')';
-    }
     return $GLOBALS['db']->exec($sql) !== false;
 }
 function db_execute_prepared($sql, $params = array())
@@ -270,7 +264,6 @@ function db_fetch_cell_prepared($sql, $params = array())
     if (str_contains($sql, 'SELECT COUNT(*)') && str_contains($sql, 'FROM host_snmp_cache')) {
         $GLOBALS['snmp_counts'][] = (int) $value;
     }
-    if (str_contains($sql, 'SELECT COUNT(*)') && str_contains($sql, 'FROM data_local AS dl')) $GLOBALS['debug_counts'][] = (int) $value;
     if (str_contains($sql, 'SELECT COUNT(*)') && (str_contains($sql, 'FROM host_snmp_cache') || str_contains($sql, 'FROM poller_item'))) $GLOBALS['utility_policy_counts'][] = (int) $value;
     return $value;
 }
@@ -354,13 +347,6 @@ function api_plugin_is_enabled($name)
     return false;
 }
 function db_close() {}
-function sql_save($row, $table)
-{
-    if ($table !== 'data_debug' || array_keys($row) !== ['id','datasource','info','started','user'] || $row['id'] !== 0) throw new RuntimeException('Unexpected debug persistence handoff');
-    $GLOBALS['debug_saves'][] = $row;
-    db_execute_prepared("INSERT INTO data_debug(datasource,info,started,user,done,issue) VALUES(?,?,?,?,0,'')", [$row['datasource'],$row['info'],$row['started'],$row['user']]);
-    return (int) $GLOBALS['db']->lastInsertId();
-}
 function kadupul_csrf_token(): string
 {
     return 'isolated-csrf-boundary';
@@ -398,11 +384,6 @@ if (!isset($scenario['debug_purge_policy'])) {
         $devices = get_allowed_devices('');
         return 'SELECT id FROM host WHERE id IN (' . implode(',', array_column($devices, 'id') ?: [0]) . ')';
     }
-    function get_allowed_management_selection($resource, $selection)
-    {
-        if ($resource !== 'debug') throw new RuntimeException('Unexpected fixture selection resource');
-        return array_values(array_filter($selection, 'dsdebug_is_data_source_allowed'));
-    }
 }
 
 define('VALID_HOST_FIELDS', '(hostname)');
@@ -431,22 +412,6 @@ if ($managerView && ($_REQUEST['action'] ?? '') === 'actions') {
         fwrite(STDOUT, json_encode(array('before' => $before, 'after' => $after, 'queries' => $GLOBALS['queries'], 'status' => http_response_code(), 'request' => $_REQUEST, 'session' => $_SESSION), JSON_THROW_ON_ERROR));
     });
 }
-if ($debugView && isset($scenario['debug_purge_policy'])) {
-    register_shutdown_function(static function () use ($scenario, $db, $tables, $before, $logBefore, $directory): void {
-        if (defined('NATIVE_COVERAGE_COMPLETED')) return;
-        $html = ob_get_level() ? ob_get_clean() : '';
-        $after = [];
-        foreach ($tables as $table) $after[$table] = $db->query('SELECT * FROM ' . $table)->fetchAll(PDO::FETCH_ASSOC);
-        define('NATIVE_COVERAGE_COMPLETED', ['utility-view-observed:debug', 'debug-controller-outcome-observed']);
-        $payload = json_encode(['before' => $before, 'after' => $after, 'queries' => $GLOBALS['queries'], 'html' => $html, 'request' => $_REQUEST, 'session' => $_SESSION, 'status' => http_response_code(), 'log_before' => $logBefore, 'log_after' => hash_file('sha256', $directory . '/cacti.log')], JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-        $offset = 0;
-        while ($offset < strlen($payload)) {
-            $written = fwrite(STDOUT, substr($payload, $offset));
-            if ($written === false || $written === 0) throw new RuntimeException('Incomplete native debug JSON receipt');
-            $offset += $written;
-        }
-    });
-}
 if (isset($argv[3])) {
     define('RRD_TEST_COVERAGE_DIRECTORY', $directory);
     define('UTILITY_VIEW_TEST_COVERAGE', true);
@@ -454,8 +419,8 @@ if (isset($argv[3])) {
     if ($managerView) {
         define('MANAGER_VIEW_NATIVE_TEST_COVERAGE', true);
     }
-    if ($debugView || $cleanerView) {
-        define('DATA_DEBUG_NATIVE_TEST_COVERAGE', true);
+    if ($cleanerView) {
+        define('RRD_CLEANER_NATIVE_TEST_COVERAGE', true);
         if (isset($scenario['debug_purge_policy'])) define('DEBUG_POLICY_TEST_COVERAGE', true);
     }
     require __DIR__ . '/rrd-process-coverage.php';
@@ -471,20 +436,6 @@ if ($cleanerView) {
         // The original read renderer sets error_reporting(0); restore the
         // caller setting even on exceptions so fixture failures stay visible.
         error_reporting($fixtureErrorReporting);
-    }
-} elseif ($debugView) {
-    ob_start();
-    require $root . '/data_debug.php';
-    if ($scenario['view'] === 'debug-icons') {
-        // Full production helper calls, not extracted copies. The original
-        // controller above still executes against the owned real records.
-        $icons = array('status' => debug_icon($scenario['result']), 'valid' => debug_icon_valid_result($scenario['result']));
-        define('DEBUG_NATIVE_ICONS_RENDERED', true);
-    }
-    if (($scenario['operation'] ?? '') === 'rerun') {
-        debug_rerun(array(101));
-    } elseif (($scenario['operation'] ?? '') === 'delete') {
-        debug_delete(array(101));
     }
 } elseif ($managerView) {
     // Execute the original controller dispatch; auth/bootstrap remains the
@@ -505,17 +456,6 @@ if ($cleanerView) {
         'options' => \Kadupul\Platform\Infrastructure\Legacy\UtilityRows::renderOptions($scenario['choices'], $scenario['selected']),
     };
 }
-$dsdebugAdmission = [];
-$filterProbe = [];
-if ($debugView && isset($scenario['debug_purge_policy'])) {
-    foreach ($scenario['dsdebug_ids'] ?? [] as $id) $dsdebugAdmission[$id] = dsdebug_is_data_source_allowed($id);
-    if ($scenario['filter_probe'] ?? false) {
-        $queryStart = count($queries);
-        $probeWhere = $probeJoin = '';
-        debug_get_filter($probeWhere, $probeJoin);
-        $filterProbe = array_slice($queries, $queryStart);
-    }
-}
 $utilityPolicyProbe = [];
 if ($scenario['utility_policy_probe'] ?? false) {
     $predicate = utilities_allowed_host_sql('h.id');
@@ -529,14 +469,10 @@ if ($scenario['utility_policy_probe'] ?? false) {
 }
 $html = ob_get_clean();
 $completionMarkers = array('utility-view-observed:' . $scenario['view']);
-if ($scenario['debug_non_rendering'] ?? false) $completionMarkers[] = 'debug-controller-outcome-observed';
-if (defined('DEBUG_NATIVE_ICONS_RENDERED')) {
-    $completionMarkers[] = 'debug-icons-rendered';
-}
 define('NATIVE_COVERAGE_COMPLETED', $completionMarkers);
 $after = array();
 foreach ($tables as $table) {
     $after[$table] = $db->query('SELECT * FROM ' . $table)->fetchAll(PDO::FETCH_ASSOC);
 }
 // This CLI-only fixture emits a JSON protocol, with HTML characters escaped.
-fwrite(STDOUT, json_encode(array('utility_policy_probe' => $utilityPolicyProbe, 'policy_host_hydration' => $GLOBALS['policy_host_hydration'] ?? [], 'utility_policy_counts' => $GLOBALS['utility_policy_counts'] ?? [], 'debug_counts' => $GLOBALS['debug_counts'] ?? [], 'debug_saves' => $GLOBALS['debug_saves'] ?? [], 'dsdebug_admission' => $dsdebugAdmission, 'filter_probe' => $filterProbe, 'icons' => $icons ?? array(), 'snmp_counts' => $GLOBALS['snmp_counts'] ?? array(), 'total_rows' => $GLOBALS['total_rows'] ?? array(), 'log_before' => $logBefore, 'log_after' => hash_file('sha256', $directory . '/cacti.log'), 'before' => $before, 'after' => $after, 'html' => $html, 'queries' => $queries, 'request' => $_REQUEST, 'session' => $_SESSION), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
+fwrite(STDOUT, json_encode(array('utility_policy_probe' => $utilityPolicyProbe, 'policy_host_hydration' => $GLOBALS['policy_host_hydration'] ?? [], 'utility_policy_counts' => $GLOBALS['utility_policy_counts'] ?? [], 'snmp_counts' => $GLOBALS['snmp_counts'] ?? array(), 'total_rows' => $GLOBALS['total_rows'] ?? array(), 'log_before' => $logBefore, 'log_after' => hash_file('sha256', $directory . '/cacti.log'), 'before' => $before, 'after' => $after, 'html' => $html, 'queries' => $queries, 'request' => $_REQUEST, 'session' => $_SESSION), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));

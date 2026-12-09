@@ -1778,17 +1778,18 @@ final class NullableQuery {
         'wrong guard': ("$console->consoleActor();", False),
         'early return': ("if (true) { return new Response('feature data'); } $access->authorize();", False),
     }
-    # route, realm, module, contract, reviewed sources, one (original, tampered) edit per source
+    # route, realm, module, contract, reviewed sources, one (original, tampered) edit per source;
+    # the Graphing feature helpers are the access class, its feature SQL subclass, and the shared LegacyPdoSql whose '00000' guard they inherit
     feature_specs = {
         'Palette': ('/graphing/colors', 5, 'Graphing', 'PaletteColorAccess',
-                    ['src/Graphing/Infrastructure/Legacy/LegacyPaletteColorAccess.php', 'src/Graphing/Infrastructure/Legacy/PaletteSql.php'],
-                    [('REALM_ID = 5', 'REALM_ID = 6'), ("!== '00000'", "=== '00000'")]),
+                    ['src/Graphing/Infrastructure/Legacy/LegacyPaletteColorAccess.php', 'src/Graphing/Infrastructure/Legacy/PaletteSql.php', 'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php'],
+                    [('REALM_ID = 5', 'REALM_ID = 6'), ('extends LegacyPdoSql', 'extends \\stdClass'), ("!== '00000'", "=== '00000'")]),
         'GPRINT': ('/graphing/gprint-presets', 5, 'Graphing', 'GprintPresetAccess',
-                   ['src/Graphing/Infrastructure/Legacy/LegacyGprintPresetAccess.php', 'src/Graphing/Infrastructure/Legacy/GprintPresetSql.php'],
-                   [('REALM_ID = 5', 'REALM_ID = 6'), ("!== '00000'", "=== '00000'")]),
+                   ['src/Graphing/Infrastructure/Legacy/LegacyGprintPresetAccess.php', 'src/Graphing/Infrastructure/Legacy/GprintPresetSql.php', 'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php'],
+                   [('REALM_ID = 5', 'REALM_ID = 6'), ('extends LegacyPdoSql', 'extends \\stdClass'), ("!== '00000'", "=== '00000'")]),
         'Color template': ('/graphing/color-templates', 5, 'Graphing', 'ColorTemplateAccess',
-                           ['src/Graphing/Infrastructure/Legacy/LegacyColorTemplateAccess.php', 'src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php'],
-                           [('REALM_ID = 5', 'REALM_ID = 6'), ("!== '00000'", "=== '00000'")]),
+                           ['src/Graphing/Infrastructure/Legacy/LegacyColorTemplateAccess.php', 'src/Graphing/Infrastructure/Legacy/ColorTemplateSql.php', 'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php'],
+                           [('REALM_ID = 5', 'REALM_ID = 6'), ('extends LegacyPdoSql', 'extends \\stdClass'), ("!== '00000'", "=== '00000'")]),
         'RRD check': ('/utilities/rrd-check', 15, 'Platform', 'RrdCheckAccess',
                       ['src/Platform/Infrastructure/Persistence/DbalRrdCheckAccess.php'],
                       [('UTILITIES_REALM = 15', 'UTILITIES_REALM = 16')]),

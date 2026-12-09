@@ -529,27 +529,27 @@ function data_query_clear_orphans($host_id, $snmp_query_id, $orphaned_ids, $quer
 
     $existing_orphans = db_fetch_cell_prepared(
         'SELECT COUNT(*)
-		FROM data_local
-		WHERE snmp_query_id = ?
-		AND host_id = ?
-		AND orphan = 1' . $sql_where,
+        FROM data_local
+        WHERE snmp_query_id = ?
+        AND host_id = ?
+        AND orphan = 1' . $sql_where,
         $sql_params
     );
 
     if ($existing_orphans) {
         $data_template_id = db_fetch_cell_prepared(
             'SELECT data_template_id
-			FROM data_local
-			WHERE snmp_query_id = ?
-			LIMIT 1',
+            FROM data_local
+            WHERE snmp_query_id = ?
+            LIMIT 1',
             array($snmp_query_id)
         );
 
         db_execute_prepared(
             'UPDATE data_local
-			SET orphan = 0
-			WHERE snmp_query_id = ?
-			AND host_id = ?' . $sql_where,
+            SET orphan = 0
+            WHERE snmp_query_id = ?
+            AND host_id = ?' . $sql_where,
             $sql_params
         );
 
@@ -563,11 +563,11 @@ function data_query_remove_disabled_items($orphaned_ids)
 {
     if (cacti_sizeof($orphaned_ids)) {
         db_execute_prepared('DELETE FROM poller_item
-			WHERE local_data_id IN (' . implode(', ', $orphaned_ids) . ')');
+            WHERE local_data_id IN (' . implode(', ', $orphaned_ids) . ')');
 
         /* Archived rows belong to a Boost run, which skips sources without poller items. */
         db_execute_prepared('DELETE FROM poller_output_boost
-			WHERE local_data_id IN (' . implode(', ', $orphaned_ids) . ')');
+            WHERE local_data_id IN (' . implode(', ', $orphaned_ids) . ')');
     }
 }
 
@@ -583,19 +583,19 @@ function query_check_suitable($new_sort_field, $old_sort_field, $host_id, $snmp_
 
     $new_sort_count = db_fetch_cell_prepared(
         'SELECT COUNT(*)
-		FROM host_snmp_cache
-		WHERE host_id = ?
-		AND snmp_query_id = ?
-		AND field_name = ?',
+        FROM host_snmp_cache
+        WHERE host_id = ?
+        AND snmp_query_id = ?
+        AND field_name = ?',
         array($host_id, $snmp_query_id, $new_sort_field)
     );
 
     $old_sort_count = db_fetch_cell_prepared(
         'SELECT COUNT(*)
-		FROM host_snmp_cache
-		WHERE host_id = ?
-		AND snmp_query_id = ?
-		AND field_name = ?',
+        FROM host_snmp_cache
+        WHERE host_id = ?
+        AND snmp_query_id = ?
+        AND field_name = ?',
         array($host_id, $snmp_query_id, $old_sort_field)
     );
 
@@ -605,9 +605,9 @@ function query_check_suitable($new_sort_field, $old_sort_field, $host_id, $snmp_
         /* update the cache */
         db_execute_prepared(
             'UPDATE host_snmp_query
-			SET sort_field = ?
-			WHERE host_id = ?
-			AND snmp_query_id = ?',
+            SET sort_field = ?
+            WHERE host_id = ?
+            AND snmp_query_id = ?',
             array($old_sort_field, $host_id, $snmp_query_id)
         );
 
@@ -670,8 +670,8 @@ function data_query_update_input_method($snmp_query_id, $previous_input_id, $new
     $data_templates = array_rekey(
         db_fetch_assoc_prepared(
             'SELECT DISTINCT data_template_id
-			FROM data_local
-			WHERE snmp_query_id = ?',
+            FROM data_local
+            WHERE snmp_query_id = ?',
             array($snmp_query_id)
         ),
         'data_template_id',
@@ -681,8 +681,8 @@ function data_query_update_input_method($snmp_query_id, $previous_input_id, $new
     if (cacti_sizeof($data_templates)) {
         // Look for messed up templates
         $data_inputs = db_fetch_assoc('SELECT DISTINCT data_input_id
-			FROM data_template_data
-			WHERE data_template_id IN (' . implode(', ', array_keys($data_templates)) . ')');
+            FROM data_template_data
+            WHERE data_template_id IN (' . implode(', ', array_keys($data_templates)) . ')');
 
         if (cacti_sizeof($data_inputs) > 1) {
             $change_data_input = true;
@@ -694,9 +694,9 @@ function data_query_update_input_method($snmp_query_id, $previous_input_id, $new
             if (cacti_sizeof($data_templates)) {
                 db_execute_prepared(
                     'UPDATE data_template_data
-					SET data_input_id = ?
-					WHERE data_input_id = ?
-					AND data_template_id IN (' . implode(', ', array_keys($data_templates)) . ')',
+                    SET data_input_id = ?
+                    WHERE data_input_id = ?
+                    AND data_template_id IN (' . implode(', ', array_keys($data_templates)) . ')',
                     array($new_input_id, $previous_input_id)
                 );
 
@@ -971,11 +971,11 @@ function query_snmp_host($host_id, $snmp_query_id)
 
     $host = db_fetch_row_prepared(
         'SELECT hostname, snmp_community, snmp_version,
-		snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase,
-		snmp_priv_protocol, snmp_context, snmp_engine_id, snmp_port, snmp_timeout,
-		ping_retries, max_oids, bulk_walk_size
-		FROM host
-		WHERE id = ?',
+        snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase,
+        snmp_priv_protocol, snmp_context, snmp_engine_id, snmp_port, snmp_timeout,
+        ping_retries, max_oids, bulk_walk_size
+        FROM host
+        WHERE id = ?',
         array($host_id)
     );
 
@@ -1062,8 +1062,8 @@ function query_snmp_host($host_id, $snmp_query_id)
 
             db_execute_prepared(
                 'UPDATE host
-				SET bulk_walk_size = ?
-				WHERE id = ?',
+                SET bulk_walk_size = ?
+                WHERE id = ?',
                 array($walk_size, $host_id)
             );
         }
@@ -1814,10 +1814,10 @@ function data_query_rewrite_indexes(&$errmsg, $host_id, $snmp_query_id, $rewrite
 
                         $field_values = db_fetch_assoc_prepared(
                             "SELECT snmp_index, field_value
-							FROM host_snmp_cache
-							WHERE host_id = ?
-							AND snmp_query_id = ?
-							AND field_name = ?",
+                            FROM host_snmp_cache
+                            WHERE host_id = ?
+                            AND snmp_query_id = ?
+                            AND field_name = ?",
                             array($host_id, $snmp_query_id, $iv)
                         );
 
@@ -1944,11 +1944,11 @@ function data_query_index($index_type, $index_value, $host_id, $data_query_id)
 {
     return db_fetch_cell_prepared(
         "SELECT snmp_index
-		FROM host_snmp_cache
-		WHERE field_name = ?
-		AND field_value = ?
-		AND host_id = ?
-		AND snmp_query_id = ?",
+        FROM host_snmp_cache
+        WHERE field_name = ?
+        AND field_value = ?
+        AND host_id = ?
+        AND snmp_query_id = ?",
         array($index_type, $index_value, $host_id, $data_query_id)
     );
 }
@@ -1969,11 +1969,11 @@ function data_query_field_list($data_template_data_id)
     }
 
     $field = db_fetch_assoc_prepared("SELECT dif.type_code, did.value
-		FROM data_input_fields AS dif
-		INNER JOIN data_input_data AS did
-		ON dif.id=did.data_input_field_id
-		WHERE did.data_template_data_id = ?
-		AND dif.type_code IN ('index_type','index_value','output_type')", array($data_template_data_id));
+        FROM data_input_fields AS dif
+        INNER JOIN data_input_data AS did
+        ON dif.id=did.data_input_field_id
+        WHERE did.data_template_data_id = ?
+        AND dif.type_code IN ('index_type','index_value','output_type')", array($data_template_data_id));
 
     $field = array_rekey($field, 'type_code', 'value');
 
@@ -2004,10 +2004,10 @@ function decode_data_query_index($encoded_index, $data_query_id, $host_id)
     /* yes, i know MySQL has a MD5() function that would make this a bit quicker. however i would like to
     keep things abstracted for now so Kadupul works with ADODB fully when i get around to porting my db calls */
     $indexes = db_fetch_assoc_prepared('SELECT snmp_index
-		FROM host_snmp_cache
-		WHERE host_id = ?
-		AND snmp_query_id = ?
-		GROUP BY snmp_index', array($host_id, $data_query_id));
+        FROM host_snmp_cache
+        WHERE host_id = ?
+        AND snmp_query_id = ?
+        GROUP BY snmp_index', array($host_id, $data_query_id));
 
     if (cacti_sizeof($indexes)) {
         foreach ($indexes as $index) {
@@ -2026,9 +2026,9 @@ function update_data_query_cache($host_id, $data_query_id)
 {
     $graphs = db_fetch_assoc_prepared(
         'SELECT *
-		FROM graph_local
-		WHERE host_id = ?
-		AND snmp_query_id = ?',
+        FROM graph_local
+        WHERE host_id = ?
+        AND snmp_query_id = ?',
         array($host_id, $data_query_id)
     );
 
@@ -2042,9 +2042,9 @@ function update_data_query_cache($host_id, $data_query_id)
 
     $data_sources = db_fetch_assoc_prepared(
         'SELECT *
-		FROM data_local
-		WHERE host_id = ?
-		AND snmp_query_id = ?',
+        FROM data_local
+        WHERE host_id = ?
+        AND snmp_query_id = ?',
         array($host_id, $data_query_id)
     );
 
@@ -2070,7 +2070,7 @@ function update_graph_data_query_cache($local_graph_id, $host_id = '', $data_que
     if ((!is_array($data_query_id_cache)) || cacti_sizeof($data_query_id_cache) == 0) {
         $data_query_id_cache = array_rekey(
             db_fetch_assoc('SELECT id, snmp_query_id
-				FROM snmp_query_graph'),
+                FROM snmp_query_graph'),
             'id',
             'snmp_query_id'
         );
@@ -2079,21 +2079,21 @@ function update_graph_data_query_cache($local_graph_id, $host_id = '', $data_que
     if (empty($host_id)) {
         $host_id = db_fetch_cell_prepared(
             'SELECT host_id
-			FROM graph_local
-			WHERE id = ?',
+            FROM graph_local
+            WHERE id = ?',
             array($local_graph_id)
         );
     }
 
     $field = data_query_field_list(db_fetch_cell_prepared(
         'SELECT dtd.id
-		FROM graph_templates_item AS gti
-		INNER JOIN data_template_rrd AS dtr
-		ON gti.task_item_id=dtr.id
-		INNER JOIN data_template_data AS dtd
-		ON dtr.local_data_id=dtd.local_data_id
-		WHERE gti.local_graph_id = ?
-		LIMIT 1',
+        FROM graph_templates_item AS gti
+        INNER JOIN data_template_rrd AS dtr
+        ON gti.task_item_id=dtr.id
+        INNER JOIN data_template_data AS dtd
+        ON dtr.local_data_id=dtd.local_data_id
+        WHERE gti.local_graph_id = ?
+        LIMIT 1',
         array($local_graph_id)
     ));
 
@@ -2104,8 +2104,8 @@ function update_graph_data_query_cache($local_graph_id, $host_id = '', $data_que
     if (empty($data_query_id)) {
         $data_query_id = db_fetch_cell_prepared(
             'SELECT snmp_query_id
-			FROM snmp_query_graph
-			WHERE id = ?',
+            FROM snmp_query_graph
+            WHERE id = ?',
             array($field['output_type'])
         );
     }
@@ -2116,9 +2116,9 @@ function update_graph_data_query_cache($local_graph_id, $host_id = '', $data_que
         /* set the index to the new index */
         db_execute_prepared(
             'UPDATE graph_local
-			SET snmp_query_id = ?,
-			snmp_index = ?
-			WHERE id = ?',
+            SET snmp_query_id = ?,
+            snmp_index = ?
+            WHERE id = ?',
             array($data_query_id, $current_index, $local_graph_id)
         );
 
@@ -2137,7 +2137,7 @@ function update_data_source_data_query_cache($local_data_id, $host_id = '', $dat
     if ((!is_array($data_query_id_cache)) || cacti_sizeof($data_query_id_cache) == 0) {
         $data_query_id_cache = array_rekey(
             db_fetch_assoc('SELECT id, snmp_query_id
-				FROM snmp_query_graph'),
+                FROM snmp_query_graph'),
             'id',
             'snmp_query_id'
         );
@@ -2146,17 +2146,17 @@ function update_data_source_data_query_cache($local_data_id, $host_id = '', $dat
     if (empty($host_id)) {
         $host_id = db_fetch_cell_prepared(
             'SELECT host_id
-			FROM data_local
-			WHERE id = ?',
+            FROM data_local
+            WHERE id = ?',
             array($local_data_id)
         );
     }
 
     $field = data_query_field_list(db_fetch_cell_prepared(
         'SELECT
-		data_template_data.id
-		FROM data_template_data
-		WHERE data_template_data.local_data_id = ?',
+        data_template_data.id
+        FROM data_template_data
+        WHERE data_template_data.local_data_id = ?',
         array($local_data_id)
     ));
 
@@ -2167,8 +2167,8 @@ function update_data_source_data_query_cache($local_data_id, $host_id = '', $dat
     if (empty($data_query_id)) {
         $data_query_id = db_fetch_cell_prepared(
             'SELECT snmp_query_id
-			FROM snmp_query_graph
-			WHERE id = ?',
+            FROM snmp_query_graph
+            WHERE id = ?',
             array($field['output_type'])
         );
     }
@@ -2179,10 +2179,10 @@ function update_data_source_data_query_cache($local_data_id, $host_id = '', $dat
         /* set the index to the new index */
         db_execute_prepared(
             'UPDATE data_local
-			SET snmp_query_id = ?,
-			snmp_index = ?,
-			orphan = 0
-			WHERE id = ?',
+            SET snmp_query_id = ?,
+            snmp_index = ?,
+            orphan = 0
+            WHERE id = ?',
             array($data_query_id, $current_index, $local_data_id)
         );
 
@@ -2216,17 +2216,17 @@ function get_formatted_data_query_indexes($host_id, $data_query_id)
     if ($host_id > 0) {
         $sort_cache = db_fetch_row_prepared(
             'SELECT sort_field, title_format
-			FROM host_snmp_query
-			WHERE host_id = ?
-			AND snmp_query_id = ?',
+            FROM host_snmp_query
+            WHERE host_id = ?
+            AND snmp_query_id = ?',
             array($host_id, $data_query_id)
         );
     } else {
         $sort_cache = db_fetch_row_prepared(
             'SELECT sort_field, title_format
-			FROM host_snmp_query
-			WHERE snmp_query_id = ?
-			LIMIT 1',
+            FROM host_snmp_query
+            WHERE snmp_query_id = ?
+            LIMIT 1',
             array($data_query_id)
         );
     }
@@ -2248,28 +2248,28 @@ function get_formatted_data_query_indexes($host_id, $data_query_id)
     if ($host_id > 0) {
         $sort_field_data = array_rekey(db_fetch_assoc_prepared(
             'SELECT gl.snmp_index, hsc.field_value
-			FROM graph_local AS gl
-			INNER JOIN host_snmp_cache AS hsc
-			ON gl.host_id=hsc.host_id
-			AND gl.snmp_query_id=hsc.snmp_query_id
-			AND gl.snmp_index=hsc.snmp_index
-			WHERE gl.snmp_query_id = ?
-			AND gl.host_id = ?
-			AND hsc.field_name = ?
-			GROUP BY gl.snmp_index',
+            FROM graph_local AS gl
+            INNER JOIN host_snmp_cache AS hsc
+            ON gl.host_id=hsc.host_id
+            AND gl.snmp_query_id=hsc.snmp_query_id
+            AND gl.snmp_index=hsc.snmp_index
+            WHERE gl.snmp_query_id = ?
+            AND gl.host_id = ?
+            AND hsc.field_name = ?
+            GROUP BY gl.snmp_index',
             array($data_query_id, $host_id, $sort_cache['sort_field'])
         ), 'snmp_index', 'field_value');
     } else {
         $sort_field_data = array_rekey(db_fetch_assoc_prepared(
             'SELECT DISTINCT gl.snmp_index, hsc.field_value
-			FROM graph_local AS gl
-			INNER JOIN host_snmp_cache AS hsc
-			ON gl.host_id=hsc.host_id
-			AND gl.snmp_query_id=hsc.snmp_query_id
-			AND gl.snmp_index=hsc.snmp_index
-			WHERE gl.snmp_query_id = ?
-			AND hsc.field_name = ?
-			GROUP BY gl.snmp_index',
+            FROM graph_local AS gl
+            INNER JOIN host_snmp_cache AS hsc
+            ON gl.host_id=hsc.host_id
+            AND gl.snmp_query_id=hsc.snmp_query_id
+            AND gl.snmp_index=hsc.snmp_index
+            WHERE gl.snmp_query_id = ?
+            AND hsc.field_name = ?
+            GROUP BY gl.snmp_index',
             array($data_query_id, $sort_cache['sort_field'])
         ), 'snmp_index', 'field_value');
     }
@@ -2297,9 +2297,9 @@ function get_formatted_data_query_index($host_id, $data_query_id, $data_query_in
     /* from the xml; cached in 'host_snmp_query' */
     $sort_cache = db_fetch_row_prepared(
         'SELECT sort_field, title_format
-		FROM host_snmp_query
-		WHERE host_id = ?
-		AND snmp_query_id = ?',
+        FROM host_snmp_query
+        WHERE host_id = ?
+        AND snmp_query_id = ?',
         array($host_id, $data_query_id)
     );
 
@@ -2557,10 +2557,10 @@ function update_data_query_sort_cache($host_id, $data_query_id)
     /* TODO: if both $sort field and $title_format are empty, this yields funny results */
     db_execute_prepared(
         'UPDATE host_snmp_query
-		SET sort_field = ?,
-		title_format = ?
-		WHERE host_id = ?
-		AND snmp_query_id = ?',
+        SET sort_field = ?,
+        title_format = ?
+        WHERE host_id = ?
+        AND snmp_query_id = ?',
         array($sort_field, $title_format, $host_id, $data_query_id)
     );
 
@@ -2574,8 +2574,8 @@ function update_data_query_sort_cache_by_host($host_id)
 {
     $data_queries = db_fetch_assoc_prepared(
         'SELECT snmp_query_id
-		FROM host_snmp_query
-		WHERE host_id = ?',
+        FROM host_snmp_query
+        WHERE host_id = ?',
         array($host_id)
     );
 
@@ -2596,9 +2596,9 @@ function get_best_data_query_index_type($host_id, $data_query_id)
 {
     $index_row = db_fetch_row_prepared(
         'SELECT sort_field
-		FROM host_snmp_query
-		WHERE host_id = ?
-		AND snmp_query_id = ?',
+        FROM host_snmp_query
+        WHERE host_id = ?
+        AND snmp_query_id = ?',
         array($host_id, $data_query_id)
     );
 
@@ -2617,9 +2617,9 @@ function get_best_data_query_index_type($host_id, $data_query_id)
 
                 db_execute_prepared(
                     'UPDATE host_snmp_query
-					SET sort_field = ?
-					WHERE host_id = ?
-					AND snmp_query_id = ?',
+                    SET sort_field = ?
+                    WHERE host_id = ?
+                    AND snmp_query_id = ?',
                     array($order[0], $host_id, $data_query_id)
                 );
 
@@ -2631,9 +2631,9 @@ function get_best_data_query_index_type($host_id, $data_query_id)
 
                 db_execute_prepared(
                     'UPDATE host_snmp_query
-					SET sort_field = ?
-					WHERE host_id = ?
-					AND snmp_query_id = ?',
+                    SET sort_field = ?
+                    WHERE host_id = ?
+                    AND snmp_query_id = ?',
                     array($key, $host_id, $data_query_id)
                 );
 
@@ -2748,25 +2748,25 @@ function update_snmp_index_order($local_data)
     if (cacti_sizeof($local_data)) {
         $data_input_field = array_rekey(db_fetch_assoc_prepared(
             "SELECT
-			data_input_fields.id,
-			data_input_fields.type_code
-			FROM snmp_query
-			INNER JOIN data_input
-			ON snmp_query.data_input_id = data_input.id
-			INNER JOIN data_input_fields
-			ON data_input.id = data_input_fields.data_input_id
-			WHERE data_input_fields.type_code IN('index_type', 'index_value', 'output_type')
-			AND snmp_query.id = ?",
+            data_input_fields.id,
+            data_input_fields.type_code
+            FROM snmp_query
+            INNER JOIN data_input
+            ON snmp_query.data_input_id = data_input.id
+            INNER JOIN data_input_fields
+            ON data_input.id = data_input_fields.data_input_id
+            WHERE data_input_fields.type_code IN('index_type', 'index_value', 'output_type')
+            AND snmp_query.id = ?",
             array($local_data['snmp_query_id'])
         ), 'type_code', 'id');
 
         $snmp_cache_value = db_fetch_cell_prepared(
             'SELECT field_value
-			FROM host_snmp_cache
-			WHERE host_id = ?
-			AND snmp_query_id = ?
-			AND field_name = ?
-			AND snmp_index = ?',
+            FROM host_snmp_cache
+            WHERE host_id = ?
+            AND snmp_query_id = ?
+            AND field_name = ?
+            AND snmp_index = ?',
             array($local_data['host_id'], $local_data['snmp_query_id'], $local_data['snmp_index_on'], $local_data['snmp_index'])
         );
 
@@ -2774,11 +2774,11 @@ function update_snmp_index_order($local_data)
         if (!empty($snmp_cache_value)) {
             db_execute_prepared(
                 'REPLACE INTO data_input_data
-				(data_input_field_id, data_template_data_id, t_value, value)
-				VALUES
-				(?, ?, "", ?),
-				(?, ?, "", ?),
-				(?, ?, "", ?)',
+                (data_input_field_id, data_template_data_id, t_value, value)
+                VALUES
+                (?, ?, "", ?),
+                (?, ?, "", ?),
+                (?, ?, "", ?)',
                 array(
                     /* save the value to index on (ie. ifindex, ifip, etc) */
                     $data_input_field['index_type'], $local_data['data_template_data_id'], $local_data['snmp_index_on'],
@@ -2805,20 +2805,20 @@ function api_data_query_errors($snmp_query_graph_id, $post)
 {
     $graph_template_id = db_fetch_cell_prepared(
         'SELECT gt.id
-		FROM graph_templates AS gt
-		INNER JOIN snmp_query_graph AS sqg
-		ON gt.id = sqg.graph_template_id
-		WHERE sqg.id = ?',
+        FROM graph_templates AS gt
+        INNER JOIN snmp_query_graph AS sqg
+        ON gt.id = sqg.graph_template_id
+        WHERE sqg.id = ?',
         array($snmp_query_graph_id)
     );
 
     $data_sources = db_fetch_assoc_prepared(
         'SELECT DISTINCT dtr.id, dtr.data_source_name, dtr.data_template_id
-		FROM data_template_rrd AS dtr
-		INNER JOIN graph_templates_item AS gti
-		ON dtr.id = gti.task_item_id
-		WHERE dtr.local_data_id = 0
-		AND gti.graph_template_id = ?',
+        FROM data_template_rrd AS dtr
+        INNER JOIN graph_templates_item AS gti
+        ON dtr.id = gti.task_item_id
+        WHERE dtr.local_data_id = 0
+        AND gti.graph_template_id = ?',
         array($graph_template_id)
     );
 
@@ -2852,8 +2852,8 @@ function data_query_duplicate($_data_query_id, $data_query_name)
 {
     $data_query = db_fetch_row_prepared(
         'SELECT *
-		FROM snmp_query
-		WHERE id = ?',
+        FROM snmp_query
+        WHERE id = ?',
         array($_data_query_id)
     );
 
@@ -2875,8 +2875,8 @@ function data_query_duplicate($_data_query_id, $data_query_name)
 
     $_snmp_query_graph = db_fetch_assoc_prepared(
         'SELECT *
-		FROM snmp_query_graph
-		WHERE snmp_query_id = ?',
+        FROM snmp_query_graph
+        WHERE snmp_query_id = ?',
         array($_data_query_id)
     );
 
@@ -2890,8 +2890,8 @@ function data_query_duplicate($_data_query_id, $data_query_name)
 
             $_snmp_query_graph_rrd = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM snmp_query_graph_rrd
-				WHERE snmp_query_graph_id = ?',
+                FROM snmp_query_graph_rrd
+                WHERE snmp_query_graph_id = ?',
                 array($_sqg['id'])
             );
 
@@ -2907,8 +2907,8 @@ function data_query_duplicate($_data_query_id, $data_query_name)
 
             $_snmp_query_graph_rrd_sv = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM snmp_query_graph_rrd_sv
-				WHERE snmp_query_graph_id = ?',
+                FROM snmp_query_graph_rrd_sv
+                WHERE snmp_query_graph_id = ?',
                 array($_sqg['id'])
             );
 
@@ -2926,8 +2926,8 @@ function data_query_duplicate($_data_query_id, $data_query_name)
 
             $_snmp_query_graph_sv = db_fetch_assoc_prepared(
                 'SELECT *
-				FROM snmp_query_graph_sv
-				WHERE snmp_query_graph_id = ?',
+                FROM snmp_query_graph_sv
+                WHERE snmp_query_graph_id = ?',
                 array($_sqg['id'])
             );
 
