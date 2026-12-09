@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Zulu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-07 20:33-0800\n"
+"POT-Creation-Date: 2026-12-08 20:44-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Zulu\n"
@@ -112,7 +112,7 @@ msgstr "Qondanisa"
 msgid "All Items"
 msgstr "Zonke Izinto"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_sources.php
+#: aggregate_graphs.php automation_devices.php data_sources.php
 #: graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php
 #: lib/auth.php lib/html.php lib/html_reports.php managers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
@@ -136,19 +136,18 @@ msgid "Cancel"
 msgstr "Khansela"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php user_domains.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Sula"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php
-#: managers.php plugins.php pollers.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graph_view.php graphs.php graphs_new.php
+#: host_templates.php lib/html_graph.php lib/html_tree.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -207,10 +206,10 @@ msgid "Create New Aggregate from Aggregates"
 msgstr "Dala Okuhlanganisiwe Okusha kusuka koKuhlanganisiwe"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: include/global_form.php lib/api_automation.php lib/html_reports.php
+#: managers.php plugins.php pollers.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -246,12 +245,11 @@ msgid "Disassociate with Aggregate"
 msgstr "Nqamula nokuhlanganisiwe"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php tree.php
-#: user_admin.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php tree.php user_admin.php
 msgid "Go"
 msgstr "Hamba"
 
@@ -275,10 +273,9 @@ msgstr "Amagrafu"
 msgid "Hide Item Details"
 msgstr "Fihla Imininingwane Yento"
 
-#: aggregate_graphs.php data_debug.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/api_automation.php pollers.php tree.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
+#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
+#: pollers.php tree.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -332,7 +329,7 @@ msgid "No Graphs Found"
 msgstr "Awekho Amagrafu Atholakele"
 
 #: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
+#: data_queries.php data_sources.php data_templates.php
 #: graph_templates_items.php graphs.php graphs_items.php
 #: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
@@ -396,17 +393,17 @@ msgid "Return"
 msgstr "Buyela"
 
 #: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graph_view.php graphs.php graphs_new.php
-#: host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php
-#: settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: data_queries.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
+#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
+#: plugins.php pollers.php rrdcleaner.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Sesha"
 
-#: aggregate_graphs.php automation_devices.php data_debug.php data_queries.php
+#: aggregate_graphs.php automation_devices.php data_queries.php
 #: data_sources.php data_templates.php graph_templates.php graph_view.php
 #: graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php
 #: plugins.php pollers.php
@@ -428,9 +425,9 @@ msgstr "Bonisa Imininingwane Yento"
 msgid "Size"
 msgstr "Usayizi"
 
-#: aggregate_graphs.php data_debug.php data_sources.php graph_view.php
-#: graphs.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php rrdcleaner.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Isifanekiso"
@@ -477,7 +474,7 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Vula Imodi Yokuhlola Amaphutha Yegrafu"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_debug.php data_queries.php data_sources.php
+#: automation_tree_rules.php data_queries.php data_sources.php
 #: data_templates.php graph_templates.php host_templates.php
 #: include/global_settings.php lib/api_automation.php lib/installer.php
 #: tree.php user_admin.php user_domains.php user_group_admin.php
@@ -933,9 +930,8 @@ msgstr "Ukuhlola Kokugcina"
 msgid "Location"
 msgstr "Indawo"
 
-#: automation_devices.php data_debug.php lib/functions.php lib/html.php
-#: lib/html_reports.php lib/spikekill.php plugins.php pollers.php
-#: user_admin.php utilities.php
+#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
+#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Akusebenzi (N/A)"
 
@@ -959,7 +955,7 @@ msgstr "OS"
 msgid "Pollers"
 msgstr "Ama-Poller"
 
-#: automation_devices.php data_debug.php lib/clog_webapi.php managers.php
+#: automation_devices.php lib/clog_webapi.php managers.php
 msgid "Purge"
 msgstr "Hlanza (Purge)"
 
@@ -983,7 +979,7 @@ msgstr "Igama Le-SNMP"
 msgid "Select Template"
 msgstr "Khetha Isifanekiso"
 
-#: automation_devices.php data_debug.php data_sources.php data_templates.php
+#: automation_devices.php data_sources.php data_templates.php
 #: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
 #: package_import.php plugins.php pollers.php templates_import.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -1028,8 +1024,8 @@ msgstr "Ungabonisi"
 msgid "Edit Rule Settings"
 msgstr "Hlela Izilungiselelo Zomthetho"
 
-#: automation_graph_rules.php automation_tree_rules.php data_debug.php
-#: data_sources.php include/global_arrays.php include/global_form.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/html_reports.php
 #: managers.php user_admin.php user_domains.php user_group_admin.php
 #: utilities.php
@@ -1267,361 +1263,6 @@ msgstr "Inani Lezingrafu ezisebenzisa lo Mbala."
 msgid "Unnamed Color"
 msgstr "Umbala Ongenagama"
 
-#: data_debug.php
-msgid "<not set>"
-msgstr "<not set>"
-
-#: data_debug.php data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Kuyasebenza"
-
-#: data_debug.php data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Konke"
-
-#: data_debug.php
-msgid "All Devices"
-msgstr "Wonke Amadivayisi"
-
-#: data_debug.php
-msgid "All RRDfile repairs succeeded."
-msgstr "Konke ukulungiswa kwe-RRDfile kuphumelele."
-
-#: data_debug.php
-msgid "Apply Suggested Fixes"
-msgstr "Sebenzisa Izilungiso Eziphakanyisiwe"
-
-#: data_debug.php
-msgid "Automatic Data Source debug being rerun after repair."
-msgstr "Ukulungisa iphutha koMthombo Wedatha okuzenzakalelayo kuyaqaliswa kabusha ngemva kokulungiswa."
-
-#: data_debug.php
-msgid "Check"
-msgstr "Hlola"
-
-#: data_debug.php
-msgid "Command"
-msgstr "Umyalo"
-
-#: data_debug.php data_queries.php data_sources.php data_templates.php
-#: graphs_items.php include/global_arrays.php include/global_form.php
-#: lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Umthombo Wedatha"
-
-#: data_debug.php
-msgid "Data Source Repair Recommendations"
-msgstr "Izincomo Zokulungisa Umthombo Wedatha"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ %s ]"
-msgstr "Umxhumanisi Wezinkinga Zomthombo Wedatha [ %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Analysis Complete! %s ]"
-msgstr "Umxhumanisi Wezinkinga Zomthombo Wedatha [ Ukuhlaziywa Kuqediwe! %s ]"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till Complete ] %s"
-msgstr "Umxhumanisi Wezinkinga Zomthombo Wedatha [ Kuvuselelwa Ngokuzenzakalelayo Kuze Kuqedwe ] %s"
-
-#: data_debug.php
-#, php-format
-msgid "Data Source Troubleshooter [ Auto Refreshing till RRDfile Update ] %s"
-msgstr "Umxhumanisi Wezinkinga Zomthombo Wedatha [ Kuvuselelwa Ngokuzenzakalelayo Kuze Kubuyekezwe i-RRDfile ] %s"
-
-#: data_debug.php
-msgid "Data Source debug received an invalid Data Source ID."
-msgstr "Ukulungisa iphutha koMthombo Wedatha kutholile i-ID Yomthombo Wedatha engavumelekile."
-
-#: data_debug.php
-msgid "Data Source debug started."
-msgstr "Ukulungisa iphutha koMthombo Wedatha kuqalile."
-
-#: data_debug.php
-msgid "Data Source matches the RRDfile?"
-msgstr "Umthombo Wedatha uyahambisana ne-RRDfile?"
-
-#: data_debug.php
-msgid "Data Source repair received an invalid Data Source ID."
-msgstr "Ukulungisa uMthombo Wedatha kutholile i-ID Yomthombo Wedatha engavumelekile."
-
-#: data_debug.php data_sources.php include/global_arrays.php
-#: lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Imithombo Yedatha"
-
-#: data_debug.php
-msgid "Debugging"
-msgstr "Ukulungisa iphutha"
-
-#: data_debug.php
-msgid "Delete All Checks"
-msgstr "Susa Konke Ukuhlola"
-
-#: data_debug.php
-msgid "Delete Check"
-msgstr "Susa Ukuhlola"
-
-#: data_debug.php
-msgid "Determines if the Data Collector or the Web Site have Write access."
-msgstr "Inquma ukuthi Umqoqi Wedatha noma Iwebhusayithi inokufinyelela Kokubhala yini."
-
-#: data_debug.php
-msgid "Determines if the Data Source is Enabled."
-msgstr "Inquma ukuthi Umthombo Wedatha unikwe amandla yini."
-
-#: data_debug.php
-msgid "Determines if the Data Source is located in the Poller Cache."
-msgstr "Inquma ukuthi Umthombo Wedatha utholakala ku-Poller Cache yini."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been getting good recent Data."
-msgstr "Inquma ukuthi i-RRDfile ibithola Idatha yakamuva enhle yini."
-
-#: data_debug.php
-msgid "Determines if the RRDfile has been written to properly."
-msgstr "Inquma ukuthi kubhalwe kahle ku-RRDfile yini."
-
-#: data_debug.php
-msgid "Determines if the RRDfile matches the Data Source Template."
-msgstr "Inquma ukuthi i-RRDfile iyahambisana neSifanekiso Somthombo Wedatha yini."
-
-#: data_debug.php
-msgid "Did the poller receive valid data?"
-msgstr "Ingabe umqoqi uthole idatha evumelekile?"
-
-#: data_debug.php data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Kukhutshaziwe"
-
-#: data_debug.php
-msgid "Does the RRDfile Exist?"
-msgstr "Ingabe i-RRDfile Ikhona?"
-
-#: data_debug.php templates_import.php
-msgid "Exists"
-msgstr "Ikhona"
-
-#: data_debug.php utilities.php
-msgid "Failed"
-msgstr "Kuhlulekile"
-
-#: data_debug.php
-msgid "First Check TimeStamp"
-msgstr "Isitembu Sesikhathi Sokuhlola Okokuqala"
-
-#: data_debug.php
-#, php-format
-msgid "For attribute '%s', issue found '%s'"
-msgstr "Kumphawu '%s', kutholakale inkinga '%s'"
-
-#: data_debug.php
-msgid "Is RRA Folder writable by poller?"
-msgstr "Ingabe Ifolda ye-RRA iyabhaleka nge-poller?"
-
-#: data_debug.php
-msgid "Is RRDfile writable by poller?"
-msgstr "Ingabe i-RRDfile iyabhaleka nge-poller?"
-
-#: data_debug.php
-msgid "Is the Data Source set as Active?"
-msgstr "Ingabe Umthombo Wedatha usethwe Njengosebenzayo?"
-
-#: data_debug.php
-msgid "Issue"
-msgstr "Inkinga"
-
-#: data_debug.php
-msgid "Issues"
-msgstr "Izinkinga"
-
-#: data_debug.php
-msgid "Issues found!  Waiting on RRDfile update"
-msgstr "Izinkinga zitholakele! Ilinde ukubuyekezwa kwe-RRDfile"
-
-#: data_debug.php
-msgid "No Checks"
-msgstr "Akukho Ukuhlola"
-
-#: data_debug.php
-msgid "No Device"
-msgstr "Ayikho Idivayisi"
-
-#: data_debug.php
-msgid "No Initial found!  Waiting on RRDfile update"
-msgstr "Akukho Okokuqala okutholakele! Ilinde ukubuyekezwa kwe-RRDfile"
-
-#: data_debug.php lib/graphs.php
-msgid "Not Applicable"
-msgstr "Akusebenzi"
-
-#: data_debug.php
-msgid "Not Checked Yet"
-msgstr "Akukahlolwa Okwamanje"
-
-#: data_debug.php
-msgid "Not Debugging"
-msgstr "Akulungiswa Amaphutha"
-
-#: data_debug.php lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Akutholakali"
-
-#: data_debug.php
-msgid "One or more RRDfile repairs failed.  See Kadupul log for errors."
-msgstr "Ukulungiswa kwe-RRDfile eyodwa noma ngaphezulu kuhlulekile. Bheka ilogi ye-Kadupul ukuze uthole amaphutha."
-
-#: data_debug.php lib/installer.php
-msgid "Passed"
-msgstr "Kuphumelele"
-
-#: data_debug.php
-msgid "Poller runs as"
-msgstr "I-Poller isebenza njengo-"
-
-#: data_debug.php data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Iphrofayela"
-
-#: data_debug.php
-msgid "RRD Match"
-msgstr "Ukufana Kwe-RRD"
-
-#: data_debug.php
-msgid "RRD Updated"
-msgstr "I-RRD Ibuyekeziwe"
-
-#: data_debug.php
-msgid "RRDfile Owner"
-msgstr "Umnikazi We-RRDfile"
-
-#: data_debug.php lib/clog_webapi.php lib/html_graph.php lib/html_tree.php
-#: pollers.php utilities.php
-msgid "Refresh"
-msgstr "Vuselela"
-
-#: data_debug.php
-msgid "Refresh Now"
-msgstr "Vuselela Manje"
-
-#: data_debug.php
-#, php-format
-msgid "Repair Steps [ %s ]"
-msgstr "Izinyathelo Zokulungisa [ %s ]"
-
-#: data_debug.php
-msgid "Repair Steps [ Run Fix from Command Line ]"
-msgstr "Izinyathelo Zokulungisa [ Sebenzisa Ukukhanda Kusuka Emugqeni Womyalo ]"
-
-#: data_debug.php
-msgid "Rerun Analysis"
-msgstr "Phinda Uqhube Ukuhlaziya"
-
-#: data_debug.php
-msgid "Results"
-msgstr "Imiphumela"
-
-#: data_debug.php
-msgid "Run All"
-msgstr "Sebenzisa Konke"
-
-#: data_debug.php
-msgid "Run Check"
-msgstr "Sebenzisa Ukuhlola"
-
-#: data_debug.php
-msgid "Run checks on currently filtered Data Sources and preserve other results"
-msgstr "Sebenzisa ukuhlola Emithonjeni Yedatha ehlungiwe okwamanje futhi ugcine eminye imiphumela"
-
-#: data_debug.php pollers.php utilities.php
-msgid "Running"
-msgstr "Kuyasebenza"
-
-#: data_debug.php
-msgid "Second Check TimeStamp"
-msgstr "Isitembu Sesikhathi Sokuhlola Kwesibili"
-
-#: data_debug.php
-msgid "Started"
-msgstr "Kuqalisiwe"
-
-#: data_debug.php
-msgid "Summary of issues found for the Data Source."
-msgstr "Isifinyezo sezinkinga ezitholakele Zomthombo Wedatha."
-
-#: data_debug.php
-msgid "The Data Source internal ID."
-msgstr "I-ID yangaphakathi Yomthombo Wedatha."
-
-#: data_debug.php
-msgid "The Data Source to Debug"
-msgstr "Umthombo Wedatha ozohlolwa amaphutha"
-
-#: data_debug.php
-msgid "The Date that the Debug was Started."
-msgstr "Usuku lokho Ukuhlola Amaphutha okuqalwe ngalo."
-
-#: data_debug.php
-msgid "The Status of the Data Source Debug Check."
-msgstr "Isimo Sokuhlolwa Kwamaphutha Komthombo Wedatha."
-
-#: data_debug.php
-msgid "The User who requested the Debug."
-msgstr "Umsebenzisi ocele Ukuhlola Amaphutha."
-
-#: data_debug.php lib/dsdebug.php
-msgid "The requested Data Source is not available."
-msgstr "Umthombo Wedatha oceliwe awutholakali."
-
-#: data_debug.php lib/html.php utilities.php
-msgid "User"
-msgstr "Umsebenzisi"
-
-#: data_debug.php
-msgid "Valid Data"
-msgstr "Idatha Evumelekile"
-
-#: data_debug.php include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Inani"
-
-#: data_debug.php
-msgid "Waiting on Data Source Check to Complete"
-msgstr "Kulindwe Ukuhlolwa Komthombo Wedatha ukuze kuqedwe"
-
-#: data_debug.php
-msgid "Waiting on analysis and RRDfile update"
-msgstr "Kulindwe ukuhlaziywa nokubuyekezwa kwe-RRDfile"
-
-#: data_debug.php lib/installer.php
-msgid "Warning"
-msgstr "Isexwayiso"
-
-#: data_debug.php
-msgid "Was the RRDfile updated?"
-msgstr "Ingabe i-RRDfile ibuyekeziwe?"
-
-#: data_debug.php
-msgid "Website runs as"
-msgstr "Iwebhusayithi isebenza njenge"
-
-#: data_debug.php
-msgid "Were we able to convert the title?"
-msgstr "Ingabe sikwazile ukuguqula isihloko?"
-
-#: data_debug.php lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Iyabhaleka"
-
 #: data_input.php
 msgid "(Not In Use)"
 msgstr "(Akusetshenziswa)"
@@ -1857,6 +1498,12 @@ msgstr "Imibuzo Yedatha esetshenziswayo ayikwazi ukususwa. Okusetshenziswayo kuc
 msgid "Data Query Name"
 msgstr "Igama LoMbuzo Wedatha"
 
+#: data_queries.php data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Umthombo Wedatha"
+
 #: data_queries.php
 #, php-format
 msgid "Data Template - %s"
@@ -2035,9 +1682,19 @@ msgstr "(Kusuka kuDivayisi: %s)"
 msgid "1 Minute"
 msgstr "Iminithi eli-1"
 
+#: data_sources.php data_templates.php plugins.php
+msgid "Active"
+msgstr "Kuyasebenza"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Okuhlanganisiwe"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php utilities.php
+msgid "All"
+msgstr "Konke"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -2115,6 +1772,11 @@ msgstr "Izinsimu Zento Yomthombo Wedatha"
 msgid "Data Source Name"
 msgstr "Igama Lomthombo Wedatha"
 
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Imithombo Yedatha"
+
 #: data_sources.php
 #, php-format
 msgid "Data Sources [ %s ]"
@@ -2175,6 +1837,13 @@ msgstr[1] "Khubaza Imithombo Yedatha"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Khubaza Umthombo Wedatha."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Kukhutshaziwe"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -2258,6 +1927,10 @@ msgstr "Okuyizintandane"
 #: data_sources.php include/global_settings.php
 msgid "Poller Interval"
 msgstr "Isikhawu Se-Poller"
+
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Iphrofayela"
 
 #: data_sources.php
 msgid "RRDtool Tune Info"
@@ -7074,6 +6747,10 @@ msgstr "Ukusebenzisa Imodi Yomthambeka kulinganisa umumo wamagrafu ngokulahlekel
 msgid "VDEF Function"
 msgstr "Umsebenzi we-VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Inani"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Ilebula Eliqondile (--vertical-label)"
@@ -10127,6 +9804,10 @@ msgstr "Awekho Amadivayisi Afanayo"
 msgid "No Tree Creation Criteria"
 msgstr "Ayikho Imibandela Yokwakha Isihlahla"
 
+#: lib/api_automation.php lib/graphs.php templates_import.php
+msgid "Not Found"
+msgstr "Akutholakali"
+
 #: lib/api_automation.php
 msgid "Not Up"
 msgstr "Akuphezulu (Not Up)"
@@ -10483,6 +10164,11 @@ msgstr "Hlanza Ilogi"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Ama-Recache"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Vuselela"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -11194,6 +10880,10 @@ msgstr "Idivayisi Ehlanganisiwe"
 msgid "Damaged Graph"
 msgstr "Igrafu Elimele"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Akusebenzi"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11625,6 +11315,10 @@ msgstr "Izitembu Zesikhathi"
 #: lib/html.php
 msgid "Use System Color"
 msgstr "Sebenzisa Umbala Wesistimu"
+
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Umsebenzisi"
 
 #: lib/html.php
 msgid "Zoom In"
@@ -13128,6 +12822,10 @@ msgid "PHP is not in the server-configured installer allowlist or did not return
 msgstr "I-PHP ayikho ohlwini oluvunyelwe lomfaki olucushwe yiseva noma ayizange ibuyise umphumela olindelwe"
 
 #: lib/installer.php
+msgid "Passed"
+msgstr "Kuphumelele"
+
+#: lib/installer.php
 msgid "Path is not writable"
 msgstr "Indlela ayibhaleki"
 
@@ -13540,8 +13238,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "ISEXWAYISO: Isifanekiso Sedivayisi Sesistimu Yakho Yokusebenza Asitholakalanga.  Uzodinga ukungenisa Izifanekiso Zedivayisi noma Amaphakeji e-Kadupul ukuze uqaphe iseva yakho ye-Kadupul."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Isexwayiso"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Iwebhu"
+
+#: lib/installer.php package_import.php
+msgid "Writable"
+msgstr "Iyabhaleka"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -15511,6 +15217,10 @@ msgstr "Ukhiye We-SSL Wedathabheyisi Ekude"
 msgid "Remote Database User"
 msgstr "Umsebenzisi Wedathabheyisi Ekude"
 
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Kuyasebenza"
+
 #: pollers.php
 msgid "SNMP Gets"
 msgstr "Ama-SNMP Get"
@@ -16195,6 +15905,10 @@ msgstr "IPHUTHA"
 #: templates_import.php
 msgid "Error in Template"
 msgstr "Iphutha kuSifanekiso"
+
+#: templates_import.php
+msgid "Exists"
+msgstr "Ikhona"
 
 #: templates_import.php
 msgid "Failed to access temporary folder, import functionality is disabled"
@@ -17470,6 +17184,10 @@ msgstr "Iphutha: Ayikwazanga ukusula irekhodi, azikho izimvume zokubhala."
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Amarekhodi Amakhulu Alinganiselwe:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Kuhlulekile"
 
 #: utilities.php
 msgid "Field Value"
