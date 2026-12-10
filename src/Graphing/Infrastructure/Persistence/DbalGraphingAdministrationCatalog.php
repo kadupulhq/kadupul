@@ -13,18 +13,23 @@ namespace Kadupul\Graphing\Infrastructure\Persistence;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('kadupul.administration_catalog')]
-final readonly class DbalGraphingAdministrationCatalog implements AdministrationCatalog
+final readonly class DbalGraphingAdministrationCatalog implements AdministrationCatalog, AdministrationFilterChoices
 {
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
         private Connection $database,
     ) {}
+
+    /** A device template reaches a graph template directly or through one of its data queries; two integer parameters. */
+    private const string GRAPH_TEMPLATE_LINK = 'EXISTS (SELECT 1 FROM host_template_graph htg WHERE htg.host_template_id = listing.id AND htg.graph_template_id = ?)'
+        . ' OR EXISTS (SELECT 1 FROM host_template_snmp_query htsq INNER JOIN snmp_query_graph sqg ON sqg.snmp_query_id = htsq.snmp_query_id WHERE htsq.host_template_id = listing.id AND sqg.graph_template_id = ?)';
 
     public function supports(ListScreen $screen): bool
     {
@@ -90,6 +95,24 @@ SQL,
         $where = implode(' OR ', array_map(static fn(string $column): string => 'listing.' . $column . ' LIKE ?', $search));
         $params = array_fill(0, count($search), '%' . $filters->filter . '%');
         $types = array_fill(0, count($search), ParameterType::STRING);
+        if ($screen === ListScreen::DeviceTemplates) {
+            // The old page's own filters, ANDed with the name search: a class matches the stored key, a graph template is reached
+            // directly or through a data query of the device template, and the usage switch hides templates no device uses.
+            $where = '(' . $where . ')';
+            if ($filters->extra['class'] !== '-1') {
+                $where .= ' AND listing.device_class = ?';
+                $params[] = $filters->extra['class'];
+                $types[] = ParameterType::STRING;
+            }
+            if ($filters->extra['graph_template'] !== '-1') {
+                $where .= ' AND (' . self::GRAPH_TEMPLATE_LINK . ')';
+                array_push($params, (int) $filters->extra['graph_template'], (int) $filters->extra['graph_template']);
+                array_push($types, ParameterType::INTEGER, ParameterType::INTEGER);
+            }
+            if ($filters->extra['has_hosts'] === 'true') {
+                $where .= ' AND listing.hosts > 0';
+            }
+        }
         if ($screen === ListScreen::Trees) {
             // Match a child title without filtering the rows used for usage counts.
             $where .= ' OR EXISTS (SELECT 1 FROM graph_tree_items ti WHERE ti.graph_tree_id = listing.id AND ti.title LIKE ?)';
@@ -102,5 +125,32 @@ SQL,
             [...$params, $filters->rows + 1, ($filters->page - 1) * $filters->rows],
             [...$types, ParameterType::INTEGER, ParameterType::INTEGER],
         );
+    }
+
+    /**
+     * The graph templates the device template list can be narrowed to: those a device template reaches, limited to the
+     * templates of the chosen class. The old page limited them with a comparison of the class to a template id, so a class
+     * choice emptied the list; this keeps the evident intent.
+     */
+    public function choices(ListScreen $screen, ListFilters $filters): array
+    {
+        if ($screen !== ListScreen::DeviceTemplates) {
+            return [];
+        }
+        $class = $filters->extra['class'];
+        $rows = $this->database->fetchAllAssociative(
+            'SELECT DISTINCT gt.id, gt.name FROM graph_templates gt INNER JOIN ('
+                . 'SELECT host_template_id, graph_template_id FROM host_template_graph'
+                . ' UNION SELECT htsq.host_template_id, sqg.graph_template_id FROM host_template_snmp_query htsq INNER JOIN snmp_query_graph sqg ON sqg.snmp_query_id = htsq.snmp_query_id'
+                . ') link ON link.graph_template_id = gt.id INNER JOIN host_template ht ON ht.id = link.host_template_id'
+                . ($class === '-1' ? '' : ' WHERE ht.class = ?') . ' ORDER BY gt.name, gt.id',
+            $class === '-1' ? [] : [$class],
+        );
+        $choices = [];
+        foreach ($rows as $row) {
+            $choices[(string) (is_int($row['id']) || is_string($row['id']) ? $row['id'] : 0)] = is_string($row['name']) ? $row['name'] : '';
+        }
+
+        return ['graph_template' => $choices];
     }
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -14,8 +15,8 @@ require(__DIR__ . '/../include/cli_check.php');
 require_once($config['base_path'] . '/lib/spikekill.php');
 
 if ($config['poller_id'] > 1) {
-	print "FATAL: This utility is designed for the main Data Collector only" . PHP_EOL;
-	exit(1);
+    print "FATAL: This utility is designed for the main Data Collector only" . PHP_EOL;
+    exit(1);
 }
 
 /* allow more memory */
@@ -41,21 +42,21 @@ $percent  = read_config_option('spikekill_percent', 500);
 $outliers = read_config_option('spikekill_outliers', 5);
 $avgnan   = read_config_option('spikekill_avgnan', 'last');
 
-switch($method) {
-	case '1':
-		$method = 'stddev';
-		break;
-	case '2':
-		$method = 'variance';
-		break;
-	case '3':
-		$method = 'float';
-		break;
-	case '4':
-		$method = 'fill';
-		break;
-	default:
-		$method = 'variance';
+switch ($method) {
+    case '1':
+        $method = 'stddev';
+        break;
+    case '2':
+        $method = 'variance';
+        break;
+    case '3':
+        $method = 'float';
+        break;
+    case '4':
+        $method = 'fill';
+        break;
+    default:
+        $method = 'variance';
 }
 
 /* process calling arguments */
@@ -63,138 +64,138 @@ $parms = $_SERVER['argv'];
 array_shift($parms);
 
 if (cacti_sizeof($parms)) {
-	foreach($parms as $parameter) {
-		if (strpos($parameter, '=')) {
-			list($arg, $value) = explode('=', $parameter, 2);
-		} else {
-			$arg = $parameter;
-			$value = '';
-		}
+    foreach ($parms as $parameter) {
+        if (strpos($parameter, '=')) {
+            list($arg, $value) = explode('=', $parameter, 2);
+        } else {
+            $arg = $parameter;
+            $value = '';
+        }
 
-		switch ($arg) {
-			case '--user':
-			case '-U':
-				print "WARNING: The user --user and -U are deprecated\n";
+        switch ($arg) {
+            case '--user':
+            case '-U':
+                print "WARNING: The user --user and -U are deprecated\n";
 
-				break;
-			case '--method':
-			case '-M':
-				$method = $value;
+                break;
+            case '--method':
+            case '-M':
+                $method = $value;
 
-				break;
-			case '--avgnan':
-			case '-A':
-				$avgnan = strtolower($value);
+                break;
+            case '--avgnan':
+            case '-A':
+                $avgnan = strtolower($value);
 
-				break;
-			case '--rrdfile':
-			case '-R':
-				$rrdfile = $value;
+                break;
+            case '--rrdfile':
+            case '-R':
+                $rrdfile = $value;
 
-				break;
-			case '--stddev':
-			case '-S':
-				$stddev = $value;
+                break;
+            case '--stddev':
+            case '-S':
+                $stddev = $value;
 
-				break;
-			case '--outlier-start':
-				$out_start = $value;
+                break;
+            case '--outlier-start':
+                $out_start = $value;
 
-				break;
-			case '--outlier-end':
-				$out_end   = $value;
+                break;
+            case '--outlier-end':
+                $out_end   = $value;
 
-				break;
-			case '--outliers':
-			case '-O':
-				$outliers = $value;
+                break;
+            case '--outliers':
+            case '-O':
+                $outliers = $value;
 
-				break;
-			case '--percent':
-			case '-P':
-				$percent = $value;
+                break;
+            case '--percent':
+            case '-P':
+                $percent = $value;
 
-				break;
-			case '--html':
-				$html = true;
+                break;
+            case '--html':
+                $html = true;
 
-				break;
-			case '--backup':
-				$backup = true;
+                break;
+            case '--backup':
+                $backup = true;
 
-				break;
-			case '-d':
-			case '--debug':
-				$debug = true;
+                break;
+            case '-d':
+            case '--debug':
+                $debug = true;
 
-				break;
-			case '-D':
-			case '--dryrun':
-				$dryrun = true;
+                break;
+            case '-D':
+            case '--dryrun':
+                $dryrun = true;
 
-				break;
-			case '--number':
-			case '-n':
-				$numspike = $value;
+                break;
+            case '--number':
+            case '-n':
+                $numspike = $value;
 
-				break;
-			case '--version':
-			case '-V':
-			case '-v':
-				display_version();
-				exit(0);
-			case '--help':
-			case '-H':
-			case '-h':
-				display_help();
-				exit(0);
-			default:
-				print 'ERROR: Invalid Parameter ' . $parameter . "\n\n";
-				display_help();
-				exit(-3);
-		}
-	}
+                break;
+            case '--version':
+            case '-V':
+            case '-v':
+                display_version();
+                exit(0);
+            case '--help':
+            case '-H':
+            case '-h':
+                display_help();
+                exit(0);
+            default:
+                print 'ERROR: Invalid Parameter ' . $parameter . "\n\n";
+                display_help();
+                exit(-3);
+        }
+    }
 } else {
-	display_help();
-	exit(0);
+    display_help();
+    exit(0);
 }
 
 if ($out_start != '' && !is_numeric($out_start)) {
-	$orig_out_start = $out_start;
-	$out_start = strtotime($out_start);
+    $orig_out_start = $out_start;
+    $out_start = strtotime($out_start);
 
-	if ($out_start == false) {
-		print "ERROR: The outlier start value '$orig_out_start' is invalid.  Use either a timestamp of a datetime format" . PHP_EOL;
-		exit(1);
-	}
+    if ($out_start == false) {
+        print "ERROR: The outlier start value '$orig_out_start' is invalid.  Use either a timestamp of a datetime format" . PHP_EOL;
+        exit(1);
+    }
 }
 
 if ($out_end != '' && !is_numeric($out_end)) {
-	$orig_out_end = $out_end;
-	$out_end = strtotime($out_end);
+    $orig_out_end = $out_end;
+    $out_end = strtotime($out_end);
 
-	if ($out_end == false) {
-		print "ERROR: The outlier end value '$orig_out_end' is invalid.  Use either a timestamp of a datetime format" . PHP_EOL;
-		exit(1);
-	}
+    if ($out_end == false) {
+        print "ERROR: The outlier end value '$orig_out_end' is invalid.  Use either a timestamp of a datetime format" . PHP_EOL;
+        exit(1);
+    }
 }
 
 $spiker = new spikekill($rrdfile, $method, $avgnan, $stddev, $out_start, $out_end, $outliers, $percent, $numspike);
 
 if ($debug) {
-	$spiker->debug = true;
+    $spiker->debug = true;
 }
 
 if ($html) {
-	$spiker->html = true;
+    $spiker->html = true;
 } else {
-	$spiker->html = false;
+    $spiker->html = false;
 }
 
 if ($dryrun) {
-	$spiker->dryrun = true;
+    $spiker->dryrun = true;
 } else {
-	$spiker->dryrun = false;
+    $spiker->dryrun = false;
 }
 
 $spiker->backup = $backup;
@@ -202,51 +203,53 @@ $spiker->backup = $backup;
 $result = $spiker->remove_spikes();
 
 if (!$result) {
-	print "ERROR: Remove Spikes experienced errors\n";
-	print $spiker->get_errors();
-	exit(-1);
+    print "ERROR: Remove Spikes experienced errors\n";
+    print $spiker->get_errors();
+    exit(-1);
 } else {
-	print $spiker->get_output();
-	exit(0);
+    print $spiker->get_output();
+    exit(0);
 }
 
 /*  display_version - displays version information */
-function display_version() {
-	$version = get_cacti_cli_version();
-	print "Kadupul Spike Remover Utility, Version $version, " . COPYRIGHT_YEARS . "\n";
+function display_version()
+{
+    $version = get_cacti_cli_version();
+    print "Kadupul Spike Remover Utility, Version $version, " . COPYRIGHT_YEARS . "\n";
 }
 
 /* display_help - displays the usage of the function */
-function display_help () {
-	display_version();
+function display_help()
+{
+    display_version();
 
-	print "\nusage: removespikes.php -R|--rrdfile=rrdfile [-M|--method=stddev] [-A|--avgnan] [-S|--stddev=N]\n";
-	print "    [-O|--outliers=N | --outlier-start=YYYY-MM-DD HH:MM --outlier-end=YYYY-MM-DD HH:MM]\n";
-	print "    [-P|--percent=N] [-N|--number=N] [-D|--dryrun] [-d|--debug]\n";
-	print "    [--html]\n\n";
+    print "\nusage: removespikes.php -R|--rrdfile=rrdfile [-M|--method=stddev] [-A|--avgnan] [-S|--stddev=N]\n";
+    print "    [-O|--outliers=N | --outlier-start=YYYY-MM-DD HH:MM --outlier-end=YYYY-MM-DD HH:MM]\n";
+    print "    [-P|--percent=N] [-N|--number=N] [-D|--dryrun] [-d|--debug]\n";
+    print "    [--html]\n\n";
 
-	print "A utility to programmatically remove spikes from Kadupul graphs. If no optional input parameters\n";
-	print "are specified the defaults are taken from the Kadupul database.\n\n";
+    print "A utility to programmatically remove spikes from Kadupul graphs. If no optional input parameters\n";
+    print "are specified the defaults are taken from the Kadupul database.\n\n";
 
-	print "Required:\n";
-	print "    --rrdfile=F   - The path to the RRDfile that will be de-spiked.\n\n";
+    print "Required:\n";
+    print "    --rrdfile=F   - The path to the RRDfile that will be de-spiked.\n\n";
 
-	print "Optional:\n";
-	print "    --method        - The spike removal method to use.  Options are stddev|variance|fill|float\n";
-	print "    --avgnan        - The spike replacement method to use.  Options are last|avg|nan\n";
-	print "    --stddev        - The number of standard deviations +/- allowed\n";
-	print "    --percent       - The sample to sample percentage variation allowed\n";
-	print "    --number        - The maximum number of spikes to remove from the RRDfile\n";
-	print "    --outlier-start - A start date or timestamp of an incident where all data should be considered\n";
-	print "                      invalid data and should be excluded from average calculations.\n";
-	print "    --outlier-end   - An end date or timestamp of an incident where all data should be considered\n";
-	print "                      invalid data and should be excluded from average calculations.\n";
-	print "    --outliers      - The number of outliers to ignore when calculating average.\n";
-	print "    --dryrun        - If specified, the RRDfile will not be changed.  Instead a summary of\n";
-	print "                      changes that would have been performed will be issued.\n";
-	print "    --backup        - Backup the original RRDfile to preserve prior values.\n\n";
+    print "Optional:\n";
+    print "    --method        - The spike removal method to use.  Options are stddev|variance|fill|float\n";
+    print "    --avgnan        - The spike replacement method to use.  Options are last|avg|nan\n";
+    print "    --stddev        - The number of standard deviations +/- allowed\n";
+    print "    --percent       - The sample to sample percentage variation allowed\n";
+    print "    --number        - The maximum number of spikes to remove from the RRDfile\n";
+    print "    --outlier-start - A start date or timestamp of an incident where all data should be considered\n";
+    print "                      invalid data and should be excluded from average calculations.\n";
+    print "    --outlier-end   - An end date or timestamp of an incident where all data should be considered\n";
+    print "                      invalid data and should be excluded from average calculations.\n";
+    print "    --outliers      - The number of outliers to ignore when calculating average.\n";
+    print "    --dryrun        - If specified, the RRDfile will not be changed.  Instead a summary of\n";
+    print "                      changes that would have been performed will be issued.\n";
+    print "    --backup        - Backup the original RRDfile to preserve prior values.\n\n";
 
-	print "The remainder of arguments are informational\n";
-	print "    --html          - Format the output for a web browser\n";
-	print "    --debug         - Display verbose output during execution\n";
+    print "The remainder of arguments are informational\n";
+    print "    --html          - Format the output for a web browser\n";
+    print "    --debug         - Display verbose output during execution\n";
 }

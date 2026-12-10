@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Bosnian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 16:37-0800\n"
+"POT-Creation-Date: 2026-12-09 20:21-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Bosnian\n"
@@ -129,15 +129,15 @@ msgstr "Pridruži agregatu"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Otkaži"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -145,8 +145,8 @@ msgid "Clear"
 msgstr "Očisti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Kliknite 'Nastavi' za postavljanje sljedećih agregatnih grafova pod granu stabla."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Nastavi"
 
@@ -205,18 +205,18 @@ msgstr "Kreiraj novi agregat iz agregata"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Podrazumijevano"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -242,8 +242,8 @@ msgstr "Odvoji od agregata"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Idi"
@@ -269,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "Sakrij pojedinosti stavke"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -309,8 +309,8 @@ msgstr "Novi agregat"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -386,8 +386,8 @@ msgstr "Povratak"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
@@ -395,8 +395,8 @@ msgid "Search"
 msgstr "Traži"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
@@ -465,9 +465,8 @@ msgstr "Uključi način otklanjanja pogrešaka grafa"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -518,7 +517,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Kliknite 'Nastavi' da obrišete sljedeće šablone agregatnih grafikona."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Može se izbrisati"
 
@@ -526,9 +525,8 @@ msgstr "Može se izbrisati"
 msgid "Delete Color Template(s)"
 msgstr "Izbriši predloške boja"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Šablon grafikona"
 
@@ -1452,8 +1450,8 @@ msgid "Aggregates"
 msgstr "Agregati"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Sve"
 
@@ -1867,8 +1865,7 @@ msgstr "Predlošci podataka koji se koriste ne mogu se izbrisati.  Korištenje z
 msgid "Delete Data Template(s)"
 msgstr "Izbriši predloške podataka"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
@@ -1941,7 +1938,7 @@ msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja i samo je za 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja ili posebnog objekta upita podataka koji prati ključne pridruživanja upita podataka."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Format naslova:"
 
@@ -2788,90 +2785,6 @@ msgstr "Dokumentacijska stranica '%s' nije dostupna lokalno."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "UPOZORENJE: Kadupul stranica:%s za korisnika:%s generisala je fatalnu grešku %d!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "Klasa"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Kliknite 'Nastavi' da biste sinhronizovali uređaje pridružene odabranim šablonima uređaja.  Imajte na umu da ova radnja može potrajati u zavisnosti od broja uređaja mapiranih na šablon uređaja."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Kliknite 'Nastavi' da biste obrisali sljedeće šablone uređaja."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Kliknite 'Nastavi' da biste duplirali sljedeće šablone uređaja.  Po želji promijenite naslov za nove šablone uređaja."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Izbriši predloške uređaja"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Klasa uređaja"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Naziv predloška uređaja"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "Predlošci uređaja"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "Predlošci uređaja koji se koriste ne mogu se izbrisati.  Korištenje znači da se na njih poziva neki uređaj."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Uređaji koji koriste"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Dupliciraj predloške uređaja"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Ima uređaje"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Nisu pronađeni šabloni uređaja"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Sinhronizuj uređaje"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Sinhronizuj uređaje sa šablonima uređaja"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Klasa ovog predloška uređaja.  Naziv klase treba odražavati njezinu funkciju."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Interni ID baze podataka za ovaj šablon uređaja.  Koristan pri automatizaciji ili otklanjanju grešaka."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Naziv ovog predloška uređaja."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Broj uređaja koji koriste ovaj šablon uređaja."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "Nedodijeljeno"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "KRITIČNO: Morate biti prijavljeni da biste pristupili ovom dijelu sistema Kadupul."
@@ -3605,6 +3518,10 @@ msgstr "Šablon uređaja nije pronađen tokom izvoza.  Pokrenite skriptu za popr
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Šablon uređaja je ažuriran.  Ne zaboravite sinhronizovati uređaje kako biste proslijedili sve promjene uređajima koji koriste ovaj šablon uređaja."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Predlošci uređaja"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php
@@ -4859,6 +4776,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Nije moguće povećati veličinu polja lozinke, provjerite dozvole korisnika baze podataka"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Nedodijeljeno"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Došlo je do neočekivane greške"
 
@@ -5505,6 +5426,10 @@ msgstr "Odaberite metodu unosa za ovaj upit podataka.  Ova metoda unosa definiš
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Odaberite metodu koju želite koristiti za prikupljanje podataka za ovu metodu unosa podataka."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Klasa"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9553,6 +9478,10 @@ msgstr "Pravilo podudaranja uređaja"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Status uređaja"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Naziv predloška uređaja"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"

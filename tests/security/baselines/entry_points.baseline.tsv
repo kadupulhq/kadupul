@@ -335,6 +335,8 @@ app.php/template-details/graph-settings/{id}	symfony:template_view_graph_setting
 app.php/templates/aggregates	symfony:admin_aggregate_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/templates/data-sources	symfony:admin_data_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 11
 app.php/templates/devices	symfony:admin_device_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 12
+app.php/templates/devices/actions/{operation}	symfony:device_template_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|sync; ConsoleAccess realm 8 + realm 12
+app.php/templates/devices/legacy	symfony:device_template_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/new	symfony:device_template_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/{id}/edit	symfony:device_template_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/{id}/{kind}/add	symfony:device_template_link	methods=POST requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries; ConsoleAccess realm 8 + realm 12
@@ -433,7 +435,9 @@ graphs_items.php	realm:5	include/auth.php
 graphs_new.php	realm:5	include/auth.php
 help.php	guest-or-authenticated	include/auth.php realm -1; guest_account
 host.php	symfony:forward	forwards to app.php/inventory/devices/legacy
-host_templates.php	realm:12	include/auth.php
+host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
+host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
+host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
 images/index.php	anonymous-allowed	redirect-only
 include/admin_notifications.php	anonymous-allowed	inert: declarations and literal assignments only
 include/auth.php	realm:0	include/auth.php; unmapped page, denied to every account

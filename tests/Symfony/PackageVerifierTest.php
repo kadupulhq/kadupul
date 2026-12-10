@@ -99,6 +99,7 @@ final class PackageVerifierTest extends TestCase
         yield 'repeated signature line' => [static fn(string $signed): string => str_replace('</xml>', (string) preg_replace('#(?s).*(\s*<signature>[^<]*</signature>\n).*#', '$1', $signed) . '</xml>', $signed), $line];
         yield 'signature not alone on its line' => [static fn(string $signed): string => (string) preg_replace('#\n(\s*<signature>)#', '$1', $signed), $line];
         yield 'signature that is not base64' => [static fn(string $signed): string => (string) preg_replace('#<signature>[^<]*</signature>#', '<signature>*not base64*</signature>', $signed), $line];
+        yield 'signature of a length base64 cannot decode' => [static fn(string $signed): string => (string) preg_replace('#<signature>[^<]*</signature>#', '<signature>A</signature>', $signed), $line];
         yield 'signature hidden in a comment' => [static fn(string $signed): string => str_replace('<xml>', "<xml>\n<!-- <signature> -->", $signed), $line];
         yield 'empty package' => [static fn(): string => '', $line];
     }
@@ -120,6 +121,19 @@ final class PackageVerifierTest extends TestCase
 
         $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
         $this->verifier(self::key(2048))->verifyBytes(self::sign(self::document($other), $other));
+    }
+
+    public function testATrustedEntryThatIsNotAKeyIsPassedOver(): void
+    {
+        $key = self::key(2048);
+        $signed = self::sign(self::document($key), $key);
+
+        $package = (new PackageVerifier(['not a key', "-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----", self::pem($key)]))->verifyBytes($signed);
+        self::assertSame(self::pem($key), $package->publicKey);
+        self::assertFalse(openssl_error_string(), 'The unreadable entries leave nothing in the OpenSSL error queue');
+
+        $this->expectExceptionObject(new PackageRejected('File has been Tampered with, or is not signed by a built-in trusted key.'));
+        (new PackageVerifier(['not a key']))->verifyBytes($signed);
     }
 
     public function testAKeyBelow2048BitsNeverVerifiesEvenWhenTrusted(): void
@@ -200,6 +214,18 @@ final class PackageVerifierTest extends TestCase
             }
         }
         self::assertSame('<xml/>', PackageVerifier::read($this->write('small.xml.gz', (string) gzencode('<xml/>')), 1024));
+    }
+
+    public function testACompressedStreamThatStopsDecodingIsRefused(): void
+    {
+        $lines = implode("\n", array_map(static fn(int $line): string => hash('sha256', (string) $line), range(1, 4000)));
+        $compressed = (string) gzencode($lines);
+        self::assertGreaterThan(8192, strlen($compressed));
+        // The gzip header is intact, so the stream opens; the damage is met while reading.
+        $damaged = $this->write('damaged.xml.gz', substr_replace($compressed, str_repeat("\xff", 512), 4096, 512));
+
+        $this->expectExceptionObject(new PackageRejected('Unable to read Kadupul Package ' . $damaged));
+        PackageVerifier::read($damaged, PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES);
     }
 
     public function testAVerifiedPackageNormalizesFileNames(): void

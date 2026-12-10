@@ -96,6 +96,9 @@ final class LegacyTemplateExchangeWorkerTest extends TestCase
         yield 'type that is display text' => [['templates' => [self::row('Device Template')]] + $ok, ImportKind::Template];
         yield 'package status on a template file' => [['files' => [['name' => 'a', 'statuses' => ['writable']]]] + $ok, ImportKind::Template];
         yield 'template status on a package file' => [['files' => [['name' => 'a', 'statuses' => ['found']]], 'package' => self::package()] + $ok, ImportKind::Package];
+        yield 'package detail that is not text' => [['package' => ['version' => 2] + self::package()] + $ok, ImportKind::Package];
+        yield 'package without its details' => [$ok, ImportKind::Package];
+        yield 'package details on a template' => [['package' => self::package()] + $ok, ImportKind::Template];
     }
 
     /** @param array<string, mixed> $result */
@@ -106,6 +109,102 @@ final class LegacyTemplateExchangeWorkerTest extends TestCase
         self::worker($result)->preview(42, $kind, '/x', self::options());
     }
 
+    public function testAPackagePreviewKeepsItsDetailsAndWriteStatuses(): void
+    {
+        $package = ['name' => 'SNMP UPS', 'version' => '1.0'] + self::package();
+        $files = [['name' => 'scripts/a.php', 'statuses' => ['writable', 'differences']], ['name' => 'resource/b.xml', 'statuses' => ['not writable', 'new']]];
+        $preview = self::worker(['status' => 'ok', 'templates' => [self::row('host_template')], 'files' => $files, 'messages' => [], 'package' => $package])
+            ->preview(42, ImportKind::Package, '/x', self::options());
+
+        self::assertSame($package, $preview->package);
+        self::assertSame($files, $preview->files);
+        self::assertSame([], $preview->messages);
+    }
+
+    public function testAnImportReportsEachPackageFileItWrote(): void
+    {
+        $outcome = self::worker(['status' => 'ok', 'succeeded' => true, 'messages' => [], 'files' => ['scripts/a.php' => 'written', 'resource/b.xml' => 'not written']])
+            ->import(42, ImportKind::Package, '/x', self::options(), [], ['scripts/a.php', 'resource/b.xml']);
+
+        self::assertTrue($outcome->succeeded);
+        self::assertSame(['scripts/a.php' => 'written', 'resource/b.xml' => 'not written'], $outcome->files);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidImports(): iterable
+    {
+        $ok = ['status' => 'ok', 'succeeded' => true, 'messages' => [], 'files' => []];
+        yield 'outcome that is not a boolean' => [['succeeded' => 'yes'] + $ok];
+        yield 'message text instead of a code' => [['messages' => ['XML parse error.']] + $ok];
+        yield 'file list that is not a map' => [['files' => 'scripts/a.php'] + $ok];
+        yield 'file status that is not text' => [['files' => ['scripts/a.php' => true]] + $ok];
+    }
+
+    /** @param array<string, mixed> $result */
+    #[DataProvider('invalidImports')]
+    public function testAnUnrecognisedImportResultIsRefused(array $result): void
+    {
+        $this->expectExceptionObject(new \RuntimeException('The import reported an invalid result.'));
+        self::worker($result)->import(42, ImportKind::Package, '/x', self::options(), [], []);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidExports(): iterable
+    {
+        $ok = ['status' => 'ok', 'xml' => '<cacti/>', 'errors' => 0, 'messages' => []];
+        yield 'XML that is not text' => [['xml' => null] + $ok];
+        yield 'error count that is not a number' => [['errors' => '0'] + $ok];
+        yield 'negative error count' => [['errors' => -1] + $ok];
+        yield 'message text instead of a code' => [['messages' => ['XML parse error.']] + $ok];
+    }
+
+    /** @param array<string, mixed> $result */
+    #[DataProvider('invalidExports')]
+    public function testAnUnrecognisedExportResultIsRefused(array $result): void
+    {
+        $this->expectExceptionObject(new \RuntimeException('The template export reported an invalid result.'));
+        self::worker($result)->export(42, ExportType::DeviceTemplate, 9, true);
+    }
+
+    public function testAFileComparisonKeepsItsOpcodeGroups(): void
+    {
+        $groups = [[
+            ['tag' => 'equal', 'old' => ['<?php'], 'new' => ['<?php']],
+            ['tag' => 'replace', 'old' => ['echo 1;'], 'new' => ['echo 2;']],
+            ['tag' => 'delete', 'old' => ['// old'], 'new' => []],
+            ['tag' => 'insert', 'old' => [], 'new' => ['// new']],
+        ]];
+        /** @var \ArrayObject<int, array{string, string, array<string, mixed>}> $calls */
+        $calls = new \ArrayObject();
+        $diff = self::worker(['status' => 'ok', 'installed' => true, 'packaged' => true, 'groups' => $groups], true, $calls)->packageFileDiff(42, '/staging/package', 'scripts/a.php');
+
+        self::assertSame(['scripts/a.php', true, true, $groups], [$diff->file, $diff->installed, $diff->packaged, $diff->groups]);
+        self::assertSame([[LegacyTemplateExchangeWorker::SCRIPT, LegacyTemplateExchangeWorker::MARKER, ['operation' => 'diff', 'actor' => 42, 'path' => '/staging/package', 'file' => 'scripts/a.php']]], $calls->getArrayCopy());
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidComparisons(): iterable
+    {
+        $ok = ['status' => 'ok', 'installed' => true, 'packaged' => true, 'groups' => []];
+        $block = ['tag' => 'equal', 'old' => ['a'], 'new' => ['a']];
+        yield 'installed that is not a boolean' => [['installed' => 1] + $ok];
+        yield 'packaged that is not a boolean' => [['packaged' => null] + $ok];
+        yield 'groups that are not a list' => [['groups' => ['first' => [$block]]] + $ok];
+        yield 'group that is not a list' => [['groups' => [['first' => $block]]] + $ok];
+        yield 'block that is not an array' => [['groups' => [['equal']]] + $ok];
+        yield 'unknown opcode' => [['groups' => [[['tag' => 'move'] + $block]]] + $ok];
+        yield 'old lines that are not text' => [['groups' => [[['old' => [1]] + $block]]] + $ok];
+        yield 'new lines that are not a list' => [['groups' => [[['new' => 'a'] + $block]]] + $ok];
+    }
+
+    /** @param array<string, mixed> $result */
+    #[DataProvider('invalidComparisons')]
+    public function testAnUnrecognisedFileComparisonIsRefused(array $result): void
+    {
+        $this->expectExceptionObject(new \RuntimeException('The file comparison reported an invalid result.'));
+        self::worker($result)->packageFileDiff(42, '/staging/package', 'scripts/a.php');
+    }
+
     public function testRefusalsKeepTheirMeaning(): void
     {
         try {
@@ -113,19 +212,42 @@ final class LegacyTemplateExchangeWorkerTest extends TestCase
             self::fail('A denial was not reported.');
         } catch (TemplateExchangeDenied) {
         }
-        $this->expectException(\InvalidArgumentException::class);
-        self::worker(['status' => 'invalid'], false)->import(42, ImportKind::Template, '/x', self::options(), [], []);
+        try {
+            self::worker(['status' => 'invalid'], false)->import(42, ImportKind::Template, '/x', self::options(), [], []);
+            self::fail('A refusal was not reported.');
+        } catch (\InvalidArgumentException $refused) {
+            self::assertSame('The worker refused the request.', $refused->getMessage());
+        }
+        // A worker that failed, or ended without a result, is neither: its outcome is unknown.
+        foreach ([['status' => 'failed'], []] as $result) {
+            try {
+                self::worker($result, false)->import(42, ImportKind::Template, '/x', self::options(), [], []);
+                self::fail('A failed worker was not reported.');
+            } catch (\RuntimeException $failed) {
+                self::assertSame('The template worker failed.', $failed->getMessage());
+            }
+        }
     }
 
-    /** @param array<string, mixed> $result */
-    private static function worker(array $result, bool $ok = true): LegacyTemplateExchangeWorker
+    /**
+     * The adapter over a runner that reports the given result and records what it was asked to run.
+     *
+     * @param array<string, mixed> $result
+     * @param \ArrayObject<int, array{string, string, array<string, mixed>}>|null $calls
+     */
+    private static function worker(array $result, bool $ok = true, ?\ArrayObject $calls = null): LegacyTemplateExchangeWorker
     {
-        return new LegacyTemplateExchangeWorker(new class ($result, $ok) implements LegacyWorkerRunner {
-            /** @param array<string, mixed> $result */
-            public function __construct(private readonly array $result, private readonly bool $ok) {}
+        return new LegacyTemplateExchangeWorker(new class ($result, $ok, $calls ?? new \ArrayObject()) implements LegacyWorkerRunner {
+            /**
+             * @param array<string, mixed> $result
+             * @param \ArrayObject<int, array{string, string, array<string, mixed>}> $calls
+             */
+            public function __construct(private readonly array $result, private readonly bool $ok, private readonly \ArrayObject $calls) {}
 
             public function run(string $script, string $marker, array $command, ?float $timeout, ?\Closure $progress = null): array
             {
+                $this->calls->append([$script, $marker, $command]);
+
                 return ['output' => '', 'errors' => '', 'ok' => $this->ok, 'result' => $this->result];
             }
         });

@@ -230,22 +230,6 @@ test('item editors and lists still open by GET', function ($controller, $action)
     array('tree.php', 'edit'),
 ));
 
-// The device template editor is a Symfony page (DeviceTemplateEditorRoutesTest); the old page forwards
-// its URLs and never applies a posted form. The page's own token check still runs first.
-test('old device template forms expire without writing and their URLs forward to Symfony', function () {
-    foreach (array('item_add_gt', 'item_remove_gt', 'item_add_dq', 'item_remove_dq') as $action) {
-        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', $action))
-            ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409', $action);
-        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'missing', $action))->toBe('STATUS:403', $action);
-    }
-    expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', 'save', array('save_component_template' => '1')))
-        ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409');
-    foreach (array('edit', 'item_remove_gt_confirm', 'item_remove_dq_confirm') as $action) {
-        expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', $action))->toBe('STATUS:302', $action);
-    }
-    expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', 'edit', array('id' => '0')))->toBe('STATUS:302');
-});
-
 test('no page links an item action by GET', function () {
     $root = dirname(__DIR__, 4);
     $actions = array();

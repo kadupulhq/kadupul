@@ -16,6 +16,7 @@ use Kadupul\Inventory\Application\Query\InventoryAccessDenied;
 use Kadupul\Inventory\Domain\DeviceTemplateConflict;
 use Kadupul\Inventory\Domain\DeviceTemplateNotFound;
 use Kadupul\Inventory\Domain\DeviceTemplateRejected;
+use Kadupul\Inventory\Domain\DeviceTemplateSelection;
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Symfony\Component\Process\Process;
@@ -29,11 +30,13 @@ use Symfony\Component\Process\Process;
 final readonly class LegacyDeviceTemplateEditorGateway implements DeviceTemplateEditorGateway
 {
     public const string MARKER = 'KADUPUL_DEVICE_TEMPLATE_RESULT';
-    /** The worker makes a handful of single-row statements; it never reaches a collector. */
+    /** The worker makes a handful of single-row statements. Only a sync reaches collectors, and it has its own timeout. */
     private const float TIMEOUT = 60.0;
+    /** A sync pushes the template out to every device that uses it, which takes as long as the devices need. */
+    private const float SYNC_TIMEOUT = 600.0;
     private const array LIST_KEYS = ['graph_templates', 'data_queries', 'available_graph_templates', 'available_data_queries'];
 
-    public function __construct(private DatabaseConnection $database, private AuditTrail $audit, private string $projectDir, private float $timeout = self::TIMEOUT) {}
+    public function __construct(private DatabaseConnection $database, private AuditTrail $audit, private string $projectDir, private float $timeout = self::TIMEOUT, private float $syncTimeout = self::SYNC_TIMEOUT) {}
 
     #[\Override]
     public function find(int $actorId, int $id): array
@@ -109,6 +112,92 @@ final readonly class LegacyDeviceTemplateEditorGateway implements DeviceTemplate
         $this->change($actorId, 'unlink', $id, $kind, $itemId);
     }
 
+    #[\Override]
+    public function select(int $actorId, array $ids): array
+    {
+        $result = $this->run($actorId, 'select', 0, ['ids' => $ids]);
+        $rows = $result['templates'] ?? null;
+        if (!is_array($rows) || !array_is_list($rows) || count($rows) !== count($ids)) {
+            throw new \RuntimeException('Device templates could not be verified.');
+        }
+        $templates = [];
+        foreach ($rows as $index => $row) {
+            if (!is_array($row) || ($row['id'] ?? null) !== $ids[$index] || !is_string($row['name'] ?? null) || !is_string($row['class'] ?? null)
+                || !is_int($row['devices'] ?? null) || $row['devices'] < 0 || !is_string($row['revision'] ?? null) || preg_match('/\A[a-f0-9]{64}\z/D', $row['revision']) !== 1) {
+                throw new \RuntimeException('Device templates could not be verified.');
+            }
+            $templates[] = ['id' => $row['id'], 'name' => $row['name'], 'class' => $row['class'], 'devices' => $row['devices'], 'revision' => $row['revision']];
+        }
+
+        return $templates;
+    }
+
+    #[\Override]
+    public function delete(int $actorId, DeviceTemplateSelection $selection): void
+    {
+        $this->bulk($actorId, 'delete', $selection, [], static fn(array $result): null => null);
+    }
+
+    #[\Override]
+    public function duplicate(int $actorId, DeviceTemplateSelection $selection, string $titleFormat): array
+    {
+        /** @var list<int> */
+        return $this->bulk($actorId, 'duplicate', $selection, ['title_format' => $titleFormat], static function (array $result) use ($selection): array {
+            $created = $result['ids'] ?? null;
+            if (!is_array($created) || !array_is_list($created) || count($created) !== count($selection->revisions)) {
+                throw new \RuntimeException('Duplicate outcome is unknown. Reload before retrying.');
+            }
+            foreach ($created as $id) {
+                if (!is_int($id) || $id < 1) {
+                    throw new \RuntimeException('Duplicate outcome is unknown. Reload before retrying.');
+                }
+            }
+
+            return $created;
+        });
+    }
+
+    #[\Override]
+    public function synchronize(int $actorId, DeviceTemplateSelection $selection): int
+    {
+        /** @var int */
+        return $this->bulk($actorId, 'sync', $selection, [], static function (array $result): int {
+            $warnings = $result['warnings'] ?? null;
+            if (!is_int($warnings) || $warnings < 0) {
+                throw new \RuntimeException('Sync outcome is unknown. Reload before retrying.');
+            }
+
+            return $warnings;
+        }, $this->syncTimeout);
+    }
+
+    /**
+     * One worker call for a whole selection, audited once per template under one correlation id.
+     *
+     * @param array<string, mixed> $payload
+     * @param \Closure(array<mixed>): mixed $verify returns the checked result, or throws when the answer is not the expected one
+     */
+    private function bulk(int $actorId, string $action, DeviceTemplateSelection $selection, array $payload, \Closure $verify, ?float $timeout = null): mixed
+    {
+        $nonce = bin2hex(random_bytes(16));
+        $decision = AuditEvent::ALLOWED;
+        $outcome = AuditEvent::FAILED;
+        try {
+            $verified = $verify($this->run($actorId, $action, 0, ['revisions' => $selection->revisions] + $payload, $nonce, $timeout));
+            $outcome = AuditEvent::SUCCEEDED;
+
+            return $verified;
+        } catch (InventoryAccessDenied $error) {
+            $decision = AuditEvent::DENIED;
+            $outcome = AuditEvent::DENIED;
+            throw $error;
+        } finally {
+            foreach ($selection->ids() as $id) {
+                $this->record($nonce, $actorId, 'device-template.' . $action, (string) $id, $decision, $outcome);
+            }
+        }
+    }
+
     private function change(int $actorId, string $action, int $id, string $kind, int $itemId): void
     {
         $nonce = bin2hex(random_bytes(16));
@@ -139,7 +228,7 @@ final readonly class LegacyDeviceTemplateEditorGateway implements DeviceTemplate
      * @param array<string, mixed> $payload
      * @return array<mixed> the verified result of an "ok" answer
      */
-    private function run(int $actorId, string $action, int $id, array $payload, ?string $nonce = null): array
+    private function run(int $actorId, string $action, int $id, array $payload, ?string $nonce = null, ?float $timeout = null): array
     {
         $nonce ??= bin2hex(random_bytes(16));
         $setting = $this->database->get()->query("SELECT value FROM settings WHERE name = 'path_php_binary'");
@@ -148,7 +237,7 @@ final readonly class LegacyDeviceTemplateEditorGateway implements DeviceTemplate
         $binary = is_string($configured) && trim($configured) !== '' ? $configured : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $process = new Process([$binary, $this->projectDir . '/bin/legacy-device-template-editor.php'], $this->projectDir);
         $process->setInput(json_encode(['actor' => $actorId, 'action' => $action, 'id' => $id, 'nonce' => $nonce, 'payload' => $payload], JSON_THROW_ON_ERROR));
-        $process->setTimeout($this->timeout);
+        $process->setTimeout($timeout ?? $this->timeout);
         $process->run();
         if (preg_match('/^' . self::MARKER . '=(\{[^\r\n]+\})$/m', $process->getOutput(), $match) !== 1) {
             throw new \RuntimeException('Operation outcome is unknown. Reload before retrying.');

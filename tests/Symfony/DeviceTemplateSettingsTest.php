@@ -30,6 +30,14 @@ final class DeviceTemplateSettingsTest extends TestCase
         self::assertSame(100, mb_strlen(new DeviceTemplateSettings(str_repeat('é', 100), 'a')->name));
     }
 
+    public function testARevisionCanAlsoCoverTheDevicesUsingTheTemplate(): void
+    {
+        $row = ['id' => 3, 'hash' => 'h', 'name' => 'Edge', 'class' => 'router'];
+        self::assertNotSame(DeviceTemplateSettings::revision($row), DeviceTemplateSettings::revision($row, 0));
+        self::assertSame(DeviceTemplateSettings::revision($row, 2), DeviceTemplateSettings::revision($row, 2));
+        self::assertNotSame(DeviceTemplateSettings::revision($row, 2), DeviceTemplateSettings::revision($row, 3));
+    }
+
     #[DataProvider('refusals')]
     public function testRefusedValuesNameTheirField(array $data, string $field, string $message): void
     {

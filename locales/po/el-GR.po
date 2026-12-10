@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 16:37-0800\n"
+"POT-Creation-Date: 2026-12-09 20:21-0800\n"
 "PO-Revision-Date: 2024-04-20 18:31-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,15 +130,15 @@ msgstr "Συνεργάστηκε με το Σύνολο"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Ακύρωση"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -146,8 +146,8 @@ msgid "Clear"
 msgstr "Καθαρισμός"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -186,9 +186,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να τοποθετήσετε τον ακόλουθο συγκεντρωτικό γραφή (α) κάτω από τον κλάδο δέντρων."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Συνέχεια"
 
@@ -206,18 +206,18 @@ msgstr "Δημιουργία νέου συνόλου από αδρανή"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Προεπιλογή"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -243,8 +243,8 @@ msgstr "Διαχωρίστε το με το Σύνολο"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Πήγαινε"
@@ -270,8 +270,8 @@ msgid "Hide Item Details"
 msgstr "Απόκρυψη λεπτομερειών στοιχείου"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,8 +310,8 @@ msgstr "Νέα συνάθροιση"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Όχι"
 
@@ -387,8 +387,8 @@ msgstr "Επιστροφή"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
@@ -396,8 +396,8 @@ msgid "Search"
 msgstr "Αναζήτηση"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
@@ -466,9 +466,8 @@ msgstr "Ενεργοποίηση λειτουργίας εντοπισμού σ�
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Ναι"
 
@@ -519,7 +518,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τα ακόλουθα πρότυπα ή σύνολα αθροιστικών γραφημάτων."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Δυνατότητα διαγραφής"
 
@@ -527,9 +526,8 @@ msgstr "Δυνατότητα διαγραφής"
 msgid "Delete Color Template(s)"
 msgstr "Διαγραφή προτύπου χρώματος"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Πρότυπο γραφήματος"
 
@@ -1449,8 +1447,8 @@ msgid "Aggregates"
 msgstr "Μακροοικονομικά μεγέθη"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Όλα"
 
@@ -1851,8 +1849,7 @@ msgstr "Τα πρότυπα δεδομένων που χρησιμοποιούν
 msgid "Delete Data Template(s)"
 msgstr "Διαγραφή προτύπου δεδομένων"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Αντιγραφή"
 
@@ -1925,7 +1922,7 @@ msgstr "Αυτή η τιμή είναι απενεργοποιημένη επε�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Αυτή η τιμή είναι απενεργοποιημένη επειδή η τιμή προέρχεται είτε από τη Συσκευή είτε από ειδικό αντικείμενο ερωτήματος δεδομένων που παρακολουθεί κρίσιμες συσχετίσεις ερωτημάτων δεδομένων."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Μορφή τίτλου:"
 
@@ -2772,90 +2769,6 @@ msgstr "Δεν ήταν δυνατή η τοπική πρόσβαση στη σ�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Σελίδα Kadupul:%s για χρήστη:%s Δημιουργήθηκε ένα θανατηφόρο σφάλμα %d!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "Κλάση"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να Συγχρονισμός συσκευών που σχετίζονται με τα επιλεγμένα πρότυπα συσκευών. Σημειώστε ότι αυτή η ενέργεια ενδέχεται να διαρκέσει αρκετό χρόνο, ανάλογα με τον αριθμό των συσκευών που έχουν αντιστοιχιστεί στο πρότυπο συσκευής."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να διαγράψετε τα ακόλουθα πρότυπα συσκευών."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Κάντε κλικ στο κουμπί \"Συνέχεια\" για να αντιγράψετε τα ακόλουθα πρότυπα συσκευών. Προαιρετικά, αλλάξτε τον τίτλο για το νέο πρότυπο συσκευής."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Διαγραφή προτύπου συσκευής"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Κανόνες συσκευών"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Όνομα προτύπου συσκευής"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "Πρότυπα συσκευών"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "Τα πρότυπα συσκευής που χρησιμοποιούνται δεν μπορούν να διαγραφούν. Κατά τη χρήση ορίζεται ως αναφορά από μια Συσκευή."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Συσκευές που χρησιμοποιούν"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Διπλότυπο πρότυπο συσκευής"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Έχει συσκευές"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Δεν βρέθηκαν πρότυπα συσκευής"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Συγχρονισμός συσκευών"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Συγχρονισμός προτύπων συσκευών σε συσκευή"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Η κλάση αυτού του προτύπου συσκευής.  Το όνομα κλάσης πρέπει να είναι αντιπροσωπευτικό της λειτουργίας του."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Το εσωτερικό αναγνωριστικό βάσης δεδομένων για αυτό το πρότυπο συσκευής. Χρήσιμη κατά την εκτέλεση αυτοματοποίησης ή εντοπισμού σφαλμάτων."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Το όνομα αυτού του προτύπου συσκευής."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Ο αριθμός των συσκευών που χρησιμοποιούν αυτό το πρότυπο συσκευής."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "Μη ανατεθειμένο"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: Πρέπει να είστε συνδεδεμένοι για να αποκτήσετε πρόσβαση σε αυτή την περιοχή του Kadupul."
@@ -3589,6 +3502,10 @@ msgstr "Το πρότυπο συσκευής δεν βρέθηκε κατά τη
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Το πρότυπο συσκευής ενημερώθηκε. Θυμηθείτε να συγχρονίσετε πρότυπα για να προωθήσετε όλες τις αλλαγές σε συσκευές που χρησιμοποιούν αυτό το πρότυπο συσκευής."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Πρότυπα συσκευών"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php
@@ -4843,6 +4760,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Αδυναμία αύξησης του μεγέθους του πεδίου κωδικού πρόσβασης, ελέγξτε τα δικαιώματα του χρήστη βάσης δεδομένων"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Μη ανατεθειμένο"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Παρουσιάστηκε μη αναμενόμενο σφάλμα"
 
@@ -5489,6 +5410,10 @@ msgstr "Επιλέξτε τη μέθοδο εισαγωγής αυτού του 
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Επιλέξτε τη μέθοδο που θέλετε να χρησιμοποιήσετε για τη συλλογή δεδομένων για αυτήν τη μέθοδο εισαγωγής δεδομένων."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Κλάση"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9537,6 +9462,10 @@ msgstr "Κανόνας αντιστοιχίας συσκευής"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Κατάσταση συσκευών"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Όνομα προτύπου συσκευής"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"
