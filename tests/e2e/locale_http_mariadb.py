@@ -7,7 +7,7 @@
 Both paths use one shared resolver. Each scenario stores its settings, saved
 language and plugins in the Compose MariaDB, signs in as admin with a fresh
 cookie jar and one Accept-Language header, and then requests the legacy
-utilities.php page (include/global.php and gettext) and the Symfony
+data_sources.php page (include/global.php and gettext) and the Symfony
 /app.php/inventory/sites route with that same session. Both must render text
 of the same language: the German "Zielsysteme" (legacy gettext) and "Geräte"
 (Symfony YAML) for "Devices", or the French "Équipements" (legacy gettext) and
@@ -41,8 +41,9 @@ SETTINGS = ("i18n_language_support", "i18n_auto_detection", "i18n_default_langua
 # plugin loader runs only enabled plugins, so no plugin code is needed.
 PROBE_PLUGIN = "localeprobe"
 
-# A console page that still renders through the legacy gettext catalogs; utilities.php now forwards to Symfony.
-LEGACY_PAGE = "/rrdcleaner.php"
+# A console page that still renders through the legacy gettext catalogs; utilities.php and
+# rrdcleaner.php now forward to Symfony.
+LEGACY_PAGE = "/data_sources.php"
 SYMFONY_ROUTE = "/app.php/inventory/sites"
 
 TEXT = {
