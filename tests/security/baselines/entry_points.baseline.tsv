@@ -424,8 +424,6 @@ graphs_new.php	realm:5	include/auth.php
 help.php	guest-or-authenticated	include/auth.php realm -1; guest_account
 host.php	symfony:forward	forwards to app.php/inventory/devices/legacy
 host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
-host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
-host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
 images/index.php	anonymous-allowed	redirect-only
 include/admin_notifications.php	anonymous-allowed	inert: declarations and literal assignments only
 include/auth.php	realm:0	include/auth.php; unmapped page, denied to every account
