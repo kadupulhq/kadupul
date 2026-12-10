@@ -45,10 +45,7 @@ final readonly class VerifiedPackage
         if ($xml === false) {
             throw new PackageRejected('Unable to parse the package XML.');
         }
-        $data = self::convert($xml);
-        if (!is_array($data)) {
-            throw new PackageRejected('Unable to parse the package XML.');
-        }
+        $data = array_map(self::convert(...), get_object_vars($xml));
         $declared = is_string($data['publickey'] ?? null) ? base64_decode($data['publickey'], true) : false;
         if ($declared === false || trim($declared) !== trim($this->publicKey)) {
             throw new PackageRejected('The package does not declare the key that signed it.');
