@@ -10,9 +10,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
     <p><a href="{{ path('admin_device_templates') }}">{{ 'Back to Device Templates'|trans }}</a></p>
     <h1>{% if template %}{{ 'Device Templates [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Device Templates [new]'|trans }}{% endif %}</h1>
-    {% if saved == '1' %}<p role="status">{{ 'Device template saved.'|trans }}</p>{% endif %}
-    {% if saved == 'linked' %}<p role="status">{{ 'Item added to the device template.'|trans }}</p>{% endif %}
-    {% if saved == 'unlinked' %}<p role="status">{{ 'Item removed from the device template.'|trans }}</p>{% endif %}
+    {% if saved == '1' %}<output>{{ 'Device template saved.'|trans }}</output>{% endif %}
+    {% if saved == 'linked' %}<output>{{ 'Item added to the device template.'|trans }}</output>{% endif %}
+    {% if saved == 'unlinked' %}<output>{{ 'Item removed from the device template.'|trans }}</output>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
         {{ form_row(form.name) }}
