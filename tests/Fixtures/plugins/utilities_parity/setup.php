@@ -33,6 +33,10 @@ function plugin_utilities_parity_uninstall()
 /** Claims parity_page and reads its own request variable, as utilities.php let it. */
 function utilities_parity_action($action)
 {
+    if ($action === 'parity_malformed' || $action === 'parity_unflushable') {
+        // Not claimed: the menu is drawn, with the malformed entries utilities_array adds for this action.
+        return false;
+    }
     if ($action !== 'parity_page') {
         return $action;
     }
@@ -53,6 +57,18 @@ function utilities_parity_array()
         __('Parity Script') => ['link' => 'javascript:alert(1)', 'description' => __('Has no destination.')],
         __('Parity Online') => ['link' => 'plugins/utilities_parity/online.php', 'mode' => 'online', 'description' => __('Online only.')],
     ];
+    if (get_nfilter_request_var('action') === 'parity_malformed') {
+        // Plugins written for the legacy array may leave entries that are not arrays, a stored message that is a
+        // string, and the CSRF rewriter off; the menu must survive each of them.
+        $utilities[__('Parity Malformed')] = 'not a section';
+        $utilities[__('Parity <Tools>')][__('Parity Bad')] = 'not an entry';
+        $_SESSION['sess_messages'] = 'Parity stored message';
+        $GLOBALS['csrf']['disable'] = true;
+    }
+    if (get_nfilter_request_var('action') === 'parity_unflushable') {
+        // A buffer that is neither flushable nor removable: the page cannot collect this plugin's output.
+        ob_start(null, 0, 0);
+    }
     print '<p id="parity-array">array</p>';
 }
 

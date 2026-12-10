@@ -65,7 +65,8 @@ def verify_utilities(harness, session, user_id, check):
     harness.sql("DELETE FROM user_log WHERE username IN ('utilities-probe', 'utilities-orphan')")
     harness.sql(f"INSERT INTO user_log (username, user_id, time, result, ip) VALUES "
                 f"('admin', {user_id}, '2001-01-01 00:00:01', 1, '192.0.2.1'), ('admin', {user_id}, '2001-01-01 00:00:02', 1, '192.0.2.1'), "
-                f"('admin', {user_id}, '2001-01-01 00:00:03', 0, '192.0.2.1'), ('utilities-orphan', 999999, '2001-01-01 00:00:04', 1, '192.0.2.2')")
+                f"('admin', {user_id}, '2001-01-01 00:00:03', 0, '192.0.2.1'), "
+                f"('admin', {user_id}, '2001-01-01 00:00:05', 2, '192.0.2.1'), ('admin', {user_id}, '2001-01-01 00:00:06', 2, '192.0.2.1'), ('utilities-orphan', 999999, '2001-01-01 00:00:04', 1, '192.0.2.2')")
     harness.sql("INSERT INTO snmpagent_notifications_log (time, severity, manager_id, notification, mib, varbinds) VALUES (1, 1, 1, 'utilitiesProbe', 'PROBE-MIB', '')")
     harness.sql("REPLACE INTO data_source_stats_daily (local_data_id, rrd_name, average, peak) VALUES (900001, 'probe', 1, 2)")
     harness.sql("REPLACE INTO settings (name, value) VALUES ('md5dirsum_utilities_probe', 'x')")
@@ -115,8 +116,9 @@ def verify_utilities(harness, session, user_id, check):
         check(count('user_log', "username='utilities-orphan'") == 0
               and count('user_log', f"user_id={user_id} AND result=1") == 1
               and harness.sql(f'SELECT time FROM user_log WHERE user_id={user_id} AND result=1').strip() == newest_login
-              and count('user_log', f"user_id={user_id} AND result=0") == 0,
-              'System Utilities user log clear keeps only the latest login per account, as before')
+              and count('user_log', f"user_id={user_id} AND result=0") == 0
+              and count('user_log', f"user_id={user_id} AND result=2") == 1,
+              'System Utilities user log clear keeps only the latest login and token login per account, as before')
 
         status, _, url = fetch(maintenance + 'snmp-notifications', form('snmp-notifications'))
         check(status == 200 and urlsplit(url).path == '/app.php/utilities/snmp-notifications' and count('snmpagent_notifications_log') == 0,
@@ -226,6 +228,22 @@ def verify_utilities_plugin_hooks(harness, session, check):
         check(fetch('/utilities.php', {'action': 'parity_page'})[0] == 409, 'a POST to a plugin action is refused, never replayed')
         status, body, _ = fetch('/utilities.php?action=parity_unknown')
         check(status == 200 and 'cactiTable' not in body, 'an action no plugin claims prints the empty page, as before')
+
+        status, body, _ = fetch('/utilities.php?action=parity_malformed')
+        forms = MenuForms()
+        forms.feed(body)
+        local = {urlsplit(action).path: fields for action, fields in forms.forms.items()}
+        check(status == 200 and 'cactiTable' in body and 'Parity Bad' not in body and 'Parity Malformed' not in body and 'Parity Post' in body,
+              'plugin menu entries that are not arrays are skipped and the rest of the menu renders')
+        check('<output class="textError">Parity stored message</output>' in body, 'a stored message that is a string shows as an error message')
+        check('/plugins/utilities_parity/tool.php' in local and '__csrf_magic' not in local['/plugins/utilities_parity/tool.php'],
+              'with the CSRF rewriter off the plugin fragments are served as printed')
+
+        status, body, _ = fetch('/utilities.php?action=parity_unflushable')
+        check(status >= 500 and 'parity-array' not in body and 'cactiTable' not in body,
+              'a plugin buffer the page cannot collect fails the page without showing its output')
+        status, body, _ = fetch('/utilities.php')
+        check(status == 200 and 'cactiTable' in body, 'the menu renders again after a plugin buffer could not be collected')
 
         status, body, _ = fetch('/app.php/utilities/system/summary')
         check(status == 200 and 'id="parity-tab"' in body and -1 < body.find('id="parity-version"') < body.find('Kadupul Version'),

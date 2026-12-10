@@ -88,6 +88,8 @@ final class LegacyUtilityAdaptersTest extends TestCase
         self::assertSame(['/monitoring/utilities.php?action=demo', true], [$entries[6]->href, $entries[6]->local]);
         self::assertFalse($entries[7]->local, 'dot segments still lead to utilities.php');
         self::assertFalse($entries[8]->local, 'the compatibility route refuses POST too');
+        // A URL PHP cannot parse has no path to be utilities.php; it stays the remote link it was.
+        self::assertSame(['http://example.test:99999/x', false], [$entries[9]->href, $entries[9]->local]);
         self::assertFalse($page->hasPluginMarkup());
         self::assertSame(self::POLICY, $page->policies);
     }
@@ -214,6 +216,7 @@ final class LegacyUtilityAdaptersTest extends TestCase
                 $entry('Legacy GET', 'utilities.php?action=demo', false),
                 $entry('Dotted POST', './plugins/../utilities.php?action=demo', true),
                 $entry('Route POST', 'app.php/utilities/legacy?action=demo', true),
+                $entry('Unparseable POST', 'http://example.test:99999/x', true),
             ]]],
             'messages' => [['text' => 'Purged.', 'error' => false]],
             'csrf' => ['name' => '__csrf_magic', 'token' => 'sid:abc,123'],
