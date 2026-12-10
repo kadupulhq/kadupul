@@ -59,7 +59,7 @@ final class PluginManagementNativeTest extends TestCase
         foreach (['', '/bin', '/include', '/sessions', '/log', '/plugins'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['legacy-plugin-list.php', 'legacy-plugin-action.php', 'legacy-console-handoff.php'] as $worker) {
+        foreach (['legacy-plugin-list.php', 'legacy-plugin-action.php', 'legacy-console-handoff.php', 'worker-io.php'] as $worker) {
             self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
         }
         self::assertTrue(copy($root . '/include/auth.php', $this->directory . '/include/auth.php'));
