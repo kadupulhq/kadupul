@@ -9,6 +9,7 @@ if (getenv('PACKAGE_XML_COVERAGE_DIRECTORY')) {
     require __DIR__ . '/rrd-process-coverage.php';
 }
 define('POLLER_VERBOSITY_LOW', 2);
+define('POLLER_VERBOSITY_MEDIUM', 3);
 define('CACTI_VERSION', '1.3.0');
 $logs = array();
 function cacti_log($message, ...$args)
@@ -54,6 +55,31 @@ function api_plugin_hook_function($name, &$params)
 {
     $params['prepend'] .= '<custom>';
 }
+// A test may put its own key in the Kadupul slot of the built-in trust list. The
+// rest of the list, and every check made against it, stays the production code.
+if (($argv[3] ?? '') !== '') {
+    $anchor = file_get_contents($argv[3]);
+    $keys = file_get_contents(dirname(__DIR__, 2) . '/src/Platform/Infrastructure/Package/TrustedPackageKeys.php');
+    if (!is_string($anchor) || !is_string($keys)) {
+        throw new RuntimeException('Unable to read the trust anchor.');
+    }
+    $keys = preg_replace_callback(
+        '/(public const string KADUPUL = )"[^"]+";/',
+        static fn(array $match): string => $match[1] . var_export(trim($anchor), true) . ';',
+        $keys,
+        1,
+        $replaced
+    );
+    $copy = tempnam(sys_get_temp_dir(), 'trusted-package-keys-');
+    if (!is_string($keys) || $replaced !== 1 || $copy === false || file_put_contents($copy, $keys) !== strlen($keys)) {
+        throw new RuntimeException('Unable to place the trust anchor.');
+    }
+    try {
+        require $copy;
+    } finally {
+        unlink($copy);
+    }
+}
 // The package readers delegate to the verifier classes; load only those.
 spl_autoload_register(static function ($class) {
     $prefix = 'Kadupul\\Platform\\Infrastructure\\Package\\';
@@ -65,6 +91,8 @@ require dirname(__DIR__, 2) . '/lib/import.php';
 $mode = $argv[1];
 if ($mode === 'xml') {
     $result = import_package_get_details($argv[2]);
+} elseif ($mode === 'read') {
+    $result = import_package_read($argv[2]);
 } else {
     $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
     $types = array('graph_template' => array('graph_templates', 'name'), 'data_template' => array('data_template', 'name'), 'data_template_item' => array('data_template_rrd', 'data_source_name'), 'host_template' => array('host_template', 'name'), 'data_input_method' => array('data_input', 'name'), 'data_input_field' => array('data_input_fields', 'name'), 'data_query' => array('snmp_query', 'name'), 'gprint_preset' => array('graph_templates_gprint', 'name'), 'cdef' => array('cdef', 'name'), 'vdef' => array('vdef', 'name'), 'data_source_profile' => array('data_source_profile', 'name'));
