@@ -126,11 +126,10 @@ msgstr "پیوند نمودار(ها)"
 msgid "Associate with Aggregate"
 msgstr "پیوند با نمودار تجمیعی"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "انصراف"
 
@@ -183,10 +182,10 @@ msgstr "برای قطع پیوند نمودار(های) زیر از نمودار
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "برای قرار دادن نمودار(های) تجمیعی زیر در شاخه درخت روی «ادامه» کلیک کنید."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "ادامه"
 
@@ -512,18 +511,10 @@ msgstr "بازتولید نمودار تجمیعی ناموفق بود. ممکن
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "تنظیمات الگوی تجمیعی تأیید نشد. پیش از تلاش مجدد، تنظیمات نمودار را بررسی کنید."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "برای حذف الگوی(های) نمودار تجمیعی زیر روی «ادامه» کلیک کنید."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "قابل حذف"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "حذف الگوی(های) رنگ"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +541,10 @@ msgstr "عنوان الگو"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "الگوها"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

@@ -126,11 +126,10 @@ msgstr "Přiřadit grafy"
 msgid "Associate with Aggregate"
 msgstr "Přiřadit k agregaci"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -183,10 +182,10 @@ msgstr "Kliknutím na 'Pokračovat' odeberete následující grafy z agregace."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kliknutím na 'Pokračovat' umístíte následující agregované grafy pod větev stromu."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -512,18 +511,10 @@ msgstr "Obnovení agregovaného grafu selhalo. Nastavení šablony již mohlo b�
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Nastavení šablony agregace se nepodařilo potvrdit. Před dalším pokusem zkontrolujte nastavení grafu."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Kliknutím na 'Pokračovat' odstraníte následující šablony agregovaných grafů."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Lze odstranit"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Odstranit šablony barev"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +541,10 @@ msgstr "Název šablony"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Šablony"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

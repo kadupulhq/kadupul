@@ -126,11 +126,10 @@ msgstr "Associa els gràfics"
 msgid "Associate with Aggregate"
 msgstr "Associa amb l'agregat"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -183,10 +182,10 @@ msgstr "Feu clic a «Continua» per dissociar els gràfics següents de l'agrega
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Feu clic a «Continua» per col·locar els gràfics agregats següents sota la branca de l'arbre."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Continua"
 
@@ -512,18 +511,10 @@ msgstr "Ha fallat la regeneració del gràfic agregat. És possible que ja s'hag
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "No s'ha pogut confirmar la configuració de la plantilla d'agregat. Reviseu els paràmetres del gràfic abans de tornar-ho a provar."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Feu clic a «Continua» per suprimir les plantilles de gràfic agregat següents."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Es pot suprimir"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Suprimeix les plantilles de color"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +541,10 @@ msgstr "Títol de la plantilla"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Plantilles"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

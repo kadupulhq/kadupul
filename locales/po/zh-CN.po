@@ -127,11 +127,10 @@ msgstr "关联图"
 msgid "Associate with Aggregate"
 msgstr "与聚合关联"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取消"
 
@@ -184,10 +183,10 @@ msgstr "点击 '继续' 从聚合中取消关联以下图形."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "点击 '继续',在树形分支下放置下面的聚合图形."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "继续"
 
@@ -513,18 +512,10 @@ msgstr "聚合图形重新生成失败。模板设置可能已保存；请先检
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "无法确认聚合模板设置。请先检查图形设置再重试。"
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "点击 '继续' 删除下面的聚合图形模板."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "可删除"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "删除颜色模板"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -551,6 +542,10 @@ msgstr "模板标题"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "模板"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

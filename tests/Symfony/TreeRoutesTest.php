@@ -185,7 +185,7 @@ final class TreeRoutesTest extends TestCase
         self::assertSame('/tree.php?action=edit&id=3', $xpath->query('//a[normalize-space()="Tree Items"]')->item(0)?->attributes?->getNamedItem('href')?->nodeValue);
 
         $mine = (string) $this->get('/graphing/trees/2/edit?saved=1')->getContent();
-        self::assertStringContainsString('Save Successful.', $mine);
+        self::assertStringContainsString('<output>Save Successful.</output>', $mine);
         self::assertStringNotContainsString('you must first unlock it', $mine);
         self::assertStringContainsString('<button type="submit">Save</button>', $mine);
         self::assertMatchesRegularExpression('/<option value="2" selected="selected">Alphabetic Ordering<\/option>/', $mine);

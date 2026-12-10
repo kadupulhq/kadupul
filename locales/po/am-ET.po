@@ -126,11 +126,10 @@ msgstr "ግራፍ(ፎች) አቁራኝ"
 msgid "Associate with Aggregate"
 msgstr "ከጥምር ጋር አቁራኝ"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ይቅር"
 
@@ -183,10 +182,10 @@ msgstr "የሚከተሉትን ግራፍ(ፎች) ከጥምሩ ለማላቀቅ '�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "የሚከተሉትን ጥምር ግራፍ(ፎች) በዛፍ ቅርንጫፉ ስር ለማስቀመጥ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "ቀጥል"
 
@@ -512,18 +511,10 @@ msgstr "የጥምር ግራፍ ዳግም ማመንጨት አልተሳካም። �
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "የጥምር አብነት ቅንብሮች ሊረጋገጡ አልቻሉም። እንደገና ከመሞከርዎ በፊት የግራፍ ቅንብሮችን ይገምግሙ።"
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "የሚከተሉትን የጥምር ግራፍ አብነት(ቶች) ለመሰረዝ 'ቀጥል' የሚለውን ጠቅ ያድርጉ።"
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "ሊሰረዝ የሚችል"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "የቀለም አብነት(ቶች) ሰርዝ"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +541,10 @@ msgstr "የአብነት ርዕስ"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "አብነቶች"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

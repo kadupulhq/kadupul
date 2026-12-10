@@ -19,6 +19,7 @@ admin_trees	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\Administ
 admin_user_domains	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\AdministrationListController::__invoke	imperative check in the action
 admin_user_groups	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\AdministrationListController::__invoke	imperative check in the action
 admin_users	legacy	Kadupul\Navigation\Infrastructure\Symfony\Controller\AdministrationListController::__invoke	imperative check in the action
+aggregate_template_action	legacy	Kadupul\Graphing\Infrastructure\Symfony\Controller\AggregateTemplateActionController::__invoke	imperative check in the action
 alerting_incident_acknowledge	legacy	Kadupul\Alerting\Infrastructure\Symfony\Controller\IncidentController::acknowledge	imperative check in the action
 alerting_incident_list	legacy	Kadupul\Alerting\Infrastructure\Symfony\Controller\IncidentController::list	imperative check in the action
 alerting_incident_show	legacy	Kadupul\Alerting\Infrastructure\Symfony\Controller\IncidentController::show	imperative check in the action
