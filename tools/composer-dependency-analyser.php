@@ -50,7 +50,7 @@ return (new Configuration())
         'SchemaRepairIntegrity',
         'domDocument',
     ])
-    ->ignoreUnknownClassesRegex('/^(Cdef(Cli)?(Native)?(Probe)?CoverageRegistration|CredentialGenerationFaultStatement|DisableFailureConnection|NativeChildCoverageEvidence|Site(Creation|Lifecycle)FailureStatement|Kadupul\\\\Inventory\\\\Infrastructure\\\\Legacy\\\\MaintenanceProbeFixture)$/')
+    ->ignoreUnknownClassesRegex('/^(Cdef(Cli)?(Native)?(Probe)?CoverageRegistration|CredentialGenerationFaultStatement|DisableFailureConnection|NativeChildCoverageEvidence|Site(Creation|Lifecycle)FailureStatement|Kadupul\\\\Inventory\\\\Infrastructure\\\\Legacy\\\\MaintenanceProbeFixture|Kadupul\\\\Platform\\\\Infrastructure\\\\Package\\\\ImportStagingFault)$/')
 
     // Declared only to be verified by the installer; used through other
     // loaders than a class reference, so no symbol can be matched.
