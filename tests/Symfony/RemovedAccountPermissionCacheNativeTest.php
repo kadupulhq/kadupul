@@ -54,6 +54,7 @@ final class RemovedAccountPermissionCacheNativeTest extends TestCase
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
         self::assertTrue(copy($root . '/bin/legacy-console-handoff.php', $this->directory . '/bin/legacy-console-handoff.php'));
+        self::assertTrue(copy($root . '/bin/worker-io.php', $this->directory . '/bin/worker-io.php'));
         self::assertTrue(copy($root . '/tests/Fixtures/legacy-browser-realm-denial.php', $this->directory . '/bin/legacy-browser-realm-denial.php'));
         self::assertTrue(copy($root . '/tests/Fixtures/removed-account-permission-cache-probe.php', $this->directory . '/bin/probe.php'));
         self::assertTrue(copy($root . '/include/auth.php', $this->directory . '/include/auth.php'));
