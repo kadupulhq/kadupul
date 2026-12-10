@@ -5565,7 +5565,7 @@ function auth_login_redirect($login_opts = ''): never
 
                 cacti_log(sprintf("DEBUG: Referer from HTTP_REFERER with Value: '%s', Effective: '%s'", $_SERVER['HTTP_REFERER'], $referer), false, 'AUTH', POLLER_VERBOSITY_DEBUG);
             } elseif (isset($_SERVER['REQUEST_URI'])) {
-                $referer = sanitize_uri($_SERVER['REQUEST_URI']);
+                $referer = validate_redirect_url(sanitize_uri($_SERVER['REQUEST_URI']), $config['url_path'] . 'index.php');
 
                 if (auth_basename($referer) == 'logout.php') {
                     $referer = $config['url_path'] . 'index.php';

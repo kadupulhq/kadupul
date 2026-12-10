@@ -113,6 +113,10 @@ SQL,
                 $where .= ' AND listing.hosts > 0';
             }
         }
+        if ($screen === ListScreen::AggregateTemplates && $filters->extra['has_graphs'] === 'true') {
+            // The old page's Has Graphs switch hides templates no aggregate graph uses, ANDed with the name search.
+            $where = '(' . $where . ') AND listing.graphs > 0';
+        }
         if ($screen === ListScreen::Trees) {
             // Match a child title without filtering the rows used for usage counts.
             $where .= ' OR EXISTS (SELECT 1 FROM graph_tree_items ti WHERE ti.graph_tree_id = listing.id AND ti.title LIKE ?)';

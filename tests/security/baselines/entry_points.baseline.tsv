@@ -181,7 +181,7 @@ app.php/graphing/trees/{id}/move/{direction}	symfony:graph_tree_move	methods=POS
 app.php/graphing/trees/{id}/{operation}	symfony:graph_tree_lock	methods=POST requirements=id=[1-9][0-9]{0,4},operation=lock|unlock; ConsoleAccess realm 8 + realm 4
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
-app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at f497c8d4129c7f84d9908facc32d1c084094b898b423312d96f531653341dc18
+app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at e9b3476356a18104d8519ec9792758835ec3ef7e4c3812a38d831182565ad3ff
 app.php/inventory/devices	symfony:inventory_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.csv	symfony:inventory_devices_csv	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.json	symfony:inventory_devices_json	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
@@ -433,8 +433,6 @@ graphs_new.php	realm:5	include/auth.php
 help.php	guest-or-authenticated	include/auth.php realm -1; guest_account
 host.php	symfony:forward	forwards to app.php/inventory/devices/legacy
 host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
-host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
-host_templates.php	symfony:forward	forwards to app.php/templates/devices/legacy
 images/index.php	anonymous-allowed	redirect-only
 include/admin_notifications.php	anonymous-allowed	inert: declarations and literal assignments only
 include/auth.php	realm:0	include/auth.php; unmapped page, denied to every account
@@ -491,13 +489,13 @@ include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, revie
 include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at c0c89d4bbbdb; included by lib/functions.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
-install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at f497c8d4129c7f84d9908facc32d1c084094b898b423312d96f531653341dc18
+install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at e9b3476356a18104d8519ec9792758835ec3ef7e4c3812a38d831182565ad3ff
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
-install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at f497c8d4129c7f84d9908facc32d1c084094b898b423312d96f531653341dc18
-install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at f497c8d4129c7f84d9908facc32d1c084094b898b423312d96f531653341dc18
+install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at e9b3476356a18104d8519ec9792758835ec3ef7e4c3812a38d831182565ad3ff
+install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at e9b3476356a18104d8519ec9792758835ec3ef7e4c3812a38d831182565ad3ff
 install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only
