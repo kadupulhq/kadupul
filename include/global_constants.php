@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -31,29 +32,29 @@ define('RRDTOOL_OUTPUT_GRAPH_DATA', 3);
 define('RRDTOOL_OUTPUT_BOOLEAN', 4);
 define('RRDTOOL_OUTPUT_RETURN_STDERR', 5);
 
-define('RRD_FONT_RENDER_NORMAL',  'normal');
-define('RRD_FONT_RENDER_LIGHT',   'light');
-define('RRD_FONT_RENDER_MONO',    'mono');
+define('RRD_FONT_RENDER_NORMAL', 'normal');
+define('RRD_FONT_RENDER_LIGHT', 'light');
+define('RRD_FONT_RENDER_MONO', 'mono');
 
 define('RRD_GRAPH_RENDER_NORMAL', 'normal');
-define('RRD_GRAPH_RENDER_MONO',   'mono');
+define('RRD_GRAPH_RENDER_MONO', 'mono');
 
-define('RRD_LEGEND_POS_NORTH',    'north');
-define('RRD_LEGEND_POS_SOUTH',    'south');
-define('RRD_LEGEND_POS_WEST',     'west');
-define('RRD_LEGEND_POS_EAST',     'east');
+define('RRD_LEGEND_POS_NORTH', 'north');
+define('RRD_LEGEND_POS_SOUTH', 'south');
+define('RRD_LEGEND_POS_WEST', 'west');
+define('RRD_LEGEND_POS_EAST', 'east');
 
-define('RRD_ALIGN_NONE',          '');
-define('RRD_ALIGN_LEFT',          'left');
-define('RRD_ALIGN_RIGHT',         'right');
-define('RRD_ALIGN_JUSTIFIED',     'justified');
-define('RRD_ALIGN_CENTER',        'center');
+define('RRD_ALIGN_NONE', '');
+define('RRD_ALIGN_LEFT', 'left');
+define('RRD_ALIGN_RIGHT', 'right');
+define('RRD_ALIGN_JUSTIFIED', 'justified');
+define('RRD_ALIGN_CENTER', 'center');
 
-define('RRD_LEGEND_DIR_TOPDOWN',  'topdown');
+define('RRD_LEGEND_DIR_TOPDOWN', 'topdown');
 define('RRD_LEGEND_DIR_BOTTOMUP', 'bottomup');
 
-define('RRD_FILE_VERSION1',       '0001');
-define('RRD_FILE_VERSION3',       '0003');
+define('RRD_FILE_VERSION1', '0001');
+define('RRD_FILE_VERSION3', '0003');
 
 define('DATA_QUERY_AUTOINDEX_NONE', 0);
 define('DATA_QUERY_AUTOINDEX_BACKWARDS_UPTIME', 1);
@@ -67,24 +68,24 @@ define('DATA_INPUT_TYPE_SCRIPT_QUERY', 4);
 define('DATA_INPUT_TYPE_PHP_SCRIPT_SERVER', 5);
 define('DATA_INPUT_TYPE_QUERY_SCRIPT_SERVER', 6);
 
-define('GRAPH_ITEM_TYPE_COMMENT',            1);
-define('GRAPH_ITEM_TYPE_HRULE',              2);
-define('GRAPH_ITEM_TYPE_VRULE',              3);
-define('GRAPH_ITEM_TYPE_LINE1',              4);
-define('GRAPH_ITEM_TYPE_LINE2',              5);
-define('GRAPH_ITEM_TYPE_LINE3',              6);
-define('GRAPH_ITEM_TYPE_AREA',               7);
-define('GRAPH_ITEM_TYPE_STACK',              8);
-define('GRAPH_ITEM_TYPE_GPRINT',             9);
-define('GRAPH_ITEM_TYPE_LEGEND',            10);
-define('GRAPH_ITEM_TYPE_GPRINT_LAST',       11);
-define('GRAPH_ITEM_TYPE_GPRINT_MAX',        12);
-define('GRAPH_ITEM_TYPE_GPRINT_MIN',        13);
-define('GRAPH_ITEM_TYPE_GPRINT_AVERAGE',    14);
-define('GRAPH_ITEM_TYPE_LEGEND_CAMM',       15);
-define('GRAPH_ITEM_TYPE_LINESTACK',         20);
-define('GRAPH_ITEM_TYPE_TIC',               30);
-define('GRAPH_ITEM_TYPE_TEXTALIGN',         40);
+define('GRAPH_ITEM_TYPE_COMMENT', 1);
+define('GRAPH_ITEM_TYPE_HRULE', 2);
+define('GRAPH_ITEM_TYPE_VRULE', 3);
+define('GRAPH_ITEM_TYPE_LINE1', 4);
+define('GRAPH_ITEM_TYPE_LINE2', 5);
+define('GRAPH_ITEM_TYPE_LINE3', 6);
+define('GRAPH_ITEM_TYPE_AREA', 7);
+define('GRAPH_ITEM_TYPE_STACK', 8);
+define('GRAPH_ITEM_TYPE_GPRINT', 9);
+define('GRAPH_ITEM_TYPE_LEGEND', 10);
+define('GRAPH_ITEM_TYPE_GPRINT_LAST', 11);
+define('GRAPH_ITEM_TYPE_GPRINT_MAX', 12);
+define('GRAPH_ITEM_TYPE_GPRINT_MIN', 13);
+define('GRAPH_ITEM_TYPE_GPRINT_AVERAGE', 14);
+define('GRAPH_ITEM_TYPE_LEGEND_CAMM', 15);
+define('GRAPH_ITEM_TYPE_LINESTACK', 20);
+define('GRAPH_ITEM_TYPE_TIC', 30);
+define('GRAPH_ITEM_TYPE_TEXTALIGN', 40);
 
 /* used both for polling and reindexing */
 define('POLLER_ACTION_SNMP', 0);
@@ -196,13 +197,13 @@ define('GTS_2_YEARS', 19);
 define('DEFAULT_TIMESHIFT', 86400);
 
 # weekdays according to date('w') builtin function
-define('WD_SUNDAY', 	date('w',strtotime('sunday')));
-define('WD_MONDAY', 	date('w',strtotime('monday')));
-define('WD_TUESDAY', 	date('w',strtotime('tuesday')));
-define('WD_WEDNESDAY', 	date('w',strtotime('wednesday')));
-define('WD_THURSDAY', 	date('w',strtotime('thursday')));
-define('WD_FRIDAY', 	date('w',strtotime('friday')));
-define('WD_SATURDAY', 	date('w',strtotime('saturday')));
+define('WD_SUNDAY', date('w', strtotime('sunday')));
+define('WD_MONDAY', date('w', strtotime('monday')));
+define('WD_TUESDAY', date('w', strtotime('tuesday')));
+define('WD_WEDNESDAY', date('w', strtotime('wednesday')));
+define('WD_THURSDAY', date('w', strtotime('thursday')));
+define('WD_FRIDAY', date('w', strtotime('friday')));
+define('WD_SATURDAY', date('w', strtotime('saturday')));
 
 define('GD_MO_D_Y', 0);
 define('GD_MN_D_Y', 1);
@@ -243,8 +244,8 @@ define('SNMPAGENT_EVENT_SEVERITY_HIGH', 3);
 define('SNMPAGENT_EVENT_SEVERITY_CRITICAL', 4);
 
 define('CLOG_PERM_ADMIN', 0);
-define('CLOG_PERM_USER',  1);
-define('CLOG_PERM_NONE',  2);
+define('CLOG_PERM_USER', 1);
+define('CLOG_PERM_NONE', 2);
 
 define('CHARS_PER_TIER', 3);
 define('MAX_TREE_DEPTH', 30);
@@ -269,10 +270,10 @@ define('REPORTS_TYPE_INLINE_JPG_LN', 92);
 define('REPORTS_TYPE_INLINE_GIF_LN', 93);
 
 define('REPORTS_ITEM_GRAPH', 1);
-define('REPORTS_ITEM_TEXT',  2);
-define('REPORTS_ITEM_TREE',  3);
-define('REPORTS_ITEM_HR',    4);
-define('REPORTS_ITEM_HOST',  5);
+define('REPORTS_ITEM_TEXT', 2);
+define('REPORTS_ITEM_TREE', 3);
+define('REPORTS_ITEM_HR', 4);
+define('REPORTS_ITEM_HOST', 5);
 
 define('REPORTS_ALIGN_LEFT', 1);
 define('REPORTS_ALIGN_CENTER', 2);
@@ -299,16 +300,16 @@ define('REPORTS_TIMESPAN_DEFAULT', GT_LAST_DAY);
 define('REPORTS_EXTENSION_GD', 'gd');
 
 define('REPORTS_OUTPUT_STDOUT', 1);
-define('REPORTS_OUTPUT_EMAIL',  2);
+define('REPORTS_OUTPUT_EMAIL', 2);
 
 define('REPORTS_DEFAULT_MAX_SIZE', 10485760);
 
 # unless a hook for 'global_constants' is available, all DEFINEs go here
-define('AGGREGATE_GRAPH_TYPE_KEEP',          0);
+define('AGGREGATE_GRAPH_TYPE_KEEP', 0);
 define('AGGREGATE_GRAPH_TYPE_KEEP_STACKED', 50);
-define('AGGREGATE_GRAPH_TYPE_LINE1_STACK',  51);
-define('AGGREGATE_GRAPH_TYPE_LINE2_STACK',  52);
-define('AGGREGATE_GRAPH_TYPE_LINE3_STACK',  53);
+define('AGGREGATE_GRAPH_TYPE_LINE1_STACK', 51);
+define('AGGREGATE_GRAPH_TYPE_LINE2_STACK', 52);
+define('AGGREGATE_GRAPH_TYPE_LINE3_STACK', 53);
 
 define('AGGREGATE_TOTAL_NONE', 1);
 define('AGGREGATE_TOTAL_ALL', 2);
@@ -368,66 +369,66 @@ define('AUTOMATION_ACTION_TREE_DISABLE', 3);
 define('AUTOMATION_ACTION_TREE_DELETE', 99);
 
 if (isset($database_type) && $database_type == 'mysql') {
-	define('SQL_NO_CACHE', 'SQL_NO_CACHE');
+    define('SQL_NO_CACHE', 'SQL_NO_CACHE');
 } else {
-	define('SQL_NO_CACHE', '');
+    define('SQL_NO_CACHE', '');
 }
 
 define('MAX_DISPLAY_PAGES', 5);
 define('CHECKED', 'on');
 
 define('FILTER_VALIDATE_MAX_DATE_AS_INT', 2088385563);
-define('FILTER_VALIDATE_IS_REGEX',             99999);
-define('FILTER_VALIDATE_IS_NUMERIC_ARRAY',    100000);
-define('FILTER_VALIDATE_IS_NUMERIC_LIST',     100001);
+define('FILTER_VALIDATE_IS_REGEX', 99999);
+define('FILTER_VALIDATE_IS_NUMERIC_ARRAY', 100000);
+define('FILTER_VALIDATE_IS_NUMERIC_LIST', 100001);
 
 /* socket errors */
-define('ENOTSOCK',        88);
-define('EDESTADDRREQ',    89);
-define('EMSGSIZE',        90);
-define('EPROTOTYPE',      91);
-define('ENOPROTOOPT',     92);
+define('ENOTSOCK', 88);
+define('EDESTADDRREQ', 89);
+define('EMSGSIZE', 90);
+define('EPROTOTYPE', 91);
+define('ENOPROTOOPT', 92);
 define('EPROTONOSUPPORT', 93);
 define('ESOCKTNOSUPPORT', 94);
-define('EOPNOTSUPP',      95);
-define('EPFNOSUPPORT',    96);
-define('EAFNOSUPPORT',    97);
-define('EADDRINUSE',      98);
-define('EADDRNOTAVAIL',   99);
-define('ENETDOWN',        100);
-define('ENETUNREACH',     101);
-define('ENETRESET',       102);
-define('ECONNABORTED',    103);
-define('ECONNRESET',      104);
-define('ENOBUFS',         105);
-define('EISCONN',         106);
-define('ENOTCONN',        107);
-define('ESHUTDOWN',       108);
-define('ETOOMANYREFS',    109);
-define('ETIMEDOUT',       110);
-define('ECONNREFUSED',    111);
-define('EHOSTDOWN',       112);
-define('EHOSTUNREACH',    113);
-define('EALREADY',        114);
-define('EINPROGRESS',     115);
-define('EREMOTEIO',       121);
-define('ECANCELED',       125);
+define('EOPNOTSUPP', 95);
+define('EPFNOSUPPORT', 96);
+define('EAFNOSUPPORT', 97);
+define('EADDRINUSE', 98);
+define('EADDRNOTAVAIL', 99);
+define('ENETDOWN', 100);
+define('ENETUNREACH', 101);
+define('ENETRESET', 102);
+define('ECONNABORTED', 103);
+define('ECONNRESET', 104);
+define('ENOBUFS', 105);
+define('EISCONN', 106);
+define('ENOTCONN', 107);
+define('ESHUTDOWN', 108);
+define('ETOOMANYREFS', 109);
+define('ETIMEDOUT', 110);
+define('ECONNREFUSED', 111);
+define('EHOSTDOWN', 112);
+define('EHOSTUNREACH', 113);
+define('EALREADY', 114);
+define('EINPROGRESS', 115);
+define('EREMOTEIO', 121);
+define('ECANCELED', 125);
 
-define('DB_STATUS_ERROR'  , 0);
+define('DB_STATUS_ERROR', 0);
 define('DB_STATUS_WARNING', 1);
 define('DB_STATUS_RESTART', 2);
 define('DB_STATUS_SUCCESS', 3);
 define('DB_STATUS_SKIPPED', 4);
 
-define('MESSAGE_LEVEL_NONE',  0);
-define('MESSAGE_LEVEL_INFO',  1);
-define('MESSAGE_LEVEL_WARN',  2);
+define('MESSAGE_LEVEL_NONE', 0);
+define('MESSAGE_LEVEL_INFO', 1);
+define('MESSAGE_LEVEL_WARN', 2);
 define('MESSAGE_LEVEL_ERROR', 3);
-define('MESSAGE_LEVEL_CSRF',  4);
+define('MESSAGE_LEVEL_CSRF', 4);
 define('MESSAGE_LEVEL_MIXED', 5);
 
 if (!defined('PASSWORD_DEFAULT')) {
-	define('PASSWORD_DEFAULT', 1);
+    define('PASSWORD_DEFAULT', 1);
 }
 
 define('CACTI_MAIL_PHP', 0);
@@ -452,17 +453,17 @@ define('CACTI_LANGUAGE_HANDLER_MOTRANSLATOR', 3);
 define('CACTI_LANGUAGE_HANDLER_SYMFONY', 4);
 
 if (!defined('LDAP_OPT_X_TLS_NEVER')) {
-	define('LDAP_OPT_X_TLS_NEVER', 0);
-	define('LDAP_OPT_X_TLS_HARD', 1);
-	define('LDAP_OPT_X_TLS_DEMAND', 2);
-	define('LDAP_OPT_X_TLS_ALLOW', 3);
-	define('LDAP_OPT_X_TLS_TRY', 4);
+    define('LDAP_OPT_X_TLS_NEVER', 0);
+    define('LDAP_OPT_X_TLS_HARD', 1);
+    define('LDAP_OPT_X_TLS_DEMAND', 2);
+    define('LDAP_OPT_X_TLS_ALLOW', 3);
+    define('LDAP_OPT_X_TLS_TRY', 4);
 }
 
 
 /* HTML/JS/URL/CSS context labels for cacti_html_context_escape() */
-define('CACTI_ESC_ELEMENT',   'element');
-define('CACTI_ESC_ATTR',      'attr');
+define('CACTI_ESC_ELEMENT', 'element');
+define('CACTI_ESC_ATTR', 'attr');
 define('CACTI_ESC_JS_STRING', 'js_string');
-define('CACTI_ESC_URL',       'url');
-define('CACTI_ESC_CSS',       'css');
+define('CACTI_ESC_URL', 'url');
+define('CACTI_ESC_CSS', 'css');
