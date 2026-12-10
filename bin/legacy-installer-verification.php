@@ -16,6 +16,7 @@ define('KADUPUL_THROW_DATABASE_ERRORS', true);
 define('KADUPUL_OPERATIONAL_LOCAL_ONLY', true);
 ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
+require_once __DIR__ . '/worker-io.php';
 ob_start(static fn(string $buffer): string => '', 4096);
 try {
     $raw = stream_get_contents(STDIN, 16385);
@@ -39,8 +40,8 @@ try {
     $ok = false;
     $data = ['error' => 'Operational evidence was not confirmed. Check consent, operator permissions and local configuration.'];
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $ok = false;
 }
 $receipt = json_encode(['status' => $ok ? 'ok' : 'failed', 'data' => $data], JSON_THROW_ON_ERROR);
 if (strlen($receipt) > 131000) {

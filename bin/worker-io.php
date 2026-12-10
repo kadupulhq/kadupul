@@ -42,6 +42,28 @@ function read_json_command($stream, int $maxBytes, int $depth, string $oversize 
 }
 
 /**
+ * Ends every output buffer, innermost first, with $end: ob_end_clean(...)
+ * discards what a buffer holds and ob_end_flush(...) passes it on.
+ *
+ * A buffer opened without PHP_OUTPUT_HANDLER_REMOVABLE cannot be ended, and
+ * PHP still flushes it to stdout at exit. Stops at the first buffer that is
+ * not ended, rather than retrying it for ever, and returns false so that the
+ * worker can decide how to report a result it cannot print cleanly.
+ *
+ * @param \Closure(): bool $end
+ */
+function end_output_buffers(\Closure $end): bool
+{
+    while (($level = ob_get_level()) > 0) {
+        if (!$end() || ob_get_level() >= $level) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
  * Lets legacy output through unchanged and returns the function that prints the
  * result marker, on a line of its own, after that output.
  *
