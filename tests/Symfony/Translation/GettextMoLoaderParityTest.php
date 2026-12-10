@@ -197,7 +197,8 @@ final class GettextMoLoaderParityTest extends TestCase
     {
         $translator = self::translator();
         $loaded = (new GettextMoLoader())->load(RenderedCorpus::root() . '/locales/LC_MESSAGES/fr-FR.mo', 'fr_FR', 'cacti')->all('cacti');
-        self::assertGreaterThan(4000, count($loaded));
+        // A floor against a truncated catalog, not a count: the gettext catalog shrinks as pages move to Symfony domains.
+        self::assertGreaterThan(3500, count($loaded));
         self::assertTrue($loaded === $translator->getCatalogue('fr_FR')->all('cacti'));
         self::assertTrue($loaded === $translator->getCatalogue('fr')->all('cacti'));
         self::assertSame([], $translator->getCatalogue('en')->all('cacti'));
