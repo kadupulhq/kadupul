@@ -56,3 +56,40 @@ test('guest pages other than the profile still admit anonymous visitors', functi
     expect($result['page_continued'])->toBeTrue()
         ->and((string) $result['session']['sess_user_id'])->toBe('3');
 });
+
+/*
+ * A guest page still belongs to a realm. Neither the guest account nor a
+ * signed-in user may open it without that realm.
+ */
+function guest_page_realm_scenario(array $session, array $realms): array
+{
+    $scenario = guest_profile_scenario('graph_view.php', $session);
+    $scenario['realm_filenames'] = array('graph_view.php' => 7);
+    $scenario['realms'] = $realms;
+
+    return $scenario;
+}
+
+test('a signed-in user without the page realm is refused on a guest page', function () {
+    $result = auth_entry_probe_run(guest_page_realm_scenario(array('sess_user_id' => 1), array(array(3, 7))));
+
+    expect($result['page_continued'])->toBeFalse()
+        ->and($result['events'])->toContain('error_page');
+});
+
+test('the guest account without the page realm is refused on a guest page', function () {
+    $result = auth_entry_probe_run(guest_page_realm_scenario(array(), array(array(1, 7))));
+
+    expect($result['page_continued'])->toBeFalse()
+        ->and($result['events'])->toContain('error_page');
+});
+
+test('the page realm admits the guest account and signed-in users on a guest page', function (array $session, int $user_id) {
+    $result = auth_entry_probe_run(guest_page_realm_scenario($session, array(array($user_id, 7))));
+
+    expect($result['page_continued'])->toBeTrue()
+        ->and((int) $result['session']['sess_user_id'])->toBe($user_id);
+})->with(array(
+    'guest' => array(array(), 3),
+    'signed-in user' => array(array('sess_user_id' => 1), 1),
+));

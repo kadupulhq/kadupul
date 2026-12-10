@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -24,7 +25,7 @@ ini_set('max_execution_time', '0');
 
 /* switch to main database for cli's */
 if ($config['poller_id'] > 1) {
-	db_switch_remote_to_main();
+    db_switch_remote_to_main();
 }
 
 /* process calling arguments */
@@ -39,139 +40,142 @@ $description = '';
 $ids         = array();
 
 if (cacti_sizeof($parms)) {
-	foreach($parms as $parameter) {
-		if (strpos($parameter, '=')) {
-			list($arg, $value) = explode('=', $parameter, 2);
-		} else {
-			$arg = $parameter;
-			$value = '';
-		}
+    foreach ($parms as $parameter) {
+        if (strpos($parameter, '=')) {
+            list($arg, $value) = explode('=', $parameter, 2);
+        } else {
+            $arg = $parameter;
+            $value = '';
+        }
 
-		switch ($arg) {
-			case '-d':
-			case '--debug':
-				$debug = true;
-				break;
-			case '--hostname':
-				$hostname = $value;
-				break;
-			case '--description':
-				$description = $value;
-				break;
-			case '--ids':
-				$ids = explode(' ', $value);
-				break;
-			case '--version':
-			case '-V':
-			case '-v':
-				display_version();
-				exit(0);
-			case '--help':
-			case '-H':
-			case '-h':
-				display_help();
-				exit(0);
-			default:
-				print "ERROR: Invalid Parameter " . $parameter . PHP_EOL . PHP_EOL;
-				display_help();
-				exit(1);
-		}
-	}
+        switch ($arg) {
+            case '-d':
+            case '--debug':
+                $debug = true;
+                break;
+            case '--hostname':
+                $hostname = $value;
+                break;
+            case '--description':
+                $description = $value;
+                break;
+            case '--ids':
+                $ids = explode(' ', $value);
+                break;
+            case '--version':
+            case '-V':
+            case '-v':
+                display_version();
+                exit(0);
+            case '--help':
+            case '-H':
+            case '-h':
+                display_help();
+                exit(0);
+            default:
+                print "ERROR: Invalid Parameter " . $parameter . PHP_EOL . PHP_EOL;
+                display_help();
+                exit(1);
+        }
+    }
 }
 
 // Check for matching like/regex
 if (!cacti_sizeof($ids) && $hostname == '' && $description == '') {
-	print 'FATAL: You must specify either ids, a hostname or host description pattern' . PHP_EOL;
-	exit(1);
+    print 'FATAL: You must specify either ids, a hostname or host description pattern' . PHP_EOL;
+    exit(1);
 }
 
 $sql_where = '';
 
 // Check device id range
 if (cacti_sizeof($ids)) {
-	foreach($ids as $id) {
-		if (!is_numeric($id) || $id <= 0) {
-			print 'FATAL: Device id ' . $id . ' is not a valid device.  Can not continue.' . PHP_EOL;
-			exit(1);
-		}
-	}
+    foreach ($ids as $id) {
+        if (!is_numeric($id) || $id <= 0) {
+            print 'FATAL: Device id ' . $id . ' is not a valid device.  Can not continue.' . PHP_EOL;
+            exit(1);
+        }
+    }
 
-	$sql_where = 'WHERE h.id IN (' . implode(',', $ids) . ')';
+    $sql_where = 'WHERE h.id IN (' . implode(',', $ids) . ')';
 }
 
 // Check hostname
 if ($hostname != '') {
-	$sql_where .= ($sql_where != '' ? ' AND ':'WHERE ') . '(';
-	$regex = false;
+    $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . '(';
+    $regex = false;
 
-	if (validate_is_regex($hostname)) {
-		$regex = true;
-		$sql_where .= 'h.hostname ' . db_qstr_rlike($hostname);
-	}
+    if (validate_is_regex($hostname)) {
+        $regex = true;
+        $sql_where .= 'h.hostname ' . db_qstr_rlike($hostname);
+    }
 
-	$hostname = '%' . $hostname . '%';
-	$sql_where .= ($regex == true ? ' OR ':'') . 'h.hostname LIKE ' . db_qstr($hostname) . ')';
+    $hostname = '%' . $hostname . '%';
+    $sql_where .= ($regex == true ? ' OR ' : '') . 'h.hostname LIKE ' . db_qstr($hostname) . ')';
 }
 
 $dregex = false;
 if ($description != '') {
-	$sql_where .= ($sql_where != '' ? ' AND ':'WHERE ') . '(';
-	$regex = false;
+    $sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . '(';
+    $regex = false;
 
-	if (validate_is_regex($description)) {
-		$regex = true;
-		$sql_where .= 'h.description ' . db_qstr_rlike($description);
-	}
+    if (validate_is_regex($description)) {
+        $regex = true;
+        $sql_where .= 'h.description ' . db_qstr_rlike($description);
+    }
 
-	$description = '%' . $description . '%';
-	$sql_where .= ($regex == true ? ' OR ':'') . 'h.description LIKE ' . db_qstr($description) . ')';
+    $description = '%' . $description . '%';
+    $sql_where .= ($regex == true ? ' OR ' : '') . 'h.description LIKE ' . db_qstr($description) . ')';
 }
 
 $devices = array_rekey(
-	db_fetch_assoc('SELECT id FROM host AS h ' . $sql_where),
-	'id', 'id'
+    db_fetch_assoc('SELECT id FROM host AS h ' . $sql_where),
+    'id',
+    'id'
 );
 
 if (cacti_sizeof($devices)) {
-	if ($debug) {
-		print 'DEBUG: Found ' . cacti_sizeof($devices) . ' devices to run automation on' . PHP_EOL;
-	}
+    if ($debug) {
+        print 'DEBUG: Found ' . cacti_sizeof($devices) . ' devices to run automation on' . PHP_EOL;
+    }
 
-	foreach($devices as $device_id) {
-		if ($debug) {
-			print 'DEBUG: Running automation for Device ID ' . $device_id . PHP_EOL;
-		}
+    foreach ($devices as $device_id) {
+        if ($debug) {
+            print 'DEBUG: Running automation for Device ID ' . $device_id . PHP_EOL;
+        }
 
-		cacti_log('NOTE: Running CLI based Batch Automation on Device[' . $device_id . ']', false, 'AUTOM8');
+        cacti_log('NOTE: Running CLI based Batch Automation on Device[' . $device_id . ']', false, 'AUTOM8');
 
-		automation_update_device($device_id);
-	}
+        automation_update_device($device_id);
+    }
 
-	if ($debug) {
-		print 'DEBUG: automation run complete!' . PHP_EOL;
-	}
+    if ($debug) {
+        print 'DEBUG: automation run complete!' . PHP_EOL;
+    }
 } elseif ($debug) {
-	print 'DEBUG: No devices found for this automation pass.' . PHP_EOL;
+    print 'DEBUG: No devices found for this automation pass.' . PHP_EOL;
 }
 
 /*  display_version - displays version information */
-function display_version() {
-	$version = get_cacti_cli_version();
-	print "Kadupul Apply Automation Rules Utility, Version $version, " . COPYRIGHT_YEARS . PHP_EOL;
+function display_version()
+{
+    $version = get_cacti_cli_version();
+    print "Kadupul Apply Automation Rules Utility, Version $version, " . COPYRIGHT_YEARS . PHP_EOL;
 }
 
 /*	display_help - displays the usage of the function */
-function display_help () {
-	display_version();
+function display_help()
+{
+    display_version();
 
-	print PHP_EOL;
-	print 'usage: apply_automation_rules.php --ids="id1 id2 ..." || --description=S || --hostname=S [--debug]' . PHP_EOL . PHP_EOL;
-	print 'A utility to execute Kadupul automation rules for a devices or devices.  Any of the following' . PHP_EOL;
-	print 'three options can be used, but at least one must be specified.' . PHP_EOL . PHP_EOL;
-	print 'Required:' . PHP_EOL;
-	print '    --ids="id1 id2 ..." - A space delimited list of device ids.' . PHP_EOL;
-	print '    --hostname="S"      - Either a SQL where clause or REGEX of the devices hostname.' . PHP_EOL;
-	print '    --description="S"   - Either a SQL where clause or REGEX of the devices description.' . PHP_EOL . PHP_EOL;
-	print 'Optional:' . PHP_EOL;
-	print '    --debug             - Provide verbose output during automation' . PHP_EOL . PHP_EOL;
+    print PHP_EOL;
+    print 'usage: apply_automation_rules.php --ids="id1 id2 ..." || --description=S || --hostname=S [--debug]' . PHP_EOL . PHP_EOL;
+    print 'A utility to execute Kadupul automation rules for a devices or devices.  Any of the following' . PHP_EOL;
+    print 'three options can be used, but at least one must be specified.' . PHP_EOL . PHP_EOL;
+    print 'Required:' . PHP_EOL;
+    print '    --ids="id1 id2 ..." - A space delimited list of device ids.' . PHP_EOL;
+    print '    --hostname="S"      - Either a SQL where clause or REGEX of the devices hostname.' . PHP_EOL;
+    print '    --description="S"   - Either a SQL where clause or REGEX of the devices description.' . PHP_EOL . PHP_EOL;
+    print 'Optional:' . PHP_EOL;
+    print '    --debug             - Provide verbose output during automation' . PHP_EOL . PHP_EOL;
 }
