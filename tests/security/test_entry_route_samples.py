@@ -23,6 +23,8 @@ class RouteSamples(unittest.TestCase):
                       'app.php/automation/templates/{id}/move/{direction}', 'automation_templates.php',
                       'app.php/automation/snmp-options/actions/{operation}', 'app.php/automation/snmp-options/legacy', 'automation_snmp.php',
                       'app.php/automation/networks/actions/{operation}', 'app.php/automation/networks/legacy', 'automation_networks.php',
+                      'app.php/automation/discovered-devices/actions/{operation}', 'app.php/automation/discovered-devices/export', 'app.php/automation/discovered-devices/purge',
+                      'app.php/automation/discovered-devices/legacy', 'automation_devices.php',
                       'app.php/automation/graph-rules/actions/{operation}', 'app.php/automation/tree-rules/actions/{operation}',
                       'app.php/templates/devices', 'app.php/templates/graphs', 'app.php/templates/data-sources',
                       'app.php/templates/aggregates', 'app.php/data-collection/queries', 'app.php/automation/snmp-options',
@@ -38,12 +40,14 @@ class RouteSamples(unittest.TestCase):
                       'app.php/graphing/data-source-profiles/{id}/rras/{rraId}/edit',
                       'data_source_profiles.php', 'data_input.php', 'links.php', 'host_templates.php', 'rrdcheck.php',
                       'templates_export.php', 'templates_import.php', 'package_import.php', 'app.php/templates/export',
-                      'app.php/templates/import/confirm', 'app.php/templates/packages', 'app.php/templates/packages/diff'):
+                      'app.php/templates/import/confirm', 'app.php/templates/packages', 'app.php/templates/packages/diff',
+                      'rrdcleaner.php', 'spikekill.php', 'app.php/utilities/rrd-cleaner', 'app.php/utilities/rrd-cleaner/actions/{operation}',
+                      'app.php/utilities/rrd-cleaner/rescan', 'app.php/utilities/rrd-cleaner/legacy', 'app.php/graphing/spike-removal', 'app.php/graphing/spike-removal/legacy'):
             with self.subTest(entry=entry):
                 self.assertTrue(has_feature_realm(entry))
-        for entry in ('app.php/about', 'about.php', 'app.php/graphing/colors-other',
+        for entry in ('app.php/about', 'about.php', 'app.php/configuration-other', 'app.php/usage-other', 'app.php/report-plugin-other', 'app.php/operations-other', 'app.php/references-other', 'app.php/graph-presentation-other', 'app.php/queue-inspection-other', 'app.php/collection-references-other', 'app.php/function-references-other', 'app.php/template-dependencies-other', 'app.php/graphing/colors-other',
                       'app.php/inventory/devices/{id}', 'app.php/links-extra',
-                      'app.php/utilities/rrd-checker', 'app.php/templates/exports', 'app.php/templates/packages-other', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
+                      'app.php/utilities/rrd-checker', 'app.php/templates/exports', 'app.php/templates/packages-other', 'app.php/utilities/rrd-cleaners', 'app.php/graphing/spike-removals', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
                       'automation_snmp_items.php', 'app.php/automation/snmp-options-other', 'app.php/graphing/data-source-profiles-other', 'app.php/administration/users-other'):
             with self.subTest(entry=entry):
                 self.assertFalse(has_feature_realm(entry))
@@ -258,6 +262,209 @@ class RouteSamples(unittest.TestCase):
                 route_fixtures(Missing(), [('app.php/management/' + route + '/{id}', '', '')],
                                {'devices': 7, 'sites': 9})
 
+    def test_template_details_bind_existing_parents_and_require_feature_probes(self):
+        routes = {'data-settings': 'data_template', 'data-input-fields': 'data_template',
+                  'data-graph-templates': 'data_template', 'data-query-mappings': 'data_template',
+                  'graph-settings': 'graph_templates', 'graph-data-sources': 'graph_templates',
+                  'graph-query-mappings': 'graph_templates', 'graph-aggregate-templates': 'graph_templates',
+                  'aggregate-settings': 'aggregate_graph_templates', 'aggregate-graph-settings': 'aggregate_graph_templates'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/template-details/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_empty_detail_parent_catalogs_get_disabled_fixture_parents(self):
+        routes = {'template-details/aggregate-settings': ('aggregate_graph_templates', 'id'),
+                  'configuration/authentication-domains': ('user_domains', 'domain_id'),
+                  'configuration/notification-receivers': ('snmpagent_managers', 'id'),
+                  'configuration/discovery-settings': ('automation_networks', 'id'),
+                  'usage/tree-items': ('graph_tree', 'id'),
+                  'references/domain-accounts': ('user_domains', 'domain_id')}
+        for route, (table, key) in routes.items():
+            class Rig:
+                created = False
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(' + key + ') FROM ' + table:
+                        return '58' if self.created else 'NULL'
+                    if 'INSERT INTO ' + table + ' ' in statement:
+                        self.created = True
+                        self.insert = statement
+                        return '58'
+                    raise AssertionError(statement)
+            rig = Rig()
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/' + route + '/{id}'
+            route_fixtures(rig, [(entry, '', '')], ids)
+            self.assertTrue(rig.created, route)
+            self.assertEqual(entry.replace('{id}', '58'), sample(entry, '', ids))
+            if table == 'snmpagent_managers':
+                self.assertIn("'on'", rig.insert)
+            elif table in ('user_domains', 'automation_networks', 'graph_tree'):
+                self.assertIn("'entry-sweep',''", rig.insert)
+
+    def test_detail_parent_that_cannot_be_created_fails_before_http_probes(self):
+        class Rig:
+            def sql(self, statement): return 'NULL'
+        with self.assertRaisesRegex(RuntimeError, 'Missing concrete template parent'):
+            route_fixtures(Rig(), [('app.php/template-details/aggregate-settings/{id}', '', '')], {'devices': 1, 'sites': 1})
+
+    def test_configuration_views_use_real_primary_keys_and_feature_probes(self):
+        routes = {'device-templates': 'host_template', 'data-queries': 'snmp_query',
+                  'graph-rules': 'automation_graph_rules', 'tree-rules': 'automation_tree_rules',
+                  'discovery-settings': 'automation_networks', 'discovery-schedules': 'automation_networks',
+                  'collectors': 'poller', 'graph-trees': 'graph_tree',
+                  'authentication-domains': 'user_domains', 'notification-receivers': 'snmpagent_managers'}
+        for route, table in routes.items():
+            key = 'domain_id' if table == 'user_domains' else 'id'
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(' + key + ') FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/configuration/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_usage_views_bind_real_owners_and_require_feature_probes(self):
+        routes = {'device-template-devices': 'host_template', 'data-template-instances': 'data_template', 'graph-template-instances': 'graph_templates', 'aggregate-template-instances': 'aggregate_graph_templates', 'query-devices': 'snmp_query', 'snmp-option-networks': 'automation_snmp', 'tree-rule-destination': 'automation_tree_rules', 'tree-items': 'graph_tree', 'collector-devices': 'poller', 'network-discoveries': 'automation_networks'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/usage/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_report_plugin_fixtures_use_owned_reports_and_registered_plugin_ids(self):
+        class Rig:
+            def sql(self, statement):
+                if statement.startswith('INSERT INTO reports '): return '53'
+                if statement.startswith('INSERT INTO plugin_config '): return '54'
+                raise AssertionError(statement)
+        routes = ['report-settings', 'report-schedules', 'report-items', 'my-report-settings', 'my-report-schedules', 'my-report-items', 'plugin-details', 'plugin-hooks', 'plugin-realms', 'plugin-database-changes']
+        rows = [('app.php/report-plugin/' + route + '/{id}', '', '') for route in routes]
+        ids = {'devices': 1, 'sites': 1}
+        route_fixtures(Rig(), rows, ids)
+        for entry, _, _ in rows:
+            expected = 54 if '/plugin-' in entry else 53
+            self.assertEqual(entry.replace('{id}', str(expected)), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+            self.assertFalse(authentication_only(entry, 'symfony:report_plugin', 'AuthenticatedAccess signed-in account + realm 22'))
+
+    def test_operational_views_bind_real_owners_and_require_feature_probes(self):
+        routes = {'network-notifications': 'automation_networks', 'network-last-run': 'automation_networks', 'network-scan-queue': 'automation_networks', 'network-processes': 'automation_networks', 'collector-timings': 'poller', 'collector-networks': 'poller', 'collector-discovery-processes': 'poller', 'collector-command-summary': 'poller', 'collector-polling-statistics': 'poller', 'collector-synchronization': 'poller'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/operations/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_reference_views_bind_real_owner_keys_and_require_feature_probes(self):
+        routes = {'domain-directory-settings': ('user_domains', 'domain_id'), 'domain-accounts': ('user_domains', 'domain_id'), 'user-login-history': ('user_auth', 'id'), 'user-owned-reports': ('user_auth', 'id'), 'data-template-output-fields': ('data_template', 'id'), 'graph-template-colors': ('graph_templates', 'id'), 'graph-template-source-definitions': ('graph_templates', 'id'), 'graph-template-input-bindings': ('graph_templates', 'id'), 'graph-template-print-formats': ('graph_templates', 'id'), 'aggregate-template-color-items': ('aggregate_graph_templates', 'id')}
+        for route, (table, key) in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(' + key + ') FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/references/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_template_dependencies_bind_real_owners_and_require_feature_probes(self):
+        routes = {'device-template-automation-selectors': 'host_template', 'data-template-profile-settings': 'data_template', 'data-template-consolidation-functions': 'data_template', 'data-template-retention': 'data_template', 'data-template-output-mappings': 'data_template', 'graph-template-query-suggestions': 'graph_templates', 'graph-template-data-suggestions': 'graph_templates', 'data-template-query-suggestions': 'data_template', 'device-template-print-formats': 'host_template', 'device-template-source-definitions': 'host_template'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/template-dependencies/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_function_references_bind_real_owners_and_require_feature_probes(self):
+        routes = {'graph-template-cdefs': 'graph_templates', 'graph-template-vdefs': 'graph_templates', 'device-template-cdefs': 'host_template', 'device-template-vdefs': 'host_template', 'data-template-cdefs': 'data_template', 'data-template-vdefs': 'data_template', 'query-cdefs': 'snmp_query', 'query-vdefs': 'snmp_query', 'aggregate-base-cdefs': 'aggregate_graph_templates', 'aggregate-override-cdefs': 'aggregate_graph_templates'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/function-references/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_collection_references_bind_real_owners_and_require_feature_probes(self):
+        routes = {'collector-sites': 'poller', 'collector-device-templates': 'poller', 'collector-query-assignments': 'poller', 'collector-data-templates': 'poller', 'collector-graph-templates': 'poller', 'collector-reindex-summary': 'poller', 'query-reindex-summary': 'snmp_query', 'tree-automation-rules': 'graph_tree', 'graph-template-automation-rules': 'graph_templates', 'query-automation-rules': 'snmp_query'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/collection-references/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_graph_presentation_bind_real_owners_and_require_feature_probes(self):
+        routes = {'graph-scaling': 'graph_templates', 'graph-grid': 'graph_templates', 'graph-axes': 'graph_templates', 'graph-legend': 'graph_templates', 'graph-units': 'graph_templates', 'aggregate-scaling': 'aggregate_graph_templates', 'aggregate-grid': 'aggregate_graph_templates', 'aggregate-axes': 'aggregate_graph_templates', 'aggregate-legend': 'aggregate_graph_templates', 'aggregate-units': 'aggregate_graph_templates'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/graph-presentation/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_queue_inspection_bind_real_owners_and_require_feature_probes(self):
+        routes = {'collector-polling-cache': 'poller', 'collector-polling-schedules': 'poller', 'collector-pending-samples': 'poller', 'collector-rejected-samples': 'poller', 'collector-boost-backlog': 'poller', 'data-template-polling-cache': 'data_template', 'data-template-polling-schedules': 'data_template', 'data-template-pending-samples': 'data_template', 'data-template-rejected-samples': 'data_template', 'data-template-boost-backlog': 'data_template'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/queue-inspection/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
+    def test_graph_presentation_bind_real_owners_and_require_feature_probes(self):
+        routes = {'graph-scaling': 'graph_templates', 'graph-grid': 'graph_templates', 'graph-axes': 'graph_templates', 'graph-legend': 'graph_templates', 'graph-units': 'graph_templates', 'aggregate-scaling': 'aggregate_graph_templates', 'aggregate-grid': 'aggregate_graph_templates', 'aggregate-axes': 'aggregate_graph_templates', 'aggregate-legend': 'aggregate_graph_templates', 'aggregate-units': 'aggregate_graph_templates'}
+        for route, table in routes.items():
+            class Rig:
+                def sql(self, statement):
+                    if statement == 'SELECT MIN(id) FROM ' + table: return '53'
+                    raise AssertionError(statement)
+            ids = {'devices': 1, 'sites': 1}
+            entry = 'app.php/graph-presentation/' + route + '/{id}'
+            route_fixtures(Rig(), [(entry, '', '')], ids)
+            self.assertEqual(entry.replace('{id}', '53'), sample(entry, '', ids))
+            self.assertTrue(has_feature_realm(entry))
+
     def test_parent_child_and_enum_parameters(self):
         fixtures = {'graphing/color-templates': {'id': 12, 'itemId': 31},
                     'graph-definitions/vdefs': {'vdefId': 4, 'itemId': 5},
@@ -285,6 +492,56 @@ class RouteSamples(unittest.TestCase):
         route_fixtures(rig, [('app.php/data-inputs/{id}/fields/{field}', 'symfony:data_input_field', '')], fixtures)
         self.assertIn("VALUES (12,'Value','value','in',1)", rig.statement)
         self.assertEqual('app.php/data-inputs/12/fields/31', sample('app.php/data-inputs/{id}/fields/{field}', 'methods=GET', fixtures))
+
+    def test_device_template_editor_routes_bind_a_template_and_its_linked_item(self):
+        class Rig:
+            statements = []
+
+            def sql(self, statement):
+                self.statements.append(statement)
+                if 'INSERT INTO host_template ' in statement:
+                    return '41'
+                if 'INSERT INTO graph_templates ' in statement:
+                    return '53'
+                if 'INSERT INTO host_template_graph ' in statement:
+                    return ''
+                raise AssertionError(statement)
+        rig = Rig()
+        fixtures = {'devices': 7, 'sites': 9}
+        rows = [row for row in entries() if row[0].startswith('app.php/templates/devices/')]
+        self.assertTrue(any('{item}' in entry for entry, _, _ in rows))
+        route_fixtures(rig, rows, fixtures)
+        self.assertIn('VALUES (41,53)', rig.statements[-1])
+        for entry, _, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertNotIn('{', sample(entry, detail, fixtures))
+        self.assertEqual('app.php/templates/devices/41/graph-templates/53/remove',
+                         sample('app.php/templates/devices/{id}/{kind}/{item}/remove',
+                                'methods=GET requirements=id=[1-9][0-9]{0,7},kind=graph-templates|data-queries,item=[1-9][0-9]{0,7};', fixtures))
+
+    def test_graph_rule_criterion_routes_bind_an_item_of_the_sampled_rule(self):
+        class Rig:
+            statements = []
+
+            def sql(self, statement):
+                self.statements.append(statement)
+                if 'INSERT INTO automation_graph_rules ' in statement:
+                    return '61'
+                if 'INSERT INTO automation_match_rule_items ' in statement:
+                    return '73'
+                raise AssertionError(statement)
+        rig = Rig()
+        fixtures = {'devices': 7, 'sites': 9}
+        rows = [row for row in entries() if row[0].startswith('app.php/automation/graph-rules/')]
+        self.assertTrue(any('{item}' in entry for entry, _, _ in rows))
+        route_fixtures(rig, rows, fixtures)
+        self.assertIn('VALUES (61,1,1,', rig.statements[-1])
+        for entry, _, detail in rows:
+            with self.subTest(entry=entry):
+                self.assertNotIn('{', sample(entry, detail, fixtures))
+        self.assertEqual('app.php/automation/graph-rules/61/criteria/device/73/delete',
+                         sample('app.php/automation/graph-rules/{id}/criteria/{kind}/{item}/delete',
+                                'methods=GET requirements=id=[1-9][0-9]{0,9},kind=device,item=[1-9][0-9]{0,9};', fixtures))
 
     def test_every_data_source_profile_route_binds_a_real_profile_and_archive(self):
         class Rig:

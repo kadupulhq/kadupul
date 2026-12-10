@@ -43,7 +43,7 @@ final readonly class RequestProfileLog
 
         $line = json_encode(
             ['id' => $id, 'path' => $path, 'ms' => round($ms, 3), 'queries' => $queries, 'peak_bytes' => $peakBytes],
-            JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE,
+            JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PRESERVE_ZERO_FRACTION,
         );
         if ($line === false) {
             return;

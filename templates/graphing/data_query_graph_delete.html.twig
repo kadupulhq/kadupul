@@ -1,0 +1,14 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_item_delete.html.twig' %}
+{% set domain = 'data_query' %}
+{% set heading = t('Delete Associated Graph', {}, 'data_query') %}
+{% set intro = t("Click 'Continue' to delete the following Data Query Graph Association.", {}, 'data_query') %}
+{% set cancel_url = path('data_query_graphs', {id: query.id}) %}
+{% set blocked = used %}
+{% set blocked_message = t('Mapped Graph Templates with Graphs are read only', {}, 'data_query') %}
+{% block details %}
+    <p>{{ 'Data Query: %name%'|trans({'%name%': query.name}, 'data_query') }}<br>{{ 'Graph Name: %name%'|trans({'%name%': graph.name}, 'data_query') }}</p>
+{% endblock %}

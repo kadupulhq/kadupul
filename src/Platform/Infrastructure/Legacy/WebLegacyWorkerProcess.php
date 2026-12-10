@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Doctrine\DBAL\Connection;
+use Kadupul\Platform\Contract\LegacyWorkerNotStarted;
 use Kadupul\Platform\Contract\LegacyWorkerRunner;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -29,6 +30,7 @@ final readonly class WebLegacyWorkerProcess implements LegacyWorkerRunner
         private string $projectDir,
     ) {}
 
+    /** @throws LegacyWorkerNotStarted when the configured interpreter is missing; nothing has run */
     #[\Override]
     public function run(string $script, string $marker, array $command, ?float $timeout, ?\Closure $progress = null): array
     {
@@ -36,7 +38,7 @@ final readonly class WebLegacyWorkerProcess implements LegacyWorkerRunner
         $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $binary = realpath($binary);
         if ($binary === false || !is_file($binary) || !is_executable($binary)) {
-            throw new \RuntimeException('The configured PHP interpreter is unavailable.');
+            throw new LegacyWorkerNotStarted('The configured PHP interpreter is unavailable.');
         }
 
         return (new LegacyWorkerProcess($this->projectDir, $binary))->run($script, $marker, $command, $timeout, $progress);
