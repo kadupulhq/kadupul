@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Urdu Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 16:12-0800\n"
+"POT-Creation-Date: 2026-12-09 20:16-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Urdu\n"
@@ -129,15 +129,15 @@ msgstr "ایگریگیٹ کے ساتھ منسلک کریں"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -145,8 +145,8 @@ msgid "Clear"
 msgstr "صاف کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "درج ذیل ایگریگیٹ گراف(س) کو ٹری برانچ کے نیچے رکھنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "جاری رکھیں"
 
@@ -205,18 +205,18 @@ msgstr "ایگریگیٹس سے نیا ایگریگیٹ بنائیں"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "طے شدہ"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف کریں"
 
@@ -242,8 +242,8 @@ msgstr "ایگریگیٹ سے الگ کریں"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "جائیں"
@@ -269,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "آئٹم کی تفصیلات چھپائیں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -309,8 +309,8 @@ msgstr "نیا ایگریگیٹ"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "نہیں"
 
@@ -386,8 +386,8 @@ msgstr "واپس"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -395,8 +395,8 @@ msgid "Search"
 msgstr "تلاش کریں"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -465,9 +465,8 @@ msgstr "گراف ڈیبگ موڈ آن کریں"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "ہاں"
 
@@ -518,7 +517,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "درج ذیل ایگریگیٹ گراف ٹیمپلیٹ(س) کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "حذف کے قابل"
 
@@ -526,9 +525,8 @@ msgstr "حذف کے قابل"
 msgid "Delete Color Template(s)"
 msgstr "رنگ ٹیمپلیٹ(س) حذف کریں"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "گراف ٹیمپلیٹ"
 
@@ -1289,8 +1287,8 @@ msgid "Aggregates"
 msgstr "ایگریگیٹس"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "سب"
 
@@ -1692,8 +1690,7 @@ msgstr "زیر استعمال ڈیٹا ٹیمپلیٹس کو حذف نہیں ک�
 msgid "Delete Data Template(s)"
 msgstr "ڈیٹا ٹیمپلیٹ(س) حذف کریں"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "ڈپلیکیٹ کریں"
 
@@ -1766,7 +1763,7 @@ msgstr "یہ قدر ڈیوائس سے اخذ کردہ اور صرف پڑھنے �
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "یہ قدر یا تو ڈیوائس سے اخذ کردہ ہونے کی وجہ سے غیر فعال ہے یا اس کے خصوصی Data Query آبجیکٹ ہونے کی وجہ سے جو اہم Data Query وابستگیوں کا ریکارڈ رکھتا ہے۔"
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "عنوان کا فارمیٹ:"
 
@@ -2613,90 +2610,6 @@ msgstr "دستاویز کا صفحہ '%s' مقامی طور پر قابل رسا
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "انتباہ: Kadupul صفحہ:%s صارف:%s کے لیے ایک مہلک خرابی %d پیدا ہوئی!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "کلاس"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "منتخب کردہ ڈیوائس ٹیمپلیٹ(س) سے منسلک ڈیوائسز کو ہم آہنگ کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔ نوٹ کریں کہ ڈیوائس ٹیمپلیٹ سے میپ کردہ ڈیوائسز کی تعداد کے لحاظ سے اس کارروائی میں کچھ وقت لگ سکتا ہے۔"
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "درج ذیل ڈیوائس ٹیمپلیٹ(س) کو حذف کرنے کے لیے 'جاری رکھیں' پر کلک کریں۔"
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "درج ذیل ڈیوائس ٹیمپلیٹ(س) کی نقل بنانے کے لیے 'جاری رکھیں' پر کلک کریں۔ اختیاری طور پر نئے ڈیوائس ٹیمپلیٹ(س) کا عنوان تبدیل کریں۔"
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "ڈیوائس ٹیمپلیٹ(س) حذف کریں"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "ڈیوائس کی قسم"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "ڈیوائس ٹیمپلیٹ کا نام"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "ڈیوائس ٹیمپلیٹس"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "زیر استعمال ڈیوائس ٹیمپلیٹس کو حذف نہیں کیا جا سکتا۔ زیر استعمال کی تعریف کسی ڈیوائس کے ذریعے حوالہ دیے جانے سے کی جاتی ہے۔"
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "استعمال کرنے والی ڈیوائسز"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "ڈیوائس ٹیمپلیٹ(س) کی نقل بنائیں"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "ڈیوائسز رکھتا ہے"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "کوئی ڈیوائس ٹیمپلیٹس نہیں ملے"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "ڈیوائسز مطابقت پذیر کریں"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "ڈیوائسز کو ڈیوائس ٹیمپلیٹ(س) سے مطابقت پذیر کریں"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "اس Device Template کی کلاس۔ کلاس کا نام اس کے کام کی نمائندگی کرنے والا ہونا چاہیے۔"
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "اس Device Template کے لیے اندرونی ڈیٹابیس ID۔ آٹومیشن یا ڈیبگنگ انجام دیتے وقت مفید ہے۔"
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "اس Device Template کا نام۔"
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "اس Device Template کو استعمال کرنے والی ڈیوائسز کی تعداد۔"
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "غیر تفویض شدہ"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "مہلک خرابی: Kadupul کے اس حصے تک رسائی کے لیے آپ کا لاگ ان ہونا ضروری ہے۔"
@@ -3434,6 +3347,10 @@ msgstr "برآمد کے دوران ڈیوائس ٹیمپلیٹ نہیں ملا۔
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "ڈیوائس ٹیمپلیٹ اپ ڈیٹ ہو گیا۔ اس ڈیوائس ٹیمپلیٹ کو استعمال کرنے والی ڈیوائسز پر تمام تبدیلیاں بھیجنے کے لیے Sync Devices یاد رکھیں۔"
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "ڈیوائس ٹیمپلیٹس"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -4696,6 +4613,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "پاس ورڈ فیلڈ کا سائز بڑھانے سے قاصر، براہ کرم db صارف کی اجازت چیک کریں"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "غیر تفویض شدہ"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "غیر متوقع خرابی پیش آ گئی"
 
@@ -5362,6 +5283,10 @@ msgstr "اس ڈیٹا کوئری کے لیے ان پٹ کا طریقہ منتخ�
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "وہ طریقہ منتخب کریں جسے آپ اس ڈیٹا ان پٹ طریقے کے لیے ڈیٹا اکٹھا کرنے میں استعمال کرنا چاہتے ہیں۔"
+
+#: include/global_form.php
+msgid "Class"
+msgstr "کلاس"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9410,6 +9335,10 @@ msgstr "ڈیوائس میچ اصول"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "ڈیوائس کی حالت"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "ڈیوائس ٹیمپلیٹ کا نام"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"

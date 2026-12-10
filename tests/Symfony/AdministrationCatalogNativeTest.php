@@ -24,7 +24,12 @@ use Kadupul\Navigation\Application\Query\AdministrationListDenied;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Navigation\Infrastructure\Persistence\DbalAdministrationListAccess;
+use Kadupul\Navigation\Infrastructure\Persistence\DbalListPageSize;
+use Kadupul\Navigation\Infrastructure\Persistence\DbalListPreferences;
+use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Persistence\DbalJsonFilterPreferences;
 use Kadupul\Platform\Infrastructure\Persistence\DbalPlatformAdministrationCatalog;
 use PHPUnit\Framework\TestCase;
 
@@ -72,7 +77,7 @@ final class AdministrationCatalogNativeTest extends TestCase
         $this->database->executeStatement("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY'");
         $source = file_get_contents(dirname(__DIR__, 2) . '/cacti.sql');
         self::assertNotFalse($source);
-        foreach (['host_template', 'host', 'graph_templates', 'graph_templates_graph', 'graph_local', 'data_template', 'data_template_data', 'data_source_profiles', 'data_input', 'aggregate_graph_templates', 'aggregate_graphs', 'snmp_query', 'snmp_query_graph', 'automation_snmp', 'automation_snmp_items', 'automation_networks', 'automation_processes', 'automation_ips', 'automation_graph_rules', 'automation_tree_rules', 'graph_tree', 'graph_tree_items', 'poller', 'snmpagent_managers', 'snmpagent_managers_notifications', 'snmpagent_notifications_log', 'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'automation_devices', 'data_source_purge_temp', 'user_log', 'user_domains', 'user_domains_ldap', 'snmpagent_cache'] as $table) {
+        foreach (['host_template', 'host', 'graph_templates', 'graph_templates_graph', 'graph_local', 'data_template', 'data_template_data', 'data_source_profiles', 'data_input', 'aggregate_graph_templates', 'aggregate_graphs', 'snmp_query', 'snmp_query_graph', 'host_template_graph', 'host_template_snmp_query', 'automation_snmp', 'automation_snmp_items', 'automation_networks', 'automation_processes', 'automation_ips', 'automation_graph_rules', 'automation_tree_rules', 'graph_tree', 'graph_tree_items', 'poller', 'snmpagent_managers', 'snmpagent_managers_notifications', 'snmpagent_notifications_log', 'settings', 'user_auth', 'user_auth_realm', 'user_auth_group', 'user_auth_group_members', 'user_auth_group_realm', 'settings_user', 'automation_devices', 'data_source_purge_temp', 'user_log', 'user_domains', 'user_domains_ldap', 'snmpagent_cache'] as $table) {
             self::assertSame(1, preg_match('/CREATE TABLE `?' . preg_quote($table, '/') . '`?\s*\(.*?\)\s*ENGINE=[^;]+;/is', $source, $match), $table);
             $this->database->executeStatement($match[0]);
         }
@@ -220,6 +225,116 @@ final class AdministrationCatalogNativeTest extends TestCase
         $this->assertDenied($access, ListScreen::NotificationReceivers);
     }
 
+    public function testWriteAdmissionRechecksTheAccountAndRealmsUnderLocks(): void
+    {
+        $this->insert('user_auth', ['id' => 42, 'username' => 'operator', 'enabled' => 'on', 'locked' => '', 'must_change_password' => '']);
+        $this->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => 8]);
+        $this->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => ListScreen::DeviceTemplates->realm()]);
+        $actor = new Actor(42, 'operator');
+        $console = $this->createStub(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturnCallback(function () use (&$actor): ?Actor {
+            return $actor;
+        });
+        $access = new DbalAdministrationListAccess($console, $this->database);
+        try {
+            $access->assertCurrent(ListScreen::DeviceTemplates, 42);
+            self::fail('A write outside a transaction was admitted.');
+        } catch (\LogicException) {
+        }
+        $this->database->beginTransaction();
+        $access->assertCurrent(ListScreen::DeviceTemplates, 42);
+        self::assertContains('SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = ? LOCK IN SHARE MODE', $this->statements);
+        foreach ([[new Actor(43, 'other'), 42, false], [null, 42, true], [$actor, 43, false]] as [$current, $asked, $unauthenticated]) {
+            $actor = $current;
+            try {
+                $access->assertCurrent(ListScreen::DeviceTemplates, $asked);
+                self::fail('A different or missing actor was admitted.');
+            } catch (AdministrationListDenied $error) {
+                self::assertSame($unauthenticated, $error->unauthenticated);
+            }
+        }
+        $actor = new Actor(42, 'operator');
+        $this->database->delete('user_auth_realm', ['user_id' => 42, 'realm_id' => ListScreen::DeviceTemplates->realm()]);
+        try {
+            $access->assertCurrent(ListScreen::DeviceTemplates, 42);
+            self::fail('A revoked realm was admitted.');
+        } catch (AdministrationListDenied $error) {
+            self::assertFalse($error->unauthenticated);
+        }
+        $this->database->rollBack();
+    }
+
+    public function testRememberedDeviceTemplateFiltersRoundTripPerUserAndStaleValuesAreIgnored(): void
+    {
+        $this->insert('user_auth', ['id' => 42, 'username' => 'operator', 'enabled' => 'on', 'locked' => '', 'must_change_password' => '']);
+        $this->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => 8]);
+        $this->insert('user_auth_realm', ['user_id' => 42, 'realm_id' => ListScreen::DeviceTemplates->realm()]);
+        $actor = new Actor(42, 'operator');
+        $console = $this->createStub(ConsoleAccess::class);
+        $console->method('consoleActor')->willReturnCallback(function () use (&$actor): ?Actor {
+            return $actor;
+        });
+        $configuration = $this->createStub(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['collector_id' => 1]);
+        $preferences = new DbalListPreferences($console, new DbalAdministrationListAccess($console, $this->database), new DbalJsonFilterPreferences($this->database, $configuration), $configuration);
+        $screen = ListScreen::DeviceTemplates;
+        self::assertNull($preferences->load($screen));
+        $filters = ['filter' => 'Edge', 'rows' => '50', 'page' => '2', 'sort_column' => 'hosts', 'sort_direction' => 'DESC', 'class' => 'router', 'graph_template' => '3', 'has_hosts' => 'true'];
+        $preferences->save($screen, $filters);
+        self::assertSame($filters, $preferences->load($screen));
+        // Another list and another user keep their own row.
+        self::assertSame(1, (int) $this->database->fetchOne('SELECT COUNT(*) FROM settings_user WHERE user_id = 42 AND name = ?', ['list_filters_device_templates']));
+        $actor = new Actor(7, 'someone');
+        self::assertNull($preferences->load($screen));
+        $actor = new Actor(42, 'operator');
+        // An empty set forgets the filters.
+        $preferences->save($screen, []);
+        self::assertSame([], $preferences->load($screen));
+        // A stored value the list would now refuse, or a key it never had, is ignored instead of breaking the page.
+        foreach ([['rows' => '0'], ['class' => 'Router'], ['graph_template' => '03'], ['has_hosts' => 'yes'], ['unknown' => 'x'], ['page' => 3]] as $stored) {
+            $this->database->executeStatement('REPLACE INTO settings_user (user_id, name, value) VALUES (42, ?, ?)', ['list_filters_device_templates', json_encode($stored)]);
+            self::assertNull($preferences->load($screen), json_encode($stored));
+        }
+        // A write the list would refuse, or from a user whose access was revoked, stores nothing.
+        $this->database->executeStatement('DELETE FROM settings_user');
+        try {
+            $preferences->save($screen, ['class' => 'Router']);
+            self::fail('A key or value outside the list was stored.');
+        } catch (\InvalidArgumentException) {
+        }
+        try {
+            $preferences->save($screen, ['nope' => 'x']);
+            self::fail('A key outside the list was stored.');
+        } catch (\InvalidArgumentException) {
+        }
+        $this->database->delete('user_auth_realm', ['user_id' => 42, 'realm_id' => ListScreen::DeviceTemplates->realm()]);
+        try {
+            $preferences->save($screen, $filters);
+            self::fail('A revoked user wrote a preference.');
+        } catch (AdministrationListDenied) {
+        }
+        $actor = null;
+        try {
+            $preferences->load($screen);
+            self::fail('An anonymous read was admitted.');
+        } catch (AdministrationListDenied $error) {
+            self::assertTrue($error->unauthenticated);
+        }
+        try {
+            $preferences->save($screen, $filters);
+            self::fail('An anonymous write was admitted.');
+        } catch (AdministrationListDenied $error) {
+            self::assertTrue($error->unauthenticated);
+        }
+        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM settings_user'));
+        // A remote collector never writes the primary's settings.
+        $remote = $this->createStub(LegacyConfiguration::class);
+        $remote->method('values')->willReturn(['collector_id' => 2]);
+        $actor = new Actor(42, 'operator');
+        (new DbalListPreferences($console, new DbalAdministrationListAccess($console, $this->database), new DbalJsonFilterPreferences($this->database, $remote), $remote))->save($screen, $filters);
+        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM settings_user'));
+    }
+
     private function assertDenied(DbalAdministrationListAccess $access, ListScreen $screen): void
     {
         try {
@@ -243,6 +358,67 @@ final class AdministrationCatalogNativeTest extends TestCase
     private function read(ListScreen $screen): array
     {
         return $this->catalog($screen)->read($screen, ListFilters::fromQuery($screen, []));
+    }
+
+    public function testDeviceTemplateFiltersUseTheOldPagesRules(): void
+    {
+        $screen = ListScreen::DeviceTemplates;
+        $catalog = $this->catalog($screen);
+        self::assertInstanceOf(AdministrationFilterChoices::class, $catalog);
+        // Router with a device and a direct graph template, switch with a data query that reaches another one, an unused firewall, and a template without class.
+        foreach ([[1, 'Router edge', 'router'], [2, 'Switch core', 'switch'], [3, 'Firewall', 'firewall'], [4, 'Classless', '']] as [$id, $name, $class]) {
+            $this->insert('host_template', ['id' => $id, 'name' => $name, 'class' => $class]);
+        }
+        $this->insert('host', ['id' => 1, 'host_template_id' => 1]);
+        $this->insert('host', ['id' => 2, 'host_template_id' => 1]);
+        $this->insert('host', ['id' => 3, 'host_template_id' => 2]);
+        $this->insert('graph_templates', ['id' => 10, 'name' => 'Traffic']);
+        $this->insert('graph_templates', ['id' => 11, 'name' => 'CPU']);
+        $this->insert('graph_templates', ['id' => 12, 'name' => 'Unlinked']);
+        $this->insert('host_template_graph', ['host_template_id' => 1, 'graph_template_id' => 10]);
+        $this->insert('snmp_query', ['id' => 20, 'name' => 'Interfaces', 'data_input_id' => 0]);
+        $this->insert('snmp_query_graph', ['id' => 20, 'snmp_query_id' => 20, 'graph_template_id' => 11]);
+        $this->insert('host_template_snmp_query', ['host_template_id' => 2, 'snmp_query_id' => 20]);
+        $names = fn(array $query): array => array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'name');
+
+        self::assertSame(['Router edge', 'Switch core', 'Firewall', 'Classless'], $names([]));
+        self::assertSame(['Router edge'], $names(['class' => 'router']));
+        self::assertSame([], $names(['class' => 'unassigned']));
+        self::assertSame(['Router edge'], $names(['graph_template' => '10']));
+        self::assertSame(['Switch core'], $names(['graph_template' => '11']));
+        self::assertSame([], $names(['graph_template' => '12']));
+        self::assertSame(['Router edge', 'Switch core'], $names(['has_hosts' => 'true']));
+        self::assertSame(['Router edge'], $names(['has_hosts' => 'true', 'class' => 'router', 'graph_template' => '10']));
+        self::assertSame([], $names(['has_hosts' => 'true', 'class' => 'switch', 'graph_template' => '10']));
+        // The name search still applies, and a quoted value cannot widen any filter.
+        self::assertSame(['Switch core'], $names(['filter' => 'core', 'has_hosts' => 'true']));
+        self::assertSame([], $names(['filter' => "' OR 1=1 --", 'class' => 'router']));
+        // The usage switch keeps the hosts column and paging working together.
+        $page = $catalog->read($screen, ListFilters::fromQuery($screen, ['rows' => '1', 'page' => '2', 'sort_column' => 'id', 'has_hosts' => 'true']));
+        self::assertSame(['Switch core'], array_column($page, 'name'));
+        self::assertSame(['1'], array_map('strval', array_column($page, 'hosts')));
+
+        // Choices: every graph template a device template reaches, narrowed to the class, by name.
+        $all = $catalog->choices($screen, ListFilters::fromQuery($screen, []));
+        self::assertSame(['graph_template' => ['11' => 'CPU', '10' => 'Traffic']], $all);
+        self::assertSame(['graph_template' => ['10' => 'Traffic']], $catalog->choices($screen, ListFilters::fromQuery($screen, ['class' => 'router'])));
+        self::assertSame(['graph_template' => []], $catalog->choices($screen, ListFilters::fromQuery($screen, ['class' => 'firewall'])));
+        // The other screens need no read for choices.
+        $before = count($this->statements);
+        self::assertSame([], $catalog->choices(ListScreen::GraphTemplates, ListFilters::fromQuery(ListScreen::GraphTemplates, [])));
+        self::assertCount($before, $this->statements);
+    }
+
+    public function testPageSizeReadsTheRowsAndUsageSettingsLikeTheOldLists(): void
+    {
+        $size = new DbalListPageSize($this->database);
+        self::assertSame([25, false], [$size->defaultRows(), $size->defaultHasItems()]);
+        $this->insert('settings', ['name' => 'num_rows_table', 'value' => '40']);
+        $this->insert('settings', ['name' => 'default_has', 'value' => 'on']);
+        self::assertSame([40, true], [$size->defaultRows(), $size->defaultHasItems()]);
+        $this->database->update('settings', ['value' => ''], ['name' => 'default_has']);
+        $this->database->update('settings', ['value' => '5001'], ['name' => 'num_rows_table']);
+        self::assertSame([25, false], [$size->defaultRows(), $size->defaultHasItems()]);
     }
 
     /** Fill required columns from actual metadata, never from an invented schema. */
