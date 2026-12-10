@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Accès refusé."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAL : la méthode de suppression des pics « %method% » n'est pas valide"
+"Graph access denied": "Accès au graphique refusé"
+"Spike removal did not run. Check the PHP binary path setting.": "La suppression des pics n'a pas été exécutée. Vérifiez le paramètre du chemin du binaire PHP."
+"Spike removal outcome is unknown. Check the graph before retrying.": "Le résultat de la suppression des pics est inconnu. Vérifiez le graphique avant de réessayer."

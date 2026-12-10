@@ -69,11 +69,17 @@ function db_execute_prepared(...$args) { handler_reached(); }
 function db_fetch_cell(...$args) { handler_reached(); }
 function db_fetch_cell_prepared(...$args) {
     if ($GLOBALS['argv'][2] === 'data_sources.php' && $GLOBALS['argv'][5] === 'data_edit') return 1;
+    // The tree item editor checks that its tree exists before the header.
+    if ($GLOBALS['argv'][2] === 'tree.php' && $GLOBALS['argv'][5] === 'edit') return 1;
     handler_reached();
 }
 function db_fetch_row(...$args) { handler_reached(); }
-// The real check reads the user's tree permissions from the database.
-function is_tree_allowed(...$args) { handler_reached(); }
+// The real check reads the user's tree permissions from the database. The item
+// editor page asks before its header; an item action's first read is its handler.
+function is_tree_allowed(...$args) {
+    if ($GLOBALS['argv'][2] === 'tree.php' && $GLOBALS['argv'][5] === 'edit') return true;
+    handler_reached();
+}
 function db_fetch_row_prepared($sql, ...$args) {
     // The graph item GET now authorizes persisted ownership before its header.
     // Preserve the read-editor assertion by admitting those two actual guards;
@@ -156,7 +162,7 @@ PHP;
 // Inventory actions use Symfony; DeviceActionCsrfTest exercises every rendered association
 // and maintenance action, CSRF rejection before mutation, and authorized writes.
 // External-link actions are covered by the Symfony Link presentation tests.
-// Data Input Methods, Palette and VDEF now use Symfony. Their presentation and authorization tests
+// Data Input Methods, Palette, VDEF and Data Queries now use Symfony. Their presentation and authorization tests
 // cover legacy URL rejection, GET editors, POST mutations and CSRF failures.
 // SNMP Option Sets use Symfony too; SnmpOptionRoutesTest checks that the
 // legacy actions answer 409 without writing.
@@ -169,13 +175,6 @@ function itemActionCases()
         array('automation_tree_rules.php', 'item_moveup', array()),
         array('automation_tree_rules.php', 'item_movedown', array()),
         array('automation_tree_rules.php', 'item_remove', array()),
-        array('data_queries.php', 'item_moveup_gsv', array()),
-        array('data_queries.php', 'item_movedown_gsv', array()),
-        array('data_queries.php', 'item_remove_gsv', array()),
-        array('data_queries.php', 'item_moveup_dssv', array()),
-        array('data_queries.php', 'item_movedown_dssv', array()),
-        array('data_queries.php', 'item_remove_dssv', array()),
-        array('data_queries.php', 'item_remove', array()),
         array('data_sources.php', 'rrd_add', array()),
         array('data_sources.php', 'rrd_remove', array()),
         array('data_templates.php', 'rrd_add', array()),
@@ -186,14 +185,6 @@ function itemActionCases()
         array('graph_templates_items.php', 'item_moveup', array()),
         array('graph_templates_items.php', 'item_movedown', array()),
         array('graph_templates_items.php', 'item_remove', array()),
-        array('host_templates.php', 'item_add_gt', array()),
-        array('host_templates.php', 'item_remove_gt', array()),
-        array('host_templates.php', 'item_add_dq', array()),
-        array('host_templates.php', 'item_remove_dq', array()),
-        array('tree.php', 'tree_up', array()),
-        array('tree.php', 'tree_down', array()),
-        array('tree.php', 'sortasc', array()),
-        array('tree.php', 'sortdesc', array()),
         array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
         array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
         array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
@@ -201,9 +192,6 @@ function itemActionCases()
         array('tree.php', 'rename_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'text' => 'Renamed')),
         array('tree.php', 'set_host_sort', array('nodeid' => 'tbranch:1', 'type' => 'hsgt')),
         array('tree.php', 'set_branch_sort', array('nodeid' => 'tbranch:1', 'type' => '1')),
-        array('tree.php', 'lock', array()),
-        array('tree.php', 'unlock', array()),
-        array('tree.php', 'ajax_dnd', array('tree_ids' => array('line1', 'line2'))),
         array('graphs_new.php', 'query_reload', array('host_id' => '1')),
         array('automation_graph_rules.php', 'remove', array()),
         array('automation_tree_rules.php', 'remove', array()),
@@ -228,6 +216,15 @@ test('item actions refuse a GET or an untokened POST before the handler runs', f
     }
 })->with(itemActionCases());
 
+// The tree list order, sorting and editing lock moved to Symfony; a valid legacy post is refused without writing.
+test('moved tree actions answer 409 from a tokened POST without running a handler', function ($action) {
+    expect(runItemActionRequest($this, 'tree.php', 'POST', 'valid', $action, array()))
+        ->toBe('This Tree form has expired. Open the tree again and use its current form.STATUS:409');
+    if ($action !== 'save') {
+        expect(runItemActionRequest($this, 'tree.php', 'POST', 'forged', $action, array()))->toBe('STATUS:403');
+    }
+})->with(array('tree_up', 'tree_down', 'sortasc', 'sortdesc', 'lock', 'unlock', 'ajax_dnd', 'save', 'actions'));
+
 test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER') {
     expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:200');
 })->with(itemActionCases());
@@ -236,12 +233,27 @@ test('item editors and lists still open by GET', function ($controller, $action)
     expect(runItemActionRequest($this, $controller, 'GET', 'missing', $action))->toBe('READSTATUS:200');
 })->with(array(
     array('automation_graph_rules.php', 'item_edit'), array('automation_tree_rules.php', 'item_edit'),
-    array('data_queries.php', 'item_edit'),
     array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
     array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
-    array('host_templates.php', 'edit'), array('tree.php', 'edit'),
+    array('tree.php', 'edit'),
     array('utilities.php', 'view_user_log'),
 ));
+
+// The device template editor is a Symfony page (DeviceTemplateEditorRoutesTest); the old page forwards
+// its URLs and never applies a posted form. The page's own token check still runs first.
+test('old device template forms expire without writing and their URLs forward to Symfony', function () {
+    foreach (array('item_add_gt', 'item_remove_gt', 'item_add_dq', 'item_remove_dq') as $action) {
+        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', $action))
+            ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409', $action);
+        expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'missing', $action))->toBe('STATUS:403', $action);
+    }
+    expect(runItemActionRequest($this, 'host_templates.php', 'POST', 'valid', 'save', array('save_component_template' => '1')))
+        ->toBe('This Device Template form has expired. Open the device template again and use its current form.STATUS:409');
+    foreach (array('edit', 'item_remove_gt_confirm', 'item_remove_dq_confirm') as $action) {
+        expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', $action))->toBe('STATUS:302', $action);
+    }
+    expect(runItemActionRequest($this, 'host_templates.php', 'GET', 'missing', 'edit', array('id' => '0')))->toBe('STATUS:302');
+});
 
 test('no page links an item action by GET', function () {
     $root = dirname(__DIR__, 4);
@@ -287,14 +299,9 @@ test('pages send the device, tree, rule, data source and utility actions by POST
     foreach (array('set_host_sort', 'set_branch_sort') as $action) {
         expect($source('tree.php'))->toMatch("/\\$\\.post\\('tree\\.php', \\{ 'action' : '$action'" . $token . '/');
     }
-    foreach (array('sortasc', 'sortdesc') as $action) {
-        expect($source('tree.php'))->toMatch("/loadPage\\('tree\\.php\\?action=$action', false, true\\)/")
-            ->toMatch("/'href'\\s+=> 'tree\\.php\\?action=$action',\\s+'post'\\s+=> true,/");
-    }
     expect($source('tree.php'))->toMatch("/strURL = 'tree\\.php\\?action=lock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
         ->toMatch("/strURL = 'tree\\.php\\?action=unlock&[^\\n]*\\n\\s+loadTreeEdit\\(strURL\\);/")
-        ->toMatch("/function loadTreeEdit\\(url\\) \\{[^}]*\\$\\.post\\(url, \\{ __csrf_magic: csrfMagicToken \\}\\)/")
-        ->toMatch("/loadPageUsingPost\\('tree\\.php\\?action=ajax_dnd', [^;]*__csrf_magic=' \\+ encodeURIComponent\\(csrfMagicToken\\)/");
+        ->toMatch("/function loadTreeEdit\\(url\\) \\{[^}]*\\$\\.post\\(url, \\{ __csrf_magic: csrfMagicToken \\}\\)/");
     expect($source('tree.php'))->not->toMatch('/\\$\\.get\\([^)]*action=(?:\\w+_node|set_\\w+_sort|sort(?:asc|desc)|lock|unlock|ajax_dnd)/')
         ->not->toMatch('/loadPageNoHeader\\([^)]*action=(?:sort|ajax_dnd)/');
 
@@ -328,10 +335,6 @@ test('no page triggers ajax_dnd or query_reload by GET', function () {
 
     expect($offenders)->toBe(array());
 
-    foreach (array('tree.php') as $file) {
-        expect(file_get_contents($root . '/' . $file))
-            ->toMatch("/loadPageUsingPost(?:Checked)?\\('[a-z_]+\\.php\\?action=ajax_dnd.*?', \\$\\.tableDnD\\.serialize\\(\\) \\+ '&__csrf_magic=' \\+ encodeURIComponent\\(csrfMagicToken\\)\\);/");
-    }
     expect(file_get_contents($root . '/graphs_new.php'))
         ->toMatch("/loadPageUsingPost\\('graphs_new\\.php\\?action=query_reload', \\{[^;]*__csrf_magic: csrfMagicToken/");
 });
