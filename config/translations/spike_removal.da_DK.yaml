@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Adgang nægtet."
+"FATAL: Spike Kill method '%method%' is Invalid": "FATAL: Spike Kill-metoden '%method%' er ugyldig"
+"Graph access denied": "Adgang til graf nægtet"
+"Spike removal did not run. Check the PHP binary path setting.": "Fjernelsen af spidser blev ikke kørt. Kontrollér indstillingen for stien til PHP-programmet."
+"Spike removal outcome is unknown. Check the graph before retrying.": "Resultatet af fjernelsen af spidser er ukendt. Kontrollér grafen, før du prøver igen."
