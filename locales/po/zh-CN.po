@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Chinese Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:24-0800\n"
+"POT-Creation-Date: 2026-12-09 20:07-0800\n"
 "PO-Revision-Date: 2024-06-23 04:09+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,15 +130,15 @@ msgstr "与聚合关联"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "取消"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -146,8 +146,8 @@ msgid "Clear"
 msgstr "清除"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -186,9 +186,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "点击 '继续',在树形分支下放置下面的聚合图形."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "继续"
 
@@ -206,18 +206,18 @@ msgstr "从聚合创建新聚合"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "默认"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "删除"
 
@@ -243,8 +243,8 @@ msgstr "解除与聚合的关联"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Go"
@@ -270,8 +270,8 @@ msgid "Hide Item Details"
 msgstr "隐藏项目详情"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,8 +310,8 @@ msgstr "新建聚合"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "否"
 
@@ -388,8 +388,8 @@ msgstr "返回"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -397,8 +397,8 @@ msgid "Search"
 msgstr "搜索"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -467,9 +467,8 @@ msgstr "打开图形调试模式"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "是"
 
@@ -520,7 +519,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "点击 '继续' 删除下面的聚合图形模板."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "可删除"
 
@@ -528,9 +527,8 @@ msgstr "可删除"
 msgid "Delete Color Template(s)"
 msgstr "删除颜色模板"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "图形模板"
 
@@ -1287,8 +1285,8 @@ msgid "Aggregates"
 msgstr "聚合"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "所有"
 
@@ -1679,8 +1677,7 @@ msgstr "正在被数据源引用的数据模板不能被删除."
 msgid "Delete Data Template(s)"
 msgstr "删除数据模板"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "复制"
 
@@ -1753,7 +1750,7 @@ msgstr "此值被禁用，因为它是从设备派生的并且是只读的。"
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "此值被禁用，因为它的值是从设备或特殊数据查询对象派生的，该对象跟踪关键数据数据查询关联。"
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "标题格式:"
 
@@ -2600,90 +2597,6 @@ msgstr "无法在本地访问文档页面 '%s'。"
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告：Kadupul 页面：%s（用户：%s）生成了致命错误 %d！"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "经典"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "点击 '继续' 以同步与选定设备模板关联的设备. 请注意,此操作可能需要一些时间,具体取决于映射到设备模板的设备数量."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "点击 '继续' 删除以下设备模板."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "点击 '继续' 复制下面的设备模板. (可选)更改新设备模板的标题."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "删除设备模板"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "设备规则"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "设备模板名称"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "设备模板"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "正在使用的设备模板不能被删除. 在使用中被定义为由设备引用."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "设备使用"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "重复的设备模板"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "有设备"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "未找到设备模板"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "同步设备"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "将设备同步到设备模板"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "此设备模板的类。 类名应代表其功能。"
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "设备模板的内部数据库ID. 执行自动化或调试时很有用."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "设备模板的名称."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "使用该设备模板的设备数量."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "未分配"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: 您必须先登录才能访问Kadupul 的那个区域."
@@ -3421,6 +3334,10 @@ msgstr "导出时未找到设备模板.  请运行数据库修复脚本来识别
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "设备模板已更新.  请记得同步模板以将所有更改推送到使用该模板的设备."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "设备模板"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -4683,6 +4600,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "无法增大密码字段的大小，请检查数据库用户的权限"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "未分配"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "出现意外错误"
 
@@ -5349,6 +5270,10 @@ msgstr "为此数据查询选择输入方法. 此输入法定义了如何为与�
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "选择您希望用于为此数据输入方法收集数据的方法."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "经典"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9397,6 +9322,10 @@ msgstr "设备匹配规则"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "设备状态"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "设备模板名称"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"

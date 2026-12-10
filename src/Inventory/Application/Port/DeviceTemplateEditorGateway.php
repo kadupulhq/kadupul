@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Kadupul\Inventory\Application\Port;
 
+use Kadupul\Inventory\Domain\DeviceTemplateSelection;
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
 
 /**
@@ -56,4 +57,45 @@ interface DeviceTemplateEditorGateway
      * @throws \Kadupul\Inventory\Application\Query\InventoryAccessDenied
      */
     public function unlink(int $actorId, int $id, string $kind, int $itemId): void;
+
+    /**
+     * Reads the templates a bulk confirmation lists, in one snapshot.
+     *
+     * @param list<int> $ids
+     * @return list<array{id: int, name: string, class: string, devices: int, revision: string}> in id order; devices counts the host rows that reference the template
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateNotFound when a selected template no longer exists
+     * @throws \Kadupul\Inventory\Application\Query\InventoryAccessDenied
+     */
+    public function select(int $actorId, array $ids): array;
+
+    /**
+     * Deletes the selected templates and their links, refusing the whole selection (DeviceTemplateRejected) when any host row references one of them. Devices are never detached.
+     *
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateConflict when a selected template or its device count changed
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateRejected when a selected template is in use
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateNotFound
+     * @throws \Kadupul\Inventory\Application\Query\InventoryAccessDenied
+     */
+    public function delete(int $actorId, DeviceTemplateSelection $selection): void;
+
+    /**
+     * Duplicates the selected templates with their links.
+     *
+     * @return list<int> the new template ids, in the order of the selection
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateRejected when $titleFormat gives an invalid name
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateConflict
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateNotFound
+     * @throws \Kadupul\Inventory\Application\Query\InventoryAccessDenied
+     */
+    public function duplicate(int $actorId, DeviceTemplateSelection $selection, string $titleFormat): array;
+
+    /**
+     * Pushes each selected template out to the devices that use it, through the library push-out.
+     *
+     * @return int the number of collectors the push-out found down; their devices were not reached
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateConflict
+     * @throws \Kadupul\Inventory\Domain\DeviceTemplateNotFound
+     * @throws \Kadupul\Inventory\Application\Query\InventoryAccessDenied
+     */
+    public function synchronize(int $actorId, DeviceTemplateSelection $selection): int;
 }
