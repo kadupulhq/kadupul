@@ -219,7 +219,8 @@ function run_cli($base, array $files, $mode = '', $target = '')
 {
     $source = file_get_contents(dirname(__DIR__, 2) . '/cli/import_package.php');
 
-    expect(preg_match('/^\tif \(\$filename != \'\'\) \{.*?^\t\}\R/ms', $source, $match))->toBe(1);
+    // The block sits one level deep; match its indentation, tab or four spaces, so the closing brace is its own.
+    expect(preg_match('/^(\t| {4})if \(\$filename != \'\'\) \{.*?^\1\}\R/ms', $source, $match))->toBe(1);
 
     $prologue = 'function import_display_results($debug, $filestatus, $web, $preview) { print "RESULTS " . json_encode($filestatus) . PHP_EOL; }' . "\n"
         . 'function display_help() {}' . "\n"

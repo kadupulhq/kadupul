@@ -14,4 +14,7 @@ interface ListPageSize
 {
     /** @return int<1, 5000> */
     public function defaultRows(): int;
+
+    /** True when the default_has setting is on: the usage filter of the template lists starts checked. */
+    public function defaultHasItems(): bool;
 }

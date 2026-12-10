@@ -223,7 +223,7 @@ final class GraphPresentationRoutesTest extends TestCase
         $access = $container->get(AdministrationListAccess::class);
         $container->set(
             \Kadupul\Navigation\Application\Query\ViewAdministrationList::class,
-            new \Kadupul\Navigation\Application\Query\ViewAdministrationList([$catalog], $access, $this->pageSize())
+            new \Kadupul\Navigation\Application\Query\ViewAdministrationList([$catalog], $access, $this->pageSize(), $this->createStub(\Kadupul\Navigation\Application\Port\ListPreferences::class))
         );
         foreach (GraphPresentationView::cases() as $view) {
             $path = str_replace('app.php', '', $view->parentScreen()->path());

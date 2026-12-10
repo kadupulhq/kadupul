@@ -115,8 +115,10 @@ data_source_profile_list	legacy	Kadupul\Graphing\Infrastructure\Symfony\Controll
 data_source_profile_rra_create	legacy	Kadupul\Graphing\Infrastructure\Symfony\Controller\DataSourceProfileRraController::create	imperative check in the action
 data_source_profile_rra_delete	legacy	Kadupul\Graphing\Infrastructure\Symfony\Controller\DataSourceProfileRraController::delete	imperative check in the action
 data_source_profile_rra_edit	legacy	Kadupul\Graphing\Infrastructure\Symfony\Controller\DataSourceProfileRraController::update	imperative check in the action
+device_template_action	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateActionController::__invoke	imperative check in the action
 device_template_create	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::create	imperative check in the action
 device_template_edit	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::update	imperative check in the action
+device_template_legacy	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\LegacyDeviceTemplatesController::__invoke	imperative check in the action
 device_template_link	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::link	imperative check in the action
 device_template_unlink	legacy	Kadupul\Inventory\Infrastructure\Symfony\Controller\DeviceTemplateEditController::unlink	imperative check in the action
 extensions_plugin_action	legacy	Kadupul\Extensions\Infrastructure\Symfony\Controller\PluginActionController::__invoke	imperative check in the action

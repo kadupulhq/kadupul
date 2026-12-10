@@ -56,6 +56,7 @@ final class LegacyPageForwarderTest extends TestCase
             ['data_queries.php', '/data-collection/queries/legacy'],
             ['data_source_profiles.php', '/graphing/data-source-profiles/legacy'],
             ['gprint_presets.php', '/graphing/gprint-presets/legacy'],
+            ['host_templates.php', '/templates/devices/legacy'],
             ['graph_templates_inputs.php', '/graphing/graph-templates/inputs/legacy'],
             ['host.php', '/inventory/devices/legacy'],
             ['links.php', '/links/legacy'],

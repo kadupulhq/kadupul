@@ -3269,9 +3269,8 @@ The editor of a device template (`host_templates.php?action=edit`: name, class,
 Associated Graph Templates and Associated Data Queries) uses Symfony routes,
 Forms and Twig at `/templates/devices/new`, `/templates/devices/{id}/edit`,
 `/templates/devices/{id}/{graph-templates|data-queries}/add` and
-`.../{item}/remove`. The list, its Duplicate, Delete and Sync Devices bulk
-actions and its filters stay on the legacy page, whose old forms answer 409 and
-whose editor URLs redirect here. Every route requires console access and the
+`.../{item}/remove`. The list and its Duplicate, Delete and Sync Devices bulk
+actions are in the next section; `host_templates.php` only forwards. Every route requires console access and the
 Device Templates realm (12) through `DeviceTemplateEditorAccess`, checked before
 a worker starts, and the worker repeats both checks under shared locks inside
 its transaction. A request with no session, no realm, a malformed route, a form
@@ -3288,10 +3287,9 @@ verify the resulting row. The gateway starts it with a 60 second timeout,
 accepts an answer only when it echoes the request's actor, action, id and nonce
 and the process exited 0, and treats anything else as an unknown outcome (502
 on a write, 503 with `Retry-After: 30` on a read). Each change attempt is
-audited as `device-template.save`, `.link` or `.unlink`. Nothing here reaches a
-remote collector, so there is no partial outcome. Push-out of template changes
-(sync, duplicate, delete) is not part of this slice and stays in `lib/` behind
-the legacy bulk actions.
+audited as `device-template.save`, `.link` or `.unlink`. Saving and linking
+reach no remote collector, so there is no partial outcome. The bulk actions run
+in the same worker and are described below.
 
 Differences from legacy:
 - The class must be one of the installation's device classes. Legacy accepted
@@ -3320,9 +3318,120 @@ Differences from legacy:
   with a catalog entry is translated again); legacy used the viewer's language.
 - An old settings, add or remove form answers 409 without writing.
 
-Route profiling is deferred: `host_templates.php` still serves the list and bulk
-actions, so it is not a forwarding shim and has no legacy and Symfony pair yet.
 LTS is unchanged.
+
+### Device template list and bulk actions
+
+`host_templates.php` is a `LegacyPageForwarder` shim to
+`/templates/devices/legacy`. The list is the existing Symfony list at
+`/templates/devices`; its rows now carry a checkbox column and the buttons
+Delete selected, Duplicate selected and Sync Devices of selected, which open one
+confirmation page, `/templates/devices/actions/{delete|duplicate|sync}?ids[]=...`,
+for the whole selection (1 to 100 templates). The confirmation names each
+template and, for Delete and Sync, the number of devices that reference it, carries a CSRF token, the selection
+and one revision per template, and posts to the same URL. GET never writes.
+
+The list keeps the old page's three filters besides the name search: Class, Graph
+Template and Devices in use. They keep the old parameter names (`class`,
+`graph_template`, `has_hosts`; `-1` is All) so the old links forward unchanged;
+the name search, page size, page and sort are the shared list filters. They are a
+page-specific extension of the shared list filters (`ListScreen::extraFilters()`,
+empty for every other list, so those keep their parameters, queries and links).
+A value outside the old grammar answers 400 before any query. As on the old page
+the Devices-in-use switch starts from the `default_has` setting when the link does
+not name it, and the form sends an explicit `false` so an unchecked box stays
+unchecked. A class matches the stored class key, a graph template matches a
+device template that links it directly or through one of its data queries, and
+Devices in use hides templates no device references. Two differences: the old
+page's graph template choices for a chosen class compared the class with a
+template id, so choosing a class emptied them; the choices are now the graph
+templates the chosen class's device templates reach. The old table-prefixed sort
+names (`ht.class`, `ht.id`) are forwarded to the matching columns. Saved filter
+values of the old page lived in the PHP session (`sess_ht_*`) and are not read: a
+bookmarked link carries its values, and a visit without them starts from the
+defaults, which is the old page after Clear.
+
+The three actions run in `bin/legacy-device-template-editor.php` as `select`,
+`delete`, `duplicate` and `sync`, one worker call per action for the whole
+selection (the confirmation adds one read), one primary-database transaction, with
+the actor's realms rechecked under shared locks and the selected rows locked
+`FOR UPDATE` in id order. Every template's revision (id, hash, name, class and the
+number of devices referencing it) must still match the confirmation, so a device
+attached or a template renamed after the page was shown answers 409 and nothing
+is written.
+
+- **Delete** keeps the page's rule, shown as the tip of its old checkbox column:
+  "Device Templates in use cannot be Deleted. In use is defined as being
+  referenced by a Device." A template is in use when any host row references it,
+  including a row already marked deleted that is not purged yet. The rule is
+  applied to the whole selection: one template in use keeps all of them, the
+  confirmation says so and offers no Continue, and the worker refuses (422) when
+  it is posted anyway. Devices are never detached; the old page's hidden
+  "undo" update of `host.host_template_id` is not carried over, because the page
+  never offered it for a template in use. When nothing is in use, the worker runs
+  the page's statements in its order (the template, its data query links, its
+  graph template links) and reads back that none of them remains. `host` has no
+  index on `host_template_id`, so a device attached between the check and the
+  commit cannot be locked out without scanning the table; the revision, which
+  includes the device count, narrows that window to the transaction, as in the
+  old page. Known race, deferred: a device saved with this template by a
+  concurrent request can commit after the delete's check, leaving a host that
+  references a deleted template. The legacy page had the same gap. Closing it
+  needs an index (or a foreign key) on `host.host_template_id`, a schema change
+  that belongs in its own PR and is not part of this migration slice.
+- **Duplicate** calls `api_duplicate_device_template()` for each selected
+  template, so the copy's hash, columns and links come from the one existing
+  implementation. Each new name is computed first (`<template_title>` replaced by
+  the source name) and the whole request is refused before any write when a name
+  is empty or over 100 characters. Each copy is read back (name, class and link
+  counts) before commit.
+- **Sync Devices** calls `api_device_template_sync_template()` for each selected
+  template: the only push-out, in `lib/api_device.php`, unchanged. The worker
+  first checks the revisions in its locked transaction and commits it, then runs
+  the push-out in autocommit as the old page did, so the SNMP discovery and
+  collector connections it makes do not hold the poller's device rows. The action
+  therefore is not atomic: a failure (502, unknown outcome) can leave earlier
+  devices synchronized and a collector may already have the change; repeating is
+  safe (it is idempotent) and a Full Sync repairs a collector. Its timeout is 600
+  seconds (60 for the other actions); the web server's own request limit, which
+  the worker does not control, must allow it: set the web server and PHP-FPM
+  request limits (for example `max_execution_time`, `request_terminate_timeout`,
+  the proxy read timeout) to at least 600 seconds for this route, or Sync may be
+  cut off (the outcome is then unknown, and repeating is safe). The old page also ran Sync inside the request. A collector that is down raises the
+  library's "poller down" warning; the worker counts the distinct collectors and
+  the page shows the number instead of returning to the list.
+
+Every attempt that reaches the worker is audited once per template as
+`device-template.delete`, `.duplicate` or `.sync` under one correlation id,
+refusals included; a request the controller refuses first (no session, no realm,
+bad selection or token) is not, as for the editor. A secondary
+collector refuses all of these. The controller refuses a missing session or
+realm, a missing, repeated-only, malformed, out-of-range or oversized selection
+(400), a bad token, an extra field or a selection that is not the URL's (422)
+before any write; an unreachable worker on the read is 503 with `Retry-After`,
+and an unknown write outcome is 502.
+
+Differences from legacy:
+- Delete, Duplicate and Sync need a confirmation with a CSRF token and the
+  revisions; the old serialized `selected_items` form answers 409 on the shim.
+- A template that no longer exists is 404 for the whole selection; legacy
+  skipped it silently (duplicate) or deleted nothing for it.
+- A delete of a template in use is refused on the server. The old page only
+  disabled the checkbox of such a row; its back end detached the devices when a
+  request named the template anyway.
+- The title format must be single-line text of at most 255 characters and give
+  names of at most 100 characters; legacy truncated or failed on the column.
+- The old filters Class, Graph Template and Devices-in-use are not offered by
+  the Symfony list (it filters on name, page size and sort), so the shim drops
+  them when it forwards. They are a decision for the list batch.
+- The `device_template_top` plugin hook, which printed into the legacy page,
+  does not run (the recorded Twig-page precedent above). Hooks inside the
+  library functions, such as `add_graph_template_to_host`, still run in the
+  worker.
+- Selection is limited to 100 templates at a time, as the other native lists.
+
+Rollback: revert restores the PHP page; rows written by either path stay valid.
+Rollback does not undo a delete, duplicate or sync that was already made.
 
 ### Data query settings
 

@@ -62,13 +62,17 @@ final readonly class DeviceTemplateSettings
      * editor or another writer, makes an open form stale.
      *
      * @param array<string, mixed> $row
+     * @param int|null $devices the host rows referencing the template, for a revision that must go stale when one is added or removed
      */
-    public static function revision(array $row): string
+    public static function revision(array $row, ?int $devices = null): string
     {
         $values = [];
         foreach (self::REVISION_COLUMNS as $column) {
             $value = $row[$column] ?? null;
             $values[$column] = is_int($value) || is_string($value) ? (string) $value : null;
+        }
+        if ($devices !== null) {
+            $values['devices'] = (string) $devices;
         }
 
         return hash('sha256', json_encode($values, JSON_THROW_ON_ERROR));

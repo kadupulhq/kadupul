@@ -18,6 +18,11 @@ $container->set(Kadupul\Navigation\Application\Port\ListPageSize::class, new cla
     {
         return 25;
     }
+
+    public function defaultHasItems(): bool
+    {
+        return false;
+    }
 });
 $container->set(Kadupul\IdentityAccess\Contract\ConsoleAccess::class, new class implements Kadupul\IdentityAccess\Contract\ConsoleAccess {
     public function consoleActor(): ?Kadupul\IdentityAccess\Contract\Actor { return new Kadupul\IdentityAccess\Contract\Actor(42, 'fixture'); }
