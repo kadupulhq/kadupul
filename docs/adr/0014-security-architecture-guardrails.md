@@ -116,9 +116,10 @@ already hold their legacy uses at today's level.
 Each baseline is explicit. The SQL and raw output baselines may only
 shrink. CI compares each baseline with the one at the base revision and
 fails if an entry is added, a count rises or a route changes to a weaker
-status. The one exception is described under Consequences: a new route may
+status. Two exceptions are described under Consequences: a new route may
 join the route baseline as legacy while the firewall does not cover it, but
-only when the entry-point classifier proves an access check for it. CI runs each checker from the change
+only when the entry-point classifier proves an access check for it, and a
+template the raw output checker names may print plugin hook output. CI runs each checker from the change
 and, once it exists on the base branch, also the base revision's copy against
 the change, so a change cannot loosen a checker and grow its baseline at once. PHPStan fails when a baseline entry
 no longer matches. The SQL check also fails if `kadupul.dynamicSql` appears
@@ -158,6 +159,16 @@ entry-point classifier row for it records a `ConsoleAccess` realm or
 `AuthenticatedAccess` gate. The classifier already pins that check by code
 analysis. Extending the firewall is the next step, after which this
 exception is removed and the route baseline only shrinks.
+
+Legacy plugin hooks return HTML, and plugins are trusted in-process code. A
+migrated page that keeps such a hook must print that HTML unescaped. The raw
+output checker therefore names each such template, the hooks it prints and
+how many `|raw` uses that takes, in `PLUGIN_HOOK_OUTPUT`; the baseline may
+rise for those entries up to that count and for nothing else. Adding a name
+is a reviewed change to the checker, which CI runs from the base revision as
+well, so a change cannot add a name and use it at once. The first entry is
+the System Utilities page, for `utilities_action`, `utilities_array` and
+`utilities_list`.
 
 Each check fails closed. A missing baseline, an unreadable base revision, an
 unknown controller or an empty route list fails the run.
