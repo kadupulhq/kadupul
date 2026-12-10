@@ -3433,6 +3433,50 @@ Differences from legacy:
 Rollback: revert restores the PHP page; rows written by either path stay valid.
 Rollback does not undo a delete, duplicate or sync that was already made.
 
+### Aggregate template bulk Delete
+
+The aggregate template list at `/templates/aggregates` has a checkbox column and a
+Delete selected button that opens one confirmation page,
+`/templates/aggregates/actions/delete?ids[]=...`, for the whole selection (1 to 100
+templates). `aggregate_templates.php` still serves the editor, the list link "Bulk
+actions and advanced filters" is replaced by the native button, and Create and the
+template names still open the PHP editor until its slice ships. The confirmation names each
+template with the number of aggregate graphs that use it, carries a CSRF token, the
+selection and one revision per template, and posts to the same URL. GET never
+writes.
+
+Delete runs in `bin/legacy-aggregate-template-editor.php` as `select` and `delete`:
+one worker call per action for the whole selection (the confirmation adds one
+read), one primary-database transaction, the actor's console and Aggregate
+Templates (realm 5) realms rechecked under shared locks and the selected rows
+locked `FOR UPDATE` in id order. Each template's revision (its columns and the
+number of `aggregate_graphs` rows that name it) must still match the confirmation,
+so a template renamed, or an aggregate graph created from or detached from it,
+after the page was shown answers 409 and nothing is written. A template that no
+longer exists answers 404.
+
+The worker runs the statements the Delete branch of `aggregate_form_actions()` ran, in their order: the
+template row, its `aggregate_graph_templates_item` rows, its
+`aggregate_graph_templates_graph` row, then the aggregate graphs that used it are
+detached (`aggregate_template_id = 0, template_propogation = ''`), not deleted. It
+reads back that none of the four remains and audits every template of the attempt
+(`aggregate-template.delete`). Legacy had no in-use rule and no duplicate action,
+so neither exists here. Differences from the old page: a selection that names a
+template that no longer exists is refused instead of silently skipped; the
+confirmation shows how many graphs will stop following a template; Delete with
+nothing selected is a 400 instead of message 40. Known race, deferred: an
+aggregate graph created from a template by a concurrent request after the check
+can commit after the delete, leaving a graph that names a deleted template; the
+legacy page had the same gap and the table has no foreign key.
+
+Only the worker deletes aggregate templates. While the old page and the Symfony
+routes coexist, the Delete form of `aggregate_templates.php` (its confirmation and
+its confirmed submission, `drp_action=1`) answers 409 and writes nothing, as the
+device template legacy route does for a replayed form: it cannot check a revision or lock the rows. Its
+statements and the confirmation markup are removed from the page. Any other
+`drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
+`aggregate_templates.php` a `LegacyPageForwarder` shim.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,

@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-10 01:01-0800\n"
 "PO-Revision-Date: 2024-06-25 21:23+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,11 +127,10 @@ msgstr "Gráfico(s) Associado(s)"
 msgid "Associate with Aggregate"
 msgstr "Associar ao Agregado"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -184,10 +182,10 @@ msgstr "Clique em 'Continuar' para desassociar o(s) seguinte(s) Gráfico(s) do A
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Clique em 'Continuar' para colocar o(s) seguinte(s) gráfico(s) agregado(s) sob o ramo de árvore."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Continuar"
 
@@ -512,18 +510,10 @@ msgstr "Falha ao regenerar o gráfico agregado. As configurações do modelo pod
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Não foi possível confirmar as configurações do modelo agregado. Revise as configurações do gráfico antes de tentar novamente."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Clique em 'Continuar' para excluir o(s) seguinte(s) modelo(s) de gráfico agregado(s)."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Apagável"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Excluir modelo(s) de cor"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +540,10 @@ msgstr "Título do Modelo"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Modelos"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

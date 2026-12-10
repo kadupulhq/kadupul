@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Xhosa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-10 01:01-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Xhosa\n"
@@ -127,11 +126,10 @@ msgstr "Nxulumanisa iiGrafu"
 msgid "Associate with Aggregate"
 msgstr "Nxulumanisa neDibaniso"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Rhoxisa"
 
@@ -183,10 +181,10 @@ msgstr "Cofa u-'Qhubeka' ukukhulula ezi Grafu zilandelayo kwiDibaniso."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Cofa u-'Qhubeka' ukubeka ezi Grafu zeDibaniso zilandelayo phantsi kweSebe loMthi."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Qhubeka"
 
@@ -511,18 +509,10 @@ msgstr "Ukuveliswa ngokutsha kwegrafu yedibaniso kuhlulekile. Iisetingi zesakhel
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Iisetingi zesakhelo sedibaniso azizange ziqinisekiswe. Hlola iisetingi zegrafu phambi kokuzama kwakhona."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Cofa u-'Qhubeka' ukucima ezi Zakhelo zeGrafu yeDibaniso zilandelayo."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Iyacimeka"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Cima iiZakhelo zoMbala"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -549,6 +539,10 @@ msgstr "Isihloko setempleyithi"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Iitempleyithi"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

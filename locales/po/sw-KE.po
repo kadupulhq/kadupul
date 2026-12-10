@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Swahili Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-10 01:01-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Swahili\n"
@@ -127,11 +126,10 @@ msgstr "Husisha Grafu"
 msgid "Associate with Aggregate"
 msgstr "Husisha na Mjumuisho"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Ghairi"
 
@@ -183,10 +181,10 @@ msgstr "Bofya 'Endelea' ili kutenganisha Grafu zifuatazo na Mjumuisho."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Bofya 'Endelea' ili kuweka Grafu za Mjumuisho zifuatazo chini ya Tawi la Mti."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Endelea"
 
@@ -511,18 +509,10 @@ msgstr "Uundaji upya wa grafu ya mjumuisho umeshindwa. Mipangilio ya kiolezo hue
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Mipangilio ya kiolezo cha mjumuisho haikuweza kuthibitishwa. Kagua mipangilio ya grafu kabla ya kujaribu tena."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Bofya 'Endelea' ili Kufuta Violezo vya Grafu ya Mjumuisho vifuatavyo."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Inaweza Kufutwa"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Futa Violezo vya Rangi"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -549,6 +539,10 @@ msgstr "Kichwa cha Kiolezo"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Violezo"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
