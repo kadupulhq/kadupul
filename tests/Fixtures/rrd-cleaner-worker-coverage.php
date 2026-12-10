@@ -7,8 +7,8 @@ declare(strict_types=1);
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Prepended to an RRD Cleaner or spike removal worker only while the parent
-// PHPUnit run collects coverage: measures the worker copy that was started.
+// Prepended to a worker RrdCleanerWorkerCoverageRegistration names only while
+// the parent PHPUnit run collects coverage: measures the worker copy that was started.
 use Kadupul\Tests\RrdCleanerWorkerCoverageRegistration;
 
 $rrdWorkerCoverageRoot = dirname(__DIR__, 2);
