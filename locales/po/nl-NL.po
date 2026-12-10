@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 21:55-0800\n"
+"POT-Creation-Date: 2026-12-10 00:58-0800\n"
 "PO-Revision-Date: 2024-04-20 19:11-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -128,11 +128,10 @@ msgstr "Geaggregeerde grafiek(en)"
 msgid "Associate with Aggregate"
 msgstr "Associeer met aggregaat"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Annuleer"
 
@@ -185,10 +184,10 @@ msgstr "Klik op 'Volgende' om de volgende grafiek van de aggregatie te dissocië
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Klik op 'Volgende' om de volgende geaggregeerde grafiek onder de boomstructuur te plaatsen."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Volgende"
 
@@ -514,18 +513,10 @@ msgstr "Het opnieuw genereren van de samengestelde grafiek is mislukt. Sjablooni
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "De instellingen van het samengestelde sjabloon konden niet worden bevestigd. Controleer de grafiekinstellingen voordat u het opnieuw probeert."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Klik op 'Volgende' om de volgende geaggregeerde grafiektemplate te verwijderen."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Verwijderbaar"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Verwijder kleuren template(s)"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -552,6 +543,10 @@ msgstr "Templatetitel"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Sjablonen"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
