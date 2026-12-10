@@ -135,6 +135,9 @@ class RawOutputInventoryTest(unittest.TestCase):
         three = {hooks: two[hooks] + '{{ page.more|raw }}\n'}
         self.assertFails(run(three, baseline=BASE_BASELINE + hooks + '\traw-filter\t3\n'),
                          hooks + ' raw-filter: baseline raised from 0 to 3')
+        support = 'templates/platform/system_diagnostics.html.twig'
+        tabs = {support: '{{ extensions.tabs|raw }}\n{{ extensions.versionRows|raw }}\n'}
+        self.assertEqual(0, run(tabs, baseline=BASE_BASELINE + support + '\traw-filter\t2\n').returncode)
         other = {hooks: '{% autoescape false %}{{ page.before }}{% endautoescape %}\n'}
         self.assertFails(run(other, baseline=BASE_BASELINE + hooks + '\tautoescape-false\t1\n'),
                          hooks + ' autoescape-false: baseline raised from 0 to 1')
