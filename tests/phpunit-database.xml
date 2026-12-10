@@ -31,7 +31,6 @@
       <file>integration/OfflineCmdOutputDatabaseTest.php</file>
       <file>integration/GroupMembershipConcurrencyTest.php</file>
       <file>integration/DeviceMutationSelectionDatabaseTest.php</file>
-      <file>integration/HostTemplateWriterDatabaseTest.php</file>
       <file>integration/DeviceQueryConnectionDatabaseTest.php</file>
       <file>integration/DeviceCollectorWorkerDatabaseTest.php</file>
       <file>integration/PlacementTransactionDatabaseTest.php</file>

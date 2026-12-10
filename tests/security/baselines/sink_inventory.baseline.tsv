@@ -227,7 +227,7 @@ dynamic_include	./cmd_realtime.php:12	require_once($config['base_path'] . '/lib/
 dynamic_include	./cmd_realtime.php:13	require_once($config['base_path'] . '/lib/ping.php');
 dynamic_include	./graph_realtime.php:495	    <?php include($config['base_path'] . '/include/global_session.php'); ?>
 dynamic_include	./include/auth.php:135	                require_once($config['base_path'] . '/auth_login.php');
-dynamic_include	./include/auth.php:202	            require_once($config['base_path'] . '/auth_login.php');
+dynamic_include	./include/auth.php:195	            require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/csrf.php:44	require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');
 dynamic_include	./include/csrf.php:443	include_once($config['include_path'] . '/vendor/csrf/csrf-magic.php');
 dynamic_include	./include/global.php:275	include_once($config['library_path'] . '/database.php');
@@ -691,9 +691,6 @@ header_redirect	./graphs_new.php:190	        header('Location: graphs_new.php?ho
 header_redirect	./graphs_new.php:197	            header('Location: graphs_new.php?host_id=' . graphs_new_default_host_id() . '&header=false');
 header_redirect	./graphs_new.php:203	        header('Location: graphs_new.php?host_id=' . $host_id . '&header=false');
 header_redirect	./graphs_new.php:33	        header('Location: graphs_new.php?host_id=' . get_request_var('host_id') . '&header=false');
-header_redirect	./host_templates.php:102	    header('Location: ' . device_template_symfony_target($kind, $template_id, $item_id), true, 302);
-header_redirect	./host_templates.php:153	        header('Location: host_templates.php?header=false');
-header_redirect	./host_templates.php:219	        header('Location: host_templates.php?header=false');
 header_redirect	./images/index.php:7	header("Location:../index.php");
 header_redirect	./include/auth.php:34	    header('Location: ' . $config['url_path'] . 'install/');
 header_redirect	./include/auth.php:65	            header('Location: ' . $config['url_path'] . 'auth_changepassword.php?ref=' . rawurlencode(validate_redirect_url($_SERVER['HTTP_REFERER'] ?? '', 'index.php')));

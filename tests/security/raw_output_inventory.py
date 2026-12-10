@@ -29,7 +29,8 @@ across a concatenation is not seen; review covers that.
 The committed baseline is the allowlist. A count above it, or a file or kind
 it does not list, fails and names each use. A count below it also fails until
 the baseline is lowered, so removed uses cannot leave headroom for new ones.
-With --base, the baseline itself may not allow more than it did at REF.
+With --base, the baseline itself may not allow more than it did at REF, except
+for the plugin hook output named in PLUGIN_HOOK_OUTPUT.
 
 Usage:
   raw_output_inventory.py                 print the inventory (refreshes the baseline when redirected)
@@ -65,6 +66,14 @@ PHP_PATTERNS = {
 }
 CONFIG_PATTERNS = {
     "escaper": re.compile(r"^\s*autoescape(?:_service(?:_method)?)?\s*:", re.M),
+}
+# Plugins are trusted in-process code, and their legacy hooks return HTML. A
+# migrated page that keeps such a hook has to print that HTML unescaped, so
+# its baseline entry may be added, up to the count here, after adoption. Each
+# entry names the template and the hooks it prints; nothing else may rise.
+PLUGIN_HOOK_OUTPUT = {
+    # utilities_action and utilities_array before the menu, utilities_list inside it.
+    ("templates/platform/utilities.html.twig", "raw-filter"): 2,
 }
 
 
@@ -166,7 +175,7 @@ def compare(base, head):
     return [
         "%s %s: baseline raised from %d to %d" % (relative, kind, base.get((relative, kind), 0), count)
         for (relative, kind), count in sorted(head.items())
-        if count > base.get((relative, kind), 0)
+        if count > max(base.get((relative, kind), 0), PLUGIN_HOOK_OUTPUT.get((relative, kind), 0))
     ]
 
 

@@ -225,7 +225,7 @@ dynamic_include	./cmd_realtime.php:12	require_once($config['base_path'] . '/lib/
 dynamic_include	./cmd_realtime.php:13	require_once($config['base_path'] . '/lib/ping.php');
 dynamic_include	./graph_realtime.php:495	    <?php include($config['base_path'] . '/include/global_session.php'); ?>
 dynamic_include	./include/auth.php:135	                require_once($config['base_path'] . '/auth_login.php');
-dynamic_include	./include/auth.php:202	            require_once($config['base_path'] . '/auth_login.php');
+dynamic_include	./include/auth.php:195	            require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/csrf.php:44	require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');
 dynamic_include	./include/csrf.php:443	include_once($config['include_path'] . '/vendor/csrf/csrf-magic.php');
 dynamic_include	./include/global.php:275	include_once($config['library_path'] . '/database.php');
@@ -477,8 +477,4 @@ host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST'
 host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
 sort_order_input	./graph_templates.php:505	        ORDER BY name', array(get_request_var('id')));
 sort_order_input	./graphs.php:1365				ORDER BY gti.sequence", array(get_request_var('id')));
-sort_order_input	./host_templates.php:474				ORDER BY graph_templates.name', array(get_request_var('id')));
-sort_order_input	./host_templates.php:512									ORDER BY gt.name', array(get_request_var('id'))), 'name', 'id', '', '', '');?>
-sort_order_input	./host_templates.php:531				ORDER BY snmp_query.name', array(get_request_var('id')));
-sort_order_input	./host_templates.php:566									ORDER BY snmp_query.name', array(get_request_var('id'))), 'name', 'id', '', '', '');?>
 sort_order_input	./lib/api_automation.php:49	            <?php automation_template_options(db_fetch_assoc('SELECT id,name FROM host_template ORDER BY name'), get_request_var('host_template_id'));?>

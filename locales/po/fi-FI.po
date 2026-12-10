@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Finnish Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:24-0800\n"
+"POT-Creation-Date: 2026-12-09 19:54-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Finnish\n"
@@ -129,15 +129,15 @@ msgstr "Liitä koontiin"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Peruuta"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -145,8 +145,8 @@ msgid "Clear"
 msgstr "Tyhjennä"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Aseta seuraavat koontikaaviot puun haaran alle valitsemalla 'Jatka'."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Jatka"
 
@@ -205,18 +205,18 @@ msgstr "Luo uusi koonti koonneista"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Oletus"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Poista"
 
@@ -242,8 +242,8 @@ msgstr "Irrota koonnista"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Siirry"
@@ -269,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "Piilota kohteen tiedot"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "Tunnus"
 
@@ -309,8 +309,8 @@ msgstr "Uusi koonti"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ei"
 
@@ -387,8 +387,8 @@ msgstr "Takaisin"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -396,8 +396,8 @@ msgid "Search"
 msgstr "Haku"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -466,9 +466,8 @@ msgstr "Ota kaavion virheenkorjaustila käyttöön"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Kyllä"
 
@@ -519,7 +518,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Poista seuraavat koontikaaviomallit valitsemalla 'Jatka'."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Poistettavissa"
 
@@ -527,9 +526,8 @@ msgstr "Poistettavissa"
 msgid "Delete Color Template(s)"
 msgstr "Poista värimallit"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Kaaviomalli"
 
@@ -1290,8 +1288,8 @@ msgid "Aggregates"
 msgstr "Koonnit"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Kaikki"
 
@@ -1695,8 +1693,7 @@ msgstr "Käytössä olevia tietomalleja ei voi poistaa.  Käytössä tarkoittaa,
 msgid "Delete Data Template(s)"
 msgstr "Poista tietomallit"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Monista"
 
@@ -1769,7 +1766,7 @@ msgstr "Tämä arvo on poistettu käytöstä, koska se periytyy laitteelta ja on
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Tämä arvo on poistettu käytöstä, koska se joko periytyy laitteelta tai on erityinen tietokyselyn objekti, joka seuraa tietokyselyn keskeisiä liitoksia."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Otsikon muoto:"
 
@@ -2616,90 +2613,6 @@ msgstr "Dokumentaatiosivua '%s' ei voitu tavoittaa paikallisesti."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "VAROITUS: Kadupul-sivu:%s käyttäjälle:%s aiheutti vakavan virheen %d!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "Luokka"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Synkronoi valittuihin laitemalleihin liitetyt laitteet valitsemalla 'Jatka'.  Huomaa, että tämä toiminto voi kestää jonkin aikaa laitemalliin kartoitettujen laitteiden määrästä riippuen."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Poista seuraavat laitemallit valitsemalla 'Jatka'."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Monista seuraavat laitemallit valitsemalla 'Jatka'.  Voit halutessasi muuttaa uusien laitemallien otsikkoa."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Poista laitemallit"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Laitteen luokka"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Laitemallin nimi"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "Laitemallit"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "Käytössä olevia laitemalleja ei voi poistaa.  Käytössä tarkoittaa, että laite viittaa malliin."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Käyttävät laitteet"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Monista laitemallit"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Sisältää laitteita"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Laitemalleja ei löytynyt"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Synkronoi laitteet"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Synkronoi laitteet laitemalleihin"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Tämän laitemallin luokka.  Luokan nimen tulisi kuvata sen tehtävää."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Tämän laitemallin sisäinen tietokantatunnus.  Hyödyllinen automaatiossa tai virheenkorjauksessa."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Tämän laitemallin nimi."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Tätä laitemallia käyttävien laitteiden määrä."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "Osoittamaton"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "VAKAVA VIRHE: Sinun täytyy olla kirjautunut päästäksesi tähän Kadupulin osaan."
@@ -3437,6 +3350,10 @@ msgstr "Laitemallia ei löytynyt viennin aikana.  Suorita tietokannan korjauskom
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Laitemalli päivitetty.  Muista synkronoida laitteet, jotta kaikki muutokset siirtyvät tätä laitemallia käyttäville laitteille."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Laitemallit"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -4699,6 +4616,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Salasanakentän kokoa ei voitu kasvattaa, tarkista tietokantakäyttäjän käyttöoikeudet"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Osoittamaton"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Odottamaton virhe"
 
@@ -5365,6 +5286,10 @@ msgstr "Valitse tämän tietokyselyn syöttötapa.  Syöttötapa määrittää, 
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Valitse menetelmä, jolla tämän tiedonsyöttömenetelmän data kerätään."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Luokka"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9413,6 +9338,10 @@ msgstr "Laitteen vastaavuussääntö"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Laitteen tila"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Laitemallin nimi"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"

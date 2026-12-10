@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:24-0800\n"
+"POT-Creation-Date: 2026-12-09 19:54-0800\n"
 "PO-Revision-Date: 2024-04-20 18:59-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,15 +130,15 @@ msgstr "Associati con Aggregato"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "Annulla"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -146,8 +146,8 @@ msgid "Clear"
 msgstr "Cancella"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -186,9 +186,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "Fare clic su \"Continua\" per posizionare i seguenti grafici aggregati sotto il ramo degli alberi."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Continua"
 
@@ -206,18 +206,18 @@ msgstr "Creare nuovi aggregati da aggregati da aggregati"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Predefinito"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Elimina"
 
@@ -243,8 +243,8 @@ msgstr "Dissociazione con Aggregato"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Vai"
@@ -270,8 +270,8 @@ msgid "Hide Item Details"
 msgstr "Nascondi dettagli articolo"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -310,8 +310,8 @@ msgstr "Nuovo Aggregato"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "No"
 
@@ -388,8 +388,8 @@ msgstr "Ritorno"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -397,8 +397,8 @@ msgid "Search"
 msgstr "Cerca"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -467,9 +467,8 @@ msgstr "Attivare la modalità di debug del grafico"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Si"
 
@@ -520,7 +519,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Fare clic su \"Continua\" per eliminare i seguenti modelli di grafici aggregati."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Eliminabile"
 
@@ -528,9 +527,8 @@ msgstr "Eliminabile"
 msgid "Delete Color Template(s)"
 msgstr "Elimina modello(i) di colore"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Modello grafico"
 
@@ -1291,8 +1289,8 @@ msgid "Aggregates"
 msgstr "Aggregati"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "Tutti"
 
@@ -1696,8 +1694,7 @@ msgstr "I modelli di dati in uso non possono essere cancellati.  In uso è defin
 msgid "Delete Data Template(s)"
 msgstr "Cancellare i modelli di dati"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplica"
 
@@ -1770,7 +1767,7 @@ msgstr "Questo valore è disabilitato perché derivato dal Dispositivo e di sola
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Questo valore è disabilitato perché è un valore derivato dal dispositivo o uno speciale oggetto Data Query che tiene traccia delle associazioni di Data Query di dati critici."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Formato del titolo:"
 
@@ -2617,90 +2614,6 @@ msgstr "Impossibile raggiungere localmente la pagina di documentazione '%s'."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ATTENZIONE: Pagina Kadupul:%s per utente:%s ha generato un errore fatale %d!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "Classico"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Fare clic su 'Continua' per sincronizzare i dispositivi associati ai modelli di dispositivi selezionati.  Si noti che questa azione potrebbe richiedere un certo tempo a seconda del numero di dispositivi mappati sul modello del dispositivo."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Fare clic su 'Continua' per eliminare i seguenti modelli di dispositivo."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Fare clic su 'Continua' per duplicare i seguenti modelli di dispositivo.  Modificare facoltativamente il titolo del nuovo Device Template(i)."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Elimina modello(i) del dispositivo"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Classe dispositivo"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Nome del modello del dispositivo"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "Modelli del dispositivo"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "I modelli di dispositivo in uso non possono essere eliminati.  In uso è definito come riferimento da un dispositivo."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Dispositivi che utilizzano"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Modello(i) del dispositivo duplicato(i)"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Ha dispositivi"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Nessun modello di dispositivo trovato"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Dispositivi di sincronizzazione"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Sincronizzare i dispositivi con i modelli dei dispositivi"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "La classe di questo modello di dispositivo.  Il nome della classe deve essere rappresentativo della sua funzione."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "L'ID del database interno per questo modello di dispositivo.  Utile quando si esegue l'automazione o il debug."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Il nome di questo modello di dispositivo."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Il numero di dispositivi che utilizzano questo modello di dispositivo."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "Non assegnato"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "FATAL: Devi essere loggato per accedere a quest'area di Kadupul."
@@ -3438,6 +3351,10 @@ msgstr "Modello dispositivo non trovato durante l'esportazione.  Si prega di ese
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Aggiornato il modello del dispositivo.  Ricordarsi di sincronizzare i modelli per spingere tutte le modifiche ai dispositivi che utilizzano questo modello di dispositivo."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Modelli del dispositivo"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -4700,6 +4617,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Impossibile aumentare la dimensione del campo password; verifica i permessi dell'utente del database"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Non assegnato"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Si è verificato un errore imprevisto"
 
@@ -5366,6 +5287,10 @@ msgstr "Scegliere il metodo di immissione per questa Interrogazione dati.  Quest
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "Scegliere il metodo che si desidera utilizzare per raccogliere i dati per questo metodo di inserimento dati."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "Classico"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9414,6 +9339,10 @@ msgstr "Regola di corrispondenza dei dispositivi"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "Stato dei dispositivi"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Nome del modello del dispositivo"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"
