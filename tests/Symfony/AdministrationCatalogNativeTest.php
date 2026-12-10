@@ -409,6 +409,31 @@ final class AdministrationCatalogNativeTest extends TestCase
         self::assertCount($before, $this->statements);
     }
 
+    public function testAggregateTemplateHasGraphsHidesTemplatesNoAggregateGraphUses(): void
+    {
+        $screen = ListScreen::AggregateTemplates;
+        $catalog = $this->catalog($screen);
+        $this->insert('graph_templates', ['id' => 7, 'name' => 'Traffic']);
+        foreach ([[1, 'Busy'], [2, 'Idle'], [3, 'Traffic roll-up']] as [$id, $name]) {
+            $this->insert('aggregate_graph_templates', ['id' => $id, 'name' => $name, 'graph_template_id' => 7]);
+        }
+        $this->insert('aggregate_graphs', ['id' => 1, 'aggregate_template_id' => 1]);
+        $this->insert('aggregate_graphs', ['id' => 2, 'aggregate_template_id' => 1]);
+        $this->insert('aggregate_graphs', ['id' => 3, 'aggregate_template_id' => 3]);
+        $names = fn(array $query): array => array_column($catalog->read($screen, ListFilters::fromQuery($screen, $query + ['sort_column' => 'id'])), 'name');
+
+        self::assertSame(['Busy', 'Idle', 'Traffic roll-up'], $names([]));
+        self::assertSame(['Busy', 'Idle', 'Traffic roll-up'], $names(['has_graphs' => 'false']));
+        self::assertSame(['Busy', 'Traffic roll-up'], $names(['has_graphs' => 'true']));
+        // The name search still applies, to the template and to its graph template, and a quoted value cannot widen the switch.
+        self::assertSame(['Traffic roll-up'], $names(['has_graphs' => 'true', 'filter' => 'roll']));
+        self::assertSame(['Busy', 'Traffic roll-up'], $names(['has_graphs' => 'true', 'filter' => 'Traffic']));
+        self::assertSame([], $names(['has_graphs' => 'true', 'filter' => "' OR 1=1 --"]));
+        $page = $catalog->read($screen, ListFilters::fromQuery($screen, ['rows' => '1', 'page' => '2', 'sort_column' => 'id', 'has_graphs' => 'true']));
+        self::assertSame(['Traffic roll-up'], array_column($page, 'name'));
+        self::assertSame(['1'], array_map('strval', array_column($page, 'graphs')));
+    }
+
     public function testPageSizeReadsTheRowsAndUsageSettingsLikeTheOldLists(): void
     {
         $size = new DbalListPageSize($this->database);
