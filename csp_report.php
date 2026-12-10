@@ -1,7 +1,13 @@
 <?php
+
+declare(strict_types=1);
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-require_once(__DIR__ . '/lib/csp_report_endpoint.php');
+// Compatibility entry point only. Symfony validates, rate limits and logs reports.
+$kernel = require __DIR__ . '/config/bootstrap.php';
+\Kadupul\Platform\Infrastructure\Symfony\LegacyPageForwarder::run($kernel, __DIR__, 'app.php/csp-report');

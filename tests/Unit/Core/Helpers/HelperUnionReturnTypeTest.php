@@ -59,7 +59,6 @@ ADAPTERS);
 $unionFunctions = [
     'rrd_maintenance_workspace' => ['lib/rrd_maintenance.php', ['false', 'string']],
     'rrd_maintenance_acquire_paths' => ['lib/rrd_maintenance.php', ['array', 'false']],
-    'csp_report_process_uid' => ['lib/csp_report_endpoint.php', ['false', 'int']],
     'api_clone_get_unique_filename' => ['lib/api_device.php', ['false', 'string']],
     'exec_with_timeout' => ['lib/poller.php', ['false', 'null', 'string']],
 ];
@@ -135,15 +134,6 @@ test('unique filename exhaustion remains false and leaves files intact', functio
     expect(KadupulUnionTests\api_clone_get_unique_filename($this->unionDir . '/template.xml'))->toBeFalse();
     expect(file_get_contents($this->unionDir . '/template._19.xml'))->toBe('existing');
 });
-
-test('process owner retains native fallback and failure results', function ($mode, $expected, $cleanup) {
-    $GLOBALS['union_state']['uid_mode'] = $mode;
-    expect(KadupulUnionTests\csp_report_process_uid())->toBe($expected);
-    expect($GLOBALS['union_state']['unlinked'])->toBe($cleanup ? ['/fixture/process-owner'] : []);
-})->with([
-    ['posix', 4242, false], ['fallback', 77, true],
-    ['temp-failure', false, false], ['owner-failure', false, true],
-]);
 
 test('private workspace success returns its path and preserves permissions', function () {
     $path = KadupulUnionTests\rrd_maintenance_workspace();

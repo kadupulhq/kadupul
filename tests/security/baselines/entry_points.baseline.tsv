@@ -77,6 +77,7 @@ app.php/configuration/notification-receivers/{id}	symfony:configuration_notifica
 app.php/configuration/tree-rules/{id}	symfony:configuration_tree_rules	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 23
 app.php/console	symfony:platform_console	methods=GET|HEAD; ConsoleAccess realm 8
 app.php/console	symfony:platform_console_login_post	methods=POST; anonymous-allowed: compatibility POST uses a fixed installation login URL and preserves the body with 307; no request-selected destination; reviewed at 3f7cb40d65c0
+app.php/csp-report	symfony:platform_csp_report	methods=ANY; anonymous-allowed: CSP violation report sink; browsers post reports without credentials; bounded body, per-address log cap, no session or database read
 app.php/data-collection/collectors	symfony:admin_collectors	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/data-collection/queries	symfony:admin_data_queries	methods=GET|HEAD; ConsoleAccess realm 8 + realm 13
 app.php/data-collection/queries/actions/{operation}	symfony:data_query_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate; ConsoleAccess realm 8 + realm 13
@@ -411,7 +412,7 @@ color_templates.php	symfony:forward	forwards to app.php/graphing/color-templates
 color_templates_items.php	symfony:forward	forwards to app.php/graphing/color-templates/items/legacy
 config/	web-server-denied	nginx; apache .htaccess
 contrib/	web-server-denied	nginx; apache .htaccess
-csp_report.php	anonymous-allowed	CSP violation report sink; browsers post reports without credentials; reviewed at efe610420705
+csp_report.php	symfony:forward	forwards to app.php/csp-report
 data_debug.php	symfony:forward	forwards to app.php/graphing/data-source-debug/legacy
 data_input.php	symfony:forward	forwards to app.php/data-inputs/legacy
 data_queries.php	symfony:forward	forwards to app.php/data-collection/queries/legacy

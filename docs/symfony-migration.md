@@ -3659,3 +3659,14 @@ A package's signature is checked against the built-in keys before it is staged
 or parsed. The legacy worker `bin/legacy-template-exchange.php` rechecks the
 account and runs the existing `lib/import.php` and `lib/export.php` code. LTS is
 unchanged.
+
+## CSP report endpoint
+
+`csp_report.php` forwards to the anonymous `app.php/csp-report` route. The
+route keeps the legacy replies (405 for any method but POST, 400 with a
+plain-text reason, 204 for an accepted report), the 16 KB body limit and the
+30 logged reports per client address and minute, now counted by a Symfony
+rate limiter under `var/`. It reads no session, setting or database row. See
+[the graph viewing batch record](migrations/graph-viewing-batch.md) for the
+behaviour table, the measured kernel cost and why the graph pages of the same
+batch wait for the Symfony guest authenticator.
