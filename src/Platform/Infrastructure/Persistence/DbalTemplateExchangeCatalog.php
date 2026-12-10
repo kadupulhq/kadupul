@@ -28,18 +28,18 @@ final readonly class DbalTemplateExchangeCatalog implements TemplateExchangeCata
     public function exportItems(ExportType $type): array
     {
         // One literal statement per kind; no identifier is built from input.
-        return $this->pairs(match ($type) {
+        return self::pairs($this->database->fetchAllAssociative(match ($type) {
             ExportType::DeviceTemplate => 'SELECT id, name FROM host_template ORDER BY name',
             ExportType::GraphTemplate => 'SELECT id, name FROM graph_templates ORDER BY name',
             ExportType::DataTemplate => 'SELECT id, name FROM data_template ORDER BY name',
             ExportType::DataQuery => 'SELECT id, name FROM snmp_query ORDER BY name',
-        });
+        }));
     }
 
     #[\Override]
     public function dataSourceProfiles(): array
     {
-        return $this->pairs('SELECT id, name FROM data_source_profiles ORDER BY name');
+        return self::pairs($this->database->fetchAllAssociative('SELECT id, name FROM data_source_profiles ORDER BY name'));
     }
 
     #[\Override]
@@ -70,11 +70,15 @@ final readonly class DbalTemplateExchangeCatalog implements TemplateExchangeCata
         ];
     }
 
-    /** @return array<int, string> */
-    private function pairs(string $sql): array
+    /**
+     * @param list<array<string, mixed>> $rows
+     *
+     * @return array<int, string>
+     */
+    private static function pairs(array $rows): array
     {
         $pairs = [];
-        foreach ($this->database->fetchAllAssociative($sql) as $row) {
+        foreach ($rows as $row) {
             $pairs[self::integer($row['id'])] = self::text($row['name']);
         }
 
