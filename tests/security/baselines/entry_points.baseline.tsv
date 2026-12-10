@@ -16,7 +16,7 @@ app.php/alerting/rules	symfony:alerting_rule_list	methods=GET|HEAD; ConsoleAcces
 app.php/alerting/rules/new	symfony:alerting_rule_create	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/delete	symfony:alerting_rule_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
 app.php/alerting/rules/{id}/edit	symfony:alerting_rule_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 29
-app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at 8ff93eac317177f62402ddeaf5d3c611fc0733537ef59f3204d16939e7ab2797
+app.php/assets	symfony:asset_register	methods=GET|HEAD|POST; opt-in; primary collector; ConsoleAccess realm 8 + realm 15; CSRF before mutation; reviewed at 5c6e0a2d7e5b4032369f25b5b5cc3e7f4b9a173acdb73421ced9d92d2321b544
 app.php/automation/discovered-devices	symfony:admin_discovered_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/actions/{operation}	symfony:automation_discovered_device_action	methods=GET|HEAD|POST requirements=operation=add|delete; ConsoleAccess realm 8 + realm 23
 app.php/automation/discovered-devices/export	symfony:automation_discovered_device_export	methods=GET|HEAD; ConsoleAccess realm 8 + realm 23
@@ -182,7 +182,7 @@ app.php/graphing/trees/{id}/move/{direction}	symfony:graph_tree_move	methods=POS
 app.php/graphing/trees/{id}/{operation}	symfony:graph_tree_lock	methods=POST requirements=id=[1-9][0-9]{0,4},operation=lock|unlock; ConsoleAccess realm 8 + realm 4
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
-app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at 98273652bf33987bd502fd9367d802bdf98454a127a690cf313d12ebb2effe81
+app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at f0c4d88b0c22fb0e3225b4c764417e14d325f9a12cbe2d497262d98240befe19
 app.php/inventory/devices	symfony:inventory_devices	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.csv	symfony:inventory_devices_csv	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
 app.php/inventory/devices.json	symfony:inventory_devices_json	methods=GET|HEAD; ConsoleAccess realm 8 + realm 3
@@ -334,6 +334,7 @@ app.php/template-details/graph-data-sources/{id}	symfony:template_view_graph_dat
 app.php/template-details/graph-query-mappings/{id}	symfony:template_view_graph_query_mappings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10 + realm 13
 app.php/template-details/graph-settings/{id}	symfony:template_view_graph_settings	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/templates/aggregates	symfony:admin_aggregate_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
+app.php/templates/aggregates/actions/{operation}	symfony:aggregate_template_action	methods=GET|HEAD|POST requirements=operation=delete; ConsoleAccess realm 8 + realm 5
 app.php/templates/data-sources	symfony:admin_data_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 11
 app.php/templates/devices	symfony:admin_device_templates	methods=GET|HEAD; ConsoleAccess realm 8 + realm 12
 app.php/templates/devices/actions/{operation}	symfony:device_template_action	methods=GET|HEAD|POST requirements=operation=delete|duplicate|sync; ConsoleAccess realm 8 + realm 12
@@ -490,13 +491,13 @@ include/top_graph_header.php	anonymous-allowed	fragment without bootstrap, revie
 include/top_header.php	anonymous-allowed	fragment without bootstrap, reviewed at c0c89d4bbbdb; included by lib/functions.php
 include/vendor/	web-server-denied	nginx; apache .htaccess
 index.php	symfony:forward	forwards to app.php/console
-install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at 98273652bf33987bd502fd9367d802bdf98454a127a690cf313d12ebb2effe81
+install/background.php	cli-only	native CLI guard; reserved installer token and current actor eligibility before execution; reviewed at f0c4d88b0c22fb0e3225b4c764417e14d325f9a12cbe2d497262d98240befe19
 install/cli_check.php	cli-only	guard: include/cli_check.php
 install/cli_test.php	cli-only	guard: php_sapi_name() check
 install/functions.php	anonymous-allowed	inert: declarations and literal assignments only
 install/index.php	anonymous-allowed	redirect-only
-install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at 98273652bf33987bd502fd9367d802bdf98454a127a690cf313d12ebb2effe81
-install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at 98273652bf33987bd502fd9367d802bdf98454a127a690cf313d12ebb2effe81
+install/install.php	realm:26	native login/account policy and uncached realm 26 before workflow; CSRF before mutations; reviewed at f0c4d88b0c22fb0e3225b4c764417e14d325f9a12cbe2d497262d98240befe19
+install/installer-bootstrap.php	guarded-fragment	direct requests return 404 before includes; only authenticated installer or trusted CLI bootstrap defines the capability; reviewed at f0c4d88b0c22fb0e3225b4c764417e14d325f9a12cbe2d497262d98240befe19
 install/step_json.php	realm:26	include/auth.php; auth_json
 install/upgrades/0_8_1.php	anonymous-allowed	inert: declarations and literal assignments only
 install/upgrades/0_8_2.php	anonymous-allowed	inert: declarations and literal assignments only

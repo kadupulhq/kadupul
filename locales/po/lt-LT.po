@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-10 00:54-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -127,11 +126,10 @@ msgstr "Susieti grafikus"
 msgid "Associate with Aggregate"
 msgstr "Susieti su agregatu"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
 
@@ -184,10 +182,10 @@ msgstr "Spustelėkite „Tęsti“, kad šie grafikai būtų atsieti nuo agregat
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Spustelėkite „Tęsti“, kad šie agregato grafikai būtų įdėti po medžio šaka."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -512,18 +510,10 @@ msgstr "Nepavyko iš naujo sugeneruoti agregato grafiko. Šablono nustatymai jau
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Nepavyko patvirtinti agregato šablono nustatymų. Prieš bandydami dar kartą peržiūrėkite grafiko nustatymus."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos agregato grafikų šablonus."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "Ištrinamas"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Ištrinti spalvų šablonus"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +540,10 @@ msgstr "Šablono pavadinimas"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Šablonai"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

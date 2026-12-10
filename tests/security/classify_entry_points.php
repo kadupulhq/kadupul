@@ -134,7 +134,7 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => '532735141260fc806d9f4e1a8aa1ecdb768007b2a0f3a459bd909d958b76c01a',
+    'config/services.yaml' => '86f6a44a1e22b7561aab2f514595a92f9dc18dcb65932471fa4cee4a345ccf2e',
     'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
@@ -168,7 +168,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '532735141260fc806d9f4e1a8aa1ecdb768007b2a0f3a459bd909d958b76c01a',
+    'config/services.yaml' => '86f6a44a1e22b7561aab2f514595a92f9dc18dcb65932471fa4cee4a345ccf2e',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -327,7 +327,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '532735141260fc806d9f4e1a8aa1ecdb768007b2a0f3a459bd909d958b76c01a',
+    'config/services.yaml' => '86f6a44a1e22b7561aab2f514595a92f9dc18dcb65932471fa4cee4a345ccf2e',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -4122,6 +4122,18 @@ const REVIEWED_FEATURE_ACCESS = [
         'contract' => 'Kadupul\\Navigation\\Application\\Port\\ManagementCatalogAccess',
         'adapter' => 'Kadupul\\Navigation\\Infrastructure\\Persistence\\DbalManagementCatalogAccess',
         'sources' => MANAGEMENT_CATALOG_ACCESS_SOURCES,
+    ],
+    // The aggregate template editor checks the Aggregate Templates realm itself, before the
+    // worker that reads or writes starts; these keys precede the list page's prefix,
+    // which uses AdministrationListAccess.
+    '/templates/aggregates/actions' => [
+        'label' => 'aggregate template',
+        'realm' => 5,
+        'contract' => 'Kadupul\\Graphing\\Application\\Port\\AggregateTemplateEditorAccess',
+        'adapter' => 'Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyAggregateTemplateEditorAccess',
+        'sources' => [
+            'src/Graphing/Infrastructure/Legacy/LegacyAggregateTemplateEditorAccess.php' => '50c43c752b03e5d5b00708f3b24e1561a62a24a30a7f618aa0b1727b186b01f0',
+        ],
     ],
     // The device template editor checks the Device Templates realm itself, before the
     // worker that reads or writes starts; these keys precede the list page's prefix,
