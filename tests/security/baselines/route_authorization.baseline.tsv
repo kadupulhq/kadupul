@@ -246,6 +246,7 @@ platform_about	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\AboutCo
 platform_about_legacy	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\LegacyAboutController::__invoke	imperative check in the action
 platform_console	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\ConsoleHomeController::__invoke	imperative check in the action
 platform_console_login_post	public	Kadupul\Platform\Infrastructure\Symfony\Controller\ConsoleHomeController::loginPost	compatibility login POST; 307 to the fixed installation login URL
+platform_csp_report	public	Kadupul\Platform\Infrastructure\Symfony\Controller\CspReportController::__invoke	CSP violation report sink; browsers post reports without credentials; bounded body, no session or database read
 platform_diagnostics_boost	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\SystemDiagnosticsController::__invoke	imperative check in the action
 platform_diagnostics_changelog	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\SystemDiagnosticsController::__invoke	imperative check in the action
 platform_diagnostics_data_query_cache	legacy	Kadupul\Platform\Infrastructure\Symfony\Controller\SystemDiagnosticsController::__invoke	imperative check in the action

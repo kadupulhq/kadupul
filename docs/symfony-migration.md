@@ -3680,3 +3680,14 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+## CSP report endpoint
+
+`csp_report.php` forwards to the anonymous `app.php/csp-report` route. The
+route keeps the legacy replies (405 for any method but POST, 400 with a
+plain-text reason, 204 for an accepted report), the 16 KB body limit and the
+30 logged reports per client address and minute, now counted by a Symfony
+rate limiter under `var/`. It reads no session, setting or database row. See
+[the graph viewing batch record](migrations/graph-viewing-batch.md) for the
+behaviour table, the measured kernel cost and why the graph pages of the same
+batch wait for the Symfony guest authenticator.
