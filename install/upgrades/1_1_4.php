@@ -1,62 +1,64 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-function upgrade_to_1_1_4() {
-	db_install_add_key('cdef', 'index', 'hash', array('hash'));
-	db_install_drop_key('cdef_items', 'index', 'cdef_id');
-	db_install_add_key('cdef_items', 'index', 'cdef_id_sequence', array('cdef_id', 'sequence'));
+function upgrade_to_1_1_4()
+{
+    db_install_add_key('cdef', 'index', 'hash', array('hash'));
+    db_install_drop_key('cdef_items', 'index', 'cdef_id');
+    db_install_add_key('cdef_items', 'index', 'cdef_id_sequence', array('cdef_id', 'sequence'));
 
-	db_install_drop_key('data_input_fields', 'index', 'type_code');
-	db_install_add_key('data_input_fields', 'index', 'type_code_data_input_id', array('type_code', 'data_input_id'));
+    db_install_drop_key('data_input_fields', 'index', 'type_code');
+    db_install_add_key('data_input_fields', 'index', 'type_code_data_input_id', array('type_code', 'data_input_id'));
 
-	db_install_drop_key('data_local', 'index', 'host_id');
-	db_install_add_key('data_local', 'index', 'host_id_snmp_query_id', array('host_id', 'snmp_query_id'));
+    db_install_drop_key('data_local', 'index', 'host_id');
+    db_install_add_key('data_local', 'index', 'host_id_snmp_query_id', array('host_id', 'snmp_query_id'));
 
-	db_install_drop_key('snmpagent_cache', 'index', 'mib');
-	db_install_add_key('snmpagent_cache', 'index', 'mib_name', array('mib', 'name'));
+    db_install_drop_key('snmpagent_cache', 'index', 'mib');
+    db_install_add_key('snmpagent_cache', 'index', 'mib_name', array('mib', 'name'));
 
-	db_install_add_key('host', 'index', 'hostname', array('hostname'));
+    db_install_add_key('host', 'index', 'hostname', array('hostname'));
 
-	db_install_drop_key('snmpagent_managers_notifications', 'index', 'manager_id');
-	db_install_drop_key('snmpagent_managers_notifications', 'index', 'manager_id2');
-	db_install_add_key('snmpagent_managers_notifications', 'index', 'manager_id_notification', array('manager_id', 'notification'));
+    db_install_drop_key('snmpagent_managers_notifications', 'index', 'manager_id');
+    db_install_drop_key('snmpagent_managers_notifications', 'index', 'manager_id2');
+    db_install_add_key('snmpagent_managers_notifications', 'index', 'manager_id_notification', array('manager_id', 'notification'));
 
-	db_install_drop_key('snmpagent_notifications_log', 'index', 'manager_id');
-	db_install_drop_key('snmpagent_notifications_log', 'index', 'manager_id2');
-	db_install_add_key('snmpagent_notifications_log', 'index', 'manager_id_notification', array('manager_id', 'notification'));
+    db_install_drop_key('snmpagent_notifications_log', 'index', 'manager_id');
+    db_install_drop_key('snmpagent_notifications_log', 'index', 'manager_id2');
+    db_install_add_key('snmpagent_notifications_log', 'index', 'manager_id_notification', array('manager_id', 'notification'));
 
-	db_install_drop_key('user_auth_group_members', 'index', 'group_id');
-	db_install_drop_key('user_auth_group_realm', 'index', 'group_id');
-	db_install_drop_key('user_log', 'index', 'username');
+    db_install_drop_key('user_auth_group_members', 'index', 'group_id');
+    db_install_drop_key('user_auth_group_realm', 'index', 'group_id');
+    db_install_drop_key('user_log', 'index', 'username');
 
-	db_install_add_key('vdef', 'index', 'hash', array('hash'));
+    db_install_add_key('vdef', 'index', 'hash', array('hash'));
 
-	db_install_drop_key('vdef_items', 'index', 'vdef_id');
-	db_install_add_key('vdef_items', 'index', 'vdef_id_sequence', array('vdef_id', 'sequence'));
+    db_install_drop_key('vdef_items', 'index', 'vdef_id');
+    db_install_add_key('vdef_items', 'index', 'vdef_id_sequence', array('vdef_id', 'sequence'));
 
-	db_install_add_key('graph_templates_item', 'index', 'lgi_gti', array('local_graph_id', 'graph_template_id'));
-	db_install_add_key('poller_item', 'index', 'poller_id_host_id', array('poller_id', 'host_id'));
+    db_install_add_key('graph_templates_item', 'index', 'lgi_gti', array('local_graph_id', 'graph_template_id'));
+    db_install_add_key('poller_item', 'index', 'poller_id_host_id', array('poller_id', 'host_id'));
 
-	if (!db_column_exists('automation_networks', 'site_id')) {
-		db_install_execute('ALTER TABLE `automation_networks` ADD COLUMN `site_id` INT UNSIGNED DEFAULT "1" AFTER `poller_id`');
-	}
+    if (!db_column_exists('automation_networks', 'site_id')) {
+        db_install_execute('ALTER TABLE `automation_networks` ADD COLUMN `site_id` INT UNSIGNED DEFAULT "1" AFTER `poller_id`');
+    }
 
-	if (!db_column_exists('graph_tree_items', 'site_id')) {
-		db_install_execute(
-			'ALTER TABLE `graph_tree_items`
+    if (!db_column_exists('graph_tree_items', 'site_id')) {
+        db_install_execute(
+            'ALTER TABLE `graph_tree_items`
 				ADD COLUMN `site_id` INT UNSIGNED DEFAULT "0" AFTER `host_id`,
 				ADD INDEX `site_id` (`site_id`)'
-		);
-	}
+        );
+    }
 
-	if (!db_column_exists('graph_tree_items', 'graph_regex')) {
-		db_install_execute(
-			'ALTER TABLE `graph_tree_items`
+    if (!db_column_exists('graph_tree_items', 'graph_regex')) {
+        db_install_execute(
+            'ALTER TABLE `graph_tree_items`
 				ADD COLUMN `graph_regex` VARCHAR(60) DEFAULT "" AFTER `sort_children_type`,
 				ADD COLUMN `host_regex` VARCHAR(60) DEFAULT "" AFTER `graph_regex`'
-		);
-	}
+        );
+    }
 }
