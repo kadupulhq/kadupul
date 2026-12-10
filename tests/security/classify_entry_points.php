@@ -69,12 +69,6 @@ const SELF_GATED = [
         'own session check; action=checkpass answers anonymously with the password policy verdict',
         'refusal',
     ],
-    'csp_report.php' => [
-        'anonymous-allowed',
-        "require_once(__DIR__ . '/lib/csp_report_endpoint.php')",
-        'CSP violation report sink; browsers post reports without credentials',
-        'anchor',
-    ],
     'graph_realtime.php' => [
         'realm:25',
         '$user_id < 1 || !is_realm_allowed(25)',
@@ -108,6 +102,7 @@ const UNGATED = [];
 // Symfony routes that deliberately answer without an actor.
 const ANONYMOUS_ROUTES = [
     'health' => 'liveness probe; returns a fixed status document',
+    'platform_csp_report' => 'CSP violation report sink; browsers post reports without credentials; bounded body, per-address log cap, no session or database read',
     'platform_console_login_post' => 'compatibility POST uses a fixed installation login URL and preserves the body with 307; no request-selected destination',
 ];
 // Actions that read the actor without the guard shape, traced by hand. The
