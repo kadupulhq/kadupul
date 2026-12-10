@@ -11,7 +11,12 @@ namespace Kadupul\Tests;
 
 use Kadupul\Platform\Domain\TemplateExchange\ImportKind;
 use Kadupul\Platform\Infrastructure\Package\FilesystemImportStaging;
+use Kadupul\Platform\Infrastructure\Package\ImportStagingFault;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+
+// Loaded with the test classes, before any test stages a file, so the staging class's calls resolve to these.
+require_once __DIR__ . '/import_staging_filesystem_functions.php';
 
 /** Staged uploads are private to the account and kind that staged them, expire, and are never followed through links. */
 final class FilesystemImportStagingTest extends TestCase
@@ -28,6 +33,7 @@ final class FilesystemImportStagingTest extends TestCase
 
     protected function tearDown(): void
     {
+        ImportStagingFault::$function = null;
         foreach ([$this->directory, $this->root] as $directory) {
             foreach (glob($directory . '/{,.}*', GLOB_BRACE) ?: [] as $entry) {
                 if (in_array(basename($entry), ['.', '..'], true)) {
@@ -159,6 +165,94 @@ final class FilesystemImportStagingTest extends TestCase
         self::assertNull($linkedStaging->path(42, ImportKind::Template, $token));
         $this->expectException(\RuntimeException::class);
         $linkedStaging->stage(42, ImportKind::Template, 'bytes');
+    }
+
+    /** @return iterable<string, array{string, int|false}> */
+    public static function stagingFailures(): iterable
+    {
+        yield 'the file cannot be created' => ['fopen', false];
+        yield 'its mode cannot be restricted' => ['chmod', false];
+        yield 'a write fails' => ['fwrite', false];
+        yield 'a write accepts nothing, as on a full volume' => ['fwrite', 0];
+        yield 'the bytes cannot be flushed' => ['fflush', false];
+    }
+
+    #[DataProvider('stagingFailures')]
+    public function testAFailedWriteStagesNothingAndLeavesNoPartialFile(string $function, int|false $result): void
+    {
+        $staging = new FilesystemImportStaging($this->directory);
+        $kept = $staging->stage(42, ImportKind::Template, 'kept');
+        ImportStagingFault::$function = $function;
+        ImportStagingFault::$result = $result;
+
+        try {
+            $staging->stage(42, ImportKind::Template, 'bytes that do not reach the volume');
+            self::fail('A failed write was reported as staged.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Unable to stage the upload.', $error->getMessage());
+        }
+        self::assertNull(ImportStagingFault::$function, 'The staging class made the call that was asked to fail');
+        // Only the earlier upload remains: nothing truncated is left for a later confirm to import.
+        self::assertSame([(string) $staging->path(42, ImportKind::Template, $kept)], glob($this->directory . '/*'));
+        self::assertSame('kept', file_get_contents((string) $staging->path(42, ImportKind::Template, $kept)));
+    }
+
+    public function testAShortWriteIsContinuedUntilEveryByteIsStaged(): void
+    {
+        $staging = new FilesystemImportStaging($this->directory);
+        ImportStagingFault::$function = 'fwrite';
+        ImportStagingFault::$result = 3;
+
+        $token = $staging->stage(42, ImportKind::Package, "bytes\0sent in two writes");
+
+        self::assertNull(ImportStagingFault::$function);
+        self::assertSame("bytes\0sent in two writes", file_get_contents((string) $staging->path(42, ImportKind::Package, $token)));
+    }
+
+    public function testAClaimThatCannotMoveTheUploadLeavesItStaged(): void
+    {
+        $staging = new FilesystemImportStaging($this->directory);
+        $token = $staging->stage(42, ImportKind::Template, 'staged');
+        $staged = (string) $staging->path(42, ImportKind::Template, $token);
+        ImportStagingFault::$function = 'rename';
+
+        self::assertNull($staging->claim(42, ImportKind::Template, $token));
+        self::assertNull(ImportStagingFault::$function);
+        self::assertSame([$staged], glob($this->directory . '/*'), 'Nothing was claimed, so the upload can still be confirmed');
+        self::assertSame(substr($staged, 0, -strlen('upload')) . 'claimed', $staging->claim(42, ImportKind::Template, $token));
+    }
+
+    public function testReleaseAndDiscardIgnoreAnAccountOrTokenThisClassNeverIssued(): void
+    {
+        $staging = new FilesystemImportStaging($this->directory);
+        $token = $staging->stage(42, ImportKind::Template, 'staged');
+        $claimed = (string) $staging->claim(42, ImportKind::Template, $token);
+
+        foreach ([[0, $token], [42, '../' . $token], [42, strtoupper($token)], [42, '']] as [$actor, $invalid]) {
+            $staging->release($actor, ImportKind::Template, $invalid);
+            $staging->discard($actor, ImportKind::Template, $invalid);
+        }
+        self::assertSame([$claimed], glob($this->directory . '/*'));
+
+        // Before anything was staged there is no directory to look in.
+        $unused = new FilesystemImportStaging($this->root . '/unused');
+        $unused->release(42, ImportKind::Template, $token);
+        $unused->discard(42, ImportKind::Template, $token);
+        self::assertDirectoryDoesNotExist($this->root . '/unused');
+    }
+
+    public function testADirectoryThatCannotBeCreatedRefusesToStage(): void
+    {
+        // A regular file stands where the parent directory would be.
+        self::assertNotFalse(file_put_contents($this->root . '/occupied', 'not a directory'));
+
+        try {
+            (new FilesystemImportStaging($this->root . '/occupied/staging'))->stage(42, ImportKind::Template, 'bytes');
+            self::fail('An upload was staged under a regular file.');
+        } catch (\RuntimeException $error) {
+            self::assertSame('Unable to stage the upload.', $error->getMessage());
+        }
+        self::assertSame('not a directory', file_get_contents($this->root . '/occupied'));
     }
 
     public function testAnUnwritableDirectoryRefusesToStage(): void

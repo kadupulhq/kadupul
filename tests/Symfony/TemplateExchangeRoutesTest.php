@@ -53,6 +53,7 @@ final class TemplateExchangeRoutesTest extends TestCase
     /** @var list<array<int, mixed>> */
     private array $calls = [];
     private ?\Throwable $failure = null;
+    private ?\Throwable $catalogFailure = null;
     /** @var (\Closure(string): void)|null runs inside the worker's import */
     private ?\Closure $duringImport = null;
     private ExportedTemplate $exported;
@@ -90,9 +91,9 @@ final class TemplateExchangeRoutesTest extends TestCase
         $container->set(RealmAccessChecker::class, $realms);
 
         $catalog = $this->createMock(TemplateExchangeCatalog::class);
-        $catalog->method('exportItems')->willReturnCallback(fn(ExportType $type): array => $type === ExportType::DeviceTemplate
-            ? [5 => 'Cisco Router', 6 => 'Cisco Router', 9 => self::HOSTILE . "\r\nX-Injected: 1"] : []);
-        $catalog->method('dataSourceProfiles')->willReturn([1 => 'System Default', 2 => self::HOSTILE]);
+        $catalog->method('exportItems')->willReturnCallback(fn(ExportType $type): array => $this->catalogFailure !== null ? throw $this->catalogFailure : ($type === ExportType::DeviceTemplate
+            ? [5 => 'Cisco Router', 6 => 'Cisco Router', 9 => self::HOSTILE . "\r\nX-Injected: 1"] : []));
+        $catalog->method('dataSourceProfiles')->willReturnCallback(fn(): array => $this->catalogFailure !== null ? throw $this->catalogFailure : [1 => 'System Default', 2 => self::HOSTILE]);
         $catalog->method('defaultProfile')->willReturn(1);
         $catalog->method('graphDefaults')->willReturn(['image_format' => 3, 'graph_width' => 700, 'graph_height' => 200]);
         $container->set(TemplateExchangeCatalog::class, $catalog);
@@ -264,6 +265,94 @@ final class TemplateExchangeRoutesTest extends TestCase
         self::assertSame(502, $failed->getStatusCode());
         self::assertStringContainsString('The export failed. Reload before retrying.', (string) $failed->getContent());
         self::assertStringNotContainsString('worker exited', (string) $failed->getContent());
+    }
+
+    public function testACatalogThatCannotBeReadStopsEveryPageBeforeTheWorker(): void
+    {
+        $token = $this->previewToken('/templates/import', $this->file('template.xml', $this->templateXml()));
+        $this->calls = [];
+        $this->catalogFailure = new \RuntimeException('SQLSTATE[HY000] [2002] Connection refused');
+
+        $export = $this->get('/templates/export?export_type=host_template');
+        self::assertSame(502, $export->getStatusCode());
+        self::assertSame('Unable to load the templates. Reload before retrying.', $export->getContent());
+        self::assertSame(502, $this->exportPost('/templates/export?export_type=host_template', ['export_item_id' => '5', 'output_format' => '3'])->getStatusCode());
+        foreach (['/templates/import', '/templates/packages'] as $path) {
+            $page = $this->get($path);
+            self::assertSame(502, $page->getStatusCode(), $path);
+            self::assertSame('Unable to load the import form. Reload before retrying.', $page->getContent());
+            self::assertSame('no-store, private', $page->headers->get('Cache-Control'));
+        }
+        self::assertSame(502, $this->upload('/templates/import', $this->file('template.xml', $this->templateXml()))->getStatusCode());
+        $confirm = $this->confirm('/templates/import/confirm', $token, ['hash_0d0000a1b2c3']);
+        self::assertSame(502, $confirm->getStatusCode());
+        self::assertStringNotContainsString('SQLSTATE', (string) $confirm->getContent());
+        self::assertSame([], $this->calls);
+        self::assertCount(1, $this->staged(), 'The upload is still there to confirm once the database answers');
+
+        $this->catalogFailure = null;
+        self::assertSame(303, $this->confirm('/templates/import/confirm', $token, ['hash_0d0000a1b2c3'])->getStatusCode());
+    }
+
+    public function testTheImportPagesAcceptOnlyTheirOwnQuery(): void
+    {
+        foreach (['/templates/import', '/templates/packages'] as $path) {
+            foreach (['?debug=1', '?imported=2', '?imported=1&debug=1', '?imported[]=1'] as $query) {
+                $response = $this->get($path . $query);
+                self::assertSame(400, $response->getStatusCode(), $path . $query);
+                self::assertSame('Invalid import request.', $response->getContent());
+            }
+            self::assertSame(200, $this->get($path . '?imported=1')->getStatusCode(), $path);
+        }
+        self::assertSame(400, $this->upload('/templates/import?debug=1', $this->file('template.xml', $this->templateXml()))->getStatusCode());
+        self::assertSame([], $this->calls);
+        self::assertSame([], $this->staged());
+    }
+
+    public function testASelectionMustBeAPlainListOfNames(): void
+    {
+        $token = $this->previewToken('/templates/import', $this->file('template.xml', $this->templateXml()));
+        $this->calls = [];
+        $fields = ['_token' => 'csrf-token', 'token' => $token, 'options' => ['data_source_profile' => '0', 'image_format' => '3', 'graph_height' => '200', 'graph_width' => '700']];
+        foreach ([
+            'keyed selection' => ['selection' => ['first' => 'hash_0d0000a1b2c3']],
+            'keyed files' => ['selection' => ['hash_0d0000a1b2c3'], 'files' => [2 => 'scripts/a.php']],
+            'nested selection' => ['selection' => [['hash_0d0000a1b2c3']]],
+            'selection that is not a list' => ['selection' => 'hash_0d0000a1b2c3'],
+        ] as $case => $selection) {
+            $response = $this->kernel->handle(Request::create('/templates/import/confirm', 'POST', ['import_confirm' => $fields] + $selection, server: ['HTTP_ORIGIN' => 'http://localhost']));
+            self::assertSame(400, $response->getStatusCode(), $case);
+            self::assertSame('Invalid import selection.', $response->getContent(), $case);
+        }
+        self::assertSame([], $this->calls);
+        self::assertCount(1, $this->staged(), 'A refused selection does not claim the upload');
+    }
+
+    public function testAFileComparisonThatIsDeniedRefusedOrFailsShowsNoDifference(): void
+    {
+        $this->preview = new ImportPreview([], [['name' => 'scripts/a.php', 'statuses' => ['writable', 'differences']]], ['name' => 'Signed', 'author' => '', 'homepage' => '', 'email' => '', 'version' => '', 'copyright' => '', 'class' => '']);
+        $token = $this->previewToken('/templates/packages', $this->file('package.xml.gz', self::package()));
+        $path = '/templates/packages/diff?token=' . $token . '&file=scripts/a.php';
+
+        foreach ([
+            [new TemplateExchangeDenied('revoked'), 403, 'Access denied.'],
+            [new \InvalidArgumentException('The worker refused the request.'), 400, 'Invalid file comparison request.'],
+            [new \RuntimeException('worker exited 255'), 502, 'Unable to compare the file. Reload before retrying.'],
+        ] as [$failure, $status, $message]) {
+            $this->failure = $failure;
+            $this->calls = [];
+            $response = $this->get($path);
+            self::assertSame($status, $response->getStatusCode(), $failure::class);
+            self::assertSame($message, $response->getContent(), $failure::class);
+            self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
+            self::assertSame(['diff', 42], array_slice($this->calls[0], 0, 2));
+        }
+        self::assertCount(1, $this->staged(), 'A failed comparison leaves the upload for the confirm step');
+
+        $this->failure = null;
+        self::assertSame(200, $this->get($path)->getStatusCode());
+        self::assertSame(400, $this->get('/templates/packages/diff?token=' . $token . '&file=' . rawurlencode("scripts/a\n.php"))->getStatusCode());
+        self::assertSame(400, $this->get('/templates/packages/diff?token=' . $token)->getStatusCode());
     }
 
     public function testTemplateUploadNeedsItsTokenAndAnXmlFile(): void
