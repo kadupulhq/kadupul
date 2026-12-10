@@ -98,6 +98,10 @@ namespace {
     {
         return $number === 1 ? $singular : $plural;
     }
+    function html_escape(mixed $text): string
+    {
+        return htmlspecialchars((string) $text, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
+    }
     function __esc(string $text, mixed ...$arguments): string
     {
         return htmlspecialchars(__($text, ...$arguments));
@@ -178,11 +182,17 @@ namespace {
             return;
         }
         \TemplateWriterFixture\Trace::$finished = true;
+        // Whatever the page printed (an exit leaves the buffer open) is reported, not mixed into the JSON.
+        $printed = '';
+        while (ob_get_level() > 0) {
+            $printed = ob_get_clean() . $printed;
+        }
         $tables = [];
         foreach ($scenario['dump'] as $table => $order) {
             $tables[$table] = $legacy->query('SELECT * FROM `' . $table . '` ORDER BY ' . $order)->fetchAll(PDO::FETCH_ASSOC);
         }
         echo json_encode([
+            'output' => $printed,
             'redirects' => \TemplateWriterFixture\Trace::$redirects,
             'hooks' => \TemplateWriterFixture\Trace::$hooks,
             'calls' => \TemplateWriterFixture\Trace::$calls,
@@ -197,6 +207,5 @@ namespace {
     ob_start();
     $entry = '\\TemplateWriterFixture\\' . $scenario['entry'];
     $entry(...($scenario['arguments'] ?? []));
-    ob_end_clean();
     $finish();
 }

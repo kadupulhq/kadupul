@@ -167,6 +167,8 @@ final class InstallationConfiguration implements LegacyConfiguration
             'admin_users', 'admin_user_groups', 'admin_user_domains', 'admin_discovered_devices', 'admin_collectors', 'admin_trees', 'admin_rrd_candidates', 'admin_snmp_objects', 'admin_snmp_notifications', 'admin_login_history', 'admin_device_templates', 'admin_graph_templates', 'admin_data_templates', 'admin_aggregate_templates',
             'admin_data_queries', 'admin_snmp_options', 'admin_graph_rules', 'admin_tree_rules', 'admin_networks', 'admin_notification_receivers',
             'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
+            // Spike removal works on the collector's own RRD files, as spikekill.php did; the RRD Cleaner answers 409 there.
+            'graphing_spike_removal', 'graphing_spike_removal_legacy', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy',
             'graph_vdefs', 'graph_vdef_create', 'graph_vdef_edit', 'graph_vdef_item_edit', 'graph_vdef_item_delete', 'graph_vdef_item_reorder', 'graph_vdef_action', 'graph_vdef_legacy',
         ], true)) {
             throw new \RuntimeException('The Symfony application requires the primary MySQL installation outside supported online collector administration routes.');

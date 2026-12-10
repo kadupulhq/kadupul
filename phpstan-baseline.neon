@@ -8983,12 +8983,6 @@ parameters:
 			path: src/Platform/Domain/Diagnostics/DiagnosticFilters.php
 
 		-
-			message: '#^Method Kadupul\\Platform\\Domain\\RrdCheck\\RrdCheckFilters\:\:fromQuery\(\) has parameter \$query with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Platform/Domain/RrdCheck/RrdCheckFilters.php
-
-		-
 			message: '#^Offset 2 on array\{non\-empty\-string, string, ''''\|''NULL'', string, string\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1

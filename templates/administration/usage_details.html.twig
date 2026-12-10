@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'usage-details', prefix: 'usage', yes_no: ['resolved', 'branch_resolved']} %}
+{% block note %}<p>{{ 'Stored associations only. Missing references remain visible; expressions are not evaluated and operational actions remain in the existing editor.'|trans }}</p>{% endblock %}

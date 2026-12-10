@@ -33,7 +33,6 @@ test('terminating production functions expose the never contract', function (str
     $reflection = new \ReflectionFunction($namespace . '\\' . $function);
     expect((string) $reflection->getReturnType())->toBe('never');
 })->with([
-    ['automation_devices.php', 'purge_discovery_results'],
     ['cli/md5sum.php', 'fail'],
     ['graphs.php', 'form_save'],
     ['include/csrf.php', 'csrf_error_callback'],
@@ -44,9 +43,6 @@ test('terminating production functions expose the never contract', function (str
     ['lib/functions.php', 'cacti_redirect'],
     ['lib/html_reports.php', 'reports_form_save'],
     ['lib/html_validate.php', 'die_html_input_error'],
-    ['tree.php', 'tree_down'],
-    ['tree.php', 'tree_up'],
-    ['tree.php', 'tree_dnd'],
     ['user_admin.php', 'update_policies'],
     ['user_group_admin.php', 'update_policies'],
     ['tools/migrate/assess.php', 'fail'],
