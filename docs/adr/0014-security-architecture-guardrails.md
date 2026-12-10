@@ -166,9 +166,10 @@ output checker therefore names each such template, the hooks it prints and
 how many `|raw` uses that takes, in `PLUGIN_HOOK_OUTPUT`; the baseline may
 rise for those entries up to that count and for nothing else. Adding a name
 is a reviewed change to the checker, which CI runs from the base revision as
-well, so a change cannot add a name and use it at once. The first entry is
+well, so a change cannot add a name and use it at once. The entries are
 the System Utilities page, for `utilities_action`, `utilities_array` and
-`utilities_list`.
+`utilities_list`, and the Technical Support page, for `utilities_tab` and
+`custom_version_info`.
 
 Each check fails closed. A missing baseline, an unreadable base revision, an
 unknown controller or an empty route list fails the run.
