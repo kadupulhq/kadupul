@@ -1105,7 +1105,7 @@ switch (get_nfilter_request_var('action')) {
 			viewGraphs();
 		});
 
-		<?php html_graph_template_multiselect('list');?>
+		<?php html_graph_template_multiselect();?>
 	});
 	</script>
 	<?php

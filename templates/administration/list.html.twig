@@ -17,18 +17,39 @@ SPDX-License-Identifier: GPL-2.0-or-later
     'snmp-options': {create: 'automation_snmp_option_create', edit: 'automation_snmp_option_edit', action: 'automation_snmp_option_action', limit: constant('Kadupul\\Automation\\Application\\Port\\SnmpOptionStore::MAX_SELECTION')},
     'graph-rules': {create: 'automation_graph_rule_create', action: 'automation_graph_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\GraphRuleStore::MAX_SELECTION')},
     'tree-rules': {create: 'automation_tree_rule_create', action: 'automation_tree_rule_action', limit: constant('Kadupul\\Automation\\Application\\Port\\TreeRuleStore::MAX_SELECTION')},
-    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')}
+    'data-queries': {create: 'data_query_create', edit: 'data_query_graphs', action: 'data_query_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\DataQueryTemplateStore::MAX_SELECTION')},
+    'networks': {create: 'automation_network_create', edit: 'automation_network_edit', action: 'automation_network_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveryNetworkStore::MAX_SELECTION')},
+    'trees': {create: 'graph_tree_create', edit: 'graph_tree_edit', action: 'graph_tree_action', limit: constant('Kadupul\\Graphing\\Application\\Port\\TreeStore::MAX_SELECTION')},
+    'discovered-devices': {action: 'automation_discovered_device_action', limit: constant('Kadupul\\Automation\\Application\\Port\\DiscoveredDeviceStore::MAX_SELECTION')}
 }[screen.value] ?? null %}
+{# Screens whose editor is a Symfony route while their bulk actions are still the PHP form. #}
+{% set editor = {
+    'device-templates': {create: 'device_template_create', edit: 'device_template_edit'}
+}[screen.value] ?? null %}
+{# The order arrows move a tree past its neighbour in display order, so they show only while the list is in that order. #}
+{% set tree_order = screen.value == 'trees' and filters.sort_column == 'sequence' and filters.sort_direction == 'ASC' %}
 <h1>{{ screen.title|trans }}</h1>
 {% if not native and screen.legacyScript != 'utilities.php' %}<p>{{ 'Changes and advanced filters use the existing administration forms.'|trans }}</p>{% endif %}
 {% if screen.value == 'rrd-candidates' %}<p>{{ 'This view reads the last recorded scan. Refresh and cleanup use the existing RRD Cleaner.'|trans }}</p>{% endif %}
 <p>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}
-    {% if native %}
+    {% if screen.value == 'discovered-devices' %}
+    {# The export follows the list's search; Purge asks for confirmation and an optional Network. #}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed routes; the filter is URL encoded by path(). #}
+    <a href="{{ path('automation_discovered_device_export', filters.filter is same as('') ? {} : {filter: filters.filter}) }}">{{ 'Export'|trans({}, 'automation') }}</a>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path('automation_discovered_device_purge') }}">{{ 'Purge'|trans({}, 'automation') }}</a>
+    {% elseif native %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <a href="{{ path(native.create) }}">{{ 'Create'|trans }}</a>
     {% else %}
-    {% if screen.creatable %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.editQuery|url_encode }}">{{ 'Create'|trans }}</a>{% endif %}
+    {% if editor %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <a href="{{ path(editor.create) }}">{{ 'Create'|trans }}</a>
+    {% elseif screen.creatable %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script and action below the validated installation root. #}
+    <a href="{{ installation_path(screen.legacyScript) }}?{{ screen.editQuery|url_encode }}">{{ 'Create'|trans }}</a>
+    {% endif %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Enum-owned script; query values are URL encoded then attribute escaped. #}
     {% if screen.legacyScript != 'utilities.php' %}<a href="{{ installation_path(screen.legacyScript) }}?{{ screen.legacyQuery|merge({filter: filters.filter, rows: filters.rows})|url_encode }}">{{ 'Bulk actions and advanced filters'|trans }}</a>{% endif %}
     {% endif %}
@@ -76,20 +97,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
 {# The selection is a GET form: each button opens its confirmation page, which carries the CSRF token and writes. #}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
 <form method="get" action="{{ path(native.action, {operation: 'delete'}) }}" aria-describedby="administration-list-selection">
-<p id="administration-list-selection">{% if screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
+<p id="administration-list-selection">{% if screen.value == 'graph-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree_rule') }}{% elseif screen.value == 'trees' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'tree') }}{% elseif screen.value == 'data-queries' %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'data_query') }}{% else %}{{ 'Select up to %count% rows at a time.'|trans({'%count%': native.limit}, 'automation') }}{% endif %}</p>
 {% endif %}
 <table class="cactiTable" id="administration-list">
     <caption>{{ screen.title|trans }}</caption>
-    <thead><tr>{% if screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}</tr></thead>
+    <thead><tr>{% if screen.value == 'graph-rules' %}<th scope="col">{{ 'Select'|trans({}, 'graph_rule') }}</th>{% elseif screen.value == 'tree-rules' %}<th scope="col">{{ 'Select'|trans({}, 'tree_rule') }}</th>{% elseif screen.value == 'trees' %}<th scope="col">{{ 'Select'|trans({}, 'tree') }}</th>{% elseif screen.value == 'data-queries' %}<th scope="col">{{ 'Select'|trans({}, 'data_query') }}</th>{% elseif native %}<th scope="col">{{ 'Select'|trans({}, 'automation') }}</th>{% endif %}{% for column, label in screen.columns %}{{ lists.sort_header(route, filters|merge({page: 1}), column, label, 'administration') }}{% endfor %}{% if tree_order %}<th scope="col">{{ 'Order'|trans({}, 'tree') }}</th>{% endif %}</tr></thead>
     <tbody>
     {% for record in records %}
         <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
-        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
+        {% if screen.value == 'graph-rules' %}{{ lists.selection_cell(record.id, record.name, 'graph_rule') }}{% elseif screen.value == 'tree-rules' %}{{ lists.selection_cell(record.id, record.name, 'tree_rule') }}{% elseif screen.value == 'trees' %}{{ lists.selection_cell(record.id, record.name, 'tree') }}{% elseif screen.value == 'discovered-devices' %}{{ lists.selection_cell(record.id, (record.name is same as('') or record.name is null ? 'unknown' : record.name) ~ ' (' ~ record.ip ~ ')', 'automation') }}{% elseif screen.value == 'data-queries' %}{{ lists.selection_cell(record.id, record.name, 'data_query') }}{% elseif native %}{{ lists.selection_cell(record.id, record.name, 'automation') }}{% endif %}
         {% for column, label in screen.columns %}
             {% set value = record[column] %}
             <td>{% if column == 'name' and screen.editable %}
                 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Script/action are enum constants or a fixed route, ID is read from its numeric primary key, and the query is URL encoded. #}
-                <a class="linkEditMain" href="{{ (native.edit ?? null) ? path(native.edit, {id: record.id}) : installation_path(screen.legacyScript) ~ '?' ~ screen.editQuery(record.id)|url_encode }}">{{ value is same as('') or value is null ? 'Unnamed'|trans : value }}</a>
+                <a class="linkEditMain" href="{{ (native.edit ?? editor.edit ?? null) ? path(native.edit ?? editor.edit, {id: record.id}) : installation_path(screen.legacyScript) ~ '?' ~ screen.editQuery(record.id)|url_encode }}">{{ value is same as('') or value is null ? 'Unnamed'|trans : value }}</a>
             {% if screen.value == 'graph-templates' %}
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed child route and numeric template identity. #}
                     <a href="{{ path('management_graph_template_items', {id: record.id}) }}">{{ 'Graph Items'|trans({}, 'management') }}</a>
@@ -112,6 +133,70 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route and the template/query numeric primary key. #}
                     <a href="{{ path(metadataRoutes[screen.value], {id: record.id}) }}">{{ 'Device Templates'|trans({}, 'management') }}</a>
                 {% endif %}
+
+                {% set queueRoutes = {"collectors": {"queue_collector_polling_cache": "Collector Polling Cache Records", "queue_collector_polling_schedules": "Collector Polling Schedule Summary", "queue_collector_pending_samples": "Collector Pending Sample Summary", "queue_collector_rejected_samples": "Collector Rejected Sample Summary", "queue_collector_boost_backlog": "Collector Boost Backlog Summary"}, "data-templates": {"queue_data_template_polling_cache": "Data Template Polling Cache Records", "queue_data_template_polling_schedules": "Data Template Polling Schedule Summary", "queue_data_template_pending_samples": "Data Template Pending Sample Summary", "queue_data_template_rejected_samples": "Data Template Rejected Sample Summary", "queue_data_template_boost_backlog": "Data Template Boost Backlog Summary"}} %}
+                {% for destination, label in queueRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed queue routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set presentationRoutes = {"graph-templates": {"presentation_graph_scaling": "Graph Template Scaling Settings", "presentation_graph_grid": "Graph Template Grid Settings", "presentation_graph_axes": "Graph Template Axes Settings", "presentation_graph_legend": "Graph Template Legend Settings", "presentation_graph_units": "Graph Template Units Settings"}, "aggregate-templates": {"presentation_aggregate_scaling": "Aggregate Template Scaling Settings", "presentation_aggregate_grid": "Aggregate Template Grid Settings", "presentation_aggregate_axes": "Aggregate Template Axes Settings", "presentation_aggregate_legend": "Aggregate Template Legend Settings", "presentation_aggregate_units": "Aggregate Template Units Settings"}} %}
+                {% for destination, label in presentationRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed presentation routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set collectionRoutes = {"collectors": {"collection_collector_sites": "Collector Site Summary", "collection_collector_device_templates": "Collector Device Template Summary", "collection_collector_query_assignments": "Collector Query Assignments", "collection_collector_data_templates": "Collector Data Template Summary", "collection_collector_graph_templates": "Collector Graph Template Summary", "collection_collector_reindex_summary": "Collector Reindex Summary"}, "data-queries": {"collection_query_reindex_summary": "Data Query Reindex Summary", "collection_query_automation_rules": "Data Query Automation Rule References"}, "trees": {"collection_tree_automation_rules": "Tree Automation Rule References"}, "graph-templates": {"collection_graph_template_automation_rules": "Graph Template Automation Rule References"}} %}
+                {% for destination, label in collectionRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed collection routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set functionRoutes = {"graph-templates": {"function_reference_graph_template_cdefs": "Graph Template CDEF References", "function_reference_graph_template_vdefs": "Graph Template VDEF References"}, "device-templates": {"function_reference_device_template_cdefs": "Device Template CDEF References", "function_reference_device_template_vdefs": "Device Template VDEF References"}, "data-templates": {"function_reference_data_template_cdefs": "Data Template CDEF References", "function_reference_data_template_vdefs": "Data Template VDEF References"}, "data-queries": {"function_reference_query_cdefs": "Data Query CDEF References", "function_reference_query_vdefs": "Data Query VDEF References"}, "aggregate-templates": {"function_reference_aggregate_base_cdefs": "Aggregate Base CDEF References", "function_reference_aggregate_override_cdefs": "Aggregate Override CDEF References"}} %}
+                {% for destination, label in functionRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed function routes and numeric parent identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set dependencyRoutes = {'device-templates': {'template_dependency_device_template_automation_selectors': 'Device Template Automation Selectors', 'template_dependency_device_template_print_formats': 'Device Template Print Formats', 'template_dependency_device_template_source_definitions': 'Device Template Source Definitions'}, 'data-templates': {'template_dependency_data_template_profile_settings': 'Data Template Profile Settings', 'template_dependency_data_template_consolidation_functions': 'Data Template Consolidation Functions', 'template_dependency_data_template_retention': 'Data Template Retention Definitions', 'template_dependency_data_template_output_mappings': 'Data Template Output Mappings', 'template_dependency_data_template_query_suggestions': 'Data Template Query Suggestions'}, 'graph-templates': {'template_dependency_graph_template_query_suggestions': 'Graph Template Query Suggestions', 'template_dependency_graph_template_data_suggestions': 'Graph Template Data Suggestions'}} %}
+                {% for destination, label in dependencyRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed template dependency routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set referenceRoutes = {'user-domains': {'reference_domain_directory_settings': 'Domain Directory Settings', 'reference_domain_accounts': 'Accounts in Authentication Domain'}, 'users': {'reference_user_login_history': 'Account Login History', 'reference_user_owned_reports': 'Reports Owned by Account'}, 'data-templates': {'reference_data_template_output_fields': 'Data Template Output Fields'}, 'graph-templates': {'reference_graph_template_colors': 'Graph Template Colors', 'reference_graph_template_source_definitions': 'Graph Template Source Definitions', 'reference_graph_template_input_bindings': 'Graph Template Input Bindings', 'reference_graph_template_print_formats': 'Graph Template Print Formats'}, 'aggregate-templates': {'reference_aggregate_template_color_items': 'Aggregate Template Color Items'}} %}
+                {% for destination, label in referenceRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed reference routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set operationalRoutes = {'networks': {'operational_network_notifications': 'Discovery Notifications', 'operational_network_last_run': 'Discovery Last Run', 'operational_network_scan_queue': 'Discovery Scan Queue', 'operational_network_processes': 'Discovery Process Records'}, 'collectors': {'operational_collector_timings': 'Collector Timing History', 'operational_collector_networks': 'Collector Discovery Networks', 'operational_collector_discovery_processes': 'Collector Discovery Processes', 'operational_collector_command_summary': 'Collector Command Summary', 'operational_collector_polling_statistics': 'Collector Polling Statistics', 'operational_collector_synchronization': 'Collector Synchronization State'}} %}
+                {% for destination, label in operationalRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed operational routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set usageRoutes = {'device-templates': {'usage_device_template_devices': 'Devices Using Device Template'}, 'data-templates': {'usage_data_template_instances': 'Data Template Instances'}, 'graph-templates': {'usage_graph_template_instances': 'Graph Template Instances'}, 'aggregate-templates': {'usage_aggregate_template_instances': 'Aggregate Template Instances'}, 'data-queries': {'usage_query_devices': 'Devices Using Data Query'}, 'snmp-options': {'usage_snmp_option_networks': 'Networks Using SNMP Option Set'}, 'tree-rules': {'usage_tree_rule_destination': 'Tree Rule Destination'}, 'trees': {'usage_tree_items': 'Stored Tree Items'}, 'collectors': {'usage_collector_devices': 'Collector Devices'}, 'networks': {'usage_network_discoveries': 'Network Discoveries'}} %}
+                {% for destination, label in usageRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed usage routes and numeric owner identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
+
+                {% set configurationRoutes = {'device-templates': 'configuration_device_templates', 'data-queries': 'configuration_data_queries', 'graph-rules': 'configuration_graph_rules', 'tree-rules': 'configuration_tree_rules', 'networks': 'configuration_discovery_settings', 'collectors': 'configuration_collectors', 'trees': 'configuration_graph_trees', 'user-domains': 'configuration_authentication_domains', 'notification-receivers': 'configuration_notification_receivers'} %}
+                {% if configurationRoutes[screen.value] is defined %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed configuration route and the row's numeric primary key. #}
+                    <a href="{{ path(configurationRoutes[screen.value], {id: record.id}) }}">{{ 'Stored configuration'|trans({}, 'management') }}</a>
+                {% endif %}
+                {% if screen.value == 'networks' %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed discovery schedule route and the network's numeric primary key. #}
+                    <a href="{{ path('configuration_discovery_schedules', {id: record.id}) }}">{{ 'Discovery Schedule'|trans({}, 'management') }}</a>
+                {% endif %}
+
+                {% set templateDetails = {'data-templates': {'template_view_data_settings': 'Data Template Settings', 'template_view_data_input_fields': 'Data Template Input Fields', 'template_view_data_graph_templates': 'Data Template Graph References', 'template_view_data_query_mappings': 'Data Template Query Mappings'}, 'graph-templates': {'template_view_graph_settings': 'Graph Template Settings', 'template_view_graph_data_sources': 'Graph Template Data Source References', 'template_view_graph_query_mappings': 'Graph Template Query Mappings', 'template_view_graph_aggregate_templates': 'Graph Template Aggregate References'}, 'aggregate-templates': {'template_view_aggregate_settings': 'Aggregate Template Settings', 'template_view_aggregate_graph_settings': 'Aggregate Template Graph Overrides'}} %}
+                {% for destination, label in templateDetails[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed template routes and numeric database primary key. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans({}, 'management') }}</a>
+                {% endfor %}
 
                 {% set related = {
                     'users': {'relationships_user_realm_grants': 'User Realm Grants', 'relationships_user_display_preferences': 'User Display Preferences', 'relationships_user_graph_preferences': 'User Graph Preferences', 'relationships_user_time_preferences': 'User Time Preferences', 'relationships_user_login_options': 'User Login Options', 'relationships_user_group_memberships': 'User Group Memberships', 'relationships_user_graphs_permissions': 'User Graph Permission Exceptions', 'relationships_user_devices_permissions': 'User Device Permission Exceptions', 'relationships_user_templates_permissions': 'User Template Permission Exceptions', 'relationships_user_trees_permissions': 'User Tree Permission Exceptions'},
@@ -148,8 +233,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
             {% elseif screen.value == 'networks' and column == 'last_runtime' %}{{ value|round(2) }}
             {% else %}{{ value }}{% endif %}</td>
         {% endfor %}
+        {% if tree_order %}<td>
+            {# Each arrow submits its own POST form, emitted after the table because forms cannot nest. #}
+            {% if not (loop.first and filters.page == 1) %}<button type="submit" form="tree-move-{{ record.id }}-up" aria-label="{{ 'Move %name% up'|trans({'%name%': record.name}, 'tree') }}">{{ 'Up'|trans({}, 'tree') }}</button>{% endif %}
+            {% if not (loop.last and not hasNext) %}<button type="submit" form="tree-move-{{ record.id }}-down" aria-label="{{ 'Move %name% down'|trans({'%name%': record.name}, 'tree') }}">{{ 'Down'|trans({}, 'tree') }}</button>{% endif %}
+        </td>{% endif %}
         </tr>
-    {% else %}<tr><td colspan="{{ screen.columns|length + (native ? 1 : 0) }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}
+    {% else %}<tr><td colspan="{{ screen.columns|length + (native ? 1 : 0) + (tree_order ? 1 : 0) }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}
     </tbody>
 </table>
 {% if screen.value == 'graph-rules' %}
@@ -170,6 +260,40 @@ SPDX-License-Identifier: GPL-2.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'disable'}) }}">{{ 'Disable selected'|trans({}, 'tree_rule') }}</button>
 </form>
+{% elseif screen.value == 'trees' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'publish'}) }}">{{ 'Publish selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'unpublish'}) }}">{{ 'Un-publish selected'|trans({}, 'tree') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'unlock'}) }}">{{ 'Un-lock selected'|trans({}, 'tree') }}</button>
+</form>
+{% set order_token = csrf_token('graph_tree_order') %}
+{% for record in tree_order ? records : [] %}
+    {% for direction in ['up', 'down'] %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with the numeric tree ID and a fixed direction. #}
+    <form id="tree-move-{{ record.id }}-{{ direction }}" method="post" action="{{ path('graph_tree_move', {id: record.id, direction: direction}) }}" hidden>
+        <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+        <input type="hidden" name="graph_tree_order[sequence]" value="{{ record.sequence }}">
+    </form>
+    {% endfor %}
+{% endfor %}
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route and a fixed direction. #}
+<form method="post" action="{{ path('graph_tree_sort', {direction: 'asc'}) }}">
+    <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+    <button type="submit">{{ 'Sort Trees Ascending'|trans({}, 'tree') }}</button>
+</form>
+{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route and a fixed direction. #}
+<form method="post" action="{{ path('graph_tree_sort', {direction: 'desc'}) }}">
+    <input type="hidden" name="graph_tree_order[_token]" value="{{ order_token }}">
+    <button type="submit">{{ 'Sort Trees Descending'|trans({}, 'tree') }}</button>
+</form>
+{% elseif screen.value == 'data-queries' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'data_query') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'duplicate'}) }}">{{ 'Duplicate selected'|trans({}, 'data_query') }}</button>
+</form>
 {% elseif screen.value == 'networks' %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
@@ -180,6 +304,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <button type="submit" formaction="{{ path(native.action, {operation: 'discover'}) }}">{{ 'Discover selected now'|trans({}, 'automation') }}</button>
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
     <button type="submit" formaction="{{ path(native.action, {operation: 'cancel'}) }}">{{ 'Cancel discovery of selected'|trans({}, 'automation') }}</button>
+</form>
+{% elseif screen.value == 'discovered-devices' %}
+    <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route named in this template. #}
+    <button type="submit" formaction="{{ path(native.action, {operation: 'add'}) }}">{{ 'Add selected as Devices'|trans({}, 'automation') }}</button>
 </form>
 {% elseif native %}
     <button type="submit">{{ 'Delete selected'|trans({}, 'automation') }}</button>

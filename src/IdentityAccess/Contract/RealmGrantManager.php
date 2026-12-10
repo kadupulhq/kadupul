@@ -29,7 +29,9 @@ interface RealmGrantManager
     public function grantRealmAndInvalidateCache(int $userId, int $realmId): void;
 
     /**
-     * Removes all direct and group realm grants for $realmId.
+     * Removes all direct and group realm grants for $realmId and increments the
+     * reset_perms generation of every user who held it, directly or through a
+     * group, in the same unit of work.
      */
     public function revokeRealm(int $realmId): void;
 }

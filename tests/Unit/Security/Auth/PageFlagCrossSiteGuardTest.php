@@ -7,8 +7,8 @@ require_once dirname(__DIR__, 3) . '/Helpers/ChildProcessCoverage.php';
 
 /*
  * Some pages change data because of a request variable other than 'action',
- * which the central guard in include/global.php can not see: the RRD Cleaner
- * rescan, the SNMP notification receiver log purge, the Data Debug check purge
+ * which the central guard in include/global.php can not see: the SNMP
+ * notification receiver log purge, the Data Debug check purge
  * and the Kadupul log purge.
  */
 
@@ -117,31 +117,6 @@ PHP;
         rmdir($dir);
     }
 }
-
-test('a cross-site GET cannot start an RRD Cleaner rescan', function (array $headers) {
-    expect(page_flag_guard_run('rrdcleaner.php', 'GET', 'rescan=1&clear=1', $headers))->toBe('STATUS:405');
-})->with(array(
-    'Sec-Fetch-Site cross-site' => array(array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-    'foreign Referer' => array(array('HTTP_REFERER' => 'https://attacker.example.net/page')),
-));
-
-test('an RRD Cleaner rescan by a method other than GET or POST is refused', function (string $method) {
-    expect(page_flag_guard_run('rrdcleaner.php', $method, 'rescan=1'))->toBe('STATUS:405');
-})->with(array('HEAD', 'PUT'));
-
-test('the RRD Cleaner page still rescans from its own button', function (string $method, array $headers) {
-    expect(page_flag_guard_run('rrdcleaner.php', $method, 'header=false&rescan=1&clear=1', $headers))
-        ->toBe('DISPATCHED:restartSTATUS:200');
-})->with(array(
-    'same-origin XHR' => array('GET', array('HTTP_SEC_FETCH_SITE' => 'same-origin')),
-    'script without headers' => array('GET', array()),
-    'POST' => array('POST', array('HTTP_SEC_FETCH_SITE' => 'cross-site')),
-));
-
-test('a cross-site RRD Cleaner listing without a rescan still renders', function () {
-    expect(page_flag_guard_run('rrdcleaner.php', 'GET', '', array('HTTP_SEC_FETCH_SITE' => 'cross-site')))
-        ->toBe('DISPATCHED:STATUS:200');
-});
 
 test('the notification log purge needs a POST with a valid token', function (string $method, string $token, array $headers, string $expected) {
     expect(page_flag_guard_run('managers.php', $method, 'action=edit&tab=logs&id=3&purge=1', $headers, $token))

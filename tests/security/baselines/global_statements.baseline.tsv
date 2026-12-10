@@ -3,7 +3,6 @@ aggregate_graphs.php	6	13
 aggregate_templates.php	3	4
 auth_login.php	1	2
 auth_profile.php	5	8
-automation_devices.php	4	16
 automation_graph_rules.php	1	1
 automation_tree_rules.php	1	3
 bin/legacy-audit-upgrade.php	2	2
@@ -26,7 +25,6 @@ cli/structure_rra_paths.php	1	1
 cli/update_heartbeat.php	1	1
 cli/upgrade_database.php	2	7
 cmd.php	10	31
-data_queries.php	4	5
 data_sources.php	4	6
 data_templates.php	3	7
 graph_templates.php	3	7
@@ -35,7 +33,7 @@ graph_view.php	1	3
 graphs.php	5	10
 graphs_items.php	4	6
 graphs_new.php	1	2
-host_templates.php	3	5
+host_templates.php	2	4
 include/auth.php	1	1
 include/csrf.php	4	4
 include/global.php	1	3
@@ -108,7 +106,6 @@ lib/rrdcheck.php	11	19
 lib/schema_repair_integrity.php	1	5
 lib/snmp.php	9	15
 lib/snmpagent.php	4	7
-lib/spikekill.php	1	1
 lib/template.php	10	12
 lib/timespan_settings.php	1	2
 lib/utility.php	14	20
@@ -131,7 +128,6 @@ poller_rrdcheck.php	4	11
 poller_spikekill.php	4	8
 pollers.php	3	5
 remote_agent.php	8	11
-rrdcleaner.php	4	5
 script_server.php	2	6
 scripts/sql.php	1	3
 scripts/ss_net_snmp_disk_bytes.php	2	4
@@ -144,7 +140,6 @@ src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php	2	3
 src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseCall.php	2	2
 src/Platform/Infrastructure/Legacy/Dbal/LegacyDatabaseConnection.php	1	4
 src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php	2	2
-tree.php	3	4
 user_admin.php	6	13
 user_domains.php	3	8
 user_group_admin.php	8	14

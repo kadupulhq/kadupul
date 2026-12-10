@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-08 20:52-0800\n"
+"POT-Creation-Date: 2026-12-09 16:37-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -112,7 +112,10 @@ msgstr "Lygiuoti"
 msgid "All Items"
 msgstr "Visi elementai"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Any"
 msgstr "Bet koks"
 
@@ -124,24 +127,28 @@ msgstr "Susieti grafikus"
 msgid "Associate with Aggregate"
 msgstr "Susieti su agregatu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
@@ -177,11 +184,10 @@ msgstr "Spustelėkite „Tęsti“, kad šie grafikai būtų atsieti nuo agregat
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Spustelėkite „Tęsti“, kad šie agregato grafikai būtų įdėti po medžio šaka."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tęsti"
 
@@ -197,16 +203,20 @@ msgstr "Konvertuoti į įprastus grafikus"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Sukurti naują agregatą iš agregatų"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php include/global_form.php lib/api_automation.php lib/html_reports.php managers.php plugins.php pollers.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php include/global_form.php
+#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Numatytasis"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Ištrinti"
 
@@ -230,12 +240,11 @@ msgstr "Atsieti grafikus"
 msgid "Disassociate with Aggregate"
 msgstr "Atsieti nuo agregato"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -248,7 +257,10 @@ msgstr "Grafiko konfigūracija"
 msgid "Graph Title"
 msgstr "Grafiko pavadinimas"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/html.php lib/html_graph.php lib/html_tree.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php lib/api_automation.php lib/html.php
+#: lib/html_graph.php lib/html_tree.php tree.php user_admin.php
+#: user_group_admin.php
 msgid "Graphs"
 msgstr "Grafikai"
 
@@ -256,9 +268,9 @@ msgstr "Grafikai"
 msgid "Hide Item Details"
 msgstr "Slėpti elemento informaciją"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php graphs.php host_templates.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php host_templates.php lib/api_automation.php pollers.php
+#: user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -296,10 +308,9 @@ msgid "New Aggregate"
 msgstr "Naujas agregatas"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -311,7 +322,12 @@ msgstr "Agregato grafikų nerasta"
 msgid "No Graphs Found"
 msgstr "Grafikų nerasta"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "None"
 msgstr "Nėra"
 
@@ -361,18 +377,28 @@ msgid "Report Name"
 msgstr "Ataskaitos pavadinimas"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Grįžti"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php plugins.php pollers.php rrdcleaner.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Ieškoti"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php host_templates.php
+#: lib/html_graph.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -389,7 +415,10 @@ msgstr "Rodyti elemento informaciją"
 msgid "Size"
 msgstr "Dydis"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
 msgid "Template"
 msgstr "Šablonas"
 
@@ -435,10 +464,10 @@ msgid "Turn On Graph Debug Mode"
 msgstr "Įjungti grafiko derinimo režimą"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php lib/installer.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php host_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Taip"
 
@@ -488,7 +517,7 @@ msgstr "Nepavyko patvirtinti agregato šablono nustatymų. Prieš bandydami dar 
 msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos agregato grafikų šablonus."
 
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php host_templates.php
 msgid "Deletable"
 msgstr "Ištrinamas"
@@ -503,7 +532,7 @@ msgstr "Ištrinti spalvų šablonus"
 msgid "Graph Template"
 msgstr "Grafiko šablonas"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Naudoja grafikai"
 
@@ -733,7 +762,8 @@ msgstr "Išvalyti visus jūsų prisijungimo seansų prieigos raktus."
 msgid "Email Address"
 msgstr "El. pašto adresas"
 
-#: auth_profile.php include/global_form.php include/global_settings.php user_admin.php user_domains.php user_group_admin.php
+#: auth_profile.php include/global_form.php include/global_settings.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Full Name"
 msgstr "Pilnas vardas"
 
@@ -795,160 +825,6 @@ msgstr "Naudotojo nustatymai"
 msgid "Your Private Data has been cleared."
 msgstr "Jūsų privatūs duomenys išvalyti."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Pridėti įrenginį"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Pridėti įrenginius"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Pridėta rankiniu būdu per įrenginių automatizavimo sąsają."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Pasiekiamumo metodas"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šiuos aptiktus įrenginius."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Spustelėkite „Tęsti“, kad pridėtumėte šiuos aptiktus įrenginius."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Kontaktas"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Ištrinti įrenginį"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Ištrinti įrenginius"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Aprašas"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Įrenginys %s pridėtas į Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Įrenginys %s nepridėtas į Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Įrenginio pavadinimas"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
-msgid "Devices"
-msgstr "Įrenginiai"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Įrenginiai pašalinti iš Kadupul automatizavimo duomenų bazės"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Aptikimo filtrai"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Neveikia"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Eksportuoti"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Eksportuoti į failą"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Paskutinis patikrinimas"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Vieta"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php plugins.php pollers.php user_admin.php
-msgid "N/A"
-msgstr "Nėra"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Tinklas"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Įrenginių nerasta"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Neaptikta"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Apklausikliai"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Išvalyti"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Išvalyti aptiktus įrenginius"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Atstatyti laukų numatytąsias reikšmes"
-
-#: automation_devices.php include/global_arrays.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP pavadinimas"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Pasirinkite šabloną"
-
-#: automation_devices.php data_sources.php data_templates.php lib/api_automation.php lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php user_admin.php user_group_admin.php
-msgid "Status"
-msgstr "Būsena"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Veikia"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Veikimo laikas"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Bandyta atlikti SQL injekciją grafikų automatizavime"
@@ -979,7 +855,10 @@ msgstr "Nerodyti"
 msgid "Edit Rule Settings"
 msgstr "Redaguoti taisyklės nustatymus"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Enabled"
 msgstr "Įjungta"
 
@@ -1069,6 +948,170 @@ msgstr "Medžio kūrimo kriterijai"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Medžio taisyklės pasirinkimas [redaguoti: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Pridėta rankiniu būdu per įrenginių automatizavimo sąsają."
+
+#: bin/legacy-utilities-maintenance.php
+msgid "Data Source Statistics Purged."
+msgstr "Duomenų šaltinių statistika išvalyta."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
+msgstr "Leidžia administratoriams naršyti naudotojų žurnalą.  Administratoriai taip pat gali filtruoti ir eksportuoti žurnalą."
+
+#: bin/legacy-utilities.php
+msgid "Allows Administrators to maintain SNMP notification receivers."
+msgstr "Leidžia administratoriams tvarkyti SNMP pranešimų gavėjus."
+
+#: bin/legacy-utilities.php
+msgid "Boost Utilities"
+msgstr "Boost paslaugų programos"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Clear User Log"
+msgstr "Išvalyti naudotojo žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "Data Source Statistics Utilities"
+msgstr "Duomenų šaltinių statistikos paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul System Utilities"
+msgstr "Kadupul sistemos paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
+msgstr "Kadupul techninės pagalbos puslapis.  Kūrėjai ir techninės pagalbos specialistai jį naudoja padėdami spręsti Kadupul problemas.  Apima dažniausių konfigūracijos problemų patikras."
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Log Administration"
+msgstr "Žurnalų administravimas"
+
+#: bin/legacy-utilities.php
+msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
+msgstr "PASTABA: didelėse sistemose ši komanda gali užtrukti nuo kelių minučių iki valandų, todėl jos nereikėtų vykdyti iš Kadupul vartotojo sąsajos.  Daugiau informacijos gausite komandų eilutėje tiesiog įvykdę 'php -q cli/rebuild_poller_cache.php --help'."
+
+#: bin/legacy-utilities.php
+msgid "Poller Cache Administration"
+msgstr "Apklausiklio talpyklos administravimas"
+
+#: bin/legacy-utilities.php
+msgid "Purge Data Source Statistics"
+msgstr "Išvalyti duomenų šaltinių statistiką"
+
+#: bin/legacy-utilities.php managers.php
+msgid "Purge Notification Log"
+msgstr "Išvalyti pranešimų žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "RRD Utilities"
+msgstr "RRD paslaugų programos"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Checker"
+msgstr "RRDfile tikrintuvas"
+
+#: bin/legacy-utilities.php
+msgid "RRDfile Cleaner"
+msgstr "RRDfile valymo įrankis"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Poller Cache"
+msgstr "Perkurti apklausiklio talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild Resource Cache"
+msgstr "Perkurti išteklių talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "Rebuild SNMP Agent Cache"
+msgstr "Perkurti SNMP agento talpyklą"
+
+#: bin/legacy-utilities.php
+msgid "SNMP Agent Utilities"
+msgstr "SNMP agento paslaugų programos"
+
+#: bin/legacy-utilities.php managers.php
+msgid "SNMP Notification Receivers"
+msgstr "SNMP pranešimų gavėjai"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "Technical Support"
+msgstr "Techninė pagalba"
+
+#: bin/legacy-utilities.php
+msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
+msgstr "Duomenų užklausos talpykloje saugoma informacija, surinkta iš duomenų užklausos įvesties tipų. Šių laukų reikšmes galima naudoti grafikų teksto srityje legendoms, vertikalioms etiketėms ir GPRINT bei CDEF."
+
+#: bin/legacy-utilities.php
+msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
+msgstr "Kadupul žurnale saugoma statistika, klaidos ir kiti pranešimai, priklausomai nuo sistemos nustatymų.  Šią informaciją galima naudoti apklausiklio ir programos problemoms nustatyti."
+
+#: bin/legacy-utilities.php
+msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
+msgstr "Pasirinkus šią parinktį apklausiklio talpykla bus sugeneruota iš naujo. Naudokite šią parinktį tik įvykus duomenų bazės gedimui, jei po gedimo kyla problemų ir jau paleidote duomenų bazės taisymo įrankius.  Arba, jei problemos kyla su konkrečiu įrenginiu, tiesiog iš naujo išsaugokite tą įrenginį, kad būtų perkurta jo apklausiklio talpykla.  Yra ir šios komandos komandų eilutės sąsajos atitikmuo, kurį rekomenduojama naudoti didelėse sistemose."
+
+#: bin/legacy-utilities.php
+msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
+msgstr "Pasirinkus šią parinktį SNMP talpykla bus išvalyta ir sugeneruota iš naujo. Atkreipkite dėmesį, kad norint visiškai atkurti SNMP talpyklą reikia dar vieno apklausiklio paleidimo."
+
+#: bin/legacy-utilities.php
+msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
+msgstr "Tai duomenys, kurie perduodami apklausikliui kiekvieną kartą jį paleidus. Šie duomenys vykdomi / interpretuojami, o rezultatai perduodami į RRDfile grafikams braižyti arba į duomenų bazę rodymui."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
+msgstr "Šis meniu punktas leidžia peržiūrėti naujausius įvykius, kuriuos SNMP agentas apdorojo registruotų pranešimų gavėjų atžvilgiu."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
+msgstr "Šis meniu punktas leidžia peržiūrėti įvairius boost nustatymus ir statistiką, susijusią su šiuo metu veikiančia Boost konfigūracija."
+
+#: bin/legacy-utilities.php
+msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
+msgstr "Šis meniu punktas išvalys visą esamą duomenų šaltinių statistiką iš duomenų bazės.  Jei duomenų šaltinių statistika įjungta, duomenų šaltinių statistikos rinkimas vėl prasidės kito duomenų rinkiklio praėjimo metu."
+
+#: bin/legacy-utilities.php
+msgid "This shows all objects being handled by the SNMP Agent."
+msgstr "Tai rodo visus SNMP agento tvarkomus objektus."
+
+#: bin/legacy-utilities.php
+msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
+msgstr "Naudokite šią paslaugų programą problemoms dėl trūkstamų rrd failų ar trūkstamų reikšmių rrdfile failuose rodyti. Turite įjungti rrdcheck skiltyje Konfigūracija->Nustatymai->Duomenys"
+
+#: bin/legacy-utilities.php
+msgid "View Boost Status"
+msgstr "Peržiūrėti Boost būseną"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Data Query Cache"
+msgstr "Peržiūrėti duomenų užklausos talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View Poller Cache"
+msgstr "Peržiūrėti apklausos talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Cache"
+msgstr "Peržiūrėti SNMP agento talpyklą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View SNMP Agent Notification Log"
+msgstr "Peržiūrėti SNMP agento pranešimų žurnalą"
+
+#: bin/legacy-utilities.php include/global_arrays.php
+msgid "View User Log"
+msgstr "Peržiūrėti naudotojo žurnalą"
+
+#: bin/legacy-utilities.php
+msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
+msgstr "Kai Kadupul naudojami keli duomenų rinkikliai, Kadupul stengiasi išlaikyti pagrindinių failų būseną visuose duomenų rinkikliuose.  Tai apima visus pagrindinius, su diegimu nesusijusius svetainės ir papildinių failus.  Priverstinai perkūrus išteklių talpyklą, Kadupul išvalys vietinę išteklių talpyklą ir perkurs ją kitą kartą paleidus apklausiklį pagal tvarkaraštį.  Tai privers visus nuotolinius duomenų rinkiklius iš naujo patikrinti savo svetainės ir papildinių failų nuoseklumą."
+
+#: bin/legacy-utilities.php
+msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
+msgstr "Ištrynus duomenų šaltinius iš Kadupul, atitinkami RRDfile automatiškai nepašalinami.  Naudokite šią paslaugų programą šiems seniems failams pašalinti."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1375,244 +1418,6 @@ msgstr "Baltojo sąrašo patikra nepavyko.  Vykdykite CLI scenarijų input_white
 msgid "White List Verification Succeeded."
 msgstr "Baltojo sąrašo patikra pavyko."
 
-#: data_queries.php
-msgid "Action"
-msgstr "Veiksmas"
-
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Pridėti"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Pridėti siūlomą duomenų šaltinio pavadinimą"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Pridėti siūlomą grafiko pavadinimą"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Susieti duomenų šablonai"
-
-#: data_queries.php host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Susieti grafikų šablonai"
-
-#: data_queries.php
-#, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Susieti grafikų / duomenų šablonai [redaguoti: %s]"
-
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Susieti grafikų / duomenų šablonai [nauji]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Susiejimas tik skaitomas, kol bus rastas XML failas"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šią duomenų užklausą."
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte šias duomenų užklausas."
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte šias duomenų užklausas."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Spustelėkite „Tęsti“, kad ištrintumėte šį duomenų užklausos ir grafiko susiejimą."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Spustelėkite „Tęsti“, kad dubliuotumėte šią duomenų užklausą."
-msgstr[1] "Spustelėkite „Tęsti“, kad dubliuotumėte šias duomenų užklausas."
-msgstr[2] "Spustelėkite „Tęsti“, kad dubliuotumėte šias duomenų užklausas."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Nepavyko rasti XML failo."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Duomenų įvesties metodas"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Duomenų užklausos"
-
-#: data_queries.php
-#, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Duomenų užklausos [redaguoti: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Naudojamų duomenų užklausų ištrinti negalima. Naudojama reiškia, kad į ją nurodo grafikas arba grafiko šablonas."
-
-#: data_queries.php
-msgid "Data Query Name"
-msgstr "Duomenų užklausos pavadinimas"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php
-#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
-#: lib/html.php
-msgid "Data Source"
-msgstr "Duomenų šaltinis"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Duomenų šablonas – %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Ištrinti susietą grafiką"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Ištrinti duomenų užklausą"
-msgstr[1] "Ištrinti duomenų užklausas"
-msgstr[2] "Ištrinti duomenų užklausas"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Dubliuoti"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Dubliuoti duomenų užklausą"
-msgstr[1] "Dubliuoti duomenų užklausas"
-msgstr[2] "Dubliuoti duomenų užklausas"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Redaguoti duomenų užklausos nustatymus"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Lygtis"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-msgid "Field Name"
-msgstr "Lauko pavadinimas"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Grafiko pavadinimas: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafiko šablono pavadinimas"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Jei šiam grafiko šablonui reikalingas kairėje nurodytas duomenų šablono duomenų šaltinis, pasirinkite tinkamą XML išvesties stulpelį, o norėdami įjungti susiejimą, pažymėkite arba perjunkite čia."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Susieti grafikų šablonai su grafikais yra tik skaitomi"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "Susiejimo ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Perkelti žemyn"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Perkelti aukštyn"
-
-#: data_queries.php graph_templates.php include/global_form.php lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php user_domains.php
-msgid "Name"
-msgstr "Pavadinimas"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Pavadinimo formatas:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Duomenų užklausų nerasta"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Grafikų šablonų neapibrėžta."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Siūlomų reikšmių nerasta"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Eilės tvarka"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Pašalinti duomenų užklausos grafiko šabloną"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML failas sėkmingai rastas"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Siūloma reikšmė"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Siūlomos reikšmės – duomenų šaltiniai"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Siūlomos reikšmės – grafikai"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Naudoja šablonai"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Duomenų įvesties metodas, naudojamas duomenims rinkti šios duomenų užklausos susietiems duomenų šaltiniams."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Duomenų užklausa, kurios ID [%s], kurią bandote redaguoti, neegzistuoja.  Paleiskite CLI scenarijų repair_database.php, kad išspręstumėte šią duomenų bazės problemą."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Vidinis šio grafiko šablono ID.  Naudingas atliekant automatizavimą ar derinimą."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Šios duomenų užklausos pavadinimas."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Šią duomenų užklausą naudojančių grafikų šablonų skaičius."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Šią duomenų užklausą naudojančių grafikų skaičius."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Šios duomenų užklausos forma nebegalioja. Iš naujo atidarykite duomenų užklausą ir naudokite jos dabartinę formą."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML kelias"
-
 #: data_sources.php include/global_arrays.php include/global_settings.php
 #: pollers.php
 #, php-format
@@ -1646,7 +1451,9 @@ msgstr "Aktyvus"
 msgid "Aggregates"
 msgstr "Agregatai"
 
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: plugins.php settings.php tree.php user_admin.php
 msgid "All"
 msgstr "Visi"
 
@@ -1710,6 +1517,12 @@ msgstr "Pasirinktiniai duomenys [duomenų įvestis: %s]"
 msgid "Damaged Data Source Name"
 msgstr "Sugadintas duomenų šaltinio pavadinimas"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Duomenų šaltinis"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Duomenų šaltinio derinimas"
@@ -1731,7 +1544,8 @@ msgstr "Duomenų šaltinio elemento laukai"
 msgid "Data Source Name"
 msgstr "Duomenų šaltinio pavadinimas"
 
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php
 msgid "Data Sources"
 msgstr "Duomenų šaltiniai"
 
@@ -1778,7 +1592,8 @@ msgstr[0] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šį duome
 msgstr[1] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šiuos duomenų šaltinius."
 msgstr[2] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šiuos duomenų šaltinius."
 
-#: data_sources.php graph_view.php graphs.php include/global_arrays.php lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
+#: data_sources.php graph_view.php graphs.php include/global_arrays.php
+#: lib/api_automation.php lib/functions.php lib/html.php lib/html_reports.php
 msgid "Device"
 msgstr "Įrenginys"
 
@@ -1798,7 +1613,10 @@ msgstr[2] "Išjungti duomenų šaltinius"
 msgid "Disable Data Source."
 msgstr "Išjungti duomenų šaltinį."
 
-#: data_sources.php data_templates.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html.php lib/html_reports.php lib/html_utility.php managers.php pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disabled"
 msgstr "Išjungta"
 
@@ -1909,6 +1727,12 @@ msgstr[2] "Iš naujo taikyti siūlomą pavadinimą duomenų šaltiniams"
 #: data_sources.php
 msgid "Selected Data Template"
 msgstr "Pasirinktas duomenų šablonas"
+
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: user_admin.php user_group_admin.php
+msgid "Status"
+msgstr "Būsena"
 
 #: data_sources.php
 msgid "Supplemental Data Template Data"
@@ -2042,6 +1866,11 @@ msgstr "Naudojamų duomenų šablonų ištrinti negalima.  Naudojamas reiškia, 
 #: data_templates.php
 msgid "Delete Data Template(s)"
 msgstr "Ištrinti duomenų šablonus"
+
+#: data_templates.php graph_templates.php graphs.php host_templates.php
+#: include/global_arrays.php
+msgid "Duplicate"
+msgstr "Dubliuoti"
 
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
@@ -2198,7 +2027,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul realiojo laiko grafikai"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Leidimas uždraustas"
 
@@ -2271,6 +2100,10 @@ msgstr "Grafiko elementų įvestys"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Grafiko šablono elementai [redaguoti: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafiko šablono pavadinimas"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Grafiko šablono parinktys"
@@ -2304,6 +2137,11 @@ msgstr "Grafiko plotis"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Vaizdo formatas"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php
+msgid "Name"
+msgstr "Pavadinimas"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2342,6 +2180,10 @@ msgstr "Numatytasis gautų grafikų vaizdo formatas."
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Numatytasis gautų grafikų dydis."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Vidinis šio grafiko šablono ID.  Naudingas atliekant automatizavimą ar derinimą."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2704,7 +2546,7 @@ msgstr "Grafikas [redaguoti: %s]"
 msgid "Graph [new]"
 msgstr "Grafikas [naujas]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Prieiga prie grafiko uždrausta"
 
@@ -2891,7 +2733,8 @@ msgstr "Nauji grafikai įrenginiui [ %s ] (%s %s)"
 msgid "New Graphs for [ All Devices ]"
 msgstr "Nauji grafikai [ visiems įrenginiams ]"
 
-#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php lib/installer.php lib/rrd.php
+#: graphs_new.php include/global_form.php lib/html.php lib/html_filter.php
+#: lib/installer.php lib/rrd.php
 msgid "Rows"
 msgstr "Eilutės"
 
@@ -2945,37 +2788,9 @@ msgstr "Dokumento puslapio „%s“ nepavyko pasiekti lokaliai."
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ĮSPĖJIMAS: Kadupul puslapis: %s naudotojui: %s sukėlė lemtingą klaidą %d!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "Pridėti duomenų užklausą"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "Pridėti duomenų užklausą į įrenginio šabloną"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "Pridėti grafiko šabloną"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "Pridėti grafiko šabloną į įrenginio šabloną"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "Susietos duomenų užklausos"
-
 #: host_templates.php include/global_form.php
 msgid "Class"
 msgstr "Klasė"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "Spustelėkite „Tęsti“ ir šios duomenų užklausos bus atsietos nuo įrenginio šablono."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "Spustelėkite „Tęsti“ ir šis grafiko šablonas bus atsietas nuo įrenginio šablono."
 
 #: host_templates.php
 msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
@@ -2990,21 +2805,8 @@ msgid "Click 'Continue' to duplicate the following Device Template(s).  Optional
 msgstr "Spustelėkite „Tęsti“, kad dubliuotumėte šiuos įrenginių šablonus.  Galite pasirinktinai pakeisti naujų įrenginių šablonų pavadinimą."
 
 #: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "Duomenų užklausos pavadinimas: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "Numatytasis pateikimo mygtukas"
-
-#: host_templates.php
 msgid "Delete Device Template(s)"
 msgstr "Ištrinti įrenginių šablonus"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "Ištrinti elementą iš įrenginio šablono"
 
 #: host_templates.php
 msgid "Device Class"
@@ -3019,15 +2821,6 @@ msgid "Device Templates"
 msgstr "Įrenginių šablonai"
 
 #: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "Įrenginių šablonai [redaguoti: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "Įrenginių šablonai [nauji]"
-
-#: host_templates.php
 msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
 msgstr "Naudojamų įrenginių šablonų ištrinti negalima.  Naudojamas reiškia, kad į jį nurodo įrenginys."
 
@@ -3040,29 +2833,12 @@ msgid "Duplicate Device Template(s)"
 msgstr "Dubliuoti įrenginių šablonus"
 
 #: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "Grafiko šablono pavadinimas: %s"
-
-#: host_templates.php
 msgid "Has Devices"
 msgstr "Turi įrenginių"
 
 #: host_templates.php
 msgid "No Device Templates Found"
 msgstr "Įrenginių šablonų nerasta"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "Nėra susietų duomenų užklausų."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "Nėra susietų grafikų šablonų."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "Pašalinti duomenų įvesties lauką"
 
 #: host_templates.php
 msgid "Sync Devices"
@@ -3087,6 +2863,10 @@ msgstr "Šio įrenginio šablono pavadinimas."
 #: host_templates.php
 msgid "The number of Devices using this Device Template."
 msgstr "Šį įrenginio šabloną naudojančių įrenginių skaičius."
+
+#: host_templates.php
+msgid "This Device Template form has expired. Open the device template again and use its current form."
+msgstr ""
 
 #: host_templates.php include/global_arrays.php
 msgid "Unassigned"
@@ -3198,12 +2978,12 @@ msgstr "%d megabaitų"
 msgid "%d Min"
 msgstr "%d min"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d mėnuo"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d mėn"
@@ -3213,17 +2993,17 @@ msgstr "%d mėn"
 msgid "%d Threads"
 msgstr "%d gijų"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d savaitė"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d sav"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d metai"
@@ -3456,6 +3236,10 @@ msgid "Arabic"
 msgstr "Arabų"
 
 #: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Susieti grafikų šablonai"
+
+#: include/global_arrays.php
 msgid "Attached GIF Image"
 msgstr "Pridėtas GIF vaizdas"
 
@@ -3543,10 +3327,6 @@ msgstr "Klasikinė"
 #: include/global_arrays.php
 msgid "Clear Log"
 msgstr "Išvalyti žurnalą"
-
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "Clear User Log"
-msgstr "Išvalyti naudotojo žurnalą"
 
 #: include/global_arrays.php include/global_form.php
 msgid "Color"
@@ -3709,6 +3489,10 @@ msgstr "Duomenų įvesties laukas išsaugotas.  Turite atnaujinti duomenų šabl
 msgid "Data Input Fields"
 msgstr "Duomenų įvesties laukai"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Duomenų įvesties metodas"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Duomenų įvesties metodai"
@@ -3728,6 +3512,10 @@ msgstr "Atrodo, kad šio metodo duomenų įvestis nėra įtraukta į baltąjį s
 #: include/global_arrays.php
 msgid "Data Profiles"
 msgstr "Duomenų profiliai"
+
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Duomenų užklausos"
 
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
@@ -3817,6 +3605,11 @@ msgstr "Eksportuojant nerastas įrenginio šablonas.  Paleiskite duomenų bazės
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Įrenginio šablonas atnaujintas.  Nepamirškite sinchronizuoti įrenginių, kad visi pakeitimai būtų pritaikyti šį įrenginio šabloną naudojantiems įrenginiams."
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php
+msgid "Devices"
+msgstr "Įrenginiai"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4313,10 +4106,6 @@ msgstr "Rodyti nenaudojamus failus"
 msgid "Load Balancer"
 msgstr "Apkrovos balansuotuvas"
 
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "Log Administration"
-msgstr "Žurnalų administravimas"
-
 #: include/global_arrays.php
 msgid "Log Viewing"
 msgstr "Žurnalų peržiūra"
@@ -4616,7 +4405,7 @@ msgstr "Susiję su spausdintuvais"
 msgid "RRD Check"
 msgstr "RRD patikra"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD valiklis"
 
@@ -4699,6 +4488,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -4911,10 +4704,6 @@ msgstr "TCP Ping uždarytas"
 msgid "Take Ownership"
 msgstr "Perimti nuosavybę"
 
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "Technical Support"
-msgstr "Techninė pagalba"
-
 #: include/global_arrays.php
 msgid "Telco Related"
 msgstr "Susiję su telekomunikacijomis"
@@ -5000,7 +4789,7 @@ msgstr "Medžių taisyklės elementai"
 msgid "Tree Rules"
 msgstr "Medžių taisyklės"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Medžiai"
 
@@ -5080,6 +4869,10 @@ msgstr "Neribota"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Atnaujinti profilį"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Veikimo laikas"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5170,33 +4963,13 @@ msgstr "Versija %d"
 msgid "Vietnamese"
 msgstr "Vietnamiečių"
 
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "View Data Query Cache"
-msgstr "Peržiūrėti duomenų užklausos talpyklą"
-
 #: include/global_arrays.php
 msgid "View Log"
 msgstr "Peržiūrėti žurnalą"
 
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "View Poller Cache"
-msgstr "Peržiūrėti apklausos talpyklą"
-
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "View SNMP Agent Cache"
-msgstr "Peržiūrėti SNMP agento talpyklą"
-
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "View SNMP Agent Notification Log"
-msgstr "Peržiūrėti SNMP agento pranešimų žurnalą"
-
 #: include/global_arrays.php
 msgid "View SNMP Notification Receivers"
 msgstr "Peržiūrėti SNMP pranešimų gavėjus"
-
-#: bin/legacy-utilities.php include/global_arrays.php
-msgid "View User Log"
-msgstr "Peržiūrėti naudotojo žurnalą"
 
 #: include/global_arrays.php
 msgid "Web Basic Authentication"
@@ -5781,6 +5554,11 @@ msgstr "Duomenų šaltinio tipas"
 msgid "Default Timespan"
 msgstr "Numatytasis laikotarpis"
 
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Aprašas"
+
 #: include/global_form.php
 msgid "Determines if the user account is locked."
 msgstr "Nustato, ar naudotojo paskyra užrakinta."
@@ -5869,6 +5647,10 @@ msgstr "Išorinis ID"
 #: include/global_form.php
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Išorinis ID, skirtas susieti Kadupul duomenis su išorinėmis stebėsenos sistemomis."
+
+#: include/global_form.php lib/api_automation.php
+msgid "Field Name"
+msgstr "Lauko pavadinimas"
 
 #: include/global_form.php
 msgid "Field Type"
@@ -6097,7 +5879,11 @@ msgstr "Legendos padėtis (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Linijos storis (dešimtainis)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Vieta"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Užrakinta"
 
@@ -6832,6 +6618,10 @@ msgstr "Plotis (--width)"
 #: include/global_form.php lib/rrd.php
 msgid "X-Files Factor"
 msgstr "X-Files faktorius"
+
+#: include/global_form.php
+msgid "XML Path"
+msgstr "XML kelias"
 
 #: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
@@ -9764,6 +9554,10 @@ msgstr "Įrenginio atitikties taisyklė"
 msgid "Device Status"
 msgstr "Įrenginio būsena"
 
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Neveikia"
+
 #: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "KLAIDA: IP intervalai formatu range1-range2 nebepalaikomi."
@@ -9805,6 +9599,14 @@ msgstr "Atitinkantys objektai"
 #, php-format
 msgid "Matching Objects [ %s ]"
 msgstr "Atitinkantys objektai [ %s ]"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Perkelti žemyn"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Perkelti aukštyn"
 
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
@@ -9880,9 +9682,14 @@ msgstr "Nėra objektų, atitinkančių šią taisyklę."
 msgid "Type"
 msgstr "Tipas"
 
-#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
+#: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
 msgid "Unknown"
 msgstr "Nežinoma"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Veikia"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10175,6 +9982,10 @@ msgstr "Ne statistika"
 #: lib/clog_webapi.php
 msgid "Oldest First"
 msgstr "Seniausi pirmiausia"
+
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Išvalyti"
 
 #: lib/clog_webapi.php
 msgid "Purge Log"
@@ -10791,6 +10602,11 @@ msgstr "Metodas"
 msgid "Method: SMTP"
 msgstr "Metodas: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: plugins.php pollers.php user_admin.php
+msgid "N/A"
+msgstr "Nėra"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Ne pagal užklausą"
@@ -10938,6 +10754,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Veiksmas nepavyko"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Pridėti"
 
 #: lib/html.php
 #, php-format
@@ -11383,6 +11203,10 @@ msgid "Enter a valid file path"
 msgstr "Įveskite tinkamą failo kelią"
 
 #: lib/html_form.php
+msgid "Export"
+msgstr "Eksportuoti"
+
+#: lib/html_form.php
 msgid "File Found"
 msgstr "Failas rastas"
 
@@ -11784,6 +11608,10 @@ msgid "Multiple"
 msgstr "Keli"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Pavadinimo formatas:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Nauja ataskaita"
 
@@ -11807,7 +11635,7 @@ msgstr "Ataskaitų nerasta"
 msgid "Output Formatting"
 msgstr "Išvesties formatavimas"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Savininkas"
 
@@ -14618,10 +14446,6 @@ msgstr "Pranešimai"
 msgid "OID"
 msgstr "OID"
 
-#: bin/legacy-utilities.php managers.php
-msgid "Purge Notification Log"
-msgstr "Išvalyti pranešimų žurnalą"
-
 #: managers.php
 msgid "Receivers"
 msgstr "Gavėjai"
@@ -14634,10 +14458,6 @@ msgstr "SNMP pranešimų gavėjas [redaguoti: %s]"
 #: managers.php
 msgid "SNMP Notification Receiver [new]"
 msgstr "SNMP pranešimų gavėjas [naujas]"
-
-#: bin/legacy-utilities.php managers.php
-msgid "SNMP Notification Receivers"
-msgstr "SNMP pranešimų gavėjai"
 
 #: managers.php
 msgid "Severity"
@@ -15049,6 +14869,10 @@ msgid "Notes for this Data Collector's Database."
 msgstr "Šio duomenų rinkiklio duomenų bazės pastabos."
 
 #: pollers.php
+msgid "Pollers"
+msgstr "Apklausikliai"
+
+#: pollers.php
 msgid "Polling Time"
 msgstr "Apklausos laikas"
 
@@ -15275,102 +15099,6 @@ msgstr "Jau naudojote šį duomenų bazės pagrindinio kompiuterio vardą „%s�
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Jau naudojote šį pagrindinio kompiuterio vardą „%s“.  Įveskite nesikartojantį pagrindinio kompiuterio vardą."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Archyvuoti"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Archyvuoti visus"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Archyvuoti visus nežinomus RRDfile"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Automatinis vietinis RRD valymas Windows sistemoje nepasiekiamas. Prieš valydami rankiniu būdu sustabdykite visus RRD rašytojus."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Išvalyti"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS pavadinimas"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Ištrinti"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Ištrinti visus"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Ištrinti visus nežinomus RRDfile"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Ištrinta"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Eiti"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Paskutinį kartą pakeista"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Paskutinis nuskaitymas:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Nėra nenaudojamų RRD failų"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD failo pavadinimas"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD failai"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfile failai"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Nuskaityti iš naujo"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Dydis [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "Šablono ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Laikas nuo atnaujinimo"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Bendras dydis [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15653,15 +15381,6 @@ msgstr "pavyzdys -77.0374678"
 msgid "example 38.889488"
 msgstr "pavyzdys 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "FATAL: šuolių naikinimas neleidžiamas"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "FATAL: šuolių naikinimo metodas „%s“ neteisingas"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Jūsų Kadupul administratorius įvedė sudėtingų slaptažodžių reikalavimą, o dabartinis jūsų Kadupul slaptažodis neatitinka naujų reikalavimų.  Todėl dabar turite pakeisti slaptažodį."
@@ -15733,16 +15452,8 @@ msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow
 msgstr "Dabar esate prisijungę prie <a href=\"%s\"><b>Kadupul</b></a>. Norėdami pradėti, galite atlikti šiuos pagrindinius veiksmus."
 
 #: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Medis turi būti užrakintas, kad jį būtų galima redaguoti."
-
-#: tree.php
 msgid "Add Root Branch"
 msgstr "Pridėti šakninę šaką"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Pridėti medį"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15765,47 +15476,8 @@ msgid "Branch Sorting"
 msgstr "Šakų rūšiavimas"
 
 #: tree.php
-msgid "Branches"
-msgstr "Šakos"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad ištrintumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad ištrintumėte šiuos medžius."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad publikuotumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad publikuotumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad publikuotumėte šiuos medžius."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad atrakintumėte šį medį."
-msgstr[1] "Spustelėkite „Tęsti“, kad atrakintumėte šiuos medžius."
-msgstr[2] "Spustelėkite „Tęsti“, kad atrakintumėte šiuos medžius."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šio medžio."
-msgstr[1] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šių medžių."
-msgstr[2] "Spustelėkite „Tęsti“, kad nebepublikuotumėte šių medžių."
-
-#: tree.php
 msgid "Cut"
 msgstr "Iškirpti"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Ištrinti medį"
-msgstr[1] "Ištrinti medžius"
-msgstr[2] "Ištrinti medžius"
 
 #: tree.php
 msgid "Edit"
@@ -15816,20 +15488,8 @@ msgid "Edit Tree"
 msgstr "Redaguoti medį"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Redagavo"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Baigti medžio redagavimą"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Paveldėti"
-
-#: tree.php
-msgid "Last Edited"
-msgstr "Paskutinį kartą redaguota"
 
 #: tree.php
 msgid "Manual"
@@ -15844,28 +15504,8 @@ msgid "New Node"
 msgstr "Naujas mazgas"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Medžių nerasta"
-
-#: tree.php
 msgid "Paste"
 msgstr "Įklijuoti"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Publikuoti"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Publikuoti medį"
-msgstr[1] "Publikuoti medžius"
-msgstr[2] "Publikuoti medžius"
-
-#: tree.php
-msgid "Published"
-msgstr "Publikuota"
 
 #: tree.php
 msgid "Rename"
@@ -15876,48 +15516,8 @@ msgid "Site Name"
 msgstr "Vietovės pavadinimas"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Rūšiuoti medžius didėjimo tvarka"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Rūšiuoti medžius mažėjimo tvarka"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Šio medžio paskutinio redagavimo data."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Vidinis šio medžio duomenų bazės ID.  Naudingas atliekant automatizavimą ar derinimą."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Paskutinis naudotojas, pakeitęs šį medį."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Pavadinimas, kuriuo bus vadinamas šis medis."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Pirminis šio medžio autorius."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Bendras šakų skaičius šiame medyje."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Bendras vietovių šakų skaičius šiame medyje."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Bendras atskirų įrenginių skaičius šiame medyje."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Bendras atskirų grafikų skaičius šiame medyje."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -15929,10 +15529,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Norėdami redaguoti šį medį, pirmiausia turite jį užrakinti paspausdami mygtuką „Redaguoti medį“."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Norėdami keisti medžių tvarką, pirmiausia rūšiuokite pagal šį stulpelį, tada paspauskite pasirodžiusias rodykles aukštyn arba žemyn."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Norėdami redaguoti medį, pirmiausia turite jį atrakinti, o tada užrakinti kaip save"
 
@@ -15940,50 +15536,10 @@ msgstr "Norėdami redaguoti medį, pirmiausia turite jį atrakinti, o tada užra
 msgid "Tree Items"
 msgstr "Medžio elementai"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Medžio pavadinimas"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Medžiai [redaguoti: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Medžiai [nauji]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Atrakinti"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Nebepublikuoti"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Atrakinti medį"
-msgstr[1] "Atrakinti medžius"
-msgstr[2] "Atrakinti medžius"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Nebepublikuoti medžio"
-msgstr[1] "Nebepublikuoti medžių"
-msgstr[2] "Nebepublikuoti medžių"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Nepublikuotų medžių negalima peržiūrėti grafikų skirtuke"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "Neturite teisės keisti šio medžio."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16327,6 +15883,10 @@ msgid "Total Graphs"
 msgstr "Iš viso grafikų"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Medžio pavadinimas"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Medžių teisės %s"
@@ -16484,6 +16044,11 @@ msgstr "Įveskite prasmingą šio domeno pavadinimą. Šis pavadinimas bus rodom
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Laukas, kuris pakeis iš LDAP paimtą el. pašto adresą. (Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Eiti"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Jei šis žymimasis langelis pažymėtas, naudotojai galės prisijungti naudodami šį domeną."
@@ -16551,6 +16116,11 @@ msgstr "Leisti šios grupės naudotojams išlaikyti pasirinktinius naudotojo nus
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Išvalyti"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Išvalyti"
 
@@ -16750,126 +16320,6 @@ msgstr "Naudotojų grupių valdymas [naujas]"
 #: user_group_admin.php
 msgid "What to do when a User from this User Group logs in."
 msgstr "Ką daryti, kai prisijungia šios naudotojų grupės naudotojas."
-
-#: bin/legacy-utilities.php
-msgid "Allows Administrators to browse the user log.  Administrators can filter and export the log as well."
-msgstr "Leidžia administratoriams naršyti naudotojų žurnalą.  Administratoriai taip pat gali filtruoti ir eksportuoti žurnalą."
-
-#: bin/legacy-utilities.php
-msgid "Allows Administrators to maintain SNMP notification receivers."
-msgstr "Leidžia administratoriams tvarkyti SNMP pranešimų gavėjus."
-
-#: bin/legacy-utilities.php
-msgid "Boost Utilities"
-msgstr "Boost paslaugų programos"
-
-#: bin/legacy-utilities-maintenance.php
-msgid "Data Source Statistics Purged."
-msgstr "Duomenų šaltinių statistika išvalyta."
-
-#: bin/legacy-utilities.php
-msgid "Data Source Statistics Utilities"
-msgstr "Duomenų šaltinių statistikos paslaugų programos"
-
-#: bin/legacy-utilities.php
-msgid "Kadupul System Utilities"
-msgstr "Kadupul sistemos paslaugų programos"
-
-#: bin/legacy-utilities.php
-msgid "Kadupul technical support page.  Used by developers and technical support persons to assist with issues in Kadupul.  Includes checks for common configuration issues."
-msgstr "Kadupul techninės pagalbos puslapis.  Kūrėjai ir techninės pagalbos specialistai jį naudoja padėdami spręsti Kadupul problemas.  Apima dažniausių konfigūracijos problemų patikras."
-
-#: bin/legacy-utilities.php
-msgid "NOTE: On large systems, this command may take several minutes to hours to complete and therefore should not be run from the Kadupul UI.  You can simply run 'php -q cli/rebuild_poller_cache.php --help' at the command line for more information."
-msgstr "PASTABA: didelėse sistemose ši komanda gali užtrukti nuo kelių minučių iki valandų, todėl jos nereikėtų vykdyti iš Kadupul vartotojo sąsajos.  Daugiau informacijos gausite komandų eilutėje tiesiog įvykdę 'php -q cli/rebuild_poller_cache.php --help'."
-
-#: bin/legacy-utilities.php
-msgid "Poller Cache Administration"
-msgstr "Apklausiklio talpyklos administravimas"
-
-#: bin/legacy-utilities.php
-msgid "Purge Data Source Statistics"
-msgstr "Išvalyti duomenų šaltinių statistiką"
-
-#: bin/legacy-utilities.php
-msgid "RRD Utilities"
-msgstr "RRD paslaugų programos"
-
-#: bin/legacy-utilities.php
-msgid "RRDfile Checker"
-msgstr "RRDfile tikrintuvas"
-
-#: bin/legacy-utilities.php
-msgid "RRDfile Cleaner"
-msgstr "RRDfile valymo įrankis"
-
-#: bin/legacy-utilities.php
-msgid "Rebuild Poller Cache"
-msgstr "Perkurti apklausiklio talpyklą"
-
-#: bin/legacy-utilities.php
-msgid "Rebuild Resource Cache"
-msgstr "Perkurti išteklių talpyklą"
-
-#: bin/legacy-utilities.php
-msgid "Rebuild SNMP Agent Cache"
-msgstr "Perkurti SNMP agento talpyklą"
-
-#: bin/legacy-utilities.php
-msgid "SNMP Agent Utilities"
-msgstr "SNMP agento paslaugų programos"
-
-#: bin/legacy-utilities.php
-msgid "The Data Query Cache stores information gathered from Data Query input types. The values from these fields can be used in the text area of Graphs for Legends, Vertical Labels, and GPRINTs as well as in CDEFs."
-msgstr "Duomenų užklausos talpykloje saugoma informacija, surinkta iš duomenų užklausos įvesties tipų. Šių laukų reikšmes galima naudoti grafikų teksto srityje legendoms, vertikalioms etiketėms ir GPRINT bei CDEF."
-
-#: bin/legacy-utilities.php
-msgid "The Kadupul Log stores statistics, error and other messages depending on system settings.  This information can be used to identify problems with the poller and application."
-msgstr "Kadupul žurnale saugoma statistika, klaidos ir kiti pranešimai, priklausomai nuo sistemos nustatymų.  Šią informaciją galima naudoti apklausiklio ir programos problemoms nustatyti."
-
-#: bin/legacy-utilities.php
-msgid "The Poller Cache will be re-generated if you select this option. Use this option only in the event of a database crash if you are experiencing issues after the crash and have already run the database repair tools.  Alternatively, if you are having problems with a specific Device, simply re-save that Device to rebuild its Poller Cache.  There is also a command line interface equivalent to this command that is recommended for large systems."
-msgstr "Pasirinkus šią parinktį apklausiklio talpykla bus sugeneruota iš naujo. Naudokite šią parinktį tik įvykus duomenų bazės gedimui, jei po gedimo kyla problemų ir jau paleidote duomenų bazės taisymo įrankius.  Arba, jei problemos kyla su konkrečiu įrenginiu, tiesiog iš naujo išsaugokite tą įrenginį, kad būtų perkurta jo apklausiklio talpykla.  Yra ir šios komandos komandų eilutės sąsajos atitikmuo, kurį rekomenduojama naudoti didelėse sistemose."
-
-#: bin/legacy-utilities.php
-msgid "The SNMP cache will be cleared and re-generated if you select this option. Note that it takes another poller run to restore the SNMP cache completely."
-msgstr "Pasirinkus šią parinktį SNMP talpykla bus išvalyta ir sugeneruota iš naujo. Atkreipkite dėmesį, kad norint visiškai atkurti SNMP talpyklą reikia dar vieno apklausiklio paleidimo."
-
-#: bin/legacy-utilities.php
-msgid "This is the data that is being passed to the poller each time it runs. This data is then in turn executed/interpreted and the results are fed into the RRDfiles for graphing or the database for display."
-msgstr "Tai duomenys, kurie perduodami apklausikliui kiekvieną kartą jį paleidus. Šie duomenys vykdomi / interpretuojami, o rezultatai perduodami į RRDfile grafikams braižyti arba į duomenų bazę rodymui."
-
-#: bin/legacy-utilities.php
-msgid "This menu pick allows you to view the latest events SNMP Agent has handled in relation to the registered notification receivers."
-msgstr "Šis meniu punktas leidžia peržiūrėti naujausius įvykius, kuriuos SNMP agentas apdorojo registruotų pranešimų gavėjų atžvilgiu."
-
-#: bin/legacy-utilities.php
-msgid "This menu pick allows you to view various boost settings and statistics associated with the current running Boost configuration."
-msgstr "Šis meniu punktas leidžia peržiūrėti įvairius boost nustatymus ir statistiką, susijusią su šiuo metu veikiančia Boost konfigūracija."
-
-#: bin/legacy-utilities.php
-msgid "This menu pick will purge all existing Data Source Statistics from the Database.  If Data Source Statistics is enabled, the Data Sources Statistics will start collection again on the next Data Collector pass."
-msgstr "Šis meniu punktas išvalys visą esamą duomenų šaltinių statistiką iš duomenų bazės.  Jei duomenų šaltinių statistika įjungta, duomenų šaltinių statistikos rinkimas vėl prasidės kito duomenų rinkiklio praėjimo metu."
-
-#: bin/legacy-utilities.php
-msgid "This shows all objects being handled by the SNMP Agent."
-msgstr "Tai rodo visus SNMP agento tvarkomus objektus."
-
-#: bin/legacy-utilities.php
-msgid "Use this utility to display problems with missing rrd files or missing values in rrdfiles. You need to enable rrdcheck in Configuration->Settings->Data"
-msgstr "Naudokite šią paslaugų programą problemoms dėl trūkstamų rrd failų ar trūkstamų reikšmių rrdfile failuose rodyti. Turite įjungti rrdcheck skiltyje Konfigūracija->Nustatymai->Duomenys"
-
-#: bin/legacy-utilities.php
-msgid "View Boost Status"
-msgstr "Peržiūrėti Boost būseną"
-
-#: bin/legacy-utilities.php
-msgid "When operating multiple Data Collectors in Kadupul, Kadupul will attempt to maintain state for key files on all Data Collectors.  This includes all core, non-install related website and plugin files.  When you force a Resource Cache rebuild, Kadupul will clear the local Resource Cache, and then rebuild it at the next scheduled poller start.  This will trigger all Remote Data Collectors to recheck their website and plugin files for consistency."
-msgstr "Kai Kadupul naudojami keli duomenų rinkikliai, Kadupul stengiasi išlaikyti pagrindinių failų būseną visuose duomenų rinkikliuose.  Tai apima visus pagrindinius, su diegimu nesusijusius svetainės ir papildinių failus.  Priverstinai perkūrus išteklių talpyklą, Kadupul išvalys vietinę išteklių talpyklą ir perkurs ją kitą kartą paleidus apklausiklį pagal tvarkaraštį.  Tai privers visus nuotolinius duomenų rinkiklius iš naujo patikrinti savo svetainės ir papildinių failų nuoseklumą."
-
-#: bin/legacy-utilities.php
-msgid "When you delete Data Sources from Kadupul, the corresponding RRDfiles are not removed automatically.  Use this utility to facilitate the removal of these old files."
-msgstr "Ištrynus duomenų šaltinius iš Kadupul, atitinkami RRDfile automatiškai nepašalinami.  Naudokite šią paslaugų programą šiems seniems failams pašalinti."
 
 #: vdef.php
 msgid "Choose what type of VDEF item this is."

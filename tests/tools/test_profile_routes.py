@@ -123,7 +123,7 @@ class PairsTest(unittest.TestCase):
     def test_shipped_pairs_cover_every_forwarding_shim(self):
         root = Path(__file__).resolve().parents[2]
         pairs = pr.load_pairs(root / "tests/tools/route-pairs.json")
-        self.assertEqual(len(pairs), 23)
+        self.assertEqual(len(pairs), 26)
         baseline = (root / "tests/security/baselines/entry_points.baseline.tsv").read_text().splitlines()
         shims = {line.split("\t")[0]: line.split("\t")[2] for line in baseline
                  if line.split("\t")[1] == "symfony:forward"}
@@ -134,7 +134,9 @@ class PairsTest(unittest.TestCase):
         # Shims without a pair yet, each with its reason. graph_templates_inputs.php
         # needs a graph template, and the tests/e2e fixture seeds none, so both sides
         # of a pair would measure a 404; it is profiled once the fixture has one.
-        unprofiled = {"graph_templates_inputs.php"}
+        # spikekill.php acts on one graph's data sources and needs a graph for the
+        # same reason.
+        unprofiled = {"graph_templates_inputs.php", "spikekill.php"}
         self.assertEqual(set(shims) - unprofiled, {pair["legacy"].split("?")[0] for pair in pairs})
         self.assertTrue(unprofiled <= set(shims), "an unprofiled shim that no longer exists")
 
