@@ -15,11 +15,13 @@ use Kadupul\IdentityAccess\Contract\LocalePreference;
 use Kadupul\Kernel;
 use Kadupul\Navigation\Application\Port\AdministrationListAccess;
 use Kadupul\Navigation\Application\Port\ListPageSize;
+use Kadupul\Navigation\Application\Port\ListPreferences;
 use Kadupul\Navigation\Application\Query\AdministrationListDenied;
 use Kadupul\Navigation\Application\Query\ViewAdministrationList;
 use Kadupul\Navigation\Contract\Administration\ListFilters;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Kadupul\Navigation\Contract\AdministrationCatalog;
+use Kadupul\Navigation\Contract\AdministrationFilterChoices;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Contract\LegacyConfiguration;
 use PHPUnit\Framework\TestCase;
@@ -37,6 +39,18 @@ final class AdministrationListRoutesTest extends TestCase
     /** @var list<ListScreen> */
     private array $authorized = [];
     private bool $empty = false;
+    private ListPageSize $pageSize;
+    private int $defaultHasReads = 0;
+    private bool $defaultHas = false;
+    private int $choiceReads = 0;
+    /** @var array<string, array<string, string>> remembered filters by list, as the preference table keeps them */
+    private array $remembered = [];
+    private int $preferenceLoads = 0;
+    /** @var list<array{string, array<string, string>}> */
+    private array $preferenceSaves = [];
+    private bool $preferenceFailure = false;
+    /** @var array<string, array<string, string>> */
+    private array $choices = [];
 
     protected function setUp(): void
     {
@@ -55,8 +69,13 @@ final class AdministrationListRoutesTest extends TestCase
             $this->authorized[] = $screen;
         });
         $container->set(AdministrationListAccess::class, $access);
-        $catalog = $this->createMock(AdministrationCatalog::class);
+        $catalog = $this->createMockForIntersectionOfInterfaces([AdministrationCatalog::class, AdministrationFilterChoices::class]);
         $catalog->method('supports')->willReturn(true);
+        $catalog->method('choices')->willReturnCallback(function (): array {
+            ++$this->choiceReads;
+
+            return $this->choices;
+        });
         $catalog->method('read')->willReturnCallback(function (ListScreen $screen, ListFilters $filters): array {
             ++$this->reads;
             $this->lastFilters = $filters;
@@ -82,7 +101,13 @@ final class AdministrationListRoutesTest extends TestCase
         });
         $pageSize = $this->createStub(ListPageSize::class);
         $pageSize->method('defaultRows')->willReturn(40);
-        $container->set(ViewAdministrationList::class, new ViewAdministrationList([$catalog], $access, $pageSize));
+        $pageSize->method('defaultHasItems')->willReturnCallback(function (): bool {
+            ++$this->defaultHasReads;
+
+            return $this->defaultHas;
+        });
+        $this->pageSize = $pageSize;
+        $container->set(ViewAdministrationList::class, new ViewAdministrationList([$catalog], $access, $pageSize, $this->preferences()));
         $configuration = $this->createStub(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1, 'url_path' => '/monitor/']);
         $container->set(LegacyConfiguration::class, $configuration);
@@ -107,9 +132,10 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DiscoveredDevices], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
-            self::assertSame($native ? 10 : 0, $xpath->query('//input[@type="checkbox"]')->length);
+            // The device templates' usage switch is a checkbox of the filter form.
+            self::assertSame(($native ? 10 : 0) + ($screen === ListScreen::DeviceTemplates ? 1 : 0), $xpath->query('//input[@type="checkbox"]')->length);
             self::assertSame(1, $xpath->query('//a[@rel="next"]')->length);
             self::assertStringContainsString('filter=Router', $xpath->query('//a[@rel="next"]')->item(0)->getAttribute('href'));
             // Only the tree list posts: its two Sort Trees buttons. Out of display order it has no move arrows.
@@ -121,6 +147,18 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/monitor/' . $screen->legacyScript() . '?action=edit&id=7', $links);
                 self::assertSame(['/monitor/' . $screen->legacyScript() . '?action=edit&id=7'], array_values(array_unique(array_filter($links, static fn(string $link): bool => str_contains($link, $screen->legacyScript())))));
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                continue;
+            }
+            if ($screen === ListScreen::DeviceTemplates) {
+                // The editor and the bulk actions are Symfony routes; host_templates.php only forwards.
+                self::assertContains('/templates/devices/new', $links);
+                self::assertContains('/templates/devices/7/edit', $links);
+                self::assertStringNotContainsString('host_templates.php', $html);
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                foreach (['delete', 'duplicate', 'sync'] as $operation) {
+                    self::assertStringContainsString('/templates/devices/actions/' . $operation, $html);
+                }
+                self::assertStringContainsString('Select up to 100 rows at a time.', $html);
                 continue;
             }
             if ($screen === ListScreen::Trees) {
@@ -153,14 +191,6 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertContains('/automation/' . $screen->value . '/7/edit', $links);
                 self::assertStringNotContainsString($screen->legacyScript(), $html);
                 self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
-                continue;
-            }
-            if ($screen === ListScreen::DeviceTemplates) {
-                // The editor is a Symfony route; the bulk actions and advanced filters still open the PHP page.
-                self::assertContains('/templates/devices/new', $links);
-                self::assertContains('/templates/devices/7/edit', $links);
-                self::assertNotContains('/monitor/host_templates.php?' . http_build_query($screen->editQuery(7)), $links);
-                self::assertContains('/monitor/' . $screen->legacyScript() . '?' . http_build_query($screen->legacyQuery() + ['filter' => 'Router', 'rows' => '10']), $links);
                 continue;
             }
             if ($screen->creatable()) {
@@ -266,11 +296,209 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame(5000, $devicesPath->query('.//tbody//input[@type="checkbox"][@name="ids[]"][not(@disabled)]', $form)->length);
         self::assertSame(1, $devicesPath->query('//a[@href="/monitor/app.php/automation/discovered-devices/purge"]')->length);
 
-        $other = (string) $this->get(ListScreen::DeviceTemplates)->getContent();
+        // A list whose changes are still the PHP forms; device templates are selected for their Symfony actions.
+        $other = (string) $this->get(ListScreen::Collectors)->getContent();
         self::assertStringNotContainsString('type="checkbox"', $other);
         self::assertStringNotContainsString('Delete selected', $other);
         self::assertStringContainsString('Changes and advanced filters use the existing administration forms.', $other);
         self::assertStringNotContainsString('Changes and advanced filters use the existing administration forms.', $html);
+    }
+
+    public function testDeviceTemplateFiltersReachTheCatalogAndStayOnTheLinks(): void
+    {
+        $this->choices = ['graph_template' => ['3' => 'Traffic <b>', '9' => 'CPU']];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?class=router&graph_template=3&has_hosts=true&rows=10')->getContent()));
+        $xpath = new \DOMXPath($dom);
+        self::assertSame(['class' => 'router', 'graph_template' => '3', 'has_hosts' => 'true'], $this->lastFilters?->extra);
+        self::assertSame('router', $xpath->query('//select[@name="class"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame('3', $xpath->query('//select[@name="graph_template"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame(['-1', '3', '9'], array_map(static fn(\DOMElement $option): string => $option->getAttribute('value'), iterator_to_array($xpath->query('//select[@name="graph_template"]/option'))));
+        self::assertSame('Traffic <b>', $xpath->query('//select[@name="graph_template"]/option[@value="3"]')->item(0)?->textContent);
+        self::assertSame(1, $xpath->query('//input[@id="has_hosts"][@type="checkbox"][@checked]')->length);
+        self::assertSame(1, $xpath->query('//form[@class="filterTable"]//input[@type="hidden"][@name="has_hosts"][@value="false"]')->length);
+        // The paging and sort links carry the filters, so a page or sort click does not widen the list.
+        foreach (['//a[@rel="next"]', '//th/a'] as $query) {
+            $href = (string) $xpath->query($query)->item(0)?->getAttribute('href');
+            self::assertStringContainsString('class=router&graph_template=3&has_hosts=true', $href, $query);
+        }
+        // The class choice narrows the graph templates offered, and there is one choice read.
+        self::assertSame(1, $this->choiceReads);
+        // A chosen graph template outside the offered choices is still shown as selected.
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?graph_template=77')->getContent()));
+        self::assertSame('77', (new \DOMXPath($dom))->query('//select[@name="graph_template"]/option[@selected]')->item(0)?->getAttribute('value'));
+    }
+
+    public function testTheUsageSwitchFollowsTheConfiguredDefaultUntilItIsSubmitted(): void
+    {
+        $checked = fn(string $query): int => (function () use ($query): int {
+            $dom = new \DOMDocument();
+            @$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, $query)->getContent());
+
+            return (new \DOMXPath($dom))->query('//input[@id="has_hosts"][@checked]')->length;
+        })();
+        self::assertSame(0, $checked(''));
+        $this->defaultHas = true;
+        self::assertSame(1, $checked(''));
+        self::assertSame('true', $this->lastFilters?->extra['has_hosts']);
+        self::assertSame(0, $checked('?has_hosts=false'));
+        self::assertSame(['class' => '-1', 'graph_template' => '-1', 'has_hosts' => 'false'], $this->lastFilters?->extra);
+    }
+
+    public function testOtherListsKeepTheirFiltersAndTheirQueryCount(): void
+    {
+        foreach (ListScreen::cases() as $screen) {
+            if ($screen === ListScreen::DeviceTemplates) {
+                continue;
+            }
+            $this->defaultHasReads = 0;
+            self::assertSame(200, $this->get($screen)->getStatusCode(), $screen->value);
+            self::assertSame([], $this->lastFilters?->extra, $screen->value);
+            self::assertSame(0, $this->defaultHasReads, $screen->value);
+            self::assertSame(['filter', 'rows', 'page', 'sort_column', 'sort_direction'], array_keys($this->lastFilters?->query() ?? []), $screen->value);
+            foreach (['class=router', 'graph_template=3', 'has_hosts=true'] as $query) {
+                self::assertSame(400, $this->get($screen, '?' . $query)->getStatusCode(), $screen->value . ' ' . $query);
+            }
+        }
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(1, $this->defaultHasReads);
+    }
+
+    public function testAVisitWithoutParametersRestoresTheRememberedDeviceTemplateFilters(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'rows' => '50', 'page' => '2', 'sort_column' => 'hosts', 'sort_direction' => 'DESC', 'class' => 'router', 'graph_template' => '3', 'has_hosts' => 'true'];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates)->getContent()));
+        $xpath = new \DOMXPath($dom);
+        self::assertSame($this->remembered['device-templates'], $this->lastFilters?->query());
+        self::assertSame('Edge', $xpath->query('//input[@id="filter"]')->item(0)?->getAttribute('value'));
+        self::assertSame('router', $xpath->query('//select[@name="class"]/option[@selected]')->item(0)?->getAttribute('value'));
+        self::assertSame(1, $xpath->query('//input[@id="has_hosts"][@checked]')->length);
+        // Opening the list is not a choice: nothing is written back.
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testExplicitDeviceTemplateParametersOverrideAndAreRemembered(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'rows' => '50', 'class' => 'router', 'has_hosts' => 'true'];
+        self::assertSame(200, $this->get(ListScreen::DeviceTemplates, '?class=switch&page=3')->getStatusCode());
+        // Named values win; the ones the request leaves out keep their remembered value.
+        $expected = ['filter' => 'Edge', 'rows' => '50', 'page' => '3', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'class' => 'switch', 'graph_template' => '-1', 'has_hosts' => 'true'];
+        self::assertSame($expected, $this->lastFilters?->query());
+        self::assertSame([['device-templates', $expected]], $this->preferenceSaves);
+        // The next bare visit restores what was just chosen.
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame($expected, $this->lastFilters?->query());
+        self::assertCount(1, $this->preferenceSaves);
+    }
+
+    public function testAChangedFilterStartsAtPageOneInsteadOfTheRememberedPage(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'page' => '5', 'rows' => '50'];
+        $this->get(ListScreen::DeviceTemplates, '?filter=Core');
+        self::assertSame(['Core', '1', '50'], [$this->lastFilters?->filter, (string) $this->lastFilters?->page, (string) $this->lastFilters?->rows]);
+        self::assertSame('1', $this->remembered['device-templates']['page']);
+        // A bare visit still reopens the page the user was on.
+        $this->remembered['device-templates']['page'] = '5';
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(5, $this->lastFilters?->page);
+    }
+
+    public function testAHeadRequestReadsTheRememberedFiltersButNeverWritesThem(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge'];
+        foreach (['?filter=Core', '?clear=1'] as $query) {
+            $response = $this->kernel->handle(Request::create('/templates/devices' . $query, 'HEAD'));
+            self::assertSame(200, $response->getStatusCode(), $query);
+        }
+        self::assertSame([], $this->preferenceSaves);
+        self::assertSame(['filter' => 'Edge'], $this->remembered['device-templates']);
+    }
+
+    public function testClearForgetsTheRememberedFiltersAndStartsFromTheDefaults(): void
+    {
+        $this->remembered['device-templates'] = ['filter' => 'Edge', 'class' => 'router', 'has_hosts' => 'true'];
+        $dom = new \DOMDocument();
+        self::assertTrue(@$dom->loadHTML((string) $this->get(ListScreen::DeviceTemplates, '?clear=1')->getContent()));
+        self::assertSame(['filter' => '', 'rows' => '-1', 'page' => '1', 'sort_column' => 'name', 'sort_direction' => 'ASC', 'class' => '-1', 'graph_template' => '-1', 'has_hosts' => 'false'], $this->lastFilters?->query());
+        self::assertSame([['device-templates', []]], $this->preferenceSaves);
+        self::assertSame(0, $this->preferenceLoads);
+        // The Clear link of the rendered page asks for exactly that.
+        self::assertSame('/templates/devices?clear=1', (new \DOMXPath($dom))->query('//form[@class="filterTable"]/a')->item(0)?->getAttribute('href'));
+        // A later bare visit finds nothing remembered, so the configured usage default decides again.
+        $this->defaultHas = true;
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame('true', $this->lastFilters?->extra['has_hosts']);
+    }
+
+    public function testAMalformedClearFlagOrOneMixedWithFiltersIsRefusedBeforeAnyRead(): void
+    {
+        $reads = $this->reads;
+        foreach (['clear=0', 'clear=', 'clear[]=1', 'clear=1&filter=x'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame($reads, $this->reads);
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testAnInvalidExplicitFilterIsNeverRemembered(): void
+    {
+        self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?class=Router')->getStatusCode());
+        self::assertSame([], $this->preferenceSaves);
+    }
+
+    public function testListsWithoutRememberedFiltersNeverTouchThePreferences(): void
+    {
+        foreach (ListScreen::cases() as $screen) {
+            if ($screen->remembersFilters()) {
+                continue;
+            }
+            self::assertSame(200, $this->get($screen, '?filter=x')->getStatusCode(), $screen->value);
+            self::assertSame(200, $this->get($screen, '?clear=1')->getStatusCode(), $screen->value);
+            self::assertStringNotContainsString('clear=1', (string) $this->get($screen)->getContent(), $screen->value);
+        }
+        self::assertSame([0, []], [$this->preferenceLoads, $this->preferenceSaves]);
+    }
+
+    public function testTheRememberedListCostsOneReadAndAFailedSaveIsAnUnknownOutcome(): void
+    {
+        $this->get(ListScreen::DeviceTemplates);
+        self::assertSame(1, $this->preferenceLoads);
+        $this->preferenceFailure = true;
+        $response = $this->get(ListScreen::DeviceTemplates, '?filter=x');
+        self::assertSame(502, $response->getStatusCode());
+        self::assertStringNotContainsString('credentials', (string) $response->getContent());
+    }
+
+    public function testMalformedDeviceTemplateFiltersNeverReachTheCatalog(): void
+    {
+        $reads = $this->reads;
+        foreach (['class=Router', 'class=', 'class[]=router', 'class=a%00', 'graph_template=0', 'graph_template=03', 'graph_template=1.5', 'graph_template=12345678901', 'graph_template[]=3', 'has_hosts=1', 'has_hosts=TRUE', 'has_hosts[]=true'] as $query) {
+            self::assertSame(400, $this->get(ListScreen::DeviceTemplates, '?' . $query)->getStatusCode(), $query);
+        }
+        self::assertSame($reads, $this->reads);
+    }
+
+    public function testDeviceTemplateFiltersRenderBelowASubdirectoryInFrench(): void
+    {
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        $preference = $this->createStub(LocalePreference::class);
+        $preference->method('preferredLocale')->willReturn('fr-FR');
+        $container->set(LocalePreference::class, $preference);
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $database = $this->createStub(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $container->set(DatabaseConnection::class, $database);
+        $server = ['SCRIPT_NAME' => '/monitor/app.php', 'SCRIPT_FILENAME' => '/var/www/monitor/app.php', 'REQUEST_URI' => '/monitor/app.php/templates/devices?class=router'];
+        $response = $this->kernel->handle(Request::create('/monitor/app.php/templates/devices?class=router', cookies: ['Cacti' => 'fixture'], server: $server));
+        self::assertSame(200, $response->getStatusCode());
+        $html = (string) $response->getContent();
+        foreach (['>Classe<', 'Modèle de graphique', 'Appareils utilisés', '>Tous<', 'Routeur réseau'] as $text) {
+            self::assertStringContainsString($text, $html);
+        }
+        self::assertStringContainsString('action="/monitor/app.php/templates/devices"', $html);
     }
 
     public function testTreesAreSelectedForTheSymfonyActionsAndMovedInDisplayOrder(): void
@@ -372,7 +600,7 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
-            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries], true)) {
+            } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DeviceTemplates, ListScreen::DataQueries], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
@@ -428,6 +656,25 @@ final class AdministrationListRoutesTest extends TestCase
         self::assertSame('1,000', $row['pending']);
         self::assertSame('0', $row['snmp_hosts']);
         self::assertSame('12.35', $row['last_runtime']);
+    }
+
+    private function preferences(): ListPreferences
+    {
+        $preferences = $this->createStub(ListPreferences::class);
+        $preferences->method('load')->willReturnCallback(function (ListScreen $screen): ?array {
+            ++$this->preferenceLoads;
+
+            return $this->remembered[$screen->value] ?? null;
+        });
+        $preferences->method('save')->willReturnCallback(function (ListScreen $screen, array $filters): void {
+            if ($this->preferenceFailure) {
+                throw new \RuntimeException('settings table credentials must stay private');
+            }
+            $this->preferenceSaves[] = [$screen->value, $filters];
+            $this->remembered[$screen->value] = $filters;
+        });
+
+        return $preferences;
     }
 
     private function get(ListScreen $screen, string $query = ''): Response

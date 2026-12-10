@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Persian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 02:24-0800\n"
+"POT-Creation-Date: 2026-12-09 13:34-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Persian\n"
@@ -129,15 +129,15 @@ msgstr "پیوند با نمودار تجمیعی"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
+#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Cancel"
 msgstr "انصراف"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 #: user_domains.php
@@ -145,8 +145,8 @@ msgid "Clear"
 msgstr "پاک کردن"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
@@ -185,9 +185,9 @@ msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree
 msgstr "برای قرار دادن نمودار(های) تجمیعی زیر در شاخه درخت روی «ادامه» کلیک کنید."
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
+#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ادامه"
 
@@ -205,18 +205,18 @@ msgstr "ایجاد تجمیع جدید از تجمیع‌ها"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php include/global_form.php
-#: lib/api_automation.php lib/html_reports.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php plugins.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "پیش‌فرض"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_settings.php lib/api_automation.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
-#: tree.php user_admin.php user_domains.php user_group_admin.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف"
 
@@ -242,8 +242,8 @@ msgstr "قطع پیوند با نمودار تجمیعی"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
 msgid "Go"
 msgstr "برو"
@@ -269,8 +269,8 @@ msgid "Hide Item Details"
 msgstr "پنهان کردن جزئیات مورد"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/api_automation.php pollers.php
-#: user_admin.php user_group_admin.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "شناسه"
 
@@ -309,8 +309,8 @@ msgstr "تجمیع جدید"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "خیر"
 
@@ -387,8 +387,8 @@ msgstr "بازگشت"
 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php host_templates.php lib/api_automation.php lib/clog_webapi.php
-#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php plugins.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
@@ -396,8 +396,8 @@ msgid "Search"
 msgstr "جستجو"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/html_graph.php managers.php plugins.php pollers.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: plugins.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
@@ -466,9 +466,8 @@ msgstr "روشن کردن حالت اشکال‌زدایی نمودار"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
 #: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php include/global_settings.php
-#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "بله"
 
@@ -519,7 +518,7 @@ msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
 msgstr "برای حذف الگوی(های) نمودار تجمیعی زیر روی «ادامه» کلیک کنید."
 
 #: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "قابل حذف"
 
@@ -527,9 +526,8 @@ msgstr "قابل حذف"
 msgid "Delete Color Template(s)"
 msgstr "حذف الگوی(های) رنگ"
 
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "الگوی نمودار"
 
@@ -1290,8 +1288,8 @@ msgid "Aggregates"
 msgstr "تجمیع‌ها"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: plugins.php settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
+#: settings.php tree.php user_admin.php utilities.php
 msgid "All"
 msgstr "همه"
 
@@ -1695,8 +1693,7 @@ msgstr "الگوهای داده‌ای که در حال استفاده هستن�
 msgid "Delete Data Template(s)"
 msgstr "حذف الگوی(های) داده"
 
-#: data_templates.php graph_templates.php graphs.php host_templates.php
-#: include/global_arrays.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "تکثیر"
 
@@ -1769,7 +1766,7 @@ msgstr "این مقدار به دلیل استخراج شدن از دستگاه 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "این مقدار به دلیل استخراج شدن از دستگاه یا شیء ویژه پرس‌وجوی داده که پیوندهای حیاتی پرس‌وجوی داده را دنبال می‌کند غیرفعال شده است."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "قالب عنوان:"
 
@@ -2616,90 +2613,6 @@ msgstr "صفحه مستندات «%s» به صورت محلی قابل دستر�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "هشدار: صفحه Kadupul:%s برای کاربر:%s یک خطای مهلک %d ایجاد کرد!"
 
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "کلاس"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "برای همگام‌سازی دستگاه‌های مرتبط با الگوی(های) دستگاه انتخاب‌شده روی «ادامه» کلیک کنید. توجه داشته باشید که این عملیات بسته به تعداد دستگاه‌های نگاشت‌شده به الگوی دستگاه ممکن است مدتی طول بکشد."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "برای حذف الگوی(های) دستگاه زیر روی «ادامه» کلیک کنید."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "برای تکثیر الگوی(های) دستگاه زیر روی «ادامه» کلیک کنید. به‌صورت اختیاری عنوان را برای الگوی(های) دستگاه جدید تغییر دهید."
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "حذف الگوی(های) دستگاه"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "کلاس دستگاه"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "نام الگوی دستگاه"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "الگوهای دستگاه"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "الگوهای دستگاه در حال استفاده قابل حذف نیستند. در حال استفاده به معنای ارجاع داده شدن توسط یک دستگاه است."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "دستگاه‌های استفاده‌کننده"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "تکثیر الگوی(های) دستگاه"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "دارای دستگاه"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "هیچ الگوی دستگاهی یافت نشد"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "همگام‌سازی دستگاه‌ها"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "همگام‌سازی دستگاه‌ها با قالب(های) دستگاه"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "کلاس این قالب دستگاه. نام کلاس باید معرف عملکرد آن باشد."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "شناسه داخلی پایگاه داده برای این قالب دستگاه. هنگام انجام خودکارسازی یا اشکال‌زدایی مفید است."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "نام این قالب دستگاه."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "تعداد دستگاه‌هایی که از این قالب دستگاه استفاده می‌کنند."
-
-#: host_templates.php
-msgid "This Device Template form has expired. Open the device template again and use its current form."
-msgstr ""
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "تخصیص‌نیافته"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "بحرانی: برای دسترسی به این بخش از Kadupul باید وارد شده باشید."
@@ -3437,6 +3350,10 @@ msgstr "الگوی دستگاه هنگام برون‌بری یافت نشد. ل
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "الگوی دستگاه به‌روزرسانی شد. به یاد داشته باشید دستگاه‌ها را همگام‌سازی کنید تا همه تغییرات به دستگاه‌هایی که از این الگوی دستگاه استفاده می‌کنند ارسال شود."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "الگوهای دستگاه"
 
 #: include/global_arrays.php lib/api_automation.php pollers.php tree.php
 #: user_admin.php user_group_admin.php utilities.php
@@ -4699,6 +4616,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "امکان افزایش اندازه فیلد رمز عبور وجود ندارد، لطفاً مجوز کاربر db را بررسی کنید"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "تخصیص‌نیافته"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "خطای غیرمنتظره‌ای رخ داد"
 
@@ -5365,6 +5286,10 @@ msgstr "روش ورودی این پرس‌وجوی داده را انتخاب ک
 #: include/global_form.php
 msgid "Choose the method you wish to use to collect data for this Data Input method."
 msgstr "روشی را که می‌خواهید برای جمع‌آوری داده در این روش ورودی داده استفاده کنید انتخاب کنید."
+
+#: include/global_form.php
+msgid "Class"
+msgstr "کلاس"
 
 #: include/global_form.php
 msgid "Common Options"
@@ -9413,6 +9338,10 @@ msgstr "قانون تطبیق دستگاه"
 #: lib/api_automation.php
 msgid "Device Status"
 msgstr "وضعیت دستگاه"
+
+#: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "نام الگوی دستگاه"
 
 #: lib/api_automation.php lib/html_utility.php pollers.php
 msgid "Down"
