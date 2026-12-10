@@ -126,6 +126,7 @@
     "tests/Symfony/site_lifecycle_probe.php",
     "tests/Symfony/site_lifecycle_scenarios.py",
     "tests/Symfony/site_scenarios.py",
+    "tests/Symfony/template_exchange_scenarios.py",
     "tests/Symfony/tree_automation_probe.php",
     "tests/Symfony/tree_scenarios.py",
     "tests/Symfony/vdef_browser_probe.cjs",

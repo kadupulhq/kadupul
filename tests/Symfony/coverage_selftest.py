@@ -286,6 +286,7 @@ def main():
         'src/Platform/Infrastructure/Legacy/InstallationProductVersion.php',
         'vdef.php',
         'rrdcleaner.php', 'spikekill.php',
+        'package_import.php', 'templates_export.php', 'templates_import.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
         'automation_devices.php', 'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'bin/legacy-discovered-device-add.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php', 'data_queries.php', 'bin/legacy-data-query-fields.php',
         'data_debug.php', 'bin/legacy-data-source-repair.php',
