@@ -15,9 +15,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <main id="system-utilities">
     <h1>{{ page.heading }}</h1>
     {% if page.messages is not empty %}
-    <div role="status">
-        {% for message in page.messages %}<p class="{{ message.error ? 'textError' : 'textInfo' }}">{{ message.text }}</p>{% endfor %}
-    </div>
+    {% for message in page.messages %}
+    <output class="{{ message.error ? 'textError' : 'textInfo' }}">{{ message.text }}</output><br>
+    {% endfor %}
     {% endif %}
     {# Trusted plugin output (utilities_action, utilities_array), printed before the menu as utilities.php did; its local forms carry the legacy CSRF token. #}
     {{ page.before|raw }}

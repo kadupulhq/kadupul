@@ -129,7 +129,7 @@ final class UtilitiesRoutesTest extends TestCase
         $html = (string) $response->getContent();
         self::assertStringContainsString('&lt;img src=x&gt;', $html);
         self::assertStringNotContainsString('<img src=x>', $html);
-        self::assertStringContainsString('<p class="textInfo">Data Source Statistics Purged.</p>', $html);
+        self::assertStringContainsString('<output class="textInfo">Data Source Statistics Purged.</output>', $html);
         self::assertStringNotContainsString('<base ', $html);
         // The controller and the use case each check realm 15.
         self::assertSame([['authorize'], ['authorize'], ['page', 42, '']], $this->calls);
