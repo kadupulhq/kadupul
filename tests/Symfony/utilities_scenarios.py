@@ -157,6 +157,12 @@ def verify_utilities(harness, session, user_id, check):
                 logged = harness.compose('logs', '--tail', '2000', 'web')
                 lines = [line for line in ((logged['stdout'] or '') + (logged['stderr'] or '')).splitlines() if 'worker failed' in line]
                 print('poller cache rebuild web log: ' + ' | '.join(line[-300:] for line in lines[-6:]), flush=True)
+                # The worker refuses when a data source's device cannot be confirmed; say which rows look that way.
+                print('poller cache rebuild rows: ' + harness.sql(
+                    "SELECT CONCAT_WS(' ', 'orphans', (SELECT COUNT(*) FROM data_local d LEFT JOIN host h ON h.id = d.host_id "
+                    "WHERE d.host_id > 0 AND h.id IS NULL), 'deleted', (SELECT COUNT(*) FROM host WHERE deleted <> ''), "
+                    "'pollers', (SELECT GROUP_CONCAT(DISTINCT poller_id) FROM host), 'hosts', (SELECT COUNT(*) FROM host), "
+                    "'sources', (SELECT COUNT(*) FROM data_local), 'hostless', (SELECT COUNT(*) FROM data_local WHERE host_id = 0))").strip(), flush=True)
             check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and after == before,
                   'System Utilities poller cache rebuild restores every data source item and opens the cache view')
         finally:
