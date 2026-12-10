@@ -34,6 +34,7 @@ require_once __DIR__ . '/../lib/poller.php';
 require_once __DIR__ . '/../lib/snmp.php';
 require_once __DIR__ . '/../lib/template.php';
 require_once __DIR__ . '/../lib/utility.php';
+require_once __DIR__ . '/worker-io.php';
 
 $status = 'failed';
 $transactionStarted = false;
@@ -259,8 +260,8 @@ try {
         db_rollback_transaction($connection);
     }
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'failed';
 }
 echo 'KADUPUL_REMOVE_RESULT=' . json_encode(['status' => $status]) . "\n";
 exit($status === 'ok' ? 0 : 1);

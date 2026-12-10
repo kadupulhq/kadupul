@@ -39,7 +39,7 @@ final class ConsoleHandoffWorkerTest extends TestCase
         foreach (['', '/bin', '/include', '/sessions'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach ([self::HANDOFF, 'bin/legacy-console-menu.php', 'bin/legacy-console-home.php', 'bin/legacy-permission-denied.php'] as $file) {
+        foreach ([self::HANDOFF, 'bin/worker-io.php', 'bin/legacy-console-menu.php', 'bin/legacy-console-home.php', 'bin/legacy-permission-denied.php'] as $file) {
             self::assertTrue(copy($this->root . '/' . $file, $this->directory . '/' . $file));
         }
         self::assertTrue(copy($this->root . '/tests/Fixtures/console-handoff-bootstrap.php', $this->directory . '/include/auth.php'));
@@ -498,7 +498,7 @@ PHP;
         $sources = ['composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php',
             'tests/Fixtures/console-handoff-bootstrap.php', 'tests/Symfony/ConsoleHandoffWorkerTest.php', 'lib/functions.php',
             'src/Platform/Infrastructure/Legacy/BrowserWorkerRealmDenied.php',
-            'src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', $measured];
+            'src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', 'bin/worker-io.php', $measured];
         $markers = ['console-handoff-worker-terminated'];
         $child = \NativeChildCoverageEvidence::load($reports[0], $this->root, $producer, $scenario, $sources, $markers, [$measured]);
         if (!self::$rejectionsVerified) {

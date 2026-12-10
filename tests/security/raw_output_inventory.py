@@ -74,6 +74,8 @@ CONFIG_PATTERNS = {
 PLUGIN_HOOK_OUTPUT = {
     # utilities_action and utilities_array before the menu, utilities_list inside it.
     ("templates/platform/utilities.html.twig", "raw-filter"): 2,
+    # utilities_tab in the Technical Support tab list, custom_version_info ahead of the version row.
+    ("templates/platform/system_diagnostics.html.twig", "raw-filter"): 2,
 }
 
 
