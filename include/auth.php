@@ -163,14 +163,7 @@ if ($auth_method != 0) {
                 $_SESSION['sess_user_id'] = $guest_user_id;
             }
 
-            $current_user = db_fetch_row_prepared(
-                'SELECT *
-				FROM user_auth
-				WHERE id = ?',
-                array($_SESSION['sess_user_id'])
-            );
-
-            return true;
+            /* Continue to the page's realm check, which applies to the guest and to signed-in users alike. */
         }
     }
 

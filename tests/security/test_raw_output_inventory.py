@@ -127,6 +127,18 @@ class RawOutputInventoryTest(unittest.TestCase):
         self.assertFails(run(changes, baseline=raised), 'templates/page.html.twig raw-filter: baseline raised from 2 to 3')
         self.assertEqual(0, run(changes, baseline=raised, base=False).returncode)
 
+    def test_named_plugin_hook_output_may_join_the_baseline_up_to_its_count(self):
+        hooks = 'templates/platform/utilities.html.twig'
+        two = {hooks: '{{ page.before|raw }}\n{{ page.after|raw }}\n'}
+        self.assertFails(run(two), hooks + ' raw-filter: 2 uses, baseline allows 0')
+        self.assertEqual(0, run(two, baseline=BASE_BASELINE + hooks + '\traw-filter\t2\n').returncode)
+        three = {hooks: two[hooks] + '{{ page.more|raw }}\n'}
+        self.assertFails(run(three, baseline=BASE_BASELINE + hooks + '\traw-filter\t3\n'),
+                         hooks + ' raw-filter: baseline raised from 0 to 3')
+        other = {hooks: '{% autoescape false %}{{ page.before }}{% endautoescape %}\n'}
+        self.assertFails(run(other, baseline=BASE_BASELINE + hooks + '\tautoescape-false\t1\n'),
+                         hooks + ' autoescape-false: baseline raised from 0 to 1')
+
     def test_missing_or_malformed_baseline_fails(self):
         self.assertFails(run(baseline=None), 'raw_output.baseline.tsv')
         self.assertFails(run(base_baseline=None), 'cannot read tests/security/baselines/raw_output.baseline.tsv at HEAD')
