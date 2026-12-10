@@ -8,6 +8,10 @@
     "symfony": "app.php/automation/networks/legacy"
   },
   {
+    "legacy": "automation_devices.php",
+    "symfony": "app.php/automation/discovered-devices/legacy"
+  },
+  {
     "legacy": "automation_snmp.php",
     "symfony": "app.php/automation/snmp-options/legacy"
   },
@@ -40,6 +44,10 @@
     "symfony": "app.php/data-inputs/legacy"
   },
   {
+    "legacy": "data_queries.php",
+    "symfony": "app.php/data-collection/queries/legacy"
+  },
+  {
     "legacy": "data_source_profiles.php",
     "symfony": "app.php/graphing/data-source-profiles/legacy"
   },
@@ -66,6 +74,10 @@
   {
     "legacy": "rrdcheck.php",
     "symfony": "app.php/utilities/rrd-check/legacy"
+  },
+  {
+    "legacy": "rrdcleaner.php",
+    "symfony": "app.php/utilities/rrd-cleaner/legacy"
   },
   {
     "legacy": "sites.php",

@@ -41,6 +41,7 @@
       <file>integration/PluginDdlCharsetDatabaseTest.php</file>
       <file>integration/ImportParentRollbackDatabaseTest.php</file>
       <file>integration/AutomationRuleWriterDatabaseTest.php</file>
+      <file>integration/RuleCriteriaStoreDatabaseTest.php</file>
       <file>Unit/Security/Auth/TreeGroupExceptionParityTest.php</file>
     </testsuite>
   </testsuites>

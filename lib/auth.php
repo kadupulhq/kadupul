@@ -5237,12 +5237,12 @@ function is_user_perms_valid($user_id)
         );
     }
 
-    if (isset($_SESSION['sess_user_perms_key'])) {
-        if ($key != $_SESSION['sess_user_perms_key']) {
-            $valid = false;
-        } else {
-            $valid = true;
-        }
+    if ($key === false) {
+        // A removed account or failed lookup has no epoch: never trust the cache.
+        $valid = false;
+    } elseif (isset($_SESSION['sess_user_perms_key'])) {
+        // Compare as strings: drivers return the epoch as an int or a string.
+        $valid = (string) $key === (string) $_SESSION['sess_user_perms_key'];
     } else {
         $valid = true;
     }
