@@ -1,0 +1,1 @@
+- `aggregate_templates.php` now forwards its list and editor links to the Symfony aggregate template routes and answers a posted form with 409. The old list, its Delete dropdown and the old editor are gone.

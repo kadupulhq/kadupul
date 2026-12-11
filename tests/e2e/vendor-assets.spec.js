@@ -41,8 +41,10 @@ test("Font Awesome legacy circle alias renders with the bundled font", async ({ 
   expect(icons.every(icon => icon.fontLoaded)).toBe(true);
 });
 
-test("graph input delete marker opens the confirmation by GET without the legacy token", async ({ page }) => {
-  const controller = fs.readFileSync(path.resolve(__dirname, "../../graph_templates.php"), "utf8");
+// graph_templates.php now forwards to the Symfony editor, whose delete link is a plain GET to a confirmation page
+// (GraphTemplateInputRoutesTest); graphs.php still carries this handler.
+test("graph delete marker opens the confirmation by GET without the legacy token", async ({ page }) => {
+  const controller = fs.readFileSync(path.resolve(__dirname, "../../graphs.php"), "utf8");
   expect(controller).not.toContain("loadPageUsingPost");
   const handler = controller.match(/\$\('\.deleteMarker, \.moveArrow'\)\.not\('\.cactiPostAction'\)\.on\('click', function\(event\) \{[\s\S]*?\n\t\t\}\);/);
   expect(handler).not.toBeNull();

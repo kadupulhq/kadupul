@@ -9,6 +9,7 @@ token reading against fixture controllers.
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -49,7 +50,8 @@ def write(root, files):
         path.write_text(text)
 
 
-def run(routes=ROUTES, baseline=BASE_BASELINE, changes=None, base=True, base_baseline=BASE_BASELINE, check=True):
+def run(routes=ROUTES, baseline=BASE_BASELINE, changes=None, base=True, base_baseline=BASE_BASELINE, check=True,
+        script=SCRIPT, vendor=False):
     with tempfile.TemporaryDirectory(prefix='route-authorization-') as directory:
         root = Path(directory)
         git(root, 'init', '-q')
@@ -67,7 +69,10 @@ def run(routes=ROUTES, baseline=BASE_BASELINE, changes=None, base=True, base_bas
             write(root, {BASELINE: baseline})
         write(root, changes or {})
         (root / 'routes.json').write_text(json.dumps(routes))
-        args = [PHP, str(SCRIPT), '--root', str(root), '--routes', str(root / 'routes.json')]
+        if vendor:
+            (root / 'include').mkdir()
+            (root / 'include/vendor').symlink_to(SCRIPT.parents[2] / 'include/vendor')
+        args = [PHP, str(script), '--root', str(root), '--routes', str(root / 'routes.json')]
         if check:
             args.append('--check')
         if base:
@@ -89,6 +94,16 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
 
     def test_declared_public_and_legacy_routes_pass(self):
         result = run()
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn('3 routes; 1 declared, 1 public, 1 legacy', result.stdout)
+
+    def test_a_copy_outside_the_tree_finds_the_parser_in_the_root(self):
+        # The ratchet runs the base tip's checker from a temporary directory.
+        with tempfile.TemporaryDirectory(prefix='route-authorization-copy-') as directory:
+            copy = Path(directory) / 'nested' / 'deeper' / SCRIPT.name
+            copy.parent.mkdir(parents=True)
+            shutil.copy(SCRIPT, copy)
+            result = run(script=copy, vendor=True)
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn('3 routes; 1 declared, 1 public, 1 legacy', result.stdout)
 
@@ -203,6 +218,7 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
             'an environment directory': {name: firewall + key + deny, 'config/packages/prod/security.yaml': off},
             'a file outside packages': {name: firewall + key + deny, 'config/services.yaml': off},
             'a rule key': {name: firewall + '    rule:\n' + deny + key + deny},
+            'an import': {name: firewall + key + deny, 'config/packages/zz.yaml': 'imports:\n    - { resource: ../extra/more.yaml }\n'},
             'a PHP file naming security': {name: firewall + key + deny, 'config/packages/zz.php': "<?php return ['security' => []];\n"},
             'an environment directory holding the rule': {'config/packages/test/security.yaml': firewall + key + deny},
         }.items():
@@ -217,6 +233,7 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
             'an environment directory': {name: firewall + key + deny, 'config/packages/prod/security.yaml': off},
             'a file outside packages': {name: firewall + key + deny, 'config/services.yaml': off},
             'a rule key': {name: firewall + '    rule:\n' + deny + key + deny},
+            'an import': {name: firewall + key + deny, 'config/packages/zz.yaml': 'imports:\n    - { resource: ../extra/more.yaml }\n'},
             'a PHP file naming security': {name: firewall + key + deny, 'config/packages/zz.php': "<?php return ['security' => []];\n"},
             'an environment directory holding the rule': {'config/packages/test/security.yaml': firewall + key + deny},
         }.items():

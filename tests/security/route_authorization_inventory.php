@@ -357,8 +357,8 @@ function security_sections(mixed $config): array
  * access_control_only_denies(). Rules that do more pass only in
  * config/packages/security.yaml, under the same conditions, while
  * security_configuration_reviewed() holds. That file must then hold
- * the only security section anywhere under config/, with no when@ variant and
- * no rule key (Symfony's other name for access_control), so no environment or
+ * the only security section anywhere under config/, with no when@ variant, no
+ * imports in any file there, and no rule key (Symfony's other name for access_control), so no environment or
  * second file can switch the rule's firewall off or replace the rule. PHP and
  * XML files are not parsed: any mention fails, and so does one that names
  * security while a rule is accepted.
@@ -369,7 +369,15 @@ function access_control_files(string $root): array
 {
     $directory = $root . '/' . CONFIG;
     // A --routes run has not booted the kernel, so the parser is not loaded yet.
-    require_once dirname(__DIR__, 2) . '/include/vendor/autoload.php';
+    // The ratchet runs the base tip's copy of this file from outside the tree,
+    // where only the inspected root has the dependencies.
+    foreach ([dirname(__DIR__, 2), $root] as $tree) {
+        if (is_file($tree . '/include/vendor/autoload.php')) {
+            require_once $tree . '/include/vendor/autoload.php';
+
+            break;
+        }
+    }
     $found    = [];
     $accepted = [];
     $sections = 0;
@@ -390,7 +398,8 @@ function access_control_files(string $root): array
                 continue;
             }
             $inFile = security_sections($config);
-            $sections += count($inFile);
+            // An import can bring a security section from a file this scan does not read.
+            $sections += count($inFile) + (int) (is_array($config) && array_key_exists('imports', $config));
             if (!$packaged) {
                 continue;
             }

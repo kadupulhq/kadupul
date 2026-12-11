@@ -92,6 +92,10 @@ require $root . '/lib/functions.php';
 require $root . '/lib/html_utility.php';
 require_once $root . '/tests/Helpers/PhpSource.php';
 eval(test_php_function_source(file_get_contents($root . '/lib/auth.php'), 'auth_resource_id'));
+// graph_templates_items.php escapes the refusal it prints for a retired action.
+foreach (array('html_escape_charset', 'html_escape') as $function) {
+    eval(test_php_function_source(file_get_contents($root . '/lib/html.php'), $function));
+}
 // Policy decisions are isolated boundaries; graph ownership and all ordering SQL are real.
 function is_graph_allowed($graph_id): bool
 {
@@ -110,7 +114,9 @@ require $root . '/include/csrf.php';
 $before = $database->query('SELECT id,sequence FROM graph_templates_item ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR);
 register_shutdown_function(function () use ($database, &$before) {
     $after = $database->query('SELECT id,sequence FROM graph_templates_item ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR);
-    fwrite(STDOUT, json_encode(array('before' => $before, 'after' => $after, 'queries' => $GLOBALS['queries'], 'saved' => $GLOBALS['saved'], 'result' => $GLOBALS['result'] ?? null), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
+    // Whatever the page printed is part of the state, so it cannot precede the JSON on stdout.
+    $output = ob_get_level() > 0 ? (string) ob_get_clean() : '';
+    fwrite(STDOUT, json_encode(array('before' => $before, 'after' => $after, 'queries' => $GLOBALS['queries'], 'saved' => $GLOBALS['saved'], 'result' => $GLOBALS['result'] ?? null, 'output' => $output, 'status' => http_response_code()), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
 });
 if (str_starts_with($scenario, 'sequence-')) {
     $filters = match ($scenario) {
@@ -149,4 +155,5 @@ $_POST = $_REQUEST;
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_POST['_csrf_token'] = kadupul_csrf_token();
 chdir($directory);
+ob_start();
 require $directory . '/' . $controller;

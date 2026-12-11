@@ -257,6 +257,10 @@ def route_fixtures(rig, rows, ids):
         template = int(rig.sql("INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep'),'entry-sweep'); SELECT LAST_INSERT_ID()").strip())
         graph_input = int(rig.sql(f"INSERT INTO graph_template_input (hash,graph_template_id,name,description,column_name) VALUES (MD5('entry-sweep-input'),{template},'entry-sweep','','title'); SELECT LAST_INSERT_ID()").strip())
         ids['graphing/graph-templates'] = {'templateId': template, 'inputId': graph_input}
+    if present('templates/graphs/'):
+        # A seeded graph template and one of its items, so the editor and item routes sample real rows.
+        parent, child = map(int, rig.sql('SELECT graph_template_id,id FROM graph_templates_item WHERE local_graph_id=0 AND graph_template_id>0 ORDER BY id LIMIT 1').split())
+        ids['templates/graphs'] = {'id': parent, 'item': child}
     if present('graphing/color-templates'):
         parent, child = map(int, rig.sql('SELECT color_template_id,color_template_item_id FROM color_template_items ORDER BY color_template_item_id LIMIT 1').split())
         ids['graphing/color-templates'] = {'id': parent, 'itemId': child}
@@ -292,6 +296,13 @@ def route_fixtures(rig, rows, ids):
         template = int(rig.sql("INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep',MIN(gt.id),'',1,0,1,'',0,1 FROM graph_templates gt JOIN graph_templates_graph g ON g.graph_template_id=gt.id WHERE g.local_graph_id=0; SELECT LAST_INSERT_ID()").strip())
         rig.sql(f'INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES ({template})')
         ids['aggregate-templates'] = {'id': template}
+    if present('templates/aggregates/'):
+        # A task-owned aggregate template and the graph template it totals, so the edit
+        # route and the create-for-graph-template route sample real rows.
+        template = int(rig.sql("INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep-editor',MIN(gt.id),'',1,0,1,'',0,1 FROM graph_templates gt JOIN graph_templates_graph g ON g.graph_template_id=gt.id WHERE g.local_graph_id=0; SELECT LAST_INSERT_ID()").strip())
+        rig.sql(f'INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES ({template})')
+        graph = int(rig.sql(f'SELECT graph_template_id FROM aggregate_graph_templates WHERE id={template}').strip())
+        ids['templates/aggregates'] = {'id': template, 'graphTemplateId': graph}
     if present('inventory/device-templates'):
         template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep','general'); SELECT LAST_INSERT_ID()").strip())
         ids['inventory/device-templates'] = {'id': template}

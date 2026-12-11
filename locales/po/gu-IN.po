@@ -99,7 +99,7 @@ msgstr "એગ્રીગેટ ગ્રાફનું પુનર્નિ�
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "એગ્રીગેટ ગ્રાફ સેટિંગ્સની પુષ્ટિ થઈ શકી નથી. અન્ય સેટિંગ્સ કદાચ પહેલેથી સાચવાઈ ગઈ હોય; ફરી પ્રયાસ કરતા પહેલાં તેની સમીક્ષા કરો."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "એગ્રીગેટ આઇટમ્સ સાચવી શકાઈ નથી. અન્ય ગ્રાફ સેટિંગ્સ કદાચ પહેલેથી સાચવાઈ ગઈ હોય; ફરી પ્રયાસ કરતા પહેલાં તેની સમીક્ષા કરો."
 
@@ -107,7 +107,7 @@ msgstr "એગ્રીગેટ આઇટમ્સ સાચવી શકાઈ
 msgid "Align"
 msgstr "ગોઠવણી"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "બધી આઇટમ્સ"
 
@@ -126,26 +126,24 @@ msgstr "ગ્રાફ સાંકળો"
 msgid "Associate with Aggregate"
 msgstr "એગ્રીગેટ સાથે સાંકળો"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "રદ કરો"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "સાફ કરો"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ફિલ્ટર સાફ કરો"
 
@@ -181,10 +179,9 @@ msgstr "નીચેના ગ્રાફને એગ્રીગેટમા�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "નીચેના એગ્રીગેટ ગ્રાફને ટ્રી શાખા હેઠળ મૂકવા માટે 'ચાલુ રાખો' પર ક્લિક કરો."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "ચાલુ રાખો"
 
@@ -200,20 +197,18 @@ msgstr "સામાન્ય ગ્રાફમાં રૂપાંતરિ�
 msgid "Create New Aggregate from Aggregates"
 msgstr "એગ્રીગેટમાંથી નવું એગ્રીગેટ બનાવો"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "મૂળભૂત"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "કાઢી નાખો"
 
@@ -237,10 +232,9 @@ msgstr "ગ્રાફ અલગ કરો"
 msgid "Disassociate with Aggregate"
 msgstr "એગ્રીગેટ સાથેનું જોડાણ દૂર કરો"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "જાઓ"
@@ -265,9 +259,8 @@ msgstr "ગ્રાફ"
 msgid "Hide Item Details"
 msgstr "આઇટમની વિગતો છુપાવો"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "ટેમ્પ્લેટનો ઉપયોગ કરવા માટ
 msgid "New Aggregate"
 msgstr "નવું એગ્રીગેટ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "ના"
 
@@ -353,7 +345,7 @@ msgstr "ટ્રી પર મૂકો (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "ચાલુ રાખવા માટે કૃપા કરીને 'પાછા જાઓ' દબાવો."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "ઉપસર્ગ બદલવાનાં મૂલ્યો"
 
@@ -381,20 +373,19 @@ msgstr "રિપોર્ટનું નામ"
 msgid "Return"
 msgstr "પાછા જાઓ"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "શોધો"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ફિલ્ટર સેટ/રિફ્રેશ કરો"
 
@@ -406,8 +397,7 @@ msgstr "બતાવો"
 msgid "Show Item Details"
 msgstr "આઇટમની વિગતો બતાવો"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "કદ"
 
@@ -446,8 +436,7 @@ msgstr "પસંદ કરેલા લેગસી એગ્રીગેટ �
 msgid "Timespan"
 msgstr "સમયગાળો"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "કુલ"
 
@@ -459,10 +448,10 @@ msgstr "ગ્રાફ ડિબગ મોડ બંધ કરો"
 msgid "Turn On Graph Debug Mode"
 msgstr "ગ્રાફ ડિબગ મોડ ચાલુ કરો"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "હા"
 
@@ -470,7 +459,7 @@ msgstr "હા"
 msgid "You currently have no reports defined."
 msgstr "તમારી પાસે હાલમાં કોઈ રિપોર્ટ નિર્ધારિત નથી."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "તમે એગ્રીગેટ ગ્રાફમાં ઉપસર્ગ માટે આ બદલવાનાં મૂલ્યોનો ઉપયોગ કરી શકો છો"
 
@@ -478,70 +467,6 @@ msgstr "તમે એગ્રીગેટ ગ્રાફમાં ઉપસર
 #, php-format
 msgid "[edit: %s]"
 msgstr "[સંપાદિત કરો: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "એગ્રીગેટ ટેમ્પ્લેટ [સંપાદિત કરો: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "એગ્રીગેટ ટેમ્પ્લેટ [નવું]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "એગ્રીગેટ ટેમ્પ્લેટ મળ્યું નથી."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "એગ્રીગેટ ટેમ્પ્લેટ"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "ઉપયોગમાં હોય તેવા એગ્રીગેટ ટેમ્પ્લેટ કાઢી શકાતા નથી.  ઉપયોગમાં હોવું એટલે એગ્રીગેટ દ્વારા સંદર્ભિત હોવું."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "એગ્રીગેટ ગ્રાફનું પુનર્નિર્માણ નિષ્ફળ ગયું. ટેમ્પ્લેટ સેટિંગ્સ કદાચ પહેલેથી સાચવાઈ ગઈ હોય; ફરી પ્રયાસ કરતા પહેલાં તેની સમીક્ષા કરો."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "એગ્રીગેટ ટેમ્પ્લેટ સેટિંગ્સની પુષ્ટિ થઈ શકી નથી. ફરી પ્રયાસ કરતા પહેલાં ગ્રાફ સેટિંગ્સની સમીક્ષા કરો."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "કાઢી શકાય તેવું"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "ગ્રાફ ટેમ્પ્લેટ"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "ઉપયોગ કરતા ગ્રાફ"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "ગ્રાફ ધરાવે છે"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "કોઈ એગ્રીગેટ ટેમ્પ્લેટ મળ્યા નથી"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "ટેમ્પ્લેટનું શીર્ષક"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "ટેમ્પ્લેટ"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1383,6 +1308,10 @@ msgstr "ડેટા ટેમ્પ્લેટ પસંદગી [સંપ�
 msgid "Data Template Selection [new]"
 msgstr "ડેટા ટેમ્પ્લેટ પસંદગી [નવું]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "કાઢી શકાય તેવું"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1672,7 +1601,7 @@ msgstr "ઉપયોગમાં હોય તેવા ડેટા ટેમ�
 msgid "Delete Data Template(s)"
 msgstr "ડેટા ટેમ્પ્લેટ કાઢી નાખો"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "ડુપ્લિકેટ"
 
@@ -1745,7 +1674,7 @@ msgstr "આ મૂલ્ય અક્ષમ છે કારણ કે તે �
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "આ મૂલ્ય અક્ષમ છે કારણ કે તેનું મૂલ્ય કાં તો ઉપકરણમાંથી મેળવેલું છે અથવા મહત્વપૂર્ણ ડેટા ક્વેરી જોડાણોનો હિસાબ રાખતા વિશેષ ડેટા ક્વેરી ઑબ્જેક્ટમાંથી."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "શીર્ષક ફોર્મેટ:"
 
@@ -1851,160 +1780,6 @@ msgstr "ઇમેજ કેશ ડિરેક્ટરીમાં લખી �
 msgid "Thumbnails"
 msgstr "થંબનેલ"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "સેટિંગ્સ બદલો"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "ગ્રાફ બનાવતી વખતે વપરાશકર્તાને જમણી બાજુનું મૂલ્ય ઓવરરાઇડ કરવા દેવા માટે આ ચેકબોક્સ ચેક કરો."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "નીચેના ગ્રાફ ટેમ્પ્લેટ કાઢી નાખવા માટે 'ચાલુ રાખો' પર ક્લિક કરો.  ટેમ્પ્લેટ સાથે સંકળાયેલા કોઈપણ ગ્રાફ વ્યક્તિગત ગ્રાફ બની જશે."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "નીચેના ગ્રાફ ટેમ્પ્લેટની ડુપ્લિકેટ બનાવવા માટે 'ચાલુ રાખો' પર ક્લિક કરો. તમે વૈકલ્પિક રીતે નવા ગ્રાફ ટેમ્પ્લેટ માટે શીર્ષક ફોર્મેટ બદલી શકો છો."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "તમારા ગ્રાફ અને પસંદ કરેલા ગ્રાફ ટેમ્પ્લેટ વચ્ચે સંપૂર્ણ સિંક્રોનાઇઝેશન કરવા માટે 'ચાલુ રાખો' પર ક્લિક કરો. જો તમારી પાસે ફક્ત એવી સ્થિતિ હોય જ્યાં ગ્રાફ આઇટમ્સ ગ્રાફ ટેમ્પ્લેટ સાથે મેળ ખાતી ન હોય, તો પહેલા ગ્રાફ ઝડપી સિંક કરો વિકલ્પ અજમાવો કારણ કે તેમાં ઘણો ઓછો સમય લાગશે.  જો તમારી પાસે ગ્રાફ ટેમ્પ્લેટના બહુવિધ સંસ્કરણો સાથે ગ્રાફ અસ્તિત્વમાં હોય અને તે બધાને દેખાવમાં એકસમાન બનાવવા માંગતા હો તો આ કાર્ય મહત્વપૂર્ણ છે."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "નીચેના ગ્રાફ ટેમ્પ્લેટ માટે તમારા ગ્રાફનું ઝડપી સિંક્રોનાઇઝેશન કરવા માટે 'ચાલુ રાખો' પર ક્લિક કરો. જો તમારા ગ્રાફમાં એવી ગ્રાફ આઇટમ્સ હોય જે તમારા ગ્રાફ ટેમ્પ્લેટ સાથે મેળ ખાતી ન હોય તો આ વિકલ્પનો ઉપયોગ કરો.  જો આ વિકલ્પ કામ ન કરે, તો ગ્રાફ સંપૂર્ણ સિંક કરો વિકલ્પનો ઉપયોગ કરો, જે પૂર્ણ થવામાં વધુ સમય લેશે."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "નીચેના ગ્રાફ ટેમ્પ્લેટ અને ગ્રાફનું કદ નીચેની ઊંચાઈ અને પહોળાઈ પ્રમાણે બદલવા માટે 'ચાલુ રાખો' પર ક્લિક કરો.  નીચેની મૂળભૂત કિંમતો સેટિંગ્સમાં જાળવવામાં આવે છે."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "ગ્રાફ ટેમ્પ્લેટ કાઢી નાખો"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "ગ્રાફ ટેમ્પ્લેટની ડુપ્લિકેટ બનાવો"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "ગ્રાફ સંપૂર્ણ સિંક કરો"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "ગ્રાફની ઊંચાઈ"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "ગ્રાફ આઇટમ ઇનપુટ"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "ગ્રાફ ટેમ્પ્લેટ આઇટમ્સ [સંપાદિત કરો: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "ગ્રાફ ટેમ્પ્લેટનું નામ"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "ગ્રાફ ટેમ્પ્લેટ વિકલ્પો"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "ગ્રાફ ટેમ્પ્લેટ [સંપાદિત કરો: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "ગ્રાફ ટેમ્પ્લેટ [નવું]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "ગ્રાફ ટેમ્પ્લેટ મળ્યું નથી."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "ગ્રાફ ટેમ્પ્લેટ"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "ઉપયોગમાં હોય તેવા ગ્રાફ ટેમ્પ્લેટ કાઢી શકાતા નથી.  ઉપયોગમાં હોવું એટલે ગ્રાફ દ્વારા સંદર્ભિત હોવું."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "ગ્રાફની પહોળાઈ"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "ઇમેજ ફોર્મેટ"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "નામ"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "કોઈ ગ્રાફ ટેમ્પ્લેટ મળ્યા નથી"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "કોઈ ઇનપુટ નથી"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "ગ્રાફ ઝડપી સિંક કરો"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "પસંદ કરેલા ગ્રાફ ટેમ્પ્લેટનું કદ બદલો"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "ગ્રાફ ટેમ્પ્લેટ '%s' ના સિંકના પરિણામે %s સમારકામ થયા!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "ગ્રાફ ટેમ્પ્લેટ '%s' ના સિંકના પરિણામે કોઈ સમારકામ થયું નથી."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "ગ્રાફને ગ્રાફ ટેમ્પ્લેટ સાથે સિંક્રોનાઇઝ કરો"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "પરિણામી ગ્રાફ માટેનું મૂળભૂત ઇમેજ ફોર્મેટ."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "પરિણામી ગ્રાફનું મૂળભૂત કદ."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "આ ગ્રાફ ટેમ્પ્લેટનો આંતરિક ID.  ઑટોમેશન અથવા ડિબગિંગ કરતી વખતે ઉપયોગી."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "આ ગ્રાફ ટેમ્પ્લેટનું નામ."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "આ ગ્રાફ ટેમ્પ્લેટનો ઉપયોગ કરતા ગ્રાફની સંખ્યા."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "પરિણામી ગ્રાફ માટેનું ઊભું લેબલ."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "ઊભું લેબલ"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "સરેરાશ:"
@@ -2029,6 +1804,10 @@ msgstr "મહત્તમ:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "ન્યૂનતમ:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2183,6 +1962,10 @@ msgstr "શીર્ષક"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "કુલ પંક્તિઓ"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "ઊભું લેબલ"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2340,6 +2123,11 @@ msgstr "ગ્રાફ સંચાલન [ ઉપકરણ આધારિત 
 #: graphs.php
 msgid "Graph Source"
 msgstr "ગ્રાફ સ્રોત"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "ગ્રાફ ટેમ્પ્લેટ"
 
 #: graphs.php
 #, php-format
@@ -2515,6 +2303,15 @@ msgstr "ત્યાંથી તમે વધુ માહિતી મેળ�
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "ગ્રાફ ટેમ્પ્લેટ આધારિત"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "ગ્રાફ ટેમ્પ્લેટનું નામ"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "ગ્રાફ ટેમ્પ્લેટ"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2876,6 +2673,10 @@ msgstr "બૂસ્ટ પછી"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "એગ્રીગેટ"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "એગ્રીગેટ ટેમ્પ્લેટ"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3496,6 +3297,10 @@ msgstr "જર્મન"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "ગ્રાફ"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "ગ્રાફ આઇટમ ઇનપુટ"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4446,6 +4251,11 @@ msgstr "ટેલિકોમ સંબંધિત"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "ટેમ્પ્લેટ એડિટર"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "ટેમ્પ્લેટ"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5693,6 +5503,11 @@ msgstr "બહુવિધ ઇન્સ્ટન્સ"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "આગલા લૉગિન વખતે પાસવર્ડ બદલવો જરૂરી"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "નામ"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11330,6 +11145,10 @@ msgid "Graph Columns"
 msgstr "ગ્રાફ કૉલમ"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "ગ્રાફની ઊંચાઈ"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "ગ્રાફ લિંક કરેલ"
 
@@ -11348,6 +11167,10 @@ msgstr "ગ્રાફ ટ્રી"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "ગ્રાફ ટ્રી શાખા"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "ગ્રાફની પહોળાઈ"
 
 #: lib/html_reports.php
 #, php-format

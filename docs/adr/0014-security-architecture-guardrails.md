@@ -100,21 +100,22 @@ literal other than `PUBLIC_ACCESS` or `IS_AUTHENTICATED_ANONYMOUSLY`, and
 `$this->denyAccessUnlessGranted()` with a literal attribute when it is the
 first statement of an `AbstractController` action. Expressions are not
 credited. Each baseline row names the route's controller, so a listed route
-name cannot be reused for another action. It does not credit
-`access_control` yet: those rules apply only inside a firewall, and the
-inventory does not prove firewall coverage, so an `access_control` entry
-fails the check until it does. The one exception is a rule that only repeats
-a firewall declared in the same top-level `security` section, with the
-firewall's `pattern` as its path and `IS_AUTHENTICATED_FULLY` as its role
-(ADR 0015, decision 12): it can only deny, and no route is credited for it.
-The file may hold no other `access_control` key, in any environment section
-or spelling, and it must hold the only `security` section under `config/`, so
-no environment or second file can switch that firewall off. Rules that do more, such as the sign-in firewall's, pass only
-in `config/packages/security.yaml` while the entry-point classifier pins that
-file's digest, so changing one takes a reviewed change to the classifier; a
-route such a rule opens still needs its public row. A public route needs a reason, and a new
-public route must also be recorded as anonymous by the entry-point
-classifier, which pins reviewed code by digest.
+name cannot be reused for another action. It does not credit `access_control`
+yet: those rules apply only inside a firewall, and the inventory does not prove
+firewall coverage, so an `access_control` entry fails the check until it does.
+The one exception is a rule that only repeats a firewall declared in the same
+top-level `security` section, with the firewall's `pattern` as its path and
+`IS_AUTHENTICATED_FULLY` as its role (ADR 0015, decision 12): it can only deny,
+and no route is credited for it. The file may hold no other `access_control`
+key, in any environment section or spelling, and it must hold the only
+`security` section under `config/`, which may then use no `imports`, so no
+environment or second file can switch that firewall off. Rules that do more,
+such as the sign-in firewall's, pass only in `config/packages/security.yaml`
+while the entry-point classifier pins that file's digest, so changing one takes
+a reviewed change to the classifier; a route such a rule opens still needs its
+public row. A public route needs a reason, and a new public route must also be
+recorded as anonymous by the entry-point classifier, which pins reviewed code
+by digest.
 
 The rules for processes, outbound HTTP and files are review rules until a
 check exists. The existing sink inventory and architectural hotspot ratchet

@@ -113,8 +113,8 @@ SQL,
                 $where .= ' AND listing.hosts > 0';
             }
         }
-        if ($screen === ListScreen::AggregateTemplates && $filters->extra['has_graphs'] === 'true') {
-            // The old page's Has Graphs switch hides templates no aggregate graph uses, ANDed with the name search.
+        if (($screen === ListScreen::AggregateTemplates || $screen === ListScreen::GraphTemplates) && $filters->extra['has_graphs'] === 'true') {
+            // The old pages' Has Graphs switch hides templates no graph uses, ANDed with the name search.
             $where = '(' . $where . ') AND listing.graphs > 0';
         }
         if ($screen === ListScreen::Trees) {
