@@ -159,6 +159,7 @@ final class CollectorRoutesTest extends TestCase
         self::assertSame([], $this->writes);
         $saved = $this->post('/data-collection/collectors/2/edit', ['collector' => self::FIELDS]);
         self::assertSame('/data-collection/collectors/2/edit?saved=1', $saved->headers->get('Location'));
+        self::assertStringContainsString('<output>Save Successful.</output>', (string) $this->get('/data-collection/collectors/2/edit?saved=1')->getContent());
         // A blank password keeps the stored one.
         self::assertSame([['save', 42, 2, null, self::REVISION]], $this->writes);
         // The clear box empties it, as blanking the old prefilled field did; a typed password wins.
@@ -175,6 +176,7 @@ final class CollectorRoutesTest extends TestCase
         $page = $this->post('/data-collection/collectors/2/connection-test', ['collector' => ['dbpass' => 'typed-password'] + self::FIELDS]);
         self::assertSame(200, $page->getStatusCode());
         self::assertStringNotContainsString('typed-password', (string) $page->getContent());
+        self::assertStringContainsString('<output id="collector-connection-result">Connection Successful</output>', (string) $page->getContent());
         // Unchanged settings reuse the stored password.
         $this->post('/data-collection/collectors/2/connection-test', ['collector' => self::FIELDS]);
         self::assertSame(['typed-password', self::SECRET], $this->tested);

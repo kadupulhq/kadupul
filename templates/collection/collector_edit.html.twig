@@ -8,9 +8,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% block body %}
 <main>
     <h1>{{ 'Data Collector [edit: %name%]'|trans({'%name%': collector.name}) }}</h1>
-    {% if saved %}<p role="status">{{ 'Save Successful.'|trans }}</p>{% endif %}
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
     {% if insecure %}<p role="alert">{{ 'WARNING: Use of Data Collector Hostname \'%hostname%\' is insecure! Use either a fully qualified domain name or IP address to avoid equivalent hosts from other domains accessing this service'|trans({'%hostname%': collector.settings.hostname}) }}</p>{% endif %}
-    {% if connected is same as(true) %}<p role="status" id="collector-connection-result">{{ 'Connection Successful'|trans }}</p>{% elseif connected is same as(false) %}<p role="alert" id="collector-connection-result">{{ 'Connection Failed'|trans }}</p>{% endif %}
+    {% if connected is same as(true) %}<output id="collector-connection-result">{{ 'Connection Successful'|trans }}</output>{% elseif connected is same as(false) %}<p role="alert" id="collector-connection-result">{{ 'Connection Failed'|trans }}</p>{% endif %}
     {{ form_start(form) }}
         {{ form_errors(form) }}
         <fieldset>
