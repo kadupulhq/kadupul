@@ -324,54 +324,101 @@ function access_control_keys(mixed $config): int
 function security_configuration_reviewed(string $root, string $text): bool
 {
     $classifier = @file_get_contents($root . '/' . CLASSIFIER);
-    $pins = preg_match_all("~'" . preg_quote(SECURITY_CONFIGURATION, '~') . "' => '([0-9a-f]{64})'~", (string) $classifier, $matches);
+    // Only an array entry on its own line counts, not a pin quoted in a comment.
+    $pins = preg_match_all("~^\\s*'" . preg_quote(SECURITY_CONFIGURATION, '~') . "' => '([0-9a-f]{64})',\\s*$~m", (string) $classifier, $matches);
 
     return $pins > 0 && array_unique($matches[1]) === [hash('sha256', $text)];
 }
 
 /**
+ * The security sections of a parsed file: the top-level one and any under a
+ * when@ environment key.
+ *
+ * @return list<mixed>
+ */
+function security_sections(mixed $config): array
+{
+    $sections = [];
+    foreach (is_array($config) ? $config : [] as $key => $value) {
+        if ($key === 'security') {
+            $sections[] = $value;
+        } elseif (str_starts_with((string) $key, 'when@') && is_array($value) && array_key_exists('security', $value)) {
+            $sections[] = $value['security'];
+        }
+    }
+
+    return $sections;
+}
+
+/**
  * Files whose access control this inventory cannot account for. A YAML file
  * passes with no such key, or with exactly one, written once as
- * access_control directly under the top-level security section (so it holds
- * in every environment) and passing access_control_only_denies(). Rules that
- * do more pass only in config/packages/security.yaml, under the same single
- * top-level key, while security_configuration_reviewed() holds. PHP and XML
- * files are not parsed, so any mention fails.
+ * access_control directly under the top-level security section and passing
+ * access_control_only_denies(). Rules that do more pass only in
+ * config/packages/security.yaml, under the same conditions, while
+ * security_configuration_reviewed() holds. That file must then hold
+ * the only security section anywhere under config/, with no when@ variant and
+ * no rule key (Symfony's other name for access_control), so no environment or
+ * second file can switch the rule's firewall off or replace the rule. PHP and
+ * XML files are not parsed: any mention fails, and so does one that names
+ * security while a rule is accepted.
  *
  * @return list<string>
  */
 function access_control_files(string $root): array
 {
     $directory = $root . '/' . CONFIG;
-    $found = [];
-    $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+    // A --routes run has not booted the kernel, so the parser is not loaded yet.
+    require_once dirname(__DIR__, 2) . '/include/vendor/autoload.php';
+    $found    = [];
+    $accepted = [];
+    $sections = 0;
+    $code     = [];
+    $files    = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(dirname($directory), \FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
-        $text = (string) file_get_contents($file->getPathname());
+        $path     = $file->getPathname();
+        $packaged = str_starts_with($path, $directory . '/');
+        $text     = (string) file_get_contents($path);
         $mentions = preg_match_all('/access[-_]control/', $text);
         if (preg_match('/\.ya?ml$/', $file->getFilename()) === 1) {
-            // A --routes run has not booted the kernel, so the parser is not loaded yet.
-            require_once dirname(__DIR__, 2) . '/include/vendor/autoload.php';
             try {
                 $config = Yaml::parse($text);
             } catch (ParseException) {
-                $found[] = $file->getPathname();
+                if ($packaged) {
+                    $found[] = $path;
+                }
                 continue;
             }
-            $keys = access_control_keys($config);
-            $security = is_array($config) && is_array($config['security'] ?? null) ? $config['security'] : [];
-            $accepted = $keys === 1 && $mentions === 1 && array_key_exists('access_control', $security)
-                && (access_control_only_denies($security)
-                    || ($file->getPathname() === $root . '/' . SECURITY_CONFIGURATION && security_configuration_reviewed($root, $text)));
-            if (($keys > 0 || $mentions > 0) && !$accepted) {
-                $found[] = $file->getPathname();
+            $inFile = security_sections($config);
+            $sections += count($inFile);
+            if (!$packaged) {
+                continue;
             }
-        } elseif ($mentions > 0 && preg_match('/\.(php|xml)$/', $file->getFilename()) === 1) {
-            $found[] = $file->getPathname();
+            $keys     = access_control_keys($config);
+            $security = is_array($config) && is_array($config['security'] ?? null) ? $config['security'] : [];
+            $passes   = $keys === 1 && $mentions === 1 && count($inFile) === 1
+                && array_key_exists('access_control', $security) && !array_key_exists('rule', $security)
+                && (access_control_only_denies($security)
+                    || ($path === $root . '/' . SECURITY_CONFIGURATION && security_configuration_reviewed($root, $text)));
+            if ($passes) {
+                $accepted[] = $path;
+            } elseif ($keys > 0 || $mentions > 0) {
+                $found[] = $path;
+            }
+        } elseif ($packaged && preg_match('/\.(php|xml)$/', $file->getFilename()) === 1) {
+            if ($mentions > 0) {
+                $found[] = $path;
+            } elseif (str_contains($text, 'security')) {
+                $code[] = $path;
+            }
         }
+    }
+    if ($accepted !== [] && ($sections !== 1 || $code !== [])) {
+        $found = [...$found, ...$accepted, ...$code];
     }
     sort($found);
 
-    return $found;
+    return array_values(array_unique($found));
 }
 
 /**
