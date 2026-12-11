@@ -3,8 +3,8 @@
     "name": "cacti_log",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1573,
-        "end_line": 1710,
+        "start_line": 1574,
+        "end_line": 1711,
         "line_count": 138,
         "signature": {
             "parameters": [
@@ -49,7 +49,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 1291, "core_outside_functions_php": 1216, "tests": 352, "plugins": 0},
+        "fan_out": {"core": 1286, "core_outside_functions_php": 1211, "tests": 352, "plugins": 0},
         "body": {
             "uses_global": ["config", "database_log"],
             "static_variables": ["start"],

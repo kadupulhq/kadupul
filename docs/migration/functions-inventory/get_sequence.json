@@ -3,8 +3,8 @@
     "name": "get_sequence",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 4097,
-        "end_line": 4127,
+        "start_line": 4098,
+        "end_line": 4128,
         "line_count": 31,
         "signature": {
             "parameters": [

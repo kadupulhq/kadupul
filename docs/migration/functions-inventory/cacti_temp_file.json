@@ -3,8 +3,8 @@
     "name": "cacti_temp_file",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8996,
-        "end_line": 9012,
+        "start_line": 8981,
+        "end_line": 8997,
         "line_count": 17,
         "signature": {
             "parameters": [

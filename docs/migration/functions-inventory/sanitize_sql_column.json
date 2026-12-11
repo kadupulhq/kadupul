@@ -3,8 +3,8 @@
     "name": "sanitize_sql_column",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 9373,
-        "end_line": 9382,
+        "start_line": 9358,
+        "end_line": 9367,
         "line_count": 10,
         "signature": {
             "parameters": [

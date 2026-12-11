@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Приступ одбијен."
+"Clear the stored value": "Обриши сачувану вредност"
+"Confirm %label%": "Потврдите %label%"
+"Invalid settings request.": "Неважећи захтев за подешавања."
+"Leave blank to keep the stored value.": "Оставите празно да бисте задржали сачувану вредност."
+"Save outcome is uncertain. Reload before retrying.": "Исход чувања је неизвестан. Поново учитајте пре понављања."
+"Settings are unavailable until this Data Collector can reach the main database.": "Подешавања нису доступна док овај сакупљач података не може да приступи главној бази података."
+"Settings tab not found.": "Картица подешавања није пронађена."
+"Test email outcome is uncertain. Check the log before retrying.": "Исход пробне е-поруке је неизвестан. Проверите дневник пре поновног покушаја."
+"The form has expired. Reload the page and try again.": "Образац је истекао. Поново учитајте страницу и покушајте поново."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Подешавања су сачувана, али један наредни корак није завршен. Проверите дневник."
+"Unable to load the settings. Reload before retrying.": "Није могуће учитати подешавања. Поново учитајте пре поновног покушаја."
+"Use the Mail tab to send a test email.": "Користите картицу Пошта да бисте послали пробну е-поруку."

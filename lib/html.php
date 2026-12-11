@@ -2847,8 +2847,9 @@ function html_require_legacy_js(string $name): void
 /* html_common_header - prints a common set of header, css and javascript links
    @arg title - the title of the page to place in the browser
    @arg selectedTheme - optionally sets a specific theme over the current one
+   @arg printTitle - false when the caller's own <head> markup already holds the <title>
 */
-function html_common_header($title, $selectedTheme = '')
+function html_common_header($title, $selectedTheme = '', $printTitle = true)
 {
     global $config, $path2calendar, $path2timepicker, $path2ms, $path2msfilter;
 
@@ -2869,7 +2870,7 @@ function html_common_header($title, $selectedTheme = '')
 	<meta name='mobile-web-app-capable' content='yes'>
 	<meta name="theme-color" content="#161616"/>
 	<meta name='robots' content='noindex,nofollow'>
-	<title><?php print html_escape($title); ?></title>
+	<?php if ($printTitle) { ?><title><?php print html_escape($title); ?></title><?php } ?>
 	<meta http-equiv='Content-Type' content='text/html;charset=utf-8'>
 	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 		var theme='<?php print $selectedTheme;?>';

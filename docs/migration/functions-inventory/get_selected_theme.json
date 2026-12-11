@@ -3,8 +3,8 @@
     "name": "get_selected_theme",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 1015,
-        "end_line": 1101,
+        "start_line": 1016,
+        "end_line": 1102,
         "line_count": 87,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": true,

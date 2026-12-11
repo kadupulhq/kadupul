@@ -3,8 +3,8 @@
     "name": "CactiErrorHandler",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6707,
-        "end_line": 6780,
+        "start_line": 6708,
+        "end_line": 6781,
         "line_count": 74,
         "signature": {
             "parameters": [
@@ -86,9 +86,9 @@
     "human": {
         "target_module": "Platform/Infrastructure/Legacy",
         "wave": 2,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/CactiErrorHandler.json",
+        "behavior_record": null,
         "notes": "Legacy handlers stay for the legacy entry; the Symfony path uses a kernel exception listener."
     }
 }

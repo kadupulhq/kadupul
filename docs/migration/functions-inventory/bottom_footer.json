@@ -3,12 +3,12 @@
     "name": "bottom_footer",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5465,
-        "end_line": 5491,
+        "start_line": 5466,
+        "end_line": 5492,
         "line_count": 27,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 79, "core_outside_functions_php": 78, "tests": 20, "plugins": 0},
+        "fan_out": {"core": 50, "core_outside_functions_php": 49, "tests": 18, "plugins": 0},
         "body": {
             "uses_global": ["config", "no_session_write"],
             "static_variables": [],

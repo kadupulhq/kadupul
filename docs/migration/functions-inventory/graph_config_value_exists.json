@@ -3,8 +3,8 @@
     "name": "graph_config_value_exists",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 101,
-        "end_line": 104,
+        "start_line": 102,
+        "end_line": 105,
         "line_count": 4,
         "signature": {
             "parameters": [

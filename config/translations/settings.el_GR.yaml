@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Άρνηση πρόσβασης."
+"Clear the stored value": "Διαγραφή της αποθηκευμένης τιμής"
+"Confirm %label%": "Επιβεβαίωση %label%"
+"Invalid settings request.": "Μη έγκυρο αίτημα ρυθμίσεων."
+"Leave blank to keep the stored value.": "Αφήστε το κενό για να διατηρηθεί η αποθηκευμένη τιμή."
+"Save outcome is uncertain. Reload before retrying.": "Η έκβαση της αποθήκευσης είναι αβέβαιη. Επαναφορτώστε πριν προσπαθήσετε ξανά."
+"Settings are unavailable until this Data Collector can reach the main database.": "Οι ρυθμίσεις δεν είναι διαθέσιμες μέχρι αυτός ο συλλέκτης δεδομένων να μπορεί να συνδεθεί στην κύρια βάση δεδομένων."
+"Settings tab not found.": "Η καρτέλα ρυθμίσεων δεν βρέθηκε."
+"Test email outcome is uncertain. Check the log before retrying.": "Το αποτέλεσμα του δοκιμαστικού email είναι αβέβαιο. Ελέγξτε το αρχείο καταγραφής πριν δοκιμάσετε ξανά."
+"The form has expired. Reload the page and try again.": "Η φόρμα έληξε. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Οι ρυθμίσεις αποθηκεύτηκαν, αλλά ένα επακόλουθο βήμα δεν ολοκληρώθηκε. Ελέγξτε το αρχείο καταγραφής."
+"Unable to load the settings. Reload before retrying.": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων. Φορτώστε ξανά πριν δοκιμάσετε ξανά."
+"Use the Mail tab to send a test email.": "Χρησιμοποιήστε την καρτέλα Αλληλογραφία για να στείλετε δοκιμαστικό email."

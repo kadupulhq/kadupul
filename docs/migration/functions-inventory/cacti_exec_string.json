@@ -3,8 +3,8 @@
     "name": "cacti_exec_string",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8270,
-        "end_line": 8276,
+        "start_line": 8271,
+        "end_line": 8277,
         "line_count": 7,
         "signature": {
             "parameters": [

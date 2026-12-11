@@ -3,8 +3,8 @@
     "name": "cacti_normalize_windows_path",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8854,
-        "end_line": 8875,
+        "start_line": 8839,
+        "end_line": 8860,
         "line_count": 22,
         "signature": {
             "parameters": [

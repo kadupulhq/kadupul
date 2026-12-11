@@ -3,12 +3,12 @@
     "name": "general_header",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5510,
-        "end_line": 5516,
+        "start_line": 5511,
+        "end_line": 5517,
         "line_count": 7,
         "signature": {"parameters": [], "return_type": null, "returns_reference": false},
         "docblock": false,
-        "fan_out": {"core": 12, "core_outside_functions_php": 12, "tests": 6, "plugins": 0},
+        "fan_out": {"core": 6, "core_outside_functions_php": 6, "tests": 6, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

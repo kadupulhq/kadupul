@@ -3,8 +3,8 @@
     "name": "sanitize_cdef",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 5210,
-        "end_line": 5216,
+        "start_line": 5211,
+        "end_line": 5217,
         "line_count": 7,
         "signature": {
             "parameters": [

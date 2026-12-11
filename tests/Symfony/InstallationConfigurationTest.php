@@ -95,6 +95,61 @@ final class InstallationConfigurationTest extends TestCase
         }
     }
 
+    public function testSettingsRoutesUseOnlyTheOnlinePrimaryDatabaseOnCollectors(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-settings-configuration-' . bin2hex(random_bytes(8));
+        mkdir($directory . '/include', 0700, true);
+        file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
+        try {
+            foreach (['platform_settings', 'platform_settings_tab', 'platform_settings_test_email', 'platform_settings_legacy'] as $route) {
+                $requests = new RequestStack();
+                $request = Request::create('/settings');
+                $request->attributes->set('_route', $route);
+                $requests->push($request);
+                try {
+                    (new InstallationConfiguration($directory, $requests))->values();
+                    self::fail('An offline collector must not show or save settings from its local database: ' . $route);
+                } catch (\RuntimeException $error) {
+                    // Admitted to the online primary, then refused because this collector is offline.
+                    self::assertSame('Online primary configuration is required for collector administration.', $error->getMessage(), $route);
+                }
+            }
+        } finally {
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
+    }
+
+    public function testCollectorAndReceiverRoutesUseOnlyTheOnlinePrimaryOnCollectors(): void
+    {
+        $directory = sys_get_temp_dir() . '/kadupul-collector-configuration-' . bin2hex(random_bytes(8));
+        mkdir($directory . '/include', 0700, true);
+        file_put_contents($directory . '/include/config.php', "<?php\n\$poller_id = 2;\n\$conn_mode = 'offline';\n\$database_hostname = 'collector-db';\n\$database_default = 'cacti';\n\$database_username = 'local';\n\$database_password = 'local';\n");
+        try {
+            foreach ([
+                'collection_collectors_legacy', 'collection_collector_edit', 'collection_collector_connection_test', 'collection_collector_timezones', 'collection_collector_action',
+                'notification_receivers_legacy', 'notification_receiver_action', 'notification_receiver_notifications', 'notification_receiver_forwarding', 'notification_receiver_logs', 'notification_receiver_log_purge',
+            ] as $route) {
+                $requests = new RequestStack();
+                $request = Request::create('/');
+                $request->attributes->set('_route', $route);
+                $requests->push($request);
+                try {
+                    (new InstallationConfiguration($directory, $requests))->values();
+                    self::fail($route . ' used local storage on an offline collector.');
+                } catch (\RuntimeException $error) {
+                    // Admitted to collector administration, then refused for lacking an online primary.
+                    self::assertSame('Online primary configuration is required for collector administration.', $error->getMessage(), $route);
+                }
+            }
+        } finally {
+            unlink($directory . '/include/config.php');
+            rmdir($directory . '/include');
+            rmdir($directory);
+        }
+    }
+
     public function testRrdCleanerAndSpikeRemovalRoutesUseTheOnlinePrimaryOnCollectors(): void
     {
         $directory = sys_get_temp_dir() . '/kadupul-rrd-configuration-' . bin2hex(random_bytes(8));

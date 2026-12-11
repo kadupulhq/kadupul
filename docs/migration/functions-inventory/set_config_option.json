@@ -3,8 +3,8 @@
     "name": "set_config_option",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 658,
-        "end_line": 732,
+        "start_line": 659,
+        "end_line": 733,
         "line_count": 75,
         "signature": {
             "parameters": [
@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 127, "core_outside_functions_php": 122, "tests": 69, "plugins": 0},
+        "fan_out": {"core": 125, "core_outside_functions_php": 120, "tests": 69, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

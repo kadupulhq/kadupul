@@ -14,6 +14,10 @@ final class PresentationSettingsEvidence
         return array_values(array_unique(array_merge(PresentationMutationEvidence::sources(), array(
             'tests/Helpers/PresentationSettingsEvidence.php', 'tests/Fixtures/presentation-settings-native.php',
             'tests/Unit/PresentationSettingsNativeCoverageTest.php', 'lib/sort.php', 'tests/Fixtures/presentation-fontconfig-list.sh',
+            'lib/settings_worker.php', 'src/Platform/Domain/Settings/SettingsField.php', 'src/Platform/Domain/Settings/SettingsPage.php',
+            'src/Platform/Domain/Settings/SettingsPaths.php', 'src/Platform/Domain/Settings/SettingsChange.php',
+            'src/Platform/Domain/Settings/SettingsSubmission.php', 'src/Platform/Domain/Settings/SettingsSaveResult.php',
+            'src/Platform/Infrastructure/Legacy/SettingsBackend.php', 'src/Platform/Infrastructure/Legacy/SettingsRuntime.php',
         ))));
     }
 

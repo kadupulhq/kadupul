@@ -30,12 +30,19 @@ final class NativeSessionRoutes implements RequestMatcherInterface
     /** Routes for any signed-in account; like include/auth.php they may restore a Basic or remembered login. */
     private const array ACCOUNT_ROUTES = ['platform_about', 'platform_about_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'];
 
+    /** Report pages authorize their realm and each report through the voters. */
+    private const array REPORT_ROUTES = [
+        'reporting_reports_admin', 'reporting_reports_user', 'reporting_report_create', 'reporting_report_edit',
+        'reporting_report_preview', 'reporting_report_send', 'reporting_report_item_create', 'reporting_report_item_edit',
+        'reporting_report_item_operation', 'reporting_report_options', 'reporting_report_action', 'reporting_reports_legacy',
+    ];
+
     /** Template package workflows require an existing console session and their feature voter. */
     private const array TEMPLATE_ROUTES = ['platform_template_export', 'platform_template_export_legacy', 'platform_template_import', 'platform_template_import_confirm', 'platform_template_import_legacy', 'platform_package_import', 'platform_package_import_confirm', 'platform_package_import_legacy', 'platform_package_diff'];
 
     public function matches(Request $request): bool
     {
-        return in_array($request->attributes->get('_route'), [...self::CONSOLE_ROUTES, ...self::ACCOUNT_ROUTES], true)
+        return in_array($request->attributes->get('_route'), [...self::CONSOLE_ROUTES, ...self::ACCOUNT_ROUTES, ...self::REPORT_ROUTES], true)
             || $this->console($request);
     }
 

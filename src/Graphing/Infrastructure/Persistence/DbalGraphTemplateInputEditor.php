@@ -13,7 +13,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
 use Kadupul\Graphing\Domain\GraphTemplateInput;
 use Kadupul\Graphing\Domain\GraphTemplateInputColumn;
@@ -46,7 +46,7 @@ final readonly class DbalGraphTemplateInputEditor implements GraphTemplateInputE
     public function __construct(
         #[Autowire(service: 'doctrine.dbal.web_connection')]
         private Connection $database,
-        GraphTemplateInputAccess $access,
+        GraphTemplateAccess $access,
         AuditTrail $audit,
         LegacyConfiguration $configuration,
         private LoggerInterface $logger,

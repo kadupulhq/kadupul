@@ -3,8 +3,8 @@
     "name": "cacti_format_ipv6_colon",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 8777,
-        "end_line": 8792,
+        "start_line": 8762,
+        "end_line": 8777,
         "line_count": 16,
         "signature": {
             "parameters": [
@@ -42,9 +42,9 @@
     "human": {
         "target_module": "Platform/Domain/Network",
         "wave": 1,
-        "status": "planned",
+        "status": "not assessed",
         "lts_status": "not assessed",
-        "behavior_record": "tests/Golden/functions/kadupul/php-8.4/cacti_format_ipv6_colon.json",
+        "behavior_record": null,
         "notes": ""
     }
 }

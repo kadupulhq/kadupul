@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Access denied."
+"Clear the stored value": "Clear the stored value"
+"Confirm %label%": "Confirm %label%"
+"Invalid settings request.": "Invalid settings request."
+"Leave blank to keep the stored value.": "Leave blank to keep the stored value."
+"Save outcome is uncertain. Reload before retrying.": "Save outcome is uncertain. Reload before retrying."
+"Settings are unavailable until this Data Collector can reach the main database.": "Settings are unavailable until this Data Collector can reach the main database."
+"Settings tab not found.": "Settings tab not found."
+"Test email outcome is uncertain. Check the log before retrying.": "Test email outcome is uncertain. Check the log before retrying."
+"The form has expired. Reload the page and try again.": "The form has expired. Reload the page and try again."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "The settings were saved, but a follow-up step did not complete. Check the log."
+"Unable to load the settings. Reload before retrying.": "Unable to load the settings. Reload before retrying."
+"Use the Mail tab to send a test email.": "Use the Mail tab to send a test email."

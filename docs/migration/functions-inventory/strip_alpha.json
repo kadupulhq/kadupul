@@ -3,8 +3,8 @@
     "name": "strip_alpha",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 2379,
-        "end_line": 2391,
+        "start_line": 2380,
+        "end_line": 2392,
         "line_count": 13,
         "signature": {
             "parameters": [

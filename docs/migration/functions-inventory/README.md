@@ -186,26 +186,26 @@ files. Cross-check by function name if the lexical scan reports a hook this one 
 | Platform/Application/Port/FlashMessages | 11 | 0 | 0 | 0 | 11 |
 | Platform/Application/Port/NameResolver | 3 | 0 | 0 | 0 | 3 |
 | Platform/Application/Port/ProcessRunner | 6 | 0 | 0 | 0 | 6 |
-| Platform/Application/Port/ProductVersion | 6 | 2 | 0 | 0 | 8 |
+| Platform/Application/Port/ProductVersion | 7 | 1 | 0 | 0 | 8 |
 | Platform/Application/Port/UserSettings | 4 | 3 | 4 | 0 | 11 |
-| Platform/Domain/Collection | 0 | 5 | 0 | 0 | 5 |
-| Platform/Domain/Network | 0 | 8 | 0 | 0 | 8 |
-| Platform/Domain/Security | 15 | 3 | 0 | 0 | 18 |
-| Platform/Domain/Text | 0 | 13 | 0 | 0 | 13 |
+| Platform/Domain/Collection | 3 | 2 | 0 | 0 | 5 |
+| Platform/Domain/Network | 7 | 1 | 0 | 0 | 8 |
+| Platform/Domain/Security | 18 | 0 | 0 | 0 | 18 |
+| Platform/Domain/Text | 1 | 12 | 0 | 0 | 13 |
 | Platform/Domain/Time | 9 | 0 | 0 | 0 | 9 |
-| Platform/Infrastructure/Legacy | 0 | 17 | 0 | 0 | 17 |
+| Platform/Infrastructure/Legacy | 6 | 11 | 0 | 0 | 17 |
 | Platform/Infrastructure/Persistence | 1 | 0 | 0 | 0 | 1 |
 | Platform/Presentation/Http | 13 | 0 | 0 | 0 | 13 |
 | legacy-retained | 2 | 0 | 0 | 0 | 2 |
-| **Total** | 151 | 70 | 8 | 0 | 229 |
+| **Total** | 172 | 49 | 8 | 0 | 229 |
 
 | Wave | not assessed | planned | implemented | verified | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 14 | 37 | 0 | 0 | 51 |
-| 2 | 8 | 22 | 8 | 0 | 38 |
-| 3 | 65 | 3 | 0 | 0 | 68 |
+| 1 | 26 | 25 | 0 | 0 | 51 |
+| 2 | 14 | 16 | 8 | 0 | 38 |
+| 3 | 68 | 0 | 0 | 0 | 68 |
 | 4 | 45 | 8 | 0 | 0 | 53 |
 | 5 | 19 | 0 | 0 | 0 | 19 |
-| **Total** | 151 | 70 | 8 | 0 | 229 |
+| **Total** | 172 | 49 | 8 | 0 | 229 |
 
 <!-- inventory-counts:end -->

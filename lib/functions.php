@@ -12,6 +12,7 @@ require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyLockRetry.p
 require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacySettingsStorage.php';
 require_once __DIR__ . '/../src/Platform/Infrastructure/Legacy/LegacyLogText.php';
 require_once __DIR__ . '/../src/DataInput/Domain/InputStringSubstitution.php';
+require_once __DIR__ . '/../src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php';
 require_once __DIR__ . '/path_helpers.php';
 require_once __DIR__ . '/graph_fonts.php';
 
@@ -8414,11 +8415,7 @@ function cacti_cookie_set($session, $val)
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(
@@ -8451,11 +8448,7 @@ function cacti_cookie_logout()
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(
@@ -8492,11 +8485,7 @@ function cacti_cookie_session_set($user, $realm, $nssecret)
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     $_SESSION['cacti_remembers'] = true;
 
@@ -8531,11 +8520,7 @@ function cacti_cookie_session_logout()
         $domain = '';
     }
 
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] != 'off') {
-        $secure = true;
-    } else {
-        $secure = false;
-    }
+    $secure = \Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity::forServer($_SERVER);
 
     if (version_compare(PHP_VERSION, '7.3', '>=')) {
         $options = array(

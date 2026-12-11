@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Ufikelelo lwaliwe."
+"Clear the stored value": "Sula ixabiso eligciniweyo"
+"Confirm %label%": "Qinisekisa i-%label%"
+"Invalid settings request.": "Isicelo seesetingi esingasebenziyo."
+"Leave blank to keep the stored value.": "Yishiye ingenanto ukuze ugcine ixabiso eligciniweyo."
+"Save outcome is uncertain. Reload before retrying.": "Isiphumo sokugcina asiqinisekwanga. Layisha kwakhona ngaphambi kokuzama kwakhona."
+"Settings are unavailable until this Data Collector can reach the main database.": "Iisetingi azifumaneki de lo Mqokeleli weDatha akwazi ukufikelela kwisiseko sedatha esiphambili."
+"Settings tab not found.": "Ithebhu yeesetingi ayifumanekanga."
+"Test email outcome is uncertain. Check the log before retrying.": "Isiphumo se-imeyile yovavanyo asiqinisekanga. Jonga ilog phambi kokuba uzame kwakhona."
+"The form has expired. Reload the page and try again.": "Ifom iphelelwe lixesha. Layisha kwakhona iphepha uze uzame kwakhona."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Iisetingi zigciniwe, kodwa inyathelo elilandelayo aliphelanga. Jonga ilog."
+"Unable to load the settings. Reload before retrying.": "Ayikwazi ukulayisha iisetingi. Layisha kwakhona phambi kokuba uzame kwakhona."
+"Use the Mail tab to send a test email.": "Sebenzisa ithebhu yeMeyile ukuthumela i-imeyile yovavanyo."

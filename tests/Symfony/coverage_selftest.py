@@ -285,10 +285,11 @@ def main():
         'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php',
         'src/Platform/Infrastructure/Legacy/InstallationProductVersion.php',
         'vdef.php',
+        'reports_admin.php', 'reports_user.php',
         'rrdcleaner.php', 'spikekill.php',
         'package_import.php', 'templates_export.php', 'templates_import.php',
         'data_source_profiles.php', 'lib/data_source_profile_integrity.php',
-        'automation_devices.php', 'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'bin/legacy-discovered-device-add.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php', 'plugins.php', 'data_queries.php', 'bin/legacy-data-query-fields.php',
+        'automation_devices.php', 'automation_graph_rules.php', 'automation_networks.php', 'bin/legacy-network-discover.php', 'bin/legacy-discovered-device-add.php', 'automation_snmp.php', 'automation_tree_rules.php', 'automation_templates.php', 'gprint_presets.php', 'graph_templates_inputs.php', 'settings.php', 'pollers.php', 'managers.php', 'plugins.php', 'data_queries.php', 'bin/legacy-data-query-fields.php',
         'data_debug.php', 'bin/legacy-data-source-repair.php',
         'src/GraphDefinition/Infrastructure/Legacy/LegacyVdefEditor.php',
         'src/GraphDefinition/Infrastructure/Symfony/Controller/VdefItemController.php',
@@ -548,8 +549,8 @@ def main():
         'src/Platform/Infrastructure/Symfony/Console/AuditDatabaseCommand.php',
         'src/Platform/Infrastructure/Legacy/LegacyInstallationUpgrade.php',
         'src/Platform/Infrastructure/Legacy/LegacyWorkerProcess.php')]
-    legacy_pages = ('graphs.php', 'cdef.php', 'aggregate_templates.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
-                    'include/top_header.php', 'include/top_graph_header.php', 'include/top_general_header.php')
+    legacy_pages = ('graphs.php', 'cdef.php', 'color_templates.php', 'aggregate_graphs.php', 'lib/utility.php', 'lib/api_automation.php',
+                    'include/top_header.php', 'include/top_header_common.php', 'include/top_graph_header.php', 'include/top_general_header.php')
     wrapper_line = buffered_wrapper_line()
     required += [prefix + path for path in legacy_pages]
     required += [prefix + path for path in additional_required_native_sources(ROOT)]

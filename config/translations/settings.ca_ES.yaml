@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Accés denegat."
+"Clear the stored value": "Esborra el valor desat"
+"Confirm %label%": "Confirmeu %label%"
+"Invalid settings request.": "Sol·licitud de configuració no vàlida."
+"Leave blank to keep the stored value.": "Deixeu-ho en blanc per conservar el valor desat."
+"Save outcome is uncertain. Reload before retrying.": "El resultat de desar és incert. Torneu a carregar abans de tornar-ho a provar."
+"Settings are unavailable until this Data Collector can reach the main database.": "La configuració no està disponible fins que aquest col·lector de dades pugui accedir a la base de dades principal."
+"Settings tab not found.": "No s'ha trobat la pestanya de configuració."
+"Test email outcome is uncertain. Check the log before retrying.": "El resultat del correu de prova és incert. Consulteu el registre abans de tornar-ho a provar."
+"The form has expired. Reload the page and try again.": "El formulari ha caducat. Torneu a carregar la pàgina i torneu-ho a provar."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "S'ha desat la configuració, però un pas posterior no s'ha completat. Consulteu el registre."
+"Unable to load the settings. Reload before retrying.": "No s'ha pogut carregar la configuració. Torneu a carregar abans de tornar-ho a provar."
+"Use the Mail tab to send a test email.": "Utilitzeu la pestanya Correu per enviar un correu de prova."

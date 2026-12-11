@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Erişim reddedildi."
+"Clear the stored value": "Kayıtlı değeri temizle"
+"Confirm %label%": "%label% onaylayın"
+"Invalid settings request.": "Geçersiz ayar isteği."
+"Leave blank to keep the stored value.": "Kayıtlı değeri korumak için boş bırakın."
+"Save outcome is uncertain. Reload before retrying.": "Kaydetme sonucu belirsiz. Yeniden denemeden önce yeniden yükleyin."
+"Settings are unavailable until this Data Collector can reach the main database.": "Bu veri toplayıcı ana veritabanına erişebilene kadar ayarlar kullanılamaz."
+"Settings tab not found.": "Ayar sekmesi bulunamadı."
+"Test email outcome is uncertain. Check the log before retrying.": "Test e-postasının sonucu belirsiz. Yeniden denemeden önce günlüğü kontrol edin."
+"The form has expired. Reload the page and try again.": "Formun süresi doldu. Sayfayı yeniden yükleyip tekrar deneyin."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "Ayarlar kaydedildi, ancak sonraki bir adım tamamlanmadı. Günlüğü kontrol edin."
+"Unable to load the settings. Reload before retrying.": "Ayarlar yüklenemedi. Yeniden denemeden önce yeniden yükleyin."
+"Use the Mail tab to send a test email.": "Test e-postası göndermek için Posta sekmesini kullanın."

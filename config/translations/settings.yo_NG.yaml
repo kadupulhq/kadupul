@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "A kọ̀ ìráyè."
+"Clear the stored value": "Pa iye tí a fi pamọ́ rẹ́"
+"Confirm %label%": "Jẹ́rìí sí %label%"
+"Invalid settings request.": "Ìbéèrè ètò tí kò wúlò."
+"Leave blank to keep the stored value.": "Fi sílẹ̀ ní òfo láti pa iye tí a fipamọ́ mọ́."
+"Save outcome is uncertain. Reload before retrying.": "Àbájáde ìfipamọ́ kò dájú. Tún gbé e wọlé kí o tó tún gbìyànjú."
+"Settings are unavailable until this Data Collector can reach the main database.": "Àwọn ètò kò sí títí Olùkójọ Dátà yìí yóò fi lè dé ibi ìpamọ́ dátà àkọ́kọ́."
+"Settings tab not found.": "A kò rí táàbù ètò."
+"Test email outcome is uncertain. Check the log before retrying.": "Àbájáde ímeèlì ìdánwò kò dájú. Ṣàyẹ̀wò àkọsílẹ̀ kí o tó tún gbìyànjú."
+"The form has expired. Reload the page and try again.": "Fọ́ọ̀mù náà ti parí. Tún ojú-ìwé náà gbé, kí o sì tún gbìyànjú."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "A ti fi àwọn ètò pamọ́, ṣùgbọ́n ìgbésẹ̀ tó tẹ̀lé kan kò parí. Ṣàyẹ̀wò àkọsílẹ̀."
+"Unable to load the settings. Reload before retrying.": "A kò lè gbé àwọn ètò náà. Tún gbé kí o tó tún gbìyànjú."
+"Use the Mail tab to send a test email.": "Lo táàbù Mail láti fi ímeèlì ìdánwò ránṣẹ́."
