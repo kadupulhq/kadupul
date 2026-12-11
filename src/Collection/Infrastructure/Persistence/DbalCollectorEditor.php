@@ -107,12 +107,12 @@ final readonly class DbalCollectorEditor implements CollectorEditor
             }
             $reasons = [];
             $host = (string) $change->settings['hostname'];
-            if ($this->usedElsewhere($id, 'hostname', $hostname)) {
+            if ($this->usedElsewhere($id, false, $hostname)) {
                 $reasons[] = ['You have already used this hostname \'%hostname%\'. Please enter a non-duplicate hostname.', ['%hostname%' => $host]];
             }
             if ($databaseHost !== null) {
                 $dbhost = (string) $change->settings['dbhost'];
-                if ($this->usedElsewhere($id, 'dbhost', $databaseHost)) {
+                if ($this->usedElsewhere($id, true, $databaseHost)) {
                     $reasons[] = ['You have already used this database hostname \'%hostname%\'. Please enter a non-duplicate database hostname.', ['%hostname%' => $dbhost]];
                 }
                 if ($dbhost === 'localhost') {
@@ -211,21 +211,17 @@ final readonly class DbalCollectorEditor implements CollectorEditor
     }
 
     /**
-     * poller_check_duplicate_poller_id(): another collector whose column holds
-     * one of the addresses, or one of the names or its first label. Every
-     * value is bound.
+     * poller_check_duplicate_poller_id(): another collector whose hostname, or
+     * database hostname when $databaseHost is set, holds one of the addresses,
+     * or one of the names or its first label. Every value is bound.
      */
-    private function usedElsewhere(int $id, string $column, CollectorAddresses $candidates): bool
+    private function usedElsewhere(int $id, bool $databaseHost, CollectorAddresses $candidates): bool
     {
         if ($candidates->addresses === [] && $candidates->hostnames === []) {
             return false;
         }
-        // The column is written into the SQL, so it must be one of these two.
-        $column = match ($column) {
-            'hostname' => 'hostname',
-            'dbhost' => 'dbhost',
-            default => throw new \LogicException('Unexpected Data Collector address column.'),
-        };
+        // The column is written into the SQL, so it is chosen from these two literals.
+        $column = $databaseHost ? 'dbhost' : 'hostname';
         $conditions = [];
         $parameters = [$id];
         $types = [\Doctrine\DBAL\ParameterType::INTEGER];
