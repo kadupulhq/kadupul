@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 use Kadupul\IdentityAccess\Infrastructure\Legacy\SessionCookieSecurity;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/src/IdentityAccess/Infrastructure/Legacy/SessionCookieSecurity.php';
@@ -21,6 +23,15 @@ require_once dirname(__DIR__, 2) . '/src/IdentityAccess/Infrastructure/Legacy/Se
 final class SessionCookieSecurityTest extends TestCase
 {
     private string|false $previous;
+
+    public static function setUpBeforeClass(): void
+    {
+        // The Pest CLI loads Composer directly. PHPUnit needs the autoloader
+        // path when it starts a fresh PHP process for the isolated test below.
+        if (!defined('PHPUNIT_COMPOSER_INSTALL')) {
+            define('PHPUNIT_COMPOSER_INSTALL', dirname(__DIR__) . '/vendor/autoload.php');
+        }
+    }
 
     protected function setUp(): void
     {
@@ -135,5 +146,49 @@ final class SessionCookieSecurityTest extends TestCase
             self::assertSame($expected, (bool) preg_match('/;\s*secure(;|$)/i', $cookies[$name]), $cookies[$name]);
             self::assertStringContainsString('HttpOnly', $cookies[$name]);
         }
+    }
+
+    /**
+     * The four legacy helpers in lib/functions.php, loaded as shipped in their
+     * own process so the stand-ins other tests declare for them cannot collide.
+     * The CLI does not record Set-Cookie headers, so the flag each helper sends
+     * is read through php -S above; this proves the helpers reach the shared
+     * policy class and still do their other work, without a warning.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testLegacyHelpersRunAgainstTheSharedPolicy(): void
+    {
+        global $config;
+
+        $config = ['url_path' => '/', 'cookie_options' => [], 'cacti_session_name' => 'Cacti'];
+        require dirname(__DIR__, 2) . '/lib/functions.php';
+
+        $warnings = [];
+        set_error_handler(static function (int $level, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        });
+        try {
+            foreach ([['1', []], ['0', ['HTTPS' => 'on']], [null, ['HTTPS' => 'off']]] as [$policy, $server]) {
+                $this->setPolicy($policy);
+                $_SERVER = $server + ['SCRIPT_NAME' => 'index.php'];
+                $_SESSION = [];
+                $_COOKIE = ['Cacti' => 'abc', 'cacti_remembers' => '7,0,secret'];
+
+                cacti_cookie_set('Cacti', 'abc');
+                cacti_cookie_session_set(7, 0, 'secret');
+                self::assertSame(['cacti_remembers' => true], $_SESSION, 'remember-me is recorded in the session');
+
+                cacti_cookie_session_logout();
+                cacti_cookie_logout();
+                self::assertArrayNotHasKey('Cacti', $_COOKIE, 'logout forgets the session cookie');
+            }
+        } finally {
+            restore_error_handler();
+        }
+        self::assertSame([], $warnings);
+        self::assertFalse(headers_sent(), 'no output preceded the cookies');
     }
 }
