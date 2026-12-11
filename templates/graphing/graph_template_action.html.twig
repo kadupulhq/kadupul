@@ -1,0 +1,24 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'graph_template' %}
+{% set heading = {
+    delete: t('Delete Graph Templates', {}, 'graph_template'),
+    duplicate: t('Duplicate Graph Templates', {}, 'graph_template'),
+    resize: t('Change Settings of Graph Templates', {}, 'graph_template'),
+    sync: t('Full Sync Graphs', {}, 'graph_template'),
+    'quick-sync': t('Quick Sync Graphs', {}, 'graph_template')
+}[operation] %}
+{% set intro = {
+    delete: t('Click Continue to delete the following Graph Templates.', {}, 'graph_template'),
+    duplicate: t('Click Continue to duplicate the following Graph Templates. Optionally change the title format for the new Graph Templates.', {}, 'graph_template'),
+    resize: t('Click Continue to resize the following Graph Templates and their Graphs to the height, width and image format below. The defaults below are maintained in Settings.', {}, 'graph_template'),
+    sync: t('Click Continue to perform a Full Synchronization between your Graphs and the following Graph Templates. If the Graph Items of your Graphs simply do not match the Graph Template, try Quick Sync Graphs first as it takes much less time. Full Sync is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance.', {}, 'graph_template'),
+    'quick-sync': t('Click Continue to perform a Quick Synchronization of your Graphs for the following Graph Templates. Use this option if your Graphs have Graph Items that do not match your Graph Template. If it does not work, use Full Sync Graphs, which takes more time to complete.', {}, 'graph_template')
+}[operation] %}
+{% set used_message = t('Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph.', {}, 'graph_template') %}
+{% set cancel_url = path('admin_graph_templates') %}
+{% block extra_fields %}{% for field in ['title_format', 'graph_height', 'graph_width', 'image_format_id'] %}{% if form[field] is defined %}{{ form_row(form[field]) }}{% endif %}{% endfor %}{% endblock %}
+{% block items %}{% for template in templates %}<li>{{ template.name }}{% if operation != 'duplicate' %} ({{ 'Graphs using it: %count%'|trans({'%count%': template.graphs}, 'graph_template') }}){% endif %}</li>{% endfor %}{% endblock %}

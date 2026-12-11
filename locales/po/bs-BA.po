@@ -99,7 +99,7 @@ msgstr "Ponovno generisanje agregatnog grafikona nije uspjelo. Ostale postavke g
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Postavke agregatnog grafikona nije bilo moguće potvrditi. Ostale postavke su možda već sačuvane; pregledajte ih prije ponovnog pokušaja."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Stavke agregata nije bilo moguće sačuvati. Ostale postavke grafikona su možda već sačuvane; pregledajte ih prije ponovnog pokušaja."
 
@@ -107,7 +107,7 @@ msgstr "Stavke agregata nije bilo moguće sačuvati. Ostale postavke grafikona s
 msgid "Align"
 msgstr "Poravnanje"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Sve stavke"
 
@@ -126,26 +126,24 @@ msgstr "Pridruži grafove"
 msgid "Associate with Aggregate"
 msgstr "Pridruži agregatu"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Otkaži"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Očisti"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Očisti filtere"
 
@@ -181,10 +179,9 @@ msgstr "Kliknite 'Nastavi' za odvajanje sljedećih grafova od agregata."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kliknite 'Nastavi' za postavljanje sljedećih agregatnih grafova pod granu stabla."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Nastavi"
 
@@ -200,20 +197,18 @@ msgstr "Pretvori u obične grafove"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Kreiraj novi agregat iz agregata"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Podrazumijevano"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -237,10 +232,9 @@ msgstr "Odvoji grafove"
 msgid "Disassociate with Aggregate"
 msgstr "Odvoji od agregata"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Idi"
@@ -265,9 +259,8 @@ msgstr "Grafovi"
 msgid "Hide Item Details"
 msgstr "Sakrij pojedinosti stavke"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "Migriraj agregat na korištenje predloška"
 msgid "New Aggregate"
 msgstr "Novi agregat"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -353,7 +345,7 @@ msgstr "Postavi na stablo (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Pritisnite 'Povratak' za nastavak."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Zamjenske vrijednosti prefiksa"
 
@@ -381,20 +373,19 @@ msgstr "Naziv izvještaja"
 msgid "Return"
 msgstr "Povratak"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Traži"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Postavi/osvježi filtere"
 
@@ -406,8 +397,7 @@ msgstr "Prikaži"
 msgid "Show Item Details"
 msgstr "Prikaži pojedinosti stavke"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Veličina"
 
@@ -446,8 +436,7 @@ msgstr "Trenutno nema definisanih agregatnih šablona za odabrane naslijeđene a
 msgid "Timespan"
 msgstr "Vremenski raspon"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Ukupno"
 
@@ -459,10 +448,10 @@ msgstr "Isključi način otklanjanja pogrešaka grafa"
 msgid "Turn On Graph Debug Mode"
 msgstr "Uključi način otklanjanja pogrešaka grafa"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Da"
 
@@ -470,7 +459,7 @@ msgstr "Da"
 msgid "You currently have no reports defined."
 msgstr "Trenutno nemate definisanih izvještaja."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Ove zamjenske vrijednosti možete koristiti za prefiks u agregatnom grafu"
 
@@ -478,70 +467,6 @@ msgstr "Ove zamjenske vrijednosti možete koristiti za prefiks u agregatnom graf
 #, php-format
 msgid "[edit: %s]"
 msgstr "[uredi: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Agregatni šablon [uredi: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Agregatni šablon [novi]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Agregatni šablon nije pronađen."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Agregatni predlošci"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Agregatni predlošci koji se koriste ne mogu se izbrisati.  Korištenje znači da se na njih poziva neki agregat."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Ponovno generisanje agregatnog grafikona nije uspjelo. Postavke šablona su možda već sačuvane; pregledajte ih prije ponovnog pokušaja."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Postavke agregatnog predloška nije bilo moguće potvrditi. Pregledajte postavke grafa prije ponovnog pokušaja."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Može se izbrisati"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Šablon grafikona"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Grafovi koji koriste"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Ima grafove"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nije pronađen nijedan agregatni šablon"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Naslov predloška"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Predlošci"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1561,6 +1486,10 @@ msgstr "Odabir predloška podataka [uredi: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Odabir predloška podataka [novi]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Može se izbrisati"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1857,7 +1786,7 @@ msgstr "Predlošci podataka koji se koriste ne mogu se izbrisati.  Korištenje z
 msgid "Delete Data Template(s)"
 msgstr "Izbriši predloške podataka"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Dupliciraj"
 
@@ -1930,7 +1859,7 @@ msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja i samo je za 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ova vrijednost je onemogućena jer je izvedena iz uređaja ili posebnog objekta upita podataka koji prati ključne pridruživanja upita podataka."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Format naslova:"
 
@@ -2036,160 +1965,6 @@ msgstr "U direktorij keša slika nije moguće pisati. Postavite dozvole, a zatim
 msgid "Thumbnails"
 msgstr "Sličice"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Promijeni postavke"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Označite ovo polje za potvrdu ako želite dozvoliti korisniku da zamijeni vrijednost s desne strane tokom kreiranja grafikona."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Kliknite 'Nastavi' da biste obrisali sljedeće šablone grafikona.  Svi grafikoni pridruženi šablonima postat će pojedinačni grafikoni."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kliknite 'Nastavi' da biste duplirali sljedeće šablone grafikona. Po želji možete promijeniti format naslova za nove šablone grafikona."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Kliknite 'Nastavi' da biste izvršili potpunu sinhronizaciju između vaših grafikona i odabranih šablona grafikona. Ako jednostavno imate situaciju u kojoj se stavke grafikona ne poklapaju sa šablonom grafikona, najprije isprobajte opciju brze sinhronizacije grafikona jer traje mnogo kraće.  Ova funkcija je važna ako imate grafikone koji postoje s više verzija šablona grafikona i želite da svi imaju ujednačen izgled."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Kliknite 'Nastavi' da biste izvršili brzu sinhronizaciju vaših grafikona za sljedeće šablone grafikona. Koristite ovu opciju ako vaši grafikoni imaju stavke grafikona koje se ne poklapaju s vašim šablonom grafikona.  Ako ova opcija ne radi, koristite opciju potpune sinhronizacije grafikona, koja traje duže."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Kliknite 'Nastavi' da biste promijenili veličinu sljedećih šablona grafikona i grafikona na visinu i širinu navedenu ispod.  Podrazumijevane vrijednosti ispod održavaju se u postavkama."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Izbriši predloške grafova"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Dupliciraj predloške grafova"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Potpuna sinhronizacija grafikona"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Visina grafa"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Ulazi stavki grafa"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Stavke predloška grafa [uredi: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Naziv predloška grafa"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Opcije predloška grafa"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Šablon grafikona [uredi: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Šablon grafikona [novi]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Šablon grafikona nije pronađen."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Predlošci grafova"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Predlošci grafova koji se koriste ne mogu se izbrisati.  Korištenje znači da se na njih poziva neki graf."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Širina grafa"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Format slike"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php
-msgid "Name"
-msgstr "Naziv"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nisu pronađeni šabloni grafikona"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Nema ulaza"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Brza sinhronizacija grafikona"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Promijeni veličinu odabranih šablona grafikona"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Sinhronizacija šablona grafikona '%s' rezultirala je sa %s popravki!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Sinhronizacija šablona grafikona '%s' nije rezultirala popravkama."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Sinhronizuj grafikone sa šablonima grafikona"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Podrazumijevani format slike za dobijene grafikone."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Podrazumijevana veličina dobijenih grafikona."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Interni ID ovog predloška grafa.  Koristan pri automatizaciji ili otklanjanju pogrešaka."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Naziv ovog predloška grafa."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Broj grafikona koji koriste ovaj šablon grafikona."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Vertikalna oznaka za dobijene grafikone."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Vertikalna oznaka"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Prosj:"
@@ -2214,6 +1989,10 @@ msgstr "Maks:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2368,6 +2147,10 @@ msgstr "Naslov"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Ukupno redova"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Vertikalna oznaka"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2525,6 +2308,11 @@ msgstr "Upravljanje grafovima [ Bez uređaja ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Izvor grafa"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Šablon grafikona"
 
 #: graphs.php
 #, php-format
@@ -2700,6 +2488,15 @@ msgstr "Odatle možete dobiti više informacija."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Temeljeno na predlošku grafa"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Naziv predloška grafa"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Predlošci grafova"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -3061,6 +2858,10 @@ msgstr "Nakon boosta"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregat"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Agregatni predlošci"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3677,6 +3478,10 @@ msgstr "njemački"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Graf"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Ulazi stavki grafa"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4619,6 +4424,11 @@ msgstr "Vezano uz telekomunikacije"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Uređivač šablona"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Predlošci"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5846,6 +5656,11 @@ msgstr "Više instanci"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Mora promijeniti lozinku pri sljedećoj prijavi"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php
+msgid "Name"
+msgstr "Naziv"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11471,6 +11286,10 @@ msgid "Graph Columns"
 msgstr "Kolone grafikona"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Visina grafa"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Povezani grafovi"
 
@@ -11489,6 +11308,10 @@ msgstr "Stablo grafova"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Grana stabla grafova"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Širina grafa"
 
 #: lib/html_reports.php
 #, php-format

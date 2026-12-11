@@ -99,7 +99,7 @@ msgstr "Mmepụtaghachi eserese nchịkọta dara. O nwere ike ịbụ na echekw
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Enweghị ike ikwado ntọala eserese nchịkọta. O nwere ike ịbụ na echekwalarị ntọala ndị ọzọ; nyochaa ha tupu ị nwaa ọzọ."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Enweghị ike ichekwa ihe nchịkọta. O nwere ike ịbụ na echekwalarị ntọala eserese ndị ọzọ; nyochaa ha tupu ị nwaa ọzọ."
 
@@ -107,7 +107,7 @@ msgstr "Enweghị ike ichekwa ihe nchịkọta. O nwere ike ịbụ na echekwala
 msgid "Align"
 msgstr "Nhazi ahịrị"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Ihe Niile"
 
@@ -126,26 +126,24 @@ msgstr "Jikọọ Eserese"
 msgid "Associate with Aggregate"
 msgstr "Jikọọ na Nchịkọta"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Kagbuo"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kpochaa"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Clear Filters"
 msgstr "Kpochaa Nzacha"
 
@@ -181,10 +179,9 @@ msgstr "Pịa 'Gaa n'ihu' iji wepụ njikọ Eserese ndị a na Nchịkọta ah�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Pịa 'Gaa n'ihu' iji tinye Eserese Nchịkọta ndị a n'okpuru Ngalaba Osisi ahụ."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Gaa n'ihu"
 
@@ -200,20 +197,18 @@ msgstr "Tụgharịa ka ọ bụrụ Eserese nkịtị"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Mepụta Nchịkọta Ọhụrụ site na Nchịkọta"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
 msgstr "Ndabere"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Hichapụ"
 
@@ -237,10 +232,9 @@ msgstr "Wepụ Njikọ Eserese"
 msgid "Disassociate with Aggregate"
 msgstr "Wepụ njikọ na Nchịkọta"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gaa"
@@ -265,9 +259,8 @@ msgstr "Eserese"
 msgid "Hide Item Details"
 msgstr "Zoo Nkọwa Ihe"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "Bufee Nchịkọta iji Jiri Ndebiri"
 msgid "New Aggregate"
 msgstr "Nchịkọta Ọhụrụ"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Mba"
 
@@ -353,7 +345,7 @@ msgstr "Tinye n'Osisi (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Biko pịa 'Laghachi' iji gaa n'ihu."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Uru Nnọchi Mmalite"
 
@@ -381,20 +373,19 @@ msgstr "Aha Akụkọ"
 msgid "Return"
 msgstr "Laghachi"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
 msgstr "Chọọ"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Tọọ/Megharịa Nzacha"
 
@@ -406,8 +397,7 @@ msgstr "Gosi"
 msgid "Show Item Details"
 msgstr "Gosi Nkọwa Ihe"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Nha"
 
@@ -446,8 +436,7 @@ msgstr "Enweghị Atụmatụ Nchịkọta akọwapụtara ugbu a maka Legacy Ag
 msgid "Timespan"
 msgstr "Ogologo Oge"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Ngụkọta"
 
@@ -459,10 +448,10 @@ msgstr "Gbanyụọ Ọnọdụ Debug Eserese"
 msgid "Turn On Graph Debug Mode"
 msgstr "Gbanwuo Ọnọdụ Debug Eserese"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Ee"
 
@@ -470,7 +459,7 @@ msgstr "Ee"
 msgid "You currently have no reports defined."
 msgstr "Ị nweghị akụkọ akọwapụtara ugbu a."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "I nwere ike iji ọnụọgụgụ ndochi ndị a maka Mmalite na Eserese Nchịkọta"
 
@@ -478,70 +467,6 @@ msgstr "I nwere ike iji ọnụọgụgụ ndochi ndị a maka Mmalite na Eseres
 #, php-format
 msgid "[edit: %s]"
 msgstr "[dezie: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Tẹmpletị Nchịkọta [dezie: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Tẹmpletị Nchịkọta [ọhụrụ]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Ahụghị Tẹmpletị Nchịkọta."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Tẹmpletị Nchịkọta"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Enweghị ike ihichapụ Tẹmpletị Nchịkọta a na-eji eme ihe. Iji eme ihe pụtara na Nchịkọta na-ezo aka na ya."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Mmepụtaghachi eserese nchịkọta dara. O nwere ike ịbụ na echekwalarị ntọala tẹmpletị; nyochaa ha tupu ị nwaa ọzọ."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Enweghị ike ikwado ntọala tẹmpletị nchịkọta. Nyochaa ntọala eserese tupu ị nwaa ọzọ."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Enwere ike ihichapụ"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Ndebiri Eserese"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Eserese Ndị Na-eji"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Nwere Eserese"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Ahụghị Ndebiri Nchịkọta"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Aha Atụmatụ"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Atụmatụ"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1543,6 +1468,10 @@ msgstr "Nhọrọ Tẹmpletị Data [dezie: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Nhọrọ Tẹmpletị Data [ọhụrụ]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Enwere ike ihichapụ"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1823,7 +1752,7 @@ msgstr "Enweghị ike ihichapụ Tẹmpletị Data a na-eji eme ihe. Iji eme ihe
 msgid "Delete Data Template(s)"
 msgstr "Hichapụ Tẹmpletị Data"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Mepụta oyiri"
 
@@ -1896,7 +1825,7 @@ msgstr "Agbanyụọla ọnụọgụgụ a n'ihi na ewepụtara ya site na Ngwa
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Agbanyụọla ọnụọgụgụ a n'ihi na ewepụtara ọnụọgụgụ ya site na Ngwaọrụ ma ọ bụ ihe Ajụjụ Data pụrụ iche nke na-esochi njikọ Ajụjụ Data dị mkpa."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Ụdị Aha:"
 
@@ -2002,160 +1931,6 @@ msgstr "Enweghị ike ide na Ndekọ Cache Onyonyo. Biko tọọ ikike wee nwaa 
 msgid "Thumbnails"
 msgstr "Thumbnails"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Gbanwee Ntọala"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Kaa akara na igbe nhọrọ a ma ọ bụrụ na ịchọrọ ikwere ka onye ọrụ gbanwee uru dị n'aka nri n'oge mmepụta Eserese."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Pịa 'Gaa n'ihu' iji hichapụ Tẹmpletị Eserese ndị a. Eserese ọ bụla jikọtara na Tẹmpletị ndị a ga-abụ Eserese nkeonwe."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Pịa 'Gaa n'ihu' iji mepụta oyiri Tẹmpletị Eserese ndị a. Ị nwere ike ịgbanwe usoro isiokwu maka Tẹmpletị Eserese ọhụrụ ma ọ bụrụ na ịchọrọ."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Pịa 'Gaa n'ihu' iji mee Nmekọrịta Zuru Ezu n'etiti Eserese gị na Tẹmpletị Eserese ahọpụtara. Ọ bụrụ na i nwere ọnọdụ ebe Ihe Eserese anaghị adaba na Tẹmpletị Eserese, buru ụzọ nwaa nhọrọ Nmekọrịta Eserese Ngwa Ngwa n'ihi na ọ ga-ewe obere oge. Ọrụ a dị mkpa ma ọ bụrụ na i nwere Eserese dị na ọtụtụ nsụgharị nke Tẹmpletị Eserese ma chọọ ime ka ha niile yie n'ọdịdị."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Pịa 'Gaa n'ihu' iji mee Nmekọrịta Ngwa Ngwa nke Eserese gị maka Tẹmpletị Eserese ndị a. Jiri nhọrọ a ma ọ bụrụ na Eserese gị nwere Ihe Eserese na-adabaghị na Tẹmpletị Eserese gị. Ọ bụrụ na nhọrọ a arụghị ọrụ, jiri nhọrọ Nmekọrịta Eserese Zuru Ezu, nke ga-ewe oge karịa iji mechaa."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Pịa 'Gaa n'ihu' iji hazigharịa nha Tẹmpletị Eserese na Eserese ndị a ka ọ bụrụ Ogologo na Obosara dị n'okpuru. A na-edobe ndabere dị n'okpuru na Ntọala."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Hichapụ Tẹmpletị Eserese"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Mepụta oyiri Tẹmpletị Eserese"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Mekọrịta Eserese Zuruezu"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Ogo Eserese"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Ntinye Ihe Eserese"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Ihe Ndebiri Eserese [dezie: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Aha Ndebiri Eserese"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Nhọrọ Ndebiri Eserese"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Ndebiri Eserese [dezie: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Ndebiri Eserese [ọhụrụ]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Ahụghị Ndebiri Eserese."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Ndebiri Eserese"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Enweghị ike Ihichapụ Ndebiri Eserese ndị a na-eji eme ihe. A na-akọwa iji eme ihe dịka ịbụ nke Eserese zoro aka na ya."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Obosara Eserese"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Ụdị Onyonyo"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php
-msgid "Name"
-msgstr "Aha"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Ahụghị Ndebiri Eserese"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Enweghị Ntinye"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Mekọrịta Eserese Ọsọ"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Gbanwee Ogo Ndebiri Eserese Ahọpụtara"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Mmekọrịta nke Atụmatụ Eserese '%s' Wetara Ndozi %s!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Mmekọrịta nke Atụmatụ Eserese '%s' Ewetaghị Ndozi Ọ Bụla."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Mekọrịta Eserese na Atụmatụ Eserese"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Ụdị onyonyo ndabere maka Eserese ga-apụta."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Nha ndabere nke Eserese ga-apụta."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID dị n'ime maka Atụmatụ Eserese a. Bara uru mgbe a na-eme akpaaka ma ọ bụ debugging."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Aha nke Atụmatụ Eserese a."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Ọnụọgụ Eserese na-eji Atụmatụ Eserese a."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Akara kwụ ọtọ maka Eserese ga-apụta."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Akara Kwụ Ọtọ"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Nkezi:"
@@ -2180,6 +1955,10 @@ msgstr "Kachasị:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Opekempe:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2334,6 +2113,10 @@ msgstr "Aha"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Ngụkọta Ahịrị"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Akara Kwụ Ọtọ"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2491,6 +2274,11 @@ msgstr "Nlekọta Eserese [ Nke Na-abụghị Dabere na Ngwaọrụ ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Isi Iyi Eserese"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Ndebiri Eserese"
 
 #: graphs.php
 #, php-format
@@ -2666,6 +2454,15 @@ msgstr "Site ebe ahụ ị nwere ike inweta ozi ndị ọzọ."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Dabere na Ndebiri Eserese"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Aha Ndebiri Eserese"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Ndebiri Eserese"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -3027,6 +2824,10 @@ msgstr "Mgbe Boost gasịrị"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Nchịkọta"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Tẹmpletị Nchịkọta"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3643,6 +3444,10 @@ msgstr "German"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Eserese"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Ntinye Ihe Eserese"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4585,6 +4390,11 @@ msgstr "Metụtara Telco"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Onye Nchịkọta Atụmatụ"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Atụmatụ"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5812,6 +5622,11 @@ msgstr "Ọtụtụ Ihe Atụ"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Ga-agbanwe Okwuntụghe na Nbanye Ọzọ"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php
+msgid "Name"
+msgstr "Aha"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11437,6 +11252,10 @@ msgid "Graph Columns"
 msgstr "Kọlụm Eserese"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Ogo Eserese"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Ejikọrọ Eserese"
 
@@ -11455,6 +11274,10 @@ msgstr "Osisi Eserese"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Alaka Osisi Eserese"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Obosara Eserese"
 
 #: lib/html_reports.php
 #, php-format

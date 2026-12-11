@@ -137,8 +137,8 @@ enum ListScreen: string
 
     /**
      * The page-specific filters beyond the shared ones. The device template list keeps the old page's Class, Graph Template
-     * and Devices-in-use filters under their old parameter names, and the aggregate template list its Has Graphs switch;
-     * every other list has none.
+     * and Devices-in-use filters under their old parameter names, and the graph and aggregate template lists their Has Graphs
+     * switch; every other list has none.
      *
      * @return array<string, array{pattern: string, default: string}> name => pattern of the valid values and the value used when absent
      */
@@ -150,7 +150,7 @@ enum ListScreen: string
                 'graph_template' => ['pattern' => '/\A(?:-1|[1-9][0-9]{0,9})\z/D', 'default' => '-1'],
                 'has_hosts' => ['pattern' => '/\A(?:true|false)\z/D', 'default' => $defaultHasItems ? 'true' : 'false'],
             ],
-            self::AggregateTemplates => ['has_graphs' => ['pattern' => '/\A(?:true|false)\z/D', 'default' => $defaultHasItems ? 'true' : 'false']],
+            self::GraphTemplates, self::AggregateTemplates => ['has_graphs' => ['pattern' => '/\A(?:true|false)\z/D', 'default' => $defaultHasItems ? 'true' : 'false']],
             default => [],
         };
     }
@@ -158,7 +158,7 @@ enum ListScreen: string
     /** True when the list keeps the signed-in user's last filters. The old page kept them for the session; they are now kept per user. */
     public function remembersFilters(): bool
     {
-        return $this === self::DeviceTemplates || $this === self::AggregateTemplates;
+        return in_array($this, [self::DeviceTemplates, self::GraphTemplates, self::AggregateTemplates], true);
     }
 
     /** The column the list is sorted by when the request names none. */

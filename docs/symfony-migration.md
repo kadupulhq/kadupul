@@ -3438,9 +3438,9 @@ Rollback does not undo a delete, duplicate or sync that was already made.
 The aggregate template list at `/templates/aggregates` has a checkbox column and a
 Delete selected button that opens one confirmation page,
 `/templates/aggregates/actions/delete?ids[]=...`, for the whole selection (1 to 100
-templates). `aggregate_templates.php` still serves the editor, the list link "Bulk
-actions and advanced filters" is replaced by the native button, and Create and the
-template names still open the PHP editor until its slice ships. The confirmation names each
+templates). The list link "Bulk actions and advanced filters" is replaced by the
+native button, and Create and the template names open the Symfony editor (next
+sections). The confirmation names each
 template with the number of aggregate graphs that use it, carries a CSRF token, the
 selection and one revision per template, and posts to the same URL. GET never
 writes.
@@ -3469,13 +3469,473 @@ aggregate graph created from a template by a concurrent request after the check
 can commit after the delete, leaving a graph that names a deleted template; the
 legacy page had the same gap and the table has no foreign key.
 
-Only the worker deletes aggregate templates. While the old page and the Symfony
-routes coexist, the Delete form of `aggregate_templates.php` (its confirmation and
-its confirmed submission, `drp_action=1`) answers 409 and writes nothing, as the
-device template legacy route does for a replayed form: it cannot check a revision or lock the rows. Its
-statements and the confirmation markup are removed from the page. Any other
-`drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
-`aggregate_templates.php` a `LegacyPageForwarder` shim.
+Only the worker deletes aggregate templates. `aggregate_templates.php` is a
+`LegacyPageForwarder` shim (see "Aggregate template legacy page"): its Delete
+dropdown, confirmation and confirmed submission are gone with the old list, and a
+posted form answers 409 without a write.
+
+### Aggregate template editor worker
+
+`bin/legacy-aggregate-template-editor.php` also serves the two actions the
+Symfony editor page needs, `find` and `save`; the page that calls them is the
+next section.
+
+`find` returns what the editor shows in one snapshot, with the actor's console
+and Aggregate Templates (realm 5) realms rechecked under shared locks: the
+template (or none for a new one), its revision, the graph templates to choose
+from, and, once a graph template is chosen, the items of that graph template
+with how the template aggregates each, the color templates, the choices for
+Graph Type, Totaling, Total Type and Reorder Type, and the graph configuration
+fields. Those fields are the `$struct_graph` definitions of the legacy form
+(29 of them: label, description, kind, options, length, default) with the
+template's own value where it overrides and the graph template's value where it
+does not, so the page keeps no copy of them. The values the template stored as
+HTML entities (`aggregate_validate_graph_params()` escapes them) are returned as
+the text the old form displayed.
+
+`save` runs the logic of `aggregate_form_save()` for the template, its graph
+parameters and its items, with the library validators
+(`form_input_validate()`, `aggregate_validate_graph_params()`,
+`aggregate_graph_validate_request_items()`) and writers (`sql_save()`,
+`aggregate_graph_items_save()`), and then `push_out_aggregates()` for the
+template, all in one primary-database transaction. The push-out is the library
+function, not a copy. An existing template's revision (its row, its graph
+parameter row and its item rows) must match the form's, locked `FOR UPDATE`,
+or the answer is 409. Every refusal happens before a write: values outside the
+form's choices, a value longer than its column (read from
+`information_schema`, so there is no second list of widths), an override the
+form does not define, a checkbox given text or a textbox given a flag, an item
+the graph template does not have, and another graph template than the
+template's own. What was stored is read back before the push-out and the commit.
+
+Intentional differences from the old page, each pinned by a test:
+
+- A changed template that no aggregate graph uses has nothing to regenerate and
+  is saved as a success (`graphs` is 0). The old page saved it and then
+  reported the regeneration as failed, because `push_out_aggregates()` returns
+  false when there is nothing to push out; the worker does not call it then.
+- A push-out that fails for an aggregate graph that has the template rolls the
+  whole save back and answers `regeneration_failed`. The old page kept the saved
+  template and reported the failure, leaving graphs and template out of step.
+- Unticking Skip or Total on an item, with nothing else changed, is saved and
+  pushed out. The old page compared only the fields the form had posted, and an
+  unticked box posts nothing, so the change was lost.
+- The first refusal stops the save before any write. The old page could save the
+  template row and then refuse its graph parameters.
+- An existing template's graph template cannot be changed through the worker;
+  the old form disabled that field and a forged post could change it.
+- A name must have 1 to 64 characters after trimming (the column is
+  `varchar(64)`; the old form allowed 255 and the database truncated it), and a
+  prefix at most 64 on one line.
+
+A save audits as `aggregate-template.save` per attempt, including refusals. The
+worker reaches no remote collector, so a save has no partial outcome.
+
+### Aggregate template editor page
+
+The editor of `aggregate_templates.php` is served by Symfony and Twig at
+`/templates/aggregates/new` (step 1), `/templates/aggregates/new/{graphTemplateId}`
+(step 2) and `/templates/aggregates/{id}/edit`. The list's Create link and its
+template names open these routes, and an old bookmark of `aggregate_templates.php`
+forwards to them.
+
+A new template takes two native steps. Step 1 is a plain GET form with the
+graph templates to choose from and a Continue button; it writes nothing, needs
+no token and no script (the old page submitted the form from a `change`
+handler). Continue redirects to step 2, which is the editor of a template based
+on that graph template. An existing template is edited on one page; its graph
+template cannot be changed.
+
+Every read and write goes through the worker. The page keeps no copy of what the
+worker defines: the graph configuration fields (the 29 `$struct_graph`
+definitions with their labels, descriptions, choices and lengths), the items, the
+color templates and the choices of Graph Type, Totaling, Total Type and Reorder
+Type are rendered from the `find` answer, and `AggregateTemplateEditorState`
+refuses an answer that is not the shape the worker defines. The only strings the
+page adds are the legacy labels of the template's own settings. Each text from
+the worker is translated in the `aggregate_template` domain by its English text;
+a test lists every label, description and choice of a real `find` answer and
+requires its catalog entry. The catalogs reuse the legacy gettext translation of
+a text only when the legacy msgid is identical (`<br>` and entities resolved the
+way the worker resolves them), so no translation is borrowed from a different
+meaning.
+
+A request is refused before any worker starts when the session is missing (401),
+the realm is missing (403), the id is not a decimal id of the column (404, no
+worker read for an id beyond `4294967295`), the CSRF token is missing or wrong,
+an unoffered or extra field is posted at any depth of the form, or a numeric
+override is outside its column. The only worker call before a save is the `find`
+that builds the choices a submission is checked against, so a save costs two
+worker calls. The numeric graph configuration overrides stored in an integer
+column (`height`, `width`, `base_value`: `mediumint`, -8388608 to 8388607) are
+checked against the range the worker reads from `information_schema` and
+returns with the field; the page refuses a value outside it with a message on
+the field, and the worker refuses it again so the page is not the only guard.
+A value that is not a whole number stays with the legacy validators.
+
+Outcomes: a changed template, an unchanged one and a changed template that no
+aggregate graph uses are all saved (the redirect shows "saved" or "nothing
+changed"); 409 for a stale revision; 404 for a missing template or graph
+template; 422 with the message on its field for a refused value; 502 when the
+worker answers `regeneration_failed` (the push-out failed and the worker rolled
+the save back, so the page says nothing was saved) or when the outcome is
+unknown; 503 with `Retry-After: 30` when the worker cannot read, for instance on
+a collector that cannot reach the main database. Redirects and the forms' actions
+stay below the installation directory.
+
+Intentional differences from the old page, each pinned by a test:
+
+- The new-template flow is two pages with a Continue button; no script submits
+  the form.
+- The editor needs no script: the old page used it to hide the settings until a
+  graph template was chosen, to enable the override value of a ticked row, to
+  tick Total on a new template, to keep Skip and Total exclusive and to enable
+  Save only when an item is totalled. The page shows every row, an override
+  value is read only when its box is ticked, a new template starts with Total
+  ticked on every item the worker offers, and the server refuses an item that is
+  both skipped and totalled and a template with no item totalled.
+- An item the old page forced to Skip shows "Skipped" and has no boxes; what is
+  saved for it is the worker's snapshot, not the request.
+- A numeric override outside its column is refused (the database truncated or
+  rejected it before).
+- A failed push-out is a 502 that says nothing was saved; nothing to regenerate
+  is a success.
+- Choosing "None" for an item's color template saves 0, as before; an item
+  without a color has no select and keeps the value stored.
+- A new template's Total Prefix is not filled in with "Total" or "All Items"
+  when the Total Type changes (a script did that); the field is blank until
+  typed. Total Type and Total Prefix are always shown, not hidden for "No
+  Totals", and the item color is shown as its hex text, without a swatch.
+- An item may be neither skipped nor totalled (the old script made one of the
+  two follow the other); both ticked, or no item totalled (including a graph
+  template with no items), is refused.
+- A form opened before an item was added to the graph template does not carry
+  that item; the revision covers the template, its parameters and its items, not
+  the graph template, so the new item is saved as neither skipped nor totalled.
+- The help texts keep the legacy wording; their line breaks are not drawn.
+
+Rollback: revert restores the PHP editor; rows written by either path stay valid.
+
+### Aggregate template legacy page
+
+`aggregate_templates.php` is a `LegacyPageForwarder` shim for
+`/templates/aggregates/legacy`; the page no longer contains the list, the editor,
+the old Delete dropdown or any statement. The endpoint checks the session (401) and
+the Aggregate Templates realm (403) before it looks at the link, answers 503 with
+`Retry-After` when the grant cannot be read, never starts a worker and never
+replays a form.
+
+Only the named parameters of an old link are forwarded, each validated by the
+route it lands on: the list's `filter`, `rows`, `page`, `sort_column` (the old
+`pgt.name` and `graphs.graphs` become `name` and `graphs`), `sort_direction` and
+`has_graphs`, and the `clear` flag (`true` or `1`, which becomes the list's own
+and wins over the other filters); for `action=edit`, `id` (a template to edit, or
+none for a new one) and, for a new one, `graph_template_id` (step 2). The old
+page's `header=false` flag and anything else is dropped, so a filter the link does
+not name is still decided by the user's remembered value or the default. A value
+the list or the editor would refuse, an array, an id with a leading zero or beyond
+`4294967295`, and a filter outside the list's allowed values answer 400. Any
+changing action given in the URL (`save`, `actions`, anything unknown) answers
+405 with `Allow: GET, HEAD`, and any posted form 409 ("This Aggregate Template
+form has expired").
+
+Differences from the old page: the old Delete dropdown, a selection posted to it
+and the editor's posted forms are refused (409) instead of being applied or
+confirmed; `action=edit` forwards to the editor routes instead of drawing the old
+form, so an id that no longer exists is the editor route's 404 and no longer a
+message and a redirect to the list; the old step-1 form, which posted
+`action=save` with `id=0` and `graph_template_id_prev=0` when the graph template
+changed, is a posted form like any other (409), and an old tab left open on it
+must be reopened; an old link's `page` on an edit link and anything the new list
+does not take are dropped; the old list's graph-count tooltip text and its
+Deletable column are the native list's own.
+
+Rollback: revert restores the old page; the aggregate templates it wrote stay valid.
+
+### Graph template editor worker
+
+`bin/legacy-graph-template-editor.php` reads and changes the graph templates of
+`graph_templates.php` on the primary database. Nothing in the application calls
+the bulk actions yet; the editor page, which calls `find` and `save`, is the next
+section, and the list's bulk actions and the shim follow in later changes. Every
+action runs in one transaction that rechecks the actor's console (8) and Graph
+Templates (10) realms under shared locks, answers a framed result line and exits 0
+only for `ok`; a secondary collector refuses it.
+
+- `find` returns, in one snapshot, the template (none for a new one), the id of
+  its own `graph_templates_graph` row, its revision (the template row and that
+  row), the number of graphs that use it, the graph configuration fields, the
+  template's graph items with the names the old list resolved (graph type,
+  consolidation function, data source, GPRINT, CDEF, VDEF, color) and its graph
+  item inputs. The fields are the `$struct_graph` definitions (30 of them: label,
+  description, kind, options, column width, the range of an integer column and
+  default) with the template's value and whether it lets a graph override the
+  field (`t_` flag), so the page keeps no copy. A new template starts from the
+  definitions' defaults.
+- `save` is `form_save()` of the old page: the template row, its graph row and
+  then `push_out_graph()`. The page's validation moved into
+  `graph_template_validate_graph_params()` in `lib/template.php`, which the old
+  page and the worker both call, so the rules of the 30 fields have one
+  implementation and the characterization suite
+  (`GraphTemplateWriterDatabaseTest`) still passes unchanged. The push-out is the
+  library function, run in the same transaction: a failure rolls the save back. An
+  unchanged title is pushed out without rebuilding the title caches, and a save
+  that changes nothing still pushes the template out, as the page did.
+- `select` reads the templates of a bulk confirmation with a revision of each
+  (its columns and the number of graphs that use it).
+- `delete` runs the statements of the page's Delete branch in its order (the
+  template, its data query graphs and their rows, its inputs, its template items,
+  its device template links, and the detaching of its graphs and graph items) and
+  reads each table back.
+- `duplicate` runs `api_duplicate_graph()` for each template and reads back that
+  the copy has the new name, the `multiple` flag (the library does not copy
+  `test_source`, as before), the same number of items and inputs and one graph row.
+- `resize` (the page's Change Settings) runs the page's statement, which resizes
+  the template's own row and every graph row of the template.
+- `sync` runs `retemplate_graphs()` for each template, fully or, for Quick Sync,
+  only for graphs whose item count differs, and returns the repairs of each
+  template so the page can word its message.
+
+The bulk actions compare the revision of every selected template under
+`FOR UPDATE` and the number of graphs under a shared lock; any difference is a
+409, a template that no longer exists a 404, and nothing is written. A selection
+is 1 to 100 distinct templates.
+
+Intentional differences from the old page, each pinned by a test:
+
+- A posted `graph_template_graph_id` that is not the template's own
+  `graph_templates_graph` row is refused (invalid, field `graph_template_graph_id`);
+  a new template must post 0. The old page wrote whatever row it was given, so a
+  save of one template could overwrite the graph parameters of another. Row ids
+  the client supplies are not trusted anywhere in the worker: a selection is
+  checked against the stored templates and their revisions.
+- A selection that names a template that no longer exists is refused whole (404);
+  the old page ignored it. A posted id that is not a number is no longer read as
+  a new template; the request is malformed.
+- The first refusal stops the save before any write: a form that leaves out
+  any of the 30 fields (the old page saved a missing field as empty), a value
+  longer than its column (read from `information_schema`), a whole number beyond
+  the integer column that stores it, a choice the installation does not offer (a
+  value the template already stores is kept) and a field the form does not have.
+  The old page left the database to truncate or reject them.
+- The whole operation is one transaction. The old page ran each statement on its
+  own, so a failure in the middle of a delete, a duplicate or a sync left a
+  partial result. A delete, duplicate, resize or sync of many graphs holds its locks until
+  it finishes; the gateway allows an hour for them and for a save.
+- Each template of a sync reports its own repairs. The old page kept the count
+  left by the template before, so a template could show the repairs of another.
+- Change Settings refuses a width or height below one pixel or beyond the
+  `mediumint` column, and an image format the installation does not offer.
+- A template name is trimmed and must be 1 to 255 characters on one line.
+
+The shared pieces: `bin/worker-graph-parameters.php` holds the reads of the
+`$struct_graph` definitions that this worker and the aggregate template worker
+use (the field list with the range of each integer column), and
+`LegacyTemplateWorker` runs a worker process, verifies its framing and answers
+for both gateways. Each attempt is audited as `graph-template.save`,
+`graph-template.delete`, `graph-template.duplicate`, `graph-template.resize` or
+`graph-template.sync`, per template for the bulk actions, refusals included. The
+worker reaches no remote collector, so there is no partial outcome.
+
+### Graph template editor page
+
+The editor of `graph_templates.php` is served by Symfony and Twig at
+`/templates/graphs/new` and `/templates/graphs/{id}/edit`. The list's Create link
+and its template names open these routes; the list's bulk actions are in the section below. The old page keeps drawing its editor for
+an old bookmark until the shim slice that follows, but its save answers 409 and
+writes nothing, as the aggregate template page's does; the statements it ran
+are removed, and `bin/legacy-graph-template-editor.php` is the only writer.
+
+The editor is one page, new or existing, with no script. The old page did not
+submit itself either: it posted only on Save. The page shows the template's name
+and its two flags, the graph template's items (each a link to the PHP item editor)
+and graph item inputs (links to the native input pages, including Add and
+Delete), the number of graphs that use the template, and the graph
+configuration: one row per field the worker defines, each a value and the box
+that lets a graph override it. The page keeps no copy of the 30 `$struct_graph`
+definitions; they, the items and the inputs are rendered from the worker's `find`
+answer, and `GraphTemplateEditorState` refuses an answer that is not the shape
+the worker defines. The field rows are the same `GraphParametersType` and
+`_graph_parameters.html.twig` partial the aggregate template editor renders, so the
+two editors have one implementation of a field; the difference is that in a
+graph template every value is the template's own and is always read, whereas an
+aggregate template reads a value only for a ticked box.
+
+Each text from the worker is translated in the `graph_template` domain by its
+English text. A native worker test lists every label, description and choice of
+real `find` answers for a new and an existing template and requires its catalog
+entry. The catalogs reuse the legacy gettext translation of a text only when the
+legacy msgid is identical (`<br>` and entities resolved the way the worker
+resolves them) and the translation keeps the RRDtool option of the label whole.
+
+A request is refused before any worker starts when the session is missing (401),
+the Graph Templates realm is missing (403), the id is not a decimal id (404), the
+CSRF token is missing or wrong, an unoffered or extra field is posted at any
+depth, or a whole number is outside the integer column that stores it. An id
+beyond the column (`16777215`) is a 404 without a worker call. The only worker
+call before a save is the `find` that builds the choices a submission is checked
+against, so a save costs two worker calls. `height`, `width` and `base_value` are
+checked against the range the worker reads from `information_schema` and returns
+with the field, whether or not the box is ticked, because the value is stored
+either way; the worker refuses them again so the page is not the only guard.
+
+Outcomes: a saved template redirects to its editor with a "saved" notice (also for
+a template no graph uses, which has nothing to push out); 409 for a stale
+revision; 404 for a missing template; 422 with the message on its field for a
+refused value, including the legacy validators' "Enter a valid value." for a
+value that is not a number; 502 when the outcome is unknown (the worker saves and
+pushes the change out in one transaction, so the page does not claim nothing was
+saved); 503 with `Retry-After: 30` when the worker cannot read, for instance on a
+collector that cannot reach the main database. Redirects and the form's action
+stay below the installation directory.
+
+Intentional differences from the old page, each pinned by a test:
+
+- A value outside its column is refused with a message on the field (the database
+  truncated or rejected it before), and a posted form that lacks a field the page
+  offers, or carries one it does not, is refused instead of saved as empty.
+- A choice the installation does not offer is refused, but the value the template
+  already stores stays selectable.
+- A refusal is drawn on the field it concerns, not as a session message of the
+  next page, and the saved notice is an `<output>` after the redirect.
+- Each override box is labelled "Allow graphs to override" and its accessible name
+  adds the field it concerns, so the visible label is part of the name. The old
+  page repeated the long sentence "Check this checkbox if you wish to allow the
+  user to override the value on the right during Graph creation." for every
+  field; its position claim does not hold in this layout, so it is not carried over.
+- A form opened before another save changed the template or its graph row is a
+  409 (the revision covers both); the old page saved over it.
+
+Items are added and edited on the PHP item editor, which this page links to; moving
+and removing an item are POST actions of `graph_templates_items.php` that the old
+editor drew on its item list and that this page does not draw; they stay unreachable
+from the interface once the shim forwards the old editor, until a slice moves them.
+
+The old `graph_templates.php?action=template_edit` page still draws its editor and
+is still the target of redirects in the item editor, the graph item input pages and
+other legacy code; its save is refused (409). The shim slice that follows forwards
+that action to the new editor, so this change and the shim should merge together,
+back to back, as the aggregate template editor and its shim do.
+
+Rollback: revert restores the PHP editor; rows written by either path stay valid.
+
+
+### Graph template list and bulk actions
+
+The graph template list at `/templates/graphs` now has the old page's Has Graphs
+switch (the old `has_graphs` parameter, starting from the `default_has` setting
+until a choice is made) and remembers each user's filters like the aggregate and
+device template lists: a bare visit restores them, named parameters override and
+are saved, and `?clear=1` forgets them. Its selection form opens one confirmation
+page per action at `/templates/graphs/actions/{operation}` (`delete`, `duplicate`,
+`resize`, `sync`, `quick-sync`); the old `graph_templates.php` form values 1 to 5
+map to these in the shim slice that follows. One confirmation and one worker call
+cover the whole selection of up to 100 templates, so a page costs one worker read
+and a write costs one more. Every change is the worker action of the editor slice,
+which calls `api_duplicate_graph()` and `retemplate_graphs()`; this slice adds no
+writer.
+
+The selection and its revisions (the template's columns and its graph count) are
+posted back with the CSRF token and checked against the URL's ids before any
+write, so a confirmation opened before a graph was created from a template is a
+409. Change Settings defaults come from the `default_graph_width`,
+`default_graph_height` and `default_image_format` settings, read by the page; a
+width or height that is not a whole number in its column is refused on its field
+before the worker. A sync answers 303 to `/templates/graphs/actions/sync-result`, a
+read-only page that lists the repairs of each template (the old page raised one
+message per template), so a refresh repeats the page and never the sync. The
+session is not started by Symfony here, so the counts travel in the redirect URL;
+the page reads the template names again and shows only counts that are whole numbers.
+
+Intentional differences from the old list:
+
+- The old list left a template that a graph uses unselectable (a disabled
+  checkbox), so such a template could not be deleted, duplicated, resized or
+  synced. Delete keeps that rule: a selection with a template in use is refused
+  with the old tip's text and writes nothing, in the controller (the early refusal)
+  and again in the worker, which counts the graphs under the lock that its revision
+  check holds, so a stale or forged request and a graph created at the same time
+  cannot get past it. This changes the delete contract of the worker slice, which
+  detached the graphs; the old form enforced it only by a disabled checkbox. The
+  old `graph_templates.php` form (`action=actions`) now answers 409 and writes
+  nothing. Duplicate, Change Settings and the two syncs accept a template in use
+  (the old list did not offer it for them either), because the syncs are only
+  useful for a template that graphs use; this widening is deliberate.
+- A selection of more than 100 templates, a repeated id and a malformed id are
+  refused (400) before any read; the old form serialized whatever was posted.
+- The sync result lists the repairs of each template; the old page reported the
+  last count it had seen for every template.
+
+### Graph template items: move and remove
+
+The items table of the graph template editor moves and removes items through two
+Symfony routes and the graph template worker; `graph_templates_items.php` keeps only
+the item editor (`item_edit` and its save). `POST /templates/graphs/{id}/items/move`
+takes the Move Up or Move Down button of one row (one form beside the editor's own,
+joined to the buttons by the HTML `form` attribute, because a form cannot sit inside
+the editor's form), and `GET|HEAD|POST /templates/graphs/{id}/items/{item}/remove`
+confirms and then removes. Both are CSRF protected; the session, the console realm and
+the Graph Templates realm are checked, and the form, the item id and the revision are
+validated, before any worker starts. A move needs no worker read: the editor's own read
+carries the `items_revision`, the digest of every column of every item of the template.
+
+The worker (`item_move_up`, `item_move_down`, `item_remove`) locks the template row, the
+graphs that use it (shared) and its items, compares the revision, requires the item to
+be one of the template's own, then runs what the old page ran: `get_graph_group()`,
+`get_graph_parent()`, `move_graph_group()`, `move_item_up()`/`move_item_down()` and
+`resequence_graphs_simple()` for a move, and the page's four statements for a removal
+(the item, its copies in the graphs, an input that named it alone, its definitions).
+It reads back that no item was lost and every graph's copy has the sequence of the
+template's item, or that nothing of the removed item remains, before it commits. The
+characterization of the old behavior is in `GraphTemplateWriterDatabaseTest`'s history
+(eight moves at the group, boundary and legend-line cases, and the removal with its
+inputs), and `GraphTemplateEditorWorkerNativeTest` asserts the same sequences and rows
+through the worker. The old `item_moveup`, `item_movedown` and `item_remove` actions now
+answer 409 and write nothing, so the worker is the only writer.
+
+Intentional differences from the old page:
+
+- An item that is not one of the template named is refused (404). The old page removed
+  whatever item it was given: with another template's id it deleted the item and its
+  definitions but removed no input, leaving an input without definitions.
+- The items of the template must be unchanged since the editor was read (409); the old
+  page moved whatever its link named, so a stale page could swap the wrong groups.
+- The buttons are POST with a CSRF token and appear for an item that can move: the first
+  item has no Move Up and the last no Move Down (both did nothing before).
+- The remaining items keep their sequence after a removal, as before; no gap is closed.
+
+Not verified here: a concurrent graph created while a move runs. The shared lock on the
+template's graphs is the control; no test starts two workers at once.
+
+Rollback: revert restores the old page's moves and removal; rows written by either path
+stay valid. The old actions and the worker do not both write at any commit.
+
+### graph_templates.php shim
+
+`graph_templates.php` is now a `LegacyPageForwarder` shim for `app.php/templates/graphs/legacy`,
+like `aggregate_templates.php`. Old links and bookmarks forward with a 302 to the Symfony routes and
+carry only the parameters they name, each validated by the route it lands on:
+
+- the list (no action, or `list`) goes to `/templates/graphs` with `filter`, `rows`, `page`,
+  `sort_column`, `sort_direction` and `has_graphs`; the old `gt.id` and `image_format_id` sort names
+  become `id` and `image_format`, `clear=true|1` becomes `clear=1`, and `header` and every other
+  parameter are dropped;
+- `action=template_edit` with an id goes to `/templates/graphs/{id}/edit`, and without one (or `0`) to
+  `/templates/graphs/new`;
+- `action=input_edit` and `action=input_remove` go to the graph item input shim
+  (`graphing/graph-templates/inputs/legacy`) with only `action`, `graph_template_id` and `id`.
+
+A posted form answers 409 and every other action in the URL (`save`, `actions`, an unknown name) 405,
+before any worker could start; a missing session or realm answers 401 or 403 first, and an unreachable
+database 503. The old list, its Delete, Duplicate, Change Settings and Sync dropdown, the old editor, its
+graph item list with the Move and Remove links, and the old input pages are gone with the page's code.
+`graph_templates_items.php` is not forwarded: its item editor is still the legacy page, its move and
+remove actions answer 409 (they moved to the editor page), and its saves return to
+`graph_templates.php?action=template_edit`, which this shim forwards.
+
+This slice and the item move and remove slice before it merge back to back: between them the old item
+list's buttons answer 409. Rollback is a revert of the shim; the old actions it restores would write
+through the PHP paths again, so revert it together with the item slice.
 
 ### Data query settings
 

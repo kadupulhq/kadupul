@@ -59,13 +59,10 @@ test('production graph item editors preserve fixed widths and source association
             expect($forms)->toHaveCount(1)->and($forms[0][1]['fields']['line_width']['value'])->toBe('1');
             expect($body)->toContain("$('#row_line_width').hide();")->and($body)->toContain("$('#row_line_width').show();");
         } elseif (str_starts_with($mode, 'item_move')) {
-            expect($calls)->toHaveCount(1);
-            $direction = str_starts_with($mode, 'item_moveup') ? 'previous' : 'next';
-            if (str_ends_with($mode, '-single')) {
-                expect($calls[0][0])->toBe('move-single')->and($calls[0][1])->toBe($direction);
-            } else {
-                expect($calls[0][0])->toBe('move')->and($calls[0][1][3])->toBe($direction);
-            }
+            // The template page no longer moves items: the Symfony editor owns the move, so an
+            // old form is refused before any read or write.
+            expect($calls)->toBeEmpty();
+            expect($body)->toContain('This Graph Template form has expired.');
         } else {
             expect($body)->toContain('First')->and($body)->toContain('Second')->and($body)->toContain('Third');
         }

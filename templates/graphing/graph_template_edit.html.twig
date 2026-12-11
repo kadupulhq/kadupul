@@ -1,0 +1,93 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'graph_template' %}
+{% set template = state.template %}
+{% block title %}{{ (template ? 'Edit Graph Template' : 'Add Graph Template')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_graph_templates') }}">{{ 'Back to Graph Templates'|trans }}</a></p>
+    <h1>{% if template %}{{ 'Graph Template [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Graph Template [new]'|trans }}{% endif %}</h1>
+    {% if saved %}<output>{{ 'Graph Template saved.'|trans }}</output>{% endif %}
+    {% if item_notice == 'moved' %}<output>{{ 'Graph Template item moved.'|trans }}</output>{% elseif item_notice == 'removed' %}<output>{{ 'Graph Template item removed.'|trans }}</output>{% endif %}
+    {% if template %}<p>{{ 'Graphs using it: %count%'|trans({'%count%': state.graphs}) }}</p>{% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        <section aria-labelledby="graph-template-settings">
+            <h2 id="graph-template-settings">{{ 'Graph Template'|trans }}</h2>
+            {{ form_row(form.name) }}
+            {{ form_row(form.multiple) }}
+            {{ form_row(form.test_source) }}
+        </section>
+        {% if template %}
+            <section aria-labelledby="graph-template-items">
+                <h2 id="graph-template-items">{{ 'Graph Template Items'|trans }}</h2>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- installation_path() of a fixed legacy page; the query is url-encoded. #}
+                <p><a href="{{ installation_path('graph_templates_items.php?' ~ {action: 'item_edit', graph_template_id: template.id}|url_encode) }}">{{ 'Add a graph item'|trans }}</a></p>
+                {% if state.items is empty %}
+                    <p><em>{{ 'No Items'|trans }}</em></p>
+                {% else %}
+                    <table>
+                        <thead><tr>
+                            <th scope="col">{{ 'Graph Item'|trans }}</th><th scope="col">{{ 'Data Source'|trans }}</th><th scope="col">{{ 'Graph Item Type'|trans }}</th>
+                            <th scope="col">{{ 'CF Type'|trans }}</th><th scope="col">{{ 'Item Color'|trans }}</th><th scope="col">{{ 'Text Format'|trans }}</th><th scope="col">{{ 'Actions'|trans }}</th>
+                        </tr></thead>
+                        <tbody>
+                        {% for item in state.items %}
+                            <tr>
+                                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- installation_path() of a fixed legacy page; the query is url-encoded. #}
+                                <td><a href="{{ installation_path('graph_templates_items.php?' ~ {action: 'item_edit', id: item.id, graph_template_id: template.id}|url_encode) }}">{{ 'Item # %number%'|trans({'%number%': loop.index}) }}</a></td>
+                                <td>{{ item.data_source }}{% if item.hard_return %} <strong>{{ '<HR>'|trans }}</strong>{% endif %}</td>
+                                <td>{{ item.type }}</td>
+                                <td>{{ item.consolidation }}</td>
+                                <td>{{ item.color }}</td>
+                                <td>{{ item.text_format }}</td>
+                                <td>
+                                    {# The buttons belong to the form below the editor: a form cannot sit inside the editor's form. #}
+                                    {% if not loop.first %}<button type="submit" form="graph-template-item-move" name="graph_template_item_move[moveUp]" value="{{ item.id }}" aria-label="{{ 'Move Item # %number% up'|trans({'%number%': loop.index}) }}">{{ 'Move Up'|trans }}</button>{% endif %}
+                                    {% if not loop.last %}<button type="submit" form="graph-template-item-move" name="graph_template_item_move[moveDown]" value="{{ item.id }}" aria-label="{{ 'Move Item # %number% down'|trans({'%number%': loop.index}) }}">{{ 'Move Down'|trans }}</button>{% endif %}
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                                    <a href="{{ path('graph_template_item_remove', {id: template.id, item: item.id}) }}" aria-label="{{ 'Remove Item # %number%'|trans({'%number%': loop.index}) }}">{{ 'Remove'|trans }}</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </section>
+            <section aria-labelledby="graph-template-inputs">
+                <h2 id="graph-template-inputs">{{ 'Graph Item Inputs'|trans }}</h2>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of fixed routes with an integer id. #}
+                <p><a href="{{ path('graph_template_input_create', {templateId: template.id}) }}">{{ 'Add a graph item input'|trans }}</a> · <a href="{{ path('management_graph_template_inputs', {id: template.id}) }}">{{ 'Manage the graph item inputs'|trans }}</a></p>
+                {% if state.inputs is empty %}
+                    <p><em>{{ 'No Inputs'|trans }}</em></p>
+                {% else %}
+                    <ul>
+                    {% for input in state.inputs %}
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                        <li><a href="{{ path('graph_template_input_edit', {templateId: template.id, inputId: input.id}) }}">{{ input.name }}</a>
+                            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with integer ids. #}
+                            · <a href="{{ path('graph_template_input_delete', {templateId: template.id, inputId: input.id}) }}" aria-label="{{ 'Delete %name%'|trans({'%name%': input.name}) }}">{{ 'Delete'|trans }}</a></li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+        {% endif %}
+        {% include 'graphing/_graph_parameters.html.twig' with {domain: 'graph_template', fields: state.fields, form: form.parameters, id: 'graph-template-options',
+            heading: 'Graph Template Options'|trans, override_aria: 'Allow graphs to override %field%'|trans} only %}
+        {{ form_widget(form.graph_template_graph_id) }}
+        {{ form_widget(form.revision) }}
+        <button type="submit">{{ 'Save'|trans }}</button>
+    {{ form_end(form) }}
+    {% if template and state.items is not empty %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with an integer id. #}
+        <form id="graph-template-item-move" method="post" action="{{ path('graph_template_item_move', {id: template.id}) }}">
+            <input type="hidden" name="graph_template_item_move[revision]" value="{{ state.itemsRevision }}">
+            <input type="hidden" name="graph_template_item_move[_token]" value="{{ csrf_token('graph_template_item_move') }}">
+        </form>
+    {% endif %}
+</main>
+{% endblock %}

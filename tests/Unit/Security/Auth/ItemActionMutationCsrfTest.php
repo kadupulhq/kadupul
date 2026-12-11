@@ -182,9 +182,10 @@ function itemActionCases()
         array('graphs_items.php', 'item_moveup', array()),
         array('graphs_items.php', 'item_movedown', array()),
         array('graphs_items.php', 'item_remove', array()),
-        array('graph_templates_items.php', 'item_moveup', array()),
-        array('graph_templates_items.php', 'item_movedown', array()),
-        array('graph_templates_items.php', 'item_remove', array()),
+        // The Symfony editor moves and removes graph template items; the old page refuses a tokened POST without running a handler.
+        array('graph_templates_items.php', 'item_moveup', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_movedown', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_remove', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
         array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
         array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
         array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
@@ -217,8 +218,8 @@ test('moved tree actions answer 409 from a tokened POST without running a handle
     }
 })->with(array('tree_up', 'tree_down', 'sortasc', 'sortdesc', 'lock', 'unlock', 'ajax_dnd', 'save', 'actions'));
 
-test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER') {
-    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:200');
+test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER', $status = 200) {
+    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:' . $status);
 })->with(itemActionCases());
 
 test('item editors and lists still open by GET', function ($controller, $action) {

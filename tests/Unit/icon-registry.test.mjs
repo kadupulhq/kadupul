@@ -79,7 +79,6 @@ const hardCoded = new Map([
   ['auth_profile.php', notMigrated],
   ['data_sources.php', notMigrated],
   ['data_templates.php', notMigrated],
-  ['graph_templates.php', notMigrated],
   ['graph_xport.php', notMigrated],
   ['graphs.php', notMigrated],
   ['graphs_new.php', notMigrated],
