@@ -6,6 +6,7 @@ Route facts come from a JSON file, so each case controls exactly what the
 kernel would have reported. The --facts cases run the real attribute and
 token reading against fixture controllers.
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -194,6 +195,25 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
         elsewhere = (firewall + key + deny).replace('security:', 'other:', 1)
         self.assertFails(run(changes={'config/packages/extra.yaml': elsewhere}), message)
         self.assertFails(run(changes={'config/packages/extra.php': '<?php // access-control\n'}), message)
+
+    def test_other_access_control_needs_the_classifier_to_pin_the_file(self):
+        message = 'configures access_control, which this inventory does not credit yet'
+        name, classifier = 'config/packages/security.yaml', 'tests/security/classify_entry_points.php'
+        text = 'security:\n    firewalls:\n        main: { pattern: ^/ }\n    access_control:\n        - { path: ^/login$, roles: PUBLIC_ACCESS }\n'
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        pin = "<?php const A = ['%s' => '%s'];\n"
+        self.assertEqual(run(changes={name: text, classifier: pin % (name, digest)}).returncode, 0)
+        self.assertEqual(run(changes={name: text, classifier: (pin % (name, digest)) * 2}).returncode, 0)
+        self.assertFails(run(changes={name: text}), message)
+        self.assertFails(run(changes={name: text, classifier: pin % (name, '0' * 64)}), message)
+        self.assertFails(run(changes={name: text, classifier: pin % (name, digest) + pin % (name, '0' * 64)}), message)
+        self.assertFails(run(changes={name: text + '# edited\n', classifier: pin % (name, digest)}), message)
+        # The pin covers security.yaml only, one top-level key only.
+        other = 'config/packages/extra.yaml'
+        moved = text.replace('security:', 'other:', 1)
+        self.assertFails(run(changes={other: moved, classifier: pin % (other, hashlib.sha256(moved.encode()).hexdigest())}), message)
+        twice = text + 'when@prod:\n    security:\n        access-control:\n            - { path: ^/, roles: PUBLIC_ACCESS }\n'
+        self.assertFails(run(changes={name: twice, classifier: pin % (name, hashlib.sha256(twice.encode()).hexdigest())}), message)
 
     def test_missing_or_malformed_inputs_fail(self):
         self.assertFails(run(baseline=None), 'cannot read')
