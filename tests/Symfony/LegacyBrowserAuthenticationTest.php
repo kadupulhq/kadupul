@@ -327,6 +327,62 @@ final class LegacyBrowserAuthenticationTest extends TestCase
     }
 
 
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testFailureAfterRotationWithdrawsTheReplacementTokenAndKeepsTheOriginalFailure(): void
+    {
+        $directory = sys_get_temp_dir() . '/about-rotation-failure-' . bin2hex(random_bytes(8));
+        mkdir($directory);
+        session_save_path($directory);
+        $pdo = new PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE settings (name TEXT, value TEXT)');
+        $pdo->exec("INSERT INTO settings VALUES ('auth_method','1'),('auth_cache_enabled','on'),('force_https',''),('guest_user','3')");
+        $pdo->exec('CREATE TABLE user_auth (id INTEGER PRIMARY KEY, username TEXT, realm INTEGER, enabled TEXT, locked TEXT, password TEXT DEFAULT "", must_change_password TEXT DEFAULT "", password_change TEXT DEFAULT "")');
+        $pdo->exec("INSERT INTO user_auth(id,username,realm,enabled,locked) VALUES (9, 'account', 0, 'on', '')");
+        $pdo->exec('CREATE TABLE settings_user (user_id INTEGER, name TEXT, value TEXT)');
+        $pdo->exec('CREATE TABLE user_log (username TEXT, user_id INTEGER, result INTEGER, ip TEXT, time TEXT)');
+        $pdo->exec('CREATE TABLE user_auth_cache (id INTEGER PRIMARY KEY, user_id INTEGER, token TEXT, hostname TEXT, last_update TEXT)');
+        $pdo->prepare("INSERT INTO user_auth_cache VALUES (1, 9, ?, '127.0.0.1', datetime('now', '-1 day'))")->execute([hash('sha512', 'token')]);
+        $database = $this->createMock(DatabaseConnection::class);
+        $database->method('get')->willReturn($pdo);
+        $configuration = $this->createMock(LegacyConfiguration::class);
+        $configuration->method('values')->willReturn(['root' => $directory, 'session_name' => 'AboutRotationUnit', 'database_sessions' => false, 'url_path' => '/', 'cookie_domain' => '']);
+        $_COOKIE = ['cacti_remembers' => '9,0,token'];
+        $request = Request::create('/about', 'GET', [], $_COOKIE, [], $_SERVER);
+        $request->attributes->set('_route', 'platform_about');
+        $requests = new RequestStack();
+        $requests->push($request);
+        $original = new RuntimeException('Success audit unavailable.');
+        $events = [];
+        $audit = $this->createMock(AuditTrail::class);
+        $audit->expects(self::exactly(2))->method('record')->willReturnCallback(static function ($event) use (&$events, $original): void {
+            $events[] = $event->outcome;
+            if ($event->outcome === 'succeeded') {
+                throw $original;
+            }
+        });
+        $authentication = new LegacyBrowserAuthentication($requests, $database, $configuration, new NativeAuthenticationSession($configuration, $database), $audit);
+        try {
+            try {
+                $authentication->restore();
+                self::fail('A failure after the token rotation must not return an actor.');
+            } catch (RuntimeException $failure) {
+                // The cookie and token cleanup succeeded, so the first failure is what the caller sees.
+                self::assertSame($original, $failure);
+                self::assertSame(['succeeded', 'failed'], $events);
+                // The presented token was consumed and the replacement withdrawn.
+                self::assertSame(0, (int) $pdo->query('SELECT COUNT(*) FROM user_auth_cache')->fetchColumn());
+                self::assertSame([], glob($directory . '/sess_*'));
+                self::assertFalse($pdo->inTransaction());
+            }
+        } finally {
+            foreach (glob($directory . '/sess_*') as $file) {
+                unlink($file);
+            }
+            rmdir($directory);
+        }
+    }
+
     public function testProductionLogPrimaryKeyKeepsLegacySameSecondDeduplication(): void
     {
         $pdo = new PDO('sqlite::memory:');
