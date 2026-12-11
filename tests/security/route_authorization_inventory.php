@@ -26,8 +26,12 @@ declare(strict_types=1);
  * anonymous-allowed, which takes a reviewed change to classify_entry_points.php.
  *
  * access_control rules are not credited: they apply only inside a firewall,
- * and this inventory does not prove firewall coverage. Any access_control key
- * in config/packages fails the run until it does.
+ * and this inventory does not prove firewall coverage. An access_control key
+ * in config/packages fails the run unless it is the only one in its file,
+ * sits directly under the top-level security section, and every rule under it
+ * repeats a firewall declared beside it (the rule's path is the firewall's
+ * pattern) and requires IS_AUTHENTICATED_FULLY: that can only deny, and
+ * credits no route.
  *
  * Usage:
  *   php tests/security/route_authorization_inventory.php
@@ -53,6 +57,8 @@ use PhpParser\ParserFactory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\RouteCollection;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Yaml\Exception\ParseException;
+use Symfony\Component\Yaml\Yaml;
 
 const BASELINE = 'tests/security/baselines/route_authorization.baseline.tsv';
 const ENTRY_POINTS = 'tests/security/baselines/entry_points.baseline.tsv';
@@ -265,6 +271,53 @@ function is_gated(array $details): bool
 }
 
 /**
+ * Whether every access_control rule in the security section only repeats a
+ * firewall: its path is the pattern of a firewall that runs its listeners,
+ * and it requires full authentication. Such a rule can only deny, and no
+ * route is credited for it.
+ *
+ * @param array<array-key, mixed> $security
+ */
+function access_control_only_denies(array $security): bool
+{
+    $patterns = [];
+    foreach (is_array($security['firewalls'] ?? null) ? $security['firewalls'] : [] as $firewall) {
+        if (is_array($firewall) && is_string($firewall['pattern'] ?? null) && ($firewall['security'] ?? true) === true) {
+            $patterns[] = $firewall['pattern'];
+        }
+    }
+    $rules = $security['access_control'] ?? null;
+    if (!is_array($rules) || $rules === [] || !array_is_list($rules)) {
+        return false;
+    }
+
+    return array_all($rules, static fn(mixed $rule): bool => is_array($rule)
+        && array_keys($rule) === ['path', 'roles']
+        && in_array($rule['path'], $patterns, true)
+        && in_array($rule['roles'], ['IS_AUTHENTICATED_FULLY', ['IS_AUTHENTICATED_FULLY']], true));
+}
+
+/**
+ * How many keys anywhere in a parsed file configure access control. Symfony
+ * reads access-control as access_control, and an alias repeats a key.
+ */
+function access_control_keys(mixed $config): int
+{
+    $count = 0;
+    foreach (is_array($config) ? $config : [] as $key => $value) {
+        $count += (int) (str_replace('-', '_', (string) $key) === 'access_control') + access_control_keys($value);
+    }
+
+    return $count;
+}
+
+/**
+ * Files whose access control this inventory cannot account for. A YAML file
+ * passes with no such key, or with exactly one, written once as
+ * access_control directly under the top-level security section (so it holds
+ * in every environment) and passing access_control_only_denies(). PHP and XML
+ * files are not parsed, so any mention fails.
+ *
  * @return list<string>
  */
 function access_control_files(string $directory): array
@@ -272,8 +325,24 @@ function access_control_files(string $directory): array
     $found = [];
     $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
-        if (preg_match('/\.(ya?ml|php|xml)$/', $file->getFilename()) === 1
-            && str_contains((string) file_get_contents($file->getPathname()), 'access_control')) {
+        $text = (string) file_get_contents($file->getPathname());
+        $mentions = preg_match_all('/access[-_]control/', $text);
+        if (preg_match('/\.ya?ml$/', $file->getFilename()) === 1) {
+            // A --routes run has not booted the kernel, so the parser is not loaded yet.
+            require_once dirname(__DIR__, 2) . '/include/vendor/autoload.php';
+            try {
+                $config = Yaml::parse($text);
+            } catch (ParseException) {
+                $found[] = $file->getPathname();
+                continue;
+            }
+            $keys = access_control_keys($config);
+            $security = is_array($config) && is_array($config['security'] ?? null) ? $config['security'] : [];
+            $accepted = $keys === 1 && $mentions === 1 && array_key_exists('access_control', $security) && access_control_only_denies($security);
+            if (($keys > 0 || $mentions > 0) && !$accepted) {
+                $found[] = $file->getPathname();
+            }
+        } elseif ($mentions > 0 && preg_match('/\.(php|xml)$/', $file->getFilename()) === 1) {
             $found[] = $file->getPathname();
         }
     }

@@ -155,6 +155,46 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
         changes = {'config/packages/security.yaml': SECURITY + '    access_control:\n        - { path: ^/, roles: ROLE_USER }\n'}
         self.assertFails(run(changes=changes), 'configures access_control, which this inventory does not credit yet')
 
+    def test_access_control_that_repeats_a_firewall_is_tolerated_without_credit(self):
+        message = 'configures access_control, which this inventory does not credit yet'
+        name = 'config/packages/security.yaml'
+        firewall = 'security:\n    firewalls:\n        api: { pattern: ^/v1, stateless: true }\n'
+        key = '    access_control:\n'
+        deny = '        - { path: ^/v1, roles: IS_AUTHENTICATED_FULLY }\n'
+        bad = '            - { path: ^/v1/open, roles: PUBLIC_ACCESS }\n'
+        self.assertEqual(run(changes={name: firewall + key + deny}).returncode, 0)
+        self.assertEqual(run(changes={name: firewall + key + deny.replace('IS_AUTHENTICATED_FULLY', '[IS_AUTHENTICATED_FULLY]')}).returncode, 0)
+        # The rule credits nothing: an undeclared route still needs its baseline row.
+        routes = dict(ROUTES, api={'path': '/v1/x', 'controller': 'A::x', 'declared': 'none'})
+        self.assertFails(run(routes, changes={name: firewall + key + deny}), 'api (/v1/x, A::x) declares no authorization')
+        rejected = {
+            'another path': firewall + key + '        - { path: ^/v2, roles: IS_AUTHENTICATED_FULLY }\n',
+            'a role': firewall + key + '        - { path: ^/v1, roles: ROLE_USER }\n',
+            'public': firewall + key + '        - { path: ^/v1, roles: PUBLIC_ACCESS }\n',
+            'an extra option': firewall + key + '        - { path: ^/v1, roles: IS_AUTHENTICATED_FULLY, ips: [127.0.0.1] }\n',
+            'two roles': firewall + key + '        - { path: ^/v1, roles: [IS_AUTHENTICATED_FULLY, ROLE_USER] }\n',
+            'a second rule': firewall + key + deny + '        - { path: ^/, roles: ROLE_USER }\n',
+            'no rules': firewall + '    access_control: []\n',
+            'a map of rules': firewall + key + '        first: { path: ^/v1, roles: IS_AUTHENTICATED_FULLY }\n',
+            'a firewall that runs no listeners': firewall.replace('stateless: true', 'security: false') + key + deny,
+            'a path that is not a firewall pattern': 'security:\n    firewalls:\n        api: { host: ^/v1 }\n' + key + deny,
+            'only an environment': 'when@test:\n' + (firewall + key + deny).replace('\n', '\n    ').rstrip(' ').replace('security:', '    security:', 1),
+            'a second key in an environment': firewall + key + deny + 'when@prod:\n    security:\n        access_control:\n' + bad,
+            'a dashed key': firewall + key + deny + 'when@prod:\n    security:\n        access-control:\n' + bad,
+            'an escaped key': firewall + key + deny + 'when@prod:\n    security:\n        "access\\x5fcontrol":\n' + bad,
+            'a dashed key alone': firewall + '    access-control:\n' + deny,
+            'an alias': 'security: &s\n' + (firewall + key + deny).split('\n', 1)[1] + 'when@prod:\n    security: *s\n',
+            'a comment': firewall + key + deny + '# access_control\n',
+            'unparseable': firewall + key + deny + '  - [\n',
+        }
+        for case, text in rejected.items():
+            with self.subTest(case=case):
+                self.assertFails(run(changes={name: text}), message)
+        # Only security.yaml's own top-level section counts, wherever the conforming rule is copied.
+        elsewhere = (firewall + key + deny).replace('security:', 'other:', 1)
+        self.assertFails(run(changes={'config/packages/extra.yaml': elsewhere}), message)
+        self.assertFails(run(changes={'config/packages/extra.php': '<?php // access-control\n'}), message)
+
     def test_missing_or_malformed_inputs_fail(self):
         self.assertFails(run(baseline=None), 'cannot read')
         self.assertFails(run(base_baseline=None), 'at HEAD')
