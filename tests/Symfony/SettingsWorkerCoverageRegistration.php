@@ -30,7 +30,7 @@ final class SettingsWorkerCoverageRegistration
         'tests/Fixtures/settings-worker-native-global.php',
         'tests/Fixtures/browser-realm-denial-global.php', 'tests/Fixtures/browser-realm-denial-session.php',
         'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php',
-        'include/auth.php', 'include/global_settings.php', 'bin/legacy-console-handoff.php', 'lib/auth.php', 'lib/database.php',
+        'include/auth.php', 'include/global_settings.php', 'bin/legacy-console-handoff.php', 'bin/worker-io.php', 'lib/auth.php', 'lib/database.php',
         'lib/functions.php', 'lib/plugins.php', 'lib/mib_cache.php', 'lib/poller.php', 'lib/snmpagent.php', 'lib/html_utility.php', 'include/cacti_version',
         ...self::RUNTIME, ...self::WORKERS,
     ];

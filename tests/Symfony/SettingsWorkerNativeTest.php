@@ -62,7 +62,7 @@ final class SettingsWorkerNativeTest extends TestCase
         foreach (['', '/bin', '/include', '/sessions', '/log', '/plugins', '/plugins/settingsplug'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['legacy-settings.php', 'legacy-console-handoff.php'] as $worker) {
+        foreach (['legacy-settings.php', 'legacy-console-handoff.php', 'worker-io.php'] as $worker) {
             self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
         }
         self::assertTrue(copy($root . '/include/auth.php', $this->directory . '/include/auth.php'));

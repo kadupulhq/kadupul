@@ -34,7 +34,7 @@ final class SettingsWorkerTest extends TestCase
         foreach (['', '/bin', '/include', '/lib', '/sessions'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['bin/legacy-console-handoff.php', 'bin/legacy-settings.php', 'lib/settings_worker.php'] as $file) {
+        foreach (['bin/legacy-console-handoff.php', 'bin/worker-io.php', 'bin/legacy-settings.php', 'lib/settings_worker.php'] as $file) {
             self::assertTrue(copy($this->root . '/' . $file, $this->directory . '/' . $file));
         }
         self::assertTrue(copy($this->root . '/tests/Fixtures/settings-worker-bootstrap.php', $this->directory . '/include/auth.php'));
