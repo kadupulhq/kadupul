@@ -3,15 +3,21 @@
 [![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=kadupulhq_kadupul&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=kadupulhq_kadupul)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/kadupulhq/kadupul/badge)](https://scorecard.dev/viewer/?uri=github.com/kadupulhq/kadupul)
 
-Network monitoring and graphing. Kadupul polls devices over SNMP and scripts,
-stores measurements in RRD files, and renders graphs with RRDtool.
-It is an independent fork of [Cacti](https://github.com/Cacti/cacti), without affiliation or endorsement from that project.
+Kadupul is a personal experiment: it takes [Cacti](https://github.com/Cacti/cacti)
+and replaces its internals with [Symfony](https://symfony.com/) components, one
+subsystem at a time, to see how far that approach can go while trying to keep
+devices, graphs and plugins working.
 
-**Kadupul is in pre-alpha and is not ready for production.** The source is
-available, but there is no supported release and no migration path. See
-[project status](https://kadupulhq.github.io/website/project/status/).
+Most of what Kadupul does comes from Cacti. Polling devices over SNMP and scripts, storing
+measurements in RRD files and rendering graphs with RRDtool all come from Cacti
+and the people who maintain it. Kadupul is not affiliated with or endorsed by
+the Cacti project.
 
-[Documentation](https://kadupulhq.github.io/website/) · [Issue tracker](https://github.com/kadupulhq/kadupul/issues) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
+**This is an experiment, not a product.** There is no release, no support and no
+migration path. If you need network monitoring, use
+[Cacti](https://www.cacti.net/).
+
+[Issue tracker](https://github.com/kadupulhq/kadupul/issues) · [Discussions](https://github.com/kadupulhq/kadupul/discussions)
 
 ## Screenshot
 
@@ -25,11 +31,11 @@ screenshot and do not come from real equipment.
 
 | Branch | PHP | phpseclib | Notes |
 |---|---|---|---|
-| `main` | 8.4 or later | 4.x | Incremental Symfony 7.4 migration |
-| `lts/1.2` | 8.1 or later | 4.x | Tracks the 1.2 series |
+| `main` | 8.4 or later | 4.x | The Symfony 7.4 experiment |
+| `lts/1.2` | 8.1 or later | 4.x | Experiments on the 1.2 code base |
 
-[VERSIONING.md](VERSIONING.md) describes the release and long-term support
-policy. [SECURITY.md](SECURITY.md) lists supported versions.
+[VERSIONING.md](VERSIONING.md) and [SECURITY.md](SECURITY.md) describe how
+versions would be numbered and handled. No version has been released.
 
 ## Running from source
 
@@ -47,9 +53,7 @@ mise exec -- php bin/console about
 ```
 
 Composer generates `include/vendor/`; npm supplies the browser packages.
-Release archives ship those dependencies so a target host needs neither
-Composer nor Node. See
-[migration and installation instructions](docs/symfony-migration.md).
+See the [Symfony migration notes](docs/symfony-migration.md).
 
 ## Running the tests
 
@@ -78,21 +82,13 @@ If item replacement fails, the previous items remain and graph propagation
 stops. Other graph settings saved earlier in the request may remain changed;
 review the reported error before retrying.
 
-## First-release goals
+## What the experiment is testing
 
-These are goals, not completed features.
-
-- Verify device polling, data collection, and graphing with automated tests.
-- Preserve plugin APIs, hooks, templates, and existing RRD data.
-- Improve security boundaries and maintainability.
-- Provide documented installation and reversible migration procedures.
-
-## Documentation
-
-- [Getting started](https://kadupulhq.github.io/website/start/what-kadupul-is/)
-- [Installation](https://kadupulhq.github.io/website/start/install/)
-- [Documentation map](https://kadupulhq.github.io/website/map/)
-- [Compatibility](https://kadupulhq.github.io/website/project/compatibility-with-cacti/)
+- Whether Symfony services can replace Cacti's internals without breaking
+  device polling, data collection or graphing, checked with automated tests.
+- Whether plugin APIs, hooks, templates and existing RRD data survive the
+  change.
+- Whether the result is easier to secure and maintain.
 
 ## The name
 
@@ -107,4 +103,3 @@ Report vulnerabilities through [SECURITY.md](SECURITY.md).
 ## License
 
 [GPL-3.0-or-later](LICENSE). Dependencies retain their own license terms.
-See the [licensing documentation](https://kadupulhq.github.io/website/project/license/).

@@ -39,7 +39,7 @@ final class ConsoleHandoffWorkerTest extends TestCase
         foreach (['', '/bin', '/include', '/sessions'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach ([self::HANDOFF, 'bin/legacy-console-menu.php', 'bin/legacy-console-home.php', 'bin/legacy-permission-denied.php'] as $file) {
+        foreach ([self::HANDOFF, 'bin/worker-io.php', 'bin/legacy-console-menu.php', 'bin/legacy-console-home.php', 'bin/legacy-permission-denied.php'] as $file) {
             self::assertTrue(copy($this->root . '/' . $file, $this->directory . '/' . $file));
         }
         self::assertTrue(copy($this->root . '/tests/Fixtures/console-handoff-bootstrap.php', $this->directory . '/include/auth.php'));
@@ -140,6 +140,26 @@ PHP;
         $session = file_get_contents($this->directory . '/sessions/sess_' . self::SESSION_ID);
         self::assertIsString($session);
         self::assertStringContainsString('sess_user_id|i:7;', $session);
+    }
+
+    public function testOptedInWorkerReportsARealmRevokedAfterBootstrapAsATypedDenial(): void
+    {
+        // include/auth.php admitted the page, but the worker's own realm is no
+        // longer held when the handoff rechecks it for the same session.
+        $script = 'bin/legacy-console-home.php';
+        $source = (string) file_get_contents($this->directory . '/' . $script);
+        $source = str_replace("    'json' => 0,", "    'json' => 0,\n    'realm_denial' => true,", $source, $count);
+        self::assertSame(1, $count);
+        file_put_contents($this->directory . '/' . $script, $source);
+        $command = $this->command();
+        $command['index_path'] = '/kadupul/index.php';
+        unset($command['page_path'], $command['sections']);
+
+        $run = $this->worker($script, $command, realms: []);
+
+        self::assertSame(0, $run['exit'], $run['stderr']);
+        self::assertSame('', $run['stderr']);
+        self::assertSame(['status' => 'ok', 'actor' => 7, 'outcome' => 'denied'], json_decode($run['stdout'], true, 8, JSON_THROW_ON_ERROR));
     }
 
     public static function deniedBindings(): iterable
@@ -498,7 +518,7 @@ PHP;
         $sources = ['composer.lock', 'tests/composer.lock', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php',
             'tests/Fixtures/console-handoff-bootstrap.php', 'tests/Symfony/ConsoleHandoffWorkerTest.php', 'lib/functions.php',
             'src/Platform/Infrastructure/Legacy/BrowserWorkerRealmDenied.php',
-            'src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', $measured];
+            'src/Platform/Infrastructure/Legacy/BrowserWorkerSession.php', 'bin/worker-io.php', $measured];
         $markers = ['console-handoff-worker-terminated'];
         $child = \NativeChildCoverageEvidence::load($reports[0], $this->root, $producer, $scenario, $sources, $markers, [$measured]);
         if (!self::$rejectionsVerified) {

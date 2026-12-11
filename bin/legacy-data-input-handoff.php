@@ -16,6 +16,7 @@ require_once __DIR__ . '/../lib/poller.php';
 require_once __DIR__ . '/../lib/template.php';
 require_once __DIR__ . '/../lib/utility.php';
 require_once __DIR__ . '/../lib/data_input_worker.php';
+require_once __DIR__ . '/worker-io.php';
 $command = [];
 $db = null;
 $status = 'partial';
@@ -66,8 +67,8 @@ try {
         $db->rollBack();
     }
 }
-while (ob_get_level() > 0) {
-    ob_end_clean();
+if (!\Kadupul\LegacyWorker\end_output_buffers(ob_end_clean(...))) {
+    $status = 'partial';
 }
 echo 'KADUPUL_DATA_INPUT_HANDOFF_RESULT=' . json_encode(['actor' => $command['actor'] ?? 0, 'id' => $command['id'] ?? 0, 'nonce' => $command['nonce'] ?? '', 'phase' => 'propagate', 'status' => $status], JSON_THROW_ON_ERROR) . "\n";
 exit($status === 'ok' ? 0 : 1);

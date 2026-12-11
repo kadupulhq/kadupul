@@ -34,6 +34,17 @@ do
 done
 XGETTEXT_BIN=`command -v xgettext`
 
+# xgettext stamps the template with the time of the build and msgmerge copies
+# that stamp into every catalog, so two branches that rebuild the catalogs
+# always conflict on that one header line in all of them. The field is
+# optional and nothing reads it, so the build leaves it out.
+drop_creation_date() {
+	stamp_tmp=`mktemp` || exit 1
+	grep -v '^"POT-Creation-Date: ' "$1" > "$stamp_tmp" || { rm -f "$stamp_tmp"; exit 1; }
+	cat "$stamp_tmp" > "$1" || { rm -f "$stamp_tmp"; exit 1; }
+	rm -f "$stamp_tmp"
+}
+
 # Update main gettext POT file with application strings
 # --add-location=file records "#: file.php" without line numbers, so a change
 # that only moves lines leaves every catalog untouched.
@@ -55,6 +66,8 @@ if [ -f templates/platform/console_home_body.html.twig ]; then
     cp "$CONSOLE_POT_DIR/merged.pot" locales/po/cacti.pot || exit 1
 fi
 
+drop_creation_date locales/po/cacti.pot
+
 # Merge any changes to POT file into language files
 echo "Merging updates to language files..."
 
@@ -70,6 +83,7 @@ for file in locales/po/*.po; do
   ofile="${ofile%.po}"
   echo "Converting $file to LC_MESSAGES/${ofile}.mo"
   msgattrib --no-obsolete --no-wrap --add-location=file "$file" -o "$file"
+  drop_creation_date "$file"
   msgfmt --check-format "$file" -o "locales/LC_MESSAGES/${ofile}.mo"
 done
 

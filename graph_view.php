@@ -977,7 +977,7 @@ function graph_view_list(\Twig\Environment $twig, array $itemRows): void
 			viewGraphs();
 		});
 
-		<?php html_graph_template_multiselect('list');?>
+		<?php html_graph_template_multiselect();?>
 	});
 	</script>
 	<?php

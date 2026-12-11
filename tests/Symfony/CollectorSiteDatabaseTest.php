@@ -79,7 +79,7 @@ final class CollectorSiteDatabaseTest extends TestCase
             }
             self::assertNotFalse(file_put_contents($directory . '/include/config.php', $php));
             self::assertTrue(chmod($directory . '/include/config.php', 0600));
-            foreach (['inventory_sites', 'navigation_links', 'graph_vdefs'] as $route) {
+            foreach (['inventory_sites', 'navigation_links', 'graph_vdefs', 'extensions_plugin_action'] as $route) {
                 $requests = new RequestStack();
                 $request = Request::create('/');
                 $request->attributes->set('_route', $route);

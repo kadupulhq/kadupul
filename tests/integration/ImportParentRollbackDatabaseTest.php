@@ -22,12 +22,22 @@ require_once dirname(__DIR__) . '/Helpers/PhpSource.php';
 
 $root = dirname(__DIR__, 2);
 
+// The package readers delegate to the verifier classes; load only those, so
+// this suite's PHPUnit is not mixed with the application's vendor tree.
+spl_autoload_register(static function (string $class) use ($root): void {
+    $prefix = 'Kadupul\\Platform\\Infrastructure\\Package\\';
+    if (str_starts_with($class, $prefix)) {
+        require $root . '/src/Platform/Infrastructure/Package/' . substr($class, strlen($prefix)) . '.php';
+    }
+});
+
 foreach (array(
     '/lib/import.php' => array(
         'import_xml_data', 'xml_to_data_template', 'xml_to_data_input_method', 'xml_to_data_query', 'xml_detect_ignorable_hash_cache',
         'compare_data', 'resolve_hash_to_id', 'parse_xml_hash', 'check_hash_type', 'check_hash_version',
         'xml_character_decode', 'import_invalid_data_source_item', 'import_validate_data_source_item', 'import_is_base64_encoded', 'import_package', 'import_package_read', 'import_read_package_data',
-        'import_package_get_public_key', 'import_package_get_details', 'is_cacti_public_key', 'xml_to_array',
+        'import_package_get_public_key', 'import_package_get_details', 'is_cacti_public_key', 'import_package_expanded_limit',
+        'import_package_verified', 'import_package_verified_array',
     ),
     '/lib/database.php' => array('db_begin_transaction', 'db_commit_transaction', 'db_rollback_transaction'),
     '/lib/utility.php'  => array('update_replication_crc'),
@@ -452,6 +462,11 @@ function get_public_key_sha256(): string
 }
 
 function get_public_key_sha1(): string
+{
+    return '';
+}
+
+function get_public_key(): string
 {
     return '';
 }

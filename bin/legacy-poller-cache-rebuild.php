@@ -57,6 +57,7 @@ foreach (['utility', 'api_data_source', 'poller'] as $library) {
     require_once $config['base_path'] . '/lib/' . $library . '.php';
 }
 ob_end_clean();
+require_once __DIR__ . '/worker-io.php';
 
 // The last byte the script printed, so the result line can start on a line of its own.
 $kadupul_last = null;
@@ -72,9 +73,11 @@ function kadupul_poller_cache_finish(array $result, int $exit): never
 {
     global $kadupul_last;
 
-    while (ob_get_level() > 0) {
-        ob_end_flush();
-    }
+    // A buffer that cannot be ended keeps its output, and the result line that
+    // follows, until PHP flushes it at exit. The newline decision below cannot
+    // see that output; if the line then fails to start a line, the adapter
+    // finds no result and reports failure.
+    \Kadupul\LegacyWorker\end_output_buffers(ob_end_flush(...));
     $newline = $kadupul_last === null || $kadupul_last === "\n";
     if (!$newline) {
         echo PHP_EOL;

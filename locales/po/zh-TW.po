@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2026-01-16 03:18+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,7 +112,10 @@ msgstr "對齊"
 msgid "All Items"
 msgstr "所有項目"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "任意"
 
@@ -125,24 +127,26 @@ msgstr "關聯圖表"
 msgid "Associate with Aggregate"
 msgstr "關聯至彙總"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "取消"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "清除"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "清除篩選器"
 
@@ -178,11 +182,10 @@ msgstr "單擊“繼續”以取消以下圖表與聚合的關聯。"
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "單擊“繼續”將以下聚合圖放在樹枝下。"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "繼續"
 
@@ -198,22 +201,20 @@ msgstr "轉換為LINE1圖表"
 msgid "Create New Aggregate from Aggregates"
 msgstr "從彙總建立新彙總"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "預設"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "刪除"
 
@@ -237,12 +238,11 @@ msgstr "取消關聯圖表"
 msgid "Disassociate with Aggregate"
 msgstr "解除與彙總的關聯"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "前往"
 
@@ -266,7 +266,9 @@ msgstr "圖表"
 msgid "Hide Item Details"
 msgstr "隱藏項目詳細資訊"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +306,9 @@ msgid "New Aggregate"
 msgstr "新增彙總"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "否"
 
@@ -319,7 +320,12 @@ msgstr "找不到彙總圖表"
 msgid "No Graphs Found"
 msgstr "找不到圖表"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "無"
 
@@ -369,25 +375,27 @@ msgid "Report Name"
 msgstr "報表名稱"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "返回"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "搜尋"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "設定/重新整理篩選器"
 
@@ -404,7 +412,10 @@ msgstr "顯示項目詳細資料"
 msgid "Size"
 msgstr "大小"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "範本"
 
@@ -449,7 +460,10 @@ msgstr "關閉圖表偵錯模式"
 msgid "Turn On Graph Debug Mode"
 msgstr "開啟圖表偵錯模式"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "是"
 
@@ -495,26 +509,17 @@ msgstr "彙總圖表重新產生失敗。範本設定可能已儲存；請在重
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "無法確認彙總範本設定。請在重試前檢閱圖表設定。"
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "單擊“繼續”以刪除以下聚合圖表模板。"
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "可刪除"
 
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "刪除顏色模板"
-
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "圖表範本"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "使用中的圖表"
 
@@ -534,6 +539,10 @@ msgstr "範本標題"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "範本"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -807,165 +816,6 @@ msgstr "使用者設定"
 msgid "Your Private Data has been cleared."
 msgstr "您的私人資料已清除。"
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "新增裝置"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "添加設備"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "透過裝置自動化介面手動新增。"
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "可用性檢查方法"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "按一下「繼續」以刪除下列探索到的裝置。"
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "單擊“繼續”以添加以下發現的設備。"
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "聯絡人"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "刪除裝置"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "刪除設備"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "說明"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "裝置 %s 已新增至 Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "裝置 %s 未新增至 Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "裝置名稱"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "裝置"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "從 Kadupul 自動化數據庫中刪除的設備"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "探索篩選器"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "離線"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "匯出"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "匯出至檔案"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "上次檢查"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "位置"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "不適用"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "網路"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "找不到裝置"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "未偵測到"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "作業系統"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "輪詢器"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "清除"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "清除探索到的裝置"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "將欄位重設為預設值"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP 名稱"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "選取範本"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "狀態"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "上線"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "運行時間"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "有人嘗試在圖表自動化中執行 SQL 注入"
@@ -996,7 +846,11 @@ msgstr "不顯示"
 msgid "Edit Rule Settings"
 msgstr "編輯規則設定"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "已啟用"
 
@@ -1032,83 +886,6 @@ msgstr "找不到規則。"
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "此圖表規則表單已過期。請重新開啟規則並使用其目前的表單。"
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d 分鐘"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d 分鐘"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d 秒"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "每日"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "停用"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "已停用"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "啟用"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "閒置"
-
-#: tree.php
-msgid "Manual"
-msgstr "手動"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "每月"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "網路"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "永不"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "重新整理"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "執行中"
-
-#: pollers.php
-msgid "Threads"
-msgstr "執行緒數"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "每週"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1163,6 +940,10 @@ msgstr "樹狀目錄建立準則"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "樹狀目錄規則選取 [編輯：%s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "透過裝置自動化介面手動新增。"
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1305,62 +1086,6 @@ msgstr "使用此顏色的圖表數量。"
 #: color.php
 msgid "Unnamed Color"
 msgstr "未命名的顏色"
-
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "啟用中"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "全部"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "資料來源"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "資料來源"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "存在"
-
-#: utilities.php
-msgid "Failed"
-msgstr "失敗"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "不適用"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "找不到"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "已通過"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "設定檔"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "使用者"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "值"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "警告"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "可寫入"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1517,232 +1242,17 @@ msgstr "白名單驗證失敗。請執行 CLI 指令碼 input_whitelist.php 進�
 msgid "White List Verification Succeeded."
 msgstr "白名單驗證成功。"
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "動作"
-
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "新增"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "新增資料來源名稱建議名稱"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "新增圖表標題建議名稱"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "關聯的資料範本"
-
-#: data_queries.php host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "關聯的圖表範本"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "關聯的圖表/資料範本 [編輯：%s]"
+msgid "%d Minutes"
+msgstr "%d 分鐘"
 
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "關聯的圖表/資料範本 [新增]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "在找到 XML 檔案前，此關聯為唯讀"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "單擊“繼續”以刪除以下數據查詢。"
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "按一下「繼續」以刪除下列資料查詢圖表關聯。"
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "點擊「繼續」以複製以下資料查詢。"
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "找不到 XML 檔案。"
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "資料輸入方法"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "資料查詢"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "資料查詢 [編輯：%s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "使用中的資料查詢無法刪除。「使用中」的定義為正被圖表或圖表範本引用。"
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "資料查詢名稱"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "資料範本 - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "刪除關聯的圖表"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "刪除數據查詢"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "複製"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "複製資料查詢"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "編輯資料查詢設定"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "方程式"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "欄位名稱"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "圖表名稱：%s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "圖表範本名稱"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "若此圖表範本需要左側的資料範本資料來源，請選取正確的 XML 輸出欄，然後在此勾選或切換以啟用對應。"
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "已對應至圖表的圖表範本為唯讀"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "對應 ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "下移"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "上移"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "名稱"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "名稱格式："
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "找不到資料查詢"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "未定義圖表範本。"
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "找不到建議值"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "順序"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "移除資料查詢圖表範本"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "成功找到 XML 檔案"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "建議值"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "建議值 - 資料來源"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "建議值 - 圖表"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "使用中的範本"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "用於為與此資料查詢關聯的資料來源收集資料的資料輸入方法。"
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "您嘗試編輯的資料查詢 ID [%s] 不存在。請執行 repair_database.php CLI 指令碼以解決此資料庫問題。"
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "此圖表範本的內部 ID。執行自動化或偵錯時很有用。"
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "此資料查詢的名稱。"
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "使用此資料查詢的圖表範本數量。"
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "使用此資料查詢的圖表數量。"
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "此資料查詢表單已過期。請重新開啟資料查詢並使用其目前的表單。"
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML 路徑"
+msgid "%d Seconds"
+msgstr "%d 秒"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -1757,9 +1267,19 @@ msgstr "(來自裝置：%s)"
 msgid "1 Minute"
 msgstr "1 分鐘"
 
+#: data_sources.php data_templates.php
+msgid "Active"
+msgstr "啟用中"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "彙總"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
+msgid "All"
+msgstr "全部"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1811,6 +1331,12 @@ msgstr "自訂資料 [資料輸入：%s]"
 msgid "Damaged Data Source Name"
 msgstr "已損壞的資料來源名稱"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "資料來源"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "資料來源偵錯"
@@ -1831,6 +1357,11 @@ msgstr "資料來源項目欄位"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "資料來源名稱"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "資料來源"
 
 #: data_sources.php
 #, php-format
@@ -1875,6 +1406,11 @@ msgstr[0] "刪除引用此數據源的所有<strong>圖形</strong> 。"
 msgid "Device"
 msgstr "裝置"
 
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "停用"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1883,6 +1419,13 @@ msgstr[0] "禁用數據源"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "停用資料來源。"
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "已停用"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1896,6 +1439,12 @@ msgstr "編輯裝置。"
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "編輯圖表：'%s'。"
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "啟用"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1919,7 +1468,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "保持<strong>圖形</strong>不變。"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "新增"
 
@@ -1959,6 +1508,10 @@ msgstr "孤立"
 msgid "Poller Interval"
 msgstr "輪詢器間隔"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "設定檔"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "RRDtool 微調資訊"
@@ -1976,12 +1529,17 @@ msgstr[0] "重新應用建議的數據源命名"
 msgid "Selected Data Template"
 msgstr "已選取的資料範本"
 
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Status"
+msgstr "狀態"
+
 #: data_sources.php
 msgid "Supplemental Data Template Data"
 msgstr "補充資料範本資料"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "範本名稱"
 
@@ -2108,6 +1666,10 @@ msgstr "使用中的資料範本無法刪除。「使用中」的定義為正被
 msgid "Delete Data Template(s)"
 msgstr "刪除數據模板"
 
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "複製"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "重複的數據模板"
@@ -2177,7 +1739,7 @@ msgstr "此值被禁用，因為它是從設備派生的並且是只讀的。"
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "此值被禁用，因為它的值是從設備或特殊數據查詢對象派生的，該對象跟踪關鍵數據數據查詢關聯。"
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "標題格式:"
 
@@ -2245,39 +1807,39 @@ msgstr "公用程式檢視"
 msgid "Viewing Graph"
 msgstr "查看圖表"
 
-#: graph_realtime.php lib/graph_media.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul 輪詢器尚未執行。"
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " 秒剩餘。"
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "剩餘 %d 秒。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Kadupul 即時繪圖"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "權限遭拒"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "您的管理員已停用即時模式。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "圖片快取目錄不存在。請先建立該目錄並設定權限，然後再嘗試開啟另一個即時圖表。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "圖片快取目錄無法寫入。請設定權限後再嘗試開啟另一個即時圖表。"
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul 輪詢器尚未執行。"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -2336,6 +1898,10 @@ msgstr "圖表項目輸入"
 msgid "Graph Template Items [edit: %s]"
 msgstr "圖表範本項目 [編輯：%s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "圖表範本名稱"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "圖表範本選項"
@@ -2369,6 +1935,11 @@ msgstr "圖表寬度"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "影像格式"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "名稱"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2407,6 +1978,10 @@ msgstr "所產生圖表的預設圖片格式。"
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "所產生圖表的預設大小。"
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "此圖表範本的內部 ID。執行自動化或偵錯時很有用。"
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2561,11 +2136,11 @@ msgstr "日期"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "下載"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "結束日期"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -2573,15 +2148,15 @@ msgstr "圖表 ID"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "主機 ID"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "第 N 百分位數"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "開始日期"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -2589,11 +2164,11 @@ msgstr "步階"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "摘要詳細資料"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "總和"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -2601,7 +2176,7 @@ msgstr "標題"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "總列數"
+msgstr ""
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2769,7 +2344,7 @@ msgstr "圖表 [編輯：%s]"
 msgid "Graph [new]"
 msgstr "圖表 [新增]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "圖表存取遭拒"
 
@@ -3011,153 +2586,6 @@ msgstr "在本機無法連繫文件頁面「%s」。"
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "警告：Kadupul 頁面：%s（使用者：%s）產生了嚴重錯誤 %d！"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "新增資料查詢"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "新增資料查詢至裝置範本"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "新增圖表範本"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "新增圖表範本至裝置範本"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "關聯的資料查詢"
-
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "類別"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "按一下「繼續」以將下列資料查詢從裝置範本解除關聯。"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "按一下「繼續」以將下列圖表範本從裝置範本解除關聯。"
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "單擊“繼續”以同步與所選設備模板關聯的設備。請注意，此操作可能需要一些時間，具體取決於映射到設備模板的設備數量。"
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "單擊“繼續”以刪除以下設備模板。"
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "單擊“繼續”以復制以下設備模板。 （可選）更改新設備模板的標題。"
-
-#: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "資料查詢名稱：%s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "預設送出按鈕"
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "刪除設備模板"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "從裝置範本刪除項目"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "設備規則"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "裝置範本名稱"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "裝置範本"
-
-#: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "裝置範本 [編輯：%s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "裝置範本 [新增]"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "使用中的裝置範本無法刪除。「使用中」的定義為正被裝置引用。"
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "使用中的裝置"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "重複的設備模板"
-
-#: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "圖表範本名稱：%s"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "擁有裝置"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "找不到裝置範本"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "無關聯的資料查詢。"
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "無關聯的圖表範本。"
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "移除資料輸入欄位"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "同步裝置"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "將設備同步到設備模板"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "此裝置範本的類別。類別名稱應能代表其功能。"
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "此裝置範本的內部資料庫 ID。執行自動化或偵錯時很有用。"
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "此裝置範本的名稱。"
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "使用此裝置範本的裝置數量。"
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "未指派"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "嚴重錯誤：您必須登入才能存取 Kadupul 的此區域。"
@@ -3187,7 +2615,7 @@ msgstr "目前僅具有安裝/升級權限的 Kadupul 管理員可以登入"
 msgid "There is an Installation or Upgrade in progress."
 msgstr "正在進行安裝或升級。"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "版本"
@@ -3264,12 +2692,12 @@ msgstr "%d Megabytes"
 msgid "%d Min"
 msgstr "%d 分"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d 個月"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d 個月"
@@ -3279,17 +2707,17 @@ msgstr "%d 個月"
 msgid "%d Threads"
 msgstr "%d 個執行緒"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d 週"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d 週"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d 年"
@@ -3428,7 +2856,6 @@ msgid "Access Points, Controllers"
 msgstr "無線基地台、控制器"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "動作"
 
@@ -3520,6 +2947,10 @@ msgstr "四月"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "阿拉伯文"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "關聯的圖表範本"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3731,6 +3162,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - 開發人員偵錯層級"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "每日"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "深色"
@@ -3771,6 +3206,10 @@ msgstr "數據輸入字段已保存。在數據收集器開始使用任何新的
 msgid "Data Input Fields"
 msgstr "資料輸入欄位"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "資料輸入方法"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "資料輸入方法"
@@ -3791,6 +3230,10 @@ msgstr "此方式的資料輸入似乎不在白名單中。"
 msgid "Data Profiles"
 msgstr "資料設定檔"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "資料查詢"
+
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
 msgstr "資料查詢索引"
@@ -3803,7 +3246,7 @@ msgstr "匯出期間找不到資料查詢。請執行資料庫修復指令碼以
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "資料來源項目欄位包含資料來源表單將會拒絕的值。"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "資料來源設定檔"
 
@@ -3879,6 +3322,15 @@ msgstr "匯出期間找不到裝置範本。請執行資料庫修復指令碼以
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "裝置範本已更新。請記得執行「同步裝置」，將所有變更推送至使用此裝置範本的裝置。"
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "裝置範本"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "裝置"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3965,7 +3417,7 @@ msgstr "每個輪詢週期都會執行重新建立索引。非常耗費資源。
 msgid "Export Results"
 msgstr "匯出結果"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "匯出範本"
 
@@ -4475,6 +3927,10 @@ msgid "Month(s), Day of Week"
 msgstr "月、星期幾"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "每月"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "多個LDAP / AD域"
 
@@ -4501,6 +3957,15 @@ msgstr "網路路由器"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "網路交換器"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "網路"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "永不"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -4665,7 +4130,7 @@ msgstr "印表機相關"
 msgid "RRD Check"
 msgstr "運行檢查"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD 清理工具"
 
@@ -4748,6 +4213,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5049,7 +4518,7 @@ msgstr "樹狀目錄規則項目"
 msgid "Tree Rules"
 msgstr "樹狀目錄規則"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "樹狀目錄"
 
@@ -5119,6 +4588,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "無法增加密碼欄位大小，請檢查資料庫使用者的權限"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "未指派"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "發生未預期的錯誤"
 
@@ -5129,6 +4602,10 @@ msgstr "無限制"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "更新設定檔"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "運行時間"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5267,6 +4744,10 @@ msgstr "星期三"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "週"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "每週"
 
 #: include/global_arrays.php
 msgid "West"
@@ -5779,6 +5260,10 @@ msgid "Choose the method you wish to use to collect data for this Data Input met
 msgstr "選擇您希望用於此資料輸入方式收集資料的方法。"
 
 #: include/global_form.php
+msgid "Class"
+msgstr "類別"
+
+#: include/global_form.php
 msgid "Common Options"
 msgstr "常用選項"
 
@@ -5790,7 +5275,7 @@ msgstr "彙整函式"
 msgid "Consolidation Functions"
 msgstr "彙總函式"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "從範本建立新項目"
 
@@ -5810,7 +5295,7 @@ msgstr "資料保留"
 msgid "Data Source Active"
 msgstr "資料來源作用中"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "數據源配置文件"
 
@@ -5825,6 +5310,11 @@ msgstr "資料來源類型"
 #: include/global_form.php include/global_settings.php
 msgid "Default Timespan"
 msgstr "預設時間跨度"
+
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "說明"
 
 #: include/global_form.php
 msgid "Determines if the user account is locked."
@@ -5915,6 +5405,10 @@ msgstr "外部 ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "用於將 Kadupul 資料連結至外部監控系統的外部 ID。"
 
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "欄位名稱"
+
 #: include/global_form.php
 msgid "Field Type"
 msgstr "欄位類型"
@@ -5980,19 +5474,19 @@ msgstr "圖表項目類型"
 msgid "Graph Options"
 msgstr "圖表選項"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "圖表範本高度"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "圖表範本影像格式"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "圖表範本寬度"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "圖表/資料範本覆寫"
 
@@ -6053,7 +5547,7 @@ msgstr "RRDtool 應假設 Y 軸標籤有多少位數？一旦開始調整 Y 軸�
 msgid "How many generations data is kept in the RRA."
 msgstr "在 RRA 中保留多少世代的資料。"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "若勾選，Kadupul 將從圖表範本與關聯圖表中刪除所有未包含在匯入圖表範本中的圖表項目。"
 
@@ -6142,7 +5636,11 @@ msgstr "圖例位置 (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "線寬（十進位）"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "位置"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "已鎖定"
 
@@ -6326,7 +5824,7 @@ msgstr "唯讀"
 msgid "Regular Expression Match"
 msgstr "正規表示式比對"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "移除孤立的圖表項目"
 
@@ -6338,7 +5836,7 @@ msgstr "重新排序類型"
 msgid "Reordering of Graphs."
 msgstr "重新排序圖表。"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "取代資料查詢建議值模式"
 
@@ -6446,7 +5944,7 @@ msgstr "此裝置的 SNMP v3 使用者名稱。"
 msgid "Scaling Options"
 msgstr "縮放選項"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "選取資料來源設定檔。資料來源設定檔會控制所產生資料來源的輪詢間隔、資料彙總與保留原則。"
 
@@ -6542,11 +6040,11 @@ msgstr "此規則項目要使用的欄位名稱。"
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "此彙總範本所依據的圖表範本。"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "匯入或更新圖表範本時要使用的高度。"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "用於所有新圖表模板的默認圖像格式。"
 
@@ -6566,7 +6064,7 @@ msgstr "用作樹狀目錄標頭的取代字串模式。<br>例如使用 <strong
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "要比對的字串模式 (正規表示式)。<br>請<strong>勿</strong>加上前後的「/」！"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "匯入或更新圖表範本時要使用的寬度。"
 
@@ -6814,6 +6312,10 @@ msgstr "使用斜率模式可讓圖表曲線更平滑，但會稍微犧牲螢幕
 msgid "VDEF Function"
 msgstr "VDEF 函式"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "值"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "垂直標籤 (--vertical-label)"
@@ -6875,6 +6377,10 @@ msgid "X-Files Factor"
 msgstr "X-Files 係數"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "XML 路徑"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]：圖表項目的值。<br/> [TICK]：刻度線的比例。<br/> [SHIFT]：時間位移（秒）。"
 
@@ -6913,6 +6419,11 @@ msgstr "%d 欄"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d 個高/低樣本"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d 分鐘"
 
 #: include/global_settings.php
 #, php-format
@@ -7586,7 +7097,7 @@ msgstr "使用者必須屬於此群組的辨別名稱。"
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "您是否希望定期移除圖表中的尖峰？若是，請在下方選取頻率。"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "電子郵件"
 
@@ -9801,6 +9312,14 @@ msgid "Device Status"
 msgstr "裝置狀態"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "裝置範本名稱"
+
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "離線"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "錯誤：不再支持採用 range1-range2 形式的 IP 範圍。"
 
@@ -9842,6 +9361,14 @@ msgstr "符合的物件"
 msgid "Matching Objects [ %s ]"
 msgstr "符合的物件 [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "下移"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "上移"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "無裝置選取準則"
@@ -9861,6 +9388,10 @@ msgstr "沒有符合的裝置"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "無樹狀目錄建立準則"
+
+#: lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "找不到"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9914,10 +9445,13 @@ msgid "Type"
 msgstr "類型"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "未知"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "上線"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10211,6 +9745,10 @@ msgstr "非統計資料"
 msgid "Oldest First"
 msgstr "最舊優先"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "清除"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "清除日誌"
@@ -10218,6 +9756,11 @@ msgstr "清除日誌"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "重新快取"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "重新整理"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10822,6 +10365,11 @@ msgstr "方法"
 msgid "Method: SMTP"
 msgstr "方法：SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "不適用"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "非查詢式"
@@ -10929,6 +10477,10 @@ msgstr "已彙總裝置"
 msgid "Damaged Graph"
 msgstr "已損壞的圖表"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "不適用"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -10965,6 +10517,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "動作失敗"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "新增"
 
 #: lib/html.php
 #, php-format
@@ -11361,6 +10917,10 @@ msgstr "時間戳記"
 msgid "Use System Color"
 msgstr "使用系統色彩"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "使用者"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "放大"
@@ -11404,6 +10964,10 @@ msgstr "輸入有效的目錄路徑"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "輸入有效的檔案路徑"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "匯出"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11807,6 +11371,10 @@ msgid "Multiple"
 msgstr "多個"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "名稱格式："
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "新增報表"
 
@@ -11830,7 +11398,7 @@ msgstr "找不到報表"
 msgid "Output Formatting"
 msgstr "輸出格式化"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "擁有者"
 
@@ -12177,7 +11745,7 @@ msgstr "新增圖表範本：%s"
 msgid "Package Files"
 msgstr "套件檔案"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[不變]"
 
@@ -12314,7 +11882,7 @@ msgstr "此處顯示設定資料夾權限的範例，但您可能需要依據作
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "若定序不符，外掛程式建立的資料表在與 Kadupul 核心資料表關聯時可能會發生問題。請執行下列命令，確保您的資料庫已變更為 'utf8mb4_unicode_ci'： "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "作者"
 
@@ -12597,7 +12165,7 @@ msgstr "取得說明"
 msgid "Get Started"
 msgstr "開始使用"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "首頁"
 
@@ -12639,7 +12207,7 @@ msgstr "若發生問題，強烈建議您先清除瀏覽器快取，關閉並重
 msgid "Input Validation Whitelist Protection"
 msgstr "輸入驗證白名單保護"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "安裝"
 
@@ -12660,7 +12228,7 @@ msgstr "安裝選項："
 msgid "Installation was started at %s, completed at %s"
 msgstr "安裝已於 %s 開始，於 %s 完成"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "已安裝"
 
@@ -12793,7 +12361,7 @@ msgstr "找不到預設裝置的範本化圖表"
 msgid "No templates were selected for import"
 msgstr "未選取要匯入的範本"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "無法寫入"
 
@@ -12861,6 +12429,10 @@ msgstr "PHP建議"
 #: lib/installer.php
 msgid "PHP is not in the server-configured installer allowlist or did not return the expected result"
 msgstr "PHP 不在伺服器組態的安裝程式允許清單中，或未傳回預期結果"
+
+#: lib/installer.php
+msgid "Passed"
+msgstr "已通過"
 
 #: lib/installer.php
 msgid "Path is not writable"
@@ -13275,8 +12847,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "警告：找不到您作業系統的裝置範本。您需要匯入裝置範本或 Kadupul 套件以監控您的 Kadupul 伺服器。"
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "警告"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "網頁"
+
+#: lib/installer.php
+msgid "Writable"
+msgstr "可寫入"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -13551,7 +13131,7 @@ msgstr "外掛程式 INFO 必須宣告有效的相容版本 (compat version)"
 msgid "Plugin cannot be installed."
 msgstr "無法安裝外掛程式。"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "外掛程式"
 
@@ -14668,330 +14248,10 @@ msgstr "變數繫結（Varbinds）"
 msgid "You must select at least one notification object."
 msgstr "您必須至少選擇一個通知對象。"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "自動信任簽署者"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "變更/差異"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "檢查套件儲存庫檔案中應存在的檔案，並找出遺失的項目"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "著作權"
-
-#: package_import.php
-msgid "Device class"
-msgstr "設備規則"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "差異"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "套件發生錯誤"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "錯誤：無效的檔案路徑。"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "檔案差異： "
-
-#: package_import.php
-msgid "Filename"
-msgstr "檔案名稱"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "若勾選，Kadupul 將自動信任此套件及該作者未來任何套件的簽署者。"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "匯入套件檔案名稱 [ 未選取即全部匯入，勾選以選擇性匯入 ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "匯入套件範本 [ 未選取即全部匯入，勾選以選擇性匯入 ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "若要使用此外掛程式，您必須先在外掛程式目錄中執行 <b><i class=\"deviceUp\">genkey.php</i></b> 指令碼。完成後，您將擁有用於簽署套件的公開金鑰與私密金鑰。"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "必須產生金鑰才能使用外掛程式"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "包文件"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "孤"
-
-#: package_import.php
-msgid "Package"
-msgstr "包文件"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "套件詳細資訊"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "匯入"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "找不到套件金鑰資訊"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "套件 XML 檔案已損毀。"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "取代資料來源與圖表範本建議值記錄。圖表與資料來源將在資料查詢重新建立索引後，或透過強制「取代建議值」程序後套用新名稱。"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "請參閱 cacti.log 以取得更多資訊。可能是您的 API 金鑰錯誤、套件遭到竄改，或該位置無法使用"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "請參閱 cacti.log 以取得更多資訊。可能是您的 API 金鑰錯誤、套件遭到竄改，或該位置無法使用。"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "模版標題"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "位於您本機電腦上要上傳並匯入的 *.xml.gz 檔案。"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "套件 %s 匯入失敗"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "套件 %s 匯入成功"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML 檔案似乎無效。請聯絡套件作者"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "套件的 XML 檔案不存在"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "套件 \"%s\" 下載或驗證失敗"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "套件下載或驗證失敗"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "無法建立暫存套件檔案。"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "您尚未信任此套件作者。若您希望匯入，請勾選「自動信任作者」核取方塊"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "外掛程式作者為此外掛程式提供的說明。"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "可用動作包括 'Install'、'Activate'、'Disable'、'Enable'、'Uninstall'。"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "主動/安裝"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "確定要解除安裝嗎？"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "等待配置"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "等待升級中"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "組態問題"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "停用外掛程式"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "啟用外掛程式"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "啟用外掛程式"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "安裝外掛程式"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "載入順序"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "主伺服器 / 遠端狀態"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "找不到外掛程式"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "不相容"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "不相容，%s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "未安裝"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "排在下一個外掛程式之後"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "排在上一個外掛程式之前"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "外掛程式說明"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "外掛程式錯誤"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "外掛程式管理"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "外掛程式名稱"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "外掛程式目錄名稱不可包含空格"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "外掛程式目錄 '%s' 缺少 setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "找不到外掛程式目錄！"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "外掛程式目錄不正確。應為 '%s'，但目前為 '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "外掛程式已整合至 Kadupul 核心"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "外掛程式缺少 INFO 檔案"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "外掛程式不相容"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "外掛程式不相容 (1.x 以前版本)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "需要"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "此外掛程式的作者。"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "外掛程式的載入順序。您可以先依此欄排序，然後上下移動外掛程式來變更載入順序。"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "此外掛程式的名稱。名稱由其所在的目錄決定。"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "此外掛程式的狀態。"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "此外掛程式的版本。"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "此外掛程式需要先安裝下列外掛程式。"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "無法安裝外掛程式。必須先安裝下列外掛程式：%s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "無法安裝外掛程式：%s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "無法解除安裝。此外掛程式為下列項目所需：%s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "解除安裝"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "解除安裝外掛程式"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "卸載此插件將刪除所有插件數據和設置。如果您確實要卸載插件，請單擊下面的“卸載”。否則點擊“取消”"
 
 #: poller.php
 #, php-format
@@ -15142,6 +14402,10 @@ msgstr[0] "啟用資料收集器"
 msgid "Full Sync"
 msgstr "完整同步"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "閒置"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "如果遠程數據庫使用SSL進行連接，請選中下面的複選框。"
@@ -15173,6 +14437,10 @@ msgstr "找不到資料收集器"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "此資料收集器資料庫的備註。"
+
+#: pollers.php
+msgid "Pollers"
+msgstr "輪詢器"
 
 #: pollers.php
 msgid "Polling Time"
@@ -15229,6 +14497,10 @@ msgstr "遠端資料庫 SSL 金鑰"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "遠端資料庫使用者"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "執行中"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15376,6 +14648,10 @@ msgid "The user password to use to connect to the remote database."
 msgstr "用於連線至遠端資料庫的使用者密碼。"
 
 #: pollers.php
+msgid "Threads"
+msgstr "執行緒數"
+
+#: pollers.php
 msgid "TimeZone"
 msgstr "時區"
 
@@ -15393,102 +14669,6 @@ msgstr "您已經使用過此資料庫主機名稱「%s」。請輸入不重複�
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "您已經使用過此主機名稱「%s」。請輸入不重複的主機名稱。"
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "封存"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "全部封存"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "封存所有未知的 RRDfile"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows 上無法使用自動本機 RRD 清理。請先停止所有 RRD 寫入程式，再進行手動清理。"
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "清除"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS 名稱"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "刪除"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "全部刪除"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "刪除所有未知的 RRDfile"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "已刪除"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "前往"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "上次修改"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "上次掃描："
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "無未使用的 RRD 檔案"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD 檔案名稱"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD 檔案"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "重新掃描"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "大小 [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "範本 ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "距離上次更新時間"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "總大小 [MB]："
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15763,15 +14943,6 @@ msgstr "例如 -77.0374678"
 msgid "example 38.889488"
 msgstr "例如 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "嚴重錯誤：不允許尖峰消除"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "嚴重錯誤：尖峰消除方法 '%s' 無效"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "您的 Kadupul 管理員已強制要求登入使用複雜密碼，而您目前的 Kadupul 密碼不符合新要求。因此，您現在必須變更密碼。"
@@ -15842,134 +15013,9 @@ msgstr "遠端資料收集器狀態："
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "您現在已登入 <a href=\"%s\"><b>Kadupul</b></a>。您可以依照下列基本步驟開始使用。"
 
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "可用範本 [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "選擇要匯出至 XML 的範本。"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "選擇輸出結果 XML 檔案的格式。"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "要匯出的裝置範本"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "包含相依項目"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "輸出格式"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "輸出至瀏覽器（原始 XML）"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "輸出至瀏覽器（於 Kadupul 內）"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "本機儲存檔案"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "選取要從 Kadupul 匯出的範本類型。"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "部分範本仰賴 Kadupul 中的其他項目才能正常運作。強烈建議您勾選此核取方塊，否則匯入可能會失敗。"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "警告：匯出時發生錯誤。請重新整理瀏覽器視窗以檢視詳細資料！"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "您想要匯出什麼？"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "包括依賴項"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "錯誤"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "範本發生錯誤"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "無法存取暫存資料夾，匯入功能已停用"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "字段名稱"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "匯入檔案 [ 若有檔案遺失，請先定位並安裝後再使用 ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "匯入範本"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "匯入範本 [ 未選取即全部匯入，勾選以選擇性匯入 ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "符合：%d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "無法讀取"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "請參閱 cacti.log 以取得更多資訊，並檢查 XML 檔案的語法是否正確。錯誤詳細資訊如下所示。<br><br><b>錯誤：</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "由於匯出錯誤，部分 CDEF 項目將無法匯入！請聯絡範本提供者以取得更新的匯出檔。"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "範本匯入成功。"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "範本 XML 檔案 \"%s\" 驗證失敗"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "未滿足：%d"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "樹狀目錄必須先鎖定才能進行編輯。"
-
 #: tree.php
 msgid "Add Root Branch"
 msgstr "新增根分支"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "新增樹狀目錄"
 
 #: tree.php
 msgid "Alphabetic"
@@ -15992,37 +15038,8 @@ msgid "Branch Sorting"
 msgstr "分支排序"
 
 #: tree.php
-msgid "Branches"
-msgstr "分支"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "單擊“繼續”以刪除以下樹。"
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "單擊“繼續”以發布以下樹。"
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "點擊「繼續」以解除鎖定以下樹狀目錄。"
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "單擊“繼續”以取消發布以下樹。"
-
-#: tree.php
 msgid "Cut"
 msgstr "剪下"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "刪除樹"
 
 #: tree.php
 msgid "Edit"
@@ -16033,20 +15050,12 @@ msgid "Edit Tree"
 msgstr "編輯樹狀目錄"
 
 #: tree.php
-msgid "Edited By"
-msgstr "編輯者"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "完成編輯樹狀目錄"
-
-#: tree.php
 msgid "Inherit"
 msgstr "繼承"
 
 #: tree.php
-msgid "Last Edited"
-msgstr "上次編輯"
+msgid "Manual"
+msgstr "手動"
 
 #: tree.php
 msgid "Natural"
@@ -16057,26 +15066,8 @@ msgid "New Node"
 msgstr "新增節點"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "找不到樹狀目錄"
-
-#: tree.php
 msgid "Paste"
 msgstr "貼上"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "發佈"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "發布樹"
-
-#: tree.php
-msgid "Published"
-msgstr "已發布"
 
 #: tree.php
 msgid "Rename"
@@ -16087,48 +15078,8 @@ msgid "Site Name"
 msgstr "站台名稱"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "遞增排序樹狀目錄"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "遞減排序樹狀目錄"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "上次編輯此樹狀目錄的日期。"
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "此樹狀目錄的內部資料庫 ID。執行自動化或偵錯時很有用。"
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "最後修改此樹狀目錄的使用者。"
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "用來參照此樹狀目錄的名稱。"
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "此樹狀目錄的原始建立者。"
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "此樹狀目錄中的分支總數。"
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "此樹狀目錄中的站台分支總數。"
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "此樹狀目錄中的個別裝置總數。"
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "此樹狀目錄中的個別圖表總數。"
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16140,10 +15091,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "若要編輯此樹狀目錄，您必須先按下「編輯樹狀目錄」按鈕將其鎖定。"
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "若要變更樹狀目錄的順序，請先依此欄排序，待上下箭頭出現後點擊它們。"
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "若要編輯樹狀目錄，您必須先將其解除鎖定，然後以您的身分重新鎖定"
 
@@ -16151,46 +15098,10 @@ msgstr "若要編輯樹狀目錄，您必須先將其解除鎖定，然後以您
 msgid "Tree Items"
 msgstr "樹狀目錄項目"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "樹狀目錄名稱"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "樹狀目錄 [編輯：%s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "樹狀目錄 [新增]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "解除鎖定"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "取消發佈"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "解除鎖定樹狀目錄"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "取消發布樹"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "無法從「圖表」索引標籤檢視未發佈的樹狀目錄"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "您沒有權限修改此樹狀目錄。"
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16534,6 +15445,10 @@ msgid "Total Graphs"
 msgstr "圖表總數"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "樹狀目錄名稱"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "樹狀目錄權限 %s"
@@ -16681,6 +15596,11 @@ msgstr "為此網域輸入有意義的名稱。這將是在登入期間「登入
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "將取代取自 LDAP 的電子郵件欄位。（在 Windows 上為：mail） "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "前往"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "若勾選此核取方塊，使用者將可使用此網域登入。"
@@ -16748,6 +15668,11 @@ msgstr "允許此群組的使用者保留自訂使用者設定"
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "清除"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "清除"
 
@@ -16962,6 +15887,10 @@ msgid "(User Removed)"
 msgstr "（使用者已移除）"
 
 #: utilities.php
+msgid "Action"
+msgstr "動作"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "動作[%s]"
@@ -17088,6 +16017,10 @@ msgid "Data Query Cache Items"
 msgstr "資料查詢快取項目"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "資料查詢名稱"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "已清除資料來源統計資料。"
 
@@ -17156,6 +16089,10 @@ msgstr "錯誤：無法清除日誌，沒有寫入權限。"
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "估計最大筆數："
+
+#: utilities.php
+msgid "Failed"
+msgstr "失敗"
 
 #: utilities.php
 msgid "Field Value"
@@ -17342,6 +16279,10 @@ msgstr "下次開始時間："
 #: utilities.php
 msgid "No items to poll"
 msgstr "無項目可輪詢"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "未安裝"
 
 #: utilities.php
 msgid "OID:"

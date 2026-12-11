@@ -8,7 +8,7 @@ require_once dirname(__DIR__, 3) . '/Helpers/NativeChildCoverageEvidence.php';
 /** @return list<string> */
 function admin_mutation_coverage_sources(): array
 {
-    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
+    return array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php');
 }
 
 function admin_mutation_coverage_program(): string
@@ -20,7 +20,7 @@ $GLOBALS['nativeChildCoverageSnapshot'] = NativeChildCoverageEvidence::snapshot(
     $root,
     'tests/Unit/Security/Auth/AdminMutationCsrfTest.php',
     json_encode(array($adminCsrfScenario, hash_file('sha256', __FILE__)), JSON_THROW_ON_ERROR),
-    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'plugins.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
+    array('composer.lock', 'tests/composer.lock', 'tests/Helpers/PhpSource.php', 'lib/functions.php', 'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php', 'tests/Unit/Security/Auth/AdminMutationCsrfTest.php', 'include/global_constants.php', 'include/vendor/csrf/csrf-magic.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionMutation.php', 'src/IdentityAccess/Infrastructure/Legacy/PermissionAssociations.php', 'user_admin.php', 'user_group_admin.php', 'lib/html_utility.php', 'lib/auth.php', 'lib/rrd.php', 'src/Graphing/Infrastructure/Rrd/ProxyCipher.php', 'lib/dsdebug.php', 'lib/rrd_maintenance.php', 'lib/poller.php', 'lib/boost.php', 'lib/api_data_source.php', 'lib/rrdcheck.php', 'lib/dsstats.php')
 );
 $GLOBALS['nativeChildCoverageMarkers'] = array();
 define('ADMIN_MUTATION_TEST_COVERAGE', true);
@@ -55,135 +55,7 @@ function admin_mutation_import_coverage(\PHPUnit\Framework\TestCase $test, \Seba
     unlink($reports[0] . '.json');
 }
 
-test('plugin lifecycle redirects preserve AJAX query parameters', function () {
-    $root = dirname(__DIR__, 4);
-    $dir = sys_get_temp_dir() . '/plugin-redirect-' . bin2hex(random_bytes(8));
-    mkdir($dir . '/include', 0700, true);
-    file_put_contents($dir . '/include/auth.php', '<?php');
-    $coverage = $this->getTestResultObject()->getCodeCoverage();
-    $program = '<?php $root = ' . var_export($root, true) . ';';
-    if ($coverage !== null) {
-        $program .= '$adminCsrfScenario = json_encode(array("plugin-redirect", $_POST["mode"], $_POST["header"] ?? "", (int) $_POST["test_state"]), JSON_THROW_ON_ERROR);'
-            . admin_mutation_coverage_program();
-    }
-    $program .= <<<'PHP'
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-plugin-redirect-secret');
-}
-require $root . '/include/vendor/csrf/csrf-magic.php';
-require $root . '/lib/html_utility.php';
-require $root . '/include/global_constants.php';
-function __($value) { return $value; }
-function read_config_option($name) { return ''; }
-function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
-function db_execute_prepared(...$args) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: remote'); }
-function db_fetch_assoc($sql) { return array(array('directory' => 'fixture')); }
-function sanitize_search_string($value) { return $value; }
-function api_plugin_install($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: install'); }
-function api_plugin_uninstall($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: uninstall'); }
-function api_plugin_enable($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: enable'); }
-function api_plugin_disable($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: disable'); }
-function api_plugin_moveup($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: moveup'); }
-function api_plugin_movedown($id) { $GLOBALS['adminCsrfMutationObserved'] = true; header('X-Test-Mutation: movedown'); }
-$config = array('poller_id' => 2, 'url_path' => '/');
-$plugins_integrated = array();
-session_id('plugin-redirect-test');
-$_SESSION = array('sess_user_id' => 42, 'sess_plugins_state' => (int) $_POST['test_state']);
-// This fixture tests redirects; the separate request matrix tests token rejection.
-$_POST['__csrf_magic'] = csrf_get_tokens();
-register_shutdown_function(function () {
-    if (http_response_code() === 302 && preg_grep('/^Location: .+/', headers_list())) {
-        $GLOBALS['nativeChildCoverageMarkers'][] = 'redirect-response-observed';
-    }
-    if (!empty($GLOBALS['adminCsrfMutationObserved'])) {
-        $GLOBALS['nativeChildCoverageMarkers'][] = 'fixture-mutation-boundary-observed';
-    }
-});
-require $root . '/plugins.php';
-PHP;
-    if (file_put_contents($dir . '/router.php', $program) !== strlen($program)) {
-        throw new RuntimeException('Unable to preserve plugin redirect producer');
-    }
-    $socket = stream_socket_server('tcp://127.0.0.1:0', $error, $message);
-    if ($socket === false) {
-        throw new RuntimeException($message);
-    }
-    $address = stream_socket_get_name($socket, false);
-    fclose($socket);
-    $server = null;
-    try {
-        // Coverage hooks and JIT are incompatible in the HTTP-server SAPI.
-        $server = proc_open(
-            array(PHP_BINARY, '-d', 'error_reporting=' . error_reporting(), '-d', 'opcache.jit=off', '-d', 'opcache.jit_buffer_size=0', '-d', 'pcov.directory=' . $root,
-                '-d', 'pcov.exclude=~/(include/vendor|tests)/~', '-S', $address, 'router.php'),
-            array(0 => array('pipe', 'r'), 1 => array('file', $dir . '/server.log', 'a'),
-                2 => array('file', $dir . '/server.log', 'a')),
-            $pipes,
-            $dir
-        );
-        if (!is_resource($server)) {
-            throw new RuntimeException('Unable to start plugin redirect server');
-        }
-        fclose($pipes[0]);
-        $ready = false;
-        for ($attempt = 0; $attempt < 100; $attempt++) {
-            $probe = @stream_socket_client('tcp://' . $address, $error, $message, 0.1);
-            if ($probe !== false) {
-                fclose($probe);
-                $ready = true;
-                break;
-            }
-            usleep(20000);
-        }
-        expect($ready)->toBeTrue();
-        foreach (array('install', 'uninstall', 'enable', 'disable', 'moveup', 'movedown', 'remote_enable', 'remote_disable') as $mode) {
-            foreach (array(false, true) as $ajax) {
-                foreach ($mode === 'install' ? array(-1, 0) : array(-1) as $state) {
-                    $data = array('mode' => $mode, 'id' => 'fixture', 'test_state' => $state);
-                    if ($ajax) {
-                        $data['header'] = 'false';
-                    }
-                    $context = stream_context_create(array('http' => array('method' => 'POST',
-                        'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-                        'content' => http_build_query($data), 'follow_location' => 0, 'timeout' => 5)));
-                    file_get_contents('http://' . $address . '/plugins.php', false, $context);
-                    $responseHeaders = http_get_last_response_headers();
-                    expect($responseHeaders[0])->toContain('302');
-                    $location = 'plugins.php' . ($state >= 0 ? '?state=5' : '');
-                    if ($ajax) {
-                        $location .= ($state >= 0 ? '&' : '?') . 'header=false';
-                    }
-                    expect($responseHeaders)->toContain('Location: ' . $location);
-                    expect($responseHeaders)->toContain('X-Test-Mutation: ' . (str_starts_with($mode, 'remote_') ? 'remote' : $mode));
-                    if ($coverage !== null) {
-                        $scenario = json_encode(array(json_encode(array('plugin-redirect', $mode, $ajax ? 'false' : '', $state), JSON_THROW_ON_ERROR), hash('sha256', $program)), JSON_THROW_ON_ERROR);
-                        admin_mutation_import_coverage($this, $coverage, $dir, $scenario, array('redirect-response-observed', 'fixture-mutation-boundary-observed'), 'plugins.php', $mode === 'install' && !$ajax && $state === -1);
-                    }
-                }
-            }
-        }
-        $serverLog = file_get_contents($dir . '/server.log');
-        if (preg_match('/PHP (Fatal error|Warning|Notice)/', $serverLog)) {
-            throw new RuntimeException($serverLog);
-        }
-    } finally {
-        if (is_resource($server)) {
-            proc_terminate($server);
-            proc_close($server);
-        }
-        unlink($dir . '/include/auth.php');
-        rmdir($dir . '/include');
-        foreach (glob($dir . '/*') as $file) {
-            unlink($file);
-        }
-        rmdir($dir);
-    }
-});
-
-test('account and plugin administration reject unprotected mutation requests', function ($controller, $route, $method, $token, $expected) {
+test('account administration rejects unprotected mutation requests', function ($controller, $route, $method, $token, $expected) {
     $root = dirname(__DIR__, 4);
     $dir = sys_get_temp_dir() . '/admin-csrf-' . bin2hex(random_bytes(8));
     mkdir($dir . '/include', 0700, true);
@@ -223,7 +95,6 @@ $affected = 0;
 $mutationWrites = 0;
 function db_execute_prepared($sql, $parameters = array(), ...$options) {
     global $db, $affected, $mutationWrites;
-    if ($GLOBALS['argv'][2] === 'plugins.php') { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
     $statement = $db->prepare($sql);
     $result = $statement->execute($parameters);
     $affected = $statement->rowCount();
@@ -249,14 +120,7 @@ function sanitize_unserialize_selected_items($value) { $GLOBALS['adminCsrfMutati
 function db_fetch_assoc($sql) { return array(array('directory' => '2')); }
 function db_fetch_cell_prepared(...$args) { return 1; }
 function sanitize_search_string($value) { return $value; }
-function api_plugin_install($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
-function api_plugin_uninstall($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
-function api_plugin_enable($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
-function api_plugin_disable($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
-function api_plugin_moveup($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
-function api_plugin_movedown($id) { $GLOBALS['adminCsrfMutationObserved'] = true; echo 'WRITE'; exit; }
 $config = array('poller_id' => 2, 'url_path' => '/');
-$plugins_integrated = array();
 session_id('admin-csrf-test');
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[4];
@@ -267,9 +131,6 @@ if ($argv[3] === 'update_policy') {
     $_REQUEST['action'] = $argv[3];
 }
 if ($argv[5] === 'action_array') $_REQUEST['action'] = array('save');
-if ($argv[2] === 'plugins.php') {
-    $_REQUEST['mode'] = $argv[5] === 'action_array' ? array($argv[3]) : $argv[3];
-}
 $_POST = $argv[4] === 'POST' ? $_REQUEST : array();
 $_GET = $argv[4] === 'GET' ? $_REQUEST : array();
 if ($argv[5] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
@@ -278,8 +139,7 @@ if ($argv[5] === 'array') $_POST['__csrf_magic'] = array('bad');
 if ($argv[5] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
 register_shutdown_function(function () use ($db) {
     if ($GLOBALS['mutationWrites'] > 0) echo 'WRITE';
-    $epochRoute = $GLOBALS['argv'][2] !== 'plugins.php'
-        && in_array($GLOBALS['argv'][3], array('update_policy', 'perm_remove'), true);
+    $epochRoute = in_array($GLOBALS['argv'][3], array('update_policy', 'perm_remove'), true);
     if ($epochRoute) {
         echo 'EPOCH:' . $db->query('SELECT reset_perms FROM user_auth WHERE id = 2')->fetchColumn();
         echo 'FOREIGN:' . $db->query('SELECT reset_perms FROM user_auth WHERE id = 42')->fetchColumn();
@@ -319,7 +179,7 @@ PHP;
             throw new RuntimeException($stderr . $stdout);
         }
         expect($stderr)->toBe('');
-        $epochRoute = $controller !== 'plugins.php' && in_array($route, array('update_policy', 'perm_remove'), true);
+        $epochRoute = in_array($route, array('update_policy', 'perm_remove'), true);
         $epochs = $epochRoute ? 'EPOCH:' . ($expected === 200 ? '1' : '0') . 'FOREIGN:0' : '';
         $status = $epochRoute && $expected === 200 ? 302 : $expected;
         expect($stdout)->toBe(($expected === 200 ? 'WRITE' : '') . $epochs . 'STATUS:' . $status);
@@ -347,14 +207,6 @@ PHP;
     array('user_group_admin.php', 'update_policy'),
     array('user_group_admin.php', 'perm_remove'),
     array('user_group_admin.php', 'actions'),
-    array('plugins.php', 'install'),
-    array('plugins.php', 'uninstall'),
-    array('plugins.php', 'enable'),
-    array('plugins.php', 'disable'),
-    array('plugins.php', 'moveup'),
-    array('plugins.php', 'movedown'),
-    array('plugins.php', 'remote_enable'),
-    array('plugins.php', 'remote_disable'),
 ))
     ->with(array(
         array('GET', 'missing', 405),

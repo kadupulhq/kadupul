@@ -5,7 +5,7 @@
 
 test('forced repair preserves live worker ownership and queue', function ($mode) {
     $source = file_get_contents(dirname(__DIR__, 4) . '/cli/batchgapfix.php');
-    preg_match('/\tif \(\$force\) \{(.*?)\n\tif \(!register_process_start/s', $source, $match);
+    preg_match('/^\h+if \(\$force\) \{(.*?)\R\h+if \(!register_process_start/ms', $source, $match);
     expect($match)->not->toBeEmpty();
     $script = tempnam(sys_get_temp_dir(), 'batch-force-');
     $program = <<<'PHP'

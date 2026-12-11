@@ -1,0 +1,8 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'template-dependencies', prefix: 'dependency', yes_no: ['resolved', 'query_found', 'template_found', 'mapping_found', 'graph_found', 'item_found', 'preset_found', 'source_found']} %}
+{% block note %}<p>{{ 'Stored template dependencies only. Profile defaults and expressions are not evaluated; existing editors retain all changes.'|trans }}</p>{% endblock %}
