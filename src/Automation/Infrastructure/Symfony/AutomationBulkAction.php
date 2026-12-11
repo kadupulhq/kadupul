@@ -53,6 +53,7 @@ final readonly class AutomationBulkAction
         }
         try {
             $selected = ($spec->find)($ids);
+            $initial = ($spec->formData)($ids);
         } catch (\Throwable) {
             return $this->message($spec, $spec->unavailable, 502);
         }
@@ -62,7 +63,7 @@ final readonly class AutomationBulkAction
         $form = $this->forms->create(AutomationBulkActionType::class, [
             'selection' => json_encode($ids, JSON_THROW_ON_ERROR),
             'revisions' => json_encode(array_map(static fn(array $row): string => $row['revision'], $selected), JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT),
-        ] + $spec->formData, $spec->formOptions + [
+        ] + $initial, $spec->formOptions + [
             'action' => $this->urls->generate($spec->route, $spec->routeParameters + ['ids' => $ids]),
         ]);
         $form->handleRequest($request);

@@ -1,0 +1,43 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'tree' %}
+{% block title %}{% if tree %}{{ 'Edit Tree'|trans }}{% else %}{{ 'Add Tree'|trans }}{% endif %} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
+    <p><a href="{{ path('admin_trees') }}">{{ 'Back to Trees'|trans }}</a></p>
+    <h1>{% if tree %}{{ 'Trees [edit: %name%]'|trans({'%name%': tree.name}) }}{% else %}{{ 'Trees [new]'|trans }}{% endif %}</h1>
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
+    {% if tree and lock %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with the numeric tree ID and a fixed operation. #}
+        {{ form_start(lock, {action: path('graph_tree_lock', {id: tree.id, operation: tree.locked ? 'unlock' : 'lock'})}) }}
+        {% if tree.locked %}
+            <button type="submit">{{ 'Finish Editing Tree'|trans }}</button>
+            <p>{{ 'This tree has been locked for Editing on %date% by %user%.'|trans({'%date%': tree.lockedDate, '%user%': tree.modifiedByName ?? 'Unknown'|trans}) }}</p>
+            {% if lockedByOther %}<p role="alert">{{ 'To edit the tree, you must first unlock it and then lock it as yourself'|trans }}</p>{% endif %}
+        {% else %}
+            <button type="submit">{{ 'Edit Tree'|trans }}</button>
+            <p>{{ 'To Edit this tree, you must first lock it by pressing the Edit Tree button.'|trans }}</p>
+        {% endif %}
+        {{ form_end(lock) }}
+    {% elseif tree %}
+        {% if tree.locked %}<p>{{ 'This tree has been locked for Editing on %date% by %user%.'|trans({'%date%': tree.lockedDate, '%user%': tree.modifiedByName ?? 'Unknown'|trans}) }}</p>{% endif %}
+        <p role="note">{{ 'Only the owner of this tree or a user administrator can change it.'|trans }}</p>
+    {% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.sort_type) }}
+        {% if form.enabled is defined %}{{ form_row(form.enabled) }}{% endif %}
+        {{ form_widget(form.revision) }}
+        {% if editable %}<button type="submit">{% if tree %}{{ 'Save'|trans }}{% else %}{{ 'Create'|trans }}{% endif %}</button>{% endif %}
+    {{ form_end(form) }}
+    {% if tree %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- A literal page with the integer tree ID from the route. #}
+        <p><a href="{{ installation_path('tree.php?action=edit&id=' ~ tree.id) }}">{{ 'Tree Items'|trans }}</a></p>
+    {% endif %}
+</main>
+{% endblock %}

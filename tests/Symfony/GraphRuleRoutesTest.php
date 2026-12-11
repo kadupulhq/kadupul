@@ -139,7 +139,7 @@ final class GraphRuleRoutesTest extends TestCase
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('no-store, private', $response->headers->get('Cache-Control'));
         $page = (string) $response->getContent();
-        foreach (['Rule Selection [edit: Traffic &lt;b&gt;]', 'Disks &lt;i&gt;', 'Used &lt;u&gt;', 'automation_graph_rules.php?action=edit&amp;id=7'] as $text) {
+        foreach (['Rule Selection [edit: Traffic &lt;b&gt;]', 'Disks &lt;i&gt;', 'Used &lt;u&gt;', '/automation/graph-rules/7/criteria"'] as $text) {
             self::assertStringContainsString($text, $page);
         }
         self::assertStringNotContainsString('Traffic <b>', $page);
@@ -152,7 +152,7 @@ final class GraphRuleRoutesTest extends TestCase
         self::assertStringContainsString('Rule Selection [new]', $new);
         // The first Data Query by name is preselected, as legacy's drop-down showed it.
         self::assertMatchesRegularExpression('/<option value="3" selected="selected">Disks &lt;i&gt;<\/option>/', $new);
-        self::assertStringNotContainsString('automation_graph_rules.php?action=edit', $new);
+        self::assertStringNotContainsString('/criteria', $new);
         self::assertSame(200, $this->get('/automation/graph-rules/7/edit?saved[]=1')->getStatusCode());
         self::assertStringContainsString('Graph rule saved.', (string) $this->get('/automation/graph-rules/7/edit?saved=1')->getContent());
     }

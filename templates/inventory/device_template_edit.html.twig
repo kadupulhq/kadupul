@@ -1,0 +1,50 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'device_template' %}
+{% block title %}{{ (template ? 'Edit Device Template' : 'Add Device Template')|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_device_templates') }}">{{ 'Back to Device Templates'|trans }}</a></p>
+    <h1>{% if template %}{{ 'Device Templates [edit: %name%]'|trans({'%name%': template.name}) }}{% else %}{{ 'Device Templates [new]'|trans }}{% endif %}</h1>
+    {% if saved == '1' %}<output>{{ 'Device template saved.'|trans }}</output>{% endif %}
+    {% if saved == 'linked' %}<output>{{ 'Item added to the device template.'|trans }}</output>{% endif %}
+    {% if saved == 'unlinked' %}<output>{{ 'Item removed from the device template.'|trans }}</output>{% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.class) }}
+        {{ form_widget(form.revision) }}
+        <button type="submit">{{ 'Save'|trans }}</button>
+    {{ form_end(form) }}
+    {% if template %}
+        {% for kind, link in links %}
+            <section aria-labelledby="associated-{{ kind }}">
+                <h2 id="associated-{{ kind }}">{{ (kind == 'graph-templates' ? 'Associated Graph Templates' : 'Associated Data Queries')|trans }}</h2>
+                {% if link.linked is empty %}
+                    <p><em>{{ (kind == 'graph-templates' ? 'No associated graph templates.' : 'No associated data queries.')|trans }}</em></p>
+                {% else %}
+                    <ol>
+                    {% for item in link.linked %}
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with numeric identities. #}
+                        <li>{{ item.name }} <a href="{{ path('device_template_unlink', {id: template.id, kind: kind, item: item.id}) }}" aria-label="{{ 'Delete %name%'|trans({'%name%': item.name}) }}">{{ 'Delete'|trans }}</a></li>
+                    {% endfor %}
+                    </ol>
+                {% endif %}
+                {% if link.form.item.vars.choices is not empty %}
+                    {{ form_start(link.form) }}
+                        {{ form_errors(link.form) }}
+                        {{ form_row(link.form.item, {label: (kind == 'graph-templates' ? 'Add Graph Template' : 'Add Data Query')}) }}
+                        <button type="submit">{{ 'Add'|trans }}</button>
+                    {{ form_end(link.form) }}
+                {% endif %}
+            </section>
+        {% endfor %}
+    {% else %}
+        <p>{{ 'Save the device template first; its Graph Templates and Data Queries are associated afterwards.'|trans }}</p>
+    {% endif %}
+</main>
+{% endblock %}

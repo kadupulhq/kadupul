@@ -1,0 +1,74 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% set notices = {saved: 'Criterion saved.', moved: 'Criterion moved.', deleted: 'Criterion deleted.'} %}
+{% set titles = {device: 'Device Selection Criteria', graph: 'Graph Creation Criteria'} %}
+{% set empty = {device: 'No Device Selection Criteria', graph: 'No Graph Creation Criteria'} %}
+{% block title %}{{ 'Rule criteria'|trans({}, 'automation_rule') }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route and a validated numeric ID. #}
+    <p><a href="{{ path(prefix ~ '_edit', {id: rule.id}) }}">{{ 'Back to the rule settings'|trans({}, 'automation_rule') }}</a></p>
+    <h1>{{ 'Rule criteria [edit: %name%]'|trans({'%name%': rule.name}, 'automation_rule') }}</h1>
+    {% if notice %}<output>{{ notices[notice]|trans({}, 'automation_rule') }}</output>{% endif %}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed legacy page with a URL encoded numeric ID. #}
+    <p><a href="{{ installation_path('automation_graph_rules.php') }}?{{ {action: 'edit', id: rule.id}|url_encode }}">{{ 'Show matching devices and graphs'|trans({}, 'automation_rule') }}</a></p>
+    {% for table in tables %}
+        {% set kind = table.kind.value %}
+        {% for move in table.moves %}
+            {{ form_start(move, {attr: {id: 'automation-rule-criterion-move-' ~ kind ~ '-' ~ loop.index}}) }}
+            {{ form_widget(move) }}
+            {{ form_end(move) }}
+        {% endfor %}
+        <table class="cactiTable">
+            <caption>{{ titles[kind]|trans({}, 'automation_rule') }}</caption>
+            <thead><tr class="tableHeader">
+                <th scope="col">{{ 'Item'|trans({}, 'automation_rule') }}</th>
+                <th scope="col">{{ 'Sequence'|trans({}, 'automation_rule') }}</th>
+                <th scope="col">{{ 'Operation'|trans({}, 'automation_rule') }}</th>
+                <th scope="col">{{ 'Field'|trans({}, 'automation_rule') }}</th>
+                <th scope="col">{{ 'Operator'|trans({}, 'automation_rule') }}</th>
+                <th scope="col">{{ 'Pattern'|trans({}, 'automation_rule') }}</th>
+                {% if table.native %}<th scope="col">{{ 'Order'|trans({}, 'automation_rule') }}</th><th scope="col">{{ 'Actions'|trans({}, 'automation_rule') }}</th>{% endif %}
+            </tr></thead>
+            <tbody>
+            {% for item in table.criteria.items %}
+                <tr>
+                    {% if table.native %}
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes numeric parameters. #}
+                        <td><a href="{{ path(prefix ~ '_criterion_edit', {id: rule.id, kind: kind, item: item.id}) }}">{{ 'Item#%number%'|trans({'%number%': loop.index}, 'automation_rule') }}</a></td>
+                    {% else %}
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed legacy page with URL encoded numeric parameters. #}
+                        <td><a href="{{ installation_path('automation_graph_rules.php') }}?{{ {action: 'item_edit', id: rule.id, item_id: item.id, rule_type: 2}|url_encode }}">{{ 'Item#%number%'|trans({'%number%': loop.index}, 'automation_rule') }}</a></td>
+                    {% endif %}
+                    <td>{{ item.sequence }}</td>
+                    <td>{{ operations[item.value('operation')]|default('')|e }}</td>
+                    <td>{{ item.value('field') }}</td>
+                    <td>{{ item.value('operator') in ['', '0'] ? '' : operators[item.value('operator')]|default('')|trans({}, 'automation_rule') }}</td>
+                    <td>{{ item.value('pattern') }}</td>
+                    {% if table.native %}
+                        <td>
+                            {% if item.id != table.criteria.last %}<button type="submit" form="automation-rule-criterion-move-{{ kind }}-{{ loop.index }}" formaction="{{ path(prefix ~ '_criterion_move', {id: rule.id, kind: kind, item: item.id, direction: 'down'}) }}">{{ 'Move Down'|trans({}, 'automation_rule') }}</button>{% endif %}
+                            {% if item.id != table.criteria.first %}<button type="submit" form="automation-rule-criterion-move-{{ kind }}-{{ loop.index }}" formaction="{{ path(prefix ~ '_criterion_move', {id: rule.id, kind: kind, item: item.id, direction: 'up'}) }}">{{ 'Move Up'|trans({}, 'automation_rule') }}</button>{% endif %}
+                        </td>
+                        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes numeric parameters. #}
+                        <td><a href="{{ path(prefix ~ '_criterion_delete', {id: rule.id, kind: kind, item: item.id}) }}">{{ 'Delete'|trans({}, 'automation_rule') }}</a></td>
+                    {% endif %}
+                </tr>
+            {% else %}
+                <tr><td colspan="{{ table.native ? 8 : 6 }}"><em>{{ empty[kind]|trans({}, 'automation_rule') }}</em></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if table.native %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and encodes numeric parameters. #}
+            <p><a href="{{ path(prefix ~ '_criterion_create', {id: rule.id, kind: kind}) }}">{{ 'Add criterion'|trans({}, 'automation_rule') }}</a></p>
+        {% else %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed legacy page with URL encoded numeric parameters. #}
+            <p><a href="{{ installation_path('automation_graph_rules.php') }}?{{ {action: 'item_edit', id: rule.id, rule_type: 2}|url_encode }}">{{ 'Add criterion'|trans({}, 'automation_rule') }}</a></p>
+        {% endif %}
+    {% endfor %}
+</main>
+{% endblock %}

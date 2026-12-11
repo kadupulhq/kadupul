@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Kadupul\Tests;
 
 use Kadupul\Kernel;
+use Kadupul\Platform\Infrastructure\Package\PackageRejected;
+use Kadupul\Platform\Infrastructure\Package\VerifiedPackage;
 use Kadupul\Platform\Infrastructure\Symfony\Console\SignPackageCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -49,7 +51,7 @@ final class PackageSigningTest extends TestCase
 
     protected function tearDown(): void
     {
-        unset($GLOBALS['package_signing'], $_SESSION['sess_import_package']);
+        unset($GLOBALS['package_signing']);
         putenv(self::KEY_VARIABLE);
         foreach (glob($this->directory . '/*') ?: [] as $file) {
             unlink($file);
@@ -191,7 +193,7 @@ final class PackageSigningTest extends TestCase
         file_put_contents($output, gzencode(str_replace('<name>Apache Webserver</name>', '<name>Apache Webserver 2</name>', gzdecode(file_get_contents($output)))));
 
         self::assertFalse(PackageSigning\import_package($output, 1, false, false, true, false, false));
-        self::assertContains('FATAL: File has been Tampered with.', $GLOBALS['package_signing']['logs']);
+        self::assertStringContainsString('FATAL: File has been Tampered with', $this->logs());
     }
 
     public function testAPackageSignedByAnUntrustedKeyIsRejected(): void
@@ -200,7 +202,7 @@ final class PackageSigningTest extends TestCase
         $this->sign($this->write('unsigned.xml.gz', $this->unsigned()), $output, self::pem(self::key(2048)));
 
         self::assertFalse(PackageSigning\import_package($output, 1, false, false, true, false, false));
-        self::assertStringContainsString('not a built-in trusted key', $this->logs());
+        self::assertStringContainsString('not signed by a built-in trusted key', $this->logs());
     }
 
     public function testClaimingTheTrustedKeyWithoutItsPrivateKeyIsRejected(): void
@@ -212,7 +214,7 @@ final class PackageSigningTest extends TestCase
         file_put_contents($output, gzencode($xml));
 
         self::assertFalse(PackageSigning\import_package($output, 1, false, false, true, false, false));
-        self::assertContains('FATAL: File has been Tampered with.', $GLOBALS['package_signing']['logs']);
+        self::assertStringContainsString('FATAL: File has been Tampered with', $this->logs());
     }
 
     public function testAKeyBelow2048BitsIsRejectedEvenAsTheAnchor(): void
@@ -297,18 +299,22 @@ final class PackageSigningTest extends TestCase
     {
         $output = $this->directory . '/signed.xml.gz';
         $this->sign($this->write('unsigned.xml.gz', $this->unsigned()), $output, self::pem(self::key(4096)));
-        $_SESSION['sess_import_package'] = file_get_contents($output);
+        $package = PackageSigning\import_package_verified($output);
 
-        self::assertSame('<?php echo 1;', PackageSigning\package_file_get_contents('scripts/ss_test.php'));
+        self::assertInstanceOf(VerifiedPackage::class, $package, $this->logs());
+        self::assertSame('<?php echo 1;', $package->file('scripts/ss_test.php'));
 
-        $xml = gzdecode($_SESSION['sess_import_package']);
-        $xml = preg_replace('#(<filesignature>)[^<]{8}#', '$1AAAAAAAA', $xml, 1);
-        $_SESSION['sess_import_package'] = gzencode(self::signPackageOnly($xml, self::key(4096)));
+        $xml = gzdecode((string) file_get_contents($output));
+        $xml = preg_replace('#(<filesignature>)[^<]{8}#', '$1AAAAAAAA', (string) $xml, 1);
+        file_put_contents($output, gzencode(self::signPackageOnly((string) $xml, self::key(4096))));
+        $package = PackageSigning\import_package_verified($output);
 
-        self::assertFalse(PackageSigning\package_file_get_contents('scripts/ss_test.php'));
+        self::assertInstanceOf(VerifiedPackage::class, $package, $this->logs());
+        $this->expectException(PackageRejected::class);
+        $package->file('scripts/ss_test.php');
     }
 
-    public function testTheUploadTrustGateAcceptsOnlyTheKadupulKey(): void
+    public function testTheUploadTrustGateAcceptsOnlyBuiltInKeys(): void
     {
         $trusted = $this->directory . '/trusted.xml.gz';
         $untrusted = $this->directory . '/untrusted.xml.gz';
@@ -316,63 +322,28 @@ final class PackageSigningTest extends TestCase
         $this->sign($input, $trusted, self::pem(self::key(4096)));
         $this->sign($input, $untrusted, self::pem(self::key(2048)));
 
-        self::assertTrue(PackageSigning\package_validate_signature($trusted));
-        self::assertFalse(PackageSigning\package_validate_signature($untrusted));
+        self::assertInstanceOf(VerifiedPackage::class, PackageSigning\import_package_verified($trusted), $this->logs());
+        self::assertFalse(PackageSigning\import_package_verified($untrusted));
+        self::assertStringContainsString('not signed by a built-in trusted key', $this->logs());
     }
 
-    public function testUploadTrustGateWorksWithoutTheTrustTable(): void
+    public function testTheUploadTrustGateNeverConsultsTheOperatorTrustTable(): void
     {
-        $trusted = $this->directory . '/trusted.xml.gz';
+        // The import itself always refused keys that were not built in, so an
+        // operator-listed key could pass the old upload check and still fail.
         $untrusted = $this->directory . '/untrusted.xml.gz';
-        $input = $this->write('unsigned.xml.gz', $this->unsigned());
-        $this->sign($input, $trusted, self::pem(self::key(4096)));
-        $this->sign($input, $untrusted, self::pem(self::key(2048)));
-
-        self::assertTrue(PackageSigning\package_validate_signature($trusted));
-        self::assertFalse(PackageSigning\package_validate_signature($untrusted));
-        self::assertSame([], $GLOBALS['package_signing']['queries'] ?? []);
-        self::assertStringNotContainsString('SQL Error', $this->logs());
-
+        $this->sign($this->write('unsigned.xml.gz', $this->unsigned()), $untrusted, self::pem(self::key(2048)));
         $GLOBALS['package_signing']['trusted_keys'] = [self::publicKey(self::key(2048))];
-        self::assertTrue(PackageSigning\package_validate_signature($untrusted));
-    }
 
-    public function testTrustedKeyLookupFallsBackOnlyToAnExistingTable(): void
-    {
-        $operator = self::publicKey(self::key(2048));
-
-        self::assertFalse(PackageSigning\package_public_key_is_trusted(''));
-        self::assertTrue(PackageSigning\package_public_key_is_trusted(PackageSigning\get_public_key_sha256()));
-        self::assertTrue(PackageSigning\package_public_key_is_trusted(self::publicKey(self::key(4096))));
-        self::assertFalse(PackageSigning\package_public_key_is_trusted($operator));
+        self::assertFalse(PackageSigning\import_package_verified($untrusted));
+        self::assertFalse(PackageSigning\import_package($untrusted, 1, false, false, true, false, false));
         self::assertSame([], $GLOBALS['package_signing']['queries'] ?? []);
-
-        $GLOBALS['package_signing']['trusted_keys'] = [$operator];
-        self::assertTrue(PackageSigning\package_public_key_is_trusted($operator));
-        self::assertFalse(PackageSigning\package_public_key_is_trusted(self::publicKey(self::key(3072))));
-        self::assertStringNotContainsString('SQL Error', $this->logs());
-    }
-
-    public function testTheRepositoryPreviewReturnsOnlyATrustedShippedKey(): void
-    {
-        $trusted = $this->directory . '/trusted.xml.gz';
-        $untrusted = $this->directory . '/untrusted.xml.gz';
-        $input = $this->write('unsigned.xml.gz', $this->unsigned());
-        $this->sign($input, $trusted, self::pem(self::key(4096)));
-        $this->sign($input, $untrusted, self::pem(self::key(2048)));
-
-        self::assertSame(self::publicKey(self::key(4096)), PackageSigning\import_validate_public_key($trusted));
-        self::assertSame(PackageSigning\get_public_key(), PackageSigning\import_validate_public_key($untrusted));
-
-        $GLOBALS['package_signing']['trusted_keys'] = [self::publicKey(self::key(2048))];
-        self::assertSame(self::publicKey(self::key(2048)), PackageSigning\import_validate_public_key($untrusted));
     }
 
     public function testThePreviewDiffRefusesAPackageSignedByAnUntrustedKeyWithoutWarnings(): void
     {
         $output = $this->directory . '/signed.xml.gz';
         $this->sign($this->write('unsigned.xml.gz', $this->unsigned()), $output, self::pem(self::key(2048)));
-        $_SESSION['sess_import_package'] = file_get_contents($output);
         $warnings = [];
         set_error_handler(static function (int $level, string $message) use (&$warnings): bool {
             $warnings[] = $message;
@@ -380,14 +351,14 @@ final class PackageSigningTest extends TestCase
             return true;
         });
         try {
-            $contents = PackageSigning\package_file_get_contents('scripts/ss_test.php');
+            $package = PackageSigning\import_package_verified($output);
         } finally {
             restore_error_handler();
         }
 
-        self::assertFalse($contents);
+        self::assertFalse($package);
         self::assertSame([], $warnings);
-        self::assertStringContainsString('not a built-in trusted key', $this->logs());
+        self::assertStringContainsString('not signed by a built-in trusted key', $this->logs());
     }
 
     public function testThePreviewDiffReadsASingleFilePackage(): void
@@ -397,9 +368,11 @@ final class PackageSigningTest extends TestCase
             . '<file><name>scripts/ss_test.php</name><data>' . base64_encode('<?php echo 1;') . '</data></file>'
             . '</files></xml>';
         $this->sign($this->write('single.xml.gz', $xml), $output, self::pem(self::key(4096)));
-        $_SESSION['sess_import_package'] = file_get_contents($output);
+        $package = PackageSigning\import_package_verified($output);
 
-        self::assertSame('<?php echo 1;', PackageSigning\package_file_get_contents('scripts/ss_test.php'));
+        self::assertInstanceOf(VerifiedPackage::class, $package, $this->logs());
+        self::assertSame('<?php echo 1;', $package->file('scripts/ss_test.php'));
+        self::assertSame('<?php echo 1;', $package->file('scripts\\ss_test.php'));
     }
 
     /** @return iterable<string, array{string}> */
@@ -416,7 +389,7 @@ final class PackageSigningTest extends TestCase
         unset($GLOBALS['package_signing']['anchor']);
 
         self::assertIsArray(PackageSigning\import_package($path, 1, false, false, true, false, false), $this->logs());
-        self::assertNotContains('FATAL: File has been Tampered with.', $GLOBALS['package_signing']['logs']);
+        self::assertStringNotContainsString('File has been Tampered with', $this->logs());
     }
 
     public function testTheProductionKadupulKeyIsTrustedAndVerifiedWithSha256(): void

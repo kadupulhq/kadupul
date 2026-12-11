@@ -1,0 +1,10 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'aggregate_template' %}
+{% set heading = t('Delete Aggregate Templates', {}, 'aggregate_template') %}
+{% set intro = t('Click Continue to delete the following Aggregate Templates. The aggregate graphs that use them are kept and no longer follow a template.', {}, 'aggregate_template') %}
+{% set cancel_url = path('admin_aggregate_templates') %}
+{% block items %}{% for template in templates %}<li>{{ template.name }} ({{ 'Aggregate graphs using it: %count%'|trans({'%count%': template.graphs}, 'aggregate_template') }})</li>{% endfor %}{% endblock %}

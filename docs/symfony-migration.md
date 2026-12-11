@@ -2713,6 +2713,17 @@ Differences from legacy:
   editor, and an unknown ID returns to the list with "Rule not found." instead
   of rendering an empty form.
 
+#### Graph rule criteria
+
+`/automation/graph-rules/{id}/criteria` lists a rule's Device Selection and Graph
+Creation criteria in the order the poller evaluates them. Device Selection criteria
+are added, edited, moved and deleted there through Symfony forms; Graph Creation
+criteria, the matching previews and the single-rule `remove` stay on the legacy
+page, which the criteria page links to. The record is
+`docs/migrations/automation-rule-criteria.md`; writes are audited
+(`automation.rule_criteria.create`, `.edit`, `.move` and `.delete`), scoped to the
+rule and kind, refuse stale forms and run in a primary-collector transaction.
+
 #### Graph rule list and bulk actions
 
 The list is the shared administration list at `/automation/graph-rules`
@@ -2924,6 +2935,22 @@ MariaDB).
 Rollback: reverting the change restores the legacy list and bulk form. The
 actions store nothing new, so no data needs restoring.
 
+### Tree settings, lock, order and bulk actions
+
+The tree settings (name, sorting type, Publish) use `/graphing/trees/new` and
+`/graphing/trees/{id}/edit`; the editing lock, the list's Up and Down buttons,
+Sort Trees Ascending and Descending, and the Delete, Publish, Un-publish and
+Un-lock actions use POST routes under `/graphing/trees`. Every route requires
+console access, the Trees realm (4) and the account's tree permissions, as
+`is_tree_allowed()` computes them, before reading the tree. Writes recheck them
+inside an audited primary-collector transaction, lock the tree rows and refuse
+a changed tree with 409. A changed sorting type re-sorts inheriting branches
+through `bin/legacy-tree-save.php`. `tree.php` forwards its list to
+`/graphing/trees`, answers 409 to the moved actions and keeps the item editor,
+whose requests now check tree permissions too. See
+[the batch record](migrations/trees-batch.md) for the differences from legacy
+and the verification.
+
 ### Automation template administration
 
 Device Rules (`automation_templates.php`) use Symfony routes, Forms and Twig
@@ -3111,6 +3138,17 @@ remote-collector calls, and lists each network's outcome. See
 [the batch record](migrations/automation-pages-batch.md) for the differences
 from legacy and the verification.
 
+### Discovered Device actions, export and purge
+
+The Discovered Device list's Add Device and Delete Device actions use
+`/automation/discovered-devices/actions/{operation}`; Export and Purge use
+`/automation/discovered-devices/export` and `/purge`. `automation_devices.php`
+forwards to `/automation/discovered-devices/legacy`. Every route requires
+console access and the Automation realm (23) before any read. Add Device runs
+`bin/legacy-discovered-device-add.php`, which calls `automation_add_device()`;
+Purge now asks for confirmation. See
+[the batch record](migrations/automation-pages-batch.md).
+
 ### Data Source Profile administration
 
 The profile list, editor, RRA editor and the duplicate and delete confirmations
@@ -3225,13 +3263,227 @@ actions still use the existing PHP forms. Login identity joins, tree counts,
 read-only navigation, collector routing and diagnostic limitations are documented
 with the verification evidence. LTS is unchanged.
 
+### Device template editor
+
+The editor of a device template (`host_templates.php?action=edit`: name, class,
+Associated Graph Templates and Associated Data Queries) uses Symfony routes,
+Forms and Twig at `/templates/devices/new`, `/templates/devices/{id}/edit`,
+`/templates/devices/{id}/{graph-templates|data-queries}/add` and
+`.../{item}/remove`. The list and its Duplicate, Delete and Sync Devices bulk
+actions are in the next section; `host_templates.php` only forwards. Every route requires console access and the
+Device Templates realm (12) through `DeviceTemplateEditorAccess`, checked before
+a worker starts, and the worker repeats both checks under shared locks inside
+its transaction. A request with no session, no realm, a malformed route, a form
+the editor did not offer or a bad CSRF token is refused before any write; only
+the read that builds the form's choices runs first.
+
+Every read and change runs in `bin/legacy-device-template-editor.php`, the only
+writer of these rows. It executes in one primary-database transaction, compares
+the form's revision (a hash of the template's id, hash, name and class), saves
+through `sql_save()` with the existing `get_hash_host_template()` identity, reads
+the row back and commits only when the write is confirmed. Link changes check the
+template and the linked record under locks, use `REPLACE`/`DELETE` as before and
+verify the resulting row. The gateway starts it with a 60 second timeout,
+accepts an answer only when it echoes the request's actor, action, id and nonce
+and the process exited 0, and treats anything else as an unknown outcome (502
+on a write, 503 with `Retry-After: 30` on a read). Each change attempt is
+audited as `device-template.save`, `.link` or `.unlink`. Saving and linking
+reach no remote collector, so there is no partial outcome. The bulk actions run
+in the same worker and are described below.
+
+Differences from legacy:
+- The class must be one of the installation's device classes. Legacy accepted
+  any non-empty text; an empty class was already refused.
+- Name and class are single-line text of at most 100 and 40 characters (the
+  column widths) and are trimmed.
+- A graph template or data query that was not offered (already linked, or a
+  graph template that belongs to a data query) is refused with 422 before a
+  worker starts. Linking an already linked item changes nothing, as before.
+- Removing an item that is not linked answers 404 (409 when it is unlinked
+  between the page read and the write) instead of silently doing nothing. Removal needs a POST with a Symfony CSRF token; the GET shows a
+  confirmation page.
+- The `device_template_top` and `device_template_edit` plugin hooks print into
+  the legacy page and are not run by the Symfony editor. This follows the
+  recorded precedent for migrated editors: the Symfony device editor leaves
+  custom plugin form fields on the legacy pages and runs only the core event
+  hooks (`host_save` and the like) in its workers, and the permission denied
+  and About pages record that `page_head` and footer hooks do not run on Twig
+  pages. It is the open plugin-chrome gap of the Twig completion plan's Review
+  Focus 1, recorded here as that plan requires. The legacy page still fires
+  `device_template_top` before every action it keeps, including the redirects
+  to this editor. No hook with data effects is involved: the editor's writes
+  (`sql_save()` and the link tables) fire none in legacy either.
+- The class labels are the installation's own, as the worker translates them in
+  the installation's default language and the editor shows them as sent (a label
+  with a catalog entry is translated again); legacy used the viewer's language.
+- An old settings, add or remove form answers 409 without writing.
+
+LTS is unchanged.
+
+### Device template list and bulk actions
+
+`host_templates.php` is a `LegacyPageForwarder` shim to
+`/templates/devices/legacy`. The list is the existing Symfony list at
+`/templates/devices`; its rows now carry a checkbox column and the buttons
+Delete selected, Duplicate selected and Sync Devices of selected, which open one
+confirmation page, `/templates/devices/actions/{delete|duplicate|sync}?ids[]=...`,
+for the whole selection (1 to 100 templates). The confirmation names each
+template and, for Delete and Sync, the number of devices that reference it, carries a CSRF token, the selection
+and one revision per template, and posts to the same URL. GET never writes.
+
+The list keeps the old page's three filters besides the name search: Class, Graph
+Template and Devices in use. They keep the old parameter names (`class`,
+`graph_template`, `has_hosts`; `-1` is All) so the old links forward unchanged;
+the name search, page size, page and sort are the shared list filters. They are a
+page-specific extension of the shared list filters (`ListScreen::extraFilters()`,
+empty for every other list, so those keep their parameters, queries and links).
+A value outside the old grammar answers 400 before any query. As on the old page
+the Devices-in-use switch starts from the `default_has` setting when the link does
+not name it, and the form sends an explicit `false` so an unchecked box stays
+unchecked. A class matches the stored class key, a graph template matches a
+device template that links it directly or through one of its data queries, and
+Devices in use hides templates no device references. Two differences: the old
+page's graph template choices for a chosen class compared the class with a
+template id, so choosing a class emptied them; the choices are now the graph
+templates the chosen class's device templates reach. The old table-prefixed sort
+names (`ht.class`, `ht.id`) are forwarded to the matching columns. Saved filter
+values of the old page lived in the PHP session (`sess_ht_*`) and are not read: a
+bookmarked link carries its values, and a visit without them starts from the
+defaults, which is the old page after Clear.
+
+The three actions run in `bin/legacy-device-template-editor.php` as `select`,
+`delete`, `duplicate` and `sync`, one worker call per action for the whole
+selection (the confirmation adds one read), one primary-database transaction, with
+the actor's realms rechecked under shared locks and the selected rows locked
+`FOR UPDATE` in id order. Every template's revision (id, hash, name, class and the
+number of devices referencing it) must still match the confirmation, so a device
+attached or a template renamed after the page was shown answers 409 and nothing
+is written.
+
+- **Delete** keeps the page's rule, shown as the tip of its old checkbox column:
+  "Device Templates in use cannot be Deleted. In use is defined as being
+  referenced by a Device." A template is in use when any host row references it,
+  including a row already marked deleted that is not purged yet. The rule is
+  applied to the whole selection: one template in use keeps all of them, the
+  confirmation says so and offers no Continue, and the worker refuses (422) when
+  it is posted anyway. Devices are never detached; the old page's hidden
+  "undo" update of `host.host_template_id` is not carried over, because the page
+  never offered it for a template in use. When nothing is in use, the worker runs
+  the page's statements in its order (the template, its data query links, its
+  graph template links) and reads back that none of them remains. `host` has no
+  index on `host_template_id`, so a device attached between the check and the
+  commit cannot be locked out without scanning the table; the revision, which
+  includes the device count, narrows that window to the transaction, as in the
+  old page. Known race, deferred: a device saved with this template by a
+  concurrent request can commit after the delete's check, leaving a host that
+  references a deleted template. The legacy page had the same gap. Closing it
+  needs an index (or a foreign key) on `host.host_template_id`, a schema change
+  that belongs in its own PR and is not part of this migration slice.
+- **Duplicate** calls `api_duplicate_device_template()` for each selected
+  template, so the copy's hash, columns and links come from the one existing
+  implementation. Each new name is computed first (`<template_title>` replaced by
+  the source name) and the whole request is refused before any write when a name
+  is empty or over 100 characters. Each copy is read back (name, class and link
+  counts) before commit.
+- **Sync Devices** calls `api_device_template_sync_template()` for each selected
+  template: the only push-out, in `lib/api_device.php`, unchanged. The worker
+  first checks the revisions in its locked transaction and commits it, then runs
+  the push-out in autocommit as the old page did, so the SNMP discovery and
+  collector connections it makes do not hold the poller's device rows. The action
+  therefore is not atomic: a failure (502, unknown outcome) can leave earlier
+  devices synchronized and a collector may already have the change; repeating is
+  safe (it is idempotent) and a Full Sync repairs a collector. Its timeout is 600
+  seconds (60 for the other actions); the web server's own request limit, which
+  the worker does not control, must allow it: set the web server and PHP-FPM
+  request limits (for example `max_execution_time`, `request_terminate_timeout`,
+  the proxy read timeout) to at least 600 seconds for this route, or Sync may be
+  cut off (the outcome is then unknown, and repeating is safe). The old page also ran Sync inside the request. A collector that is down raises the
+  library's "poller down" warning; the worker counts the distinct collectors and
+  the page shows the number instead of returning to the list.
+
+Every attempt that reaches the worker is audited once per template as
+`device-template.delete`, `.duplicate` or `.sync` under one correlation id,
+refusals included; a request the controller refuses first (no session, no realm,
+bad selection or token) is not, as for the editor. A secondary
+collector refuses all of these. The controller refuses a missing session or
+realm, a missing, repeated-only, malformed, out-of-range or oversized selection
+(400), a bad token, an extra field or a selection that is not the URL's (422)
+before any write; an unreachable worker on the read is 503 with `Retry-After`,
+and an unknown write outcome is 502.
+
+Differences from legacy:
+- Delete, Duplicate and Sync need a confirmation with a CSRF token and the
+  revisions; the old serialized `selected_items` form answers 409 on the shim.
+- A template that no longer exists is 404 for the whole selection; legacy
+  skipped it silently (duplicate) or deleted nothing for it.
+- A delete of a template in use is refused on the server. The old page only
+  disabled the checkbox of such a row; its back end detached the devices when a
+  request named the template anyway.
+- The title format must be single-line text of at most 255 characters and give
+  names of at most 100 characters; legacy truncated or failed on the column.
+- The old filters Class, Graph Template and Devices-in-use are not offered by
+  the Symfony list (it filters on name, page size and sort), so the shim drops
+  them when it forwards. They are a decision for the list batch.
+- The `device_template_top` plugin hook, which printed into the legacy page,
+  does not run (the recorded Twig-page precedent above). Hooks inside the
+  library functions, such as `add_graph_template_to_host`, still run in the
+  worker.
+- Selection is limited to 100 templates at a time, as the other native lists.
+
+Rollback: revert restores the PHP page; rows written by either path stay valid.
+Rollback does not undo a delete, duplicate or sync that was already made.
+
+### Aggregate template bulk Delete
+
+The aggregate template list at `/templates/aggregates` has a checkbox column and a
+Delete selected button that opens one confirmation page,
+`/templates/aggregates/actions/delete?ids[]=...`, for the whole selection (1 to 100
+templates). `aggregate_templates.php` still serves the editor, the list link "Bulk
+actions and advanced filters" is replaced by the native button, and Create and the
+template names still open the PHP editor until its slice ships. The confirmation names each
+template with the number of aggregate graphs that use it, carries a CSRF token, the
+selection and one revision per template, and posts to the same URL. GET never
+writes.
+
+Delete runs in `bin/legacy-aggregate-template-editor.php` as `select` and `delete`:
+one worker call per action for the whole selection (the confirmation adds one
+read), one primary-database transaction, the actor's console and Aggregate
+Templates (realm 5) realms rechecked under shared locks and the selected rows
+locked `FOR UPDATE` in id order. Each template's revision (its columns and the
+number of `aggregate_graphs` rows that name it) must still match the confirmation,
+so a template renamed, or an aggregate graph created from or detached from it,
+after the page was shown answers 409 and nothing is written. A template that no
+longer exists answers 404.
+
+The worker runs the statements the Delete branch of `aggregate_form_actions()` ran, in their order: the
+template row, its `aggregate_graph_templates_item` rows, its
+`aggregate_graph_templates_graph` row, then the aggregate graphs that used it are
+detached (`aggregate_template_id = 0, template_propogation = ''`), not deleted. It
+reads back that none of the four remains and audits every template of the attempt
+(`aggregate-template.delete`). Legacy had no in-use rule and no duplicate action,
+so neither exists here. Differences from the old page: a selection that names a
+template that no longer exists is refused instead of silently skipped; the
+confirmation shows how many graphs will stop following a template; Delete with
+nothing selected is a 400 instead of message 40. Known race, deferred: an
+aggregate graph created from a template by a concurrent request after the check
+can commit after the delete, leaving a graph that names a deleted template; the
+legacy page had the same gap and the table has no foreign key.
+
+Only the worker deletes aggregate templates. While the old page and the Symfony
+routes coexist, the Delete form of `aggregate_templates.php` (its confirmation and
+its confirmed submission, `drp_action=1`) answers 409 and writes nothing, as the
+device template legacy route does for a replayed form: it cannot check a revision or lock the rows. Its
+statements and the confirmation markup are removed from the page. Any other
+`drp_action` redirects to the list. The old list still draws its Delete dropdown, which now ends in that 409; the page goes away with the shim slice. The shim slice that follows makes
+`aggregate_templates.php` a `LegacyPageForwarder` shim.
+
 ### Data query settings
 
 The settings of a data query (`data_queries.php?action=edit`: name,
 description, XML path and Data Input Method) use Symfony routes, Forms and Twig
 at `/data-collection/queries/new` and `/data-collection/queries/{id}/edit`. The
-list, its bulk actions and the Associated Graph Templates stay on the legacy
-page, which now shows the settings read-only and links to the new editor. Both
+list's bulk actions and the Associated Graph Templates moved later; see
+[Data query actions and associations](#data-query-actions-and-associations). Both
 routes require console access and the Data Queries realm (13) through
 `DataQueryAccess`, which applies the reviewed data input account and realm
 rules, before anything is read.
@@ -3267,6 +3519,35 @@ Differences from legacy:
   an old settings form posted again answers 409 with
   `Cache-Control: private, no-store` without saving.
 
+### Plugin Management
+
+Plugin Management (`plugins.php`) is a set of Symfony routes and Twig templates
+under `/plugins`; `plugins.php` forwards there. The list and every action
+require console access (realm 8) and realm 101 through `RealmVoter` before
+the request is read. Actions are POST
+forms with a CSRF token. They run in `bin/legacy-plugin-action.php`, which calls
+the same `lib/plugins.php` functions as the old page, so plugin hooks keep their
+names, arguments and order. Plugins still run in the same PHP process and are
+not isolated. The list runs in `bin/legacy-plugin-list.php`, which keeps the
+stored `sess_plugins_*` filters and the old-record cleanup. Routes, outcomes,
+differences, verification and rollback are in the
+[migration record](migrations/plugin-management.md).
+
+### Data query actions and associations
+
+The rest of `data_queries.php` uses Symfony routes, Forms and Twig under
+`/data-collection/queries`: the bulk Delete and Duplicate actions, the
+Associated Graph Templates page, the association editor with its data source
+mappings, and the graph and data source suggested values. `data_queries.php` is
+a `LegacyPageForwarder` shim; old links redirect and a posted legacy form gets
+409. Every route requires console realm 8 and the Data Queries realm (13)
+through `DataQueryTemplateAccess` before any read. Writes are POST with CSRF,
+carry revisions, run in one audited transaction on the primary collector, and
+refuse to delete a data query or association that graphs use. The XML output
+columns come from the unchanged `get_data_query_array()` through
+`bin/legacy-data-query-fields.php`. Scope, outcome codes, behaviour differences
+and rollback are in [data query templates](migrations/data-query-templates.md).
+
 ## System Utilities diagnostic views
 
 The [ten instance browsing views](migrations/instance-catalogs-batch-10.md) add
@@ -3282,6 +3563,17 @@ and the two device caches. These views receive explicit read models and retain
 current-account, realm and device permissions. Maintenance actions, detailed
 legacy diagnostics and plugin entries keep their existing paths. The slice does
 not retire `utilities.php` or claim a reduction in its global statements.
+
+### RRD Cleaner and spike removal
+
+The [RRD Cleaner and spike removal slice](migrations/rrd-cleaner-spike-removal.md)
+turns `rrdcleaner.php` and `spikekill.php` into forwarding shims. The RRD Cleaner
+list, filters and preferences are Twig views. Queueing files and rescanning are
+confirmed POSTs with CSRF; the legacy GET actions only open those confirmations.
+Spike removal is a POST-only route that the graph page's existing request reaches.
+`RealmVoter` and the new `KADUPUL_VIEW_GRAPH` attribute of `ResourceAccessVoter`
+decide access behind the native session firewall. Removal of queued files stays
+with `poller_maintenance.php`. LTS is unchanged.
 
 ### Data Source Troubleshooter
 
@@ -3377,6 +3669,22 @@ views for stored user/group grants, preferences and login options. It extends
 the identity relationship reader without changing preference inheritance,
 plugin settings, authorization evaluation or legacy writes.
 
+Eleven further sets of ten read-only views extend the existing catalogs with
+stored details: [template details](migrations/template-details-batch-10.md),
+[stored configuration](migrations/configuration-details-batch-10.md),
+[usage and topology](migrations/usage-topology-batch-10.md),
+[report and plugin definitions](migrations/report-plugin-details-batch-10.md),
+[discovery and collector status](migrations/operational-status-batch-10.md),
+[account and template references](migrations/account-template-references-batch-10.md),
+[template dependencies](migrations/template-dependencies-batch-10.md),
+[function references](migrations/function-references-batch-10.md),
+[collection references](migrations/collection-references-batch-10.md),
+[graph presentation settings](migrations/graph-presentation-batch-10.md) and
+[polling and queue inspection](migrations/queue-inspection-batch-10.md). Each view
+checks console access and every realm its data needs before parsing filters or
+reading, uses the shared list filters and configured page size, and links back to
+the existing PHP editor, which stays the only write path.
+
 The [RRDtool web-context input boundary](migrations/rrd-web-context-input.md)
 passes viewer state explicitly to the local-process adapter. The procedural
 caller still owns cookie/configuration integration; session release and timezone
@@ -3386,3 +3694,26 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+### Template export, template import and package import
+
+The [template exchange slice](migrations/template-exchange.md) turns
+`templates_export.php`, `templates_import.php` and `package_import.php` into
+forwarding shims. The pages are Twig forms behind the native session firewall;
+`RealmVoter` decides realm 16 or 17 before any read. Export and import are
+POSTs with CSRF. An import is staged per account, previewed and then confirmed.
+A package's signature is checked against the built-in keys before it is staged
+or parsed. The legacy worker `bin/legacy-template-exchange.php` rechecks the
+account and runs the existing `lib/import.php` and `lib/export.php` code. LTS is
+unchanged.
+
+## CSP report endpoint
+
+`csp_report.php` forwards to the anonymous `app.php/csp-report` route. The
+route keeps the legacy replies (405 for any method but POST, 400 with a
+plain-text reason, 204 for an accepted report), the 16 KB body limit and the
+30 logged reports per client address and minute, now counted by a Symfony
+rate limiter under `var/`. It reads no session, setting or database row. See
+[the graph viewing batch record](migrations/graph-viewing-batch.md) for the
+behaviour table, the measured kernel cost and why the graph pages of the same
+batch wait for the Symfony guest authenticator.
