@@ -19,9 +19,16 @@ use Kadupul\IdentityAccess\Application\Port\TwoFactorCredentials;
 use Kadupul\IdentityAccess\Domain\TwoFactor\RecoveryCodes;
 use Kadupul\IdentityAccess\Domain\TwoFactor\Totp;
 use Kadupul\IdentityAccess\Infrastructure\Crypto\TwoFactorKeyFile;
+use Kadupul\IdentityAccess\Infrastructure\Persistence\DbalTwoFactorCredentials;
+use Kadupul\IdentityAccess\Domain\CredentialGeneration;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller\AccountTwoFactorController;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller\TwoFactorController;
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorAuthenticator;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use Kadupul\Platform\Infrastructure\Symfony\Csrf\CsrfTokenIds;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 /**
  * The second factor on the session firewall (ADR 0015, decision 8): the
@@ -267,6 +274,8 @@ final class TwoFactorNativeTest extends NativeFirewallTestCase
         $this->request('POST', self::TWO_FACTOR, ['action' => 'skip', '_csrf_token' => $this->formToken('two_factor_skip')], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
 
         self::assertSame('/kadupul/index.php', $this->response()->headers->get('Location'));
+        self::assertContains("AUTH LOGIN: User 'admin' postponed second-factor enrolment from IP Address '127.0.0.1'", $this->log);
+        self::assertNotContains("AUTH LOGIN: User 'admin' verified the second factor from IP Address '127.0.0.1'", $this->log);
         $this->request('GET', '/account/two-factor');
         self::assertSame(200, $this->response()->getStatusCode());
     }
@@ -402,6 +411,126 @@ final class TwoFactorNativeTest extends NativeFirewallTestCase
 
         self::assertSame(403, $this->response()->getStatusCode());
         self::assertSame('1', (string) $this->database->fetchOne('SELECT confirmed FROM user_auth_two_factor WHERE user_id = 1'));
+    }
+
+    public function testOpeningAnExpiredStepStartsAgainFromThePassword(): void
+    {
+        $this->enrol(1);
+        $this->login('admin', self::PASSWORD);
+
+        $this->now = $this->now->modify('+301 seconds');
+        $this->request('GET', self::TWO_FACTOR);
+
+        self::assertSame('/login', $this->response()->headers->get('Location'));
+        self::assertSame(TwoFactorAuthenticator::EXPIRED, $this->followedError());
+    }
+
+    public function testAnEnrolmentStepWithoutItsKeyIsReportedAndLogged(): void
+    {
+        $this->setting('two_factor_enrol_by', (string) ($this->now->getTimestamp() - 1));
+        $this->login('admin', self::PASSWORD);
+        rename($this->keyDirectory . '/two-factor.key', $this->keyDirectory . '/moved.key');
+        $this->service(TwoFactorKeyFile::class)->reload();
+
+        $this->request('GET', self::TWO_FACTOR);
+
+        self::assertSame(503, $this->response()->getStatusCode());
+        self::assertSame(TwoFactorAuthenticator::UNAVAILABLE, $this->pageError());
+        self::assertSame(0, $this->nodes('//form[@id="two_factor"]//input[@name="action" and @value="enrol"]'));
+        self::assertCount(1, array_filter($this->log, static fn(string $line): bool => str_starts_with($line, "AUTH LOGIN FAILED: The second factor of user 'admin' is unavailable: ")));
+    }
+
+    public function testAnAccountEnrolledSinceThePasswordStepStartsAgainToVerify(): void
+    {
+        $this->setting('two_factor_enrol_by', (string) ($this->now->getTimestamp() - 1));
+        $this->login('admin', self::PASSWORD);
+        $this->enrol(1);
+
+        $this->request('GET', self::TWO_FACTOR);
+
+        self::assertSame('/login', $this->response()->headers->get('Location'));
+        self::assertSame(TwoFactorAuthenticator::EXPIRED, $this->followedError());
+    }
+
+    public function testAForcedPasswordChangeOutlastsTheSecondFactor(): void
+    {
+        $this->database->executeStatement("UPDATE user_auth SET must_change_password = 'on' WHERE id = 1");
+        $this->enrol(1);
+
+        $this->signIn($this->code());
+
+        self::assertSame('/account/password', $this->response()->headers->get('Location'));
+        $this->request('GET', '/account/two-factor');
+        self::assertSame('/account/password', $this->response()->headers->get('Location'));
+    }
+
+    public function testTheAccountPageRefusesMalformedFieldsAndReportsAMissingKey(): void
+    {
+        $this->login('admin', self::PASSWORD);
+        $this->request('GET', '/account/two-factor');
+        $token = $this->formToken('two_factor_enrol');
+
+        $this->request('POST', '/account/two-factor', ['action' => ['enrol'], 'code' => '000000', '_csrf_token' => $token], [], ['HTTP_SEC_FETCH_SITE' => self::SAME_ORIGIN]);
+        self::assertSame(400, $this->response()->getStatusCode());
+
+        rename($this->keyDirectory . '/two-factor.key', $this->keyDirectory . '/moved.key');
+        $this->service(TwoFactorKeyFile::class)->reload();
+        $this->database->delete('user_auth_two_factor', ['user_id' => 1]);
+        $this->request('GET', '/account/two-factor');
+        self::assertSame(503, $this->response()->getStatusCode());
+        self::assertSame(TwoFactorAuthenticator::UNAVAILABLE, $this->pageError());
+        self::assertSame(0, $this->nodes('//form[@id="two_factor_enrol"]'));
+    }
+
+    public function testRecoveryCodesAreNotIssuedForAFactorRemovedMeanwhile(): void
+    {
+        $armed = false;
+        $credentials = new DbalTwoFactorCredentials($this->database);
+        $racing = $this->createStub(TwoFactorCredentials::class);
+        foreach (get_class_methods(TwoFactorCredentials::class) as $method) {
+            $racing->method($method)->willReturnCallback(static function (mixed ...$arguments) use ($credentials, $method, &$armed): mixed {
+                if ($method === 'replaceRecoveryCodes' && $armed) {
+                    // Another session removed the factor after this one verified its code.
+                    $credentials->remove($arguments[0]);
+                }
+
+                return $credentials->{$method}(...$arguments);
+            });
+        }
+        $this->container->set(TwoFactorCredentials::class, $racing);
+        $this->enrol(1);
+        $this->signIn($this->code());
+        $this->request('GET', '/account/two-factor');
+        $token = $this->formToken('two_factor_regenerate');
+
+        $armed = true;
+        $this->now = $this->now->modify('+30 seconds');
+        $this->account('regenerate', $this->code(), $token);
+
+        self::assertSame(409, $this->response()->getStatusCode());
+        self::assertSame(0, $this->nodes('//ol[@id="recovery_codes"]/li'));
+        self::assertSame(0, (int) $this->database->fetchOne('SELECT COUNT(*) FROM user_auth_two_factor_recovery WHERE user_id = 1'));
+        self::assertNotContains("AUTH User 'admin' replaced the second-factor recovery codes.", $this->log);
+    }
+
+    public function testTheSecondFactorRoutesFailClosedWithoutTheFirewall(): void
+    {
+        $account = $this->service(AccountTwoFactorController::class);
+        try {
+            $account($this->directRequest('GET', null));
+            self::fail('the account page needs a signed-in account');
+        } catch (\LogicException $error) {
+            self::assertSame('The firewall admits only a signed-in account here.', $error->getMessage());
+        }
+
+        $user = new AccountUser(1, 'admin', 0, '', true, false, false, CredentialGeneration::fromHex(str_repeat('a', 64)));
+        $pending = new TwoFactorPendingToken($user, 'main', $this->now->getTimestamp(), false);
+        $step = $this->service(TwoFactorController::class);
+        $response = $step($this->directRequest('POST', $pending), $this->service(AuthenticationUtils::class));
+        self::assertSame(self::TWO_FACTOR, $response->headers->get('Location'), 'a code is only ever checked by the authenticator');
+
+        $this->expectExceptionObject(new \LogicException('No second factor is pending.'));
+        $this->service(TwoFactorAuthenticator::class)->authenticate($this->directRequest('POST', null));
     }
 
     private function account(string $action, string $code, string $token): void

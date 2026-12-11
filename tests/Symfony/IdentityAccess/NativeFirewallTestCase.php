@@ -20,7 +20,12 @@ use Kadupul\Platform\Contract\OperatorLog;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
 /**
  * A kernel on the session firewall against MariaDB and the cacti.sql
@@ -171,6 +176,27 @@ abstract class NativeFirewallTestCase extends TestCase
                 $this->cookies[$cookie->getName()] = $cookie->getValue();
             }
         }
+    }
+
+    /**
+     * A request handed to a controller without the firewall in front, as a
+     * misconfigured access rule would let through: the controllers' own
+     * guards must still fail closed.
+     *
+     * @param array<string, mixed> $parameters
+     */
+    protected function directRequest(string $method, ?TokenInterface $token, array $parameters = []): Request
+    {
+        $request = Request::create('http://localhost/', $method, $parameters, [], [], ['REMOTE_ADDR' => '127.0.0.1']);
+        $request->setSession(new Session(new MockArraySessionStorage()));
+        $stack = $this->container->get('request_stack');
+        self::assertInstanceOf(RequestStack::class, $stack);
+        $stack->push($request);
+        $tokens = $this->container->get('security.token_storage');
+        self::assertInstanceOf(TokenStorageInterface::class, $tokens);
+        $tokens->setToken($token);
+
+        return $request;
     }
 
     protected function response(): Response

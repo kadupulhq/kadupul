@@ -137,6 +137,10 @@ final class TwoFactorAuthenticator extends AbstractAuthenticator implements Inte
 
                     return true;
                 }
+                if ($action === self::ACTION_SKIP) {
+                    // Postponing enrolment verifies nothing; without a result the success log says it was postponed.
+                    return true;
+                }
                 $request->attributes->set(self::RESULT, $result);
                 if ($result->verified()) {
                     return true;

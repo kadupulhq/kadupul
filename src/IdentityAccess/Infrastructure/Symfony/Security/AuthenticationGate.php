@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Kadupul\IdentityAccess\Infrastructure\Symfony\Security;
 
 use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\Controller\LogoutController;
+use Kadupul\IdentityAccess\Infrastructure\Symfony\Security\TwoFactor\TwoFactorPendingToken;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,7 +25,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  * every page to auth_changepassword.php. Voters never see such a request.
  *
  * Runs right after the firewall (priority 8), so it also covers routes whose
- * access_control or voters would otherwise admit the token.
+ * access_control or voters would otherwise admit the token. A token still
+ * waiting for its second factor is left to access_control, which admits it
+ * only to the public routes; the mark takes effect on the token that step issues.
  */
 final readonly class AuthenticationGate implements EventSubscriberInterface
 {
@@ -48,7 +51,10 @@ final readonly class AuthenticationGate implements EventSubscriberInterface
         }
 
         $token = $this->tokens->getToken();
-        if ($token === null || !$token->hasAttribute(LocalLoginAuthenticator::PASSWORD_CHANGE_REQUIRED)) {
+        // A pending second factor comes first: access control keeps that token
+        // on the second-factor step, whose new token carries the mark on.
+        if ($token === null || $token instanceof TwoFactorPendingToken
+            || !$token->hasAttribute(LocalLoginAuthenticator::PASSWORD_CHANGE_REQUIRED)) {
             return;
         }
 
