@@ -144,7 +144,7 @@ final class DeviceTemplateEditorRoutesTest extends TestCase
         self::assertStringNotContainsString('/graph-templates/add', $new);
         self::assertSame(200, $this->get('/templates/devices/3/edit?saved[]=1')->getStatusCode());
         foreach (['1' => 'Device template saved.', 'linked' => 'Item added to the device template.', 'unlinked' => 'Item removed from the device template.'] as $flag => $message) {
-            self::assertStringContainsString($message, (string) $this->get('/templates/devices/3/edit?saved=' . $flag)->getContent());
+            self::assertStringContainsString('<output>' . $message . '</output>', (string) $this->get('/templates/devices/3/edit?saved=' . $flag)->getContent());
         }
         self::assertSame('', (string) $this->kernel->handle(Request::create('/templates/devices/3/edit', 'HEAD'))->getContent());
     }

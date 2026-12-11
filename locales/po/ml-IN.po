@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malayalam Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-10 01:09-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malayalam\n"
@@ -127,11 +126,10 @@ msgstr "ഗ്രാഫ്(കൾ) ബന്ധപ്പെടുത്തുക
 msgid "Associate with Aggregate"
 msgstr "അഗ്രഗേറ്റുമായി ബന്ധപ്പെടുത്തുക"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: lib/clog_webapi.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
@@ -184,10 +182,10 @@ msgstr "താഴെ കൊടുത്തിരിക്കുന്ന ഗ്�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ്(കൾ) ട്രീ ശാഖയ്ക്ക് കീഴിൽ സ്ഥാപിക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php lib/clog_webapi.php
-#: lib/html.php lib/html_reports.php managers.php pollers.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "തുടരുക"
 
@@ -512,18 +510,10 @@ msgstr "അഗ്രഗേറ്റ് ഗ്രാഫ് പുനർനിർ�
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "അഗ്രഗേറ്റ് ടെംപ്ലേറ്റ് ക്രമീകരണങ്ങൾ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ഗ്രാഫ് ക്രമീകരണങ്ങൾ പരിശോധിക്കുക."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "താഴെ കൊടുത്തിരിക്കുന്ന അഗ്രഗേറ്റ് ഗ്രാഫ് ടെംപ്ലേറ്റ്(കൾ) ഇല്ലാതാക്കാൻ 'തുടരുക' ക്ലിക്ക് ചെയ്യുക."
-
 #: aggregate_templates.php data_sources.php data_templates.php
 #: graph_templates.php
 msgid "Deletable"
 msgstr "ഇല്ലാതാക്കാവുന്നത്"
-
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "കളർ ടെംപ്ലേറ്റ്(കൾ) ഇല്ലാതാക്കുക"
 
 #: aggregate_templates.php graphs.php include/global_arrays.php
 #: include/global_form.php lib/html_reports.php tree.php
@@ -550,6 +540,10 @@ msgstr "ടെംപ്ലേറ്റ് ശീർഷകം"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "ടെംപ്ലേറ്റുകൾ"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format

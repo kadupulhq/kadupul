@@ -132,7 +132,7 @@ final class AdministrationListRoutesTest extends TestCase
             self::assertTrue(@$dom->loadHTML($html));
             $xpath = new \DOMXPath($dom);
             self::assertSame(10, $xpath->query('//table[@id="administration-list"]/tbody/tr')->length);
-            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::DiscoveredDevices], true);
+            $native = in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DataQueries, ListScreen::Trees, ListScreen::Networks, ListScreen::DeviceTemplates, ListScreen::AggregateTemplates, ListScreen::DiscoveredDevices], true);
             self::assertSame(count($screen->columns()) + ($native ? 1 : 0), $xpath->query('//table[@id="administration-list"]/thead/tr/th[@scope="col"]')->length);
             // The device templates' usage switch is a checkbox of the filter form.
             // The usage switch is a checkbox of the filter form on the two template lists that have one.
@@ -160,6 +160,18 @@ final class AdministrationListRoutesTest extends TestCase
                     self::assertStringContainsString('/templates/devices/actions/' . $operation, $html);
                 }
                 self::assertStringContainsString('Select up to 100 rows at a time.', $html);
+                continue;
+            }
+            if ($screen === ListScreen::AggregateTemplates) {
+                // Delete is a Symfony route; creating and editing a template still open aggregate_templates.php until its editor moves.
+                self::assertContains('/monitor/aggregate_templates.php?action=edit', $links);
+                self::assertContains('/monitor/aggregate_templates.php?action=edit&id=7', $links);
+                self::assertStringNotContainsString('Bulk actions and advanced filters', $html);
+                self::assertStringContainsString('/templates/aggregates/actions/delete', $html);
+                self::assertStringNotContainsString('/templates/aggregates/actions/duplicate', $html);
+                self::assertStringContainsString('Select up to 100 rows at a time.', $html);
+                self::assertStringContainsString('Changes use the existing administration forms.', $html);
+                self::assertStringNotContainsString('advanced filters', $html);
                 continue;
             }
             if ($screen === ListScreen::Trees) {
@@ -659,6 +671,11 @@ final class AdministrationListRoutesTest extends TestCase
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Découvrir la sélection maintenant', (string) $response->getContent());
                 self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+            } elseif ($screen === ListScreen::AggregateTemplates) {
+                self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
+                self::assertStringContainsString('Supprimer la sélection', (string) $response->getContent());
+                self::assertStringContainsString('Sélectionnez jusqu’à 100 lignes à la fois.', (string) $response->getContent());
+                self::assertStringContainsString('aria-label="Sélectionner Router &lt;img', (string) $response->getContent());
             } elseif (in_array($screen, [ListScreen::SnmpOptions, ListScreen::GraphRules, ListScreen::TreeRules, ListScreen::DeviceTemplates, ListScreen::DataQueries], true)) {
                 self::assertStringNotContainsString('Actions groupées et filtres avancés', (string) $response->getContent());
                 self::assertStringContainsString('Dupliquer la sélection', (string) $response->getContent());

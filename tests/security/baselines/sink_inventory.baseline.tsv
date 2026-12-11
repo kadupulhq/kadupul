@@ -578,8 +578,7 @@ header_redirect	./aggregate_templates.php:156	        header('Location: aggregat
 header_redirect	./aggregate_templates.php:235	        header('Location: aggregate_templates.php?header=false&action=edit&id=' . $id);
 header_redirect	./aggregate_templates.php:242	            header('Location: aggregate_templates.php?header=false&action=edit&id=' . $id);
 header_redirect	./aggregate_templates.php:249	    header('Location: aggregate_templates.php?header=false&action=edit&id=' . (empty($id) ? get_nfilter_request_var('id') : $id));
-header_redirect	./aggregate_templates.php:283	        header('Location: aggregate_templates.php?header=false');
-header_redirect	./aggregate_templates.php:321	        header('Location: aggregate_templates.php?header=false');
+header_redirect	./aggregate_templates.php:277	    header('Location: aggregate_templates.php?header=false');
 header_redirect	./aggregate_templates.php:56	        header('Location: aggregate_templates.php?header=false&action=edit&id=' . get_nfilter_request_var('id'));
 header_redirect	./aggregate_templates.php:91	        header('Location: aggregate_templates.php?header=false&action=edit&id=' . get_nfilter_request_var('id'));
 header_redirect	./aggregate_templates.php:99	        header('Location: aggregate_templates.php?header=false&action=edit&id=' . get_nfilter_request_var('id'));

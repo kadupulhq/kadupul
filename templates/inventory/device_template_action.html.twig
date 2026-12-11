@@ -17,4 +17,4 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% set used_message = t('Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device.', {}, 'device_template') %}
 {% set cancel_url = path('admin_device_templates') %}
 {% block extra_fields %}{% if form.title_format is defined %}{{ form_row(form.title_format) }}{% endif %}{% endblock %}
-{% block items %}{% for template in templates %}<li>{{ template.name }}{% if operation != 'duplicate' %} ({{ 'Devices using it: %count%'|trans({'%count%': template.devices}, 'device_template') }}){% endif %}</li>{% endfor %}{% endblock %}
+{% set item_names = templates|map(template => operation != 'duplicate' ? template.name ~ ' (' ~ 'Devices using it: %count%'|trans({'%count%': template.devices}, 'device_template') ~ ')' : template.name) %}

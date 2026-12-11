@@ -260,82 +260,22 @@ function aggregate_get_graph_items($table, $id) {}
  */
 function aggregate_form_actions()
 {
-    global $aggregate_actions;
-
     /* ================= input validation ================= */
     get_filter_request_var('drp_action');
     /* ==================================================== */
 
-    /* if we are to save this form, instead of display it */
-    if (isset_request_var('selected_items')) {
-        $selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
+    // Delete selected moved to /templates/aggregates/actions/delete. While both pages coexist, an
+    // old form must neither confirm nor delete: the Symfony page checks a revision this one cannot.
+    if (get_nfilter_request_var('drp_action') == '1') {
+        http_response_code(409);
+        header('Cache-Control: private, no-store');
+        print html_escape(__('This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected.'));
 
-        if ($selected_items != false) {
-            if (get_nfilter_request_var('drp_action') == '1') { /* delete */
-                db_execute('DELETE FROM aggregate_graph_templates WHERE ' . array_to_sql_or($selected_items, 'id'));
-                db_execute('DELETE FROM aggregate_graph_templates_item WHERE ' . array_to_sql_or($selected_items, 'aggregate_template_id'));
-                db_execute('DELETE FROM aggregate_graph_templates_graph WHERE ' . array_to_sql_or($selected_items, 'aggregate_template_id'));
-                db_execute("UPDATE aggregate_graphs SET aggregate_template_id=0, template_propogation='' WHERE " . array_to_sql_or($selected_items, 'aggregate_template_id'));
-            }
-        } else {
-        }
-
-        header('Location: aggregate_templates.php?header=false');
         exit;
     }
 
-    /* setup some variables */
-    $aggregate_list = '';
-    $i = 0;
-
-    /* loop through each of the color templates selected on the previous page and get more info about them */
-    foreach ($_POST as $var => $val) {
-        if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
-            /* ================= input validation ================= */
-            input_validate_input_number($matches[1]);
-            /* ==================================================== */
-            $aggregate_list .= '<li>' . html_escape(db_fetch_cell_prepared('SELECT name FROM aggregate_graph_templates WHERE id = ?', array($matches[1]))) . '</li>';
-            $aggregate_array[] = $matches[1];
-        }
-    }
-
-    top_header();
-
-    form_start('aggregate_templates.php');
-
-    html_start_box(escape_page_action($aggregate_actions, get_nfilter_request_var('drp_action')), '60%', '', '3', 'center', '');
-
-    if (isset($aggregate_array) && cacti_sizeof($aggregate_array)) {
-        if (get_nfilter_request_var('drp_action') == '1') { /* delete */
-            print "<tr>
-					<td class='textArea'>
-						<p>" . __('Click \'Continue\' to Delete the following Aggregate Graph Template(s).') . "</p>
-						<div class='itemlist'><ul>$aggregate_list</ul></div>
-					</td>
-				</tr>";
-
-            $save_html = "<input type='button' class='ui-button ui-corner-all ui-widget cactiReturnTo' value='" . __esc('Cancel') . "'>&nbsp;<input type='submit' class='ui-button ui-corner-all ui-widget' value='" . __esc('Continue') . "' title='" . __esc('Delete Color Template(s)') . "'>";
-        }
-    } else {
-        raise_message(40);
-        header('Location: aggregate_templates.php?header=false');
-        exit;
-    }
-
-    print "<tr>
-		<td class='saveRow'>
-			<input type='hidden' name='action' value='actions'>
-			<input type='hidden' name='selected_items' value='" . (isset($aggregate_array) ? serialize($aggregate_array) : '') . "'>
-			<input type='hidden' name='drp_action' value='" . html_escape(get_nfilter_request_var('drp_action')) . "'>
-			$save_html
-		</td>
-	</tr>";
-
-    html_end_box();
-
-    form_end();
-
-    bottom_footer();
+    header('Location: aggregate_templates.php?header=false');
+    exit;
 }
 
 /**

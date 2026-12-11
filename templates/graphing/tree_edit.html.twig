@@ -10,7 +10,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed Symfony route. #}
     <p><a href="{{ path('admin_trees') }}">{{ 'Back to Trees'|trans }}</a></p>
     <h1>{% if tree %}{{ 'Trees [edit: %name%]'|trans({'%name%': tree.name}) }}{% else %}{{ 'Trees [new]'|trans }}{% endif %}</h1>
-    {% if saved %}<p role="status">{{ 'Save Successful.'|trans }}</p>{% endif %}
+    {% if saved %}<output>{{ 'Save Successful.'|trans }}</output>{% endif %}
     {% if tree and lock %}
         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed route with the numeric tree ID and a fixed operation. #}
         {{ form_start(lock, {action: path('graph_tree_lock', {id: tree.id, operation: tree.locked ? 'unlock' : 'lock'})}) }}
