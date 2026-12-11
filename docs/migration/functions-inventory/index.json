@@ -1394,7 +1394,7 @@
             "name": "get_guest_account",
             "start_line": 3406,
             "end_line": 3420,
-            "fan_out_core": 19,
+            "fan_out_core": 20,
             "target_module": "IdentityAccess",
             "wave": 4,
             "status": "not assessed",

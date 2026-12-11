@@ -7,7 +7,24 @@ security:
     password_hashers:
         legacy_native:
             id: Kadupul\IdentityAccess\Infrastructure\Legacy\LegacyPasswordHasher
+        legacy_md5:
+            id: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\LegacyMd5PasswordHasher
+        # ADR 0015, decision 5: PHP's password_hash() on raw bytes, never
+        # Symfony's prehashing "auto"; MD5 records rehash on login.
+        Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUser:
+            id: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\PhpPasswordHasher
+            migrate_from:
+                - legacy_md5
+    providers:
+        kadupul_accounts:
+            id: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserProvider
     firewalls:
+        # REST routes are denied unless a later change opens them explicitly.
+        api:
+            pattern: ^/v1(?:/|$)
+            stateless: true
+            provider: kadupul_accounts
+            user_checker: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\AccountUserChecker
         native_session:
             request_matcher: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionRoutes
             stateless: true
@@ -15,3 +32,5 @@ security:
                 - Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
             entry_point: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAuthenticator
             access_denied_handler: Kadupul\IdentityAccess\Infrastructure\Symfony\Security\NativeSessionAccessDenied
+    access_control:
+        - { path: ^/v1(?:/|$), roles: IS_AUTHENTICATED_FULLY }
