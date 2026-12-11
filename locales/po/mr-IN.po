@@ -99,7 +99,7 @@ msgstr "एकत्रित आलेख पुनर्निर्मित�
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "एकत्रित आलेख सेटिंग्जची पुष्टी करता आली नाही. इतर सेटिंग्ज आधीच जतन केल्या असू शकतात; पुन्हा प्रयत्न करण्यापूर्वी त्या तपासा."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "एकत्रित घटक जतन करता आले नाहीत. इतर आलेख सेटिंग्ज आधीच जतन केल्या असू शकतात; पुन्हा प्रयत्न करण्यापूर्वी त्या तपासा."
 
@@ -107,7 +107,7 @@ msgstr "एकत्रित घटक जतन करता आले ना�
 msgid "Align"
 msgstr "संरेखित करा"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "सर्व घटक"
 
@@ -126,26 +126,24 @@ msgstr "आलेख संलग्न करा"
 msgid "Associate with Aggregate"
 msgstr "एकत्रित आलेखाशी संलग्न करा"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "रद्द करा"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "साफ करा"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "फिल्टर्स साफ करा"
 
@@ -181,10 +179,9 @@ msgstr "एकत्रित आलेखातून खालील आले
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "खालील एकत्रित आलेख वृक्ष शाखेखाली ठेवण्यासाठी 'पुढे जा' वर क्लिक करा."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "सुरू ठेवा"
 
@@ -200,20 +197,18 @@ msgstr "सामान्य आलेखांमध्ये रूपां�
 msgid "Create New Aggregate from Aggregates"
 msgstr "एकत्रित आलेखांमधून नवीन एकत्रित आलेख तयार करा"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "डीफॉल्ट"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "हटवा"
 
@@ -237,10 +232,9 @@ msgstr "आलेख विभक्त करा"
 msgid "Disassociate with Aggregate"
 msgstr "एकत्रित आलेखातून विभक्त करा"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "जा"
@@ -265,9 +259,8 @@ msgstr "ग्राफ"
 msgid "Hide Item Details"
 msgstr "घटक तपशील लपवा"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "टेम्पलेट वापरण्यासाठी एकत�
 msgid "New Aggregate"
 msgstr "नवीन एकत्रित आलेख"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "नाही"
 
@@ -353,7 +345,7 @@ msgstr "ट्रीवर ठेवा (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "पुढे जाण्यासाठी कृपया 'Return' दाबा."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "उपसर्ग प्रतिस्थापन मूल्ये"
 
@@ -381,20 +373,19 @@ msgstr "अहवाल नाव"
 msgid "Return"
 msgstr "परत जा"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "शोधा"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "फिल्टर सेट/रीफ्रेश करा"
 
@@ -406,8 +397,7 @@ msgstr "दर्शवा"
 msgid "Show Item Details"
 msgstr "आयटम तपशील दर्शवा"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "आकार"
 
@@ -446,8 +436,7 @@ msgstr "निवडलेल्या लेगसी एग्रीगेट�
 msgid "Timespan"
 msgstr "टाइमस्पॅन"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "एकूण"
 
@@ -459,10 +448,10 @@ msgstr "आलेख डीबग मोड बंद करा"
 msgid "Turn On Graph Debug Mode"
 msgstr "आलेख डीबग मोड चालू करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "होय"
 
@@ -470,7 +459,7 @@ msgstr "होय"
 msgid "You currently have no reports defined."
 msgstr "सध्या तुमच्याकडे कोणतेही अहवाल परिभाषित केलेले नाहीत."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "तुम्ही एग्रीगेट आलेखामध्ये उपसर्गासाठी ही प्रतिस्थापन मूल्ये वापरू शकता"
 
@@ -478,70 +467,6 @@ msgstr "तुम्ही एग्रीगेट आलेखामध्य�
 #, php-format
 msgid "[edit: %s]"
 msgstr "[संपादन: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "एकत्रित टेम्पलेट [संपादन: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "एकत्रित टेम्पलेट [नवीन]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "एकत्रित टेम्पलेट सापडले नाही."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "एकत्रित टेम्पलेट्स"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "वापरात असलेले एकत्रित टेम्पलेट्स हटवता येत नाहीत. वापरात असणे म्हणजे ते एखाद्या एकत्रित आलेखाद्वारे संदर्भित असणे."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "एकत्रित आलेख पुनर्निर्मिती अयशस्वी झाली. टेम्पलेट सेटिंग्ज आधीच जतन केल्या असू शकतात; पुन्हा प्रयत्न करण्यापूर्वी त्या तपासा."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "एकत्रित टेम्पलेट सेटिंग्जची पुष्टी करता आली नाही. पुन्हा प्रयत्न करण्यापूर्वी आलेख सेटिंग्ज तपासा."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "हटवण्यायोग्य"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "ग्राफ टेम्पलेट"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "वापरणारे ग्राफ"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "ग्राफ आहेत"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "कोणतेही एकत्रित टेम्पलेट्स सापडले नाहीत"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "टेम्पलेट शीर्षक"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "टेम्पलेट्स"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1393,6 +1318,10 @@ msgstr "डेटा टेम्पलेट निवड [संपादन: 
 msgid "Data Template Selection [new]"
 msgstr "डेटा टेम्पलेट निवड [नवीन]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "हटवण्यायोग्य"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1682,7 +1611,7 @@ msgstr "वापरात असलेले डेटा टेम्पले
 msgid "Delete Data Template(s)"
 msgstr "डेटा टेम्पलेट्स हटवा"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "डुप्लिकेट करा"
 
@@ -1755,7 +1684,7 @@ msgstr "हे मूल्य डिव्हाइसवरून घेतल
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "हे मूल्य डिव्हाइसवरून किंवा गंभीर डेटा क्वेरी संबंधांचा मागोवा ठेवणाऱ्या विशेष डेटा क्वेरी ऑब्जेक्टवरून घेतलेले असल्याने अक्षम केले आहे."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "शीर्षक फॉरमॅट:"
 
@@ -1861,160 +1790,6 @@ msgstr "इमेज कॅशे निर्देशिका लेखनय
 msgid "Thumbnails"
 msgstr "लघुप्रतिमा (Thumbnails)"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "सेटिंग्ज बदला"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "जर तुम्ही वापरकर्त्याला आलेख निर्मितीदरम्यान उजवीकडील मूल्य ओव्हरराइड करण्याची अनुमती देऊ इच्छित असाल तर हा चेकबॉक्स निवडा."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "खालील आलेख टेम्पलेट्स हटवण्यासाठी 'पुढे जा' वर क्लिक करा. टेम्पलेट्सशी संलग्न कोणतेही आलेख स्वतंत्र आलेख बनतील."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "खालील आलेख टेम्पलेट्स डुप्लिकेट करण्यासाठी 'पुढे जा' वर क्लिक करा. तुम्ही वैकल्पिकरित्या नवीन आलेख टेम्पलेट्ससाठी शीर्षक स्वरूप बदलू शकता."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "तुमचे आलेख आणि निवडलेल्या आलेख टेम्पलेट्समध्ये पूर्ण समक्रमण (Full Synchronization) करण्यासाठी 'पुढे जा' वर क्लिक करा. जर तुमच्याकडे अशी परिस्थिती असेल जिथे आलेख घटक आलेख टेम्पलेटशी जुळत नाहीत, तर प्रथम 'त्वरीत सिंक आलेख' पर्याय वापरून पहा कारण त्याला खूप कमी वेळ लागेल. जर तुमच्याकडे आलेख टेम्पलेटच्या एकाधिक आवृत्त्यांसह अस्तित्वात असलेले आलेख असतील आणि तुम्हाला ते सर्व दिसण्यात समान करायचे असतील तर हे कार्य महत्त्वाचे आहे."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "खालील आलेख टेम्पलेट्ससाठी तुमच्या आलेखांचे त्वरीत समक्रमण (Quick Synchronization) करण्यासाठी 'पुढे जा' वर क्लिक करा. जर तुमच्या आलेखांमध्ये असे आलेख घटक असतील जे तुमच्या आलेख टेम्पलेटशी जुळत नाहीत तर हा पर्याय वापरा. हा पर्याय कार्य करत नसल्यास, 'पूर्ण सिंक आलेख' पर्याय वापरा, ज्यास पूर्ण होण्यास अधिक वेळ लागेल."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "खालील आलेख टेम्पलेट्स आणि आलेखांचा आकार खालील उंची आणि रुंदीवर बदलण्यासाठी 'पुढे जा' वर क्लिक करा. खालील डीफॉल्ट मूल्ये सेटिंग्जमध्ये राखली जातात."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "आलेख टेम्पलेट्स हटवा"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "आलेख टेम्पलेट्स डुप्लिकेट करा"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "आलेख पूर्ण सिंक करा"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "आलेख उंची"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "आलेख घटक इनपुट्स"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "आलेख टेम्पलेट घटक [संपादन: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "आलेख टेम्पलेट नाव"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "आलेख टेम्पलेट पर्याय"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "आलेख टेम्पलेट [संपादन: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "आलेख टेम्पलेट [नवीन]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "आलेख टेम्पलेट सापडले नाही."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "ग्राफ टेम्पलेट्स"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "वापरात असलेले आलेख टेम्पलेट्स हटवता येत नाहीत. वापरात असणे म्हणजे ते एखाद्या आलेखाद्वारे संदर्भित असणे."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "आलेख रुंदी"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "प्रतिमा स्वरूप"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "नाव"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "कोणतेही आलेख टेम्पलेट्स सापडले नाहीत"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "इनपुट्स नाहीत"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "आलेख जलद सिंक करा"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "निवडलेल्या आलेख टेम्पलेट्सचा आकार बदला"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "आलेख टेम्पलेट '%s' च्या सिंकमुळे %s दुरुस्त्या झाल्या!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "आलेख टेम्पलेट '%s' च्या सिंकमध्ये कोणत्याही दुरुस्त्या झाल्या नाहीत."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "आलेख टेम्पलेट्सशी आलेख सिंक्रोनाइझ करा"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "परिणामी आलेखांसाठी डीफॉल्ट इमेज फॉरमॅट."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "परिणामी आलेखांचा डीफॉल्ट आकार."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "या आलेख टेम्पलेटसाठी अंतर्गत ID. ऑटोमेशन किंवा डीबगिंग करताना उपयुक्त."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "या आलेख टेम्पलेटचे नाव."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "हे आलेख टेम्पलेट वापरणाऱ्या आलेखांची संख्या."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "परिणामी आलेखांसाठी उभे लेबल."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "उभे लेबल"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "सरासरी:"
@@ -2039,6 +1814,10 @@ msgstr "कमाल:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "किमान:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2193,6 +1972,10 @@ msgstr "शीर्षक"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "एकूण पंक्ती"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "उभे लेबल"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2133,11 @@ msgstr "आलेख व्यवस्थापन [ डिव्हाइस �
 #: graphs.php
 msgid "Graph Source"
 msgstr "आलेख स्रोत"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "ग्राफ टेम्पलेट"
 
 #: graphs.php
 #, php-format
@@ -2525,6 +2313,15 @@ msgstr "तेथून तुम्ही अधिक माहिती म�
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "आलेख टेम्पलेट आधारित"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "आलेख टेम्पलेट नाव"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "ग्राफ टेम्पलेट्स"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2876,6 +2673,10 @@ msgstr "Boost नंतर"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "एकत्रित"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "एकत्रित टेम्पलेट्स"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3496,6 +3297,10 @@ msgstr "जर्मन"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "ग्राफ"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "आलेख घटक इनपुट्स"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4446,6 +4251,11 @@ msgstr "टेलको संबंधित"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "टेम्पलेट संपादक"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "टेम्पलेट्स"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5693,6 +5503,11 @@ msgstr "एकाधिक उदाहरणे"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "पुढील लॉगिनवर पासवर्ड बदलणे आवश्यक"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "नाव"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11320,6 +11135,10 @@ msgid "Graph Columns"
 msgstr "आलेख स्तंभ"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "आलेख उंची"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "आलेख जोडलेला"
 
@@ -11338,6 +11157,10 @@ msgstr "आलेख वृक्ष"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "आलेख वृक्ष शाखा"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "आलेख रुंदी"
 
 #: lib/html_reports.php
 #, php-format

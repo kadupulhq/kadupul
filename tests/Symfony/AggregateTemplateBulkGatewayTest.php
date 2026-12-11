@@ -12,6 +12,7 @@ namespace Kadupul\Tests;
 use Kadupul\Graphing\Application\Query\AggregateTemplateAccessDenied;
 use Kadupul\Graphing\Domain\AggregateTemplateConflict;
 use Kadupul\Graphing\Domain\AggregateTemplateNotFound;
+use Kadupul\Graphing\Domain\AggregateTemplateRejected;
 use Kadupul\Graphing\Domain\AggregateTemplateSelection;
 use Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorGateway;
 use Kadupul\IdentityAccess\Contract\AuditEvent;
@@ -117,7 +118,7 @@ final class AggregateTemplateBulkGatewayTest extends TestCase
         } catch (AggregateTemplateNotFound $error) {
             self::assertSame('Gone.', $error->getMessage());
         }
-        foreach (['not_found_blank' => [AggregateTemplateNotFound::class, 'Aggregate template not found.'], 'invalid_blank' => [\InvalidArgumentException::class, 'Invalid command.']] as $mode => [$exception, $message]) {
+        foreach (['not_found_blank' => [AggregateTemplateNotFound::class, 'Aggregate template not found.'], 'invalid_blank' => [AggregateTemplateRejected::class, 'Invalid command.']] as $mode => [$exception, $message]) {
             [$gateway] = $this->gateway($mode);
             try {
                 $gateway->select(9, [3]);

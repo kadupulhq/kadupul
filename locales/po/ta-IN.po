@@ -99,7 +99,7 @@ msgstr "ஒருங்கிணைந்த வரைபட மறுஉரு�
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "ஒருங்கிணைந்த வரைபட அமைப்புகளை உறுதிப்படுத்த முடியவில்லை. மற்ற அமைப்புகள் ஏற்கனவே சேமிக்கப்பட்டிருக்கலாம்; மீண்டும் முயற்சிப்பதற்கு முன் அவற்றை மதிப்பாய்வு செய்யவும்."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "ஒருங்கிணைந்த உருப்படிகளைச் சேமிக்க முடியவில்லை. மற்ற வரைபட அமைப்புகள் ஏற்கனவே சேமிக்கப்பட்டிருக்கலாம்; மீண்டும் முயற்சிப்பதற்கு முன் அவற்றை மதிப்பாய்வு செய்யவும்."
 
@@ -107,7 +107,7 @@ msgstr "ஒருங்கிணைந்த உருப்படிகளை�
 msgid "Align"
 msgstr "சீரமை"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "அனைத்து உருப்படிகளும்"
 
@@ -126,26 +126,24 @@ msgstr "வரைபடத்தைத் தொடர்புபடுத்�
 msgid "Associate with Aggregate"
 msgstr "ஒருங்கிணைப்புடன் தொடர்புபடுத்து"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "அழி"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "வடிகட்டிகளை அழி"
 
@@ -181,10 +179,9 @@ msgstr "ஒருங்கிணைப்பிலிருந்து பி�
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "மரக் கிளையின் கீழ் பின்வரும் ஒருங்கிணைந்த வரைபட(ங்கள்) ஐ வைக்க 'Continue' என்பதைக் கிளிக் செய்யவும்."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "தொடர்"
 
@@ -200,20 +197,18 @@ msgstr "சாதாரண வரைபட(ங்கள்) ஆக மாற்�
 msgid "Create New Aggregate from Aggregates"
 msgstr "ஒருங்கிணைப்புகளிலிருந்து புதிய ஒருங்கிணைப்பை உருவாக்கு"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "இயல்புநிலை"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "நீக்கு"
 
@@ -237,10 +232,9 @@ msgstr "வரைபட(ங்கள்) தொடர்பைத் துண�
 msgid "Disassociate with Aggregate"
 msgstr "ஒருங்கிணைப்பிலிருந்து தொடர்பைத் துண்டி"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "செல்"
@@ -265,9 +259,8 @@ msgstr "வரைபடங்கள்"
 msgid "Hide Item Details"
 msgstr "உருப்படி விவரங்களை மறை"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "வார்ப்புருவைப் பயன்படுத்�
 msgid "New Aggregate"
 msgstr "புதிய ஒருங்கிணைப்பு"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "இல்லை"
 
@@ -353,7 +345,7 @@ msgstr "ஒரு மரத்தில் வை (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "தொடர 'Return' ஐ அழுத்தவும்."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "முன்னொட்டு மாற்று மதிப்புகள்"
 
@@ -381,20 +373,19 @@ msgstr "அறிக்கை பெயர்"
 msgid "Return"
 msgstr "திரும்பு"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "தேடு"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "வடிப்பான்களை அமை/புதுப்பி"
 
@@ -406,8 +397,7 @@ msgstr "காட்டு"
 msgid "Show Item Details"
 msgstr "உருப்படி விவரங்களைக் காட்டு"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "அளவு"
 
@@ -446,8 +436,7 @@ msgstr "தேர்ந்தெடுக்கப்பட்ட மரபு �
 msgid "Timespan"
 msgstr "கால அளவு"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "மொத்தம்"
 
@@ -459,10 +448,10 @@ msgstr "வரைபடப் பிழைத்திருத்தப் ப�
 msgid "Turn On Graph Debug Mode"
 msgstr "வரைபடப் பிழைத்திருத்தப் பயன்முறையை இயக்கு"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "ஆம்"
 
@@ -470,7 +459,7 @@ msgstr "ஆம்"
 msgid "You currently have no reports defined."
 msgstr "உங்களிடம் தற்போது எந்த அறிக்கைகளும் வரையறுக்கப்படவில்லை."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "திரட்டு வரைபடத்தில் உள்ள முன்னொட்டுக்கு இந்த மாற்று மதிப்புகளை நீங்கள் பயன்படுத்தலாம்"
 
@@ -478,70 +467,6 @@ msgstr "திரட்டு வரைபடத்தில் உள்ள ம
 #, php-format
 msgid "[edit: %s]"
 msgstr "[திருத்து: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "ஒருங்கிணைப்பு வார்ப்புரு [திருத்து: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "ஒருங்கிணைப்பு வார்ப்புரு [புதியது]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "ஒருங்கிணைப்பு வார்ப்புரு கிடைக்கவில்லை."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "ஒருங்கிணைந்த வார்ப்புருக்கள்"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "பயன்பாட்டில் உள்ள ஒருங்கிணைப்பு வார்ப்புருக்களை நீக்க முடியாது. பயன்பாட்டில் என்பது ஒரு ஒருங்கிணைப்பால் குறிப்பிடப்படுவதாக வரையறுக்கப்படுகிறது."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "ஒருங்கிணைந்த வரைபட மறுஉருவாக்கம் தோல்வியடைந்தது. வார்ப்புரு அமைப்புகள் ஏற்கனவே சேமிக்கப்பட்டிருக்கலாம்; மீண்டும் முயற்சிப்பதற்கு முன் அவற்றை மதிப்பாய்வு செய்யவும்."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "ஒருங்கிணைப்பு வார்ப்புரு அமைப்புகளை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயற்சிப்பதற்கு முன் வரைபட அமைப்புகளை மதிப்பாய்வு செய்யவும்."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "நீக்கக்கூடியது"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "வரைபட வார்ப்புரு"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "பயன்படுத்தும் வரைபடங்கள்"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "வரைபடங்கள் உள்ளன"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "ஒருங்கிணைப்பு வார்ப்புருக்கள் எதுவும் கிடைக்கவில்லை"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "வார்ப்புருத் தலைப்பு"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "வார்ப்புருக்கள்"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1393,6 +1318,10 @@ msgstr "தரவு வார்ப்புருத் தேர்வு [�
 msgid "Data Template Selection [new]"
 msgstr "தரவு வார்ப்புருத் தேர்வு [புதியது]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "நீக்கக்கூடியது"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1682,7 +1611,7 @@ msgstr "பயன்பாட்டில் உள்ள தரவு வார
 msgid "Delete Data Template(s)"
 msgstr "தரவு வார்ப்புரு(க்கள்) ஐ நீக்கு"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "நகலெடு"
 
@@ -1755,7 +1684,7 @@ msgstr "சாதனத்திலிருந்து பெறப்பட�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "சாதனத்திலிருந்து பெறப்பட்ட மதிப்பு அல்லது முக்கியமான தரவு வினவல் தொடர்புகளைக் கண்காணிக்கும் சிறப்புத் தரவு வினவல் பொருள் காரணமாக இந்த மதிப்பு முடக்கப்பட்டுள்ளது."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "தலைப்பு வடிவம்:"
 
@@ -1861,160 +1790,6 @@ msgstr "படத் தற்காலிக சேமிப்புக் க
 msgid "Thumbnails"
 msgstr "சிறுபடங்கள்"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "அமைப்புகளை மாற்று"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "வரைபட உருவாக்கத்தின் போது வலதுபுறத்தில் உள்ள மதிப்பைப் பயனர் மேலெழுத அனுமதிக்க விரும்பினால் இந்தத் தேர்வுப்பெட்டியைத் தேர்வுசெய்யவும்."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "பின்வரும் வரைபட வார்ப்புரு(க்கள்) ஐ நீக்க 'Continue' என்பதைக் கிளிக் செய்யவும். வார்ப்புரு(க்கள்) உடன் தொடர்புடைய எந்த வரைபட(ங்கள்) உம் தனிப்பட்ட வரைபட(ங்கள்) ஆக மாறும்."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "பின்வரும் வரைபட வார்ப்புரு(க்கள்) ஐ நகலெடுக்க 'Continue' என்பதைக் கிளிக் செய்யவும். புதிய வரைபட வார்ப்புரு(க்கள்) க்கான தலைப்பு வடிவமைப்பை நீங்கள் விருப்பப்படி மாற்றலாம்."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "உங்கள் வரைபடங்களுக்கும் தேர்ந்தெடுக்கப்பட்ட வரைபட வார்ப்புரு(க்கள்) க்கும் இடையில் முழு ஒத்திசைவைச் செய்ய 'Continue' என்பதைக் கிளிக் செய்யவும். வரைபட உருப்படிகள் வரைபட வார்ப்புருவுடன் பொருந்தாத சூழ்நிலை உங்களுக்கு இருந்தால், முதலில் Quick Sync Graphs விருப்பத்தை முயற்சிக்கவும், ஏனெனில் இது மிகக் குறைந்த நேரமே எடுக்கும். ஒரு வரைபட வார்ப்புருவின் பல பதிப்புகளுடன் வரைபடங்கள் இருந்தால், அவை அனைத்தையும் தோற்றத்தில் பொதுவானதாக மாற்ற விரும்பினால் இந்தச் செயல்பாடு முக்கியமானது."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "பின்வரும் வரைபட வார்ப்புரு(க்கள்) க்கான உங்கள் வரைபடங்களின் விரைவான ஒத்திசைவைச் செய்ய 'Continue' என்பதைக் கிளிக் செய்யவும். உங்கள் வரைபடங்களில் உங்கள் வரைபட வார்ப்புருவுடன் பொருந்தாத வரைபட உருப்படிகள் இருந்தால் இந்த விருப்பத்தைப் பயன்படுத்தவும். இந்த விருப்பம் வேலை செய்யவில்லை என்றால், Full Sync Graphs விருப்பத்தைப் பயன்படுத்தவும், அது முடிவதற்கு அதிக நேரம் எடுக்கும்."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "பின்வரும் வரைபட வார்ப்புரு(க்கள்) மற்றும் வரைபட(ங்கள்) ஐக் கீழே உள்ள உயரம் மற்றும் அகலத்திற்கு மறுஅளவிட 'Continue' என்பதைக் கிளிக் செய்யவும். கீழே உள்ள இயல்புநிலைகள் அமைப்புகளில் பராமரிக்கப்படுகின்றன."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "வரைபட வார்ப்புரு(க்கள்) ஐ நீக்கு"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "வரைபட வார்ப்புரு(க்கள்) ஐ நகலெடு"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "வரைபடங்களை முழு ஒத்திசைவு செய்"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "வரைபட உயரம்"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "வரைபட உருப்படி உள்ளீடுகள்"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "வரைபட வார்ப்புரு உருப்படிகள் [திருத்து: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "வரைபட வார்ப்புருப் பெயர்"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "வரைபட வார்ப்புரு விருப்பங்கள்"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "வரைபட வார்ப்புரு [திருத்து: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "வரைபட வார்ப்புரு [புதியது]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "வரைபட வார்ப்புரு கிடைக்கவில்லை."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "வரைபட வார்ப்புருக்கள்"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "பயன்பாட்டில் உள்ள வரைபட வார்ப்புருக்களை நீக்க முடியாது. பயன்பாட்டில் என்பது ஒரு வரைபடத்தால் குறிப்பிடப்படுவதாக வரையறுக்கப்படுகிறது."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "வரைபட அகலம்"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "பட வடிவம்"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "பெயர்"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "வரைபட வார்ப்புருக்கள் எதுவும் கிடைக்கவில்லை"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "உள்ளீடுகள் எதுவும் இல்லை"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "வரைபடங்களை விரைவு ஒத்திசை"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "தேர்ந்தெடுக்கப்பட்ட வரைபட வார்ப்புரு(களின்) அளவை மாற்று"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "வரைபட வார்ப்புரு '%s'-இன் ஒத்திசைவு %s பழுதுபார்ப்புகளை விளைவித்தது!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "வரைபட வார்ப்புரு '%s'-இன் ஒத்திசைவு எந்தப் பழுதுபார்ப்புகளையும் விளைவிக்கவில்லை."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "வரைபட வார்ப்புரு(களு)டன் வரைபடங்களை ஒத்திசை"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "விளையும் வரைபடங்களுக்கான இயல்புநிலை பட வடிவம்."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "விளையும் வரைபடங்களின் இயல்புநிலை அளவு."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "இந்த வரைபட வார்ப்புருவுக்கான உள் ID. தானியக்கமாக்கல் அல்லது பிழைத்திருத்தம் செய்யும்போது பயனுள்ளதாக இருக்கும்."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "இந்த வரைபட வார்ப்புருவின் பெயர்."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "இந்த வரைபட வார்ப்புருவைப் பயன்படுத்தும் வரைபடங்களின் எண்ணிக்கை."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "விளையும் வரைபடங்களுக்கான செங்குத்து லேபிள்."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "செங்குத்துப் பெயர்"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "சரா:"
@@ -2039,6 +1814,10 @@ msgstr "அதிகபட்சம்:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "குறைந்தபட்சம்:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2193,6 +1972,10 @@ msgstr "தலைப்பு"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "மொத்த வரிசைகள்"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "செங்குத்துப் பெயர்"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2133,11 @@ msgstr "வரைபட மேலாண்மை [ சாதனம் சார�
 #: graphs.php
 msgid "Graph Source"
 msgstr "வரைபட மூலம்"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "வரைபட வார்ப்புரு"
 
 #: graphs.php
 #, php-format
@@ -2525,6 +2313,15 @@ msgstr "அங்கிருந்து நீங்கள் கூடுத�
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "வரைபட வார்ப்புரு அடிப்படையிலானது"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "வரைபட வார்ப்புருப் பெயர்"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "வரைபட வார்ப்புருக்கள்"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2876,6 +2673,10 @@ msgstr "Boost க்குப் பிறகு"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "ஒருங்கிணைப்பு"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "ஒருங்கிணைந்த வார்ப்புருக்கள்"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3496,6 +3297,10 @@ msgstr "ஜெர்மன்"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "வரைபடம்"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "வரைபட உருப்படி உள்ளீடுகள்"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4446,6 +4251,11 @@ msgstr "தொலைத்தொடர்பு தொடர்பானவை"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "வார்ப்புரு திருத்தி"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "வார்ப்புருக்கள்"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5693,6 +5503,11 @@ msgstr "பல நிகழ்வுகள்"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "அடுத்த உள்நுழைவில் கடவுச்சொல்லை மாற்ற வேண்டும்"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "பெயர்"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11320,6 +11135,10 @@ msgid "Graph Columns"
 msgstr "வரைபட நெடுவரிசைகள்"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "வரைபட உயரம்"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "வரைபடம் இணைக்கப்பட்டது"
 
@@ -11338,6 +11157,10 @@ msgstr "வரைபட மரம்"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "வரைபட மரக் கிளை"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "வரைபட அகலம்"
 
 #: lib/html_reports.php
 #, php-format

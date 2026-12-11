@@ -29,7 +29,6 @@ eval(test_php_function_source(file_get_contents($root . '/tests/security/cdef_re
 // cover the save/cache operation, not HTTP authentication/CSRF or predispatch
 // authorized orphan housekeeping; installed route proof remains separate.
 eval(test_php_function_source(file_get_contents($root . '/aggregate_graphs.php'), 'form_save'));
-eval(test_php_function_source(file_get_contents($root . '/aggregate_templates.php'), 'aggregate_form_save'));
 $no_http_headers = true;
 define('IN_CACTI_INSTALL', 1);
 define('CACTI_VERSION', trim(file_get_contents($root . '/include/cacti_version')));
@@ -246,7 +245,7 @@ foreach ($operations as $name => $operation) {
                 $database->exec('SET @outer_reject=0');
                 $baseRequest = $_POST;
                 $cases = ['agg_color_' => [[7], [['nested' => 7]], true, null, -1, '1e2', '4294967296'], 'agg_skip_' => [[7]], 'agg_total_' => [[7]]];
-                if (in_array($argv[2] ?? '', ['forms-only','template-only'], true)) $cases = [];
+                if (($argv[2] ?? '') === 'forms-only') $cases = [];
                 foreach ($cases as $prefix => $values) {
                     foreach ($values as $value) {
                         $_POST = $baseRequest + [$prefix . $templateItem => $value];
@@ -258,30 +257,23 @@ foreach ($operations as $name => $operation) {
                         callerAssert($shapeResult === false && $writes === 0 && $webId === 0 && outerSnapshot($database) === $shapeBefore, "actual web malformed $prefix refuses before any parent or cache write");
                     }
                 }
-                foreach (($argv[2] ?? '') === 'template-only' ? ['template'] : ['graph','template'] as $formKind) {
-                    foreach (['agg_color_','agg_skip_','agg_total_'] as $prefix) {
-                        $_POST = $_REQUEST = $_CACTI_REQUEST = [
-                            'local_graph_id' => '15000001', 'graph_template_id' => '1',
-                            'aggregate_template_id' => '0', 'title_format' => 'Must not save malformed title',
-                            'gprint_prefix' => '', 'graph_type' => '0', 'total' => '1',
-                            'total_type' => '0', 'total_prefix' => '', 'order_type' => '1',
-                            $prefix . $templateItem => [7],
-                        ];
-                        if ($formKind === 'graph') {
-                            $_POST['save_component_graph'] = $_REQUEST['save_component_graph'] = $_CACTI_REQUEST['save_component_graph'] = '1';
-                        } else {
-                            $_POST += ['save_component_template' => '1','id' => '15000201','name' => 'Must not save malformed template name','graph_template_id_prev' => '1'];
-                            $_REQUEST = $_CACTI_REQUEST = $_POST;
-                        }
-                        $_SESSION['sess_error_fields'] = $_SESSION['sess_messages'] = [];
-                        $database->exec('SET @outer_form_writes=0');
-                        $formBefore = outerSnapshot($database);
-                        if ($formKind === 'graph') form_save();
-                        else aggregate_form_save();
-                        $writes = (int) $database->query('SELECT @outer_form_writes')->fetchColumn();
-                        callerAssert($writes === 0 && outerSnapshot($database) === $formBefore && isset($_SESSION['sess_messages']['aggregate_regeneration_failed']) && $_SESSION['sess_messages']['aggregate_regeneration_failed']['level'] === MESSAGE_LEVEL_ERROR && !isset($_SESSION['sess_messages'][1]), "actual $formKind form malformed $prefix refuses before save/cache writes and reports controlled error");
-                        callerAssert($database->inTransaction() === $callerOwned, "actual $formKind malformed form preserves caller ownership");
-                    }
+                // The aggregate template editor saves through its worker (bin/legacy-aggregate-template-editor.php); only the graph form is a page function here.
+                foreach (['agg_color_', 'agg_skip_', 'agg_total_'] as $prefix) {
+                    $_POST = $_REQUEST = $_CACTI_REQUEST = [
+                        'local_graph_id' => '15000001', 'graph_template_id' => '1',
+                        'aggregate_template_id' => '0', 'title_format' => 'Must not save malformed title',
+                        'gprint_prefix' => '', 'graph_type' => '0', 'total' => '1',
+                        'total_type' => '0', 'total_prefix' => '', 'order_type' => '1',
+                        $prefix . $templateItem => [7],
+                        'save_component_graph' => '1',
+                    ];
+                    $_SESSION['sess_error_fields'] = $_SESSION['sess_messages'] = [];
+                    $database->exec('SET @outer_form_writes=0');
+                    $formBefore = outerSnapshot($database);
+                    form_save();
+                    $writes = (int) $database->query('SELECT @outer_form_writes')->fetchColumn();
+                    callerAssert($writes === 0 && outerSnapshot($database) === $formBefore && isset($_SESSION['sess_messages']['aggregate_regeneration_failed']) && $_SESSION['sess_messages']['aggregate_regeneration_failed']['level'] === MESSAGE_LEVEL_ERROR && !isset($_SESSION['sess_messages'][1]), "actual graph form malformed $prefix refuses before save/cache writes and reports controlled error");
+                    callerAssert($database->inTransaction() === $callerOwned, 'actual graph malformed form preserves caller ownership');
                 }
                 // Propagated graph items are not editable in this form. Irrelevant
                 // posted item fields retain the original ignore behavior.
