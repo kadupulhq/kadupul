@@ -18,9 +18,12 @@ use Kadupul\Platform\Infrastructure\Symfony\Csrf\CsrfTokenManagerConfiguration;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -195,6 +198,17 @@ final class RequestForgeryProtectionTest extends TestCase
         } finally {
             $kernel->shutdown();
         }
+    }
+
+    public function testWithoutSymfonyCsrfProtectionTheContainerIsLeftAlone(): void
+    {
+        $container = new ContainerBuilder();
+        $container->setDefinition('security.csrf.token_storage', new Definition(SessionTokenStorage::class));
+
+        CsrfTokenManagerConfiguration::register($container);
+
+        self::assertFalse($container->hasDefinition(CsrfTokenManagerConfiguration::SESSION_MANAGER));
+        self::assertSame(SessionTokenStorage::class, $container->getDefinition('security.csrf.token_storage')->getClass());
     }
 
     public function testFrameworkConfigurationListsEveryStatelessIdAndNoSessionBoundOne(): void
