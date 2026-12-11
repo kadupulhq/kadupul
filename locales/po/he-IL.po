@@ -100,7 +100,7 @@ msgstr "יצירה מחדש של הגרף המצטבר נכשלה. ייתכן ש
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "לא ניתן היה לאשר את הגדרות הגרף המצטבר. ייתכן שהגדרות אחרות כבר נשמרו; בדוק אותן לפני שתנסה שוב."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "לא ניתן היה לשמור פריטים מצטברים. ייתכן שהגדרות גרף אחרות כבר נשמרו; בדוק אותן לפני שתנסה שוב."
 
@@ -108,7 +108,7 @@ msgstr "לא ניתן היה לשמור פריטים מצטברים. ייתכן 
 msgid "Align"
 msgstr "יישור"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "כל הפריטים"
 
@@ -127,26 +127,24 @@ msgstr "גרף שותף (ים)"
 msgid "Associate with Aggregate"
 msgstr "חבר עם צבירה"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ביטול"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "נקה"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "מחיקת מסננים"
 
@@ -182,10 +180,9 @@ msgstr "לחץ על 'המשך' כדי לנתק את הגרפים הבאים מה
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "לחץ על 'המשך' כדי להציב את הגרפים המצטברים הבאים מתחת לעץ העץ."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "המשך"
 
@@ -201,20 +198,18 @@ msgstr "המר לגרפים רגילים"
 msgid "Create New Aggregate from Aggregates"
 msgstr "צור צבירה חדשה מתוך צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "ברירת מחדל"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "מחק"
 
@@ -238,10 +233,9 @@ msgstr "בטל שיוך גרף(ים)"
 msgid "Disassociate with Aggregate"
 msgstr "להתנתק עם צבירה"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "עבור"
@@ -266,9 +260,8 @@ msgstr "גרפים"
 msgid "Hide Item Details"
 msgstr "הסתר פרטי פריט"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "מזהה"
 
@@ -305,10 +298,9 @@ msgstr "הגדל צבירה כדי להשתמש בתבנית"
 msgid "New Aggregate"
 msgstr "צבירה חדשה"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "לא"
 
@@ -354,7 +346,7 @@ msgstr "מקום על עץ ( %s)"
 msgid "Please press 'Return' to continue."
 msgstr "לחץ על 'Return' כדי להמשיך."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "ערכי החלפת קידומת"
 
@@ -382,20 +374,19 @@ msgstr "שם הדוח"
 msgid "Return"
 msgstr "חזרה"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "חיפוש"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "הגדר / רענן מסננים"
 
@@ -407,8 +398,7 @@ msgstr "הצג"
 msgid "Show Item Details"
 msgstr "הצג פרטי פריט"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "גודל"
 
@@ -447,8 +437,7 @@ msgstr "בשלב זה לא הוגדרו תבניות מצטברות עבור צ�
 msgid "Timespan"
 msgstr "זמן"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "סה\"כ"
 
@@ -460,10 +449,10 @@ msgstr "כיבוי גרף מצב באגים"
 msgid "Turn On Graph Debug Mode"
 msgstr "הפעל מצב גרף Debug"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "כן"
 
@@ -471,7 +460,7 @@ msgstr "כן"
 msgid "You currently have no reports defined."
 msgstr "בשלב זה אין לך דוחות מוגדרים."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "תוכל להשתמש בערכי החלפה אלה עבור הקידומת בגרף המצרף"
 
@@ -479,70 +468,6 @@ msgstr "תוכל להשתמש בערכי החלפה אלה עבור הקידומ
 #, php-format
 msgid "[edit: %s]"
 msgstr "[עריכה: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "תבנית מצטברת [עריכה: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "תבנית מצטברת [חדש]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "תבנית צבירה לא נמצאה."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "תבניות מצטברות"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "לא ניתן למחוק תבניות מצטברות שנמצאות בשימוש. בשימוש מוגדר כמפנה על ידי צבירה."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "יצירה מחדש של הגרף המצטבר נכשלה. ייתכן שהגדרות התבנית כבר נשמרו; בדוק אותן לפני שתנסה שוב."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "לא ניתן היה לאשר את הגדרות תבנית הצבירה. בדוק את הגדרות הגרף לפני שתנסה שוב."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "ניתן למחוק"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "תבנית גרף"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "גרפים באמצעות"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "יש גרפים"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "לא נמצאו תבניות מצטברות"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "כותרת התבנית"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "תבניות"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1412,6 +1337,10 @@ msgstr "בחירת תבנית נתונים [עריכה: %s]"
 msgid "Data Template Selection [new]"
 msgstr "בחירת תבנית נתונים [חדש]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "ניתן למחוק"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1717,7 +1646,7 @@ msgstr "לא ניתן למחוק תבניות נתונים הנמצאות בשי
 msgid "Delete Data Template(s)"
 msgstr "מחק תבניות נתונים"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "שכפל"
 
@@ -1790,7 +1719,7 @@ msgstr "ערך זה מושבת בגלל שהוא נגזר מהמכשיר וקר�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "ערך זה מושבת בגלל שערך זה נגזר מהמכשיר או מאובייקט Data Query המיוחד שעוקב אחר שיוך נתונים קריטיים של Data Query."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "פורמט כותרת:"
 
@@ -1896,160 +1825,6 @@ msgstr "מדריך המטמון של התמונה אינו ניתן לכתיבה
 msgid "Thumbnails"
 msgstr "תמונות ממוזערות"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "שינוי הגדרות"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "סמן תיבה זו אם ברצונך לאפשר למשתמש לעקוף את הערך בצד ימין במהלך יצירת תרשים."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "לחץ על 'המשך' כדי למחוק את תבניות התבנית הבאות. כל גרף (ים) המשויך לתבניות (תבניות) יהפוך לגרף (גרפים) בודדים."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "לחץ על 'המשך' כדי לשכפל את תבניות התבנית הבאות. ניתן לשנות את תבנית הכותרת עבור תבנית הגרפים החדשה."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "לחץ על 'המשך' כדי לסנכרן את הגרפים שלך עם תבניות התבנית הבאות. פונקציה זו חשובה אם יש לך גרפים קיימים עם גרסאות מרובות של תבנית גרף רוצה להפוך את כולם משותפים במראה."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "לחץ על 'המשך' כדי לסנכרן את הגרפים שלך עם תבניות התבנית הבאות. פונקציה זו חשובה אם יש לך גרפים קיימים עם גרסאות מרובות של תבנית גרף רוצה להפוך את כולם משותפים במראה."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "לחץ על 'המשך' כדי לשנות את הגודל של תבניות הגרפים והתרשים (ים) הבאים לגובה ולרוחב למטה. ברירות המחדל להלן נשמרות ב'הגדרות '."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "מחק תבניות גרף"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "תבנית גרף כפולה (ים)"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "סנכרון גרפים"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "גובה גרף"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "קלט פריט גרף"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "פריטי תבנית גרף [עריכה: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "שם תבנית גרף"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "אפשרויות תבנית גרף"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "תבנית גרף [עריכה: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "תבנית גרף [חדש]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "תבנית גרף לא נמצאה."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "תבניות גרף"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "גרף תבניות שנמצאות בשימוש לא יכולות להימחק. השימוש מוגדר כמשקף גרף."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "רוחב גרף"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "פורמט תמונה"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "שם"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "לא נמצאו תבניות גרפים"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "אין תשומות"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "סנכרון גרפים"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "שינוי גודל של תבניות גרף נבחרות"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "סנכרון של תבנית גרף '%s' הביא ל-%s תיקונים!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "סנכרון של תבנית הגרף '%s' הסתיים ללא תיקונים."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "סנכרון גרפים לתבניות גרף (ים)"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "תבנית ברירת המחדל של התמונה עבור הגרפים שהתקבלו."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "גודל ברירת המחדל של הגרפים שהתקבלו."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "מזהה פנימי של תבנית גרף זו. שימושי בעת ביצוע אוטומציה או איתור באגים."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "השם של תבנית גרף זו."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "מספר הגרפים באמצעות תבנית גרף זו."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "התווית האנכית של התרשימים שהתקבלו."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "תווית אנכית"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "ממוצע:"
@@ -2074,6 +1849,10 @@ msgstr "לכל היותר:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "מינימום:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2228,6 +2007,10 @@ msgstr "כותרת"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "סה\"כ שורות"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "תווית אנכית"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2385,6 +2168,11 @@ msgstr "ניהול גרפים [ לא מבוסס התקן ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "תרשים, מקור נתונים"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "תבנית גרף"
 
 #: graphs.php
 #, php-format
@@ -2560,6 +2348,15 @@ msgstr "משם אתה יכול לקבל מידע נוסף."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "תבנית גרף מבוססת"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "שם תבנית גרף"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "תבניות גרף"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2921,6 +2718,10 @@ msgstr "לאחר Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "מצטבר"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "תבניות מצטברות"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3541,6 +3342,10 @@ msgstr "גרמנית"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "גרף"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "קלט פריט גרף"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4491,6 +4296,11 @@ msgstr "קשור לטלקום"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "עורך תבנית"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "תבניות"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5738,6 +5548,11 @@ msgstr "אובייקטי ריצה מרובים"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "חובה לשנות את הסיסמה ב הבא התחברות"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "שם"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11365,6 +11180,10 @@ msgid "Graph Columns"
 msgstr "עמודות גרף"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "גובה גרף"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "גרף מקושר"
 
@@ -11383,6 +11202,10 @@ msgstr "עץ גרף"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "ענף עץ גרף"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "רוחב גרף"
 
 #: lib/html_reports.php
 #, php-format

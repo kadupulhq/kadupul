@@ -99,7 +99,7 @@ msgstr "Obnovení agregovaného grafu selhalo. Ostatní nastavení grafu již mo
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Nastavení agregovaného grafu se nepodařilo potvrdit. Ostatní nastavení již mohla být uložena; před dalším pokusem je zkontrolujte."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Položky agregace se nepodařilo uložit. Ostatní nastavení grafu již mohla být uložena; před dalším pokusem je zkontrolujte."
 
@@ -107,7 +107,7 @@ msgstr "Položky agregace se nepodařilo uložit. Ostatní nastavení grafu již
 msgid "Align"
 msgstr "Zarovnání"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Všechny položky"
 
@@ -126,26 +126,24 @@ msgstr "Přiřadit grafy"
 msgid "Associate with Aggregate"
 msgstr "Přiřadit k agregaci"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Vymazat"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Vymazat filtry"
 
@@ -181,10 +179,9 @@ msgstr "Kliknutím na 'Pokračovat' odeberete následující grafy z agregace."
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kliknutím na 'Pokračovat' umístíte následující agregované grafy pod větev stromu."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -200,20 +197,18 @@ msgstr "Převést na běžné grafy"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Vytvořit novou agregaci z agregací"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Výchozí"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Odstranit"
 
@@ -237,10 +232,9 @@ msgstr "Odebrat grafy"
 msgid "Disassociate with Aggregate"
 msgstr "Odebrat z agregace"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Přejít"
@@ -265,9 +259,8 @@ msgstr "Grafy"
 msgid "Hide Item Details"
 msgstr "Skrýt podrobnosti položek"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +297,9 @@ msgstr "Převést agregaci na použití šablony"
 msgid "New Aggregate"
 msgstr "Nová agregace"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ne"
 
@@ -353,7 +345,7 @@ msgstr "Umístit do stromu (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "Pro pokračování stiskněte 'Zpět'."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Hodnoty pro nahrazení v předponě"
 
@@ -381,20 +373,19 @@ msgstr "Název reportu"
 msgid "Return"
 msgstr "Zpět"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Hledat"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavit/obnovit filtry"
 
@@ -406,8 +397,7 @@ msgstr "Zobrazit"
 msgid "Show Item Details"
 msgstr "Zobrazit podrobnosti položek"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Velikost"
 
@@ -446,8 +436,7 @@ msgstr "Pro vybrané starší agregace nejsou aktuálně definovány žádné š
 msgid "Timespan"
 msgstr "Časové období"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Celkem"
 
@@ -459,10 +448,10 @@ msgstr "Vypnout ladicí režim grafu"
 msgid "Turn On Graph Debug Mode"
 msgstr "Zapnout ladicí režim grafu"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Ano"
 
@@ -470,7 +459,7 @@ msgstr "Ano"
 msgid "You currently have no reports defined."
 msgstr "Aktuálně nemáte definovány žádné reporty."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Tyto hodnoty můžete použít pro nahrazení v předponě agregovaného grafu"
 
@@ -478,70 +467,6 @@ msgstr "Tyto hodnoty můžete použít pro nahrazení v předponě agregovaného
 #, php-format
 msgid "[edit: %s]"
 msgstr "[úprava: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Šablona agregace [úprava: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Šablona agregace [nová]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Šablona agregace nebyla nalezena."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Šablony agregací"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Šablony agregací, které se používají, nelze odstranit.  Používanou šablonou se rozumí šablona, na kterou odkazuje nějaká agregace."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Obnovení agregovaného grafu selhalo. Nastavení šablony již mohlo být uloženo; před dalším pokusem je zkontrolujte."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Nastavení šablony agregace se nepodařilo potvrdit. Před dalším pokusem zkontrolujte nastavení grafu."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Lze odstranit"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Šablona grafu"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Používající grafy"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Má grafy"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nebyly nalezeny žádné šablony agregací"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Název šablony"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Šablony"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1402,6 +1327,10 @@ msgstr "Výběr šablony dat [úprava: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Výběr šablony dat [nová]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Lze odstranit"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1699,7 +1628,7 @@ msgstr "Šablony dat, které se používají, nelze odstranit.  Používanou ša
 msgid "Delete Data Template(s)"
 msgstr "Odstranit šablony dat"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Duplikovat"
 
@@ -1772,7 +1701,7 @@ msgstr "Tato hodnota je zakázána, protože je odvozena ze zařízení a je ur�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Tato hodnota je zakázána, protože je odvozena ze zařízení nebo ze speciálního objektu datového dotazu, který sleduje důležitá přiřazení datového dotazu."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Formát názvu:"
 
@@ -1878,160 +1807,6 @@ msgstr "Do adresáře cache obrázků nelze zapisovat.  Nastavte oprávnění a 
 msgid "Thumbnails"
 msgstr "Miniatury"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Změnit nastavení"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Zaškrtněte toto políčko, pokud chcete uživateli umožnit přepsat hodnotu vpravo při vytváření grafu."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Kliknutím na 'Pokračovat' odstraníte následující šablony grafů.  Všechny grafy spojené s těmito šablonami se stanou samostatnými grafy."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kliknutím na 'Pokračovat' duplikujete následující šablony grafů. Volitelně můžete změnit formát titulku pro nové šablony grafů."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Kliknutím na 'Pokračovat' provedete úplnou synchronizaci mezi vašimi grafy a vybranými šablonami grafů. Pokud se jedná pouze o situaci, kdy položky grafu neodpovídají šabloně grafu, zkuste nejprve volbu Rychlá synchronizace grafů, protože zabere mnohem méně času.  Tato funkce je důležitá, pokud máte grafy existující ve více verzích šablony grafu a chcete, aby měly všechny shodný vzhled."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Kliknutím na 'Pokračovat' provedete rychlou synchronizaci svých grafů pro následující šablony grafů. Tuto volbu použijte, pokud mají vaše grafy položky grafu, které neodpovídají šabloně grafu.  Pokud tato volba nepomůže, použijte volbu Úplná synchronizace grafů, jejíž dokončení bude trvat déle."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Kliknutím na 'Pokračovat' změníte velikost následujících šablon grafů a grafů na níže uvedenou výšku a šířku.  Níže uvedené výchozí hodnoty jsou spravovány v Nastavení."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Odstranit šablony grafů"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Duplikovat šablony grafů"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Úplná synchronizace grafů"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Výška grafu"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Vstupy položek grafu"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Položky šablony grafu [úprava: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Název šablony grafu"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Možnosti šablony grafu"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Šablona grafu [úprava: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Šablona grafu [nová]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Šablona grafu nebyla nalezena."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Šablony grafů"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Šablony grafů, které se používají, nelze odstranit.  Používanou šablonou se rozumí šablona, na kterou odkazuje graf."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Šířka grafu"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Formát obrázku"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Název"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nebyly nalezeny žádné šablony grafů"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Žádné vstupy"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Rychlá synchronizace grafů"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Změnit velikost vybraných šablon grafů"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Synchronizace šablony grafu '%s' provedla %s oprav!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Synchronizace šablony grafu '%s' neprovedla žádné opravy."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Synchronizovat grafy se šablonami grafů"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Výchozí formát obrázku výsledných grafů."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Výchozí velikost výsledných grafů."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Interní ID této šablony grafu.  Užitečné při automatizaci nebo ladění."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Název této šablony grafu."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Počet grafů používajících tuto šablonu grafu."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Svislý popisek výsledných grafů."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Svislý popisek"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Prům:"
@@ -2056,6 +1831,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2210,6 +1989,10 @@ msgstr "Titulek"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Celkem řádků"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Svislý popisek"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2367,6 +2150,11 @@ msgstr "Správa grafů [ nezávislé na zařízení ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Zdroj grafu"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Šablona grafu"
 
 #: graphs.php
 #, php-format
@@ -2542,6 +2330,15 @@ msgstr "Odtud můžete získat další informace."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Založené na šabloně grafu"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Název šablony grafu"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Šablony grafů"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2903,6 +2700,10 @@ msgstr "Po Boost"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Agregace"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Šablony agregací"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3523,6 +3324,10 @@ msgstr "Němčina"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Graf"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Vstupy položek grafu"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4473,6 +4278,11 @@ msgstr "Související s telekomunikacemi"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Editor šablon"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Šablony"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5720,6 +5530,11 @@ msgstr "Více instancí"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Musí při příštím přihlášení změnit heslo"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Název"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11347,6 +11162,10 @@ msgid "Graph Columns"
 msgstr "Sloupce grafů"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Výška grafu"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Grafy s odkazy"
 
@@ -11365,6 +11184,10 @@ msgstr "Strom grafů"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Větev stromu grafů"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Šířka grafu"
 
 #: lib/html_reports.php
 #, php-format

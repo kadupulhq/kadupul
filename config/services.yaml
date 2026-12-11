@@ -277,6 +277,10 @@ services:
     Kadupul\Graphing\Application\Port\AggregateTemplateEditorGateway:
         alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyAggregateTemplateEditorGateway
 
+    Kadupul\Graphing\Application\GraphTemplateEditing: ~
+    Kadupul\Graphing\Application\Port\GraphTemplateEditorGateway:
+        alias: Kadupul\Graphing\Infrastructure\Legacy\LegacyGraphTemplateEditorGateway
+
     Kadupul\Inventory\Application\Query\FindEditableDevice: ~
     Kadupul\Inventory\Application\Command\EditDevice: ~
 

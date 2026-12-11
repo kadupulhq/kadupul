@@ -1,0 +1,11 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_item_delete.html.twig' %}
+{% set domain = 'graph_template' %}
+{% set heading = t('Remove Graph Item', {}, 'graph_template') %}
+{% set intro = t("Click 'Continue' to remove the following Graph Item. Its copies in the Graphs that use the Graph Template are removed with it.", {}, 'graph_template') %}
+{% block details %}
+    <p>{{ 'Graph Template: %name%'|trans({'%name%': template.name}, 'graph_template') }}<br>{{ 'Graph Item: Item # %number%'|trans({'%number%': number}, 'graph_template') }}<br>{{ item.type }}{% if item.data_source %} · {{ item.data_source }}{% endif %}{% if item.text_format %} · {{ item.text_format }}{% endif %}</p>
+{% endblock %}
