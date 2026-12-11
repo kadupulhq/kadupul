@@ -63,3 +63,9 @@ reporting:
         path: '../src/Reporting/Infrastructure/Symfony/Controller/'
         namespace: Kadupul\Reporting\Infrastructure\Symfony\Controller
     type: attribute
+
+extensions:
+    resource:
+        path: '../src/Extensions/Infrastructure/Symfony/Controller/'
+        namespace: Kadupul\Extensions\Infrastructure\Symfony\Controller
+    type: attribute

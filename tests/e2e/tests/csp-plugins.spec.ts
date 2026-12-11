@@ -14,8 +14,9 @@ import { test, expect, type Page, type Request } from '@playwright/test';
  *      mode). Any non-empty capture set means the plugin emitted at
  *      least one inline tag the browser refused to nonce-validate.
  *   3. Walk the plugin's admin index page. Status=1 (installed, not
- *      active) is what the entrypoint seeds, which is enough for
- *      plugins.php?plugin=<dir> to render the plugin's UI hooks.
+ *      active) is what the entrypoint seeds. plugins.php?plugin=<dir>
+ *      forwards to Plugin Management, which ignores the parameter as
+ *      plugins.php did and lists the plugin's row.
  *   4. On any captured violation, attach the report bodies to the
  *      Playwright trace and fail with a structured message naming
  *      the violating directive and source so the maintainer can fix
@@ -99,9 +100,8 @@ interface PluginWalk {
     /* Display name for test titles. */
     label: string;
     /* Paths to walk. The first entry should be the plugin index — the
-     * page Kadupul renders when a user clicks the plugin's menu entry. The
-     * URL pattern follows lib/plugins.php's plugins.php?plugin=<dir>
-     * convention; for plugins that register their own top-level page
+     * page Kadupul renders when a user clicks the plugin's menu entry.
+     * plugins.php?plugin=<dir> lands on Plugin Management; for plugins that register their own top-level page
      * (thold's threshold list, monitor's device dashboard) we hit those
      * directly so the spec exercises the plugin's own templates rather
      * than the generic plugins.php landing.

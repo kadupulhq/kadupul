@@ -288,20 +288,47 @@ def rrdcheck(fixture):
     verify_rrdcheck(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def rrd_cleaner(fixture):
+    from rrd_cleaner_scenarios import verify_rrd_cleaner, verify_spike_removal
+    verify_rrd_cleaner(fixture.harness, fixture.session, fixture.user_id, check)
+    verify_spike_removal(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def cdefs(fixture):
     from cdef_scenarios import verify_cdefs
     verify_cdefs(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def automation_templates(fixture):
-    from automation_template_scenarios import verify_automation_templates, verify_discovery_networks
+    from automation_template_scenarios import verify_automation_templates, verify_discovered_devices, verify_discovery_networks
     verify_automation_templates(fixture.harness, fixture.session, fixture.user_id, check)
     verify_discovery_networks(fixture.harness, fixture.session, fixture.user_id, check)
+    verify_discovered_devices(fixture.harness, fixture.session, fixture.user_id, check)
+
+
+def trees(fixture):
+    from tree_scenarios import verify_trees
+    verify_trees(fixture.harness, fixture.session, fixture.user_id, check)
+
+
+def data_query_templates(fixture):
+    from data_query_template_scenarios import verify_data_query_templates
+    verify_data_query_templates(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def data_source_debug(fixture):
     from data_source_debug_scenarios import verify_data_source_debug
     verify_data_source_debug(fixture.harness, fixture.session, fixture.user_id, check)
+
+
+def template_exchange(fixture):
+    from template_exchange_scenarios import verify_template_exchange
+    verify_template_exchange(fixture.harness, fixture.session, fixture.user_id, check)
+
+
+def plugins(fixture):
+    from plugins_scenarios import verify_plugins
+    verify_plugins(fixture.harness, fixture.session, fixture.user_id, check)
 
 
 def session_cookie(session):
@@ -448,7 +475,8 @@ STEPS = (
     basic_authentication, local_authentication, login_policy, cdef_legacy_pages, data_inputs, about_authentication, about, inventory,
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
-    color_templates, vdefs, reports, rrdcheck, cdefs, automation_templates, data_source_debug,
+    color_templates, vdefs, reports, rrdcheck, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
+    template_exchange, plugins,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -490,7 +518,12 @@ LASTING_STATE = {
     'data_source_profile_deletion': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},9)',
     'site_edit': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     'links': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
+    'plugins': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},101)',
+    # The refused cases remove realm 15 or 1043 and put it back.
+    'rrd_cleaner': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},8),({user_id},15),({user_id},1043)',
     'site_create': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
+    # The refused cases remove realm 16 or 17 and put it back.
+    'template_exchange': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},8),({user_id},16),({user_id},17)',
     'site_lifecycle': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
     # Default SNMP credentials stay at the creation fixture's values.
     # Grants the report realms the admin page and its owner checks need.
@@ -517,7 +550,8 @@ SHARDS = (
      'script_server', 'tree_cli', 'forged_session', 'legacy_strict_session', 'basic_authentication', 'local_authentication', 'login_policy', 'data_inputs',
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
-     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'cdefs', 'automation_templates', 'data_source_debug', 'account_lifecycle'),
+     'color_templates', 'vdefs', 'reports', 'rrdcheck', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
+     'plugins', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )

@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Marathi Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Marathi\n"
@@ -112,7 +111,10 @@ msgstr "संरेखित करा"
 msgid "All Items"
 msgstr "सर्व घटक"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "कोणतेही"
 
@@ -124,24 +126,26 @@ msgstr "आलेख संलग्न करा"
 msgid "Associate with Aggregate"
 msgstr "एकत्रित आलेखाशी संलग्न करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "रद्द करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "साफ करा"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "फिल्टर्स साफ करा"
 
@@ -177,11 +181,10 @@ msgstr "एकत्रित आलेखातून खालील आले
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "खालील एकत्रित आलेख वृक्ष शाखेखाली ठेवण्यासाठी 'पुढे जा' वर क्लिक करा."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "सुरू ठेवा"
 
@@ -197,22 +200,20 @@ msgstr "सामान्य आलेखांमध्ये रूपां�
 msgid "Create New Aggregate from Aggregates"
 msgstr "एकत्रित आलेखांमधून नवीन एकत्रित आलेख तयार करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "डीफॉल्ट"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "हटवा"
 
@@ -236,12 +237,11 @@ msgstr "आलेख विभक्त करा"
 msgid "Disassociate with Aggregate"
 msgstr "एकत्रित आलेखातून विभक्त करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "जा"
 
@@ -265,7 +265,9 @@ msgstr "ग्राफ"
 msgid "Hide Item Details"
 msgstr "घटक तपशील लपवा"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -303,10 +305,9 @@ msgid "New Aggregate"
 msgstr "नवीन एकत्रित आलेख"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "नाही"
 
@@ -318,7 +319,12 @@ msgstr "कोणतेही एकत्रित आलेख सापडल
 msgid "No Graphs Found"
 msgstr "कोणतेही आलेख सापडले नाहीत"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "काहीही नाही"
 
@@ -368,25 +374,27 @@ msgid "Report Name"
 msgstr "अहवाल नाव"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "परत जा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "शोधा"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "फिल्टर सेट/रीफ्रेश करा"
 
@@ -403,7 +411,10 @@ msgstr "आयटम तपशील दर्शवा"
 msgid "Size"
 msgstr "आकार"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "टेम्पलेट"
 
@@ -448,7 +459,10 @@ msgstr "आलेख डीबग मोड बंद करा"
 msgid "Turn On Graph Debug Mode"
 msgstr "आलेख डीबग मोड चालू करा"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "होय"
 
@@ -494,26 +508,17 @@ msgstr "एकत्रित आलेख पुनर्निर्मित�
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "एकत्रित टेम्पलेट सेटिंग्जची पुष्टी करता आली नाही. पुन्हा प्रयत्न करण्यापूर्वी आलेख सेटिंग्ज तपासा."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "खालील एकत्रित आलेख टेम्पलेट्स हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "हटवण्यायोग्य"
 
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "रंग टेम्पलेट्स हटवा"
-
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "ग्राफ टेम्पलेट"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "वापरणारे ग्राफ"
 
@@ -533,6 +538,10 @@ msgstr "टेम्पलेट शीर्षक"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "टेम्पलेट्स"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -806,165 +815,6 @@ msgstr "वापरकर्ता सेटिंग्ज"
 msgid "Your Private Data has been cleared."
 msgstr "तुमचा खाजगी डेटा साफ केला गेला आहे."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "डिव्हाइस जोडा"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "डिव्हाइस जोडा"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "डिव्हाइस ऑटोमेशन इंटरफेसद्वारे व्यक्तिचलितपणे जोडले."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "उपलब्धता पद्धत"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "खालील शोधलेली डिव्हाइसेस हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "खालील शोधलेली डिव्हाइसेस जोडण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "संपर्क"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "डिव्हाइस हटवा"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "डिव्हाइसेस हटवा"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "वर्णन"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "डिव्हाइस %s Kadupul मध्ये जोडले"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "डिव्हाइस %s Kadupul मध्ये जोडले गेले नाही"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "डिव्हाइस नाव"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "डिव्हाइसेस"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Kadupul ऑटोमेशन डेटाबेसमधून डिव्हाइसेस काढली"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "डिस्कव्हरी फिल्टर्स"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "बंद"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "निर्यात करा"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "फाइलमध्ये निर्यात करा"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "शेवटची तपासणी"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "स्थान"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "लागू नाही"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "नेटवर्क"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "कोणतीही डिव्हाइसेस सापडली नाहीत"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "आढळले नाही"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "पोलर्स"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "कायमचे हटवा"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "शोधलेली डिव्हाइसेस साफ करा"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "फील्ड्स डीफॉल्टवर रीसेट करा"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP नाव"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "टेम्पलेट निवडा"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "स्थिती"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "सक्रिय"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "अपटाइम"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "आलेख ऑटोमेशनमध्ये SQL इंजेक्शन करण्याचा प्रयत्न केला गेला"
@@ -995,7 +845,11 @@ msgstr "दाखवू नका"
 msgid "Edit Rule Settings"
 msgstr "नियम सेटिंग्ज संपादित करा"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "सक्षम"
 
@@ -1031,83 +885,6 @@ msgstr "नियम आढळला नाही."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "हा आलेख नियम फॉर्म कालबाह्य झाला आहे. नियम पुन्हा उघडा आणि त्याचा वर्तमान फॉर्म वापरा."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d मिनिट"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d मिनिटे"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d सेकंद"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "दैनिक"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "अक्षम करा"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "अक्षम"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "सक्षम करा"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "निष्क्रिय"
-
-#: tree.php
-msgid "Manual"
-msgstr "मॅन्युअल"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "मासिक"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "नेटवर्क्स"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "कधीही नाही"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "रीफ्रेश करा"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "सुरू आहे"
-
-#: pollers.php
-msgid "Threads"
-msgstr "थ्रेड्स"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "साप्ताहिक"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1162,6 +939,10 @@ msgstr "ट्री निर्मिती निकष"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "ट्री नियम निवड [संपादन: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "डिव्हाइस ऑटोमेशन इंटरफेसद्वारे व्यक्तिचलितपणे जोडले."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1306,62 +1087,6 @@ msgstr "हा रंग वापरणाऱ्या आलेखांची
 #: color.php
 msgid "Unnamed Color"
 msgstr "निनावी रंग"
-
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "सक्रिय"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "सर्व"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "डेटा स्रोत"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "डेटा स्रोत"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "अस्तित्वात आहे"
-
-#: utilities.php
-msgid "Failed"
-msgstr "अयशस्वी"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "लागू नाही"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "आढळले नाही"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "उत्तीर्ण"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "प्रोफाइल"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "वापरकर्ता"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "मूल्य"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "चेतावणी"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "लेखनयोग्य"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1520,236 +1245,17 @@ msgstr "व्हाइट लिस्ट पडताळणी अयशस्
 msgid "White List Verification Succeeded."
 msgstr "व्हाइट लिस्ट पडताळणी यशस्वी."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "कृती"
-
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "जोडा"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "डेटा स्रोत नाव सुचवलेले नाव जोडा"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "आलेख शीर्षक सुचवलेले नाव जोडा"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "संलग्न डेटा टेम्पलेट्स"
-
-#: data_queries.php host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "संलग्न ग्राफ टेम्पलेट्स"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "संलग्न आलेख/डेटा टेम्पलेट्स [संपादन: %s]"
+msgid "%d Minutes"
+msgstr "%d मिनिटे"
 
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "संलग्न आलेख/डेटा टेम्पलेट्स [नवीन]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "XML फाइल सापडेपर्यंत संलग्नता केवळ-वाचनीय"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "खालील डेटा क्वेरी हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील डेटा क्वेरी हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "खालील डेटा क्वेरी आलेख संलग्नता हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "खालील डेटा क्वेरी डुप्लिकेट करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील डेटा क्वेरी डुप्लिकेट करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "XML फाइल शोधता आली नाही."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "डेटा इनपुट पद्धत"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "डेटा क्वेरीज"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "डेटा क्वेरी [संपादन: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "वापरात असलेल्या डेटा क्वेरी हटवता येत नाहीत. वापरात असणे म्हणजे त्या एखाद्या आलेखाद्वारे किंवा आलेख टेम्पलेटद्वारे संदर्भित असणे."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "डेटा क्वेरी नाव"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "डेटा टेम्पलेट - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "संलग्न आलेख हटवा"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "डेटा क्वेरी हटवा"
-msgstr[1] "डेटा क्वेरीज हटवा"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "डुप्लिकेट करा"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "डेटा क्वेरी डुप्लिकेट करा"
-msgstr[1] "डेटा क्वेरीज डुप्लिकेट करा"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "डेटा क्वेरी सेटिंग्ज संपादित करा"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "समीकरण"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "फील्ड नाव"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "आलेख नाव: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "आलेख टेम्पलेट नाव"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "जर या आलेख टेम्पलेटला डावीकडील डेटा टेम्पलेट डेटा स्रोत आवश्यक असेल, तर योग्य XML आउटपुट स्तंभ निवडा आणि नंतर मॅपिंग सक्षम करण्यासाठी येथे चेक किंवा टॉगल करा."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "आलेख असलेले मॅप केलेले आलेख टेम्पलेट्स केवळ-वाचनीय आहेत"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "मॅपिंग ID"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "खाली हलवा"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "वर हलवा"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "नाव"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "नाव स्वरूप:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "कोणत्याही डेटा क्वेरी सापडल्या नाहीत"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "कोणतेही आलेख टेम्पलेट्स परिभाषित केलेले नाहीत."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "कोणतीही सुचवलेली मूल्ये आढळली नाहीत"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "क्रम"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "डेटा क्वेरी आलेख टेम्पलेट काढा"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML फाइल यशस्वीरित्या शोधली"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "सुचवलेले मूल्य"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "सुचवलेली मूल्ये - डेटा सोर्सेस"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "सुचवलेली मूल्ये - आलेख"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "वापरणारी टेम्पलेट्स"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "या डेटा क्वेरीशी संबंधित डेटा सोर्सेससाठी डेटा गोळा करण्याकरिता वापरलेली डेटा इनपुट पद्धत."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "तुम्ही संपादित करण्याचा प्रयत्न करत असलेला डेटा क्वेरी ID [%s] अस्तित्वात नाही. ही डेटाबेस समस्या सोडवण्यासाठी कृपया repair_database.php CLI स्क्रिप्ट चालवा."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "या आलेख टेम्पलेटसाठी अंतर्गत ID. ऑटोमेशन किंवा डीबगिंग करताना उपयुक्त."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "या डेटा क्वेरीचे नाव."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "ही डेटा क्वेरी वापरणाऱ्या आलेख टेम्पलेट्सची संख्या."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "ही डेटा क्वेरी वापरणाऱ्या आलेखांची संख्या."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "हा डेटा क्वेरी फॉर्म कालबाह्य झाला आहे. डेटा क्वेरी पुन्हा उघडा आणि तिचा वर्तमान फॉर्म वापरा."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "XML मार्ग"
+msgid "%d Seconds"
+msgstr "%d सेकंद"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -1764,9 +1270,19 @@ msgstr "(डिव्हाइसवरून: %s)"
 msgid "1 Minute"
 msgstr "1 मिनिट"
 
+#: data_sources.php data_templates.php
+msgid "Active"
+msgstr "सक्रिय"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "एकत्रित घटक"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
+msgid "All"
+msgstr "सर्व"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1823,6 +1339,12 @@ msgstr "सानुकूल डेटा [डेटा इनपुट: %s]"
 msgid "Damaged Data Source Name"
 msgstr "क्षतिग्रस्त डेटा स्रोत नाव"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "डेटा स्रोत"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "डेटा स्रोत डीबग"
@@ -1843,6 +1365,11 @@ msgstr "डेटा स्रोत घटक फील्ड्स"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "डेटा स्रोताचे नाव"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "डेटा स्रोत"
 
 #: data_sources.php
 #, php-format
@@ -1890,6 +1417,11 @@ msgstr[1] "या डेटा स्रोतांचा संदर्भ �
 msgid "Device"
 msgstr "डिव्हाइस"
 
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "अक्षम करा"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1899,6 +1431,13 @@ msgstr[1] "डेटा स्रोत अक्षम करा"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "डेटा स्रोत अक्षम करा."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "अक्षम"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1912,6 +1451,12 @@ msgstr "डिव्हाइस संपादित करा."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "आलेख संपादित करा: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "सक्षम करा"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1937,7 +1482,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>आलेख</strong> तसाच ठेवा."
 msgstr[1] "सर्व <strong>आलेख</strong> तसेच ठेवा."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "नवीन"
 
@@ -1977,6 +1522,10 @@ msgstr "अनाथ (Orphaned)"
 msgid "Poller Interval"
 msgstr "पोलर अंतराल"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "प्रोफाइल"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "RRDtool ट्यून माहिती"
@@ -1995,12 +1544,17 @@ msgstr[1] "डेटा स्रोतांवर सुचवलेले न
 msgid "Selected Data Template"
 msgstr "निवडलेले डेटा टेम्पलेट"
 
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Status"
+msgstr "स्थिती"
+
 #: data_sources.php
 msgid "Supplemental Data Template Data"
 msgstr "पूरक डेटा टेम्पलेट डेटा"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "टेम्पलेट नाव"
 
@@ -2128,6 +1682,10 @@ msgstr "वापरात असलेले डेटा टेम्पले
 msgid "Delete Data Template(s)"
 msgstr "डेटा टेम्पलेट्स हटवा"
 
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "डुप्लिकेट करा"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "डेटा टेम्पलेट्स डुप्लिकेट करा"
@@ -2197,7 +1755,7 @@ msgstr "हे मूल्य डिव्हाइसवरून घेतल
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "हे मूल्य डिव्हाइसवरून किंवा गंभीर डेटा क्वेरी संबंधांचा मागोवा ठेवणाऱ्या विशेष डेटा क्वेरी ऑब्जेक्टवरून घेतलेले असल्याने अक्षम केले आहे."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "शीर्षक फॉरमॅट:"
 
@@ -2283,7 +1841,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Kadupul रिअल-टाइम आलेख"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "परवानगी नाकारली"
 
@@ -2356,6 +1914,10 @@ msgstr "आलेख घटक इनपुट्स"
 msgid "Graph Template Items [edit: %s]"
 msgstr "आलेख टेम्पलेट घटक [संपादन: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "आलेख टेम्पलेट नाव"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "आलेख टेम्पलेट पर्याय"
@@ -2389,6 +1951,11 @@ msgstr "आलेख रुंदी"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "प्रतिमा स्वरूप"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "नाव"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2427,6 +1994,10 @@ msgstr "परिणामी आलेखांसाठी डीफॉल्�
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "परिणामी आलेखांचा डीफॉल्ट आकार."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "या आलेख टेम्पलेटसाठी अंतर्गत ID. ऑटोमेशन किंवा डीबगिंग करताना उपयुक्त."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2789,7 +2360,7 @@ msgstr "आलेख [संपादन: %s]"
 msgid "Graph [new]"
 msgstr "आलेख [नवीन]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "आलेख प्रवेश नाकारला"
 
@@ -3031,153 +2602,6 @@ msgstr "दस्तऐवज पृष्ठ '%s' स्थानिक पा�
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "चेतावणी: Kadupul पृष्ठ:%s वापरकर्ता:%s साठी गंभीर त्रुटी %d निर्माण झाली!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "डेटा क्वेरी जोडा"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "डिव्हाइस टेम्पलेटमध्ये डेटा क्वेरी जोडा"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "आलेख टेम्पलेट जोडा"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "डिव्हाइस टेम्पलेटमध्ये आलेख टेम्पलेट जोडा"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "संलग्न डेटा क्वेरी"
-
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "वर्ग"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "डिव्हाइस टेम्पलेटमधून खालील डेटा क्वेरी विभक्त करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "डिव्हाइस टेम्पलेटमधून खालील आलेख टेम्पलेट विभक्त करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "निवडलेल्या डिव्हाइस टेम्पलेट्सशी संलग्न डिव्हाइसेस समक्रमित करण्यासाठी 'पुढे जा' वर क्लिक करा. लक्षात घ्या की डिव्हाइस टेम्पलेटशी मॅप केलेल्या डिव्हाइसेसच्या संख्येनुसार या क्रियेस थोडा वेळ लागू शकतो."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "खालील डिव्हाइस टेम्पलेट्स हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "खालील डिव्हाइस टेम्पलेट्स डुप्लिकेट करण्यासाठी 'पुढे जा' वर क्लिक करा. वैकल्पिकरित्या नवीन डिव्हाइस टेम्पलेट्ससाठी शीर्षक बदला."
-
-#: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "डेटा क्वेरी नाव: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "डीफॉल्ट सबमिट बटण"
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "डिव्हाइस टेम्पलेट्स हटवा"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "डिव्हाइस टेम्पलेटमधून घटक हटवा"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "डिव्हाइस वर्ग"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "डिव्हाइस टेम्पलेट नाव"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "डिव्हाइस टेम्पलेट्स"
-
-#: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "डिव्हाइस टेम्पलेट्स [संपादन: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "डिव्हाइस टेम्पलेट्स [नवीन]"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "वापरात असलेले डिव्हाइस टेम्पलेट्स हटवता येत नाहीत. वापरात असणे म्हणजे ते एखाद्या डिव्हाइसद्वारे संदर्भित असणे."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "वापरणारी डिव्हाइसेस"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "डिव्हाइस टेम्पलेट्स डुप्लिकेट करा"
-
-#: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "आलेख टेम्पलेट नाव: %s"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "डिव्हाइसेस आहेत"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "कोणतेही डिव्हाइस टेम्पलेट्स सापडले नाहीत"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "कोणत्याही संबंधित डेटा क्वेरी नाहीत."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "कोणतेही संबंधित आलेख टेम्पलेट्स नाहीत."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "डेटा इनपुट फील्ड काढा"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "डिव्हाइस सिंक करा"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "डिव्हाइस टेम्पलेट्सशी डिव्हाइस सिंक करा"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "या डिव्हाइस टेम्पलेटचा वर्ग. वर्गाचे नाव त्याच्या कार्याचे प्रतिनिधित्व करणारे असावे."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "या डिव्हाइस टेम्पलेटसाठी अंतर्गत डेटाबेस ID. ऑटोमेशन किंवा डीबगिंग करताना उपयुक्त."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "या डिव्हाइस टेम्पलेटचे नाव."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "हे डिव्हाइस टेम्पलेट वापरणाऱ्या डिव्हाइसची संख्या."
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "अनियुक्त"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "गंभीर त्रुटी: Kadupul च्या या क्षेत्रात प्रवेश करण्यासाठी तुम्ही लॉग इन केलेले असणे आवश्यक आहे."
@@ -3207,7 +2631,7 @@ msgstr "या वेळी केवळ Install/Upgrade अधिकार अ�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "इन्स्टॉलेशन किंवा अपग्रेड प्रगतीपथावर आहे."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "आवृत्ती"
@@ -3284,12 +2708,12 @@ msgstr "%d मेगाबाइट्स"
 msgid "%d Min"
 msgstr "%d मिनिटे"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d महिना"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d महिने"
@@ -3299,17 +2723,17 @@ msgstr "%d महिने"
 msgid "%d Threads"
 msgstr "%d थ्रेड्स"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d आठवडा"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d आठवडे"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d वर्ष"
@@ -3448,7 +2872,6 @@ msgid "Access Points, Controllers"
 msgstr "अॅक्सेस पॉइंट्स, कंट्रोलर्स"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "कृती"
 
@@ -3540,6 +2963,10 @@ msgstr "एप्रिल"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "अरबी"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "संलग्न ग्राफ टेम्पलेट्स"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3751,6 +3178,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL - विकासक DEBUG पातळी"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "दैनिक"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "गडद"
@@ -3791,6 +3222,10 @@ msgstr "डेटा इनपुट फील्ड जतन केले. ड
 msgid "Data Input Fields"
 msgstr "डेटा इनपुट फील्ड्स"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "डेटा इनपुट पद्धत"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "डेटा इनपुट पद्धती"
@@ -3811,6 +3246,10 @@ msgstr "या पद्धतीसाठी डेटा इनपुट व�
 msgid "Data Profiles"
 msgstr "डेटा प्रोफाइल्स"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "डेटा क्वेरीज"
+
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
 msgstr "डेटा क्वेरी इंडेक्स"
@@ -3823,7 +3262,7 @@ msgstr "निर्यात करताना डेटा क्वेरी
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "डेटा स्रोत घटक फील्डमध्ये असे मूल्य आहे जे डेटा स्रोत फॉर्म नाकारेल."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "डेटा स्रोत प्रोफाइल"
 
@@ -3899,6 +3338,15 @@ msgstr "निर्यात करताना डिव्हाइस टे
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "डिव्हाइस टेम्पलेट अद्यतनित केले. हे डिव्हाइस टेम्पलेट वापरणाऱ्या डिव्हाइसेसवर सर्व बदल लागू करण्यासाठी डिव्हाइसेस सिंक करण्याचे लक्षात ठेवा."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "डिव्हाइस टेम्पलेट्स"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "डिव्हाइसेस"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -3985,7 +3433,7 @@ msgstr "प्रत्येक पोलिंग सायकलमध्य�
 msgid "Export Results"
 msgstr "परिणाम निर्यात करा"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "टेम्पलेट्स निर्यात करा"
 
@@ -4495,6 +3943,10 @@ msgid "Month(s), Day of Week"
 msgstr "महिना, आठवड्याचा दिवस"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "मासिक"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "एकाधिक LDAP/AD डोमेन्स"
 
@@ -4521,6 +3973,15 @@ msgstr "नेटवर्क राउटर"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "नेटवर्क स्विच"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "नेटवर्क्स"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "कधीही नाही"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -4685,7 +4146,7 @@ msgstr "प्रिंटर संबंधित"
 msgid "RRD Check"
 msgstr "RRD तपासणी"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "RRD क्लीनर"
 
@@ -4768,6 +4229,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5069,7 +4534,7 @@ msgstr "ट्री नियम आयटम"
 msgid "Tree Rules"
 msgstr "ट्री नियम"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "ट्रीज"
 
@@ -5139,6 +4604,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "पासवर्ड फील्डचा आकार वाढवता आला नाही, कृपया db वापरकर्त्याची परवानगी तपासा"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "अनियुक्त"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "अनपेक्षित त्रुटी आली"
 
@@ -5149,6 +4618,10 @@ msgstr "अमर्यादित"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "प्रोफाइल अद्यतनित करा"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "अपटाइम"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5287,6 +4760,10 @@ msgstr "बुधवार"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "आठवडे"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "साप्ताहिक"
 
 #: include/global_arrays.php
 msgid "West"
@@ -5799,6 +5276,10 @@ msgid "Choose the method you wish to use to collect data for this Data Input met
 msgstr "या डेटा इनपुट पद्धतीसाठी डेटा संकलित करण्यासाठी तुम्हाला वापरायची असलेली पद्धत निवडा."
 
 #: include/global_form.php
+msgid "Class"
+msgstr "वर्ग"
+
+#: include/global_form.php
 msgid "Common Options"
 msgstr "सामान्य पर्याय"
 
@@ -5810,7 +5291,7 @@ msgstr "एकत्रीकरण कार्य"
 msgid "Consolidation Functions"
 msgstr "कन्सोलिडेशन फंक्शन्स"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "टेम्पलेटमधून नवीन तयार करा"
 
@@ -5830,7 +5311,7 @@ msgstr "डेटा धारणा"
 msgid "Data Source Active"
 msgstr "डेटा स्रोत सक्रिय"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "डेटा स्रोत ओव्हरराइड्स"
 
@@ -5845,6 +5326,11 @@ msgstr "डेटा स्रोत प्रकार"
 #: include/global_form.php include/global_settings.php
 msgid "Default Timespan"
 msgstr "डीफॉल्ट टाइमस्पॅन"
+
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "वर्णन"
 
 #: include/global_form.php
 msgid "Determines if the user account is locked."
@@ -5935,6 +5421,10 @@ msgstr "बाह्य ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Kadupul डेटा बाह्य निरीक्षण प्रणालींशी जोडण्यासाठी बाह्य ID."
 
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "फील्ड नाव"
+
 #: include/global_form.php
 msgid "Field Type"
 msgstr "फील्ड प्रकार"
@@ -6000,19 +5490,19 @@ msgstr "आलेख घटक प्रकार"
 msgid "Graph Options"
 msgstr "आलेख पर्याय"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "आलेख टेम्पलेट उंची"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "आलेख टेम्पलेट प्रतिमा स्वरूप"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "आलेख टेम्पलेट रुंदी"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "आलेख/डेटा टेम्पलेट ओव्हरराइड्स"
 
@@ -6073,7 +5563,7 @@ msgstr "RRDtool ने y-अक्ष लेबल्स किती अंक�
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA मध्ये डेटाच्या किती पिढ्या जतन केल्या जातात."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "निवडल्यास, आयात केलेल्या आलेख टेम्पलेटमध्ये समाविष्ट नसलेले कोणतेही आलेख घटक Kadupul आलेख टेम्पलेट आणि संबंधित आलेखांमधून हटवेल."
 
@@ -6162,7 +5652,11 @@ msgstr "लीजेंड स्थान (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "रेषेची रुंदी (दशांश)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "स्थान"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "लॉक केलेले"
 
@@ -6346,7 +5840,7 @@ msgstr "केवळ वाचनीय"
 msgid "Regular Expression Match"
 msgstr "रेग्युलर एक्सप्रेशन जुळणी"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "अनाथ (Orphaned) आलेख आयटम काढा"
 
@@ -6358,7 +5852,7 @@ msgstr "पुनर्क्रमवारी प्रकार"
 msgid "Reordering of Graphs."
 msgstr "आलेखांची पुनर्क्रमवारी."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "डेटा क्वेरी सुचवलेले मूल्य नमुने बदला"
 
@@ -6466,7 +5960,7 @@ msgstr "या डिव्हाइससाठी SNMP v3 वापरकर�
 msgid "Scaling Options"
 msgstr "स्केलिंग पर्याय"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "डेटा सोर्स प्रोफाइल निवडा. डेटा सोर्स प्रोफाइल परिणामी डेटा सोर्सेससाठी पोलिंग अंतर, डेटा एकत्रीकरण आणि धारणा धोरण नियंत्रित करते."
 
@@ -6562,11 +6056,11 @@ msgstr "या नियम आयटमसाठी वापरले जा�
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "हे एग्रीगेट टेम्पलेट ज्या आलेख टेम्पलेटवर आधारित आहे."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "आलेख टेम्पलेट्स आयात करताना किंवा अद्यतनित करताना वापरण्याची उंची."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "आलेख टेम्पलेट्स आयात करताना किंवा अद्यतनित करताना वापरण्याचा इमेज फॉरमॅट."
 
@@ -6586,7 +6080,7 @@ msgstr "ट्री शीर्षलेख म्हणून वापरण
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "जुळवण्यासाठी स्ट्रिंग पॅटर्न (रेग्युलर एक्सप्रेशन).<br>भोवतीचे '/' देऊ <strong>नका</strong>!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "आलेख टेम्पलेट्स आयात करताना किंवा अद्यतनित करताना वापरण्याची रुंदी."
 
@@ -6834,6 +6328,10 @@ msgstr "उतार मोड (Slope Mode) वापरल्याने स�
 msgid "VDEF Function"
 msgstr "VDEF फंक्शन"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "मूल्य"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "उभे लेबल (--vertical-label)"
@@ -6895,6 +6393,10 @@ msgid "X-Files Factor"
 msgstr "X-Files Factor"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "XML मार्ग"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: आलेख आयटमचे मूल्य.<br/> [TICK]: टिक रेषेसाठी अपूर्णांक.<br/> [SHIFT]: सेकंदांमध्ये वेळ ऑफसेट."
 
@@ -6933,6 +6435,11 @@ msgstr "%d स्तंभ"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d उच्च/कमी नमुने"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d मिनिट"
 
 #: include/global_settings.php
 #, php-format
@@ -7606,7 +7113,7 @@ msgstr "वापरकर्त्याकडे ज्या गटाचे 
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "तुम्हाला तुमच्या आलेखांमधून वेळोवेळी स्पाइक्स काढायचे आहेत का? असल्यास, खालील वारंवारता निवडा."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "ईमेल"
 
@@ -9821,6 +9328,14 @@ msgid "Device Status"
 msgstr "डिव्हाइस स्थिती"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "डिव्हाइस टेम्पलेट नाव"
+
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "बंद"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "त्रुटी: range1-range2 स्वरूपातील IP श्रेणी आता समर्थित नाहीत."
 
@@ -9862,6 +9377,14 @@ msgstr "जुळणाऱ्या वस्तू"
 msgid "Matching Objects [ %s ]"
 msgstr "जुळणाऱ्या वस्तू [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "खाली हलवा"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "वर हलवा"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "डिव्हाइस निवड निकष नाही"
@@ -9881,6 +9404,10 @@ msgstr "कोणतीही जुळणारी डिव्हाइसे�
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "ट्री निर्मितीचे कोणतेही निकष नाहीत"
+
+#: lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "आढळले नाही"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9934,10 +9461,13 @@ msgid "Type"
 msgstr "प्रकार"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "अज्ञात"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "सक्रिय"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10231,6 +9761,10 @@ msgstr "सांख्यिकी नसलेला"
 msgid "Oldest First"
 msgstr "सर्वात जुने प्रथम"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "कायमचे हटवा"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "लॉग साफ करा"
@@ -10238,6 +9772,11 @@ msgstr "लॉग साफ करा"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "पुनः कॅशे (Recaches)"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "रीफ्रेश करा"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10842,6 +10381,11 @@ msgstr "पद्धत"
 msgid "Method: SMTP"
 msgstr "पद्धत: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "लागू नाही"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "क्वेरी-आधारित नसलेला"
@@ -10949,6 +10493,10 @@ msgstr "एकत्रित डिव्हाइस"
 msgid "Damaged Graph"
 msgstr "क्षतिग्रस्त आलेख"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "लागू नाही"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -10985,6 +10533,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "क्रिया अयशस्वी झाली"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "जोडा"
 
 #: lib/html.php
 #, php-format
@@ -11381,6 +10933,10 @@ msgstr "टाइमस्टॅम्प्स"
 msgid "Use System Color"
 msgstr "सिस्टम रंग वापरा"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "वापरकर्ता"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "झूम इन"
@@ -11424,6 +10980,10 @@ msgstr "वैध निर्देशिका मार्ग प्रवि
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "वैध फाइल मार्ग प्रविष्ट करा"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "निर्यात करा"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11827,6 +11387,10 @@ msgid "Multiple"
 msgstr "एकाधिक"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "नाव स्वरूप:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "नवीन अहवाल"
 
@@ -11850,7 +11414,7 @@ msgstr "कोणतेही अहवाल आढळले नाहीत"
 msgid "Output Formatting"
 msgstr "आउटपुट फॉरमॅटिंग"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "मालक"
 
@@ -12197,7 +11761,7 @@ msgstr "नवीन आलेख टेम्पलेट: %s"
 msgid "Package Files"
 msgstr "पॅकेज फाइल्स"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "अपरिवर्तित"
 
@@ -12334,7 +11898,7 @@ msgstr "फोल्डर परवानग्या कशा सेट क�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "कोलेशन जुळलेले नसल्यास प्लगइन्सद्वारे तयार केलेल्या कोणत्याही सारण्यांना Kadupul कोर सारण्यांशी जोडताना समस्या येऊ शकतात. कृपया खालील कमांड चालवून तुमचा डेटाबेस 'utf8mb4_unicode_ci' मध्ये बदलल्याची खात्री करा: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "लेखक"
 
@@ -12617,7 +12181,7 @@ msgstr "मदत मिळवा"
 msgid "Get Started"
 msgstr "सुरुवात करा"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "मुख्यपृष्ठ"
 
@@ -12659,7 +12223,7 @@ msgstr "समस्या आल्यास, Kadupul कडे समस्य
 msgid "Input Validation Whitelist Protection"
 msgstr "इनपुट पडताळणी व्हाइटलिस्ट संरक्षण"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "स्थापित करा"
 
@@ -12680,7 +12244,7 @@ msgstr "स्थापना पर्याय:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "स्थापना %s वाजता सुरू झाली, %s वाजता पूर्ण झाली"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "इंस्टॉल केलेले"
 
@@ -12813,7 +12377,7 @@ msgstr "डीफॉल्ट डिव्हाइससाठी कोणत�
 msgid "No templates were selected for import"
 msgstr "आयातीसाठी कोणतेही टेम्पलेट्स निवडले गेले नाहीत"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "लेखनयोग्य नाही"
 
@@ -12881,6 +12445,10 @@ msgstr "PHP शिफारसी ("
 #: lib/installer.php
 msgid "PHP is not in the server-configured installer allowlist or did not return the expected result"
 msgstr "PHP सर्व्हर-कॉन्फिगर केलेल्या इन्स्टॉलर अनुमती यादीत नाही किंवा त्याने अपेक्षित परिणाम परत केला नाही"
+
+#: lib/installer.php
+msgid "Passed"
+msgstr "उत्तीर्ण"
 
 #: lib/installer.php
 msgid "Path is not writable"
@@ -13295,8 +12863,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "चेतावणी: तुमच्या ऑपरेटिंग सिस्टमसाठी डिव्हाइस टेम्पलेट आढळले नाही. तुमच्या Kadupul सर्व्हरवर देखरेख ठेवण्यासाठी तुम्हाला डिव्हाइस टेम्पलेट्स किंवा Kadupul पॅकेजेस आयात करावे लागतील."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "चेतावणी"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "वेब"
+
+#: lib/installer.php
+msgid "Writable"
+msgstr "लेखनयोग्य"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -13571,7 +13147,7 @@ msgstr "प्लगइन INFO ने वैध compat आवृत्ती �
 msgid "Plugin cannot be installed."
 msgstr "प्लगइन इन्स्टॉल केले जाऊ शकत नाही."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "प्लगिन्स"
 
@@ -14691,330 +14267,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "तुम्ही किमान एक सूचना ऑब्जेक्ट निवडणे आवश्यक आहे."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "स्वाक्षरीकर्त्यावर स्वयंचलितपणे विश्वास ठेवा"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "बदल/फरक"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "अस्तित्वात असाव्यात अशा फाइल्ससाठी पॅकेज रिपॉझिटरी फाइल तपासा आणि गहाळ असलेली फाइल शोधा"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "कॉपीराइट"
-
-#: package_import.php
-msgid "Device class"
-msgstr "डिव्हाइस वर्ग"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "फरक"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "पॅकेजमध्ये त्रुटी"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "त्रुटी: अवैध फाइल मार्ग."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "याकरिता फाइल फरक: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "फाइलनाव"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "निवडल्यास, Kadupul या आणि त्या लेखकाच्या भविष्यातील कोणत्याही पॅकेजेससाठी स्वाक्षरीकर्त्यावर स्वयंचलितपणे विश्वास ठेवेल."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "पॅकेज फाइलनावे आयात करा [ काहीही निवडले नसल्यास सर्व आयात करते, निवडकपणे आयात करण्यासाठी निवडा ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "पॅकेज टेम्पलेट्स आयात करा [ काहीही निवडले नसल्यास सर्व आयात करते, निवडकपणे आयात करण्यासाठी निवडा ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "हे प्लगइन वापरण्यासाठी, तुम्ही प्रथम प्लगइन निर्देशिकेत <b><i class=\"deviceUp\">genkey.php</i></b> स्क्रिप्ट चालवली पाहिजे. ते पूर्ण झाल्यावर, तुमच्याकडे तुमच्या पॅकेजेसवर स्वाक्षरी करण्यासाठी सार्वजनिक आणि खाजगी की असेल."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "प्लगइन वापरण्यासाठी की निर्मिती आवश्यक आहे"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "स्थानिक पॅकेज आयात फाइल"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "अनाथ (Orphans)"
-
-#: package_import.php
-msgid "Package"
-msgstr "पॅकेज"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "पॅकेज तपशील"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "पॅकेज आयात"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "पॅकेज की माहिती आढळली नाही"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "पॅकेज XML फाइल खराब झाली आहे."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "डेटा सोर्स आणि आलेख टेम्पलेट सुचवलेल्या मूल्यांच्या नोंदी बदला. डेटा क्वेरी री-इंडेक्सनंतर किंवा सक्तीची सुचवलेली मूल्ये बदला प्रक्रिया वापरून आलेख आणि डेटा सोर्सेस नवीन नावे धारण करतील."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "अधिक माहितीसाठी cacti.log पहा. कदाचित API Key त्रुटी आली असेल किंवा पॅकेजमध्ये छेडछाड झाली असेल, किंवा स्थान उपलब्ध नसेल"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "अधिक माहितीसाठी cacti.log पहा. कदाचित API Key त्रुटी आली असेल किंवा पॅकेजमध्ये छेडछाड झाली असेल, किंवा स्थान उपलब्ध नसेल."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "टेम्पलेट प्रकार"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "अपलोड आणि आयात करण्यासाठी तुमच्या स्थानिक मशीनवर असलेली *.xml.gz फाइल."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "पॅकेज %s आयात अयशस्वी"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "पॅकेज %s यशस्वीरित्या आयात केले"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML फाइल्स अवैध असल्याचे दिसते. कृपया पॅकेज लेखकाशी संपर्क साधा"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "पॅकेजसाठी XML फाइल्स अस्तित्वात नाहीत"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "पॅकेज \"%s\" डाउनलोड किंवा पडताळणी अयशस्वी"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "पॅकेज डाउनलोड किंवा पडताळणी अयशस्वी"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "तात्पुरती पॅकेज फाइल तयार करता आली नाही."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "तुम्ही या पॅकेज लेखकावर विश्वास ठेवलेला नाही. तुम्हाला आयात करायचे असल्यास, Automatically Trust Author चेकबॉक्स निवडा"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "प्लगइनच्या लेखकाने प्लगइनला दिलेले वर्णन."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "उपलब्ध क्रियांमध्ये 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall' यांचा समावेश आहे."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "सक्रिय/स्थापित"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "तुम्हाला खात्री आहे की तुम्ही अनइंस्टॉल करू इच्छिता?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "कॉन्फिगरेशनच्या प्रतीक्षेत"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "अपग्रेडच्या प्रतीक्षेत"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "कॉन्फिगरेशन समस्या"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "प्लगइन अक्षम करा"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "प्लगइन सक्षम करा"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "स्थानिक पातळीवर प्लगइन सक्षम करा"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "प्लगइन स्थापित करा"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "लोड क्रम"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "मुख्य / रिमोट स्थिती"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "कोणतेही प्लगइन आढळले नाहीत"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "सुसंगत नाही"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "सुसंगत नाही, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "इंस्टॉल केलेले नाही"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "पुढील प्लगइननंतर क्रमवारी लावा"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "मागील प्लगइनपूर्वी क्रमवारी लावा"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "प्लगइन वर्णन"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "प्लगइन त्रुटी"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "प्लगइन व्यवस्थापन"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "प्लगइन नाव"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "प्लगइन निर्देशिकांमध्ये मोकळी जागा (spaces) असू शकत नाहीत"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "प्लगइन निर्देशिका '%s' मध्ये setup.php गहाळ आहे"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "प्लगइन निर्देशिका गहाळ आहे!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "प्लगइन निर्देशिका बरोबर नाही. ती '%s' असावी परंतु '%s' आहे"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "प्लगइन Kadupul कोअरमध्ये एकत्रित केले आहे"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "प्लगइनमध्ये INFO फाइलची कमतरता आहे"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "प्लगइन सुसंगत नाही"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "प्लगइन सुसंगत नाही (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "आवश्यकता"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "या प्लगइनचे लेखक."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "प्लगइनचा लोड क्रम. तुम्ही प्रथम त्यानुसार क्रमवारी लावून आणि नंतर प्लगइन वर किंवा खाली हलवून लोड क्रम बदलू शकता."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "या प्लगइनचे नाव. नाव ते ज्या निर्देशिकेत आहे त्याद्वारे नियंत्रित केले जाते."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "या प्लगइनची स्थिती."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "या प्लगइनची आवृत्ती."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "या प्लगइनसाठी खालील प्लगिन्स प्रथम इन्स्टॉल करणे आवश्यक आहे."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "प्लगइन इन्स्टॉल करता आले नाही. खालील प्लगिन्स प्रथम इन्स्टॉल करणे आवश्यक आहे: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "प्लगइन इन्स्टॉल करता आले नाही: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "अनइन्स्टॉल करता आले नाही. हे प्लगइन यांच्याद्वारे आवश्यक आहे: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "अनइन्स्टॉल करा"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "प्लगइन अनइन्स्टॉल करा"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "हे प्लगइन अनइन्स्टॉल केल्यास सर्व प्लगइन डेटा आणि सेटिंग्ज काढून टाकल्या जातील. तुम्हाला खरोखरच प्लगइन अनइन्स्टॉल करायचे असल्यास, खाली 'Uninstall' वर क्लिक करा. अन्यथा 'Cancel' वर क्लिक करा"
 
 #: poller.php
 #, php-format
@@ -15174,6 +14430,10 @@ msgstr[1] "डेटा कलेक्टर्स सक्षम करा"
 msgid "Full Sync"
 msgstr "पूर्ण सिंक"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "निष्क्रिय"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "जर रिमोट डेटाबेस कनेक्ट करण्यासाठी SSL वापरत असेल, तर खालील चेकबॉक्स निवडा."
@@ -15205,6 +14465,10 @@ msgstr "कोणतेही डेटा कलेक्टर्स साप
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "या डेटा कलेक्टर डेटाबेससाठी टिपा."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "पोलर्स"
 
 #: pollers.php
 msgid "Polling Time"
@@ -15261,6 +14525,10 @@ msgstr "रिमोट डेटाबेस SSL की"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "रिमोट डेटाबेस वापरकर्ता"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "सुरू आहे"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15408,6 +14676,10 @@ msgid "The user password to use to connect to the remote database."
 msgstr "रिमोट डेटाबेसशी कनेक्ट करण्यासाठी वापरण्याचा वापरकर्ता पासवर्ड."
 
 #: pollers.php
+msgid "Threads"
+msgstr "थ्रेड्स"
+
+#: pollers.php
 msgid "TimeZone"
 msgstr "टाइमझोन"
 
@@ -15425,102 +14697,6 @@ msgstr "तुम्ही हा डेटाबेस होस्टनाव
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "तुम्ही हा होस्टनाव '%s' आधीच वापरला आहे. कृपया डुप्लिकेट नसलेला होस्टनाव प्रविष्ट करा."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "संग्रहित करा"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "सर्व संग्रहित करा"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "सर्व अज्ञात RRDfiles संग्रहित करा"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Windows वर स्वयंचलित स्थानिक RRD साफसफाई अनुपलब्ध आहे. मॅन्युअल साफसफाईपूर्वी सर्व RRD रायटर्स थांबवा."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "साफ करा"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "DS ID"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "DS नाव"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "हटवा"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "सर्व हटवा"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "सर्व अज्ञात RRDfiles हटवा"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "हटवले"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "जा"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "शेवटचे सुधारित"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "शेवटचे स्कॅन:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "कोणत्याही न वापरलेल्या RRD फाइल्स नाहीत"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "RRD फाइल नाव"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD फाइल्स"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRDfiles"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "पुन्हा स्कॅन करा"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "आकार [KB]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "टेम्पलेट ID"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "अद्यतनापासूनचा वेळ"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "एकूण आकार [MB]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15799,15 +14975,6 @@ msgstr "उदाहरण -77.0374678"
 msgid "example 38.889488"
 msgstr "उदाहरण 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "गंभीर त्रुटी: स्पाइक किल अनुमत नाही"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "गंभीर त्रुटी: स्पाइक किल पद्धत '%s' अवैध आहे"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "तुमच्या Kadupul प्रशासकाने लॉगिनसाठी जटिल पासवर्ड सक्तीचे केले आहेत आणि तुमचा वर्तमान Kadupul पासवर्ड नवीन आवश्यकतांशी जुळत नाही. म्हणून, तुम्ही आता तुमचा पासवर्ड बदलणे आवश्यक आहे."
@@ -15878,134 +15045,9 @@ msgstr "रिमोट डेटा कलेक्टर स्थिती:"
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "तुम्ही आता <a href=\"%s\"><b>Kadupul</b></a> मध्ये लॉग इन केले आहे. सुरुवात करण्यासाठी तुम्ही या मूलभूत पायऱ्या अनुसरू शकता."
 
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "उपलब्ध टेम्पलेट्स [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML मध्ये निर्यात करण्यासाठी टेम्पलेट निवडा."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "परिणामी XML फाइल आउटपुट करण्यासाठी स्वरूप निवडा."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "निर्यात करण्यासाठी डिव्हाइस टेम्पलेट"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "अवलंबित्वे समाविष्ट करा"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "आउटपुट फॉरमॅट"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "ब्राउझरवर आउटपुट (रॉ XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "ब्राउझरवर आउटपुट (Kadupul मध्ये)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "फाइल स्थानिक पातळीवर जतन करा"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Kadupul मधून तुम्हाला एक्सपोर्ट करायचा असलेला टेम्पलेट प्रकार निवडा."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "काही टेम्पलेट्स योग्यरित्या कार्य करण्यासाठी Kadupul मधील इतर आयटमवर अवलंबून असतात. तुम्ही हा बॉक्स निवडावा अशी जोरदार शिफारस केली जाते अन्यथा आयात अयशस्वी होऊ शकते."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "चेतावणी: एक्सपोर्ट त्रुटी आढळल्या. तपशिलांसाठी ब्राउझर विंडो रीफ्रेश करा!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "तुम्हाला काय एक्सपोर्ट करायचे आहे?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "अवलंबित्वे"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "त्रुटी"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "टेम्पलेटमध्ये त्रुटी"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "तात्पुरत्या फोल्डरमध्ये प्रवेश करण्यात अयशस्वी, आयात कार्यक्षमता अक्षम केली आहे"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "फाइल नाव"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "फाइल्स आयात करा [ फाइल्स गहाळ असल्यास, वापरण्यापूर्वी शोधा आणि स्थापित करा ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "टेम्पलेट आयात करा"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "टेम्पलेट्स आयात करा [ काहीही निवडले नसल्यास सर्व आयात करते, निवडकपणे आयात करण्यासाठी निवडा ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "पूर्ण: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "वाचण्यायोग्य नाही"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "अधिक माहितीसाठी cacti.log पहा आणि योग्य सिंटॅक्ससाठी XML फाइल तपासा. त्रुटीचा तपशील खाली दर्शविला आहे.<br><br><b>त्रुटी:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "एक्सपोर्ट त्रुटीमुळे काही CDEF आयटम आयात होणार नाहीत! अद्यतनित एक्सपोर्टसाठी टेम्पलेट प्रदात्याशी संपर्क साधा."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "टेम्पलेट आयात यशस्वी झाले."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "टेम्पलेट XML फाइल \"%s\" पडताळणी अयशस्वी"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "अपूर्ण: %d"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "संपादित करण्यासाठी वृक्ष लॉक केलेला असणे आवश्यक आहे."
-
 #: tree.php
 msgid "Add Root Branch"
 msgstr "मूळ शाखा जोडा"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "वृक्ष जोडा"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16028,42 +15070,8 @@ msgid "Branch Sorting"
 msgstr "शाखा क्रमवारी"
 
 #: tree.php
-msgid "Branches"
-msgstr "शाखा"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "खालील वृक्ष हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वृक्ष हटवण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "खालील वृक्ष प्रकाशित करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वृक्ष प्रकाशित करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "खालील वृक्ष अनलॉक करण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वृक्ष अनलॉक करण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "खालील वृक्षाचे प्रकाशन मागे घेण्यासाठी 'पुढे जा' वर क्लिक करा."
-msgstr[1] "खालील वृक्षांचे प्रकाशन मागे घेण्यासाठी 'पुढे जा' वर क्लिक करा."
-
-#: tree.php
 msgid "Cut"
 msgstr "कट करा"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "वृक्ष हटवा"
-msgstr[1] "वृक्ष हटवा"
 
 #: tree.php
 msgid "Edit"
@@ -16074,20 +15082,12 @@ msgid "Edit Tree"
 msgstr "वृक्ष संपादित करा"
 
 #: tree.php
-msgid "Edited By"
-msgstr "संपादन करणारा"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "वृक्ष संपादन पूर्ण करा"
-
-#: tree.php
 msgid "Inherit"
 msgstr "वारसाने घ्या"
 
 #: tree.php
-msgid "Last Edited"
-msgstr "शेवटचे संपादन"
+msgid "Manual"
+msgstr "मॅन्युअल"
 
 #: tree.php
 msgid "Natural"
@@ -16098,27 +15098,8 @@ msgid "New Node"
 msgstr "नवीन नोड"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "कोणतेही ट्री आढळले नाहीत"
-
-#: tree.php
 msgid "Paste"
 msgstr "पेस्ट करा"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "प्रकाशित करा"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "वृक्ष प्रकाशित करा"
-msgstr[1] "वृक्ष प्रकाशित करा"
-
-#: tree.php
-msgid "Published"
-msgstr "प्रकाशित"
 
 #: tree.php
 msgid "Rename"
@@ -16129,48 +15110,8 @@ msgid "Site Name"
 msgstr "साइट नाव"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "ट्री चढत्या क्रमाने लावा"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "ट्री उतरत्या क्रमाने लावा"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "हा ट्री शेवटचा संपादित केल्याची तारीख."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "या ट्रीसाठी अंतर्गत डेटाबेस ID. ऑटोमेशन किंवा डीबगिंग करताना उपयुक्त."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "हा ट्री शेवटचा संपादित करणारा वापरकर्ता."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "या ट्रीचा उल्लेख ज्या नावाने केला जाईल."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "या ट्रीचे मूळ लेखक."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "या ट्री मधील एकूण शाखांची संख्या."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "या ट्री मधील एकूण साइट शाखांची संख्या."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "या ट्री मधील एकूण वैयक्तिक डिव्हाइसची संख्या."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "या ट्री मधील एकूण वैयक्तिक आलेखांची संख्या."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16182,10 +15123,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "हा ट्री संपादित करण्यासाठी, तुम्ही प्रथम Edit Tree बटण दाबून तो लॉक करणे आवश्यक आहे."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "ट्रीचा क्रम बदलण्यासाठी, प्रथम या स्तंभाद्वारे क्रमवारी लावा, वर किंवा खाली बाण दिसल्यावर ते दाबा."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "ट्री संपादित करण्यासाठी, तुम्ही प्रथम तो अनलॉक करणे आवश्यक आहे आणि नंतर स्वतः म्हणून लॉक करा"
 
@@ -16193,48 +15130,10 @@ msgstr "ट्री संपादित करण्यासाठी, त�
 msgid "Tree Items"
 msgstr "ट्री आयटम्स"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "ट्री नाव"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "ट्री [संपादन: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "ट्री [नवीन]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "अनलॉक करा"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "अप्रकाशित करा"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "वृक्ष अनलॉक करा"
-msgstr[1] "वृक्ष अनलॉक करा"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "वृक्षाचे प्रकाशन मागे घ्या"
-msgstr[1] "वृक्षांचे प्रकाशन मागे घ्या"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "अप्रकाशित ट्री आलेख टॅबमधून पाहिले जाऊ शकत नाहीत"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "तुम्हाला हा ट्री संपादित करण्याची परवानगी नाही."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16578,6 +15477,10 @@ msgid "Total Graphs"
 msgstr "एकूण आलेख"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "ट्री नाव"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "ट्री परवानगी %s"
@@ -16730,6 +15633,11 @@ msgstr "या डोमेनसाठी अर्थपूर्ण नाव
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "LDAP मधून घेतलेल्या ईमेलची जागा घेणारे फील्ड. (windows वर: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "जा"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "जर हा चेकबॉक्स निवडलेला असेल, तर वापरकर्ते हे डोमेन वापरून लॉगिन करू शकतील."
@@ -16797,6 +15705,11 @@ msgstr "या गटातील वापरकर्त्यांना स
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "साफ करा"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "साफ करा"
 
@@ -17019,6 +15932,10 @@ msgid "(User Removed)"
 msgstr "(वापरकर्ता काढून टाकला)"
 
 #: utilities.php
+msgid "Action"
+msgstr "कृती"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "क्रिया[%s]"
@@ -17145,6 +16062,10 @@ msgid "Data Query Cache Items"
 msgstr "डेटा क्वेरी कॅशे घटक"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "डेटा क्वेरी नाव"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "डेटा स्रोत आकडेवारी रिकामी केली."
 
@@ -17213,6 +16134,10 @@ msgstr "त्रुटी: लॉग साफ करण्यात अक्�
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "अंदाजित कमाल नोंदी:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "अयशस्वी"
 
 #: utilities.php
 msgid "Field Value"
@@ -17399,6 +16324,10 @@ msgstr "पुढील प्रारंभ वेळ:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "पोल करण्यासाठी कोणतेही आयटम नाहीत"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "इंस्टॉल केलेले नाही"
 
 #: utilities.php
 msgid "OID:"

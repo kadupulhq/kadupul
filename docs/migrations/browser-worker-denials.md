@@ -11,8 +11,10 @@ Only the native core realm-denied branch opts into this result. It still invokes
 normal hook return, a private CLI marker replaces the core HTML renderer. Web
 requests retain the original renderer, hook order and headers.
 
-The handoff catches that marker only during bootstrap and only for the opted-in
-worker. It verifies that the actual native session is active, that its actor and
+The handoff catches that marker only for the opted-in worker: during bootstrap,
+and when the descriptor's own realm fails the check after bootstrap, which means
+the realm was revoked after the parent admitted the actor. A session actor or
+credential mismatch after bootstrap remains a failed transport result. It verifies that the actual native session is active, that its actor and
 credential match the private command, and that native session close succeeds.
 The close helper treats native handler write warnings as failure, delegates unrelated errors to the prior handler and restores it. It discards buffered bootstrap output before returning the fixed actor-bound
 `outcome: denied` envelope. A mismatch or unconfirmed session close remains a

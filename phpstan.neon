@@ -5,12 +5,18 @@
 # phpstan/extension-installer, so they are not listed in `includes`.
 includes:
     - phpstan-baseline.neon
+    # Only shrinks; see docs/adr/0014-security-architecture-guardrails.md.
+    - phpstan-sql-baseline.neon
+
+rules:
+    - Kadupul\Tools\PHPStan\Rules\LiteralSqlRule
 
 parameters:
     level: max
     scanFiles:
         - tools/phpstan/legacy-auth-symbols.stub
         - tools/phpstan/legacy-report-symbols.stub
+        - tools/phpstan/legacy-plugin-symbols.stub
     paths:
         - src
     checkUninitializedProperties: true

@@ -183,16 +183,21 @@ def refusal(response):
 
 def has_feature_realm(entry):
     """These migrated pages require a feature grant in addition to Console."""
-    legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'color_templates.php',
+    legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'automation_devices.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
-              'data_debug.php'}
-    prefixes = ('relationships', 'graphing/gprint-presets', 'graph-definitions/vdefs',
+              'templates_export.php', 'templates_import.php', 'package_import.php',
+              'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php'}
+    prefixes = ('queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
+                'template-dependencies', 'references', 'operations', 'report-plugin', 'usage',
+                'configuration', 'template-details', 'relationships', 'graphing/gprint-presets',
+                'graph-definitions/vdefs',
                 'graph-definitions/cdefs', 'automation/templates', 'graphing/color-templates',
                 'graphing/color-template-items', 'aggregate-templates',
                 'inventory/device-templates', 'graphing/colors', 'links', 'data-inputs',
-                'utilities/rrd-check', 'utilities/system', 'graphing/data-source-profiles', 'graphing/data-source-debug', 'graphing/graph-templates', 'management',
+                'utilities/rrd-check', 'utilities/rrd-cleaner', 'graphing/spike-removal', 'utilities/system', 'graphing/data-source-profiles', 'graphing/data-source-debug', 'graphing/graph-templates', 'management',
                 'templates/devices', 'templates/graphs', 'templates/data-sources', 'templates/aggregates',
+                'templates/export', 'templates/import', 'templates/packages',
                 'data-collection/queries', 'automation/snmp-options', 'automation/graph-rules',
                 'automation/tree-rules', 'automation/networks', 'utilities/notification-receivers',
                 'administration/users', 'administration/user-groups', 'administration/domains', 'automation/discovered-devices', 'data-collection/collectors', 'graphing/trees', 'utilities/rrd-candidates', 'utilities/snmp-objects', 'utilities/snmp-notifications', 'utilities/login-history', 'alerting')
@@ -268,6 +273,11 @@ def route_fixtures(rig, rows, ids):
         # Disabled, so the sweep never creates graphs from it.
         rule = int(rig.sql("INSERT INTO automation_graph_rules (name,snmp_query_id,graph_type_id,enabled) VALUES ('entry-sweep',0,0,''); SELECT LAST_INSERT_ID()").strip())
         ids['automation/graph-rules'] = {'id': rule}
+        if present('automation/graph-rules/{id}/criteria/'):
+            # One Device Selection criterion (rule_type 1) on that rule, so the edit,
+            # move and delete routes sample a real item of the rule they name.
+            item = int(rig.sql(f"INSERT INTO automation_match_rule_items (rule_id,rule_type,sequence,operation,field,operator,pattern) VALUES ({rule},1,1,0,'ht.name',1,'entry-sweep'); SELECT LAST_INSERT_ID()").strip())
+            ids['automation/graph-rules']['item'] = item
     if present('automation/tree-rules/'):
         # Disabled, so the sweep never adds items to a tree from it.
         rule = int(rig.sql("INSERT INTO automation_tree_rules (name,tree_id,tree_item_id,leaf_type,host_grouping_type,enabled) SELECT 'entry-sweep',MIN(id),0,2,1,'' FROM graph_tree; SELECT LAST_INSERT_ID()").strip())
@@ -287,16 +297,29 @@ def route_fixtures(rig, rows, ids):
     if present('inventory/device-templates'):
         template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep','general'); SELECT LAST_INSERT_ID()").strip())
         ids['inventory/device-templates'] = {'id': template}
+    if present('templates/devices/'):
+        # A task-owned device template with one linked, task-owned graph template, so the
+        # edit, link and unlink routes sample a real template and a real linked item.
+        template = int(rig.sql("INSERT INTO host_template (name,class) VALUES ('entry-sweep-editor','general'); SELECT LAST_INSERT_ID()").strip())
+        graph = int(rig.sql("INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep-device-template'),'entry-sweep-device-template'); SELECT LAST_INSERT_ID()").strip())
+        rig.sql(f'INSERT INTO host_template_graph (host_template_id,graph_template_id) VALUES ({template},{graph})')
+        # The requirement sampler stops at the hyphen in graph-templates, so the kind is bound here.
+        ids['templates/devices'] = {'id': template, 'kind': 'graph-templates', 'item': graph}
     if present('data-inputs'):
         method = int(rig.sql("INSERT INTO data_input (name,hash,type_id,input_string) VALUES ('entry-sweep',MD5('entry-sweep'),1,'echo <value>'); SELECT LAST_INSERT_ID()").strip())
         field = int(rig.sql(f"INSERT INTO data_input_fields (data_input_id,name,data_name,input_output,sequence) VALUES ({method},'Value','value','in',1); SELECT LAST_INSERT_ID()").strip())
         ids['data-inputs'] = {'id': method, 'field': field}
     if present('data-collection/queries/'):
         query = int(rig.sql("INSERT INTO snmp_query (hash,xml_path,name,description,graph_template_id,data_input_id) VALUES (MD5('entry-sweep'),'<path_cacti>/resource/snmp_queries/interface.xml','entry-sweep','',0,2); SELECT LAST_INSERT_ID()").strip())
-        ids['data-collection/queries'] = {'id': query}
+        # An association and a graph suggested value of it, for the association editor's child routes.
+        graph = int(rig.sql(f"INSERT INTO snmp_query_graph (hash,snmp_query_id,name,graph_template_id) VALUES (MD5('entry-sweep-graph'),{query},'entry-sweep',0); SELECT LAST_INSERT_ID()").strip())
+        value = int(rig.sql(f"INSERT INTO snmp_query_graph_sv (hash,snmp_query_graph_id,sequence,field_name,text) VALUES (MD5('entry-sweep-value'),{graph},1,'title','entry-sweep'); SELECT LAST_INSERT_ID()").strip())
+        ids['data-collection/queries'] = {'id': query, 'graphId': graph, 'template': 0, 'valueId': value}
     if present('utilities/notification-receivers/'):
         receiver = int(rig.sql("INSERT INTO snmpagent_managers (hostname,description,disabled,max_log_size,snmp_username,snmp_password,snmp_auth_protocol,snmp_priv_passphrase,snmp_priv_protocol,snmp_message_type) VALUES ('127.0.0.1','entry-sweep','on',10,'','','','','',1); SELECT LAST_INSERT_ID()").strip())
         ids['utilities/notification-receivers'] = {'id': receiver}
+    if present('graphing/trees/'):
+        ids['graphing/trees'] = {'id': int(rig.sql('SELECT MIN(id) FROM graph_tree').strip())}
     if present('graphing/colors'):
         ids['graphing/colors'] = {'id': int(rig.sql('SELECT MIN(id) FROM colors').strip())}
     if present('links'):
@@ -328,6 +351,139 @@ def route_fixtures(rig, rows, ids):
                 raise RuntimeError('Missing concrete management parent: ' + prefix)
             ids[prefix] = {'id': int(parent)}
 
+
+    # Fresh installations may have empty template, rule, domain and receiver
+    # catalogs. Create a disabled, fixture-owned parent only when a sampled
+    # detail route needs one, so a missing parent cannot satisfy a denial.
+    parent_inserts = {
+        'aggregate_graph_templates': "INSERT INTO graph_templates (name) SELECT 'entry-sweep' WHERE NOT EXISTS (SELECT 1 FROM graph_templates); INSERT INTO aggregate_graph_templates (name,graph_template_id,gprint_prefix,graph_type,total,total_type,total_prefix,order_type,user_id) SELECT 'entry-sweep',MIN(id),'',1,0,1,'',0,1 FROM graph_templates; SET @entry_aggregate_id = LAST_INSERT_ID(); INSERT INTO aggregate_graph_templates_graph (aggregate_template_id) VALUES (@entry_aggregate_id); SELECT @entry_aggregate_id",
+        'snmpagent_managers': "INSERT INTO snmpagent_managers (hostname, description, disabled, max_log_size, snmp_username, snmp_password, snmp_auth_protocol, snmp_priv_passphrase, snmp_priv_protocol, snmp_message_type) VALUES ('127.0.0.1', 'entry-sweep', 'on', 10, '', '', 'MD5', '', 'DES', 1); SELECT LAST_INSERT_ID()",
+        'graph_templates': "INSERT INTO graph_templates (hash,name) VALUES (MD5('entry-sweep-graph'),'entry-sweep'); SELECT LAST_INSERT_ID()",
+        'host_template': "INSERT INTO host_template (name, class) VALUES ('entry-sweep', 'general'); SELECT LAST_INSERT_ID()",
+        'data_template': "INSERT INTO data_template (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'snmp_query': "INSERT INTO snmp_query (hash,xml_path,name,description,graph_template_id,data_input_id) VALUES (MD5('entry-sweep-query'),'<path_cacti>/resource/snmp_queries/interface.xml','entry-sweep','',0,2); SELECT LAST_INSERT_ID()",
+        'automation_snmp': "INSERT INTO automation_snmp (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_graph_rules': "INSERT INTO automation_graph_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_tree_rules': "INSERT INTO automation_tree_rules (name) VALUES ('entry-sweep'); SELECT LAST_INSERT_ID()",
+        'automation_networks': "INSERT INTO automation_networks (name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
+        'graph_tree': "INSERT INTO graph_tree (name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
+        'user_domains': "INSERT INTO user_domains (domain_name,enabled) VALUES ('entry-sweep',''); SELECT LAST_INSERT_ID()",
+    }
+
+    def parent_id(table, key='id'):
+        value = rig.sql('SELECT MIN(' + key + ') FROM ' + table).strip()
+        if (not value.isdecimal() or int(value) < 1) and table in parent_inserts:
+            value = rig.sql(parent_inserts[table]).strip()
+        return value
+
+    template_details = {
+        'data-settings': 'data_template', 'data-input-fields': 'data_template',
+        'data-graph-templates': 'data_template', 'data-query-mappings': 'data_template',
+        'graph-settings': 'graph_templates', 'graph-data-sources': 'graph_templates',
+        'graph-query-mappings': 'graph_templates', 'graph-aggregate-templates': 'graph_templates',
+        'aggregate-settings': 'aggregate_graph_templates', 'aggregate-graph-settings': 'aggregate_graph_templates',
+    }
+    for route, table in template_details.items():
+        prefix = 'template-details/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete template parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    configuration_tables = {'device-templates': 'host_template', 'data-queries': 'snmp_query', 'graph-rules': 'automation_graph_rules', 'tree-rules': 'automation_tree_rules', 'discovery-settings': 'automation_networks', 'discovery-schedules': 'automation_networks', 'collectors': 'poller', 'graph-trees': 'graph_tree', 'authentication-domains': 'user_domains', 'notification-receivers': 'snmpagent_managers'}
+    for route, table in configuration_tables.items():
+        prefix = 'configuration/' + route
+        if present(prefix):
+            key = 'domain_id' if table == 'user_domains' else 'id'
+            parent = parent_id(table, key)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete configuration parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    usage_tables = {'device-template-devices': 'host_template', 'data-template-instances': 'data_template', 'graph-template-instances': 'graph_templates', 'aggregate-template-instances': 'aggregate_graph_templates', 'query-devices': 'snmp_query', 'snmp-option-networks': 'automation_snmp', 'tree-rule-destination': 'automation_tree_rules', 'tree-items': 'graph_tree', 'collector-devices': 'poller', 'network-discoveries': 'automation_networks'}
+    for route, table in usage_tables.items():
+        prefix = 'usage/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete usage parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    collection_tables = {'collector-sites': 'poller', 'collector-device-templates': 'poller', 'collector-query-assignments': 'poller', 'collector-data-templates': 'poller', 'collector-graph-templates': 'poller', 'collector-reindex-summary': 'poller', 'query-reindex-summary': 'snmp_query', 'tree-automation-rules': 'graph_tree', 'graph-template-automation-rules': 'graph_templates', 'query-automation-rules': 'snmp_query'}
+    for route, table in collection_tables.items():
+        prefix = 'collection-references/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete collection parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    queue_tables = {'collector-polling-cache': 'poller', 'collector-polling-schedules': 'poller', 'collector-pending-samples': 'poller', 'collector-rejected-samples': 'poller', 'collector-boost-backlog': 'poller', 'data-template-polling-cache': 'data_template', 'data-template-polling-schedules': 'data_template', 'data-template-pending-samples': 'data_template', 'data-template-rejected-samples': 'data_template', 'data-template-boost-backlog': 'data_template'}
+    for route, table in queue_tables.items():
+        prefix = 'queue-inspection/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete queue parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    presentation_tables = {'graph-scaling': 'graph_templates', 'graph-grid': 'graph_templates', 'graph-axes': 'graph_templates', 'graph-legend': 'graph_templates', 'graph-units': 'graph_templates', 'aggregate-scaling': 'aggregate_graph_templates', 'aggregate-grid': 'aggregate_graph_templates', 'aggregate-axes': 'aggregate_graph_templates', 'aggregate-legend': 'aggregate_graph_templates', 'aggregate-units': 'aggregate_graph_templates'}
+    for route, table in presentation_tables.items():
+        prefix = 'graph-presentation/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete presentation parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    if present('report-plugin'):
+        # Fixture-owned records prevent missing parents from satisfying denials.
+        report = rig.sql("INSERT INTO reports (user_id, name, from_name, from_email, email, bcc) "
+                         "SELECT id, 'entry-sweep-report', '', '', '', '' FROM user_auth WHERE username = 'admin'; "
+                         "SELECT LAST_INSERT_ID()").strip()
+        plugin = rig.sql("INSERT INTO plugin_config (directory, name, status) VALUES ('entry-sweep-plugin', 'Entry sweep plugin', 0); SELECT LAST_INSERT_ID()").strip()
+        if not report.isdecimal() or int(report) < 1 or not plugin.isdecimal() or int(plugin) < 1:
+            raise RuntimeError('Missing concrete report/plugin fixture')
+        for route in ['report-settings', 'report-schedules', 'report-items', 'my-report-settings', 'my-report-schedules', 'my-report-items', 'plugin-details', 'plugin-hooks', 'plugin-realms', 'plugin-database-changes']:
+            if present('report-plugin/' + route):
+                ids['report-plugin/' + route] = {'id': int(plugin if route.startswith('plugin-') else report)}
+
+    operational_tables = {'network-notifications': 'automation_networks', 'network-last-run': 'automation_networks', 'network-scan-queue': 'automation_networks', 'network-processes': 'automation_networks', 'collector-timings': 'poller', 'collector-networks': 'poller', 'collector-discovery-processes': 'poller', 'collector-command-summary': 'poller', 'collector-polling-statistics': 'poller', 'collector-synchronization': 'poller'}
+    for route, table in operational_tables.items():
+        prefix = 'operations/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete operational parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    reference_tables = {'domain-directory-settings': ('user_domains', 'domain_id'), 'domain-accounts': ('user_domains', 'domain_id'), 'user-login-history': ('user_auth', 'id'), 'user-owned-reports': ('user_auth', 'id'), 'data-template-output-fields': ('data_template', 'id'), 'graph-template-colors': ('graph_templates', 'id'), 'graph-template-source-definitions': ('graph_templates', 'id'), 'graph-template-input-bindings': ('graph_templates', 'id'), 'graph-template-print-formats': ('graph_templates', 'id'), 'aggregate-template-color-items': ('aggregate_graph_templates', 'id')}
+    for route, (table, key) in reference_tables.items():
+        prefix = 'references/' + route
+        if present(prefix):
+            parent = parent_id(table, key)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete reference parent: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    dependency_tables = {'device-template-automation-selectors': 'host_template', 'data-template-profile-settings': 'data_template', 'data-template-consolidation-functions': 'data_template', 'data-template-retention': 'data_template', 'data-template-output-mappings': 'data_template', 'graph-template-query-suggestions': 'graph_templates', 'graph-template-data-suggestions': 'graph_templates', 'data-template-query-suggestions': 'data_template', 'device-template-print-formats': 'host_template', 'device-template-source-definitions': 'host_template'}
+    for route, table in dependency_tables.items():
+        prefix = 'template-dependencies/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete template dependency owner: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
+
+    function_tables = {'graph-template-cdefs': 'graph_templates', 'graph-template-vdefs': 'graph_templates', 'device-template-cdefs': 'host_template', 'device-template-vdefs': 'host_template', 'data-template-cdefs': 'data_template', 'data-template-vdefs': 'data_template', 'query-cdefs': 'snmp_query', 'query-vdefs': 'snmp_query', 'aggregate-base-cdefs': 'aggregate_graph_templates', 'aggregate-override-cdefs': 'aggregate_graph_templates'}
+    for route, table in function_tables.items():
+        prefix = 'function-references/' + route
+        if present(prefix):
+            parent = parent_id(table)
+            if not parent.isdecimal() or int(parent) < 1:
+                raise RuntimeError('Missing concrete function reference owner: ' + prefix)
+            ids[prefix] = {'id': int(parent)}
 
     metadata_tables = {'graph-input-items': 'graph_template_input', 'query-data-sources': 'snmp_query_graph',
                        'query-graph-suggestions': 'snmp_query_graph', 'query-data-suggestions': 'snmp_query_graph',
@@ -674,8 +830,9 @@ def main():
                 failures.append('%s: denied path answered HTTP %d' % (path, response['status']))
             observed.setdefault('web-server-denied status:%d' % response['status'], []).append(path)
 
-        # Guest pass: with a guest user set as the Settings page stores it,
-        # guest-or-* pages admit an anonymous caller; realtime additionally requires realm 25.
+        # Guest pass: with a guest user set as the Settings page stores it, an
+        # anonymous caller acts as the guest, and a guest-or-realm:N page admits
+        # it only when the guest holds realm N, as for any signed-in user.
         rig.sql("INSERT INTO settings (name, value) SELECT 'guest_user', id FROM user_auth WHERE username = 'guest' "
                 "ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);")
         if rig.sql("SELECT value FROM settings WHERE name = 'guest_user'").strip() in ('', '0'):
@@ -689,10 +846,9 @@ def main():
             counted += 1
             response = Client(base).request(path)
             observed.setdefault('guest realtime without realm', []).append(path)
-            # The default action reports the existing denial message; init
-            # refuses silently. Neither response may render realtime controls.
-            denied_body = 'Permission Denied' if path == 'graph_realtime.php' else ''
-            if response['status'] != 403 or response['body'].strip() != denied_body or response['admin_layout']:
+            # The page realm check in include/auth.php refuses the guest before
+            # the page renders anything, as it does for a signed-in user.
+            if refusal(response) != 'permission-denied' or response['admin_layout']:
                 failures.append('guest realtime without realm was not stopped before rendering: ' + path)
         rig.sql("INSERT INTO user_auth_realm (user_id, realm_id) SELECT id, 25 FROM user_auth WHERE username = 'guest';")
         counted += 1
@@ -701,6 +857,8 @@ def main():
         if response['status'] != 200 or refusal(response) is not None:
             failures.append('guest realtime with realm was not admitted')
         rig.sql("DELETE FROM user_auth_realm WHERE realm_id = 25 AND user_id = (SELECT id FROM user_auth WHERE username = 'guest');")
+        guest_realms = set(rig.sql("SELECT r.realm_id FROM user_auth_realm r JOIN user_auth u ON u.id = r.user_id "
+                                   "WHERE u.username = 'guest'").split())
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
                 gate, detail = forward_target(routes, 'app.php' + detail.rsplit('app.php', 1)[1])
@@ -720,8 +878,11 @@ def main():
             response = Client(base).request(url, None if get_allowed else {})
             verdict = refusal(response)
             observed.setdefault('guest-pass %s %s' % ('guest-or-*' if guest_page else 'gated', verdict or 'admitted'), []).append(url)
-            if guest_page and verdict is not None:
+            guest_admitted = guest_page and (gate == 'guest-or-authenticated' or gate.removeprefix('guest-or-realm:') in guest_realms)
+            if guest_admitted and verdict is not None:
                 failures.append('guest pass %s: guest page refused an anonymous caller (%s)' % (url, verdict))
+            elif guest_page and not guest_admitted and verdict != 'permission-denied':
+                failures.append('guest pass %s: guest page admitted a guest without %s (%s)' % (url, gate, verdict or 'admitted'))
             elif not guest_page and verdict is None:
                 failures.append('guest pass %s: not refused with a guest user set (HTTP %d)' % (url, response['status']))
         rig.sql("UPDATE settings SET value = '0' WHERE name = 'guest_user';")

@@ -1,0 +1,1 @@
+- Use the `<output>` element for the saved-message notices on the tree and device template editors, and pass the device template bulk-action confirmation its item names instead of a bare list-item block, so the markup is valid on its own. The text and the live-region behaviour are unchanged.

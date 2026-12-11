@@ -1,0 +1,5 @@
+file	kind	count
+auth_login.php	markup	4
+src/Platform/Infrastructure/Symfony/Controller/ConsoleHomeController.php	markup	2
+templates/platform/console_home_body.html.twig	raw-filter	4
+templates/platform/logout_message.html.twig	raw-filter	3
