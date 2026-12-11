@@ -478,9 +478,9 @@ function walk(mixed $nodes, bool $declarations = true): iterable
 
 /**
  * Every class a source file declares, in source order. The guard for a
- * reviewed feature asks this of every source file once per route, so the
- * answer is kept: walking each tree again for each route made the inventory
- * take over a minute.
+ * reviewed feature asks this of every source file once per route. The parsed
+ * tree is already kept by parse_file(); this keeps the result of walking it,
+ * because walking each tree again for each route dominated the run time.
  *
  * @return list<Stmt\Class_>
  */
