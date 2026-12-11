@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Malay Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Malay\n"
@@ -129,7 +128,7 @@ msgstr "Kaitkan dengan Agregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Batal"
@@ -137,16 +136,14 @@ msgstr "Batal"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Kosongkan"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Kosongkan Penapis"
 
@@ -202,7 +199,7 @@ msgstr "Cipta Agregat Baharu daripada Agregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "Nyahkaitkan daripada Agregat"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Pergi"
 
@@ -318,9 +315,8 @@ msgstr "Tiada Graf Ditemui"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Tiada"
 
@@ -380,16 +376,16 @@ msgstr "Kembali"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Cari"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Tetapkan/Segar Semula Penapis"
 
@@ -1195,7 +1191,7 @@ msgstr "(Daripada Peranti: %s)"
 msgid "1 Minute"
 msgstr "1 Minit"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktif"
 
@@ -1204,8 +1200,8 @@ msgid "Aggregates"
 msgstr "Agregat"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Semua"
 
@@ -1338,8 +1334,8 @@ msgstr[0] "Padam semua <strong>Graf</strong> yang merujuk Sumber Data ini."
 msgid "Device"
 msgstr "Peranti"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Lumpuhkan"
 
@@ -1373,7 +1369,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Sunting Graf: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Dayakan"
@@ -1400,7 +1396,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Biarkan <strong>Graf</strong> tidak diusik."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Baharu"
 
@@ -1462,9 +1458,8 @@ msgid "Selected Data Template"
 msgstr "Templat Data yang Dipilih"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -1472,8 +1467,7 @@ msgstr "Status"
 msgid "Supplemental Data Template Data"
 msgstr "Data Templat Data Tambahan"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Nama Templat"
 
@@ -2417,7 +2411,7 @@ msgstr "Hanya Pentadbir Kadupul dengan keistimewaan Pasang/Naik Taraf boleh log 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Terdapat Pemasangan atau Naik Taraf yang sedang berjalan."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versi"
@@ -2658,7 +2652,6 @@ msgid "Access Points, Controllers"
 msgstr "Titik Akses, Pengawal"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -3053,7 +3046,7 @@ msgstr "Pertanyaan Data tidak ditemui semasa Eksport.  Sila jalankan skrip pemba
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Medan Item Sumber Data mengandungi nilai yang akan ditolak oleh borang Sumber Data."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profil Sumber Data"
 
@@ -3224,7 +3217,7 @@ msgstr "Pada setiap kitaran tinjauan, Pengindeksan Semula akan dilakukan.  Sanga
 msgid "Export Results"
 msgstr "Eksport Keputusan"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Eksport Templat"
 
@@ -5091,7 +5084,7 @@ msgstr "Fungsi Penyatuan"
 msgid "Consolidation Functions"
 msgstr "Fungsi Penyatuan"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Cipta Baharu daripada Templat"
 
@@ -5111,7 +5104,7 @@ msgstr "Pengekalan Data"
 msgid "Data Source Active"
 msgstr "Sumber Data Aktif"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Penggantian Sumber Data"
 
@@ -5290,19 +5283,19 @@ msgstr "Jenis Item Graf"
 msgid "Graph Options"
 msgstr "Pilihan Graf"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Ketinggian Templat Graf"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Format Imej Templat Graf"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Lebar Templat Graf"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Penggantian Templat Graf/Data"
 
@@ -5363,7 +5356,7 @@ msgstr "Berapa digit yang patut diandaikan oleh RRDtool untuk label paksi-y? And
 msgid "How many generations data is kept in the RRA."
 msgstr "Berapa banyak generasi data disimpan dalam RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Jika ditandakan, Kadupul akan memadam sebarang Item Graf daripada Templat Graf dan Graf yang berkaitan yang tidak disertakan dalam Templat Graf yang diimport."
 
@@ -5645,7 +5638,7 @@ msgstr "Baca Sahaja"
 msgid "Regular Expression Match"
 msgstr "Padanan Ungkapan Nalar"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Buang Item Graf Yatim"
 
@@ -5657,7 +5650,7 @@ msgstr "Jenis Susun Semula"
 msgid "Reordering of Graphs."
 msgstr "Penyusunan semula Graf."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Ganti Corak Nilai Dicadangkan Pertanyaan Data"
 
@@ -5765,7 +5758,7 @@ msgstr "Nama pengguna SNMP v3 untuk peranti ini."
 msgid "Scaling Options"
 msgstr "Pilihan Penskalaan"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Pilih Profil Sumber Data.  Profil Sumber Data mengawal selang tinjauan, pengagregatan data, dan dasar pengekalan bagi Sumber Data yang terhasil."
 
@@ -5861,11 +5854,11 @@ msgstr "Nama Medan yang akan digunakan untuk Item Peraturan ini."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Templat Graf yang menjadi asas Templat Agregat ini."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Ketinggian yang digunakan semasa mengimport atau mengemas kini Templat Graf."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Format Imej yang digunakan semasa mengimport atau mengemas kini Templat Graf."
 
@@ -5885,7 +5878,7 @@ msgstr "Corak Rentetan Penggantian untuk digunakan sebagai Pengepala Pokok.<br>R
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Corak Rentetan (Ungkapan Nalar) untuk dipadankan.<br>'/' penutup <strong>TIDAK</strong> boleh disediakan!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Lebar yang digunakan semasa mengimport atau mengemas kini Templat Graf."
 
@@ -6918,7 +6911,7 @@ msgstr "Distinguished Name bagi kumpulan yang pengguna mesti menjadi ahlinya."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Adakah anda ingin membuang lonjakan daripada graf anda secara berkala?  Jika ya, pilih kekerapan di bawah."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-mel"
 
@@ -9210,7 +9203,7 @@ msgstr "Tiada Peranti Sepadan"
 msgid "No Tree Creation Criteria"
 msgstr "Tiada Kriteria Penciptaan Pokok"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Tidak Ditemui"
 
@@ -9266,8 +9259,7 @@ msgid "Type"
 msgstr "Jenis"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
@@ -10188,7 +10180,7 @@ msgid "Method: SMTP"
 msgstr "Kaedah: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "T/A"
 
@@ -11575,7 +11567,7 @@ msgstr "Templat Graf Baharu: %s"
 msgid "Package Files"
 msgstr "Fail Pakej"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Tidak Berubah"
 
@@ -11712,7 +11704,7 @@ msgstr "Contoh cara menetapkan kebenaran folder ditunjukkan di sini, walaupun an
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Mana-mana jadual yang dicipta oleh pemalam mungkin mempunyai isu dengan jadual Teras Kadupul jika himpunan tidak sepadan.   Sila pastikan pangkalan data anda ditukar kepada 'utf8mb4_unicode_ci' dengan menjalankan yang berikut: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Pengarang"
 
@@ -11995,7 +11987,7 @@ msgstr "Dapatkan Bantuan"
 msgid "Get Started"
 msgstr "Mulakan"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Laman Utama"
 
@@ -12037,7 +12029,7 @@ msgstr "Sekiranya berlaku isu, sangat disyorkan agar anda mengosongkan cache pel
 msgid "Input Validation Whitelist Protection"
 msgstr "Perlindungan Senarai Putih Pengesahan Input"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Pasang"
 
@@ -12058,7 +12050,7 @@ msgstr "Pilihan pemasangan:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Pemasangan dimulakan pada %s, selesai pada %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Dipasang"
 
@@ -12191,7 +12183,7 @@ msgstr "Tiada graf bertemplat untuk Peranti Lalai ditemui"
 msgid "No templates were selected for import"
 msgstr "Tiada templat dipilih untuk diimport"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Tidak Boleh Ditulis"
 
@@ -12684,7 +12676,7 @@ msgstr "Amaran"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Boleh Ditulis"
 
@@ -12961,7 +12953,7 @@ msgstr "INFO Pemalam mesti mengisytiharkan versi compat yang sah"
 msgid "Plugin cannot be installed."
 msgstr "Pemalam tidak dapat dipasang."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Pemalam"
 
@@ -14078,330 +14070,10 @@ msgstr "Varbind"
 msgid "You must select at least one notification object."
 msgstr "Anda mesti memilih sekurang-kurangnya satu objek pemberitahuan."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Percayai Penandatangan Secara Automatik"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Perubahan/Perbezaan"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Semak fail repositori pakej untuk fail yang sepatutnya wujud dan cari yang tiada"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Hak cipta"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Kelas peranti"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Perbezaan"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Ralat dalam Pakej"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Ralat: Laluan fail tidak sah."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Perbezaan Fail untuk: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Nama Fail"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Jika ditandakan, Kadupul akan Mempercayai Penandatangan secara automatik untuk Pakej ini dan mana-mana Pakej akan datang oleh pengarang tersebut."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Import Nama Fail Pakej [ Jika tiada dipilih, semua diimport, Tandakan untuk mengimport secara terpilih ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Import Templat Pakej [ Jika tiada dipilih, semua diimport, Tandakan untuk mengimport secara terpilih ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Untuk menggunakan Pemalam ini, anda mesti menjalankan skrip <b><i class=\"deviceUp\">genkey.php</i></b> dalam direktori pemalam terlebih dahulu.  Setelah selesai, anda akan mempunyai kunci awam dan persendirian yang digunakan untuk menandatangani pakej anda."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Penjanaan Kunci Diperlukan untuk Menggunakan Pemalam"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Fail Import Pakej Setempat"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Yatim"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakej"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Butiran Pakej"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Import Pakej"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Maklumat Kunci Pakej Tidak Ditemui"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Fail XML Pakej Rosak."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Gantikan Rekod Nilai Dicadangkan Sumber Data dan Templat Graf.  Graf dan Sumber Data akan mendapat nama baharu selepas sama ada Indeks Semula Pertanyaan Data atau dengan menggunakan proses Ganti Nilai Dicadangkan secara paksa."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Lihat cacti.log untuk maklumat lanjut.  Mungkin anda mengalami ralat Kunci API atau pakej telah diusik, atau lokasi tidak tersedia"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Lihat cacti.log untuk maklumat lanjut.  Mungkin anda mengalami ralat Kunci API atau pakej telah diusik, atau lokasi tidak tersedia."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Jenis Templat"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Fail *.xml.gz yang terletak pada mesin Setempat anda untuk Dimuat Naik dan Diimport."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Import Pakej %s Gagal"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Pakej %s Berjaya Diimport"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Fail XML nampaknya tidak sah.  Sila hubungi pengarang pakej"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Fail XML untuk pakej tidak wujud"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Muat turun atau pengesahan pakej \"%s\" gagal"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Muat turun atau pengesahan pakej gagal"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Tidak dapat mencipta fail pakej sementara."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Anda belum Mempercayai Pengarang Pakej ini.  Jika anda ingin mengimport, tandakan kotak semak Percayai Pengarang Secara Automatik"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Penerangan yang diberikan oleh pengarang Pemalam kepada Pemalam tersebut."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Tindakan yang tersedia termasuk 'Pasang', 'Aktifkan', 'Lumpuhkan', 'Dayakan', 'Nyahpasang'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktif/Dipasang"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Adakah anda pasti mahu Menyahpasang?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Menunggu Konfigurasi"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Menunggu Naik Taraf"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Isu Konfigurasi"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Lumpuhkan Pemalam"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Dayakan Pemalam"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Dayakan Pemalam Secara Setempat"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Pasang Pemalam"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Susunan Pemuatan"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Status Utama / Jauh"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Tiada Pemalam Ditemui"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Tidak Serasi"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Tidak Serasi, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Tidak Dipasang"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Susun Selepas Pemalam Seterusnya"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Susun Sebelum Pemalam Sebelumnya"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Penerangan Pemalam"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Ralat Pemalam"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Pengurusan Pemalam"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nama Pemalam"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Direktori pemalam tidak boleh mengandungi ruang"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Direktori pemalam '%s' tiada setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Direktori pemalam tiada!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Direktori pemalam tidak betul.  Sepatutnya '%s' tetapi ialah '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Pemalam disepadukan ke dalam teras Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Pemalam tiada fail INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Pemalam tidak serasi"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Pemalam tidak serasi (Pra-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Memerlukan"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Pengarang Pemalam ini."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Susunan pemuatan Pemalam.  Anda boleh menukar susunan pemuatan dengan mengisih mengikutnya terlebih dahulu, kemudian menggerakkan Pemalam ke atas atau ke bawah."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Nama untuk Pemalam ini.  Nama ini dikawal oleh direktori tempat ia berada."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Status Pemalam ini."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versi Pemalam ini."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Pemalam ini memerlukan Pemalam berikut dipasang terlebih dahulu."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Tidak dapat Memasang Pemalam.  Pemalam berikut mesti dipasang dahulu: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Tidak dapat Memasang Pemalam: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Tidak dapat Menyahpasang.  Pemalam ini diperlukan oleh: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Nyahpasang"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Nyahpasang Pemalam"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Menyahpasang Pemalam ini akan mengalih keluar semua Data dan Tetapan Pemalam.  Jika anda benar-benar ingin Menyahpasang Pemalam, klik 'Nyahpasang' di bawah.  Jika tidak, klik 'Batal'"
 
 #: poller.php
 #, php-format
@@ -15162,127 +14834,6 @@ msgstr "Status Pengumpul Data Jauh:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Anda kini telah log masuk ke <a href=\"%s\"><b>Kadupul</b></a>. Anda boleh mengikuti langkah asas ini untuk bermula."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Templat Tersedia [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Pilih Templat untuk dieksport ke XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Pilih format untuk mengeluarkan fail XML yang terhasil."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Templat Peranti untuk Dieksport"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Sertakan Kebergantungan"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Format Output"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Output ke Pelayar (XML mentah)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Output ke Pelayar (dalam Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Simpan Fail Secara Setempat"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Pilih jenis Templat yang ingin anda eksport daripada Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Sesetengah templat bergantung pada item lain dalam Kadupul untuk berfungsi dengan betul. Sangat disyorkan agar anda menandakan kotak ini atau import yang terhasil mungkin gagal."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "AMARAN: Ralat Eksport Ditemui. Segar Semula Tetingkap Pelayar untuk Butiran!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Apa yang anda ingin eksport?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Kebergantungan"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "RALAT"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Ralat dalam Templat"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Wujud"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Gagal mengakses folder sementara, fungsi import dilumpuhkan"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Nama Fail"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Import Fail [ Jika Fail tiada, cari dan pasang sebelum menggunakan ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Import Templat"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Import Templat [ Jika tiada dipilih, semua diimport, Tandakan untuk mengimport secara terpilih ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Dipenuhi: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Tidak Boleh Dibaca"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Lihat cacti.log untuk maklumat lanjut, dan semak fail XML untuk sintaks yang betul.  Butiran ralat ditunjukkan di bawah.<br><br><b>Ralat:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Sesetengah Item CDEF tidak akan diimport kerana ralat eksport! Hubungi penyedia Templat untuk eksport yang dikemas kini."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Import Templat Berjaya."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Pengesahan fail XML Templat \"%s\" gagal"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Tidak dipenuhi: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16550,6 +16101,10 @@ msgstr "Masa Mula Seterusnya:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Tiada item untuk ditinjau"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Tidak Dipasang"
 
 #: utilities.php
 msgid "OID:"

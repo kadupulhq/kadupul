@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2024-04-20 19:06-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,7 +129,7 @@ msgstr "집계와 연결"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "취소"
@@ -138,16 +137,14 @@ msgstr "취소"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "지우기"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "필터 지우기"
 
@@ -203,7 +200,7 @@ msgstr "집계에서 새 집계 만들기"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -239,7 +236,7 @@ msgstr "집계와의 연관성 해제"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "가기"
 
@@ -319,9 +316,8 @@ msgstr "그래프가 없습니다"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "없음"
 
@@ -381,16 +377,16 @@ msgstr "반환"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "검색"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "필터 설정 / 새로 고침"
 
@@ -1196,7 +1192,7 @@ msgstr "(장치에서 : %s)"
 msgid "1 Minute"
 msgstr "1분"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "활성화"
 
@@ -1205,8 +1201,8 @@ msgid "Aggregates"
 msgstr "집합"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "모두"
 
@@ -1339,8 +1335,8 @@ msgstr[0] "이 데이터 소스를 참조하는 모든 <strong>그래프</strong
 msgid "Device"
 msgstr "장치"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "비활성화"
 
@@ -1374,7 +1370,7 @@ msgid "Edit Graph: '%s'."
 msgstr "그래프 편집: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "활성화"
@@ -1401,7 +1397,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>그래프를</strong> 그대로 둡니다."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "신규"
 
@@ -1463,9 +1459,8 @@ msgid "Selected Data Template"
 msgstr "선택한 데이터 템플릿"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "상태"
 
@@ -1473,8 +1468,7 @@ msgstr "상태"
 msgid "Supplemental Data Template Data"
 msgstr "추가 데이터 템플릿 데이터"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "템플릿 이름"
 
@@ -2418,7 +2412,7 @@ msgstr "현재 설치/업그레이드 권한이 있는 Kadupul 관리자만 로�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "진행중인 설치 또는 업그레이드가 있습니다."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "버전"
@@ -2659,7 +2653,6 @@ msgid "Access Points, Controllers"
 msgstr "액세스 포인트, 컨트롤러"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "작업"
 
@@ -3054,7 +3047,7 @@ msgstr "내보내기 중에 데이터 쿼리를 찾을 수 없습니다. 신원�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "데이터 소스 항목 필드에 데이터 소스 양식에서 거부되는 값이 포함되어 있습니다."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "데이터 원본 프로필"
 
@@ -3225,7 +3218,7 @@ msgstr "모든 폴링주기마다 재 인덱싱이 수행됩니다. 매우 비�
 msgid "Export Results"
 msgstr "내보내기 결과"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "템플릿 내보내기"
 
@@ -5092,7 +5085,7 @@ msgstr "통합 기능"
 msgid "Consolidation Functions"
 msgstr "통합 기능"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "템플릿에서 새 템플릿 만들기"
 
@@ -5112,7 +5105,7 @@ msgstr "데이터 보유"
 msgid "Data Source Active"
 msgstr "데이터 소스 활성"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "데이터 소스 프로필"
 
@@ -5291,19 +5284,19 @@ msgstr "그래프 항목 유형"
 msgid "Graph Options"
 msgstr "그래프 옵션"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "그래프 템플릿 높이"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "그래프 템플릿 이미지 형식"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "그래프 템플릿 폭"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "그래프 템플릿 옵션"
 
@@ -5364,7 +5357,7 @@ msgstr "RRDtool에서 y 축 레이블을 몇 자리로 가정해야합니까? y 
 msgid "How many generations data is kept in the RRA."
 msgstr "얼마나 많은 세대의 데이터가 RRA에 보관됩니다."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "선택하면 Kadupul는 그래프 템플리트와 가져온 그래프 템플리트에 포함되지 않은 연관된 그래프 모두에서 그래프 항목을 삭제합니다."
 
@@ -5646,7 +5639,7 @@ msgstr "읽기 전용"
 msgid "Regular Expression Match"
 msgstr "정규식 일치"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "고아가 된 그래프 항목 제거"
 
@@ -5658,7 +5651,7 @@ msgstr "순서 변경 유형"
 msgid "Reordering of Graphs."
 msgstr "그래프 재정렬."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "데이터 쿼리 제안 값 패턴 대체"
 
@@ -5766,7 +5759,7 @@ msgstr "이 장치의 SNMP v3 사용자 이름입니다."
 msgid "Scaling Options"
 msgstr "크기 조정 옵션"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "데이터 원본 프로필을 선택하십시오. 데이터 원본 프로필은 결과 데이터 원본에 대한 폴링 간격, 데이터 집계 및 보유 정책을 제어합니다."
 
@@ -5862,11 +5855,11 @@ msgstr "이 규칙 항목에 사용될 필드 이름."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "이 집계 템플리트가 기초로하는 그래프 템플리트."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "그래프 템플릿을 가져오거나 업데이트할 때 사용할 높이입니다."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "모든 새 그래프 템플릿에 사용할 기본 이미지 형식입니다."
 
@@ -5886,7 +5879,7 @@ msgstr "트리 헤더로 사용할 대체 문자열 패턴. <br> 첫 번째 경�
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "일치시킬 문자열 패턴 (정규식)입니다. <br> '/'를 동봉 <strong>하지 않아야</strong> 합니다!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "모든 새 그래프 템플릿에 사용할 기본 그래프 너비입니다."
 
@@ -6919,7 +6912,7 @@ msgstr "사용자가 회원이어야하는 그룹의 고유 이름."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "그래프에서 스파이크를 주기적으로 제거 하시겠습니까? 그렇다면 아래 주파수를 선택하십시오."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "이메일"
 
@@ -9211,7 +9204,7 @@ msgstr "일치하는 장치 없음"
 msgid "No Tree Creation Criteria"
 msgstr "트리 생성 기준 없음"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "찾을 수 없습니다"
 
@@ -9267,8 +9260,7 @@ msgid "Type"
 msgstr "유형"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -10189,7 +10181,7 @@ msgid "Method: SMTP"
 msgstr "방법 : SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11576,7 +11568,7 @@ msgstr "그래프 [템플릿 : %s]"
 msgid "Package Files"
 msgstr "패키지 파일"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[변하지 않은]"
 
@@ -11713,7 +11705,7 @@ msgstr "폴더 사용 권한을 설정하는 방법의 예가 여기에 표시�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "데이터 정렬이 일치하지 않으면 플러그인이 만든 테이블이 Kadupul Core 테이블과 연결될 때 문제가 발생할 수 있습니다. 다음을 실행하여 데이터베이스가 'utf8mb4_unicode_ci'로 변경되었는지 확인하십시오: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "작성자"
 
@@ -11996,7 +11988,7 @@ msgstr "도움말 보기"
 msgid "Get Started"
 msgstr "도움말 문서 연결"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "홈페이지"
 
@@ -12038,7 +12030,7 @@ msgstr "문제가 발생할 경우 Kadupul Group과 관련된 문제를 제기�
 msgid "Input Validation Whitelist Protection"
 msgstr "입력 검증 화이트리스트 보호"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "설치"
 
@@ -12059,7 +12051,7 @@ msgstr "설치 옵션 :"
 msgid "Installation was started at %s, completed at %s"
 msgstr "설치가 %s에서 시작되어 %s에서 완료되었습니다"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "설치됨"
 
@@ -12192,7 +12184,7 @@ msgstr "기본 장치에 대한 템플릿 그래프가 없습니다"
 msgid "No templates were selected for import"
 msgstr "가져올 템플릿을 선택하지 않았습니다"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "쓰기 불가"
 
@@ -12685,7 +12677,7 @@ msgstr "경고"
 msgid "Web"
 msgstr "웹"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "쓰기 가능"
 
@@ -12962,7 +12954,7 @@ msgstr "플러그인 INFO는 유효한 compat 버전을 선언해야 합니다"
 msgid "Plugin cannot be installed."
 msgstr "플러그인을 설치할 수 없습니다."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "플러그인"
 
@@ -14079,330 +14071,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "하나 이상의 알림 개체를 선택해야합니다."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "서명자 자동 신뢰"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "변경 사항/차이점"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "패키지 저장소 파일에서 있어야 할 파일이 있는지 확인하고 누락된 파일을 찾습니다"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "저작권"
-
-#: package_import.php
-msgid "Device class"
-msgstr "기기 규칙"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "차이"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "데이터 쿼리 오류"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "오류: 잘못된 파일 경로입니다."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "다음에 대한 파일 차이점: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "파일 이름"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "이 옵션을 선택하면 Kadupul는 서명자와 해당 작성자의 향후 패키지를 자동으로 신뢰합니다."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "패키지 파일 이름 가져오기 [ 선택하지 않으면 모두 가져오기, 선택적으로 가져오려면 체크 ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "패키지 템플릿 가져오기 [ 선택하지 않으면 모두 가져오기, 선택적으로 가져오려면 체크 ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "이 플러그인을 사용하려면 먼저 플러그인 디렉토리에서 genkey.php <b><i class=\"deviceUp\">스크립트를</i></b> 실행해야 합니다. 완료되면 패키지에 서명하는 데 사용되는 공개 및 개인 키를 갖게 됩니다."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "플러그인 사용에 필요한 키 생성"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "패키지 파일"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "고아"
-
-#: package_import.php
-msgid "Package"
-msgstr "패키지 파일"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "패키지 파일"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "가져오기"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "패키지 키 정보를 찾을 수 없음"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "패키지 XML 파일이 손상되었습니다."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "데이터 원본 및 그래프 템플릿 제안 값 레코드를 대체합니다. 그래프 및 데이터 원본은 데이터 쿼리 재인덱스 후 또는 제안된 값 강제 교체 프로세스를 사용하여 새 이름을 사용합니다."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "자세한 내용은 cacti.log를 참조하십시오. API 키 오류가 있거나 패키지가 변조되었거나 위치를 사용할 수 없는 것일 수 있습니다"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "자세한 내용은 cacti.log를 참조하세요. API 키 오류가 있거나 패키지가 길들여졌거나 위치를 사용할 수 없는 것일 수 있습니다."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "템플릿 제목"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "* .xml.gz 파일은 업로드 및 가져올 로컬 컴퓨터에 있습니다."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "패키지 %s 가져오기 실패"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "패키지 %s 을 (를) 성공적으로 가져왔습니다"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML 파일이 유효하지 않은 것 같습니다. 패키지 작성자에게 문의하십시오"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "패키지의 XML 파일이 존재하지 않습니다"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "패키지 \"%s\" 다운로드 또는 유효성 검사 실패"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "패키지 다운로드 또는 유효성 검사 실패"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "임시 패키지 파일을 생성할 수 없습니다."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "이 패키지 작성자를 신뢰하지 않았습니다. 가져오려면 자동 신뢰 작성자 확인란을 선택합니다"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "플러그인 작성자가 플러그인에 부여한 설명."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "사용 가능한 작업에는 '설치', '활성화', '사용 안함', '사용', '제거'등이 있습니다."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "활성 / 설치됨"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "제거 하시겠습니까?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "구성 대기 중"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "업그레이드 대기 중"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "구성 문제"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "플러그인 사용 중지"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "플러그인 사용"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "플러그인 사용"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "플러그인 설치"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "주문로드"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "주/원격 상태"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "플러그인 없음"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "호환되지 않음"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "호환되지 않음, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "설치되지 않음"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "다음 플러그인 이후 주문"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "이전 플러그인 이전 순서"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "플러그인 설명"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "플러그인 오류"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "플러그인 관리"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "플러그인 이름"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "플러그인 디렉터리에는 공백을 포함할 수 없습니다"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "플러그인 디렉토리 '%s'에 setup.php가 없습니다"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "플러그인 디렉토리가 없습니다!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "플러그인 디렉토리가 올바르지 않습니다. '%s'이어야 하지만 '%s'입니다"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "플러그인이 Kadupul 코어에 통합되었습니다"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "플러그인에 INFO 파일이 없습니다"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "플러그인이 호환되지 않습니다"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "플러그인이 호환되지 않습니다 (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "요구 사항"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "이 플러그인의 작성자."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "플러그인의로드 순서입니다. 로드 순서를 먼저 정렬 한 다음 플러그인을 위 또는 아래로 이동하여로드 순서를 변경할 수 있습니다."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "이 플러그인의 이름입니다. 이름은 디렉토리가있는 디렉토리에 의해 제어됩니다."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "이 플러그인의 상태."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "이 플러그인의 버전."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "이 플러그인은 다음 플러그인을 먼저 설치해야합니다."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "플러그인을 설치할 수 없습니다. 다음 플러그인을 먼저 설치해야합니다 :  %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "플러그인을 설치할 수 없음: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "제거 할 수 없습니다. 이 플러그인은 다음에 의해 필요합니다 :  %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "언인스톨"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "플러그인 제거"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "이 플러그인을 제거하면 모든 플러그인 데이터 및 설정이 제거됩니다. 플러그인을 정말로 제거하려면 아래의 '제거'를 클릭하십시오. 그렇지 않으면 '취소'를 클릭하십시오"
 
 #: poller.php
 #, php-format
@@ -15163,127 +14835,6 @@ msgstr "원격 데이터 수집기 상태 :"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "<a href=\"%s\"><b>Kadupul에</b></a> 로그인했습니다. 다음 기본 단계를 수행하여 시작할 수 있습니다."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "사용 가능한 템플릿 [ %s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML로 내보낼 템플릿을 선택하십시오."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "결과 XML 파일을 출력 할 형식을 선택하십시오."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "내보낼 장치 템플릿"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "종속성 포함"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "출력 형식"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "브라우저로 출력 (원시 XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "브라우저로 출력 (Kadupul 내)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "로컬 파일 저장"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Kadupul에서 내보낼 템플릿 유형을 선택하십시오."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "일부 템플릿은 Kadupul의 다른 항목을 사용하여 제대로 작동합니다. 이 상자를 선택하거나 결과 가져 오기가 실패 할 수도 있습니다."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "경고 : 발생한 오류 내보내기. 세부 사항을 위해 브라우저 창 새로 고침!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "무엇을 수출 하시겠습니까?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "종속성 포함"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "오류"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "템플릿 오류"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "기존"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "임시 폴더에 액세스하지 못했습니다. 가져오기 기능을 사용할 수 없습니다"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "파일 이름"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "파일 가져오기 [파일이 누락된 경우, 사용하기 전에 찾아서 설치]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "템플릿 가져오기"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "템플릿 가져오기 [ 선택하지 않으면 모두 가져오기, 선택적으로 가져오려면 체크 ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "충족됨: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "읽기 불가"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "자세한 내용은 cacti.log를 참조하고 적절한 구문은 XML 파일을 검토하십시오. 오류 세부 정보는 아래와 같습니다.<br><br><b> 오류:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "내보내기 오류로 인해 일부 CDEF 항목을 가져올 수 없습니다! 업데이트된 내보내기를 보려면 템플릿 제공업체에 문의하세요."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "템플릿 가져오기가 성공했습니다."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "템플릿 XML 파일 \"%s\" 유효성 검사 실패"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "미충족: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16551,6 +16102,10 @@ msgstr "다음 시작 시간 :"
 #: utilities.php
 msgid "No items to poll"
 msgstr "설문 조사 할 항목 없음"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "설치되지 않음"
 
 #: utilities.php
 msgid "OID:"

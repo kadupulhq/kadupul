@@ -691,6 +691,66 @@ parameters:
 			path: src/DataInput/Infrastructure/Symfony/Form/DataInputMethodType.php
 
 		-
+			message: '#^Function db_execute_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function db_fetch_assoc not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function db_fetch_assoc_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function db_fetch_cell_prepared not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function get_request_var not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function is_realm_allowed not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function raise_message not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function read_config_option not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function set_request_var not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
+			message: '#^Function validate_store_request_vars not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/Extensions/Infrastructure/Legacy/PluginManagementRuntime.php
+
+		-
 			message: '#^Method Kadupul\\GraphDefinition\\Application\\Port\\VdefCatalog\:\:selected\(\) has parameter \$ids with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1471,30 +1531,6 @@ parameters:
 			path: src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php
 
 		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
-
-		-
-			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) should return array\|false but returns mixed\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
-
-		-
 			message: '#^Cannot cast mixed to int\.$#'
 			identifier: cast.int
 			count: 2
@@ -2135,6 +2171,30 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: src/Graphing/Infrastructure/Legacy/LegacyPaletteColorStore.php
+
+		-
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
+
+		-
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:execute\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
+
+		-
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
+
+		-
+			message: '#^Method Kadupul\\Graphing\\Infrastructure\\Legacy\\LegacyPdoSql\:\:one\(\) should return array\|false but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php
 
 		-
 			message: '#^Function cacti_session_close not found\.$#'
@@ -10183,12 +10243,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php
 
 		-
-			message: '#^Function api_plugin_uninstall not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/LegacyUpgradePluginLifecycle.php
-
-		-
 			message: '#^Function cacti_log not found\.$#'
 			identifier: function.notFound
 			count: 3
@@ -10829,25 +10883,6 @@ parameters:
 			identifier: booleanNot.exprNotBoolean
 			count: 1
 			path: src/Platform/Infrastructure/Symfony/LegacyPageForwarder.php
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 		-
 			message: '#^Instanceof between Kadupul\\Telemetry\\Contract\\CounterWidth and Kadupul\\Telemetry\\Contract\\CounterWidth will always evaluate to true\.$#'

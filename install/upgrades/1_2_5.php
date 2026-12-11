@@ -1,11 +1,13 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-function upgrade_to_1_2_5() {
-	db_install_execute("UPDATE graph_local AS gl
+function upgrade_to_1_2_5()
+{
+    db_install_execute("UPDATE graph_local AS gl
 		INNER JOIN graph_templates_item AS gti
 		ON gti.local_graph_id = gl.id
 		INNER JOIN data_template_rrd AS dtr
@@ -16,7 +18,7 @@ function upgrade_to_1_2_5() {
 		WHERE gl.graph_template_id IN (SELECT graph_template_id FROM snmp_query_graph)
 		AND gl.snmp_query_id = 0");
 
-	db_install_execute("UPDATE graph_local AS gl
+    db_install_execute("UPDATE graph_local AS gl
 		INNER JOIN (
 			SELECT DISTINCT local_graph_id, task_item_id
 			FROM graph_templates_item
@@ -38,7 +40,7 @@ function upgrade_to_1_2_5() {
 		AND type_code = 'output_type'
 		AND gl.graph_template_id IN (SELECT graph_template_id FROM snmp_query_graph)");
 
-	db_install_execute("ALTER TABLE poller_output_realtime ROW_FORMAT=Dynamic, DROP PRIMARY KEY, ADD PRIMARY KEY (local_data_id, rrd_name, time, poller_id)");
+    db_install_execute("ALTER TABLE poller_output_realtime ROW_FORMAT=Dynamic, DROP PRIMARY KEY, ADD PRIMARY KEY (local_data_id, rrd_name, time, poller_id)");
 
-	repair_automation();
+    repair_automation();
 }

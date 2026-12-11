@@ -55,7 +55,7 @@ final readonly class LegacyBrowserWorkerRunner implements BrowserWorkerRunner
         if ($request === null || !$allowed || $actorId < 1
             || ($sessionActor !== $actorId && $sessionActor !== (string) $actorId)
             || !is_string($credential) || preg_match('/\A[a-f0-9]{64}\z/D', $credential) !== 1) {
-            throw new \RuntimeException('Console compatibility requires the admitted native session.');
+            throw new BrowserWorkerSessionMismatch();
         }
         $configuration = $this->configuration->values();
         // Native auth.php checks the collector's local schema even while its
@@ -64,7 +64,7 @@ final readonly class LegacyBrowserWorkerRunner implements BrowserWorkerRunner
         $schema = $configuration['console_schema_version'] ?? $this->setting('SELECT cacti FROM version LIMIT 1');
         $version = file_get_contents($this->projectDir . '/include/cacti_version');
         if (!is_string($schema) || $schema === '' || $version === false) {
-            throw new \RuntimeException('The installation version is unavailable.');
+            throw new BrowserWorkerUnavailable('The installation version is unavailable.');
         }
         if ($schema !== trim($version)) {
             throw new ConsoleUpgradeRequired($this->configuration->urlPath() . '/install/');
@@ -73,18 +73,18 @@ final readonly class LegacyBrowserWorkerRunner implements BrowserWorkerRunner
         $binary = is_string($configured) && trim($configured) !== '' ? trim($configured) : PHP_BINDIR . (PHP_OS_FAMILY === 'Windows' ? '/php.exe' : '/php');
         $binary = realpath($binary);
         if ($binary === false || !is_file($binary) || !is_executable($binary)) {
-            throw new \RuntimeException('The configured PHP interpreter is unavailable.');
+            throw new BrowserWorkerUnavailable('The configured PHP interpreter is unavailable.');
         }
         $worker = realpath($this->projectDir . '/bin/' . $script);
         $directory = realpath($this->projectDir . '/bin');
         if ($worker === false || $directory === false || dirname($worker) !== $directory || !is_file($worker)) {
-            throw new \RuntimeException('The browser worker is unavailable.');
+            throw new BrowserWorkerUnavailable('The browser worker is unavailable.');
         }
         $cookies = $request->cookies->all();
         if (!$forwardRequest) {
             $sessionName = $configuration['session_name'] ?? null;
             if (!is_string($sessionName) || $sessionName === '') {
-                throw new \RuntimeException('The console session cookie name is unavailable.');
+                throw new BrowserWorkerUnavailable('The console session cookie name is unavailable.');
             }
             $cookies = array_intersect_key($cookies, [$sessionName => true]);
         }
@@ -157,7 +157,7 @@ final readonly class LegacyBrowserWorkerRunner implements BrowserWorkerRunner
     {
         $statement = $this->database->get()->query($query);
         if ($statement === false) {
-            throw new \RuntimeException('The installation configuration is unavailable.');
+            throw new BrowserWorkerUnavailable('The installation configuration is unavailable.');
         }
 
         return $statement->fetchColumn();

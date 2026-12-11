@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2023-03-07 13:33+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,7 +129,7 @@ msgstr "Liên kết với cốt liệu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Hủy"
@@ -138,16 +137,14 @@ msgstr "Hủy"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Xóa"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
@@ -203,7 +200,7 @@ msgstr "Tạo tập hợp mới từ tập hợp"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -239,7 +236,7 @@ msgstr "Không liên kết với Uẩn"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Đi"
 
@@ -319,9 +316,8 @@ msgstr "Không tìm thấy đồ thị"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Không"
 
@@ -381,16 +377,16 @@ msgstr "Trở về trang cài đặt bắt buộc Plugins"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Đặt / Làm mới Bộ lọc"
 
@@ -1196,7 +1192,7 @@ msgstr "(Từ thiết bị: %s)"
 msgid "1 Minute"
 msgstr "1 Phút"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Kích hoạt"
 
@@ -1205,8 +1201,8 @@ msgid "Aggregates"
 msgstr "Cốt liệu"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Tất cả"
 
@@ -1339,8 +1335,8 @@ msgstr[0] "Xóa tất cả các <strong>đồ thị</strong> tham chiếu Nguồ
 msgid "Device"
 msgstr "Thiết bị"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Vô hiệu hóa"
 
@@ -1374,7 +1370,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Chỉnh sửa Đồ thị: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Bật"
@@ -1401,7 +1397,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Để <strong>đồ thị</strong> không bị ảnh hưởng."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Mới"
 
@@ -1463,9 +1459,8 @@ msgid "Selected Data Template"
 msgstr "Mẫu dữ liệu đã chọn"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Trạng thái"
 
@@ -1473,8 +1468,7 @@ msgstr "Trạng thái"
 msgid "Supplemental Data Template Data"
 msgstr "Dữ liệu bổ sung Dữ liệu mẫu"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Tên mẫu"
 
@@ -2418,7 +2412,7 @@ msgstr "Chỉ Quản trị viên Kadupul có đặc quyền Cài đặt / Nâng 
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Có một cài đặt hoặc nâng cấp trong tiến trình."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Phiên bản"
@@ -2659,7 +2653,6 @@ msgid "Access Points, Controllers"
 msgstr "Điểm truy cập, Bộ điều khiển"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Hành động"
 
@@ -3054,7 +3047,7 @@ msgstr "Truy vấn dữ liệu không được tìm thấy trong khi xuất. Vui
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Trường Mục nguồn dữ liệu chứa giá trị mà biểu mẫu Nguồn dữ liệu sẽ từ chối."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Hồ sơ nguồn dữ liệu"
 
@@ -3225,7 +3218,7 @@ msgstr "Mỗi chu kỳ bỏ phiếu, một Chỉ số lại sẽ được thực
 msgid "Export Results"
 msgstr "Xuất kết quả"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Xuất mẫu"
 
@@ -5092,7 +5085,7 @@ msgstr "Chức năng hợp nhất"
 msgid "Consolidation Functions"
 msgstr "Chức năng hợp nhất"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Tạo mới từ mẫu"
 
@@ -5112,7 +5105,7 @@ msgstr "Lưu trữ dữ liệu"
 msgid "Data Source Active"
 msgstr "Nguồn dữ liệu hoạt động"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Ghi đè nguồn dữ liệu"
 
@@ -5291,19 +5284,19 @@ msgstr "Loại đồ thị"
 msgid "Graph Options"
 msgstr "Tùy chọn đồ thị"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Chiều cao mẫu đồ thị"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Định dạng hình ảnh mẫu"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Chiều rộng mẫu đồ thị"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Tùy chọn mẫu biểu đồ"
 
@@ -5364,7 +5357,7 @@ msgstr "RRDtool có bao nhiêu chữ số nên giả sử các nhãn trục y l�
 msgid "How many generations data is kept in the RRA."
 msgstr "Có bao nhiêu thế hệ dữ liệu được lưu giữ trong RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Nếu được chọn, Kadupul sẽ xóa bất kỳ Mục đồ thị nào khỏi cả Mẫu biểu đồ và Biểu đồ liên quan không có trong Mẫu biểu đồ đã nhập."
 
@@ -5646,7 +5639,7 @@ msgstr "Chỉ đọc"
 msgid "Regular Expression Match"
 msgstr "Kết hợp biểu thức chính quy"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Xóa các mục đồ thị mồ côi"
 
@@ -5658,7 +5651,7 @@ msgstr "Sắp xếp lại loại"
 msgid "Reordering of Graphs."
 msgstr "Sắp xếp lại đồ thị."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Thay thế mẫu giá trị đề xuất của Truy vấn dữ liệu"
 
@@ -5766,7 +5759,7 @@ msgstr "Tên người dùng SNMP v3 cho thiết bị này."
 msgid "Scaling Options"
 msgstr "Các Tùy Chọn về Tỷ Lệ Hóa"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Chọn Hồ sơ nguồn dữ liệu. Cấu hình nguồn dữ liệu kiểm soát khoảng thời gian bỏ phiếu, tổng hợp dữ liệu và chính sách lưu giữ cho các nguồn dữ liệu kết quả."
 
@@ -5862,11 +5855,11 @@ msgstr "Tên trường sẽ được sử dụng cho Mục quy tắc này."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Mẫu biểu đồ mà Mẫu tổng hợp này dựa trên."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Chiều cao sẽ được sử dụng khi nhập hoặc cập nhật Mẫu biểu đồ."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Định dạng hình ảnh sẽ được sử dụng khi nhập hoặc cập nhật Mẫu biểu đồ."
 
@@ -5886,7 +5879,7 @@ msgstr "Mẫu chuỗi thay thế để sử dụng làm Tiêu đề cây.<br>Tha
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Mẫu chuỗi (Biểu thức chính quy) để khớp với. <br> Kèm theo '/' <strong>KHÔNG</strong> được cung cấp!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Chiều rộng sẽ được sử dụng khi nhập hoặc cập nhật Mẫu biểu đồ."
 
@@ -6919,7 +6912,7 @@ msgstr "Tên phân biệt của nhóm mà người dùng phải có thành viên
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Bạn có muốn định kỳ loại bỏ gai khỏi biểu đồ của bạn? Nếu vậy, chọn tần số dưới đây."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Email"
 
@@ -9211,7 +9204,7 @@ msgstr "Không có thiết bị phù hợp"
 msgid "No Tree Creation Criteria"
 msgstr "Không có tiêu chí tạo cây"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Không tìm thấy"
 
@@ -9267,8 +9260,7 @@ msgid "Type"
 msgstr "Loại"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Không xác định"
 
@@ -10189,7 +10181,7 @@ msgid "Method: SMTP"
 msgstr "Phương thức: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11576,7 +11568,7 @@ msgstr "Biểu đồ [Mẫu: %s]"
 msgid "Package Files"
 msgstr "Gói tập tin"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[không thay đổi]"
 
@@ -11713,7 +11705,7 @@ msgstr "Một ví dụ về cách đặt quyền thư mục được hiển th�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Bất kỳ bảng nào được tạo bởi các plugin đều có thể có các vấn đề được liên kết với các bảng Kadupul Core nếu đối chiếu không khớp. Vui lòng đảm bảo cơ sở dữ liệu của bạn được thay đổi thành 'utf8mb4_unicode_ci' bằng cách chạy như sau: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Tác giả"
 
@@ -11996,7 +11988,7 @@ msgstr "Hỗ trợ"
 msgid "Get Started"
 msgstr "Bắt đầu"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Trang chủ"
 
@@ -12038,7 +12030,7 @@ msgstr "Trong trường hợp xảy ra sự cố, chúng tôi khuyên bạn nên
 msgid "Input Validation Whitelist Protection"
 msgstr "Bảo vệ danh sách xác thực đầu vào"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Cài đặt"
 
@@ -12059,7 +12051,7 @@ msgstr "Tùy chọn cài đặt:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Cài đặt đã được bắt đầu ở %s, hoàn thành ở %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Đã lắp đặt"
 
@@ -12192,7 +12184,7 @@ msgstr "Không tìm thấy biểu đồ khuôn mẫu cho Thiết bị mặc đ�
 msgid "No templates were selected for import"
 msgstr "Không có mẫu nào được chọn để nhập"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Không thể ghi"
 
@@ -12685,7 +12677,7 @@ msgstr "Cảnh báo"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Có thể ghi"
 
@@ -12962,7 +12954,7 @@ msgstr "Plugin INFO phải khai báo phiên bản compat hợp lệ"
 msgid "Plugin cannot be installed."
 msgstr "Plugin không thể được cài đặt."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Gói mở rộng"
 
@@ -14079,330 +14071,10 @@ msgstr "Liên kết biến (Varbinds)"
 msgid "You must select at least one notification object."
 msgstr "Bạn phải chọn ít nhất một đối tượng thông báo."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Tự động tin cậy người ký"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Thay đổi/Khác biệt"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Kiểm tra tệp kho gói để tìm các tệp phải tồn tại và xác định tệp bị thiếu"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Bản quyền"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Quy tắc thiết bị"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Khác biệt"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Lỗi trong gói"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Lỗi: Đường dẫn tệp không hợp lệ."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Khác biệt tệp cho: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Đổi tên"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Nếu được chọn, Kadupul sẽ tự động Tin cậy Người ký cho Gói này và bất kỳ Gói nào trong tương lai của tác giả đó."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Nhập tên tệp của gói [ Không chọn sẽ nhập tất cả, Đánh dấu để nhập có chọn lọc ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Nhập mẫu của gói [ Không chọn sẽ nhập tất cả, Đánh dấu để nhập có chọn lọc ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Để sử dụng Plugin này, trước tiên bạn phải chạy script <b><i class=\"deviceUp\">genkey.php</i></b> trong thư mục plugin. Sau khi hoàn tất, bạn sẽ có khóa công khai và khóa riêng tư dùng để ký các gói của mình."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Cần tạo khóa để sử dụng Plugin"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Gói tập tin"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Mồ côi"
-
-#: package_import.php
-msgid "Package"
-msgstr "Gói tập tin"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Gói tập tin"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Nhập"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Không tìm thấy thông tin khóa của gói"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Tệp XML gói bị hỏng."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Thay thế Bản ghi giá trị đề xuất của Nguồn dữ liệu và Mẫu đồ thị. Đồ thị và Nguồn dữ liệu sẽ nhận tên mới sau khi Lập lại chỉ mục Truy vấn dữ liệu hoặc bằng cách sử dụng quy trình Thay thế giá trị đề xuất bắt buộc."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Xem cacti.log để biết thêm thông tin. Có thể bạn đã gặp lỗi Khóa API, gói đã bị can thiệp hoặc vị trí không khả dụng"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Xem cacti.log để biết thêm thông tin. Có thể bạn đã gặp lỗi Khóa API, gói đã bị can thiệp hoặc vị trí không khả dụng."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Loại Mẫu"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Tệp *.xml.gz nằm trên máy Cục bộ của bạn để Tải lên và Nhập."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Nhập Gói %s thất bại"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Nhập Gói %s thành công"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Các tệp XML có vẻ không hợp lệ. Vui lòng liên hệ tác giả gói"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Các tệp XML cho gói không tồn tại"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Tải xuống hoặc xác thực gói \"%s\" thất bại"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Tải xuống hoặc xác thực gói thất bại"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Không thể tạo tệp gói tạm thời."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Bạn chưa Tin cậy Tác giả Gói này. Nếu bạn muốn nhập, hãy đánh dấu hộp kiểm Tự động tin cậy Tác giả"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Một mô tả mà tác giả Plugins đã đưa ra cho Plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Các hành động khả dụng bao gồm 'Cài đặt', 'Kích hoạt', 'Vô hiệu hóa', 'Kích hoạt', 'Gỡ cài đặt'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Hoạt động / Cài đặt"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Bạn có chắc là muốn gỡ cài đặt không?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Đang chờ cấu hình"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Đang chờ nâng cấp"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Các vấn đề cấu hình"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Vô hiệu hóa Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Sử dụng Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Sử dụng Plugin"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Cài đặt Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Đặt hàng"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Trạng thái Chính / Từ xa"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Không tìm thấy plugin"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Không Tương Thích"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Không tương thích, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Chưa cài đặt"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Đặt hàng sau Plugin tiếp theo"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Đặt hàng trước Plugin trước"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Mô tả Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Lỗi plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Quản Lý Trình Cắm"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Tên plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Thư mục plugin không thể bao gồm dấu cách"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Thư mục plugin ' %s' bị thiếu setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Thiếu thư mục plugin!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Thư mục plugin không đúng. Nên là ' %s' nhưng là ' %s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Plugin được tích hợp vào lõi Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin thiếu tệp INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin không tương thích"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin không tương thích (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Đòi hỏi"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Tác giả của Plugin này."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Thứ tự tải của Plugin. Bạn có thể thay đổi thứ tự tải bằng cách sắp xếp trước theo thứ tự, sau đó di chuyển Plugin lên hoặc xuống."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Tên của Plugin này. Tên được kiểm soát bởi thư mục mà nó cư trú."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Trạng thái của Plugin này."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Phiên bản của Plugin này."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Plugin này yêu cầu các Plugin sau được cài đặt trước."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Không thể cài đặt Plugin. Các plugin sau phải được cài đặt trước: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Không thể cài đặt Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Không thể gỡ cài đặt. Plugin này được yêu cầu bởi: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Gỡ cài đặt"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Gỡ cài đặt Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Gỡ cài đặt Plugin này sẽ xóa tất cả Dữ liệu và Cài đặt của Plugin. Nếu bạn thực sự muốn Gỡ cài đặt Plugin, nhấp vào 'Gỡ cài đặt' bên dưới. Nếu không, nhấp vào 'Hủy'"
 
 #: poller.php
 #, php-format
@@ -15163,127 +14835,6 @@ msgstr "Trạng thái thu thập dữ liệu từ xa:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Bây giờ bạn đã đăng nhập vào <a href=\"%s\"><b>Kadupul</b></a> . Bạn có thể làm theo các bước cơ bản để bắt đầu."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Mẫu có sẵn [ %s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Chọn Mẫu để xuất sang XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Chọn định dạng để xuất tệp XML kết quả."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Mẫu thiết bị cần xuất"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Bao gồm phụ thuộc"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Định dạng đầu ra"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Xuất ra Trình duyệt (XML thô)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Xuất ra Trình duyệt (trong Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Lưu tệp cục bộ"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Chọn loại Mẫu mà bạn muốn xuất từ Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Một số mẫu dựa vào các mục khác trong Kadupul để hoạt động đúng. Rất khuyến khích bạn chọn hộp này hoặc kết quả nhập có thể không thành công."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "CẢNH BÁO: Gặp lỗi xuất khẩu. Làm mới cửa sổ trình duyệt để biết chi tiết!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Bạn muốn xuất khẩu gì?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Bao gồm phụ thuộc"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "LỖI"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Lỗi trong mẫu"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Tồn tại"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Không thể truy cập thư mục tạm thời, chức năng nhập bị tắt"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Tên tệp"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Nhập tệp [ Nếu thiếu tệp, hãy tìm và cài đặt trước khi sử dụng ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Nhập mẫu"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Nhập mẫu [ Không chọn sẽ nhập tất cả, Đánh dấu để nhập có chọn lọc ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Đạt yêu cầu: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Không thể đọc"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Xem cacti.log để biết thêm thông tin và kiểm tra tệp XML để đảm bảo cú pháp hợp lệ. Chi tiết lỗi được hiển thị bên dưới.<br><br><b>Lỗi:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Một số Mục CDEF sẽ không được nhập do lỗi xuất! Hãy liên hệ với nhà cung cấp Mẫu để lấy bản xuất đã cập nhật."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Nhập Mẫu thành công."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Xác thực tệp XML Mẫu \"%s\" thất bại"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Chưa đạt yêu cầu: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16551,6 +16102,10 @@ msgstr "Thời gian bắt đầu tiếp theo:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Không có mục để thăm dò ý kiến"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Chưa cài đặt"
 
 #: utilities.php
 msgid "OID:"

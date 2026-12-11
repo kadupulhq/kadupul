@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Punjabi Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Punjabi\n"
@@ -129,7 +128,7 @@ msgstr "ਏਗਰੀਗੇਟ ਨਾਲ ਜੋੜੋ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ਰੱਦ ਕਰੋ"
@@ -137,16 +136,14 @@ msgstr "ਰੱਦ ਕਰੋ"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ਸਾਫ਼ ਕਰੋ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ"
 
@@ -202,7 +199,7 @@ msgstr "ਏਗਰੀਗੇਟਾਂ ਤੋਂ ਨਵਾਂ ਏਗਰੀਗੇਟ
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "ਏਗਰੀਗੇਟ ਤੋਂ ਵੱਖ ਕਰੋ"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ਜਾਓ"
 
@@ -318,9 +315,8 @@ msgstr "ਕੋਈ ਗ੍ਰਾਫ਼ ਨਹੀਂ ਮਿਲਿਆ"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "ਕੋਈ ਨਹੀਂ"
 
@@ -380,16 +376,16 @@ msgstr "ਵਾਪਸ ਜਾਓ"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ਖੋਜੋ"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ਫਿਲਟਰ ਸੈੱਟ/ਤਾਜ਼ਾ ਕਰੋ"
 
@@ -1199,7 +1195,7 @@ msgstr "(ਡਿਵਾਈਸ ਤੋਂ: %s)"
 msgid "1 Minute"
 msgstr "1 ਮਿੰਟ"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "ਸਰਗਰਮ"
 
@@ -1208,8 +1204,8 @@ msgid "Aggregates"
 msgstr "ਏਗਰੀਗੇਟ"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "ਸਭ"
 
@@ -1350,8 +1346,8 @@ msgstr[1] "ਉਹ ਸਾਰੇ <strong>ਗ੍ਰਾਫ਼</strong> ਮਿਟਾ�
 msgid "Device"
 msgstr "ਡਿਵਾਈਸ"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "ਅਸਮਰੱਥ ਕਰੋ"
 
@@ -1386,7 +1382,7 @@ msgid "Edit Graph: '%s'."
 msgstr "ਗ੍ਰਾਫ਼ ਸੋਧੋ: '%s'।"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "ਸਮਰੱਥ ਕਰੋ"
@@ -1415,7 +1411,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "<strong>ਗ੍ਰਾਫ਼</strong> ਨੂੰ ਜਿਉਂ ਦਾ ਤਿਉਂ ਛੱਡੋ।"
 msgstr[1] "ਸਾਰੇ <strong>ਗ੍ਰਾਫ਼</strong> ਜਿਉਂ ਦੇ ਤਿਉਂ ਛੱਡੋ।"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "ਨਵਾਂ"
 
@@ -1478,9 +1474,8 @@ msgid "Selected Data Template"
 msgstr "ਚੁਣਿਆ ਡਾਟਾ ਟੈਮਪਲੇਟ"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "ਸਥਿਤੀ"
 
@@ -1488,8 +1483,7 @@ msgstr "ਸਥਿਤੀ"
 msgid "Supplemental Data Template Data"
 msgstr "ਪੂਰਕ ਡਾਟਾ ਟੈਮਪਲੇਟ ਡਾਟਾ"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "ਟੈਮਪਲੇਟ ਦਾ ਨਾਮ"
 
@@ -2434,7 +2428,7 @@ msgstr "ਇਸ ਸਮੇਂ ਸਿਰਫ਼ ਇੰਸਟਾਲ/ਅੱਪਗ੍�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "ਇੱਕ ਇੰਸਟਾਲੇਸ਼ਨ ਜਾਂ ਅੱਪਗ੍ਰੇਡ ਜਾਰੀ ਹੈ।"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "ਸੰਸਕਰਣ"
@@ -2675,7 +2669,6 @@ msgid "Access Points, Controllers"
 msgstr "ਐਕਸੈਸ ਪੁਆਇੰਟ, ਕੰਟਰੋਲਰ"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "ਕਾਰਵਾਈਆਂ"
 
@@ -3070,7 +3063,7 @@ msgstr "ਨਿਰਯਾਤ ਦੌਰਾਨ ਡਾਟਾ ਕੁਏਰੀ ਨਹ�
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "ਡਾਟਾ ਸਰੋਤ ਆਈਟਮ ਖੇਤਰ ਵਿੱਚ ਅਜਿਹਾ ਮੁੱਲ ਹੈ ਜਿਸਨੂੰ ਡਾਟਾ ਸਰੋਤ ਫਾਰਮ ਰੱਦ ਕਰ ਦੇਵੇਗਾ।"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "ਡਾਟਾ ਸਰੋਤ ਪ੍ਰੋਫਾਈਲ"
 
@@ -3241,7 +3234,7 @@ msgstr "ਹਰੇਕ ਪੋਲਿੰਗ ਚੱਕਰ ਵਿੱਚ, ਰੀ-ਇੰ
 msgid "Export Results"
 msgstr "ਨਤੀਜੇ ਨਿਰਯਾਤ ਕਰੋ"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "ਟੈਮਪਲੇਟ ਨਿਰਯਾਤ ਕਰੋ"
 
@@ -5108,7 +5101,7 @@ msgstr "ਕੰਸੋਲੀਡੇਸ਼ਨ ਫੰਕਸ਼ਨ"
 msgid "Consolidation Functions"
 msgstr "ਕੰਸੋਲੀਡੇਸ਼ਨ ਫੰਕਸ਼ਨ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "ਟੈਮਪਲੇਟ ਤੋਂ ਨਵਾਂ ਬਣਾਓ"
 
@@ -5128,7 +5121,7 @@ msgstr "ਡਾਟਾ ਰੀਟੈਨਸ਼ਨ"
 msgid "Data Source Active"
 msgstr "ਡਾਟਾ ਸਰੋਤ ਸਰਗਰਮ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "ਡਾਟਾ ਸਰੋਤ ਓਵਰਰਾਈਡ"
 
@@ -5307,19 +5300,19 @@ msgstr "ਗ੍ਰਾਫ਼ ਆਈਟਮ ਕਿਸਮ"
 msgid "Graph Options"
 msgstr "ਗ੍ਰਾਫ਼ ਚੋਣਾਂ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਦੀ ਉਚਾਈ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਚਿੱਤਰ ਫਾਰਮੈਟ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਦੀ ਚੌੜਾਈ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "ਗ੍ਰਾਫ਼/ਡਾਟਾ ਟੈਮਪਲੇਟ ਓਵਰਰਾਈਡ"
 
@@ -5380,7 +5373,7 @@ msgstr "RRDtool ਨੂੰ y-ਧੁਰੇ ਦੇ ਲੇਬਲ ਕਿੰਨੇ ਅ
 msgid "How many generations data is kept in the RRA."
 msgstr "RRA ਵਿੱਚ ਡਾਟਾ ਕਿੰਨੀਆਂ ਪੀੜ੍ਹੀਆਂ ਤੱਕ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "ਜੇ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ Kadupul ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਅਤੇ ਜੁੜੇ ਹੋਏ ਗ੍ਰਾਫ਼ਾਂ ਦੋਵਾਂ ਵਿੱਚੋਂ ਉਹ ਸਾਰੀਆਂ ਗ੍ਰਾਫ਼ ਆਈਟਮਾਂ ਹਟਾ ਦੇਵੇਗਾ ਜੋ ਇੰਪੋਰਟ ਕੀਤੇ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।"
 
@@ -5662,7 +5655,7 @@ msgstr "ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ"
 msgid "Regular Expression Match"
 msgstr "ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਮੇਲ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "ਅਨਾਥ ਗ੍ਰਾਫ਼ ਆਈਟਮਾਂ ਹਟਾਓ"
 
@@ -5674,7 +5667,7 @@ msgstr "ਮੁੜ-ਕ੍ਰਮ ਦੀ ਕਿਸਮ"
 msgid "Reordering of Graphs."
 msgstr "ਗ੍ਰਾਫ਼ਾਂ ਦਾ ਮੁੜ-ਕ੍ਰਮ।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "ਡਾਟਾ ਕੁਏਰੀ ਸੁਝਾਏ ਮੁੱਲ ਪੈਟਰਨ ਬਦਲੋ"
 
@@ -5782,7 +5775,7 @@ msgstr "ਇਸ ਡਿਵਾਈਸ ਲਈ SNMP v3 ਉਪਭੋਗਤਾ ਨਾਮ
 msgid "Scaling Options"
 msgstr "ਸਕੇਲਿੰਗ ਵਿਕਲਪ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "ਡਾਟਾ ਸਰੋਤ ਪ੍ਰੋਫਾਈਲ ਚੁਣੋ।  ਡਾਟਾ ਸਰੋਤ ਪ੍ਰੋਫਾਈਲ ਨਤੀਜੇ ਵਜੋਂ ਬਣਨ ਵਾਲੇ ਡਾਟਾ ਸਰੋਤਾਂ ਲਈ ਪੋਲਿੰਗ ਅੰਤਰਾਲ, ਡਾਟਾ ਏਗਰੀਗੇਸ਼ਨ ਅਤੇ ਰੀਟੈਨਸ਼ਨ ਨੀਤੀ ਨੂੰ ਨਿਯੰਤਰਿਤ ਕਰਦਾ ਹੈ।"
 
@@ -5878,11 +5871,11 @@ msgstr "ਇਸ ਨਿਯਮ ਆਈਟਮ ਲਈ ਵਰਤਿਆ ਜਾਣ ਵਾ
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "ਉਹ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਜਿਸ ਉੱਤੇ ਇਹ ਏਗਰੀਗੇਟ ਟੈਮਪਲੇਟ ਆਧਾਰਿਤ ਹੈ।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਜਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵੇਲੇ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਉਚਾਈ।"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਜਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵੇਲੇ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਚਿੱਤਰ ਫਾਰਮੈਟ।"
 
@@ -5902,7 +5895,7 @@ msgstr "ਟ੍ਰੀ ਹੈੱਡਰ ਵਜੋਂ ਵਰਤਣ ਲਈ ਬਦਲ 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "ਮਿਲਾਨ ਕਰਨ ਲਈ ਸਤਰ ਪੈਟਰਨ (ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ)।<br>ਘੇਰਨ ਵਾਲਾ '/' <strong>ਨਾ</strong> ਦਿੱਤਾ ਜਾਵੇ!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਜਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵੇਲੇ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਚੌੜਾਈ।"
 
@@ -6935,7 +6928,7 @@ msgstr "ਉਸ ਸਮੂਹ ਦਾ Distinguished Name ਜਿਸ ਦੀ ਮੈਂ
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "ਕੀ ਤੁਸੀਂ ਆਪਣੇ ਗ੍ਰਾਫ਼ਾਂ ਵਿੱਚੋਂ ਸਮੇਂ-ਸਮੇਂ ਉੱਤੇ ਸਪਾਈਕ ਹਟਾਉਣੇ ਚਾਹੁੰਦੇ ਹੋ?  ਜੇ ਹਾਂ, ਤਾਂ ਹੇਠਾਂ ਬਾਰੰਬਾਰਤਾ ਚੁਣੋ।"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "ਈਮੇਲ"
 
@@ -9227,7 +9220,7 @@ msgstr "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਡਿਵਾਈਸ ਨਹੀਂ"
 msgid "No Tree Creation Criteria"
 msgstr "ਕੋਈ ਟ੍ਰੀ ਸਿਰਜਣਾ ਮਾਪਦੰਡ ਨਹੀਂ"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "ਨਹੀਂ ਮਿਲਿਆ"
 
@@ -9283,8 +9276,7 @@ msgid "Type"
 msgstr "ਕਿਸਮ"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "ਅਣਜਾਣ"
 
@@ -10205,7 +10197,7 @@ msgid "Method: SMTP"
 msgstr "ਵਿਧੀ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "ਲਾਗੂ ਨਹੀਂ"
 
@@ -11592,7 +11584,7 @@ msgstr "ਨਵਾਂ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ: %s"
 msgid "Package Files"
 msgstr "ਪੈਕੇਜ ਫਾਈਲਾਂ"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "ਬਿਨਾਂ ਬਦਲਾਅ"
 
@@ -11729,7 +11721,7 @@ msgstr "ਫੋਲਡਰ ਇਜਾਜ਼ਤਾਂ ਸੈੱਟ ਕਰਨ ਦੀ �
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "ਜੇ ਕੋਲੇਸ਼ਨ ਮੇਲ ਨਾ ਖਾਂਦਾ ਹੋਵੇ ਤਾਂ ਪਲੱਗਇਨਾਂ ਵੱਲੋਂ ਬਣਾਈਆਂ ਕਿਸੇ ਵੀ ਟੇਬਲ ਨੂੰ Kadupul ਕੋਰ ਟੇਬਲਾਂ ਨਾਲ ਜੋੜਨ ਵਿੱਚ ਸਮੱਸਿਆਵਾਂ ਆ ਸਕਦੀਆਂ ਹਨ।   ਕਿਰਪਾ ਕਰਕੇ ਹੇਠ ਲਿਖਿਆ ਚਲਾ ਕੇ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡਾ ਡਾਟਾਬੇਸ 'utf8mb4_unicode_ci' ਵਿੱਚ ਬਦਲਿਆ ਗਿਆ ਹੈ: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "ਲੇਖਕ"
 
@@ -12012,7 +12004,7 @@ msgstr "ਮਦਦ ਲਵੋ"
 msgid "Get Started"
 msgstr "ਸ਼ੁਰੂ ਕਰੋ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "ਮੁੱਖ ਪੰਨਾ"
 
@@ -12054,7 +12046,7 @@ msgstr "ਸਮੱਸਿਆਵਾਂ ਹੋਣ ਦੀ ਸੂਰਤ ਵਿੱਚ, 
 msgid "Input Validation Whitelist Protection"
 msgstr "ਇਨਪੁੱਟ ਪ੍ਰਮਾਣਿਕਤਾ ਵ੍ਹਾਈਟਲਿਸਟ ਸੁਰੱਖਿਆ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ਇੰਸਟਾਲ ਕਰੋ"
 
@@ -12075,7 +12067,7 @@ msgstr "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿਕਲਪ:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ਇੰਸਟਾਲੇਸ਼ਨ %s ਉੱਤੇ ਸ਼ੁਰੂ ਹੋਈ, %s ਉੱਤੇ ਪੂਰੀ ਹੋਈ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ਇੰਸਟਾਲ ਹੈ"
 
@@ -12208,7 +12200,7 @@ msgstr "ਮੂਲ ਡਿਵਾਈਸ ਲਈ ਕੋਈ ਟੈਮਪਲੇਟ ਵ�
 msgid "No templates were selected for import"
 msgstr "ਇੰਪੋਰਟ ਲਈ ਕੋਈ ਟੈਮਪਲੇਟ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "ਲਿਖਣਯੋਗ ਨਹੀਂ"
 
@@ -12701,7 +12693,7 @@ msgstr "ਚੇਤਾਵਨੀ"
 msgid "Web"
 msgstr "ਵੈੱਬ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "ਲਿਖਣਯੋਗ"
 
@@ -12978,7 +12970,7 @@ msgstr "ਪਲੱਗਇਨ INFO ਵਿੱਚ ਵੈਧ ਸੁਸੰਗਤ ਵਰ
 msgid "Plugin cannot be installed."
 msgstr "ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਨਹੀਂ ਹੋ ਸਕਦਾ।"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "ਪਲੱਗਇਨ"
 
@@ -14098,330 +14090,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "ਤੁਹਾਨੂੰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੂਚਨਾ ਆਬਜੈਕਟ ਚੁਣਨਾ ਲਾਜ਼ਮੀ ਹੈ।"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "ਦਸਤਖਤਕਰਤਾ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਭਰੋਸਾ ਕਰੋ"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "ਤਬਦੀਲੀਆਂ/ਅੰਤਰ"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "ਉਨ੍ਹਾਂ ਫਾਈਲਾਂ ਲਈ ਪੈਕੇਜ ਰਿਪੋਜ਼ਟਰੀ ਫਾਈਲ ਜਾਂਚੋ ਜੋ ਮੌਜੂਦ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ ਅਤੇ ਉਹ ਲੱਭੋ ਜੋ ਗੁੰਮ ਹੈ"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "ਕਾਪੀਰਾਈਟ"
-
-#: package_import.php
-msgid "Device class"
-msgstr "ਡਿਵਾਈਸ ਸ਼੍ਰੇਣੀ"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "ਅੰਤਰ"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "ਪੈਕੇਜ ਵਿੱਚ ਗਲਤੀ"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "ਗਲਤੀ: ਅਵੈਧ ਫਾਈਲ ਪਾਥ।"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "ਇਸ ਲਈ ਫਾਈਲ ਅੰਤਰ: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "ਫਾਈਲ ਨਾਂ"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "ਜੇ ਚੁਣਿਆ ਹੋਵੇ, ਤਾਂ Kadupul ਇਸ ਅਤੇ ਉਸ ਲੇਖਕ ਦੇ ਕਿਸੇ ਵੀ ਭਵਿੱਖੀ ਪੈਕੇਜ ਲਈ ਦਸਤਖਤਕਰਤਾ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਭਰੋਸਾ ਕਰੇਗਾ।"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "ਪੈਕੇਜ ਫਾਈਲ ਨਾਂ ਇੰਪੋਰਟ ਕਰੋ [ ਕੋਈ ਨਾ ਚੁਣਨ ਨਾਲ ਸਭ ਇੰਪੋਰਟ ਹੁੰਦੇ ਹਨ, ਚੋਣਵੇਂ ਇੰਪੋਰਟ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "ਪੈਕੇਜ ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਕਰੋ [ ਕੋਈ ਨਾ ਚੁਣਨ ਨਾਲ ਸਭ ਇੰਪੋਰਟ ਹੁੰਦੇ ਹਨ, ਚੋਣਵੇਂ ਇੰਪੋਰਟ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "ਇਹ ਪਲੱਗਇਨ ਵਰਤਣ ਲਈ, ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਪਲੱਗਇਨ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ <b><i class=\"deviceUp\">genkey.php</i></b> ਸਕ੍ਰਿਪਟ ਚਲਾਉਣੀ ਪਵੇਗੀ।  ਇਹ ਪੂਰੀ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਤੁਹਾਡੇ ਕੋਲ ਆਪਣੇ ਪੈਕੇਜਾਂ ਉੱਤੇ ਦਸਤਖਤ ਕਰਨ ਲਈ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਪਬਲਿਕ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀ ਹੋਵੇਗੀ।"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "ਪਲੱਗਇਨ ਵਰਤਣ ਲਈ ਕੁੰਜੀ ਬਣਾਉਣਾ ਲੋੜੀਂਦਾ ਹੈ"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "ਲੋਕਲ ਪੈਕੇਜ ਇੰਪੋਰਟ ਫਾਈਲ"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "ਅਨਾਥ"
-
-#: package_import.php
-msgid "Package"
-msgstr "ਪੈਕੇਜ"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "ਪੈਕੇਜ ਵੇਰਵੇ"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "ਪੈਕੇਜ ਇੰਪੋਰਟ"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "ਪੈਕੇਜ ਕੁੰਜੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮਿਲੀ"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "ਪੈਕੇਜ XML ਫਾਈਲ ਨੁਕਸਾਨੀ ਗਈ।"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "ਡਾਟਾ ਸਰੋਤ ਅਤੇ ਗ੍ਰਾਫ਼ ਟੈਮਪਲੇਟ ਦੇ ਸੁਝਾਏ ਮੁੱਲ ਰਿਕਾਰਡ ਬਦਲੋ।  ਡਾਟਾ ਕੁਏਰੀ ਰੀ-ਇੰਡੈਕਸ ਜਾਂ ਜ਼ਬਰਦਸਤੀ ਸੁਝਾਏ ਮੁੱਲ ਬਦਲਣ ਦੀ ਪ੍ਰਕਿਰਿਆ ਤੋਂ ਬਾਅਦ ਗ੍ਰਾਫ਼ ਅਤੇ ਡਾਟਾ ਸਰੋਤ ਨਵੇਂ ਨਾਂ ਲੈ ਲੈਣਗੇ।"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ cacti.log ਵੇਖੋ।  ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਹਾਨੂੰ API ਕੁੰਜੀ ਦੀ ਗਲਤੀ ਆਈ ਹੋਵੇ ਜਾਂ ਪੈਕੇਜ ਨਾਲ ਛੇੜਛਾੜ ਕੀਤੀ ਗਈ ਹੋਵੇ, ਜਾਂ ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਾ ਹੋਵੇ"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ cacti.log ਵੇਖੋ।  ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਤੁਹਾਨੂੰ API ਕੁੰਜੀ ਦੀ ਗਲਤੀ ਆਈ ਹੋਵੇ ਜਾਂ ਪੈਕੇਜ ਨਾਲ ਛੇੜਛਾੜ ਕੀਤੀ ਗਈ ਹੋਵੇ, ਜਾਂ ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਾ ਹੋਵੇ।"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "ਟੈਮਪਲੇਟ ਦੀ ਕਿਸਮ"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "ਅੱਪਲੋਡ ਅਤੇ ਇੰਪੋਰਟ ਕਰਨ ਲਈ ਤੁਹਾਡੀ ਲੋਕਲ ਮਸ਼ੀਨ ਉੱਤੇ ਮੌਜੂਦ *.xml.gz ਫਾਈਲ।"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "ਪੈਕੇਜ %s ਦਾ ਇੰਪੋਰਟ ਅਸਫ਼ਲ ਰਿਹਾ"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "ਪੈਕੇਜ %s ਸਫ਼ਲਤਾ ਨਾਲ ਇੰਪੋਰਟ ਹੋਇਆ"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "XML ਫਾਈਲ ਅਵੈਧ ਜਾਪਦੀ ਹੈ।  ਕਿਰਪਾ ਕਰਕੇ ਪੈਕੇਜ ਲੇਖਕ ਨਾਲ ਸੰਪਰਕ ਕਰੋ"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "ਪੈਕੇਜ ਲਈ XML ਫਾਈਲਾਂ ਮੌਜੂਦ ਨਹੀਂ ਹਨ"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "ਪੈਕੇਜ \"%s\" ਦਾ ਡਾਊਨਲੋਡ ਜਾਂ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫ਼ਲ ਰਹੀ"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "ਪੈਕੇਜ ਦਾ ਡਾਊਨਲੋਡ ਜਾਂ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫ਼ਲ ਰਹੀ"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "ਅਸਥਾਈ ਪੈਕੇਜ ਫਾਈਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫ਼ਲ।"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "ਤੁਸੀਂ ਇਸ ਪੈਕੇਜ ਲੇਖਕ ਨੂੰ ਭਰੋਸੇਯੋਗ ਨਹੀਂ ਬਣਾਇਆ ਹੈ।  ਜੇ ਤੁਸੀਂ ਇੰਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ 'ਲੇਖਕ ਉੱਤੇ ਆਪਣੇ-ਆਪ ਭਰੋਸਾ ਕਰੋ' ਚੈੱਕਬਾਕਸ ਚੁਣੋ"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "ਪਲੱਗਇਨ ਦੇ ਲੇਖਕ ਵੱਲੋਂ ਪਲੱਗਇਨ ਨੂੰ ਦਿੱਤਾ ਗਿਆ ਵੇਰਵਾ।"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "ਉਪਲਬਧ ਕਾਰਵਾਈਆਂ ਵਿੱਚ 'ਇੰਸਟਾਲ ਕਰੋ', 'ਸਰਗਰਮ ਕਰੋ', 'ਅਸਮਰੱਥ ਕਰੋ', 'ਸਮਰੱਥ ਕਰੋ', 'ਅਣਇੰਸਟਾਲ ਕਰੋ' ਸ਼ਾਮਲ ਹਨ।"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "ਸਰਗਰਮ/ਇੰਸਟਾਲ ਹੈ"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "ਕੀ ਤੁਸੀਂ ਯਕੀਨਨ ਅਣਇੰਸਟਾਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "ਸੰਰਚਨਾ ਦੀ ਉਡੀਕ"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "ਅੱਪਗ੍ਰੇਡ ਦੀ ਉਡੀਕ"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "ਸੰਰਚਨਾ ਸਮੱਸਿਆਵਾਂ"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "ਪਲੱਗਇਨ ਅਸਮਰੱਥ ਕਰੋ"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "ਪਲੱਗਇਨ ਸਮਰੱਥ ਕਰੋ"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "ਪਲੱਗਇਨ ਲੋਕਲ ਤੌਰ 'ਤੇ ਸਮਰੱਥ ਕਰੋ"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਕਰੋ"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ਲੋਡ ਕ੍ਰਮ"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "ਮੁੱਖ / ਰਿਮੋਟ ਸਥਿਤੀ"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "ਕੋਈ ਪਲੱਗਇਨ ਨਹੀਂ ਮਿਲਿਆ"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "ਅਨੁਕੂਲ ਨਹੀਂ"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "ਅਨੁਕੂਲ ਨਹੀਂ, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "ਅਗਲੇ ਪਲੱਗਇਨ ਤੋਂ ਬਾਅਦ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖੋ"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "ਪਿਛਲੇ ਪਲੱਗਇਨ ਤੋਂ ਪਹਿਲਾਂ ਕ੍ਰਮ ਵਿੱਚ ਰੱਖੋ"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "ਪਲੱਗਇਨ ਵੇਰਵਾ"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "ਪਲੱਗਇਨ ਗਲਤੀ"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "ਪਲੱਗਇਨ ਪ੍ਰਬੰਧਨ"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "ਪਲੱਗਇਨ ਨਾਂ"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "ਪਲੱਗਇਨ ਡਾਇਰੈਕਟਰੀਆਂ ਵਿੱਚ ਖਾਲੀ ਥਾਂ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕਦੀ"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "ਪਲੱਗਇਨ ਡਾਇਰੈਕਟਰੀ '%s' ਵਿੱਚ setup.php ਗੁੰਮ ਹੈ"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "ਪਲੱਗਇਨ ਡਾਇਰੈਕਟਰੀ ਗੁੰਮ ਹੈ!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "ਪਲੱਗਇਨ ਡਾਇਰੈਕਟਰੀ ਸਹੀ ਨਹੀਂ ਹੈ।  ਇਹ '%s' ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ ਪਰ '%s' ਹੈ"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "ਪਲੱਗਇਨ Kadupul ਕੋਰ ਵਿੱਚ ਏਕੀਕ੍ਰਿਤ ਹੈ"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "ਪਲੱਗਇਨ ਵਿੱਚ INFO ਫਾਈਲ ਦੀ ਘਾਟ ਹੈ"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "ਪਲੱਗਇਨ ਅਨੁਕੂਲ ਨਹੀਂ ਹੈ"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "ਪਲੱਗਇਨ ਅਨੁਕੂਲ ਨਹੀਂ ਹੈ (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "ਲੋੜੀਂਦਾ"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "ਇਸ ਪਲੱਗਇਨ ਦਾ ਲੇਖਕ।"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "ਪਲੱਗਇਨ ਦਾ ਲੋਡ ਕ੍ਰਮ।  ਤੁਸੀਂ ਪਹਿਲਾਂ ਇਸ ਦੁਆਰਾ ਕ੍ਰਮਬੱਧ ਕਰਕੇ, ਫਿਰ ਪਲੱਗਇਨ ਨੂੰ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਲਿਜਾ ਕੇ ਲੋਡ ਕ੍ਰਮ ਬਦਲ ਸਕਦੇ ਹੋ।"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ਇਸ ਪਲੱਗਇਨ ਦਾ ਨਾਂ।  ਨਾਂ ਉਸ ਡਾਇਰੈਕਟਰੀ ਵੱਲੋਂ ਨਿਯੰਤਰਿਤ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਇਹ ਮੌਜੂਦ ਹੈ।"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "ਇਸ ਪਲੱਗਇਨ ਦੀ ਸਥਿਤੀ।"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "ਇਸ ਪਲੱਗਇਨ ਦਾ ਵਰਜ਼ਨ।"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ਇਸ ਪਲੱਗਇਨ ਲਈ ਲੋੜੀਂਦਾ ਹੈ ਕਿ ਹੇਠ ਲਿਖੇ ਪਲੱਗਇਨ ਪਹਿਲਾਂ ਇੰਸਟਾਲ ਹੋਣ।"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ।  ਹੇਠ ਲਿਖੇ ਪਲੱਗਇਨ ਪਹਿਲਾਂ ਇੰਸਟਾਲ ਹੋਣੇ ਲਾਜ਼ਮੀ ਹਨ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "ਅਣਇੰਸਟਾਲ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ।  ਇਹ ਪਲੱਗਇਨ ਇਸ ਲਈ ਲੋੜੀਂਦਾ ਹੈ: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "ਅਣਇੰਸਟਾਲ ਕਰੋ"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "ਪਲੱਗਇਨ ਅਣਇੰਸਟਾਲ ਕਰੋ"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "ਇਸ ਪਲੱਗਇਨ ਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰਨ ਨਾਲ ਪਲੱਗਇਨ ਦਾ ਸਾਰਾ ਡਾਟਾ ਅਤੇ ਸੈਟਿੰਗਾਂ ਹਟ ਜਾਣਗੀਆਂ।  ਜੇ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਪਲੱਗਇਨ ਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਹੇਠਾਂ 'ਅਣਇੰਸਟਾਲ ਕਰੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ।  ਨਹੀਂ ਤਾਂ 'ਰੱਦ ਕਰੋ' ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ"
 
 #: poller.php
 #, php-format
@@ -15195,127 +14867,6 @@ msgstr "ਰਿਮੋਟ ਡਾਟਾ ਕੁਲੈਕਟਰ ਦੀ ਸਥਿਤ�
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "ਤੁਸੀਂ ਹੁਣ <a href=\"%s\"><b>Kadupul</b></a> ਵਿੱਚ ਲੌਗਇਨ ਹੋ। ਸ਼ੁਰੂਆਤ ਕਰਨ ਲਈ ਤੁਸੀਂ ਇਹ ਬੁਨਿਆਦੀ ਕਦਮ ਅਪਣਾ ਸਕਦੇ ਹੋ।"
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "ਉਪਲਬਧ ਟੈਮਪਲੇਟ [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "XML ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰਨ ਲਈ ਟੈਮਪਲੇਟ ਚੁਣੋ।"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "ਨਤੀਜੇ ਵਜੋਂ ਮਿਲਣ ਵਾਲੀ XML ਫਾਈਲ ਨੂੰ ਆਉਟਪੁੱਟ ਕਰਨ ਲਈ ਫਾਰਮੈਟ ਚੁਣੋ।"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "ਐਕਸਪੋਰਟ ਕਰਨ ਲਈ ਡਿਵਾਈਸ ਟੈਮਪਲੇਟ"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "ਨਿਰਭਰਤਾਵਾਂ ਸ਼ਾਮਲ ਕਰੋ"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "ਆਉਟਪੁੱਟ ਫਾਰਮੈਟ"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਉਟਪੁੱਟ ਕਰੋ (ਕੱਚੀ XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਉਟਪੁੱਟ ਕਰੋ (Kadupul ਦੇ ਅੰਦਰ)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "ਫਾਈਲ ਲੋਕਲ ਤੌਰ 'ਤੇ ਸੰਭਾਲੋ"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "ਉਹ ਟੈਮਪਲੇਟ ਕਿਸਮ ਚੁਣੋ ਜੋ ਤੁਸੀਂ Kadupul ਤੋਂ ਐਕਸਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ।"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "ਕੁਝ ਟੈਮਪਲੇਟ ਸਹੀ ਢੰਗ ਨਾਲ ਕੰਮ ਕਰਨ ਲਈ Kadupul ਦੀਆਂ ਹੋਰ ਆਈਟਮਾਂ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦੇ ਹਨ।  ਇਹ ਬਾਕਸ ਚੁਣਨ ਦੀ ਪੁਰਜ਼ੋਰ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ ਨਹੀਂ ਤਾਂ ਨਤੀਜੇ ਵਜੋਂ ਇੰਪੋਰਟ ਅਸਫ਼ਲ ਹੋ ਸਕਦਾ ਹੈ।"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ਚੇਤਾਵਨੀ: ਐਕਸਪੋਰਟ ਗਲਤੀਆਂ ਆਈਆਂ।  ਵੇਰਵਿਆਂ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਵਿੰਡੋ ਤਾਜ਼ਾ ਕਰੋ!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "ਤੁਸੀਂ ਕੀ ਐਕਸਪੋਰਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "ਨਿਰਭਰਤਾਵਾਂ"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ਗਲਤੀ"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "ਟੈਮਪਲੇਟ ਵਿੱਚ ਗਲਤੀ"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "ਮੌਜੂਦ ਹੈ"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "ਅਸਥਾਈ ਫੋਲਡਰ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਵਿੱਚ ਅਸਫ਼ਲ, ਇੰਪੋਰਟ ਕਾਰਜਸ਼ੀਲਤਾ ਅਸਮਰੱਥ ਹੈ"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "ਫਾਈਲ ਨਾਂ"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "ਫਾਈਲਾਂ ਇੰਪੋਰਟ ਕਰੋ [ ਜੇ ਫਾਈਲਾਂ ਗੁੰਮ ਹਨ, ਤਾਂ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਲੱਭ ਕੇ ਇੰਸਟਾਲ ਕਰੋ ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਕਰੋ"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਕਰੋ [ ਕੋਈ ਨਾ ਚੁਣਨ ਨਾਲ ਸਭ ਇੰਪੋਰਟ ਹੁੰਦੇ ਹਨ, ਚੋਣਵੇਂ ਇੰਪੋਰਟ ਲਈ ਨਿਸ਼ਾਨ ਲਗਾਓ ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "ਪੂਰੀਆਂ: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "ਪੜ੍ਹਨਯੋਗ ਨਹੀਂ"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ cacti.log ਵੇਖੋ, ਅਤੇ ਸਹੀ ਸਿੰਟੈਕਸ ਲਈ XML ਫਾਈਲ ਦੀ ਸਮੀਖਿਆ ਕਰੋ।  ਗਲਤੀ ਦੇ ਵੇਰਵੇ ਹੇਠਾਂ ਦਿਖਾਏ ਗਏ ਹਨ।<br><br><b>ਗਲਤੀਆਂ:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "ਐਕਸਪੋਰਟ ਗਲਤੀ ਕਾਰਨ ਕੁਝ CDEF ਆਈਟਮਾਂ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਣਗੀਆਂ!  ਅੱਪਡੇਟ ਕੀਤੇ ਐਕਸਪੋਰਟ ਲਈ ਟੈਮਪਲੇਟ ਪ੍ਰਦਾਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "ਟੈਮਪਲੇਟ ਇੰਪੋਰਟ ਸਫ਼ਲ ਰਿਹਾ।"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "ਟੈਮਪਲੇਟ XML ਫਾਈਲ \"%s\" ਦੀ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫ਼ਲ ਰਹੀ"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "ਅਪੂਰੀਆਂ: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16596,6 +16147,10 @@ msgstr "ਅਗਲਾ ਸ਼ੁਰੂਆਤ ਸਮਾਂ:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "ਪੋਲ ਕਰਨ ਲਈ ਕੋਈ ਆਈਟਮ ਨਹੀਂ"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ"
 
 #: utilities.php
 msgid "OID:"

@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Romanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Romanian\n"
@@ -129,7 +128,7 @@ msgstr "Asociere cu agregatul"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Anulare"
@@ -137,16 +136,14 @@ msgstr "Anulare"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Golire"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Golire filtre"
 
@@ -202,7 +199,7 @@ msgstr "Creare agregat nou din agregate"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "Disociere de agregat"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Start"
 
@@ -318,9 +315,8 @@ msgstr "Nu a fost găsit niciun grafic"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Niciunul"
 
@@ -380,16 +376,16 @@ msgstr "Revenire"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Căutare"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Setare/reîmprospătare filtre"
 
@@ -1203,7 +1199,7 @@ msgstr "(De la dispozitivul: %s)"
 msgid "1 Minute"
 msgstr "1 minut"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Activ"
 
@@ -1212,8 +1208,8 @@ msgid "Aggregates"
 msgstr "Agregate"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Toate"
 
@@ -1362,8 +1358,8 @@ msgstr[2] "Ștergeți toate <strong>graficele</strong> care fac referire la aces
 msgid "Device"
 msgstr "Dispozitiv"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Dezactivare"
 
@@ -1399,7 +1395,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Editare grafic: „%s”."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Activare"
@@ -1430,7 +1426,7 @@ msgstr[0] "Lăsați <strong>graficul</strong> neatins."
 msgstr[1] "Lăsați toate <strong>graficele</strong> neatinse."
 msgstr[2] "Lăsați toate <strong>graficele</strong> neatinse."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Nou"
 
@@ -1494,9 +1490,8 @@ msgid "Selected Data Template"
 msgstr "Șablon de date selectat"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Stare"
 
@@ -1504,8 +1499,7 @@ msgstr "Stare"
 msgid "Supplemental Data Template Data"
 msgstr "Date suplimentare ale șablonului de date"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Nume șablon"
 
@@ -2451,7 +2445,7 @@ msgstr "În acest moment se pot autentifica doar administratorii Kadupul cu priv
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Este în curs o instalare sau o actualizare."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versiune"
@@ -2692,7 +2686,6 @@ msgid "Access Points, Controllers"
 msgstr "Puncte de acces, controlere"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Acțiuni"
 
@@ -3087,7 +3080,7 @@ msgstr "Interogarea de date nu a fost găsită în timpul exportului.  Rulați s
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Câmpul elementului sursei de date conține o valoare pe care formularul sursei de date ar respinge-o."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Profil de sursă de date"
 
@@ -3258,7 +3251,7 @@ msgstr "La fiecare ciclu de interogare se va efectua o reindexare.  Foarte costi
 msgid "Export Results"
 msgstr "Export rezultate"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Export șabloane"
 
@@ -5125,7 +5118,7 @@ msgstr "Funcție de consolidare"
 msgid "Consolidation Functions"
 msgstr "Funcții de consolidare"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Creare nou din șablon"
 
@@ -5145,7 +5138,7 @@ msgstr "Păstrarea datelor"
 msgid "Data Source Active"
 msgstr "Sursă de date activă"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Suprascrieri surse de date"
 
@@ -5324,19 +5317,19 @@ msgstr "Tip element grafic"
 msgid "Graph Options"
 msgstr "Opțiuni grafic"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Înălțime șablon de grafic"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Format imagine șablon de grafic"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Lățime șablon de grafic"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Suprascrieri șablon de grafic/date"
 
@@ -5397,7 +5390,7 @@ msgstr "Câte cifre ar trebui să presupună RRDtool că au etichetele axei y? P
 msgid "How many generations data is kept in the RRA."
 msgstr "Câte generații de date sunt păstrate în RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Dacă este bifat, Kadupul va șterge orice elemente grafice, atât din șablonul de grafic, cât și din graficele asociate, care nu sunt incluse în șablonul de grafic importat."
 
@@ -5679,7 +5672,7 @@ msgstr "Doar citire"
 msgid "Regular Expression Match"
 msgstr "Potrivire cu expresie regulată"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Eliminare elemente grafice orfane"
 
@@ -5691,7 +5684,7 @@ msgstr "Tip reordonare"
 msgid "Reordering of Graphs."
 msgstr "Reordonarea graficelor."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Înlocuire modele de valori sugerate pentru interogări de date"
 
@@ -5799,7 +5792,7 @@ msgstr "Numele de utilizator SNMP v3 pentru acest dispozitiv."
 msgid "Scaling Options"
 msgstr "Opțiuni de scalare"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Selectați profilul sursei de date.  Profilul sursei de date controlează intervalul de interogare, agregarea datelor și politica de retenție pentru sursele de date rezultate."
 
@@ -5895,11 +5888,11 @@ msgstr "Numele câmpului care va fi folosit pentru acest element de regulă."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Șablonul de grafic pe care se bazează acest șablon agregat."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Înălțimea de folosit la importarea sau actualizarea șabloanelor de grafic."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Formatul de imagine de folosit la importarea sau actualizarea șabloanelor de grafic."
 
@@ -5919,7 +5912,7 @@ msgstr "Modelul de șir de înlocuire de folosit ca antet de arbore.<br>Faceți 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Modelul de șir (expresie regulată) cu care se face potrivirea.<br>Caracterele '/' de încadrare <strong>NU</strong> trebuie furnizate!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Lățimea de folosit la importarea sau actualizarea șabloanelor de grafic."
 
@@ -6952,7 +6945,7 @@ msgstr "Numele distinct al grupului din care utilizatorul trebuie să facă part
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Doriți să eliminați periodic vârfurile din grafice?  Dacă da, selectați mai jos frecvența."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-mail"
 
@@ -9244,7 +9237,7 @@ msgstr "Niciun dispozitiv potrivit"
 msgid "No Tree Creation Criteria"
 msgstr "Niciun criteriu de creare a arborelui"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Negăsit"
 
@@ -9300,8 +9293,7 @@ msgid "Type"
 msgstr "Tip"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Necunoscut"
 
@@ -10222,7 +10214,7 @@ msgid "Method: SMTP"
 msgstr "Metodă: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11609,7 +11601,7 @@ msgstr "Șablon de grafic nou: %s"
 msgid "Package Files"
 msgstr "Fișierele pachetului"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Neschimbat"
 
@@ -11746,7 +11738,7 @@ msgstr "Aici este prezentat un exemplu de setare a permisiunilor folderelor, de�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Orice tabele create de pluginuri pot avea probleme la legarea de tabelele de bază Kadupul dacă colaționarea nu este potrivită.   Asigurați-vă că baza de date este schimbată în 'utf8mb4_unicode_ci' rulând următoarele: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12029,7 +12021,7 @@ msgstr "Obțineți ajutor"
 msgid "Get Started"
 msgstr "Începeți"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Pagină de start"
 
@@ -12071,7 +12063,7 @@ msgstr "În caz de probleme, se recomandă insistent să goliți memoria cache a
 msgid "Input Validation Whitelist Protection"
 msgstr "Protecție prin listă de permisiuni pentru validarea intrărilor"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instalare"
 
@@ -12092,7 +12084,7 @@ msgstr "Opțiuni de instalare:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Instalarea a început la %s și s-a finalizat la %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Instalat"
 
@@ -12225,7 +12217,7 @@ msgstr "Nu s-au găsit grafice bazate pe șablon pentru dispozitivul implicit"
 msgid "No templates were selected for import"
 msgstr "Nu a fost selectat niciun șablon pentru import"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Neinscriptibil"
 
@@ -12718,7 +12710,7 @@ msgstr "Avertisment"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Inscriptibil"
 
@@ -12995,7 +12987,7 @@ msgstr "INFO-ul pluginului trebuie să declare o versiune de compatibilitate val
 msgid "Plugin cannot be installed."
 msgstr "Pluginul nu poate fi instalat."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Pluginuri"
 
@@ -14118,330 +14110,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Trebuie să selectați cel puțin un obiect de notificare."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Acordă automat încredere semnatarului"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Modificări/Diferențe"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Verificați fișierul de repozitoriu al pachetului pentru fișierele care ar trebui să existe și găsiți-l pe cel care lipsește"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Drepturi de autor"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Clasa dispozitivului"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Diferențe"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Eroare în pachet"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Eroare: Cale de fișier nevalidă."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Diferențe de fișiere pentru: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Nume fișier"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Dacă este bifat, Kadupul va acorda automat încredere semnatarului pentru acest pachet și pentru orice pachete viitoare ale acelui autor."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importă numele fișierelor pachetului [ Dacă nu selectați nimic, se importă tot; bifați pentru import selectiv ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importă șabloanele pachetului [ Dacă nu selectați nimic, se importă tot; bifați pentru import selectiv ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Pentru a folosi acest plugin, trebuie mai întâi să rulați scriptul <b><i class=\"deviceUp\">genkey.php</i></b> din directorul pluginului.  După ce aceasta este finalizată, veți avea o cheie publică și una privată folosite pentru semnarea pachetelor."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Generarea cheii este necesară pentru a folosi pluginul"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Fișier local de import al pachetului"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Orfani"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pachet"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Detaliile pachetului"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Import de pachet"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Informațiile despre cheia pachetului nu au fost găsite"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Fișierul XML al pachetului este deteriorat."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Înlocuiți înregistrările cu valori sugerate ale șabloanelor de sursă de date și de grafic.  Graficele și sursele de date vor primi nume noi fie după o reindexare a interogării de date, fie prin procesul forțat de înlocuire a valorilor sugerate."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Consultați cacti.log pentru mai multe informații.  Este posibil să fi apărut o eroare de cheie API, pachetul să fi fost alterat sau locația să nu fie disponibilă"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Consultați cacti.log pentru mai multe informații.  Este posibil să fi apărut o eroare de cheie API, pachetul să fi fost alterat sau locația să nu fie disponibilă."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Tip de șablon"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Fișierul *.xml.gz aflat pe mașina dvs. locală, de încărcat și importat."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Importul pachetului %s a eșuat"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Pachetul %s a fost importat cu succes"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Fișierul XML pare nevalid.  Vă rugăm să contactați autorul pachetului"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Fișierele XML ale pachetului nu există"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Descărcarea sau validarea pachetului \"%s\" a eșuat"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Descărcarea sau validarea pachetului a eșuat"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Nu s-a putut crea fișierul temporar al pachetului."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Nu ați acordat încredere autorului acestui pachet.  Dacă doriți să importați, bifați caseta Acordă automat încredere autorului"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "O descriere pe care autorul pluginului a dat-o acestuia."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Acțiunile disponibile includ 'Instalare', 'Activare', 'Dezactivare', 'Activare', 'Dezinstalare'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Activ/Instalat"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Sigur doriți să dezinstalați?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Se așteaptă configurarea"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Se așteaptă actualizarea"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Probleme de configurare"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Dezactivare plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Activare plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Activare plugin local"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Instalare plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Ordinea de încărcare"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stare principal / la distanță"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nu s-a găsit niciun plugin"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Incompatibil"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Incompatibil, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Neinstalat"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Ordonare după pluginul următor"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Ordonare înaintea pluginului anterior"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Descrierea pluginului"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Eroare plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Gestionarea pluginurilor"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Nume plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Directoarele pluginurilor nu pot include spații"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Directorului pluginului '%s' îi lipsește setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Directorul pluginului lipsește!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Directorul pluginului nu este corect.  Ar trebui să fie '%s', dar este '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Pluginul este integrat în nucleul Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Pluginului îi lipsește un fișier INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Pluginul nu este compatibil"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Pluginul nu este compatibil (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Necesită"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Autorul acestui plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ordinea de încărcare a pluginului.  Puteți schimba ordinea de încărcare sortând mai întâi după ea, apoi mutând un plugin în sus sau în jos."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Numele acestui plugin.  Numele este controlat de directorul în care se află."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Starea acestui plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versiunea acestui plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Acest plugin necesită ca următoarele pluginuri să fie instalate mai întâi."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nu s-a putut instala pluginul.  Următoarele pluginuri trebuie instalate mai întâi: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nu s-a putut instala pluginul: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Nu se poate dezinstala.  Acest plugin este necesar pentru: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Dezinstalare"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Dezinstalare plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Dezinstalarea acestui plugin va elimina toate datele și setările pluginului.  Dacă doriți cu adevărat să dezinstalați pluginul, faceți clic pe 'Dezinstalare' mai jos.  Altfel, faceți clic pe 'Anulare'"
 
 #: poller.php
 #, php-format
@@ -15228,127 +14900,6 @@ msgstr "Starea colectorului de date la distanță:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Acum sunteți autentificat în <a href=\"%s\"><b>Kadupul</b></a>. Puteți urma acești pași de bază pentru a începe."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Șabloane disponibile [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Alegeți șablonul de exportat în XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Alegeți formatul în care să fie generat fișierul XML rezultat."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Șablon de dispozitiv de exportat"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Include dependențe"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Format de ieșire"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Ieșire în browser (XML brut)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Ieșire în browser (în Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Salvare locală a fișierului"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Selectați tipul de șablon pe care doriți să îl exportați din Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Unele șabloane depind de alte elemente din Kadupul pentru a funcționa corect.  Se recomandă insistent să bifați această casetă, altfel importul rezultat poate eșua."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "AVERTISMENT: Au apărut erori la export. Reîmprospătați fereastra browserului pentru detalii!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ce doriți să exportați?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Dependențe"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "EROARE"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Eroare în șablon"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Există"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Nu s-a putut accesa folderul temporar, funcția de import este dezactivată"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Nume fișier"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Import fișiere [ Dacă lipsesc fișiere, găsiți-le și instalați-le înainte de utilizare ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Import șablon"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Import șabloane [ Dacă nu selectați nimic, se importă tot; bifați pentru import selectiv ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Îndeplinite: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Nu poate fi citit"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Consultați cacti.log pentru mai multe informații și verificați sintaxa fișierului XML.  Detaliile erorii sunt afișate mai jos.<br><br><b>Erori:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Unele elemente CDEF nu vor fi importate din cauza unei erori de export! Contactați furnizorul șablonului pentru un export actualizat."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Importul șablonului a reușit."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Validarea fișierului XML al șablonului \"%s\" a eșuat"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Neîndeplinite: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16642,6 +16193,10 @@ msgstr "Ora următoarei porniri:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Niciun element de interogat"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Neinstalat"
 
 #: utilities.php
 msgid "OID:"

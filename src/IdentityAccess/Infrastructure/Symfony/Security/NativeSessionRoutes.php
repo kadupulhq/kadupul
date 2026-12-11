@@ -22,9 +22,16 @@ final class NativeSessionRoutes implements RequestMatcherInterface
 {
     public const string CONSOLE = 'console';
     /** Routes whose controllers authorize through voters and need console admission (realm 8). */
-    private const array CONSOLE_ROUTES = ['session', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy'];
+    private const array CONSOLE_ROUTES = [
+        'session', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy',
+        // Plugin Management uses this firewall's token to check realms 8 and 101.
+        'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
+    ];
     /** Routes for any signed-in account; like include/auth.php they may restore a Basic or remembered login. */
     private const array ACCOUNT_ROUTES = ['platform_about', 'platform_about_legacy', 'graphing_spike_removal', 'graphing_spike_removal_legacy'];
+
+    /** Template package workflows require an existing console session and their feature voter. */
+    private const array TEMPLATE_ROUTES = ['platform_template_export', 'platform_template_export_legacy', 'platform_template_import', 'platform_template_import_confirm', 'platform_template_import_legacy', 'platform_package_import', 'platform_package_import_confirm', 'platform_package_import_legacy', 'platform_package_diff'];
 
     public function matches(Request $request): bool
     {
@@ -35,7 +42,7 @@ final class NativeSessionRoutes implements RequestMatcherInterface
     /** Whether the request is authenticated as the console actor rather than any signed-in account. */
     public function console(Request $request): bool
     {
-        return in_array($request->attributes->get('_route'), self::CONSOLE_ROUTES, true)
+        return in_array($request->attributes->get('_route'), [...self::CONSOLE_ROUTES, ...self::TEMPLATE_ROUTES], true)
             || $request->attributes->get('_native_session') === self::CONSOLE;
     }
 }

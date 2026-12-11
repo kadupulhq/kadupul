@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2024-04-20 19:11-0400\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -130,7 +129,7 @@ msgstr "Associeer met aggregaat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Annuleer"
@@ -138,16 +137,14 @@ msgstr "Annuleer"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Wissen"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Stel filters opnieuw in"
 
@@ -203,7 +200,7 @@ msgstr "Maak een nieuwe aggregaat van aggregaten"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -239,7 +236,7 @@ msgstr "Dissocieer van geaggregeerde"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Ga"
 
@@ -319,9 +316,8 @@ msgstr "Geen grafieken gevonden"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Geen"
 
@@ -381,16 +377,16 @@ msgstr "Terug"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Zoeken"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Stel in/vernieuw filters"
 
@@ -1200,7 +1196,7 @@ msgstr "(Van apparaat: %s)"
 msgid "1 Minute"
 msgstr "1 Minuut"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Actief"
 
@@ -1209,8 +1205,8 @@ msgid "Aggregates"
 msgstr "Geaggregeerde"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Alle"
 
@@ -1351,8 +1347,8 @@ msgstr[1] "Verwijder alle <strong>grafieken</strong> die gekoppeld zijn aan deze
 msgid "Device"
 msgstr "Apparaat"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Uitschakelen"
 
@@ -1387,7 +1383,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Grafiek bewerken: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Inschakelen"
@@ -1416,7 +1412,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Laat de <strong>grafiek</strong> ongewijzigd."
 msgstr[1] "Laat de <strong>grafieken</strong> ongewijzigd."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Nieuw"
 
@@ -1479,9 +1475,8 @@ msgid "Selected Data Template"
 msgstr "Geselecteerde data template"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Status"
 
@@ -1489,8 +1484,7 @@ msgstr "Status"
 msgid "Supplemental Data Template Data"
 msgstr "Aanvullende data template data"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Templatenaam"
 
@@ -2435,7 +2429,7 @@ msgstr "Alleen Kadupul Beheerders met het recht om te installeren/upgrade te upg
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Er is een installatie of upgrade in uitvoering."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versie"
@@ -2676,7 +2670,6 @@ msgid "Access Points, Controllers"
 msgstr "Toegangspunten, controllers"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Acties"
 
@@ -3071,7 +3064,7 @@ msgstr "Data query niet gevonden tijdens het exporteren. Draai het database repa
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Het gegevensbronitemveld bevat een waarde die het gegevensbronformulier zou weigeren."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Data bron profiel"
 
@@ -3242,7 +3235,7 @@ msgstr "Tijdens iedere polling cyclus zal een herindexering worden uitgevoerd. D
 msgid "Export Results"
 msgstr "Exporteer resultaten"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Exporteer templates"
 
@@ -5109,7 +5102,7 @@ msgstr "Kies een of meerdere consolidatie functie(s)"
 msgid "Consolidation Functions"
 msgstr "Consolidatiefuncties"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Maak nieuw van sjabloon"
 
@@ -5129,7 +5122,7 @@ msgstr "Data retentie"
 msgid "Data Source Active"
 msgstr "Data bron actief"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Data bron profielen"
 
@@ -5308,19 +5301,19 @@ msgstr "Grafiek item type"
 msgid "Graph Options"
 msgstr "Grafiek opties"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Grafiek template hoogte"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafieksjabloon Beeldformaat"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafiek template breedte"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Grafiek template opties"
 
@@ -5381,7 +5374,7 @@ msgstr "Hoeveel cijfers moet RRDtool uitgaan van de y-aslabels? Het kan zijn dat
 msgid "How many generations data is kept in the RRA."
 msgstr "Hoeveel generaties gegevens worden in de RRA bewaard."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Als deze optie is aangevinkt, zal Kadupul alle Grafiek-items verwijderen uit zowel de Grafieksjabloon als de bijbehorende grafieken die niet zijn opgenomen in de geïmporteerde Grafieksjabloon."
 
@@ -5663,7 +5656,7 @@ msgstr "Alleen lezen"
 msgid "Regular Expression Match"
 msgstr "Reguliere expressie overeenkomst"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Verweesde Grafiek-items verwijderen"
 
@@ -5675,7 +5668,7 @@ msgstr "Type nabestelling"
 msgid "Reordering of Graphs."
 msgstr "Herordening van grafieken."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Voorgestelde waardepatronen voor gegevensquery vervangen"
 
@@ -5783,7 +5776,7 @@ msgstr "SNMP v3 gebruikersnaam voor dit apparaat."
 msgid "Scaling Options"
 msgstr "Schaalopties"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Selecteer het gegevensbronprofiel.  Het Data Source Profile regelt het pollinginterval, de data-aggregatie en het bewaarbeleid voor de resulterende Data Sources."
 
@@ -5879,11 +5872,11 @@ msgstr "De veldnaam die voor dit regelitem zal worden gebruikt."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Het Grafieksjabloon waarop dit geaggregeerde sjabloon is gebaseerd."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "De hoogte die moet worden gebruikt bij het importeren of bijwerken van grafieksjablonen."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Het standaard beeldformaat dat voor alle nieuwe grafieksjablonen moet worden gebruikt."
 
@@ -5903,7 +5896,7 @@ msgstr "Het vervangende tekenreekspatroon voor gebruik als boomstructuurkop.<br>
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Het String Pattern (Regular Expression) om te matchen tegen.<br>Het sluiten van '/' moet <strong>Niet</strong> worden voorzien!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "De breedte die moet worden gebruikt bij het importeren of bijwerken van grafieksjablonen."
 
@@ -6936,7 +6929,7 @@ msgstr "Onderscheiden Naam van de groep die de gebruiker moet hebben."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Wilt u periodiek pieken uit uw grafieken verwijderen?  Zo ja, kies dan de onderstaande frequentie."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-mail"
 
@@ -9228,7 +9221,7 @@ msgstr "Geen overeenkomende apparaten"
 msgid "No Tree Creation Criteria"
 msgstr "Geen criteria voor het maken van boomstructuren"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Niet gevonden"
 
@@ -9284,8 +9277,7 @@ msgid "Type"
 msgstr "Type"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Onbekend"
 
@@ -10206,7 +10198,7 @@ msgid "Method: SMTP"
 msgstr "Methode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/B"
 
@@ -11593,7 +11585,7 @@ msgstr "Grafiek [Template: %s]"
 msgid "Package Files"
 msgstr "Pakketbestanden"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "[ongewijzigd]"
 
@@ -11730,7 +11722,7 @@ msgstr "Een voorbeeld van hoe u mapmachtigingen kunt instellen wordt hier getoon
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Alle tabellen die door plugins zijn gemaakt, kunnen problemen hebben met Kadupul Core tabellen als de vergelijking niet wordt geëvenaard.   Zorg ervoor dat uw database wordt gewijzigd in 'utf8mb4_unicode_ci' door het volgende uit te voeren: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Auteur"
 
@@ -12013,7 +12005,7 @@ msgstr "Hulp vragen"
 msgid "Get Started"
 msgstr "Begin"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Homepage"
 
@@ -12055,7 +12047,7 @@ msgstr "In het geval van problemen is het ten zeerste aan te raden om de cache v
 msgid "Input Validation Whitelist Protection"
 msgstr "Beveiliging met witte lijst voor invoervalidatie"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Installeer"
 
@@ -12076,7 +12068,7 @@ msgstr "Installatie opties:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "De installatie werd gestart in %s, voltooid in %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
@@ -12209,7 +12201,7 @@ msgstr "Er zijn geen sjabloongrafieken voor het standaardapparaat gevonden"
 msgid "No templates were selected for import"
 msgstr "Er zijn geen sjablonen geselecteerd om te importeren"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Niet schrijfbaar"
 
@@ -12702,7 +12694,7 @@ msgstr "Waarschuwing"
 msgid "Web"
 msgstr "Website"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Schrijfbaar"
 
@@ -12979,7 +12971,7 @@ msgstr "Plug-in INFO moet een geldige compat-versie declareren"
 msgid "Plugin cannot be installed."
 msgstr "Plugin kan niet worden geïnstalleerd."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14099,330 +14091,10 @@ msgstr "Varbindingen"
 msgid "You must select at least one notification object."
 msgstr "U moet op zijn minst een melding object selecteren."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Ondertekenaar automatisch vertrouwen"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Wijzigingen/Verschillen"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Controleer het pakketrepositorybestand op bestanden die zouden moeten bestaan en zoek degene die ontbreekt"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Auteursrecht"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Apparaatregels"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Verschillen"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Fout in pakket"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Fout: Ongeldig bestandspad."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Bestandsverschillen voor: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Bestandsnaam"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Indien aangevinkt, zal Kadupul automatisch de Ondertekenaar vertrouwen voor deze en eventuele toekomstige Pakketten van die auteur."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importeer Pakket Bestandsnamen [ Geen geselecteerd importeert alles, Aanvinken om selectief te importeren]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Pakketsjablonen importeren [ Geen geselecteerd importeert alles, aanvinken om selectief te importeren]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Om deze plug-in te gebruiken, moet u eerst het <b><i class=\"deviceUp\">genkey.php-script</i></b> uitvoeren in de plugin-directory.  Zodra dat is voltooid, hebt u een openbare en privésleutel die wordt gebruikt om uw pakketten te ondertekenen."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Sleutelgeneratie vereist om plug-in te gebruiken"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Pakketbestanden"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Wezen"
-
-#: package_import.php
-msgid "Package"
-msgstr "Pakketbestanden"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Pakketbestanden"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Importeren"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Informatie over pakketsleutel niet gevonden"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Pakket-XML-bestand is beschadigd."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Gegevensbron en grafieksjabloon vervangen Voorgestelde waardenrecords.  Grafieken en gegevensbronnen krijgen nieuwe namen na een herindexering van de gegevensquery of door het geforceerde proces Voorgestelde waarden vervangen te gebruiken."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Zie het cacti.log voor meer informatie.  Het kan zijn dat er een API-sleutelfout is opgetreden of dat het pakket is getemd, of dat de locatie niet beschikbaar is"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Zie het cacti.log voor meer informatie.  Het kan zijn dat er een API-sleutelfout is opgetreden, dat het pakket is getemd of dat de locatie niet beschikbaar is."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Templatetitel"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Het bestand * .xml.gz op uw lokale computer om te uploaden en importeren."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Het importeren van pakket %s is mislukt"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Het pakket %s succesvol geïmporteerd"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "De XML-bestanden lijken ongeldig te zijn.  Neem contact op met de auteur van het pakket"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "De XML-bestanden voor het pakket bestaan niet"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Het downloaden of valideren van pakket \"%s\" is mislukt"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Het downloaden of valideren van het pakket is mislukt"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Kan tijdelijk pakketbestand niet aanmaken."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "U hebt deze pakketauteur niet vertrouwd.  Als u wilt importeren, vinkt u het selectievakje Auteur automatisch vertrouwen aan"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Een beschrijving dat de auteur van de plugin heeft gegeven aan de plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Beschikbare acties zijn: 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Actief/geinstalleerd"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Weet u zeker dat u de installatie ongedaan wilt maken?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "In afwachting van configuratie"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "In afwachting van upgrade"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Configuratieproblemen"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Deactiveer plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Activeer plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Activeer plugin"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Installeer plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Volgorde van inladen"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Hoofd- / Externe status"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Geen plugins gevonden"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Niet compatible"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Niet compatible, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Niet geïnstalleerd"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Bestellen na volgende plugin"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Bestellen voor vorige plug-in"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Plugin beschrijving"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Plugin fout"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Plugin beheer"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Plugin naam"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Plugin directorie kan geen spaties bevatten"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Plugin directorie '%s' heeft geen setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Plugin directory ontbreekt!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Plugin directorie is niet correct. Zou '%s' moeten zijn, maar is '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Deze plugin is tegenwoordig geïntegreerd in Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin bevat geen INFO bestand"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin is niet compatible"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin is niet compatibel (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Vereist"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "De auteur van deze Plugin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "De volgorde van belasting van de plugin.  U kunt de volgorde van de lading wijzigen door er eerst op te sorteren en vervolgens een plugin naar boven of beneden te verplaatsen."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "De naam voor deze plugin.  De naam wordt gecontroleerd door de directory waarin hij zich bevindt."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "De status van deze plugin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "De versie van deze plugin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Voor deze plugin moeten eerst de volgende plugins worden geïnstalleerd."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Installeer de plug-in niet.  De volgende plug-ins moeten eerst worden geïnstalleerd: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Kan plug-in niet installeren: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Uninstalleren is niet mogelijk.  Deze plugin is vereist door: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "De-installeer"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "De-installeer plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Als u deze plugin verwijdert, worden alle plugingegevens en instellingen verwijderd.  Als u de plugin echt wilt verwijderen, klik dan op 'Uninstall' hieronder.  Anders klikt u op 'Annuleren'"
 
 #: poller.php
 #, php-format
@@ -15196,127 +14868,6 @@ msgstr "Status externe gegevensverzamelaar:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "U bent nu ingelogd in <a href=\"%s\"><b>Kadupul</b></a>. Volgt u de volgende basis stappen om van start te gaan."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Beschikbare templates [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Kies de sjabloon om te exporteren naar XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Kies het formaat waarin het resulterende XML-bestand wordt uitgevoerd."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Te exporteren apparaat template"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Inclusief afhankelijkheden"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Bestandsformaat Uitvoer"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Uitvoer naar de browser (ruwe XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Uitvoer naar de browser (binnen Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Bestand lokaal opslaan"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Selecteer het type sjabloon dat u wilt exporteren vanuit Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Sommige sjablonen vertrouwen op andere items in Kadupul om goed te functioneren. Het is ten zeerste aan te raden dit vakje aan te vinken, anders kan de resulterende import mislukken."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "WAARSCHUWING: Er zijn export fouten opgetreden. Vernieuw het browserscherm voor details!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Wat wilt u exporteren?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Inclusief afhankelijkheden"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "FOUT"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Fout in sjabloon"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Bestaan"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Geen toegang tot de tijdelijke map, importfunctionaliteit is uitgeschakeld"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Bestandsnaam"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Bestanden importeren [ Als er bestanden ontbreken, zoek en installeer ze dan voordat u ze gebruikt ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Importeer template"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Sjablonen importeren [ Geen geselecteerd importeert alles, aanvinken om selectief te importeren]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Voldaan: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Niet leesbaar"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Zie de cacti.log voor meer informatie en bekijk het XML-bestand voor de juiste syntaxis.  De foutdetails worden hieronder weergegeven.<br><br><b>Fouten:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Sommige CDEF-items worden niet geïmporteerd vanwege een exportfout! Neem contact op met de sjabloonprovider voor een bijgewerkte export."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "De sjabloonimport is geslaagd."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "De validatie van het XML-sjabloonbestand \"%s\" is mislukt"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Onvervulde: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16597,6 +16148,10 @@ msgstr "Volgende start tijd:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Geen items om te pollen"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Niet geïnstalleerd"
 
 #: utilities.php
 msgid "OID:"

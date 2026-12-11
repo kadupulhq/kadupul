@@ -3979,6 +3979,20 @@ Differences from legacy:
   an old settings form posted again answers 409 with
   `Cache-Control: private, no-store` without saving.
 
+### Plugin Management
+
+Plugin Management (`plugins.php`) is a set of Symfony routes and Twig templates
+under `/plugins`; `plugins.php` forwards there. The list and every action
+require console access (realm 8) and realm 101 through `RealmVoter` before
+the request is read. Actions are POST
+forms with a CSRF token. They run in `bin/legacy-plugin-action.php`, which calls
+the same `lib/plugins.php` functions as the old page, so plugin hooks keep their
+names, arguments and order. Plugins still run in the same PHP process and are
+not isolated. The list runs in `bin/legacy-plugin-list.php`, which keeps the
+stored `sess_plugins_*` filters and the old-record cleanup. Routes, outcomes,
+differences, verification and rollback are in the
+[migration record](migrations/plugin-management.md).
+
 ### Data query actions and associations
 
 The rest of `data_queries.php` uses Symfony routes, Forms and Twig under
@@ -4140,3 +4154,26 @@ The [permission filter row-context slice](migrations/permission-filter-row-conte
 passes the existing bootstrap catalog through retained legacy edit pages and
 filters. It removes the shared renderer's row-choice global without replacing
 the catalog, its input limit or tab-hook customization.
+
+### Template export, template import and package import
+
+The [template exchange slice](migrations/template-exchange.md) turns
+`templates_export.php`, `templates_import.php` and `package_import.php` into
+forwarding shims. The pages are Twig forms behind the native session firewall;
+`RealmVoter` decides realm 16 or 17 before any read. Export and import are
+POSTs with CSRF. An import is staged per account, previewed and then confirmed.
+A package's signature is checked against the built-in keys before it is staged
+or parsed. The legacy worker `bin/legacy-template-exchange.php` rechecks the
+account and runs the existing `lib/import.php` and `lib/export.php` code. LTS is
+unchanged.
+
+## CSP report endpoint
+
+`csp_report.php` forwards to the anonymous `app.php/csp-report` route. The
+route keeps the legacy replies (405 for any method but POST, 400 with a
+plain-text reason, 204 for an accepted report), the 16 KB body limit and the
+30 logged reports per client address and minute, now counted by a Symfony
+rate limiter under `var/`. It reads no session, setting or database row. See
+[the graph viewing batch record](migrations/graph-viewing-batch.md) for the
+behaviour table, the measured kernel cost and why the graph pages of the same
+batch wait for the Symfony guest authenticator.

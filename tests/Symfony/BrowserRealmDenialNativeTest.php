@@ -15,7 +15,7 @@ use Symfony\Component\Process\Process;
 
 final class BrowserRealmDenialNativeTest extends TestCase
 {
-    private const array WORKERS = ['legacy-console-handoff.php'];
+    private const array WORKERS = ['legacy-console-handoff.php', 'worker-io.php'];
     private ?\PDO $database = null;
     private string $schema = '';
     private string $directory = '';
@@ -174,7 +174,9 @@ final class BrowserRealmDenialNativeTest extends TestCase
     #[DataProvider('backends')]
     public function testChangedRealmsAreReadAnewBeforeTheWorkerAuthorizes(bool $databaseSessions): void
     {
-        $environment = $this->environment($databaseSessions, realm: 15);
+        // Pin the legacy refusal envelope asserted below. The opt-in typed
+        // denial is exercised separately in testActualNativeAdmissionDenialBindingAndPluginExits.
+        $environment = $this->environment($databaseSessions, optIn: false, realm: 15);
         $packet = $this->packet($environment, $databaseSessions);
         // reset_perms advances as PermissionMutation and InstallationRealmGrantManager advance it.
         $epoch = 'UPDATE user_auth SET reset_perms = (reset_perms % 4294967295) + 1 WHERE id = 42';

@@ -39,13 +39,15 @@ class RouteSamples(unittest.TestCase):
                       'app.php/utilities/rrd-check/purge', 'app.php/management/graphs', 'app.php/management/graph-template-items/{id}', 'app.php/utilities/system', 'app.php/utilities/system/poller-cache',
                       'app.php/graphing/data-source-profiles/{id}/rras/{rraId}/edit',
                       'data_source_profiles.php', 'data_input.php', 'links.php', 'host_templates.php', 'rrdcheck.php',
+                      'templates_export.php', 'templates_import.php', 'package_import.php', 'app.php/templates/export',
+                      'app.php/templates/import/confirm', 'app.php/templates/packages', 'app.php/templates/packages/diff',
                       'rrdcleaner.php', 'spikekill.php', 'app.php/utilities/rrd-cleaner', 'app.php/utilities/rrd-cleaner/actions/{operation}',
                       'app.php/utilities/rrd-cleaner/rescan', 'app.php/utilities/rrd-cleaner/legacy', 'app.php/graphing/spike-removal', 'app.php/graphing/spike-removal/legacy'):
             with self.subTest(entry=entry):
                 self.assertTrue(has_feature_realm(entry))
         for entry in ('app.php/about', 'about.php', 'app.php/configuration-other', 'app.php/usage-other', 'app.php/report-plugin-other', 'app.php/operations-other', 'app.php/references-other', 'app.php/graph-presentation-other', 'app.php/queue-inspection-other', 'app.php/collection-references-other', 'app.php/function-references-other', 'app.php/template-dependencies-other', 'app.php/graphing/colors-other',
                       'app.php/inventory/devices/{id}', 'app.php/links-extra',
-                      'app.php/utilities/rrd-checker', 'app.php/utilities/rrd-cleaners', 'app.php/graphing/spike-removals', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
+                      'app.php/utilities/rrd-checker', 'app.php/templates/exports', 'app.php/templates/packages-other', 'app.php/utilities/rrd-cleaners', 'app.php/graphing/spike-removals', 'app.php/management-extra', 'app.php/utilities/system-extra', 'app.php/automation/templates-other',
                       'automation_snmp_items.php', 'app.php/automation/snmp-options-other', 'app.php/graphing/data-source-profiles-other', 'app.php/administration/users-other'):
             with self.subTest(entry=entry):
                 self.assertFalse(has_feature_realm(entry))

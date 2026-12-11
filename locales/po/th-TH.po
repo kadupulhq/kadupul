@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Thai Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Thai\n"
@@ -129,7 +128,7 @@ msgstr "เชื่อมโยงกับ Aggregate"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -137,16 +136,14 @@ msgstr "ยกเลิก"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "ล้าง"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "ล้างตัวกรอง"
 
@@ -202,7 +199,7 @@ msgstr "สร้าง Aggregate ใหม่จาก Aggregates"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "ยกเลิกการเชื่อมโยงกับ Aggregat
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "ไป"
 
@@ -318,9 +315,8 @@ msgstr "ไม่พบกราฟ"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "ไม่มี"
 
@@ -380,16 +376,16 @@ msgstr "ย้อนกลับ"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "ค้นหา"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "ตั้งค่า/รีเฟรชตัวกรอง"
 
@@ -1195,7 +1191,7 @@ msgstr "(จากอุปกรณ์: %s)"
 msgid "1 Minute"
 msgstr "1 นาที"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "ใช้งานอยู่"
 
@@ -1204,8 +1200,8 @@ msgid "Aggregates"
 msgstr "กราฟรวม"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "ทั้งหมด"
 
@@ -1338,8 +1334,8 @@ msgstr[0] "ลบ <strong>Graphs</strong> ทั้งหมดที่อ้�
 msgid "Device"
 msgstr "อุปกรณ์"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "ปิดใช้งาน"
 
@@ -1373,7 +1369,7 @@ msgid "Edit Graph: '%s'."
 msgstr "แก้ไขกราฟ: '%s'"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "เปิดใช้งาน"
@@ -1400,7 +1396,7 @@ msgid "Leave the <strong>Graph</strong> untouched."
 msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "ปล่อย <strong>Graph</strong> ทั้งหมดไว้ตามเดิม"
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "ใหม่"
 
@@ -1462,9 +1458,8 @@ msgid "Selected Data Template"
 msgstr "เทมเพลตข้อมูลที่เลือก"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "สถานะ"
 
@@ -1472,8 +1467,7 @@ msgstr "สถานะ"
 msgid "Supplemental Data Template Data"
 msgstr "ข้อมูลเทมเพลตข้อมูลเพิ่มเติม"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "ชื่อเทมเพลต"
 
@@ -2417,7 +2411,7 @@ msgstr "เฉพาะผู้ดูแลระบบ Kadupul ที่มี
 msgid "There is an Installation or Upgrade in progress."
 msgstr "กำลังอยู่ระหว่างการติดตั้งหรืออัปเกรด"
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "เวอร์ชัน"
@@ -2658,7 +2652,6 @@ msgid "Access Points, Controllers"
 msgstr "Access Points, ตัวควบคุม"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "การดำเนินการ"
 
@@ -3053,7 +3046,7 @@ msgstr "ไม่พบ Data Query ระหว่างการส่งออ
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "ฟิลด์รายการ Data Source มีค่าที่ฟอร์ม Data Source จะปฏิเสธ"
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "โปรไฟล์แหล่งข้อมูล"
 
@@ -3224,7 +3217,7 @@ msgstr "จะทำการ Re-Index ในทุกรอบการโพ�
 msgid "Export Results"
 msgstr "ส่งออกผลลัพธ์"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "ส่งออกเทมเพลต"
 
@@ -5091,7 +5084,7 @@ msgstr "Consolidation Function"
 msgid "Consolidation Functions"
 msgstr "ฟังก์ชันการรวมข้อมูล"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "สร้างใหม่จากเทมเพลต"
 
@@ -5111,7 +5104,7 @@ msgstr "การเก็บรักษาข้อมูล"
 msgid "Data Source Active"
 msgstr "Data Source ทำงานอยู่"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "การเขียนทับค่า Data Source"
 
@@ -5290,19 +5283,19 @@ msgstr "ประเภทรายการกราฟ"
 msgid "Graph Options"
 msgstr "ตัวเลือกกราฟ"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "ความสูง Graph Template"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "รูปแบบรูปภาพ Graph Template"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "ความกว้าง Graph Template"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "การเขียนทับเทมเพลตกราฟ/ข้อมูล"
 
@@ -5363,7 +5356,7 @@ msgstr "RRDtool ควรสมมติว่าป้ายกำกับแ�
 msgid "How many generations data is kept in the RRA."
 msgstr "จำนวนรุ่นของข้อมูลที่เก็บไว้ใน RRA"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "หากเลือก Kadupul จะลบ Graph Items ใดๆ จากทั้ง Graph Template และกราฟที่เชื่อมโยงซึ่งไม่ได้รวมอยู่ใน Graph Template ที่นำเข้า"
 
@@ -5645,7 +5638,7 @@ msgstr "อ่านอย่างเดียว"
 msgid "Regular Expression Match"
 msgstr "การจับคู่นิพจน์ปรกติ (Regular Expression)"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "ลบรายการกราฟที่ถูกทิ้งร้าง"
 
@@ -5657,7 +5650,7 @@ msgstr "ประเภทการจัดเรียงลำดับให
 msgid "Reordering of Graphs."
 msgstr "การจัดเรียงลำดับกราฟใหม่"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "แทนที่รูปแบบค่าที่แนะนำของ Data Query"
 
@@ -5765,7 +5758,7 @@ msgstr "ชื่อผู้ใช้ SNMP v3 สำหรับอุปกร
 msgid "Scaling Options"
 msgstr "ตัวเลือกการปรับสเกล"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "เลือกโปรไฟล์แหล่งข้อมูล โปรไฟล์แหล่งข้อมูลจะควบคุมช่วงเวลาการโพลล์ การรวมข้อมูล และนโยบายการเก็บรักษาสำหรับแหล่งข้อมูลผลลัพธ์"
 
@@ -5861,11 +5854,11 @@ msgstr "ชื่อฟิลด์ที่จะใช้สำหรับร
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "เทมเพลตกราฟที่เทมเพลตกราฟรวมนี้อ้างอิงถึง"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "ความสูงที่จะใช้เมื่อนำเข้าหรืออัปเดตเทมเพลตกราฟ"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "รูปแบบรูปภาพที่จะใช้เมื่อนำเข้าหรืออัปเดตเทมเพลตกราฟ"
 
@@ -5885,7 +5878,7 @@ msgstr "รูปแบบสตริงแทนที่สำหรับใ
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "รูปแบบสตริง (นิพจน์ปรกติ) ที่จะใช้จับคู่<br>ต้อง<strong>ไม่</strong>ใส่เครื่องหมาย '/' ปิดหัวท้าย!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "ความกว้างที่จะใช้เมื่อนำเข้าหรืออัปเดตเทมเพลตกราฟ"
 
@@ -6918,7 +6911,7 @@ msgstr "Distinguished Name ของกลุ่มที่ผู้ใช้�
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "คุณต้องการลบจุดพีค (spikes) ออกจากกราฟของคุณเป็นระยะหรือไม่? หากต้องการ ให้เลือกความถี่ด้านล่าง"
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "อีเมล"
 
@@ -9210,7 +9203,7 @@ msgstr "ไม่มีอุปกรณ์ที่ตรงกัน"
 msgid "No Tree Creation Criteria"
 msgstr "ไม่มีเกณฑ์การสร้าง Tree"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "ไม่พบ"
 
@@ -9266,8 +9259,7 @@ msgid "Type"
 msgstr "ประเภท"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
@@ -10188,7 +10180,7 @@ msgid "Method: SMTP"
 msgstr "วิธีการ: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "ไม่มีข้อมูล (N/A)"
 
@@ -11575,7 +11567,7 @@ msgstr "Graph Template ใหม่: %s"
 msgid "Package Files"
 msgstr "ไฟล์แพ็กเกจ"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "ไม่เปลี่ยนแปลง"
 
@@ -11712,7 +11704,7 @@ msgstr "ตัวอย่างวิธีการตั้งค่าสิ
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "ตารางใดๆ ที่สร้างโดยปลั๊กอินอาจมีปัญหาเมื่อเชื่อมโยงกับตารางหลักของ Kadupul หาก collation ไม่ตรงกัน โปรดตรวจสอบให้แน่ใจว่าฐานข้อมูลของคุณถูกเปลี่ยนเป็น 'utf8mb4_unicode_ci' โดยรันคำสั่งต่อไปนี้: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "ผู้เขียน"
 
@@ -11995,7 +11987,7 @@ msgstr "ขอความช่วยเหลือ"
 msgid "Get Started"
 msgstr "เริ่มต้นใช้งาน"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "หน้าแรก"
 
@@ -12037,7 +12029,7 @@ msgstr "ในกรณีที่เกิดปัญหา ขอแนะ�
 msgid "Input Validation Whitelist Protection"
 msgstr "การป้องกันด้วยการตรวจสอบรายการอนุญาตอินพุต (Input Validation Whitelist)"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ติดตั้ง"
 
@@ -12058,7 +12050,7 @@ msgstr "ตัวเลือกการติดตั้ง:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "การติดตั้งเริ่มเมื่อ %s เสร็จสิ้นเมื่อ %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
@@ -12191,7 +12183,7 @@ msgstr "ไม่พบกราฟจากเทมเพลตสำหรั
 msgid "No templates were selected for import"
 msgstr "ไม่ได้เลือกเทมเพลตสำหรับการนำเข้า"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "ไม่สามารถเขียนได้"
 
@@ -12684,7 +12676,7 @@ msgstr "คำเตือน"
 msgid "Web"
 msgstr "เว็บ"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "เขียนได้"
 
@@ -12961,7 +12953,7 @@ msgstr "ไฟล์ INFO ของปลั๊กอินต้องประ
 msgid "Plugin cannot be installed."
 msgstr "ไม่สามารถติดตั้งปลั๊กอินได้"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "ปลั๊กอิน"
 
@@ -14078,330 +14070,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "คุณต้องเลือกออบเจ็กต์การแจ้งเตือนอย่างน้อยหนึ่งรายการ"
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "เชื่อถือผู้ลงนามโดยอัตโนมัติ"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "การเปลี่ยนแปลง/ความแตกต่าง"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "ตรวจสอบไฟล์คลังแพ็กเกจสำหรับไฟล์ที่ควรมีอยู่และค้นหาไฟล์ที่ขาดหายไป"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "ลิขสิทธิ์"
-
-#: package_import.php
-msgid "Device class"
-msgstr "คลาสของอุปกรณ์"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "ความแตกต่าง"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "ข้อผิดพลาดในแพ็กเกจ"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "ข้อผิดพลาด: พาธไฟล์ไม่ถูกต้อง"
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "ความแตกต่างของไฟล์สำหรับ: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "ชื่อไฟล์"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "หากเลือก Kadupul จะเชื่อถือผู้ลงนามโดยอัตโนมัติสำหรับแพ็กเกจนี้และแพ็กเกจในอนาคตใดๆ จากผู้เขียนรายนั้น"
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "นำเข้าชื่อไฟล์แพ็กเกจ [ ไม่เลือกหมายถึงนำเข้าทั้งหมด, ทำเครื่องหมายเพื่อเลือกนำเข้า ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "นำเข้าเทมเพลตแพ็กเกจ [ ไม่เลือกหมายถึงนำเข้าทั้งหมด, ทำเครื่องหมายเพื่อเลือกนำเข้า ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "เพื่อใช้งานปลั๊กอินนี้ คุณต้องรันสคริปต์ <b><i class=\"deviceUp\">genkey.php</i></b> ในไดเรกทอรีของปลั๊กอินก่อน เมื่อเสร็จสิ้น คุณจะมี public key และ private key ที่ใช้สำหรับลงนามแพ็กเกจของคุณ"
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "จำเป็นต้องสร้างคีย์เพื่อใช้งานปลั๊กอิน"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "ไฟล์นำเข้าแพ็กเกจในเครื่อง"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "รายการที่ถูกทิ้งร้าง"
-
-#: package_import.php
-msgid "Package"
-msgstr "แพ็กเกจ"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "รายละเอียดแพ็กเกจ"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "นำเข้าแพ็กเกจ"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "ไม่พบข้อมูลคีย์ของแพ็กเกจ"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "ไฟล์ XML ของแพ็กเกจเสียหาย"
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "แทนที่เรคคอร์ดค่าที่แนะนำของแหล่งข้อมูลและเทมเพลตกราฟ กราฟและแหล่งข้อมูลจะใช้ชื่อใหม่หลังจากการทำดัชนี Data Query ใหม่ หรือโดยใช้กระบวนการบังคับแทนที่ค่าที่แนะนำ"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "ดูข้อมูลเพิ่มเติมใน cacti.log อาจเป็นไปได้ว่าเกิดข้อผิดพลาดเกี่ยวกับ API Key หรือแพ็กเกจถูกแก้ไขดัดแปลง หรือตำแหน่งไม่สามารถเข้าถึงได้"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "ดูข้อมูลเพิ่มเติมใน cacti.log อาจเป็นไปได้ว่าเกิดข้อผิดพลาดเกี่ยวกับ API Key หรือแพ็กเกจถูกแก้ไขดัดแปลง หรือตำแหน่งไม่สามารถเข้าถึงได้"
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "ประเภทเทมเพลต"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "ไฟล์ *.xml.gz ที่อยู่ในเครื่องของคุณเพื่ออัปโหลดและนำเข้า"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "การนำเข้าแพ็กเกจ %s ล้มเหลว"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "นำเข้าแพ็กเกจ %s สำเร็จแล้ว"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "ไฟล์ XML ดูเหมือนไม่ถูกต้อง โปรดติดต่อผู้สร้างแพ็กเกจ"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "ไฟล์ XML สำหรับแพ็กเกจไม่มีอยู่"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "การดาวน์โหลดหรือตรวจสอบความถูกต้องของแพ็กเกจ \"%s\" ล้มเหลว"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "การดาวน์โหลดหรือตรวจสอบความถูกต้องของแพ็กเกจล้มเหลว"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "ไม่สามารถสร้างไฟล์แพ็กเกจชั่วคราวได้"
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "คุณยังไม่ได้เชื่อถือผู้สร้างแพ็กเกจนี้ หากคุณต้องการนำเข้า ให้ทำเครื่องหมายที่ช่อง 'เชื่อถือผู้สร้างโดยอัตโนมัติ'"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "คำอธิบายที่ผู้พัฒนาปลั๊กอินได้ระบุไว้สำหรับปลั๊กอิน"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "การดำเนินการที่มีให้ใช้ ได้แก่ 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "ใช้งานอยู่/ติดตั้งแล้ว"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "คุณแน่ใจหรือไม่ว่าต้องการถอนการติดตั้ง?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "รอการกำหนดค่า"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "รอการอัปเกรด"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "ปัญหาการกำหนดค่า"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "ปิดใช้งานปลั๊กอิน"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "เปิดใช้งานปลั๊กอิน"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "เปิดใช้งานปลั๊กอินในเครื่อง"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "ติดตั้งปลั๊กอิน"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ลำดับการโหลด"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "สถานะหลัก / ระยะไกล"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "ไม่พบปลั๊กอิน"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "เข้ากันไม่ได้"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "ไม่เข้ากัน, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "ยังไม่ได้ติดตั้ง"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "เรียงลำดับหลังปลั๊กอินถัดไป"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "เรียงลำดับก่อนปลั๊กอินก่อนหน้า"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "คำอธิบายปลั๊กอิน"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "ข้อผิดพลาดปลั๊กอิน"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "การจัดการปลั๊กอิน"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "ชื่อปลั๊กอิน"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "ไดเรกทอรีปลั๊กอินไม่สามารถมีช่องว่างได้"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "ไดเรกทอรีปลั๊กอิน '%s' ไม่มีไฟล์ setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "ไม่พบไดเรกทอรีปลั๊กอิน!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "ไดเรกทอรีปลั๊กอินไม่ถูกต้อง ควรเป็น '%s' แต่กลับเป็น '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "ปลั๊กอินถูกรวมเข้ากับแกนหลักของ Kadupul แล้ว"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "ปลั๊กอินไม่มีไฟล์ INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "ปลั๊กอินไม่เข้ากัน"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "ปลั๊กอินไม่เข้ากัน (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "ต้องการ"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "ผู้เขียนปลั๊กอินนี้"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "ลำดับการโหลดของปลั๊กอิน คุณสามารถเปลี่ยนลำดับการโหลดได้โดยเรียงลำดับตามคอลัมน์นี้ก่อน จากนั้นย้ายปลั๊กอินขึ้นหรือลง"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "ชื่อสำหรับปลั๊กอินนี้ ชื่อถูกควบคุมโดยไดเรกทอรีที่ปลั๊กอินอาศัยอยู่"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "สถานะของปลั๊กอินนี้"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "เวอร์ชันของปลั๊กอินนี้"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "ปลั๊กอินนี้ต้องการให้ติดตั้งปลั๊กอินต่อไปนี้ก่อน"
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "ไม่สามารถติดตั้งปลั๊กอินได้ ต้องติดตั้งปลั๊กอินต่อไปนี้ก่อน: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "ไม่สามารถติดตั้งปลั๊กอิน: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "ไม่สามารถถอนการติดตั้งได้ ปลั๊กอินนี้ถูกใช้งานโดย: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "ถอนการติดตั้ง"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "ถอนการติดตั้งปลั๊กอิน"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "การถอนการติดตั้งปลั๊กอินนี้จะลบข้อมูลและการตั้งค่าทั้งหมดของปลั๊กอิน หากคุณต้องการถอนการติดตั้งปลั๊กอินนี้จริงๆ ให้คลิก 'ถอนการติดตั้ง' ด้านล่าง มิฉะนั้นให้คลิก 'ยกเลิก'"
 
 #: poller.php
 #, php-format
@@ -15162,127 +14834,6 @@ msgstr "สถานะตัวเก็บข้อมูลระยะไก
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "ขณะนี้คุณได้เข้าสู่ระบบ <a href=\"%s\"><b>Kadupul</b></a> แล้ว คุณสามารถทำตามขั้นตอนพื้นฐานเหล่านี้เพื่อเริ่มต้นใช้งาน"
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "เทมเพลตที่มีอยู่ [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "เลือกเทมเพลตที่จะส่งออกเป็น XML"
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "เลือกรูปแบบสำหรับส่งออกไฟล์ XML ที่ได้"
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Device Template ที่จะส่งออก"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "รวมสิ่งที่ต้องพึ่งพา (Dependencies)"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "รูปแบบเอาต์พุต"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "ส่งออกไปยังเบราว์เซอร์ (XML ดิบ)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "ส่งออกไปยังเบราว์เซอร์ (ภายใน Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "บันทึกไฟล์ไว้ในเครื่อง"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "เลือกประเภทเทมเพลตที่คุณต้องการส่งออกจาก Kadupul"
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "เทมเพลตบางรายการต้องอาศัยรายการอื่นใน Kadupul เพื่อให้ทำงานได้อย่างถูกต้อง ขอแนะนำอย่างยิ่งให้คุณเลือกช่องนี้ มิฉะนั้นการนำเข้าอาจล้มเหลว"
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "คำเตือน: พบข้อผิดพลาดในการส่งออก รีเฟรชหน้าต่างเบราว์เซอร์เพื่อดูรายละเอียด!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "คุณต้องการส่งออกอะไร?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "สิ่งที่ต้องพึ่งพา (Dependencies)"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ข้อผิดพลาด"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "ข้อผิดพลาดในเทมเพลต"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "มีอยู่"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "เข้าถึงโฟลเดอร์ชั่วคราวล้มเหลว ฟังก์ชันการนำเข้าถูกปิดใช้งาน"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "ชื่อไฟล์"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "นำเข้าไฟล์ [ หากไฟล์หายไป ให้ค้นหาและติดตั้งก่อนใช้งาน ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "นำเข้าเทมเพลต"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "นำเข้าเทมเพลต [ ไม่เลือกหมายถึงนำเข้าทั้งหมด, ทำเครื่องหมายเพื่อเลือกนำเข้า ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "ตรงตามเงื่อนไข: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "ไม่สามารถอ่านได้"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "ดูข้อมูลเพิ่มเติมใน cacti.log และตรวจสอบความถูกต้องของไวยากรณ์ในไฟล์ XML รายละเอียดข้อผิดพลาดแสดงอยู่ด้านล่าง<br><br><b>ข้อผิดพลาด:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "รายการ CDEF บางรายการจะไม่ถูกนำเข้าเนื่องจากข้อผิดพลาดในการส่งออก! ติดต่อผู้ให้บริการเทมเพลตเพื่อขอไฟล์ส่งออกที่อัปเดตแล้ว"
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "การนำเข้าเทมเพลตสำเร็จแล้ว"
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "การตรวจสอบความถูกต้องของไฟล์ XML เทมเพลต \"%s\" ล้มเหลว"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "ไม่เป็นไปตามข้อกำหนด: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16550,6 +16101,10 @@ msgstr "เวลาเริ่มต้นครั้งถัดไป:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "ไม่มีรายการที่จะโพลล์"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "ยังไม่ได้ติดตั้ง"
 
 #: utilities.php
 msgid "OID:"

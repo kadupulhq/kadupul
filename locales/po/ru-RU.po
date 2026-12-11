@@ -3,7 +3,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Russian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2024-12-06 19:24+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -127,7 +126,7 @@ msgstr "Ассоциировать с агрегацией"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Отмена"
@@ -135,16 +134,14 @@ msgstr "Отмена"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очистить"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
@@ -200,7 +197,7 @@ msgstr "Создать новую агрегацию из агрегаций"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -236,7 +233,7 @@ msgstr "Отделить от агрегации"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Выполнить"
 
@@ -316,9 +313,8 @@ msgstr "Графики не найдены"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Нет"
 
@@ -378,16 +374,16 @@ msgstr "Вернуть"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Поиск"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Выбрать/Обновить фильтры"
 
@@ -1201,7 +1197,7 @@ msgstr "(Из устройства: %s)"
 msgid "1 Minute"
 msgstr "1 минута"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Активный"
 
@@ -1210,8 +1206,8 @@ msgid "Aggregates"
 msgstr "Агрегаты"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Все"
 
@@ -1360,8 +1356,8 @@ msgstr[2] "Удалить все <strong>графики</strong>, ссылающ
 msgid "Device"
 msgstr "Устройство"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Выключен вручную"
 
@@ -1397,7 +1393,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Редактировать граф '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Включить"
@@ -1428,7 +1424,7 @@ msgstr[0] "Оставить <strong>график</strong> без изменен�
 msgstr[1] "Оставить все <strong>графики</strong> без изменений."
 msgstr[2] "Оставить все <strong>графики</strong> без изменений."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Новый"
 
@@ -1492,9 +1488,8 @@ msgid "Selected Data Template"
 msgstr "Выбранный шаблон данных"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Статус"
 
@@ -1502,8 +1497,7 @@ msgstr "Статус"
 msgid "Supplemental Data Template Data"
 msgstr "Дополнительные данные Шаблон данных Данные шаблона"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Имя Шаблона"
 
@@ -2449,7 +2443,7 @@ msgstr "Только администраторы Kadupul с привилеги�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Выполняется установка или обновление."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Версия"
@@ -2690,7 +2684,6 @@ msgid "Access Points, Controllers"
 msgstr "Точки доступа, контроллеры"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Действия"
 
@@ -3089,7 +3082,7 @@ msgstr "Запрос данных не найден во время экспор
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Поле элемента источника данных содержит значение, которое форма источника данных отклонила бы."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Профиль источника данных"
 
@@ -3262,7 +3255,7 @@ msgstr "Каждый цикл голосования будет проводит
 msgid "Export Results"
 msgstr "Экспортировать результаты"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Экспорт Шаблонов"
 
@@ -5147,7 +5140,7 @@ msgstr "Функция консолидации"
 msgid "Consolidation Functions"
 msgstr "Функции консолидации"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Создать новый из шаблона"
 
@@ -5167,7 +5160,7 @@ msgstr "Хранение данных"
 msgid "Data Source Active"
 msgstr "Источник данных активен"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Профили источников данных"
 
@@ -5346,19 +5339,19 @@ msgstr "Тип графического элемента"
 msgid "Graph Options"
 msgstr "Параметры графиков"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "График Высота шаблона Высота шаблона"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Формат изображения Шаблона графика Формат изображения"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ширина шаблона графика Ширина шаблона"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Параметры шаблона графика Параметры шаблона"
 
@@ -5419,7 +5412,7 @@ msgstr "Сколько цифр, по мнению RRDtool, должно быт�
 msgid "How many generations data is kept in the RRA."
 msgstr "Сколько поколений данных хранится в RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Если флажок установлен, Kadupul удалит все графические элементы как из Шаблона графика, так и из связанных с ним графиков, которые не включены в импортируемый Шаблон графика."
 
@@ -5701,7 +5694,7 @@ msgstr "Только чтение"
 msgid "Regular Expression Match"
 msgstr "Регулярное соответствие выражений"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Удалить осиротевшие графические объекты"
 
@@ -5713,7 +5706,7 @@ msgstr "Тип переупорядочивания"
 msgid "Reordering of Graphs."
 msgstr "Порядок расположения графиков."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Замена шаблонов предлагаемых значений запроса данных"
 
@@ -5821,7 +5814,7 @@ msgstr "Имя пользователя SNMP v3 для данного устро
 msgid "Scaling Options"
 msgstr "Параметры масштабирования"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Выберите Профиль источника данных.  Профиль источника данных контролирует интервал опроса, агрегирование данных и политику хранения для итоговых Источников данных."
 
@@ -5917,11 +5910,11 @@ msgstr "Имя поля, которое должно использоватьс�
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Графический шаблон, на котором основан данный Агрегированный шаблон."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Высота, используемая при импорте или обновлении шаблонов графиков."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Формат изображения по умолчанию, который будет использоваться для всех новых шаблонов графиков."
 
@@ -5941,7 +5934,7 @@ msgstr "Шаблон замены строк для использования �
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Строковый шаблон (регулярное выражение) для сопоставления.<br>Обрамляющие символы '/' указывать <strong>НЕ</strong> следует!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ширина графика по умолчанию, которая будет использоваться для всех новых шаблонов графика."
 
@@ -6976,7 +6969,7 @@ msgstr "Отличительное имя группы, членом котор�
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Вы хотите периодически удалять шипы из графиков?  Если да, выберите частоту ниже."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Email"
 
@@ -9268,7 +9261,7 @@ msgstr "Нет совпадающих устройств"
 msgid "No Tree Creation Criteria"
 msgstr "Критерии создания деревьев отсутствуют"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Не найдено"
 
@@ -9324,8 +9317,7 @@ msgid "Type"
 msgstr "Тип"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -10246,7 +10238,7 @@ msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -11633,7 +11625,7 @@ msgstr "Новый шаблон графика: %s"
 msgid "Package Files"
 msgstr "Файлы пакетов"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Без изменений"
 
@@ -11770,7 +11762,7 @@ msgstr "Здесь показан пример того, как устанавл
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Любые таблицы, созданные плагинами, могут иметь проблемы, связанные с таблицами Kadupul Core, если они не совпадают.   Пожалуйста, убедитесь, что ваша база данных изменена на 'utf8mb4_unicode_ci', выполнив следующее: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Автор"
 
@@ -12053,7 +12045,7 @@ msgstr "Получить помощь"
 msgid "Get Started"
 msgstr "Начать"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Главная страница"
 
@@ -12095,7 +12087,7 @@ msgstr "При возникновении неполадок настоятел�
 msgid "Input Validation Whitelist Protection"
 msgstr "Защита белого списка входных данных"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Установить"
 
@@ -12116,7 +12108,7 @@ msgstr "Варианты установки:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Установка была начата в %s, завершена в %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Установленно"
 
@@ -12249,7 +12241,7 @@ msgstr "Не найдено шаблонных графиков для устр�
 msgid "No templates were selected for import"
 msgstr "Не были выбраны шаблоны для импорта"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Не для записи"
 
@@ -12744,7 +12736,7 @@ msgstr "Предупреждение"
 msgid "Web"
 msgstr "Сайт"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Доступно для записи"
 
@@ -13021,7 +13013,7 @@ msgstr "Файл INFO плагина должен объявлять допус�
 msgid "Plugin cannot be installed."
 msgstr "Плагин не может быть установлен."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Плагины"
 
@@ -14144,330 +14136,10 @@ msgstr "Варбинды"
 msgid "You must select at least one notification object."
 msgstr "Вы должны выбрать хотя бы один объект уведомления."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Автоматически доверять подписанту"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Изменения/различия"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Проверьте файл репозитория пакетов на наличие файлов, которые должны существовать, и найдите тот, который отсутствует"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "справа"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Правила эксплуатации устройства"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Отличия"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Ошибка в запросе данных"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Ошибка: Недопустимый путь к файлу."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Различия файлов для: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Имя файла"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Если флажок установлен, Kadupul будет автоматически доверять подписанту для этого и любых будущих пакетов этого автора."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Импортировать имена файлов пакетов [ Ни один из выбранных импортирует все, отметьте, чтобы импортировать выборочно ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Импортировать шаблоны пакетов [ Не выбрано импортирует все, отметьте, чтобы импортировать выборочно ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Чтобы использовать этот плагин, необходимо сначала запустить скрипт <b><i class=\"deviceUp\">genkey.php</i></b> в каталоге плагина.  После этого у вас будет открытый и закрытый ключ, используемый для подписи ваших пакетов."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Для использования плагина требуется генерация ключа"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Файлы пакетов"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Осиротевший"
-
-#: package_import.php
-msgid "Package"
-msgstr "Файлы пакетов"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Файлы пакетов"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Импорт"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Информация о ключе пакета не найдена"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "XML-файл пакета поврежден."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Замените источники данных и записи предлагаемых значений шаблона графика.  Графики и источники данных будут принимать новые имена либо после повторного индексирования запроса данных, либо с использованием процесса принудительной замены предлагаемых значений."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Для получения дополнительной информации см. cacti.log.  Возможно, у вас была ошибка API Key, или пакет был приручен, или местоположение недоступно"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Для получения дополнительной информации см. cacti.log.  Возможно, у вас была ошибка API Key, или пакет был приручен, или местоположение недоступно."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Название шаблона"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Файл *.xml.gz, расположенный на вашем локальном компьютере для загрузки и импорта."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Сбой импорта пакета %s"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Пакет %s успешно импортирован"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Файлы XML недействительны.  Пожалуйста, свяжитесь с автором пакета"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "XML-файлы для пакета не существуют"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Не удалось загрузить или проверить пакет \"%s\""
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Не удалось загрузить или проверить пакет"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Не удалось создать временный файл пакета."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Вы не доверяете этому автору пакета.  Если вы хотите импортировать, установите флажок Автоматически доверять автору"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Описание, которое автор подключаемых модулей дал модулю Plugins."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Доступны следующие действия: \"Установить\", \"Активировать\", \"Отключить\", \"Включить\", \"Деинсталляция\"."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Активные/установленные"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Вы уверены, что хотите Удалить?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Ожидание конфигурации"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Ожидание апгрейда"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Проблемы с конфигурацией"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Отключить плагин"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Включить плагин"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Включить плагин"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Установить плагин"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Заказ на загрузку"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Основной / Удаленный статус"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Нет найденных подключаемых модулей"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Несовместимо"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Несовместимость, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Не Установленно"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Заказ после следующего плагина"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Заказ перед предыдущей плагином"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Описание плагина (Description)"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Ошибка плагина"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Управление Плагинами"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Название системной вставки"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Каталоги плагина не могут содержать пробелов"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Отсутствует каталог плагина '%s' setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Каталог плагина отсутствует!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Каталог плагина неправильный. Должен быть '%s', но сейчас '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Плагин интегрирован в ядро Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Плагин не имеет файла INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Плагин несовместим"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Плагин несовместим (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Зависимости"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Автор этого плагина."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Порядок загрузки плагина.  Вы можете изменить порядок загрузки, сначала отсортировав плагин по нему, а затем переместив его вверх или вниз."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Название этого плагина.  Имя управляется директорией, в которой оно находится."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Статус этого Плагина."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Версия этого плагина."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Для установки данного плагина сначала необходимо установить следующие плагины."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Невозможно установить плагин.  Сначала должны быть установлены следующие штекеры: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Не удалось установить плагин: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Невозможно удалить.  Данный плагин необходим по требованию: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Удалить"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Удалить плагин"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Удаление этого плагина удалит все данные и настройки плагина.  Если вы действительно хотите удалить плагин, нажмите кнопку \"Удалить\" ниже.  В противном случае нажмите кнопку \"Отмена\""
 
 #: poller.php
 #, php-format
@@ -15254,127 +14926,6 @@ msgstr "Состояние Удалённого Сборщика Данных:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Вы вошли в <a href=\"%s\"><b>Kadupul</b></a>. Вы можете проделать эти простые шаги для начала."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Доступные шаблоны [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Выберите Шаблон для экспорта в XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Выберите формат для вывода полученного XML-файла на печать."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Шаблон устройства для экспорта"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Включить Зависимость"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Формат вывода"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Вывод в браузер (исходный XML-код)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Вывод в браузер (в пределах Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Сохранить файл локально"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Выберите тип шаблона, который вы хотите экспортировать из Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Некоторые шаблоны полагаются на другие элементы в Kadupul для правильной работы. Настоятельно рекомендуется выбрать этот флажок, иначе импорт может завершиться неудачей."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ПРЕДУПРЕЖДЕНИЕ: Ошибки экспорта обнаружены. Обновить окно браузера для подробностей!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Что бы вы хотели экспортировать?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Включить Зависимость"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "ОШИБКА"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Ошибка в шаблоне"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Существует"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Не удалось получить доступ к временной папке, функция импорта отключена"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Имя файла"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Импорт файлов [ Если файлы отсутствуют, найдите и установите их перед использованием ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Импорт шаблона"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Импортировать шаблоны [ Нет выбранных импортирует все, отметьте, чтобы импортировать выборочно ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Выполнено: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Недоступно для чтения"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Смотрите cacti.log для получения дополнительной информации и просмотрите XML-файл для правильного синтаксиса. Подробная информация об ошибке приведена ниже.<br><br><b>Ошибки:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Некоторые элементы CDEF не будут импортированы из-за ошибки экспорта! Свяжитесь с поставщиком шаблонов для обновления экспорта."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Импорт шаблона выполнен успешно."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Ошибка проверки XML-файла шаблона \"%s\""
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Не выполнено: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16680,6 +16231,10 @@ msgstr "Следующее время старта:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Нет элементов для опроса"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Не Установленно"
 
 #: utilities.php
 msgid "OID:"

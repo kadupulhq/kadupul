@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Arabic (Egypt) Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-24 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Arabic (Egypt)\n"
@@ -129,7 +128,7 @@ msgstr "ربط بالتجميع"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
@@ -137,16 +136,14 @@ msgstr "إلغاء"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح الفلاتر"
 
@@ -202,7 +199,7 @@ msgstr "إنشاء تجميع جديد من التجميعات"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "فك الارتباط بالتجميع"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "تنفيذ"
 
@@ -318,9 +315,8 @@ msgstr "لم يتم العثور على رسوم بيانية"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "لا شيء"
 
@@ -380,16 +376,16 @@ msgstr "عودة"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "تعيين/تحديث الفلاتر"
 
@@ -1215,7 +1211,7 @@ msgstr "(من الجهاز: %s)"
 msgid "1 Minute"
 msgstr "دقيقة واحدة"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "نشط"
 
@@ -1224,8 +1220,8 @@ msgid "Aggregates"
 msgstr "المُجمّعات"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "الكل"
 
@@ -1398,8 +1394,8 @@ msgstr[5] "حذف جميع <strong>الرسوم البيانية</strong> الت
 msgid "Device"
 msgstr "جهاز"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "تعطيل"
 
@@ -1438,7 +1434,7 @@ msgid "Edit Graph: '%s'."
 msgstr "تعديل الرسم البياني: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "تفعيل"
@@ -1475,7 +1471,7 @@ msgstr[3] "ترك جميع <strong>الرسوم البيانية</strong> دون
 msgstr[4] "ترك جميع <strong>الرسوم البيانية</strong> دون تغيير."
 msgstr[5] "ترك جميع <strong>الرسوم البيانية</strong> دون تغيير."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "جديد"
 
@@ -1542,9 +1538,8 @@ msgid "Selected Data Template"
 msgstr "قالب البيانات المحدد"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "الحالة"
 
@@ -1552,8 +1547,7 @@ msgstr "الحالة"
 msgid "Supplemental Data Template Data"
 msgstr "بيانات قالب البيانات التكميلية"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "اسم القالب"
 
@@ -2502,7 +2496,7 @@ msgstr "لا يُسمح بتسجيل الدخول حاليًا إلا لمسؤو
 msgid "There is an Installation or Upgrade in progress."
 msgstr "توجد عملية تثبيت أو ترقية قيد التنفيذ حاليًا."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "الإصدار"
@@ -2743,7 +2737,6 @@ msgid "Access Points, Controllers"
 msgstr "نقاط الوصول، وحدات التحكم"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "إجراءات"
 
@@ -3138,7 +3131,7 @@ msgstr "لم يتم العثور على استعلام البيانات أثنا
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "يحتوي حقل عنصر مصدر البيانات على قيمة سيرفضها نموذج مصدر البيانات."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "ملف تعريف مصدر البيانات"
 
@@ -3309,7 +3302,7 @@ msgstr "في كل دورة استقصاء، سيتم إجراء إعادة فه�
 msgid "Export Results"
 msgstr "تصدير النتائج"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "تصدير القوالب"
 
@@ -5176,7 +5169,7 @@ msgstr "دالة التجميع"
 msgid "Consolidation Functions"
 msgstr "دوال الدمج"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "إنشاء جديد من القالب"
 
@@ -5196,7 +5189,7 @@ msgstr "الاحتفاظ بالبيانات"
 msgid "Data Source Active"
 msgstr "مصدر البيانات نشط"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "تجاوزات مصدر البيانات"
 
@@ -5375,19 +5368,19 @@ msgstr "نوع عنصر الرسم البياني"
 msgid "Graph Options"
 msgstr "خيارات الرسم البياني"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "ارتفاع قالب الرسم البياني"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "تنسيق صورة قالب الرسم البياني"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "عرض قالب الرسم البياني"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "تجاوزات قالب الرسم البياني/البيانات"
 
@@ -5448,7 +5441,7 @@ msgstr "كم عدد الخانات الرقمية التي يجب أن يفتر�
 msgid "How many generations data is kept in the RRA."
 msgstr "عدد أجيال البيانات المحتفظ بها في RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "في حالة تحديده، سيحذف Kadupul أي عناصر رسم بياني من كل من قالب الرسم البياني والرسوم البيانية المرتبطة غير المضمنة في قالب الرسم البياني المستورد."
 
@@ -5730,7 +5723,7 @@ msgstr "للقراءة فقط"
 msgid "Regular Expression Match"
 msgstr "مطابقة التعبير النمطي (Regular Expression)"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "إزالة عناصر الرسم البياني غير المرتبطة"
 
@@ -5742,7 +5735,7 @@ msgstr "نوع إعادة الترتيب"
 msgid "Reordering of Graphs."
 msgstr "إعادة ترتيب الرسوم البيانية."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "استبدال أنماط القيمة المقترحة لاستعلام البيانات"
 
@@ -5850,7 +5843,7 @@ msgstr "اسم مستخدم SNMP v3 لهذا الجهاز."
 msgid "Scaling Options"
 msgstr "خيارات التحجيم"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "حدد ملف تعريف مصدر البيانات. يتحكم ملف تعريف مصدر البيانات في الفاصل الزمني للاستطلاع، وتجميع البيانات، وسياسة الاحتفاظ لمصادر البيانات الناتجة."
 
@@ -5946,11 +5939,11 @@ msgstr "اسم الحقل الذي يجب استخدامه في عنصر الق�
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "قالب الرسم البياني الذي يستند إليه قالب التجميع هذا."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "الارتفاع الذي سيتم استخدامه عند استيراد قوالب الرسم البياني أو تحديثها."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "تنسيق الصورة الذي سيتم استخدامه عند استيراد قوالب الرسم البياني أو تحديثها."
 
@@ -5970,7 +5963,7 @@ msgstr "نمط سلسلة الاستبدال لاستخدامه كعنوان ش�
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "نمط السلسلة النصية (التعبير النمطي) للمطابقة معه.<br>يجب <strong>عدم</strong> إدخال شرطة '/' المحيطة!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "العرض الذي سيتم استخدامه عند استيراد قوالب الرسم البياني أو تحديثها."
 
@@ -7003,7 +6996,7 @@ msgstr "الاسم المميز للمجموعة التي يجب أن يكون �
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "هل ترغب في إزالة الطفرات من رسومك البيانية بشكل دوري؟ إذا كان الأمر كذلك، فاختر معدل التكرار أدناه."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -9295,7 +9288,7 @@ msgstr "لا توجد أجهزة مطابقة"
 msgid "No Tree Creation Criteria"
 msgstr "لا توجد معايير إنشاء الشجرة"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "غير موجود"
 
@@ -9351,8 +9344,7 @@ msgid "Type"
 msgstr "النوع"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "غير معروف"
 
@@ -10273,7 +10265,7 @@ msgid "Method: SMTP"
 msgstr "الطريقة: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "غير متاح"
 
@@ -11660,7 +11652,7 @@ msgstr "قالب رسم بياني جديد: %s"
 msgid "Package Files"
 msgstr "ملفات الحزمة"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "دون تغيير"
 
@@ -11797,7 +11789,7 @@ msgstr "يظهر هنا مثال على كيفية تعيين أذونات ال�
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "قد تواجه أي جداول تنشئها الإضافات مشكلات عند ربطها بجداول Kadupul الأساسية إذا لم يتطابق الترميز والترتيب (collation). يُرجى التأكد من تغيير قاعدة البيانات إلى 'utf8mb4_unicode_ci' عبر تشغيل التالي: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "المؤلف"
 
@@ -12080,7 +12072,7 @@ msgstr "الحصول على مساعدة"
 msgid "Get Started"
 msgstr "البدء"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "الصفحة الرئيسية"
 
@@ -12122,7 +12114,7 @@ msgstr "في حالة حدوث مشكلات، يُوصى بشدة بمسح ذا�
 msgid "Input Validation Whitelist Protection"
 msgstr "حماية القائمة البيضاء للتحقق من صحة المدخلات"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "تثبيت"
 
@@ -12143,7 +12135,7 @@ msgstr "خيارات التثبيت:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "بدأ التثبيت في %s، واكتمل في %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "مثبّت"
 
@@ -12276,7 +12268,7 @@ msgstr "لم يتم العثور على رسوم بيانية مبنية على 
 msgid "No templates were selected for import"
 msgstr "لم يتم تحديد أي قوالب للاستيراد"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "غير قابل للكتابة"
 
@@ -12769,7 +12761,7 @@ msgstr "تحذير"
 msgid "Web"
 msgstr "الويب"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "قابل للكتابة"
 
@@ -13046,7 +13038,7 @@ msgstr "يجب أن يحدد ملف INFO الخاص بالإضافة إصدار 
 msgid "Plugin cannot be installed."
 msgstr "لا يمكن تثبيت المكون الإضافي."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -14178,330 +14170,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "يجب عليك تحديد كائن إشعارات واحد على الأقل."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "الوثوق تلقائيًا بالموقِّع"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "التغييرات / الاختلافات"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "تحقق من ملف مستودع الحزمة بحثًا عن الملفات التي يجب أن تكون موجودة واعثر على الملف المفقود"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "حقوق النشر"
-
-#: package_import.php
-msgid "Device class"
-msgstr "فئة الجهاز"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "الاختلافات"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "خطأ في الحزمة"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "خطأ: مسار ملف غير صالح."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "اختلافات الملف ل: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "اسم الملف"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "إذا تم تحديد هذا الخيار، فسوف يثق Kadupul تلقائيًا في الموقِّع لهذه الحزمة ولأي حزم مستقبلية من هذا المؤلف."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "استيراد أسماء ملفات الحزمة [عدم التحديد يستورد الكل، حدد للاستيراد بشكل انتقائي]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "استيراد قوالب الحزمة [عدم التحديد يستورد الكل، حدد للاستيراد بشكل انتقائي]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "لاستخدام هذا المكون الإضافي، يجب عليك أولًا تشغيل البرنامج النصي <b><i class=\"deviceUp\">genkey.php</i></b> في دليل المكون الإضافي. بمجرد اكتمال ذلك، سيكون لديك مفتاح عام وخاص يُستخدمان لتوقيع الحزم الخاصة بك."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "مطلوب إنشاء مفتاح لاستخدام المكون الإضافي"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "ملف استيراد الحزمة المحلية"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "أيتام"
-
-#: package_import.php
-msgid "Package"
-msgstr "الحزمة"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "تفاصيل الحزم"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "استيراد الحزمة"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "لم يتم العثور على معلومات مفتاح الحزمة"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "ملف XML الخاص بالحزمة تالف."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "استبدال سجلات القيمة المقترحة لمصدر البيانات وقالب الرسم البياني. ستأخذ الرسوم البيانية ومصادر البيانات أسماء جديدة بعد إعادة فهرسة استعلام البيانات أو باستخدام عملية استبدال القيم المقترحة الإجبارية."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "راجع cacti.log لمزيد من المعلومات. قد يكون لديك خطأ في مفتاح API، أو تم التلاعب بالحزمة، أو أن الموقع غير متاح"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "راجع cacti.log لمزيد من المعلومات. قد يكون لديك خطأ في مفتاح API، أو تم التلاعب بالحزمة، أو أن الموقع غير متاح."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "نوع القالب"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "ملف *.xml.gz الموجود على جهازك المحلي للرفع والاستيراد."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "فشل استيراد الحزمة %s"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "تم استيراد الحزمة %s بنجاح"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "يبدو أن ملفات XML غير صالحة.  يرجى الاتصال بمؤلف الحزمة"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "ملفات XML للحزمة غير موجودة"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "فشل تنزيل الحزمة \"%s\" أو التحقق من صحتها"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "فشل تنزيل الحزمة أو التحقق من صحتها"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "تعذر إنشاء ملف الحزمة المؤقت."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "لم تمنح الثقة لمؤلف الحزمة هذا. إذا كنت ترغب في الاستيراد، فحدد مربع الاختيار 'الوثوق تلقائيًا بالمؤلف'"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "وصف وضعه مؤلف المكون الإضافي له."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "تشمل الإجراءات المتاحة: 'تثبيت' و'تفعيل' و'تعطيل' و'تمكين' و'إلغاء التثبيت'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "نشط / مثبت"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "هل أنت متأكد من أنك تريد إلغاء التثبيت؟"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "في انتظار الإعداد"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "في انتظار الترقية"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "مشكلات الإعداد"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "تعطيل المكون الإضافي"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "تمكين المكون الإضافي"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "تمكين المكون الإضافي محلياً"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "تثبيت المكون الإضافي"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "ترتيب التحميل"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "الحالة الرئيسية / عن بعد"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "لم يتم العثور على أي إضافات"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "غير متوافق"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "غير متوافق، %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "غير مثبت"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "الترتيب بعد المكون الإضافي التالي"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "الترتيب قبل المكون الإضافي السابق"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "وصف المكون الإضافي"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "خطأ في المكوِّن الإضافي"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "إدارة المكونات الإضافية"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "اسم الإضافة"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "لا يمكن أن تتضمن أدلة المكونات الإضافية مسافات"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "دليل المكون الإضافي '%s' يفتقد ملف setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "دليل المكون الإضافي مفقود!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "دليل المكون الإضافي غير صحيح. يجب أن يكون '%s' ولكنه '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "الإضافة مدمجة في نواة Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "المكون الإضافي يفتقر إلى ملف INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "المكون الإضافي غير متوافق"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "المكون الإضافي غير متوافق (قبل الإصدار 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "يتطلب"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "مؤلف هذا المكون الإضافي."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "ترتيب تحميل المكون الإضافي. يمكنك تغيير ترتيب التحميل عبر الفرز حسبه أولاً، ثم تحريك المكون الإضافي لأعلى أو لأسفل."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "اسم هذا المكون الإضافي. يُحدَّد الاسم من خلال الدليل الموجود فيه."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "حالة هذا المكون الإضافي."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "إصدار هذا المكون الإضافي."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "يتطلب هذا المكون الإضافي تثبيت المكونات الإضافية التالية أولاً."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "تعذر تثبيت المكون الإضافي. يجب تثبيت المكونات الإضافية التالية أولاً: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "تعذر تثبيت الإضافة: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "تعذر إلغاء التثبيت. هذا المكون الإضافي مطلوب بواسطة: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "إلغاء التثبيت"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "إلغاء تثبيت المكون الإضافي"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "سيؤدي إلغاء تثبيت هذا المكون الإضافي إلى إزالة جميع بياناته وإعداداته. إذا كنت تريد حقاً إلغاء تثبيت المكون الإضافي، فانقر على 'إلغاء التثبيت' أدناه، وإلا فانقر على 'إلغاء'"
 
 #: poller.php
 #, php-format
@@ -15327,127 +14999,6 @@ msgstr "حالة جامع البيانات عن بعد:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "لقد سجّلت الدخول الآن إلى <a href=\"%s\"><b>Kadupul</b></a>. يمكنك اتباع هذه الخطوات الأساسية للبدء."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "القوالب المتوفرة [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "اختر القالب المراد تصديره إلى XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "اختر تنسيق إخراج ملف XML الناتج."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "قالب الجهاز المراد تصديره"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "تضمين التبعيات"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "تنسيق الإخراج"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "الإخراج إلى المتصفح (XML خام)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "الإخراج إلى المتصفح (داخل Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "حفظ الملف محليًا"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "حدد نوع القالب الذي ترغب في تصديره من Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "تعتمد بعض القوالب على عناصر أخرى في Kadupul لتعمل بشكل صحيح. يُوصى بشدة بتحديد هذا المربع، وإلا فقد تفشل عملية الاستيراد."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "تحذير: حدثت أخطاء أثناء التصدير. حدّث نافذة المتصفح للاطلاع على التفاصيل!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "ماذا تريد أن تصدر؟"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "التبعيات"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "خطأ"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "خطأ في القالب"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "موجود"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "فشل الوصول إلى المجلد المؤقت، تم تعطيل وظيفة الاستيراد"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "اسم الملف"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "استيراد الملفات [ إذا كانت هناك ملفات مفقودة، فحدد موقعها وثبّتها قبل الاستخدام ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "استيراد قالب"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "استيراد القوالب [ عدم التحديد يستورد الكل، حدّد للاستيراد الانتقائي ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "مستوفاة: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "غير قابل للقراءة"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "راجع ملف cacti.log لمزيد من المعلومات، وراجع ملف XML للتأكد من صحة الصياغة. تفاصيل الخطأ موضحة أدناه.<br><br><b>الأخطاء:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "لن يتم استيراد بعض عناصر CDEF بسبب خطأ في التصدير! اتصل بموفر القالب للحصول على تصدير محدث."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "نجح استيراد القالب."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "فشل التحقق من صحة ملف XML الخاص بالقالب \"%s\""
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "غير مستوفاة: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16780,6 +16331,10 @@ msgstr "وقت البدء التالي:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "لا توجد عناصر للاستطلاع"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "غير مثبت"
 
 #: utilities.php
 msgid "OID:"

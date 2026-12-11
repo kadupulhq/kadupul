@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hungarian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hungarian\n"
@@ -129,7 +128,7 @@ msgstr "Társítás aggregátumhoz"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Mégse"
@@ -137,16 +136,14 @@ msgstr "Mégse"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Törlés"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Szűrők törlése"
 
@@ -202,7 +199,7 @@ msgstr "Új aggregátum létrehozása aggregátumokból"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "Társítás megszüntetése aggregátumtól"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Indítás"
 
@@ -318,9 +315,8 @@ msgstr "Nem található grafikon"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Nincs"
 
@@ -380,16 +376,16 @@ msgstr "Vissza"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Keresés"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Szűrők beállítása/frissítése"
 
@@ -1199,7 +1195,7 @@ msgstr "(Eszközből: %s)"
 msgid "1 Minute"
 msgstr "1 perc"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktív"
 
@@ -1208,8 +1204,8 @@ msgid "Aggregates"
 msgstr "Aggregátumok"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Összes"
 
@@ -1350,8 +1346,8 @@ msgstr[1] "Az ezekre az adatforrásokra hivatkozó összes <strong>grafikon</str
 msgid "Device"
 msgstr "Eszköz"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Letiltás"
 
@@ -1386,7 +1382,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Grafikon szerkesztése: „%s”."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Engedélyezés"
@@ -1415,7 +1411,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "A <strong>grafikon</strong> érintetlenül hagyása."
 msgstr[1] "Az összes <strong>grafikon</strong> érintetlenül hagyása."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Új"
 
@@ -1478,9 +1474,8 @@ msgid "Selected Data Template"
 msgstr "Kiválasztott adatsablon"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Állapot"
 
@@ -1488,8 +1483,7 @@ msgstr "Állapot"
 msgid "Supplemental Data Template Data"
 msgstr "Kiegészítő adatsablon-adatok"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Sablon neve"
 
@@ -2434,7 +2428,7 @@ msgstr "Ebben az időpontban csak a telepítési/frissítési jogosultsággal re
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Telepítés vagy frissítés van folyamatban."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verzió"
@@ -2675,7 +2669,6 @@ msgid "Access Points, Controllers"
 msgstr "Hozzáférési pontok, vezérlők"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Műveletek"
 
@@ -3070,7 +3063,7 @@ msgstr "Az adatlekérdezés nem található az exportálás során.  Az azonosí
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Az adatforrás-elem mező olyan értéket tartalmaz, amelyet az adatforrás-űrlap elutasítana."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Adatforrásprofil"
 
@@ -3241,7 +3234,7 @@ msgstr "Minden lekérdezési ciklusban újraindexelés történik.  Nagyon költ
 msgid "Export Results"
 msgstr "Eredmények exportálása"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Sablonok exportálása"
 
@@ -5108,7 +5101,7 @@ msgstr "Konszolidációs függvény"
 msgid "Consolidation Functions"
 msgstr "Konszolidációs függvények"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Új létrehozása sablonból"
 
@@ -5128,7 +5121,7 @@ msgstr "Adatmegőrzés"
 msgid "Data Source Active"
 msgstr "Adatforrás aktív"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Adatforrás-felülbírálások"
 
@@ -5307,19 +5300,19 @@ msgstr "Grafikonelem típusa"
 msgid "Graph Options"
 msgstr "Grafikonbeállítások"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Grafikonsablon magassága"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafikonsablon képformátuma"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafikonsablon szélessége"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Grafikon-/adatsablon-felülbírálások"
 
@@ -5380,7 +5373,7 @@ msgstr "Hány számjegyet feltételezzen az RRDtool az Y tengely feliratainak ho
 msgid "How many generations data is kept in the RRA."
 msgstr "Hány generációnyi adatot tart meg az RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Ha be van jelölve, a Kadupul törli azokat a grafikonelemeket a grafikonsablonból és a társított grafikonokból, amelyek nem szerepelnek az importált grafikonsablonban."
 
@@ -5662,7 +5655,7 @@ msgstr "Csak olvasható"
 msgid "Regular Expression Match"
 msgstr "Reguláris kifejezés egyezése"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Árva grafikonelemek eltávolítása"
 
@@ -5674,7 +5667,7 @@ msgstr "Átrendezés típusa"
 msgid "Reordering of Graphs."
 msgstr "A grafikonok átrendezése."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Adatlekérdezés javasolt értékmintáinak cseréje"
 
@@ -5782,7 +5775,7 @@ msgstr "Az eszköz SNMP v3 felhasználóneve."
 msgid "Scaling Options"
 msgstr "Méretezési beállítások"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Válassza ki az adatforrásprofilt.  Az adatforrásprofil szabályozza a lekérdezési intervallumot, az adataggregációt és a megőrzési szabályzatot a létrejövő adatforrásokhoz."
 
@@ -5878,11 +5871,11 @@ msgstr "A szabályelemhez használandó mezőnév."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Az a grafikonsablon, amelyen ez az összesített sablon alapul."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "A grafikonsablonok importálásakor vagy frissítésekor használandó magasság."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "A grafikonsablonok importálásakor vagy frissítésekor használandó képformátum."
 
@@ -5902,7 +5895,7 @@ msgstr "A fafejlécként használandó helyettesítő karakterlánc-minta.<br>Eg
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Az illesztendő karakterlánc-minta (reguláris kifejezés).<br>A határoló '/' jeleket <strong>NEM</strong> szabad megadni!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "A grafikonsablonok importálásakor vagy frissítésekor használandó szélesség."
 
@@ -6935,7 +6928,7 @@ msgstr "Annak a csoportnak a megkülönböztető neve, amelynek a felhasználón
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Szeretné rendszeresen eltávolítani a tüskéket a grafikonokról?  Ha igen, válassza ki alább a gyakoriságot."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "E-mail"
 
@@ -9227,7 +9220,7 @@ msgstr "Nincsenek egyező eszközök"
 msgid "No Tree Creation Criteria"
 msgstr "Nincs fa-létrehozási feltétel"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Nem található"
 
@@ -9283,8 +9276,7 @@ msgid "Type"
 msgstr "Típus"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Ismeretlen"
 
@@ -10205,7 +10197,7 @@ msgid "Method: SMTP"
 msgstr "Módszer: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -11592,7 +11584,7 @@ msgstr "Új grafikonsablon: %s"
 msgid "Package Files"
 msgstr "Csomagfájlok"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Változatlan"
 
@@ -11729,7 +11721,7 @@ msgstr "Itt látható egy példa a mappajogosultságok beállítására, bár ez
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "A bővítmények által létrehozott táblák problémákat okozhatnak a Kadupul alaptáblákkal, ha a rendezési szabály nem egyezik.   Győződjön meg arról, hogy az adatbázis 'utf8mb4_unicode_ci' értékre van módosítva a következő futtatásával: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Szerző"
 
@@ -12012,7 +12004,7 @@ msgstr "Segítség kérése"
 msgid "Get Started"
 msgstr "Első lépések"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Honlap"
 
@@ -12054,7 +12046,7 @@ msgstr "Problémák esetén határozottan ajánlott törölni a böngésző gyor
 msgid "Input Validation Whitelist Protection"
 msgstr "Bemeneti érvényesítési engedélyezési lista védelem"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Telepítés"
 
@@ -12075,7 +12067,7 @@ msgstr "Telepítési beállítások:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "A telepítés kezdete: %s, befejezése: %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Telepítve"
 
@@ -12208,7 +12200,7 @@ msgstr "Az alapértelmezett eszközhöz nem találhatók sablonalapú grafikonok
 msgid "No templates were selected for import"
 msgstr "Nem lett kiválasztva importálandó sablon"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Nem írható"
 
@@ -12701,7 +12693,7 @@ msgstr "Figyelmeztetés"
 msgid "Web"
 msgstr "Web"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Írható"
 
@@ -12978,7 +12970,7 @@ msgstr "A bővítmény INFO-jának érvényes kompatibilitási verziót kell meg
 msgid "Plugin cannot be installed."
 msgstr "A bővítmény nem telepíthető."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Bővítmények"
 
@@ -14098,330 +14090,10 @@ msgstr "Varbind-ek"
 msgid "You must select at least one notification object."
 msgstr "Legalább egy értesítési objektumot ki kell választania."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Aláíró automatikus megbízhatóvá tétele"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Módosítások/különbségek"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Ellenőrizze a csomagtár fájlját a létező fájlokért, és keresse meg a hiányzót"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Szerzői jog"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Eszközosztály"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Különbségek"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Hiba a csomagban"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Hiba: Érvénytelen fájlútvonal."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Fájlkülönbségek ehhez: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Fájlnév"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Ha be van jelölve, a Kadupul automatikusan megbízhatónak tekinti az aláírót ennél és az attól származó bármely jövőbeli csomagnál."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Csomagfájlnevek importálása [ha egyiket sem jelöli ki, mindet importálja, jelölje be a szelektív importáláshoz]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Csomagsablonok importálása [ha egyiket sem jelöli ki, mindet importálja, jelölje be a szelektív importáláshoz]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "A bővítmény használatához először futtatnia kell a <b><i class=\"deviceUp\">genkey.php</i></b> szkriptet a bővítmény könyvtárában.  Ennek befejezése után lesz egy nyilvános és egy privát kulcsa a csomagok aláírásához."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Kulcsgenerálás szükséges a bővítmény használatához"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Helyi csomagimportáló fájl"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Árva elemek"
-
-#: package_import.php
-msgid "Package"
-msgstr "Csomag"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Csomag részletei"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Csomagimportálás"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "A csomagkulcs adatai nem találhatók"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "A csomag XML-fájlja sérült."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Az adatforrás- és grafikonsablon javasolt érték rekordjainak cseréje.  A grafikonok és adatforrások új neveket kapnak az adatlekérdezés újraindexelése után, vagy a javasolt értékek kényszerített cseréjével."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "További információért lásd a cacti.log fájlt.  Lehet, hogy API-kulcs hiba történt, a csomagot manipulálták, vagy a hely nem érhető el"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "További információért lásd a cacti.log fájlt.  Lehet, hogy API-kulcs hiba történt, a csomagot manipulálták, vagy a hely nem érhető el."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Sablontípus"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "A helyi gépen található *.xml.gz fájl, amelyet fel kíván tölteni és importálni."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "A(z) %s csomag importálása sikertelen volt"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "A(z) %s csomag importálása sikeres volt"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Az XML-fájl érvénytelennek tűnik.  Vegye fel a kapcsolatot a csomag szerzőjével"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "A csomag XML-fájljai nem léteznek"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "A(z) \"%s\" csomag letöltése vagy érvényesítése sikertelen volt"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "A csomag letöltése vagy érvényesítése sikertelen volt"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Az ideiglenes csomagfájl nem hozható létre."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Ezt a csomagszerzőt nem jelölte megbízhatónak.  Ha importálni szeretne, jelölje be a Szerző automatikus megbízhatóvá tétele jelölőnégyzetet"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "A bővítmény szerzője által megadott leírás."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Az elérhető műveletek: 'Telepítés', 'Aktiválás', 'Letiltás', 'Engedélyezés', 'Eltávolítás'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktív/telepített"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Biztosan el szeretné távolítani?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Konfigurálásra vár"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Frissítésre vár"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigurációs problémák"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Bővítmény letiltása"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Bővítmény engedélyezése"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Bővítmény engedélyezése helyben"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Bővítmény telepítése"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Betöltési sorrend"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Fő / távoli állapot"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nem található bővítmény"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nem kompatibilis"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nem kompatibilis, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Nincs telepítve"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Sorrend a következő bővítmény mögé"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Sorrend az előző bővítmény elé"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Bővítmény leírása"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Bővítményhiba"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Bővítménykezelés"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Bővítmény neve"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "A bővítménykönyvtárak nem tartalmazhatnak szóközöket"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "A(z) '%s' bővítménykönyvtárból hiányzik a setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "A bővítménykönyvtár hiányzik!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "A bővítménykönyvtár nem helyes.  '%s' kellene legyen, de '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "A bővítmény a Kadupul magjába van integrálva"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "A bővítményből hiányzik az INFO fájl"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "A bővítmény nem kompatibilis"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "A bővítmény nem kompatibilis (1.x előtti)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Követelmények"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "A bővítmény szerzője."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "A bővítmény betöltési sorrendje.  A betöltési sorrendet úgy módosíthatja, hogy először e szerint rendez, majd a bővítményt feljebb vagy lejjebb mozgatja."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "A bővítmény neve.  A nevet a könyvtár határozza meg, amelyben található."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "A bővítmény állapota."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "A bővítmény verziója."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Ehhez a bővítményhez a következő bővítményeket kell előbb telepíteni."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "A bővítmény nem telepíthető.  Előbb a következő bővítményeket kell telepíteni: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "A bővítmény nem telepíthető: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Az eltávolítás nem lehetséges.  Ehhez a bővítményhez szükség van a következőre: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Eltávolítás"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Bővítmény eltávolítása"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "A bővítmény eltávolítása minden bővítményadatot és -beállítást töröl.  Ha valóban el kívánja távolítani a bővítményt, kattintson lent az 'Eltávolítás' gombra.  Ellenkező esetben kattintson a 'Mégse' gombra"
 
 #: poller.php
 #, php-format
@@ -15195,127 +14867,6 @@ msgstr "Távoli adatgyűjtő állapota:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Most be van jelentkezve a <a href=\"%s\"><b>Kadupulba</b></a>. Az induláshoz kövesse az alábbi alapvető lépéseket."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Elérhető sablonok [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Válassza ki az XML-be exportálandó sablont."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Válassza ki a formátumot, amelyben az eredményül kapott XML-fájl kimenetét kéri."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Exportálandó eszközsablon"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Függőségek belefoglalása"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Kimeneti formátum"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Kimenet a böngészőbe (nyers XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Kimenet a böngészőbe (a Kadupulon belül)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Fájl mentése helyben"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Válassza ki a Kadupulból exportálni kívánt sablontípust."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Egyes sablonok a megfelelő működéshez a Kadupul más elemeire támaszkodnak. Határozottan ajánlott bejelölni ezt a jelölőnégyzetet, különben az eredményül kapott importálás sikertelen lehet."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "FIGYELEM: Exportálási hibák történtek. A részletekért frissítse a böngészőablakot!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Mit szeretne exportálni?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Függőségek"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "HIBA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Hiba a sablonban"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Létezik"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Az ideiglenes mappa nem érhető el, az importálási funkció le van tiltva"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Fájlnév"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Fájlok importálása [ Ha fájlok hiányoznak, keresse meg és telepítse őket a használat előtt ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Sablon importálása"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Sablonok importálása [ ha egyiket sem jelöli ki, mindet importálja, jelölje be a szelektív importáláshoz ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Teljesül: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Nem olvasható"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "További információért lásd a cacti.log fájlt, és ellenőrizze az XML-fájl szintaxisát.  A hiba részletei alább láthatók.<br><br><b>Hibák:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Egyes CDEF-elemek nem importálhatók exportálási hiba miatt! Vegye fel a kapcsolatot a sablon szolgáltatójával egy frissített exportért."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "A sablon importálása sikeres volt."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "A(z) \"%s\" sablon XML-fájljának érvényesítése sikertelen volt"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Nem teljesül: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16596,6 +16147,10 @@ msgstr "Következő indítás ideje:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Nincs lekérdezendő elem"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Nincs telepítve"
 
 #: utilities.php
 msgid "OID:"

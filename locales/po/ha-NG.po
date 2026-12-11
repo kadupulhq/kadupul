@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Hausa Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-22 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Hausa\n"
@@ -129,7 +128,7 @@ msgstr "Haɗa da Haɗaka"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Soke"
@@ -137,16 +136,14 @@ msgstr "Soke"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Share"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Share Tacewa"
 
@@ -202,7 +199,7 @@ msgstr "Ƙirƙiri Sabuwar Haɗaka daga Haɗaka"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "Cire haɗi da Haɗaka"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Je"
 
@@ -318,9 +315,8 @@ msgstr "Ba a Sami Jadawalai Ba"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Babu"
 
@@ -380,16 +376,16 @@ msgstr "Koma"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Bincika"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Saita/Sabunta Matatun"
 
@@ -1199,7 +1195,7 @@ msgstr "(Daga Na'ura: %s)"
 msgid "1 Minute"
 msgstr "Minti 1"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Mai aiki"
 
@@ -1208,8 +1204,8 @@ msgid "Aggregates"
 msgstr "Haɗaka"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Duka"
 
@@ -1350,8 +1346,8 @@ msgstr[1] "Goge duk <strong>Jadawalai</strong> waɗanda suka nuna waɗannan Tush
 msgid "Device"
 msgstr "Na'ura"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Kashe"
 
@@ -1386,7 +1382,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Gyara Jadawali: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Kunna"
@@ -1415,7 +1411,7 @@ msgid_plural "Leave all <strong>Graphs</strong> untouched."
 msgstr[0] "Bar <strong>Jadawali</strong> ba tare da taɓa shi ba."
 msgstr[1] "Bar duk <strong>Jadawalai</strong> ba tare da taɓa su ba."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Sabo"
 
@@ -1478,9 +1474,8 @@ msgid "Selected Data Template"
 msgstr "Samfurin Bayanan da Aka Zaɓa"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Matsayi"
 
@@ -1488,8 +1483,7 @@ msgstr "Matsayi"
 msgid "Supplemental Data Template Data"
 msgstr "Ƙarin Bayanan Samfurin Bayanai"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Sunan Samfuri"
 
@@ -2434,7 +2428,7 @@ msgstr "Masu Gudanar da Kadupul masu gatan Shigarwa/Haɓakawa ne kawai za su iya
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Akwai Shigarwa ko Haɓakawa da ke gudana."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Siga"
@@ -2675,7 +2669,6 @@ msgid "Access Points, Controllers"
 msgstr "Wuraren Shiga, Masu Sarrafawa"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Ayyuka"
 
@@ -3070,7 +3063,7 @@ msgstr "Ba a sami Tambayar Bayanai ba yayin Fitarwa. Da fatan za a gudanar da ru
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Filin Abun Tushen Bayanai yana riƙe da ƙimar da fom ɗin Tushen Bayanai zai ƙi."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Bayanin Tushen Bayanai"
 
@@ -3241,7 +3234,7 @@ msgstr "Kowane zagayen bincike, za a yi Sake Fihirisa. Yana da tsada sosai."
 msgid "Export Results"
 msgstr "Fitar da Sakamako"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Fitar da Samfura"
 
@@ -5108,7 +5101,7 @@ msgstr "Aikin Haɗawa"
 msgid "Consolidation Functions"
 msgstr "Ayyukan Haɗawa"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Ƙirƙiri Sabo daga Samfuri"
 
@@ -5128,7 +5121,7 @@ msgstr "Riƙe Bayanai"
 msgid "Data Source Active"
 msgstr "Tushen Bayanai Mai Aiki"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Soke Tushen Bayanai"
 
@@ -5307,19 +5300,19 @@ msgstr "Nau'in Abun Jadawali"
 msgid "Graph Options"
 msgstr "Zaɓuɓɓukan Jadawali"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Tsayin Samfurin Jadawali"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Tsarin Hoton Samfurin Jadawali"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Faɗin Samfurin Jadawali"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Soke Saitunan Samfurin Jadawali/Bayanai"
 
@@ -5380,7 +5373,7 @@ msgstr "Lambobi nawa ya kamata RRDtool ya ɗauka alamun y-axis suna da su? Wata�
 msgid "How many generations data is kept in the RRA."
 msgstr "Tsararraki nawa na bayanai ake adanawa a cikin RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Idan an zaɓa, Kadupul zai goge duk Abubuwan Jadawali daga Samfurin Jadawali da Jadawalan da ke da alaƙa waɗanda ba su cikin Samfurin Jadawali da aka shigo da shi."
 
@@ -5662,7 +5655,7 @@ msgstr "Karatu Kawai"
 msgid "Regular Expression Match"
 msgstr "Dacewar Regular Expression"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Cire Abubuwan Jadawalin Marayu"
 
@@ -5674,7 +5667,7 @@ msgstr "Nau'in Sake Jeri"
 msgid "Reordering of Graphs."
 msgstr "Sake Jera Jadawalai."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Maye Gurbin Tsarin Ƙimomin da Aka Ba da Shawara na Tambayar Bayanai"
 
@@ -5782,7 +5775,7 @@ msgstr "Sunan mai amfani na SNMP v3 na wannan na'ura."
 msgid "Scaling Options"
 msgstr "Zaɓuɓɓukan Sikeli"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Zaɓi Bayanin Tushen Bayanai.  Bayanin Tushen Bayanai yana sarrafa tazarar tattarawa, haɗa bayanai, da manufar riƙewa don Tushen Bayanan da suka fito."
 
@@ -5878,11 +5871,11 @@ msgstr "Sunan Filin da za a yi amfani da shi don wannan Abun Ƙa'ida."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Samfurin Jadawali da wannan Samfurin Haɗaɗɗen Jadawali ya ginu a kansa."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Tsayin da za a yi amfani da shi yayin shigo da ko sabunta Samfuran Jadawalai."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Tsarin Hoto da za a yi amfani da shi yayin shigo da ko sabunta Samfuran Jadawalai."
 
@@ -5902,7 +5895,7 @@ msgstr "Tsarin Kalmar Sauyawa don amfani a matsayin Kanun Bishiya.<br>Koma zuwa 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Tsarin Kalma (Regular Expression) da za a daidaita da shi.<br><strong>KAR</strong> a saka '/' mai rufewa!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Faɗin da za a yi amfani da shi yayin shigo da ko sabunta Samfuran Jadawalai."
 
@@ -6935,7 +6928,7 @@ msgstr "Sunan da Aka Bambance na ƙungiyar da mai amfani dole ne ya kasance memb
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Kana son cire haɓaka daga jadawalanka lokaci-lokaci? Idan haka ne, zaɓi yawan lokaci a ƙasa."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Imel"
 
@@ -9227,7 +9220,7 @@ msgstr "Babu Na'urori Masu Dacewa"
 msgid "No Tree Creation Criteria"
 msgstr "Babu Sharuddan Ƙirƙirar Bishiya"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Ba a Samu Ba"
 
@@ -9283,8 +9276,7 @@ msgid "Type"
 msgstr "Nau'i"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Ba a Sani ba"
 
@@ -10205,7 +10197,7 @@ msgid "Method: SMTP"
 msgstr "Hanya: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Babu / Ba Ya Aiki"
 
@@ -11592,7 +11584,7 @@ msgstr "Sabon Samfurin Jadawali: %s"
 msgid "Package Files"
 msgstr "Fayilolin Kunshi"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Bai Canja ba"
 
@@ -11729,7 +11721,7 @@ msgstr "An nuna misalin yadda ake saita izinin babban fayil a nan, ko da yake ka
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Duk teburan da plugins suka ƙirƙira na iya samun matsaloli da ke da alaƙa da teburan Kadupul Core idan ba a daidaita haɗin haruffa ba. Da fatan za a tabbatar an canza rumbun bayananka zuwa 'utf8mb4_unicode_ci' ta hanyar gudanar da mai zuwa: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Marubuci"
 
@@ -12012,7 +12004,7 @@ msgstr "Nemi Taimako"
 msgid "Get Started"
 msgstr "Fara Yanzu"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Shafin Farko"
 
@@ -12054,7 +12046,7 @@ msgstr "Idan an sami matsaloli, Ana ba da shawara sosai da ka share cache na bur
 msgid "Input Validation Whitelist Protection"
 msgstr "Kariyar Tabbatar da Shigarwa ta Whitelist"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Shigar"
 
@@ -12075,7 +12067,7 @@ msgstr "Zaɓuɓɓukan shigarwa:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "An fara shigarwa a %s, an kammala a %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "An Shigar"
 
@@ -12208,7 +12200,7 @@ msgstr "Ba a sami jadawalan samfuri na Na'urar Asali ba"
 msgid "No templates were selected for import"
 msgstr "Ba a zaɓi samfura don shigo da su ba"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Ba A Iya Rubutawa"
 
@@ -12701,7 +12693,7 @@ msgstr "Gargaɗi"
 msgid "Web"
 msgstr "Yanar Gizo"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Yana Rubutu"
 
@@ -12978,7 +12970,7 @@ msgstr "Plugin INFO dole ne ya bayyana nau'in compat mai inganci"
 msgid "Plugin cannot be installed."
 msgstr "Ba za a iya shigar da Plugin ba."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14098,330 +14090,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Dole ne ka zaɓi aƙalla abun sanarwa guda ɗaya."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Amince da Mai Sanya Hannu Ta Atomatik"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Canje-canje/Bambance-bambance"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Duba fayil ɗin ma'ajiyar kunshi don fayilolin da yakamata su wanzu kuma gano wanda ya ɓace"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Haƙƙin Mallaka"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Ajin na'ura"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Bambance-bambance"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Kuskure a cikin Kunshi"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Kuskure: Hanyar fayil ba daidai ba ce."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Bambance-bambancen Fayil na: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Sunan fayil"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Idan an zaɓa, Kadupul zai amince da Mai Sa Hannu kai tsaye don wannan da duk wasu Kunshe-kunshe na gaba daga wannan mawallafin."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Shigo da Sunayen Fayil na Kunshi [ Rashin zaɓar komai yana shigo da duka, Duba don shigo da zaɓaɓɓu ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Shigo da Samfuran Kunshi [ Rashin zaɓar komai yana shigo da duka, Duba don shigo da zaɓaɓɓu ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Domin amfani da wannan Plugin, dole ne ka fara gudanar da rubutun <b><i class=\"deviceUp\">genkey.php</i></b> a cikin kundin plugin. Da zarar an kammala hakan, za ka sami maɓallin jama'a da na sirri da ake amfani da su don sa hannu a kunshe-kunshen ka."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Ana Buƙatar Samar da Maɓalli Don Amfani da Plugin"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Fayil ɗin Shigo da Kunshi na Gida"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Marayu"
-
-#: package_import.php
-msgid "Package"
-msgstr "Kunshi"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Cikakken Bayanin Kunshe-kunshe"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Shigo da Kunshi"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Ba a Sami Bayanin Maɓallin Kunshi Ba"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Fayil ɗin XML na Kunshi Ya Lalace."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Maye Gurbin Rikodin Ƙimomin da Aka Ba da Shawara na Tushen Bayanai da Samfurin Jadawali. Jadawalai da Tusoshin Bayanai za su ɗauki sabbin sunaye ko dai bayan Sake Fihirisar Tambayar Bayanai ko ta amfani da tsarin tilas na Maye Gurbin Ƙimomin da Aka Ba da Shawara."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Duba cacti.log don ƙarin bayani.  Yana iya yiwuwa kun sami kuskuren Maɓallin API ko an taɓa kunshin, ko kuma wurin ba ya samuwa"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Duba cacti.log don ƙarin bayani.  Yana iya yiwuwa kun sami kuskuren Maɓallin API ko an taɓa kunshin, ko kuma wurin ba ya samuwa."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Nau'in Samfuri"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Fayil ɗin *.xml.gz da ke kan na'urarka ta Gida don Lodawa da Shigo da shi."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Shigo da Kunshin %s Ya Kasa"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "An Shigo da Kunshin %s Cikin Nasara"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Fayilolin XML suna kama da marasa inganci.  Da fatan za a tuntuɓi mawallafin kunshin"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Fayilolin XML na kunshin ba su wanzu ba"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Sauke ko tabbatar da kunshin \"%s\" ya kasa"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Sauke ko tabbatar da kunshin ya kasa"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "An kasa ƙirƙirar fayil ɗin kunshi na wucin gadi."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Ba ka Amince da wannan Mawallafin Kunshin ba.  Idan kana son shigo da shi, zaɓi akwatin Amince da Mawallafi Ta Atomatik"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Bayani da marubucin Plugins ya ba wa Plugin ɗin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Ayyukan da ake da su sun haɗa da 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Mai aiki/An Shigar"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ka tabbata kana son Cire Shigarwa?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Ana Jiran Saitawa"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Ana Jiran Haɓakawa"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Matsalolin Saitawa"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Kashe Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Kunna Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Kunna Plugin A Gida"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Shigar da Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Jerin Lodawa"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Matsayin Babba / Na Nesa"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Ba a Sami Plugins Ba"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ba Ya Dacewa"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ba Ya Dacewa, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Ba a Shigar Ba"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Jera Bayan Plugin Na Gaba"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Jera Kafin Plugin Na Baya"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Bayanin Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Kuskuren Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Gudanar da Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Sunan Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Kundin plugin ba za su iya ƙunsar sarari ba"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Kundin plugin '%s' ba shi da setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Kundin plugin ya ɓace!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Kundin plugin ba daidai ba ne. Ya kamata ya zama '%s' amma '%s' ne"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "An haɗa Plugin cikin tushen Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Plugin ba shi da fayil ɗin INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin ba ya dacewa"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin ba ya dacewa (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Yana Buƙata"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Mawallafin wannan Plugin ɗin."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Jerin loda Plugin ɗin.  Za ka iya canja jerin lodawar ta hanyar fara tsara shi, sannan motsa Plugin ko dai sama ko ƙasa."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Sunan wannan Plugin ɗin.  Kundin da yake ciki ne ke sarrafa sunan."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Matsayin wannan Plugin ɗin."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Sigar wannan Plugin ɗin."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Wannan Plugin ɗin yana buƙatar a fara shigar da Plugins masu zuwa."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "An Kasa Shigar da Plugin.  Dole ne a fara shigar da Plugins masu zuwa: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "An Kasa Shigar da Plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "An Kasa Cire Shigarwa.  Ana buƙatar wannan Plugin ta: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Cire Shigarwa"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Cire Shigarwar Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Cire shigarwar wannan Plugin zai share dukkan Bayanai da Saitunan Plugin.  Idan kana son Cire Shigarwar Plugin ɗin da gaske, danna 'Cire Shigarwa' a ƙasa.  In ba haka ba danna 'Soke'"
 
 #: poller.php
 #, php-format
@@ -15195,127 +14867,6 @@ msgstr "Matsayin Mai Tattara Bayanai na Nesa:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Yanzu ka shiga cikin <a href=\"%s\"><b>Kadupul</b></a>. Za ka iya bin waɗannan matakai masu sauƙi don farawa."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Samfuran da Ake Da Su [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Zaɓi Samfurin da za a fitar zuwa XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Zaɓi tsarin da za a fitar da fayil ɗin XML da aka samu a ciki."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Samfurin Na'ura don Fitarwa"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Haɗa da Abubuwan Dogaro"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Tsarin Fitarwa"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Fitar zuwa Burauza (XML na asali)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Fitar zuwa Burauza (cikin Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Ajiye Fayil a Gida"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Zaɓi nau'in Samfurin da kake son fitarwa daga Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Wasu samfura sun dogara da sauran abubuwa a cikin Kadupul don yin aiki yadda ya kamata. Ana ba da shawarar sosai ka zaɓi wannan akwatin ko kuma shigo da bayanan na iya kasawa."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "GARGAƊI: An Fuskanci Kurakuran Fitarwa. Sabunta Tagar Burauza don Cikakken Bayani!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Me kake son fitarwa?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Dogaro"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "KUSKURE"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Kuskure a cikin Samfuri"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Yana Wanzu"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Samun damar babban fayil na wucin gadi ya kasa, an kashe aikin shigo da bayanai"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Sunan Fayil"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Shigo da Fayiloli [ Idan Fayiloli sun ɓace, gano kuma a shigar kafin amfani ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Shigo da Samfuri"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Shigo da Samfura [ Rashin zaɓar komai yana shigo da duka, Duba don shigo da zaɓaɓɓu ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "An cika: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Ba A Iya Karantawa"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Duba cacti.log don ƙarin bayani, kuma duba fayil ɗin XML don tabbatar da ingancin nahawunsa.  An nuna bayanan kuskuren a ƙasa.<br><br><b>Kurakurai:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Wasu Abubuwan CDEF ba za su shigo ba saboda kuskuren fitarwa! Tuntuɓi mai samar da Samfuri don sabunta fitarwa."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Shigo da Samfuri Ya Yi Nasara."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Tabbatar da fayil ɗin XML na Samfuri \"%s\" ya kasa"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Bai cika ba: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16596,6 +16147,10 @@ msgstr "Lokacin Farawa na Gaba:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Babu abubuwa don poll"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Ba a Shigar Ba"
 
 #: utilities.php
 msgid "OID:"

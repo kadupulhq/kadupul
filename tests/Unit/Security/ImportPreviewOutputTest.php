@@ -3,6 +3,8 @@
 // SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// The Twig pages that replaced templates_import.php and package_import.php are
+// covered by tests/Symfony/TemplateExchangeRoutesTest.php; the CLI results stay here.
 test('import preview renders untrusted fields without active HTML', function ($payload, $renderer, $rowStatus) {
     $root = dirname(__DIR__, 3);
     $directory = sys_get_temp_dir() . '/import-preview-' . bin2hex(random_bytes(8));
@@ -25,29 +27,14 @@ function cacti_count($value) { return cacti_sizeof($value); }
 function get_current_page() { return 'preview-test.php'; }
 class CactiSecureHeaders { public static function getNonceAttribute() { return 'nonce="fixture"'; } }
 $config = array('poller_id' => 1, 'url_path' => '/', 'base_path' => $argv[1]);
-try { require $argv[1] . ($argv[3] === 'package' ? '/package_import.php' : '/templates_import.php'); } catch (RuntimeException $e) {
-    if ($e->getMessage() !== 'STOP_DISPATCH') throw $e;
-}
+require $argv[1] . '/lib/import.php';
 $payload = (string) simplexml_load_string('<template><name><![CDATA[' . $argv[2] . ']]></name></template>')->name;
 $templates = array('files' => array($payload => 'missing'), 'hash' => array(
     'type_name' => $payload, 'name' => $payload, 'status' => $argv[4],
     'deps' => array('hash' => $payload),
     'vals' => array('differences' => array($payload, '<span style="background-color:#ff0000">ff0000</span>'), 'orphans' => array($payload))
 ));
-if ($argv[3] === 'package') {
-    $device_classes = array();
-    $xmlfile = getcwd() . '/package.xml.gz';
-    file_put_contents($xmlfile, gzencode('<package><publickey>dGVzdA==</publickey><info><author>Test</author><homepage>Test</homepage><email>Test</email><version>1</version><copyright>Test</copyright></info></package>'));
-    unset($templates['files']);
-    $templates['hash']['package'] = 'fixture';
-    $templates['hash']['package_file'] = 'fixture.xml';
-    $templates['hash']['vals'] = array('fixture' => $templates['hash']['vals']);
-    import_display_package_data($templates, array(), 'fixture', $xmlfile, array());
-} elseif ($argv[3] === 'results') {
-    import_display_results(array('graph_template' => array(array('title' => $payload, 'result' => 'preview', 'type' => 'updated', 'differences' => $templates['hash']['vals']['differences']))), array(), true, true);
-} else {
-    display_template_data($templates);
-}
+import_display_results(array('graph_template' => array(array('title' => $payload, 'result' => 'preview', 'type' => 'updated', 'differences' => $templates['hash']['vals']['differences']))), array(), true, true);
 PHP;
     $coverage = $this->getTestResultObject()->getCodeCoverage();
     if ($coverage !== null) {
@@ -111,4 +98,4 @@ PHP;
     '<script>alert(1)</script><iframe srcdoc="unsafe"></iframe>',
     '<a href="javascript:alert(1)" onclick="alert(2)">link</a>',
     '<span style="background-image:url(javascript:alert(1))" onmouseover="alert(2)">value</span>',
-))->with(array('template', 'package', 'results'))->with(array('updated', 'new', 'damaged', 'unchanged', '\" onmouseover=\"alert(9)'));
+))->with(array('results'))->with(array('updated', 'new', 'damaged', 'unchanged', '\" onmouseover=\"alert(9)'));

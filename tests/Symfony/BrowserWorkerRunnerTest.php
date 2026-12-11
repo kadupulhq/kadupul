@@ -11,8 +11,10 @@ namespace Kadupul\Tests;
 
 use Kadupul\IdentityAccess\Contract\BrowserSession;
 use Kadupul\Platform\Contract\BrowserWorkerMode;
+use Kadupul\Platform\Contract\BrowserWorkerNotStarted;
 use Kadupul\Platform\Contract\DatabaseConnection;
 use Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerDenied;
+use Kadupul\Platform\Infrastructure\Legacy\BrowserWorkerUnavailable;
 use Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\LegacyBrowserWorkerRunner;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -197,6 +199,20 @@ WORKER);
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('configured PHP interpreter is unavailable');
         $this->runner('POST', binary: $this->directory . '/missing-php')->run('legacy-probe.php', [], 7, mode: BrowserWorkerMode::Mutation);
+    }
+
+    public function testAMissingSessionCookieNameIsAWorkerThatNeverStarted(): void
+    {
+        file_put_contents($this->directory . '/include/config.php', '<?php $url_path = "/nested/"; $cacti_session_name = "";');
+        file_put_contents($this->directory . '/bin/legacy-probe.php', '<?php file_put_contents(__DIR__."/started", "unexpected");');
+        try {
+            $this->runner('GET')->run('legacy-probe.php', [], 7, forwardRequest: false);
+            self::fail('Started a worker without the session cookie name.');
+        } catch (BrowserWorkerUnavailable $error) {
+            self::assertInstanceOf(BrowserWorkerNotStarted::class, $error);
+            self::assertSame('The console session cookie name is unavailable.', $error->getMessage());
+        }
+        self::assertFileDoesNotExist($this->directory . '/bin/started');
     }
 
     public function testAFalseConfigurationQueryStopsBeforeStartingAnyWorker(): void

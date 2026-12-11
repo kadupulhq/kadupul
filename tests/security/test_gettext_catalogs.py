@@ -145,6 +145,19 @@ class GettextCatalogIntegrityTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PO source locations"):
             verify(ROOT, self.catalogs)
 
+    def test_recorded_build_time_is_rejected(self):
+        for name in ("cacti.pot", "fr-FR.po"):
+            with self.subTest(catalog=name):
+                path = self.catalogs / "po" / name
+                original = path.read_text()
+                self.assertNotIn("POT-Creation-Date", original)
+                stamped = original.replace('"Report-Msgid-Bugs-To:', '"POT-Creation-Date: 2026-12-09 21:55-0800\\n"\n"Report-Msgid-Bugs-To:', 1)
+                self.assertNotEqual(original, stamped)
+                path.write_text(stamped)
+                with self.assertRaisesRegex(ValueError, "records a build time"):
+                    verify(ROOT, self.catalogs)
+                path.write_text(original)
+
     def test_line_numbered_reference_is_rejected(self):
         for name in ("cacti.pot", "fr-FR.po"):
             with self.subTest(catalog=name):

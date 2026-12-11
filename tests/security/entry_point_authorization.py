@@ -186,6 +186,7 @@ def has_feature_realm(entry):
     legacy = {'gprint_presets.php', 'vdef.php', 'cdef.php', 'automation_templates.php', 'automation_snmp.php', 'automation_networks.php', 'automation_devices.php', 'color_templates.php',
               'color_templates_items.php', 'aggregate_templates.php', 'host_templates.php',
               'color.php', 'links.php', 'data_input.php', 'rrdcheck.php', 'data_source_profiles.php', 'graph_templates_inputs.php',
+              'templates_export.php', 'templates_import.php', 'package_import.php',
               'data_queries.php', 'data_debug.php', 'rrdcleaner.php', 'spikekill.php'}
     prefixes = ('queue-inspection', 'graph-presentation', 'collection-references', 'function-references',
                 'template-dependencies', 'references', 'operations', 'report-plugin', 'usage',
@@ -196,6 +197,7 @@ def has_feature_realm(entry):
                 'inventory/device-templates', 'graphing/colors', 'links', 'data-inputs',
                 'utilities/rrd-check', 'utilities/rrd-cleaner', 'graphing/spike-removal', 'utilities/system', 'graphing/data-source-profiles', 'graphing/data-source-debug', 'graphing/graph-templates', 'management',
                 'templates/devices', 'templates/graphs', 'templates/data-sources', 'templates/aggregates',
+                'templates/export', 'templates/import', 'templates/packages',
                 'data-collection/queries', 'automation/snmp-options', 'automation/graph-rules',
                 'automation/tree-rules', 'automation/networks', 'utilities/notification-receivers',
                 'administration/users', 'administration/user-groups', 'administration/domains', 'automation/discovered-devices', 'data-collection/collectors', 'graphing/trees', 'utilities/rrd-candidates', 'utilities/snmp-objects', 'utilities/snmp-notifications', 'utilities/login-history', 'alerting')
@@ -809,8 +811,9 @@ def main():
                 failures.append('%s: denied path answered HTTP %d' % (path, response['status']))
             observed.setdefault('web-server-denied status:%d' % response['status'], []).append(path)
 
-        # Guest pass: with a guest user set as the Settings page stores it,
-        # guest-or-* pages admit an anonymous caller; realtime additionally requires realm 25.
+        # Guest pass: with a guest user set as the Settings page stores it, an
+        # anonymous caller acts as the guest, and a guest-or-realm:N page admits
+        # it only when the guest holds realm N, as for any signed-in user.
         rig.sql("INSERT INTO settings (name, value) SELECT 'guest_user', id FROM user_auth WHERE username = 'guest' "
                 "ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);")
         if rig.sql("SELECT value FROM settings WHERE name = 'guest_user'").strip() in ('', '0'):
@@ -824,10 +827,9 @@ def main():
             counted += 1
             response = Client(base).request(path)
             observed.setdefault('guest realtime without realm', []).append(path)
-            # The default action reports the existing denial message; init
-            # refuses silently. Neither response may render realtime controls.
-            denied_body = 'Permission Denied' if path == 'graph_realtime.php' else ''
-            if response['status'] != 403 or response['body'].strip() != denied_body or response['admin_layout']:
+            # The page realm check in include/auth.php refuses the guest before
+            # the page renders anything, as it does for a signed-in user.
+            if refusal(response) != 'permission-denied' or response['admin_layout']:
                 failures.append('guest realtime without realm was not stopped before rendering: ' + path)
         rig.sql("INSERT INTO user_auth_realm (user_id, realm_id) SELECT id, 25 FROM user_auth WHERE username = 'guest';")
         counted += 1
@@ -836,6 +838,8 @@ def main():
         if response['status'] != 200 or refusal(response) is not None:
             failures.append('guest realtime with realm was not admitted')
         rig.sql("DELETE FROM user_auth_realm WHERE realm_id = 25 AND user_id = (SELECT id FROM user_auth WHERE username = 'guest');")
+        guest_realms = set(rig.sql("SELECT r.realm_id FROM user_auth_realm r JOIN user_auth u ON u.id = r.user_id "
+                                   "WHERE u.username = 'guest'").split())
         for entry, gate, detail in rows:
             if gate == 'symfony:forward':
                 gate, detail = routes['app.php' + detail.rsplit('app.php', 1)[1]]
@@ -855,8 +859,11 @@ def main():
             response = Client(base).request(url, None if get_allowed else {})
             verdict = refusal(response)
             observed.setdefault('guest-pass %s %s' % ('guest-or-*' if guest_page else 'gated', verdict or 'admitted'), []).append(url)
-            if guest_page and verdict is not None:
+            guest_admitted = guest_page and (gate == 'guest-or-authenticated' or gate.removeprefix('guest-or-realm:') in guest_realms)
+            if guest_admitted and verdict is not None:
                 failures.append('guest pass %s: guest page refused an anonymous caller (%s)' % (url, verdict))
+            elif guest_page and not guest_admitted and verdict != 'permission-denied':
+                failures.append('guest pass %s: guest page admitted a guest without %s (%s)' % (url, gate, verdict or 'admitted'))
             elif not guest_page and verdict is None:
                 failures.append('guest pass %s: not refused with a guest user set (HTTP %d)' % (url, response['status']))
         rig.sql("UPDATE settings SET value = '0' WHERE name = 'guest_user';")

@@ -69,12 +69,6 @@ const SELF_GATED = [
         'own session check; action=checkpass answers anonymously with the password policy verdict',
         'refusal',
     ],
-    'csp_report.php' => [
-        'anonymous-allowed',
-        "require_once(__DIR__ . '/lib/csp_report_endpoint.php')",
-        'CSP violation report sink; browsers post reports without credentials',
-        'anchor',
-    ],
     'graph_realtime.php' => [
         'realm:25',
         '$user_id < 1 || !is_realm_allowed(25)',
@@ -108,6 +102,7 @@ const UNGATED = [];
 // Symfony routes that deliberately answer without an actor.
 const ANONYMOUS_ROUTES = [
     'health' => 'liveness probe; returns a fixed status document',
+    'platform_csp_report' => 'CSP violation report sink; browsers post reports without credentials; bounded body, per-address log cap, no session or database read',
     'platform_console_login_post' => 'compatibility POST uses a fixed installation login URL and preserves the body with 307; no request-selected destination',
 ];
 // Actions that read the actor without the guard shape, traced by hand. The
@@ -123,8 +118,8 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'install/install.php' => '1df3a504b3dbca8b1c894412621d5e3fcc842414ce92dbfa231f4d1102d633b9',
     'install/background.php' => 'e5f6566d90a88eae13d0fa05c7d818a876f968bb75a37083f570d86642bbf237',
     'install/installer-bootstrap.php' => '1dc2ba4f219239ebf06e6f1da1d0423ef1203314244cec3a27b21a013b596793',
-    'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
-    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
+    'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697',
+    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -139,8 +134,8 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/NativeAccountLockoutStatus.php' => 'e81e2186bc6ccebf82a2af65a1a15528485a134651ec8c5507a314dfd426f469',
     'src/IdentityAccess/Infrastructure/Legacy/NativeSessionRevocation.php' => 'f2fdce34944fc5cd44f4f181b6fefdf2140d71d73a0d45306c2c9646e4375348',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'config/services.yaml' => '61f7344055a0bdce4fc352c5c824fffd3d3716a5ba4afcab3dac59c1a011fe2b',
-    'bin/legacy-installer.php' => 'b03baf05027f35662531c1f08721352bfcd81247c560496fbed633672d8680bf',
+    'config/services.yaml' => 'a5c3bc7b6cbce11f66badbb66c5370bd684ca77d842ea29ccae14a57f0d9d676',
+    'bin/legacy-installer.php' => '2dd7e716d0034718c1cc8bb351605125e2820101279929ed8bdfb4764d411a19',
     'src/Platform/Application/Installer/InstallerWorkflow.php' => 'ab3dfe5d24d3299fa812959cedbae0371f7fa5091ad45dd607f23b27bd378f78',
     'src/Platform/Application/Installer/InstallerBackend.php' => 'a970bf951de3274bb1953d55aa177c9793990f0a1b7baa35a539187aa0f0133b',
     'src/Platform/Infrastructure/Legacy/NativeInstallerBackend.php' => '6b11ad7d441289c208055c5f0ebc8ddf339b03c56d169d5c406a5f5b5755c584',
@@ -150,10 +145,10 @@ const INSTALLER_AUTHENTICATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/InstallerWebContext.php' => 'f41b35432ad9702c688b86283a474cd3bc11a39a6f68cae7f5169b5db539a725',
     'src/Platform/Infrastructure/Symfony/Controller/InstallerController.php' => 'ceb30d4a494fa90f949aef9ae67aaee3502ef2e4c4f2fec0be41ba5c5c9ccbf7',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
-    'bin/legacy-installer-verification.php' => '590649346f748a87b593da5eaa8aed20eacdb3b67c7aa890ff6222c120dc4fbd',
+    'bin/legacy-installer-verification.php' => 'cfa7b428cbf47633387211fbdaacf71cf72d4bdb7c09d8c126872399b05a9578',
     'src/Platform/Application/Installer/VerifyInstallationOperation.php' => '61a12e8468fa852d35686b98c02a64efb5a3ecd2530abb75dd717faf02fc1510',
     'src/Platform/Infrastructure/Legacy/NativeOperationalEvidence.php' => '8f213f004b5ae9df6ed20d3436502918c5b9b6dcfc5c198beff5aa885e217a4e',
-    'lib/installer.php' => 'ace8b16fba22e109b642df41165fdd7e35033d2e538decf413504d3becaf9bf2',
+    'lib/installer.php' => '6eb7030484a3c20b30446972cd8a6713ed7b4d413ef389c153d9e751e6cc4d2b',
     'src/Platform/Application/Installer/InstallationActions.php' => '9b588cab6c2b1a94683dc99c92ad6d82941ade2e832ef923caa1e21809802472',
     'src/Platform/Application/Installer/InstallationExecution.php' => 'f9db102b39cff8bcca6d2bb9fb6100aa51fd78c211ec08081db6ab466ff7602f',
     'src/Platform/Domain/Installer/InstallationMode.php' => '71e56d248203b9c4f5b832795dc07c929cbdd7a74260602fb912ce198da4956c',
@@ -173,7 +168,7 @@ const ASSET_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
     'src/IdentityAccess/Infrastructure/Cli/CliConsoleAccess.php' => 'edfe9da71e4f5d68ed466ad87f67af03f16e50d652b01df0bca28ea3d7200106',
     'src/Platform/Infrastructure/Legacy/CollectorIdentity.php' => 'd79950f41ab9b026bc5f18204d00af252b53c19205a7db4f029c86f5513bf7e8',
-    'config/services.yaml' => '61f7344055a0bdce4fc352c5c824fffd3d3716a5ba4afcab3dac59c1a011fe2b',
+    'config/services.yaml' => 'a5c3bc7b6cbce11f66badbb66c5370bd684ca77d842ea29ccae14a57f0d9d676',
 ];
 
 function asset_authentication_review(string $root): ?string
@@ -310,7 +305,7 @@ const ABOUT_ACCESS_ADAPTER = 'Kadupul\IdentityAccess\Infrastructure\Legacy\Legac
 // service binding. A changed helper or binding must be reviewed again.
 const ABOUT_AUTHENTICATION_SOURCES = [
     'lib/session_metadata.php' => '5f6dbc41496610da1404620d84494c3833485be60ab4ec90091540d29230c5e3',
-    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
+    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -332,7 +327,7 @@ const ABOUT_AUTHENTICATION_SOURCES = [
     'src/IdentityAccess/Infrastructure/Legacy/AuthenticationDatabaseSessionHandler.php' => 'f49399fdaba341da56ca6727655662b626f1e0e40aa398ca17f44a776d7523c7',
     'src/IdentityAccess/Infrastructure/Legacy/SharedSession.php' => '772346742252566b3d5103159b0ed20d8bfa74d68c9337b286204942524d9b07',
     'src/IdentityAccess/Infrastructure/Legacy/ReadOnlyDatabaseSessionHandler.php' => '50b750792fb499b0254a5123aed3a5144b7e0ce737b2ac6c0ff997b9d438246a',
-    'config/services.yaml' => '61f7344055a0bdce4fc352c5c824fffd3d3716a5ba4afcab3dac59c1a011fe2b',
+    'config/services.yaml' => 'a5c3bc7b6cbce11f66badbb66c5370bd684ca77d842ea29ccae14a57f0d9d676',
 ];
 
 // The IdentityAccess types whose check methods count as a gate. The adapter
@@ -2345,9 +2340,9 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => 'ad4f91af43e94e467eb4c297fe3d964476ad5027a993e5bcbaa293535bb70b0b',
+    'config/packages/framework.yaml' => '435d51264be4b8ebc64feb099badff6cf649cd93f6df07d60d847ed8515fca74',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
-    'config/routes.yaml' => '2f0f862c7962adc779c325cd4b138d07fc7a9364c0f0f545f7bdc60409918e5e',
+    'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '030b9f7a8b0bbd936cde923d58a1a652faeebedb4541de9116f89917325eb14b',
     'src/IdentityAccess/Application/Query/CurrentActor.php' => '30e90e34b52f2112794ae68c894fc3fb8ff599ff75fe0d49a90727de153f7a73',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyAuthenticatedSession.php' => '4a40bb40e36f0b1ccdd095b8e387acc9937899787a1d09f97b0d2f6bbe1c2e25',
@@ -2355,7 +2350,7 @@ const NATIVE_SESSION_FIREWALL_SOURCES = [
     'src/Platform/Infrastructure/Symfony/Controller/AboutController.php' => '1d37faf43b29a69b37b2059ff0e593f10784f1b85308a238293ecfe2cddbaac6',
     'src/Platform/Infrastructure/Symfony/Controller/LegacyAboutController.php' => '7085680d76b359c646c97123aa78258117cb28347a7198faba1f86d8d1e93821',
     'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionAuthenticator.php' => '9aca9338880e00981350e7ce6a156aca83c9a55f733afad2cbc0ac46400640ba',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '564dd21d9af51a344d0d86c12aeace377bc198188e12f12b24fdddd5a7041a89',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
     'src/IdentityAccess/Infrastructure/Symfony/Security/RequestAuthenticationReset.php' => 'eb8b57257e4f913f9e7da76f9503d293c1776ff5f13d98841eeed525ad386f67',
     'src/IdentityAccess/Infrastructure/Symfony/Security/SessionIdentity.php' => '637fdf94d39497981f51144dd71ea4638830e036afd4723fd482e175070cf331',
 ];
@@ -2370,10 +2365,10 @@ const LOGOUT_PRESENTATION_SOURCES = [
     'src/Platform/Infrastructure/Symfony/ConsoleHomeResponse.php' => '29e1d07cce24ff7340adfe54be46bfa226c4dc2c679d09a8d64bbbe6af14638a',
     'src/Platform/Infrastructure/Symfony/SecurityHeaders.php' => 'd3b6032a8e78e34e7693ddaae0d9924286aee5891ec6b647ba3f04d4f5d58598',
     'templates/platform/logout_message.html.twig' => '2152ed3bac35d1e62b9461f2d295ba5ec05a28363552c2f3127f678c8f325966',
-    'include/auth.php' => 'f22d6b14df1f200ce7ca29ee3e2b8de9f319a3972dd6d0441b6962e91721801f',
+    'include/auth.php' => 'f741e672a88463b8869e07c0638ef81ecf7d87b25172568ceeeb06e7b76e9697',
     'include/global.php' => 'd3b34a027c474472c32d95f4df1c0b30fe00a406daab99a24df1a65093618b48',
     'include/csrf.php' => '504f215b1c0fd3f671fe34def1b4c9c3653f2e51c03d76b22c63f969e2577268',
-    'lib/auth.php' => '5d1b6ecfeceb90c0f49cd8750688108520cf6da749f4fea6605eabf5bcb15c96',
+    'lib/auth.php' => '2bf6bb942e715cd1671319a38529249c73e626ecc2e485d8dc1ab47a66f08429',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyPasswordHasher.php' => 'b22d6e89f46d464025af19df88131ec7c7ab3537a7541f9f75b43e697b504602',
     'src/IdentityAccess/Application/Port/LocalCredentials.php' => '432479473a433f8d56f87ff25d7b5fe371bcbf550c566301a48de2beeb2149dd',
     'src/IdentityAccess/Application/Command/VerifyLocalCredentials.php' => '4ff595b598d8abb098fa79f115510ac3c274f15a51a5cbded312b28307f5200f',
@@ -2431,15 +2426,24 @@ const NATIVE_SESSION_FIREWALL_ROUTES = [
 ];
 
 // Routes decided by Symfony Security voters behind the native session firewall:
-// route name => [controller, path, grant]. The firewall is reviewed above; these
-// are the reviewed bytes of the controllers, their gate and the voters.
+// route name => [controller, path, grant, action method]. The firewall is reviewed
+// above; these are the reviewed bytes of the controllers, their gate and the voter.
 const VOTER_ROUTES = [
-    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)'],
-    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
-    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation'],
-    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates'],
-    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
-    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation'],
+    'platform_rrd_cleaner' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerController.php', '/utilities/rrd-cleaner', 'ConsoleAccess realm 8 + realm 15 (voter)', '__invoke'],
+    'platform_rrd_cleaner_action' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerActionController.php', '/utilities/rrd-cleaner/actions/{operation}', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation', '__invoke'],
+    'platform_rrd_cleaner_rescan' => ['src/Platform/Infrastructure/Symfony/Controller/RrdCleanerRescanController.php', '/utilities/rrd-cleaner/rescan', 'ConsoleAccess realm 8 + realm 15 (voter); CSRF before mutation', '__invoke'],
+    'platform_rrd_cleaner_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyRrdCleanerController.php', '/utilities/rrd-cleaner/legacy', 'ConsoleAccess realm 8 + realm 15 (voter); never mutates', '__invoke'],
+    'graphing_spike_removal' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation', '__invoke'],
+    'graphing_spike_removal_legacy' => ['src/Graphing/Infrastructure/Symfony/Controller/SpikeRemovalController.php', '/graphing/spike-removal/legacy', 'AuthenticatedAccess + realm 1043 (voter) + graph visibility (voter); CSRF before mutation', '__invoke'],
+    'platform_template_export' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php', '/templates/export', 'ConsoleAccess realm 8 + realm 16 (voter); CSRF before export', '__invoke'],
+    'platform_template_export_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/export/legacy', 'ConsoleAccess realm 8 + realm 16 (voter); never exports', '__invoke'],
+    'platform_template_import' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/import', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before staging', 'upload'],
+    'platform_template_import_confirm' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/import/confirm', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before mutation', 'confirm'],
+    'platform_template_import_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/import/legacy', 'ConsoleAccess realm 8 + realm 17 (voter); never mutates', '__invoke'],
+    'platform_package_import' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF and signature before staging', 'upload'],
+    'platform_package_import_confirm' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/confirm', 'ConsoleAccess realm 8 + realm 17 (voter); CSRF before mutation', 'confirm'],
+    'platform_package_import_legacy' => ['src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php', '/templates/packages/legacy', 'ConsoleAccess realm 8 + realm 17 (voter); never mutates', '__invoke'],
+    'platform_package_diff' => ['src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php', '/templates/packages/diff', 'ConsoleAccess realm 8 + realm 17 (voter); read-only, own staged upload', 'diff'],
 ];
 
 const VOTER_ROUTE_SOURCES = [
@@ -2452,6 +2456,10 @@ const VOTER_ROUTE_SOURCES = [
     'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ResourceAccessVoter.php' => '71550c2bb78caa499cb33ae3d7e818b00cf9ccf4d38d647d37bc133a944042ab',
     'src/IdentityAccess/Infrastructure/Legacy/LegacyResourceAccess.php' => 'bfc3368ae0923576a54ef13063776e1ee45f9621f76323c33204beb4c3b12457',
+    'src/Platform/Infrastructure/Symfony/TemplateExchangeGate.php' => 'd207eb3641199b87c3da1d08faec1b503d6d8f08d24efdd14923030be5f9bf8c',
+    'src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php' => '51a06000fbfd7677e50e9cefff0e9ea5fc34f6bb5c930cd04f76f71c4e71837f',
+    'src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php' => '2ac1e93ccdd3f738718bf4342985ce720060c24bb23282838a1958f49b4d3275',
+    'src/Platform/Infrastructure/Symfony/Controller/LegacyTemplateExchangeController.php' => '664cdfd91e50ae6cbdbd700bb910a51fc5c0dc8396cd64ecd7ad0568db3bcc86',
 ];
 
 function voter_routes_reviewed(string $root): bool
@@ -2493,7 +2501,7 @@ const TREE_ACCESS_SOURCES = [
 
 // Reviewed list admission includes the route-to-screen-to-realm mapping.
 const ADMINISTRATION_LIST_ACCESS_SOURCES = [
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
     'src/Navigation/Application/Query/ViewAdministrationList.php' => '0ade5f27d35fbe6fe590f8fe8f32e54ccf8b489658bf02d82a31cffd4a99d177',
     'src/Navigation/Infrastructure/Symfony/Controller/AdministrationListController.php' => '5bd595a60cba44d1c7d83f4a5a5b0ad2a5347e5ce04292602c68d74965cac331',
@@ -2513,7 +2521,7 @@ const MANAGEMENT_CATALOG_ACCESS_SOURCES = [
 // needs a fresh review.
 const RELATIONSHIP_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Persistence/ParentRelationshipAccess.php' => '5f8cea5579e4b0a18842f324f54565fe2fe0e804d923db97fbde29d2e7d3449d',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
     'src/Navigation/Contract/Relationships/RelationshipScreen.php' => '5763fc6bd26566b5af5697879b44768181aec5a65c23459439fd5535a377c1bd',
     'src/Navigation/Application/Query/ViewRelationships.php' => '042101dd27f1a5b623fce8ed03d13377bdaa4a52a0c63d55f572ba8ba735840f',
@@ -2550,7 +2558,7 @@ const TEMPLATE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/TemplateDetailsController.php' => '556f169fcc287c13b6396c2beb76b70425ec32f864007492ee4a80f94ea9925b',
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredTemplateDetailsAccess.php' => 'da74a2ed34dba3fc9347aaa11b832b6811b5383ee67652c2948e067dca4b6906',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2561,7 +2569,7 @@ const CONFIGURATION_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/ConfigurationDetailsController.php' => '1c6dad8b504122f964db6425994ffc3fb886d0002b1e945f1e00c0222b4b7a8d',
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredConfigurationDetailsAccess.php' => '5a0fbe7e48fd86d0145aeaf06808bee2d6d85983756c5ae96e7796e7729a614f',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2573,7 +2581,7 @@ const USAGE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/UsageDetailsController.php' => 'aa610898ab56ca5eebecaf2821629508ccfe33b9a6da52e21c1dfdcc25a32359',
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredUsageDetailsAccess.php' => '1efafea811691c27d8973582ac9c8642edc20a06dd16e953f64e0deabda52eee',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2598,7 +2606,7 @@ const OPERATIONAL_STATUS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/OperationalStatusController.php' => '2d1006f7537ff91a3d7452e38f0697125f4940a5fc2754e8314ab2ad35b3e551',
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredOperationalStatusAccess.php' => 'fb6cda494fb3fa8db17d4dba14dcb64ef34bdc6ceaa0b2069c1e407c77224ac6',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2611,7 +2619,7 @@ const REFERENCE_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredReferenceDetailsAccess.php' => 'f82aef1868f7c6650d645b0e09504a067ab3efe35c6cd3d9b5ebbf9209573eac',
     'src/Navigation/Infrastructure/Persistence/DbalReferenceDetails.php' => 'f51a0eabebfd2fc6859b9527f4958cc2008d643289f4009f1bc21c290bb937b2',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Infrastructure/Persistence/DbalManagementCatalogAccess.php' => 'fbbf289cd99a459a124a0f966da391f23ee8137a83719afaf002d2c64cb496b0',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
     'src/Navigation/Contract/Management/CatalogScreen.php' => '679111a16bfa50907970c54fa205d8915a2ce1464589c09bf0059ad5df363010',
@@ -2625,7 +2633,7 @@ const TEMPLATE_DEPENDENCY_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredTemplateDependencyAccess.php' => '0bb2d5aac0afbd421b7a3192227c8555069701cf22c808f39da1d8eba68f5d2e',
     'src/Navigation/Infrastructure/Persistence/DbalTemplateDependencies.php' => 'f6a37a03772211e2531b4e00980c257a22f7682c006d7ab9f3dacf84c2feeb7d',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
     'src/Graphing/Contract/ProfileReadAccess.php' => '78b46605403403a03c8e74c1c63f1b639724ad7ab738a37083ca4069b61fefe7',
     'src/Graphing/Contract/ProfileReadDenied.php' => '893616825a1147ae94b2cda9285a037b2edc3705f0b3a90819a3685d07eccb66',
@@ -2642,7 +2650,7 @@ const FUNCTION_REFERENCE_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredFunctionReferenceAccess.php' => 'ac002306160d349b36b372da6d9b80a8cc8ad99f78495dade3e39b569fddce0d',
     'src/Navigation/Infrastructure/Persistence/DbalFunctionReferences.php' => '5f064739d3cd42800f0911df81a5704e513483bce40e01f3594aee16b1faceaa',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
     'src/GraphDefinition/Contract/FunctionReadAccess.php' => '74dea95032293677505111449aca12b1596bd66eb8a800f9700b8a5ca5e072e9',
     'src/GraphDefinition/Contract/FunctionReadDenied.php' => '62354adc34353200088e69daf2788aa17496bda1b8d123b720d50cdc16d53ff6',
@@ -2658,7 +2666,7 @@ const COLLECTION_DETAILS_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredCollectionDetailsAccess.php' => 'bc37128a377fea57abfee99bb85820119c0c35a38018be8ae0dad29831f687bb',
     'src/Navigation/Infrastructure/Persistence/DbalCollectionDetails.php' => '4d979eb15347f4fc9b26911fb5316b7315c0681b2648ac07f879c3914bcdcd3f',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2669,7 +2677,7 @@ const GRAPH_PRESENTATION_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredGraphPresentationAccess.php' => 'de8133c6a094b99155dd757863424db5c21394d47edb86edb66d52140f584787',
     'src/Navigation/Infrastructure/Persistence/DbalGraphPresentation.php' => 'd2fffe1bf7610c9c844e54d6ec04878cd4a110a94ea8c35047165b22ec98acd7',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -2680,7 +2688,7 @@ const QUEUE_INSPECTION_ACCESS_SOURCES = [
     'src/Navigation/Infrastructure/Symfony/Controller/DetailsResponse.php' => '31cdc8e3c0d0009edabee2d8295494dccef7e5d8c56d3ffe5102e323d2be6678',
     'src/Navigation/Infrastructure/Persistence/RequiredQueueInspectionAccess.php' => 'd9b087c7c0d48d14021dc76074e853ba083ee3320346debd5fe142eae742f03f',
     'src/Navigation/Infrastructure/Persistence/DbalQueueInspection.php' => 'c1eb84657775db01d85c947704db4c4b92a405cfdffa954a18da11a062bf589f',
-    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c9c3dc92311dec0ba40eafc3cd69a2eeb14bc449b025da8e73a080b25344d7c1',
+    'src/Navigation/Infrastructure/Persistence/DbalAdministrationListAccess.php' => 'c680d6e7f6acc37312178639a1085eec99e195cdfd44a04605435479ddebb9b1',
     'src/Navigation/Contract/Administration/ListScreen.php' => 'd59dca9d124d0853fc9febdd2c4f3907d7cae975f50b9a9e556055499f54ce02',
 ];
 
@@ -4509,6 +4517,18 @@ const REVIEWED_FEATURE_ACCESS = [
             'src/Graphing/Infrastructure/Legacy/LegacyPdoSql.php' => '27296cf4d8f2097ff73c9807b0fb9aa0eb0d73aad85f26fd5fd5f55f822da6c7',
         ],
     ],
+    // Plugin Management: RealmVoter realms 8 and 101 before the list or any plugin worker.
+    '/plugins' => [
+        'label' => 'plugin management',
+        'realm' => 101,
+        'contract' => 'Kadupul\\Extensions\\Application\\Port\\PluginManagementAccess',
+        'adapter' => 'Kadupul\\Extensions\\Infrastructure\\Symfony\\SecurityPluginManagementAccess',
+        'sources' => [
+            'src/Extensions/Infrastructure/Symfony/SecurityPluginManagementAccess.php' => 'f5655ee0704fe7785d8175d31518db6643423a277ffa58c337b3cad273f3008c',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/RealmVoter.php' => 'a2cc17771eb03bbb6a3b20546cfd7d7e48a618a718179f4e1877697f4e0f9a1d',
+            'src/IdentityAccess/Infrastructure/Symfony/Security/NativeSessionRoutes.php' => '1889341c37f03887c80bd31abb295e78a1bb2c4fb24c6dc799fadc2d82af899f',
+        ],
+    ],
     '/utilities/rrd-check' => [
         'label' => 'RRD check',
         'realm' => 15,
@@ -5002,9 +5022,9 @@ function symfony_routes(string $root, array $files): array
                             continue;
                         }
                         if (isset(VOTER_ROUTES[$route['name']])) {
-                            [$controller, $routePath, $grant] = VOTER_ROUTES[$route['name']];
+                            [$controller, $routePath, $grant, $action] = VOTER_ROUTES[$route['name']];
                             $valid = $path === $controller && $route['path'] === $routePath
-                                && $method->name->toString() === '__invoke' && voter_routes_reviewed($root);
+                                && $method->name->toString() === $action && voter_routes_reviewed($root);
                             $rows[] = ['app.php' . $route['path'], $valid ? 'symfony:' . $route['name'] : 'unknown',
                                 $valid ? $route['detail'] . '; Symfony Security native session; ' . $grant
                                     : 'voter-gated route or its native session firewall changed or is incomplete'];

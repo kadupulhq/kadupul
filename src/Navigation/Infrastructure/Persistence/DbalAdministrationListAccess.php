@@ -23,6 +23,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class DbalAdministrationListAccess implements AdministrationListAccess
 {
     private const int CONSOLE_REALM = 8;
+    /** MySQL's shared locking read; SQLite serialises writers, so it takes none. */
+    private const string SHARE_LOCK = ' LOCK IN SHARE MODE';
 
     /** Wires the console actor lookup and the web database connection. */
     public function __construct(
@@ -42,7 +44,7 @@ final readonly class DbalAdministrationListAccess implements AdministrationListA
         if ($actor === null) {
             throw new AdministrationListDenied(true);
         }
-        if (!$this->accountAllows($actor->id, '') || !$this->hasRealm($actor->id, self::CONSOLE_REALM, '') || !$this->hasRealm($actor->id, $screen->realm(), '')) {
+        if (!$this->accountAllows($actor->id, false) || !$this->hasRealm($actor->id, self::CONSOLE_REALM, false) || !$this->hasRealm($actor->id, $screen->realm(), false)) {
             throw new AdministrationListDenied(false);
         }
     }
@@ -58,7 +60,7 @@ final readonly class DbalAdministrationListAccess implements AdministrationListA
         if (!$this->database->isTransactionActive()) {
             throw new \LogicException('Write authorization requires an active transaction.');
         }
-        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform ? ' LOCK IN SHARE MODE' : '';
+        $lock = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform;
         $actor = $this->console->consoleActor();
         if ($actor === null || $actor->id !== $actorId || !$this->accountAllows($actorId, $lock)
             || !$this->hasRealm($actorId, self::CONSOLE_REALM, $lock) || !$this->hasRealm($actorId, $screen->realm(), $lock)) {
@@ -66,30 +68,30 @@ final readonly class DbalAdministrationListAccess implements AdministrationListA
         }
     }
 
-    /** True when the account is enabled, unlocked, not awaiting a password change, not the guest, and the authentication method is a known one; $lock is a locking-read suffix. */
-    private function accountAllows(int $actorId, string $lock): bool
+    /** True when the account is enabled, unlocked, not awaiting a password change, not the guest, and the authentication method is a known one; $lock asks for a locking read. */
+    private function accountAllows(int $actorId, bool $lock): bool
     {
-        $user = $this->database->fetchAssociative('SELECT username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . $lock, [$actorId]);
+        $user = $this->database->fetchAssociative('SELECT username, enabled, locked, must_change_password FROM user_auth WHERE id = ?' . ($lock ? self::SHARE_LOCK : ''), [$actorId]);
         if ($user === false || $user['enabled'] !== 'on' || $user['locked'] === 'on' || $user['must_change_password'] === 'on') {
             return false;
         }
-        $method = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'" . $lock);
+        $method = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'auth_method'" . ($lock ? self::SHARE_LOCK : ''));
         if ($method !== false && !in_array((int) $method, [1, 2, 3, 4], true)) {
             return false;
         }
-        $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . $lock);
+        $guest = $this->database->fetchOne("SELECT value FROM settings WHERE name = 'guest_user'" . ($lock ? self::SHARE_LOCK : ''));
         return $actorId !== (int) $guest && $user['username'] !== $guest;
     }
 
-    /** True when the user holds the realm directly or through an enabled group; $lock is a locking-read suffix. */
-    private function hasRealm(int $actorId, int $realmId, string $lock): bool
+    /** True when the user holds the realm directly or through an enabled group; $lock asks for a locking read. */
+    private function hasRealm(int $actorId, int $realmId, bool $lock): bool
     {
-        if ($this->database->fetchOne('SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = ?' . $lock, [$actorId, $realmId]) !== false) {
+        if ($this->database->fetchOne('SELECT realm_id FROM user_auth_realm WHERE user_id = ? AND realm_id = ?' . ($lock ? self::SHARE_LOCK : ''), [$actorId, $realmId]) !== false) {
             return true;
         }
         return $this->database->fetchOne("SELECT r.realm_id FROM user_auth_group_realm r
             INNER JOIN user_auth_group_members m ON m.group_id = r.group_id
             INNER JOIN user_auth_group g ON g.id = r.group_id
-            WHERE g.enabled = 'on' AND m.user_id = ? AND r.realm_id = ? LIMIT 1" . $lock, [$actorId, $realmId]) !== false;
+            WHERE g.enabled = 'on' AND m.user_id = ? AND r.realm_id = ? LIMIT 1" . ($lock ? self::SHARE_LOCK : ''), [$actorId, $realmId]) !== false;
     }
 }

@@ -80,8 +80,16 @@
     "symfony": "app.php/links/legacy"
   },
   {
+    "legacy": "package_import.php",
+    "symfony": "app.php/templates/packages/legacy"
+  },
+  {
     "legacy": "permission_denied.php",
     "symfony": "app.php/permission-denied"
+  },
+  {
+    "legacy": "plugins.php",
+    "symfony": "app.php/plugins/legacy"
   },
   {
     "legacy": "rrdcheck.php",
@@ -94,6 +102,14 @@
   {
     "legacy": "sites.php",
     "symfony": "app.php/inventory/sites/legacy"
+  },
+  {
+    "legacy": "templates_export.php",
+    "symfony": "app.php/templates/export/legacy"
+  },
+  {
+    "legacy": "templates_import.php",
+    "symfony": "app.php/templates/import/legacy"
   },
   {
     "legacy": "vdef.php",

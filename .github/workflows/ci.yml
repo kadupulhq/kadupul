@@ -350,6 +350,9 @@ jobs:
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           RRDTOOL_TEST_BINARY=/usr/bin/rrdtool \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/boost-application-phpunit.cache" Symfony/BoostApplicationNativeTest.php
+        # The plugin management test loads cacti.sql into its own random schema
+        # and runs the list and action workers against lib/plugins.php there.
+        php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/plugin-management-phpunit.cache" Symfony/Extensions/PluginManagementNativeTest.php
         KADUPUL_TEST_MYSQL_USER="$KADUPUL_TEST_MYSQL_ADMIN_USER" \
           KADUPUL_TEST_MYSQL_PASSWORD="$KADUPUL_TEST_MYSQL_ADMIN_PASSWORD" \
           php -d zend.exception_ignore_args=1 vendor/bin/phpunit --no-configuration --fail-on-empty-test-suite --fail-on-skipped --bootstrap ../include/vendor/autoload.php --cache-directory="$RUNNER_TEMP/data-query-fields-phpunit.cache" Symfony/DataQueryFieldsWorkerNativeTest.php

@@ -73,6 +73,9 @@ services:
         public: true
 
     Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration: ~
+    # One expanded-size limit for the Symfony verifier and lib/import.php.
+    Kadupul\Platform\Infrastructure\Package\PackageVerifier:
+        factory: ['@Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration', 'packageVerifier']
 
     Kadupul\Platform\Contract\LegacyConfiguration:
         alias: Kadupul\Platform\Infrastructure\Legacy\InstallationConfiguration
@@ -109,6 +112,9 @@ services:
     Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess: ~
     Kadupul\Platform\Contract\LegacyWorkerRunner:
         alias: Kadupul\Platform\Infrastructure\Legacy\LegacyWorkerProcess
+    # Workers started from a web request run under the configured CLI interpreter.
+    kadupul.web_legacy_worker:
+        alias: Kadupul\Platform\Infrastructure\Legacy\WebLegacyWorkerProcess
     Kadupul\Platform\Application\Port\Clock:
         alias: Kadupul\Platform\Infrastructure\Symfony\SystemClock
     Kadupul\Platform\Application\Command\AnalyzeDatabase: ~
@@ -990,6 +996,8 @@ services:
         alias: Kadupul\Extensions\Infrastructure\Symfony\SymfonyEventHookDispatcher
     Kadupul\Extensions\Application\UseCase\DispatchHook: ~
     Kadupul\Extensions\Application\UseCase\ListPlugins: ~
+    Kadupul\Extensions\Application\Query\ViewPluginList: ~
+    Kadupul\Extensions\Application\Command\ManagePlugin: ~
     Kadupul\Extensions\Contract\HookDispatcher:
         alias: Kadupul\Extensions\Application\UseCase\DispatchHook
     Kadupul\Extensions\Contract\PluginRegistry:

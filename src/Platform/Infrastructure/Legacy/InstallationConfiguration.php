@@ -8,6 +8,7 @@
 namespace Kadupul\Platform\Infrastructure\Legacy;
 
 use Kadupul\Platform\Contract\LegacyConfiguration;
+use Kadupul\Platform\Infrastructure\Package\PackageVerifier;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class InstallationConfiguration implements LegacyConfiguration
@@ -120,6 +121,20 @@ final class InstallationConfiguration implements LegacyConfiguration
     }
 
     /**
+     * The package verifier, with the expanded-size limit lib/import.php uses:
+     * include/config.php may raise it with IMPORT_PACKAGE_MAX_EXPANDED_BYTES.
+     */
+    public function packageVerifier(): PackageVerifier
+    {
+        $this->load();
+        $limit = defined('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') ? constant('IMPORT_PACKAGE_MAX_EXPANDED_BYTES') : null;
+        // lib/import.php casts the constant to an integer; a value that is not a number keeps the default.
+        $limit = is_numeric($limit) ? (int) $limit : PackageVerifier::DEFAULT_MAX_EXPANDED_BYTES;
+
+        return new PackageVerifier(maxExpandedBytes: $limit);
+    }
+
+    /**
      * config.php is read once per instance, so values() and databaseTargets()
      * derive from the same load. A refused load is not kept and is refused
      * again on the next call.
@@ -166,6 +181,7 @@ final class InstallationConfiguration implements LegacyConfiguration
             'relationships_user_group_memberships', 'relationships_group_members', 'relationships_user_graphs_permissions', 'relationships_user_devices_permissions', 'relationships_user_templates_permissions', 'relationships_user_trees_permissions', 'relationships_group_graphs_permissions', 'relationships_group_devices_permissions', 'relationships_group_templates_permissions', 'relationships_group_trees_permissions', 'relationships_user_realm_grants', 'relationships_user_display_preferences', 'relationships_user_graph_preferences', 'relationships_user_time_preferences', 'relationships_user_login_options', 'relationships_group_realm_grants', 'relationships_group_display_preferences', 'relationships_group_graph_preferences', 'relationships_group_time_preferences', 'relationships_group_login_options', 'relationships_device_template_queries', 'relationships_data_template_definitions', 'relationships_aggregate_template_items', 'relationships_snmp_option_entries', 'relationships_graph_rule_device_criteria', 'relationships_graph_rule_query_criteria', 'relationships_tree_rule_device_criteria', 'relationships_tree_rule_steps', 'relationships_receiver_subscriptions', 'relationships_receiver_history',
             'admin_users', 'admin_user_groups', 'admin_user_domains', 'admin_discovered_devices', 'admin_collectors', 'admin_trees', 'admin_rrd_candidates', 'admin_snmp_objects', 'admin_snmp_notifications', 'admin_login_history', 'admin_device_templates', 'admin_graph_templates', 'admin_data_templates', 'admin_aggregate_templates',
             'admin_data_queries', 'admin_snmp_options', 'admin_graph_rules', 'admin_tree_rules', 'admin_networks', 'admin_notification_receivers',
+            'extensions_plugins', 'extensions_plugins_legacy', 'extensions_plugin_action', 'extensions_plugin_uninstall',
             // Spike removal works on the collector's own RRD files, as spikekill.php did; the RRD Cleaner answers 409 there.
             'graphing_spike_removal', 'graphing_spike_removal_legacy', 'platform_rrd_cleaner', 'platform_rrd_cleaner_action', 'platform_rrd_cleaner_rescan', 'platform_rrd_cleaner_legacy',
             'graph_vdefs', 'graph_vdef_create', 'graph_vdef_edit', 'graph_vdef_item_edit', 'graph_vdef_item_delete', 'graph_vdef_item_reorder', 'graph_vdef_action', 'graph_vdef_legacy',

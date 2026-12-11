@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul Lithuanian Language File\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-12-09 15:33-0800\n"
 "PO-Revision-Date: 2026-11-26 00:00+0000\n"
 "Last-Translator: The Kadupul Project\n"
 "Language-Team: Lithuanian\n"
@@ -129,7 +128,7 @@ msgstr "Susieti su agregatu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Atšaukti"
@@ -137,16 +136,14 @@ msgstr "Atšaukti"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Išvalyti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Išvalyti filtrus"
 
@@ -202,7 +199,7 @@ msgstr "Sukurti naują agregatą iš agregatų"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
@@ -238,7 +235,7 @@ msgstr "Atsieti nuo agregato"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Eiti"
 
@@ -318,9 +315,8 @@ msgstr "Grafikų nerasta"
 #: data_sources.php data_templates.php graph_templates_items.php graphs.php
 #: graphs_items.php include/global_arrays.php include/global_form.php
 #: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
-#: lib/html_form.php lib/html_reports.php package_import.php settings.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: templates_import.php utilities.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Nėra"
 
@@ -380,16 +376,16 @@ msgstr "Grįžti"
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
 #: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Ieškoti"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
-#: graphs.php graphs_new.php lib/html_graph.php managers.php plugins.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Nustatyti / atnaujinti filtrus"
 
@@ -1203,7 +1199,7 @@ msgstr "(Iš įrenginio: %s)"
 msgid "1 Minute"
 msgstr "1 minutė"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktyvus"
 
@@ -1212,8 +1208,8 @@ msgid "Aggregates"
 msgstr "Agregatai"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php utilities.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
 msgid "All"
 msgstr "Visi"
 
@@ -1362,8 +1358,8 @@ msgstr[2] "Ištrinti visus <strong>grafikus</strong>, kurie nurodo į šiuos duo
 msgid "Device"
 msgstr "Įrenginys"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Išjungti"
 
@@ -1399,7 +1395,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Redaguoti grafiką: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Įjungti"
@@ -1430,7 +1426,7 @@ msgstr[0] "Palikti <strong>grafiką</strong> nepakeistą."
 msgstr[1] "Palikti visus <strong>grafikus</strong> nepakeistus."
 msgstr[2] "Palikti visus <strong>grafikus</strong> nepakeistus."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Naujas"
 
@@ -1494,9 +1490,8 @@ msgid "Selected Data Template"
 msgstr "Pasirinktas duomenų šablonas"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php package_import.php
-#: plugins.php pollers.php templates_import.php user_admin.php
-#: user_group_admin.php utilities.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
 msgid "Status"
 msgstr "Būsena"
 
@@ -1504,8 +1499,7 @@ msgstr "Būsena"
 msgid "Supplemental Data Template Data"
 msgstr "Papildomi duomenų šablono duomenys"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Šablono pavadinimas"
 
@@ -2451,7 +2445,7 @@ msgstr "Šiuo metu prisijungti gali tik Kadupul administratoriai, turintys diegi
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Vyksta diegimas arba naujinimas."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versija"
@@ -2692,7 +2686,6 @@ msgid "Access Points, Controllers"
 msgstr "Prieigos taškai, valdikliai"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Veiksmai"
 
@@ -3087,7 +3080,7 @@ msgstr "Eksportuojant nerasta duomenų užklausa.  Paleiskite duomenų bazės ta
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Duomenų šaltinio elemento lauke yra reikšmė, kurią duomenų šaltinio forma atmestų."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Duomenų šaltinio profilis"
 
@@ -3258,7 +3251,7 @@ msgstr "Kiekvieną apklausos ciklą bus atliekamas pakartotinis indeksavimas.  L
 msgid "Export Results"
 msgstr "Eksportuoti rezultatus"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Eksportuoti šablonus"
 
@@ -5125,7 +5118,7 @@ msgstr "Konsolidavimo funkcija"
 msgid "Consolidation Functions"
 msgstr "Konsolidavimo funkcijos"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Sukurti naują iš šablono"
 
@@ -5145,7 +5138,7 @@ msgstr "Duomenų saugojimas"
 msgid "Data Source Active"
 msgstr "Duomenų šaltinis aktyvus"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Duomenų šaltinių perrašymai"
 
@@ -5324,19 +5317,19 @@ msgstr "Grafiko elemento tipas"
 msgid "Graph Options"
 msgstr "Grafiko parinktys"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Grafiko šablono aukštis"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Grafiko šablono paveikslėlio formatas"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Grafiko šablono plotis"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Grafikų / duomenų šablonų perrašymai"
 
@@ -5397,7 +5390,7 @@ msgstr "Kiek skaitmenų RRDtool turėtų manyti esant y ašies žymėse? Gali te
 msgid "How many generations data is kept in the RRA."
 msgstr "Kiek kartų duomenys saugomi RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Jei pažymėta, Kadupul ištrins visus grafiko elementus iš grafiko šablono ir susietų grafikų, kurių nėra importuotame grafiko šablone."
 
@@ -5679,7 +5672,7 @@ msgstr "Tik skaitoma"
 msgid "Regular Expression Match"
 msgstr "Reguliariojo reiškinio atitiktis"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Pašalinti našlaičius grafiko elementus"
 
@@ -5691,7 +5684,7 @@ msgstr "Pertvarkymo tipas"
 msgid "Reordering of Graphs."
 msgstr "Grafikų pertvarkymas."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Pakeisti siūlomų reikšmių duomenų užklausoms šablonus"
 
@@ -5799,7 +5792,7 @@ msgstr "Šio įrenginio SNMP v3 naudotojo vardas."
 msgid "Scaling Options"
 msgstr "Mastelio parinktys"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Pasirinkite duomenų šaltinio profilį.  Duomenų šaltinio profilis valdo apklausos intervalą, duomenų agregavimą ir gautų duomenų šaltinių saugojimo politiką."
 
@@ -5895,11 +5888,11 @@ msgstr "Lauko pavadinimas, naudojamas šiam taisyklės elementui."
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Grafiko šablonas, kuriuo grindžiamas šis suvestinis šablonas."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Aukštis, naudojamas importuojant ar atnaujinant grafikų šablonus."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Paveikslėlio formatas, naudojamas importuojant ar atnaujinant grafikų šablonus."
 
@@ -5919,7 +5912,7 @@ msgstr "Pakeitimo eilutės šablonas, naudojamas kaip medžio antraštė.<br>Į 
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Eilutės šablonas (reguliarioji išraiška), su kuriuo lyginama.<br>Gaubiančių '/' <strong>NEGALIMA</strong> nurodyti!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Plotis, naudojamas importuojant ar atnaujinant grafikų šablonus."
 
@@ -6952,7 +6945,7 @@ msgstr "Grupės, kurios nariu turi būti naudotojas, išskirtinis vardas."
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Ar norite periodiškai šalinti šuolius iš savo grafikų?  Jei taip, pasirinkite dažnį žemiau."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "El. paštas"
 
@@ -9244,7 +9237,7 @@ msgstr "Nėra atitinkančių įrenginių"
 msgid "No Tree Creation Criteria"
 msgstr "Nėra medžio kūrimo kriterijų"
 
-#: lib/api_automation.php lib/graphs.php templates_import.php
+#: lib/api_automation.php lib/graphs.php
 msgid "Not Found"
 msgstr "Nerasta"
 
@@ -9300,8 +9293,7 @@ msgid "Type"
 msgstr "Tipas"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Nežinoma"
 
@@ -10222,7 +10214,7 @@ msgid "Method: SMTP"
 msgstr "Metodas: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php utilities.php
+#: pollers.php user_admin.php utilities.php
 msgid "N/A"
 msgstr "Nėra"
 
@@ -11609,7 +11601,7 @@ msgstr "Naujas grafiko šablonas: %s"
 msgid "Package Files"
 msgstr "Paketo failai"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Nepakeista"
 
@@ -11746,7 +11738,7 @@ msgstr "Čia parodytas aplankų teisių nustatymo pavyzdys, nors gali tekti jį 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Papildinių sukurtos lentelės gali turėti problemų, susijusių su Kadupul branduolio lentelėmis, jei palyginimo tvarka nesutampa.   Įsitikinkite, kad jūsų duomenų bazė pakeista į 'utf8mb4_unicode_ci' vykdydami: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autorius"
 
@@ -12029,7 +12021,7 @@ msgstr "Gauti pagalbos"
 msgid "Get Started"
 msgstr "Pradėti darbą"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Pagrindinis puslapis"
 
@@ -12071,7 +12063,7 @@ msgstr "Iškilus problemų, primygtinai rekomenduojama išvalyti naršyklės tal
 msgid "Input Validation Whitelist Protection"
 msgstr "Įvesties patikros baltojo sąrašo apsauga"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Diegti"
 
@@ -12092,7 +12084,7 @@ msgstr "Diegimo parinktys:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Diegimas pradėtas %s, baigtas %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Įdiegta"
 
@@ -12225,7 +12217,7 @@ msgstr "Numatytojo įrenginio šablonų grafikų nerasta"
 msgid "No templates were selected for import"
 msgstr "Importui nepasirinkta jokių šablonų"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Nerašomas"
 
@@ -12718,7 +12710,7 @@ msgstr "Įspėjimas"
 msgid "Web"
 msgstr "Žiniatinklis"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Writable"
 msgstr "Įrašomas"
 
@@ -12995,7 +12987,7 @@ msgstr "Papildinio INFO turi deklaruoti tinkamą suderinamumo versiją"
 msgid "Plugin cannot be installed."
 msgstr "Papildinio įdiegti negalima."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Papildiniai"
 
@@ -14118,330 +14110,10 @@ msgstr "Varbind"
 msgid "You must select at least one notification object."
 msgstr "Turite pasirinkti bent vieną pranešimų objektą."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Automatiškai pasitikėti pasirašytoju"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Pakeitimai / skirtumai"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Patikrinkite paketo saugyklos failą, kokie failai turėtų egzistuoti, ir suraskite trūkstamą"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Autorių teisės"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Įrenginio klasė"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Skirtumai"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Paketo klaida"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Klaida: neteisingas failo kelias."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Failų skirtumai: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "Failo pavadinimas"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Jei pažymėta, Kadupul automatiškai pasitikės šio ir visų būsimų šio autoriaus paketų pasirašytoju."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Importuojami paketo failų pavadinimai [ nieko nepasirinkus importuojama viskas, pažymėkite norėdami importuoti pasirinktinai ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importuojami paketo šablonai [ nieko nepasirinkus importuojama viskas, pažymėkite norėdami importuoti pasirinktinai ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Norėdami naudoti šį papildinį, pirmiausia papildinio kataloge turite paleisti scenarijų <b><i class=\"deviceUp\">genkey.php</i></b>.  Tai atlikę turėsite viešąjį ir privatųjį raktus, naudojamus paketams pasirašyti."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Norint naudoti papildinį reikia sugeneruoti raktą"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Vietinis paketo importo failas"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Našlaičiai"
-
-#: package_import.php
-msgid "Package"
-msgstr "Paketas"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Paketo informacija"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Paketo importas"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Paketo rakto informacija nerasta"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "Paketo XML failas pažeistas."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Pakeisti duomenų šaltinio ir grafiko šablono siūlomų reikšmių įrašus.  Grafikai ir duomenų šaltiniai gaus naujus pavadinimus po duomenų užklausos perindeksavimo arba naudojant priverstinį siūlomų reikšmių pakeitimo procesą."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Daugiau informacijos žr. cacti.log.  Gali būti, kad įvyko API rakto klaida, paketas buvo sugadintas arba vieta nepasiekiama"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Daugiau informacijos žr. cacti.log.  Gali būti, kad įvyko API rakto klaida, paketas buvo sugadintas arba vieta nepasiekiama."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Šablono tipas"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "*.xml.gz failas jūsų vietiniame kompiuteryje, kurį reikia įkelti ir importuoti."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Paketo %s importas nepavyko"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Paketas %s sėkmingai importuotas"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Atrodo, kad XML failas neteisingas.  Susisiekite su paketo autoriumi"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "Paketo XML failų nėra"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Paketo \"%s\" atsisiuntimas arba patikra nepavyko"
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Paketo atsisiuntimas arba patikra nepavyko"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Nepavyko sukurti laikinojo paketo failo."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Šiuo paketo autoriumi nepasitikėjote.  Jei norite importuoti, pažymėkite žymimąjį langelį „Automatiškai pasitikėti autoriumi“"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Papildinio autoriaus pateiktas papildinio aprašymas."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Galimi veiksmai: „Įdiegti“, „Aktyvinti“, „Išjungti“, „Įjungti“, „Pašalinti“."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktyvūs / įdiegti"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ar tikrai norite pašalinti?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Laukiama konfigūravimo"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Laukiama naujinimo"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigūravimo problemos"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Išjungti papildinį"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Įjungti papildinį"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Įjungti papildinį vietoje"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Įdiegti papildinį"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Įkėlimo tvarka"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Pagrindinės / nuotolinės būsena"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Papildinių nerasta"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nesuderinama"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nesuderinama, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Neįdiegta"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Rikiuoti po kito papildinio"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Rikiuoti prieš ankstesnį papildinį"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Papildinio aprašymas"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Papildinio klaida"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Papildinių valdymas"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Papildinio pavadinimas"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Papildinių kataloguose negali būti tarpų"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Papildinio kataloge „%s“ nėra setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Papildinio katalogo nėra!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Papildinio katalogas neteisingas.  Turėtų būti „%s“, bet yra „%s“"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Papildinys integruotas į Kadupul branduolį"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Papildiniui trūksta INFO failo"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Papildinys nesuderinamas"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Papildinys nesuderinamas (prieš 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Reikalauja"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Šio papildinio autorius."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Papildinio įkėlimo tvarka.  Įkėlimo tvarką galite keisti pirmiausia surūšiavę pagal ją, tada perkeldami papildinį aukštyn arba žemyn."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Šio papildinio pavadinimas.  Pavadinimą nulemia katalogas, kuriame jis yra."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Šio papildinio būsena."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Šio papildinio versija."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Šiam papildiniui reikia, kad pirmiausia būtų įdiegti šie papildiniai."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nepavyko įdiegti papildinio.  Pirmiausia reikia įdiegti šiuos papildinius: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nepavyko įdiegti papildinio: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Pašalinti nepavyko.  Šio papildinio reikia: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Pašalinti"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Pašalinti papildinį"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Pašalinus šį papildinį bus pašalinti visi papildinio duomenys ir nustatymai.  Jei tikrai norite pašalinti papildinį, toliau spustelėkite „Pašalinti“.  Kitu atveju spustelėkite „Atšaukti“"
 
 #: poller.php
 #, php-format
@@ -15228,127 +14900,6 @@ msgstr "Nuotolinio duomenų rinkiklio būsena:"
 #, php-format
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Dabar esate prisijungę prie <a href=\"%s\"><b>Kadupul</b></a>. Norėdami pradėti, galite atlikti šiuos pagrindinius veiksmus."
-
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Galimi šablonai [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Pasirinkite šabloną eksportui į XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Pasirinkite formatą, kuriuo bus pateiktas gautas XML failas."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Eksportuotinas įrenginio šablonas"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Įtraukti priklausomybes"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Išvesties formatas"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Išvesti į naršyklę (neapdorotas XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Išvesti į naršyklę (Kadupul viduje)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Įrašyti failą vietoje"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Pasirinkite šablono tipą, kurį norite eksportuoti iš Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Kai kurie šablonai, kad tinkamai veiktų, remiasi kitais Kadupul elementais. Primygtinai rekomenduojama pažymėti šį langelį, kitaip gautas importas gali nepavykti."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ĮSPĖJIMAS: įvyko eksporto klaidų. Atnaujinkite naršyklės langą, kad pamatytumėte informaciją!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Ką norėtumėte eksportuoti?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Priklausomybės"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "KLAIDA"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Šablono klaida"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Egzistuoja"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Nepavyko pasiekti laikinojo aplanko, importo funkcija išjungta"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Failo pavadinimas"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Importuojami failai [ jei failų trūksta, suraskite ir įdiekite prieš naudojant ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Importuoti šabloną"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Importuojami šablonai [ nieko nepasirinkus importuojama viskas, pažymėkite norėdami importuoti pasirinktinai ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Patenkinta: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Neskaitomas"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Daugiau informacijos žr. cacti.log ir patikrinkite XML failo sintaksę.  Klaidos išsamiai pateiktos toliau.<br><br><b>Klaidos:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Dėl eksporto klaidos kai kurie CDEF elementai nebus importuoti! Susisiekite su šablono teikėju dėl atnaujinto eksporto."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Šablono importas pavyko."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Šablono XML failo \"%s\" patikra nepavyko"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Nepatenkinta: %d"
 
 #: tree.php
 msgid "Add Root Branch"
@@ -16642,6 +16193,10 @@ msgstr "Kito paleidimo laikas:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Nėra apklausiamų elementų"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Neįdiegta"
 
 #: utilities.php
 msgid "OID:"
