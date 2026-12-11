@@ -87,7 +87,8 @@ test('automation controllers render real SQL records and preserve declared mutat
             if (isset($case['post'])) $hits[] = 'include/csrf.php';
             $report = $directory . '/automation.coverage';
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits);
-            if ($case['page'] === 'automation_devices.php') {
+            // The negative self-test runs once, on the tree rule editor, the read-only page with the fewest required hits.
+            if ($case['page'] === 'automation_tree_rules.php' && ($case['request']['action'] ?? '') === 'edit') {
                 expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/automation-presentation-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))
                     ->toBe(count($sources) + count($markers) + 10);
             }
@@ -117,11 +118,6 @@ test('automation controllers render real SQL records and preserve declared mutat
         'writes' => ['automation_graph_rule_items'], 'maxQueries' => 12,
         'rows' => ['automation_graph_rules' => [['id' => 7, 'name' => 'Selected graph rule']], 'automation_graph_rule_items' => [['id' => 77, 'rule_id' => 7, 'sequence' => 1]], 'host_snmp_cache' => [['host_id' => 7, 'snmp_query_id' => 3, 'snmp_index' => '1', 'field_name' => 'ifName', 'field_value' => 'eth0', 'oid' => '.1.3.6.1.2.1.31.1.1.1.1.1']]],
         'updated' => ['automation_graph_rule_items' => [['id' => 77, 'values' => ['operation' => 0, 'field' => 'ifName', 'operator' => 0, 'pattern' => 'eth0']]]]]],
-    'discovered device filter preserves supported network and status selection' => [['page' => 'automation_devices.php', 'request' => ['filter' => 'Edge', 'network' => '3', 'status' => 'Up', 'snmp' => 'Up'], 'heading' => 'Device Name', 'labels' => ['Edge gateway', 'Discovery network'], 'ids' => [7], 'rowCount' => 1,
-        'rows' => ['automation_networks' => [['id' => 3, 'name' => 'Discovery network']], 'automation_devices' => [['id' => 7, 'network_id' => 3, 'hostname' => 'Edge gateway', 'ip' => '10.0.0.7', 'sysName' => 'edge-seven', 'sysLocation' => 'Building seven', 'sysContact' => 'Operations', 'sysDescr' => 'Network appliance', 'os' => 'Network OS', 'up' => 1, 'snmp' => 1, 'sysUptime' => 123456, 'time' => 1700000000]]]]],
-    'empty discovered devices' => [['page' => 'automation_devices.php', 'heading' => 'No Devices Found']],
-    'persisted discovered device' => [['page' => 'automation_devices.php', 'heading' => 'Device Name', 'labels' => ['Edge gateway', 'edge-seven', 'Building seven'], 'ids' => [7], 'rowCount' => 1,
-        'rows' => ['automation_devices' => [['id' => 7, 'hostname' => 'Edge gateway', 'ip' => '10.0.0.7', 'sysName' => 'edge-seven', 'sysLocation' => 'Building seven', 'sysContact' => 'Operations', 'sysDescr' => 'Network appliance', 'os' => 'Network OS', 'up' => 1, 'snmp' => 1, 'sysUptime' => 123456, 'time' => 1700000000]]]]],
     'graph rule editor with persisted children' => [['page' => 'automation_graph_rules.php', 'request' => ['action' => 'edit', 'id' => 7], 'heading' => 'Graph Creation Criteria',
         // The settings are edited through Symfony; the legacy page shows them read-only.
         'form' => false, 'labels' => ['Edge graphs', 'Edit Rule Settings'],

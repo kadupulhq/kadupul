@@ -16,6 +16,11 @@ on:
       - settings.php
       - templates_import.php
       - templates_export.php
+      - bin/legacy-template-exchange.php
+      - src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php
+      - src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php
+      - templates/platform/template_export.html.twig
+      - templates/platform/template_import.html.twig
       - tests/e2e/**
       - .github/workflows/rrd-proxy-e2e.yml
 
@@ -57,6 +62,11 @@ jobs:
             settings.php
             templates_import.php
             templates_export.php
+            bin/legacy-template-exchange.php
+            src/Platform/Infrastructure/Symfony/Controller/TemplateExportController.php
+            src/Platform/Infrastructure/Symfony/Controller/TemplateImportController.php
+            templates/platform/template_export.html.twig
+            templates/platform/template_import.html.twig
             tests/e2e/*
             .github/workflows/rrd-proxy-e2e.yml
         run: bash tests/tools/ci_change_scope.sh

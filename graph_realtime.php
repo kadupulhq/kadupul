@@ -74,8 +74,8 @@ set_default_action();
  * poller_realtime.php polls every device behind the graph and view returns the
  * image that poll cached, so refuse both before any work when real-time is off,
  * the user lacks the Real-time realm or the render would deny the graph.
- * include/auth.php returns before its realm check on a guest page. A graph id
- * that is not positive still gets the 400 below.
+ * include/auth.php also applies the page realm. A graph id that is not
+ * positive still gets the 400 below.
  */
 if (in_array(get_request_var('action'), array('init', 'timespan', 'interval', 'countdown', 'view'), true)) {
     $local_graph_id = get_filter_request_var('local_graph_id');

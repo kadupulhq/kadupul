@@ -5237,12 +5237,12 @@ function is_user_perms_valid($user_id)
         );
     }
 
-    if (isset($_SESSION['sess_user_perms_key'])) {
-        if ($key != $_SESSION['sess_user_perms_key']) {
-            $valid = false;
-        } else {
-            $valid = true;
-        }
+    if ($key === false) {
+        // A removed account or failed lookup has no epoch: never trust the cache.
+        $valid = false;
+    } elseif (isset($_SESSION['sess_user_perms_key'])) {
+        // Compare as strings: drivers return the epoch as an int or a string.
+        $valid = (string) $key === (string) $_SESSION['sess_user_perms_key'];
     } else {
         $valid = true;
     }
@@ -5565,7 +5565,7 @@ function auth_login_redirect($login_opts = ''): never
 
                 cacti_log(sprintf("DEBUG: Referer from HTTP_REFERER with Value: '%s', Effective: '%s'", $_SERVER['HTTP_REFERER'], $referer), false, 'AUTH', POLLER_VERBOSITY_DEBUG);
             } elseif (isset($_SERVER['REQUEST_URI'])) {
-                $referer = sanitize_uri($_SERVER['REQUEST_URI']);
+                $referer = validate_redirect_url(sanitize_uri($_SERVER['REQUEST_URI']), $config['url_path'] . 'index.php');
 
                 if (auth_basename($referer) == 'logout.php') {
                     $referer = $config['url_path'] . 'index.php';

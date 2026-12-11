@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'data_query' %}
+{% set heading = {
+    delete: t('Delete Data Queries', {}, 'data_query'),
+    duplicate: t('Duplicate Data Queries', {}, 'data_query')
+}[operation] %}
+{% set intro = {
+    delete: t('Click Continue to delete the following Data Queries with their Graph Template associations.', {}, 'data_query'),
+    duplicate: t('Click Continue to duplicate the following Data Queries with their Graph Template associations.', {}, 'data_query')
+}[operation] %}
+{% set used_message = t('Data Queries that are in use cannot be Deleted. In use is defined as being referenced by a Graph.', {}, 'data_query') %}
+{% set cancel_url = path('admin_data_queries') %}
+{% block extra_fields %}{% if form.name_format is defined %}{{ form_row(form.name_format) }}{% endif %}{% endblock %}
+{% set item_names = queries|map(query => query.graphs > 0 and operation == 'delete'
+    ? query.name ~ ' (' ~ 'Graphs Using: %count%'|trans({'%count%': query.graphs}, 'data_query') ~ ')'
+    : query.name) %}
