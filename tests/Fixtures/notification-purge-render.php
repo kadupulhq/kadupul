@@ -7,7 +7,6 @@ require dirname(__DIR__) . '/Helpers/PhpSource.php';
 $root = dirname(__DIR__, 2);
 require $root . '/include/global_constants.php';
 require $root . '/lib/headers_secure.php';
-require $root . '/src/Platform/Infrastructure/Legacy/UtilityRows.php';
 function get_request_var($name)
 {
     return array('id' => 3, 'severity' => '-1', 'receiver' => '-1', 'filter' => '', 'rows' => '10', 'page' => 1, 'mib' => '', 'filename' => 'cacti.log')[$name] ?? '';
@@ -96,17 +95,13 @@ function set_page_refresh($value) {}
 function general_header() {}
 $item_rows = array();
 $config = array('url_path' => '/');
-switch ($argv[1] ?? 'manager') {
-    case 'utilities':
-        // eval has its own import scope; retain the controller's real dependency alias.
-        eval('use Kadupul\\Platform\\Infrastructure\\Legacy\\UtilityRows;' . test_php_function_source(file_get_contents($root . '/utilities.php'), 'snmpagent_utilities_run_eventlog'));
-        snmpagent_utilities_run_eventlog();
-        break;
+switch ($argv[1] ?? '') {
     case 'clog':
         eval(test_php_function_source(file_get_contents($root . '/lib/clog_webapi.php'), 'clog_view_logfile'));
         clog_view_logfile();
         break;
     default:
-        eval(test_php_function_source(file_get_contents($root . '/managers.php'), 'manager_logs'));
-        manager_logs(3, 'Notification log');
+        // managers.php and utilities.php are Symfony bridges; their purges are
+        // CSRF forms on notification_receiver_log_purge and platform_utility_maintenance.
+        throw new InvalidArgumentException('Unknown view');
 }

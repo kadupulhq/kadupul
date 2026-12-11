@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "Acesso negado."
+"Clear the stored value": "Limpar o valor guardado"
+"Confirm %label%": "Confirmar %label%"
+"Invalid settings request.": "Pedido de definições inválido."
+"Leave blank to keep the stored value.": "Deixe em branco para manter o valor guardado."
+"Save outcome is uncertain. Reload before retrying.": "O resultado da gravação é incerto. Recarregue antes de tentar novamente."
+"Settings are unavailable until this Data Collector can reach the main database.": "As definições estão indisponíveis até este coletor de dados conseguir aceder à base de dados principal."
+"Settings tab not found.": "Separador de definições não encontrado."
+"Test email outcome is uncertain. Check the log before retrying.": "O resultado do e-mail de teste é incerto. Verifique o registo antes de tentar novamente."
+"The form has expired. Reload the page and try again.": "O formulário expirou. Recarregue a página e tente novamente."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "As definições foram guardadas, mas um passo seguinte não foi concluído. Verifique o registo."
+"Unable to load the settings. Reload before retrying.": "Não foi possível carregar as definições. Recarregue antes de tentar novamente."
+"Use the Mail tab to send a test email.": "Utilize o separador Correio para enviar um e-mail de teste."

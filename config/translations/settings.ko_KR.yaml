@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "액세스가 거부되었습니다."
+"Clear the stored value": "저장된 값 지우기"
+"Confirm %label%": "%label% 확인"
+"Invalid settings request.": "잘못된 설정 요청입니다."
+"Leave blank to keep the stored value.": "저장된 값을 유지하려면 비워 두세요."
+"Save outcome is uncertain. Reload before retrying.": "저장 결과를 확인할 수 없습니다. 다시 시도하기 전에 새로 고침하세요."
+"Settings are unavailable until this Data Collector can reach the main database.": "이 데이터 수집기가 기본 데이터베이스에 연결할 수 있을 때까지 설정을 사용할 수 없습니다."
+"Settings tab not found.": "설정 탭을 찾을 수 없습니다."
+"Test email outcome is uncertain. Check the log before retrying.": "테스트 이메일 결과가 불확실합니다. 다시 시도하기 전에 로그를 확인하세요."
+"The form has expired. Reload the page and try again.": "양식이 만료되었습니다. 페이지를 새로 고친 후 다시 시도하세요."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "설정이 저장되었지만 후속 단계가 완료되지 않았습니다. 로그를 확인하세요."
+"Unable to load the settings. Reload before retrying.": "설정을 불러올 수 없습니다. 다시 시도하기 전에 새로 고치세요."
+"Use the Mail tab to send a test email.": "테스트 이메일을 보내려면 메일 탭을 사용하세요."

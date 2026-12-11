@@ -1,0 +1,19 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'collector' %}
+{% block title %}{{ 'Synchronize Remote Data Collectors'|trans }} · Kadupul{% endblock %}
+{% macro outcome(heading, names) %}{% if names is not empty %}<h2>{{ heading }}</h2><ul>{% for name in names %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
+{% block body %}
+<main>
+    <h1>{{ 'Synchronize Remote Data Collectors'|trans }}</h1>
+    {% if failed is not empty %}<p role="alert">{{ 'Some selected Remote Data Collectors failed synchronization. See the log for details.'|trans }}</p>{% endif %}
+    {{ _self.outcome('Data Collector(s) synchronized for offline operation'|trans, synchronized) }}
+    {{ _self.outcome('Failed'|trans, failed) }}
+    {{ _self.outcome('Skipped: the Main Data Collector, or a database host of localhost'|trans, skipped) }}
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_collectors') }}">{{ 'Return'|trans }}</a></p>
+</main>
+{% endblock %}

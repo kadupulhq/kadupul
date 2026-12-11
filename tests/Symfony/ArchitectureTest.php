@@ -247,6 +247,7 @@ final class ArchitectureTest extends TestCase
                 'src/Platform/Infrastructure/Legacy/LegacyRrdFileInventory.php',
                 'src/Platform/Infrastructure/Legacy/WebLegacyWorkerProcess.php',
                 'src/Alerting/Infrastructure/Legacy/LegacyNotificationDrain.php',
+                'src/Collection/Infrastructure/Legacy/LegacyCollectorSynchronizer.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyBoostPartitionWriter.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyDataSourceTitleReapplier.php',
                 'src/Graphing/Infrastructure/Legacy/LegacyDataQueryIndexReorderer.php',

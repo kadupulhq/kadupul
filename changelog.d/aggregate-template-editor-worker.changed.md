@@ -1,0 +1,1 @@
+- The aggregate template worker can now read the editor's form and save a template with its graph parameters and items, pushing the change out to its aggregate graphs in the same transaction. A template that no aggregate graph uses is saved without a regeneration error, and a failed push-out undoes the save. Nothing in the application calls it yet; the editor page follows.

@@ -253,15 +253,13 @@ async function logout(page: Page): Promise<void> {
 // it. Setting that one covers both.
 async function selectTheme(page: Page, theme: string): Promise<void> {
 	await login(page);
+	// settings.php forwards to the Symfony page, which uses plain form controls.
 	await page.goto('/settings.php?tab=visual');
 	await page.waitForLoadState('networkidle');
-	await page.evaluate((name) => {
-		const $ = (window as any).jQuery;
-		$('#selected_theme').val(name).trigger('change');
-	}, theme);
+	await page.locator('#setting-selected_theme').selectOption(theme);
 	await Promise.all([
-		page.waitForResponse((response) => response.request().method() === 'POST' && /settings\.php/.test(response.url())),
-		page.locator('input[type=submit]').first().click(),
+		page.waitForResponse((response) => response.request().method() === 'POST' && /\/settings\/visual/.test(response.url())),
+		page.locator('main form button[type="submit"]').first().click(),
 	]);
 	// The session keeps the theme it started with.
 	await logout(page);

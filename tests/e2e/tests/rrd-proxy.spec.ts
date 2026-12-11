@@ -20,14 +20,14 @@ test('settings, RRD traffic, and template import/export work through the real pr
     await loginAsAdmin(page);
 
     // Change the actual Kadupul storage settings page, as an administrator would.
+    // settings.php forwards to the Symfony page, which uses plain form controls.
     await page.goto('/settings.php?tab=data');
-    await page.locator('#storage_location-button').click();
-    await page.getByRole('option', { name: 'RRDtool Proxy Server' }).click();
-    await page.locator('#rrdp_server').fill('rrdproxy');
-    await page.locator('#rrdp_port').fill('40301');
-    await page.locator('#rrdp_fingerprint').fill(fingerprint!);
-    await page.locator('#submit').click();
-    await expect(page.locator('#storage_location')).toHaveValue('1');
+    await page.locator('#setting-storage_location').selectOption({ label: 'RRDtool Proxy Server' });
+    await page.locator('#setting-rrdp_server').fill('rrdproxy');
+    await page.locator('#setting-rrdp_port').fill('40301');
+    await page.locator('#setting-rrdp_fingerprint').fill(fingerprint!);
+    await page.locator('main form button[type="submit"]').first().click();
+    await expect(page.locator('#setting-storage_location')).toHaveValue('1');
 
     // Exercise create/update/info/last through Kadupul's configured transport.
     const probe = await page.evaluate(async () => {

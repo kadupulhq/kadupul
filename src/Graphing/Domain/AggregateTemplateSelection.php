@@ -17,7 +17,7 @@ namespace Kadupul\Graphing\Domain;
  */
 final readonly class AggregateTemplateSelection
 {
-    public const int MAX = 100;
+    public const int MAX = TemplateSelectionIds::MAX;
     /** aggregate_graph_templates.id is an unsigned int. */
     public const int ID_MAX = 4294967295;
     /** The columns of aggregate_graph_templates the revision covers. */
@@ -33,15 +33,7 @@ final readonly class AggregateTemplateSelection
     public function __construct(array $revisions)
     {
         self::validateIds(array_keys($revisions));
-        $typed = [];
-        foreach ($revisions as $id => $revision) {
-            if (!is_string($revision) || preg_match('/\A[a-f0-9]{64}\z/D', $revision) !== 1) {
-                throw new \InvalidArgumentException('Invalid aggregate template selection.');
-            }
-            $typed[(int) $id] = $revision;
-        }
-        ksort($typed, SORT_NUMERIC);
-        $this->revisions = $typed;
+        $this->revisions = TemplateSelectionIds::revisions($revisions, 'Invalid aggregate template selection.');
     }
 
     /**
@@ -51,25 +43,7 @@ final readonly class AggregateTemplateSelection
      */
     public static function validateIds(array $ids): array
     {
-        if ($ids === [] || count($ids) > self::MAX) {
-            throw new \InvalidArgumentException('Select between 1 and 100 aggregate templates.');
-        }
-        if (!array_is_list($ids)) {
-            throw new \InvalidArgumentException('Invalid aggregate template selection.');
-        }
-        $normalized = [];
-        foreach ($ids as $id) {
-            if ((!is_int($id) && !is_string($id)) || preg_match('/\A[1-9][0-9]{0,9}\z/D', (string) $id) !== 1 || (int) $id > self::ID_MAX) {
-                throw new \InvalidArgumentException('Invalid aggregate template selection.');
-            }
-            $normalized[] = (int) $id;
-        }
-        if (count(array_unique($normalized)) !== count($normalized)) {
-            throw new \InvalidArgumentException('Invalid aggregate template selection.');
-        }
-        sort($normalized, SORT_NUMERIC);
-
-        return $normalized;
+        return TemplateSelectionIds::normalize($ids, self::ID_MAX, 'Select between 1 and 100 aggregate templates.', 'Invalid aggregate template selection.');
     }
 
     /** @return list<int> */

@@ -5,7 +5,7 @@
 
 /*
  * The move, delete and add links on item lists, the device template and data
- * query buttons, the tree editor, and the utility and log maintenance links
+ * query buttons, the tree editor, and the log maintenance links
  * changed data from a plain GET. Each controller now lists those actions in
  * cacti_require_post_actions(), and the pages post them with the token instead.
  */
@@ -182,9 +182,10 @@ function itemActionCases()
         array('graphs_items.php', 'item_moveup', array()),
         array('graphs_items.php', 'item_movedown', array()),
         array('graphs_items.php', 'item_remove', array()),
-        array('graph_templates_items.php', 'item_moveup', array()),
-        array('graph_templates_items.php', 'item_movedown', array()),
-        array('graph_templates_items.php', 'item_remove', array()),
+        // The Symfony editor moves and removes graph template items; the old page refuses a tokened POST without running a handler.
+        array('graph_templates_items.php', 'item_moveup', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_movedown', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
+        array('graph_templates_items.php', 'item_remove', array(), 'This Graph Template form has expired. Open Graph Templates again and use the editor.', 409),
         array('tree.php', 'copy_node', array('tree_id' => '1', 'id' => 'tbranch:2', 'parent' => 'tbranch:1', 'position' => '0')),
         array('tree.php', 'create_node', array('tree_id' => '1', 'id' => 'tbranch:1', 'position' => '0', 'text' => 'New Node')),
         array('tree.php', 'delete_node', array('tree_id' => '1', 'id' => 'tbranch:2')),
@@ -197,14 +198,6 @@ function itemActionCases()
         array('automation_tree_rules.php', 'remove', array()),
         array('data_sources.php', 'ds_enable', array()),
         array('data_sources.php', 'ds_disable', array()),
-        array('utilities.php', 'clear_poller_cache', array()),
-        array('utilities.php', 'rebuild_resource_cache', array()),
-        // utilities_clear_logfile() draws the page header before it truncates the log.
-        array('utilities.php', 'clear_logfile', array(), 'READ'),
-        array('utilities.php', 'purge_logfile', array('filename' => 'cacti.log-item-csrf-test')),
-        array('utilities.php', 'clear_user_log', array()),
-        array('utilities.php', 'purge_data_source_statistics', array()),
-        array('utilities.php', 'rebuild_snmpagent_cache', array()),
     );
 }
 
@@ -225,8 +218,8 @@ test('moved tree actions answer 409 from a tokened POST without running a handle
     }
 })->with(array('tree_up', 'tree_down', 'sortasc', 'sortdesc', 'lock', 'unlock', 'ajax_dnd', 'save', 'actions'));
 
-test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER') {
-    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:200');
+test('item actions run from a POST that carries a valid token', function ($controller, $action, $fields, $reached = 'HANDLER', $status = 200) {
+    expect(runItemActionRequest($this, $controller, 'POST', 'valid', $action, $fields))->toBe($reached . 'STATUS:' . $status);
 })->with(itemActionCases());
 
 test('item editors and lists still open by GET', function ($controller, $action) {
@@ -236,7 +229,6 @@ test('item editors and lists still open by GET', function ($controller, $action)
     array('data_sources.php', 'data_edit'), array('data_templates.php', 'template_edit'),
     array('graphs_items.php', 'item_edit'), array('graph_templates_items.php', 'item_edit'),
     array('tree.php', 'edit'),
-    array('utilities.php', 'view_user_log'),
 ));
 
 test('no page links an item action by GET', function () {
@@ -265,7 +257,7 @@ test('no page links an item action by GET', function () {
     expect($offenders)->toBe(array());
 });
 
-test('pages send the device, tree, rule, data source and utility actions by POST with the token', function () {
+test('pages send the device, tree, rule and data source actions by POST with the token', function () {
     $root = dirname(__DIR__, 4);
     $source = function ($file) use ($root) {
         return file_get_contents($root . '/' . $file);
@@ -294,15 +286,6 @@ test('pages send the device, tree, rule, data source and utility actions by POST
     expect($source('data_sources.php'))->toMatch('/class=\'hyperLink cactiPostAction\' href=\'#\' data-url=\'<\\?php print htmlspecialchars\\(html_escape\\(\'data_sources\\.php\\?action=ds_\'[^\\n]+ENT_QUOTES \\| ENT_HTML5, html_escape_charset\\(\\), false\\)/');
     // Migrated field deletion and whitelist confirmations use Symfony forms.
     // DataInputPresentationTest verifies missing/forged tokens before mutation.
-
-    foreach (array('clear_poller_cache', 'rebuild_resource_cache', 'purge_data_source_statistics', 'rebuild_snmpagent_cache') as $action) {
-        expect($source('utilities.php'))->toMatch("/'link'\\s+=> 'utilities\\.php\\?action=$action',\\s+'post'\\s+=> true,/");
-    }
-    expect($source('utilities.php'))->toMatch('/<a class=\'hyperLink cactiPostAction\' href=\'#\' data-url=\'" \\. html_escape\\(\\$details\\[\'link\'\\]\\)/');
-    foreach (array('clear_user_log', 'purge_logfile') as $action) {
-        expect($source('utilities.php'))->toMatch("/loadPageUsingPost\\(urlPath\\+'utilities\\.php', \\{\\s+action: '$action'" . $token . '/');
-    }
-    expect($source('utilities.php'))->not->toMatch('/strURL = [^;]*action=(?:clear_user_log|purge_logfile)/');
 });
 
 test('no page triggers ajax_dnd or query_reload by GET', function () {

@@ -13,7 +13,7 @@ use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Kadupul\Inventory\Application\Port\DeviceTemplateEditorAccess;
 use Kadupul\Inventory\Application\Query\InventoryAccessDenied;
 use Kadupul\Inventory\Domain\DeviceTemplateSettings;
-use Kadupul\Navigation\Contract\Administration\ListFilters;
+use Kadupul\Navigation\Contract\Administration\LegacyListLinks;
 use Kadupul\Navigation\Contract\Administration\ListScreen;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -60,7 +60,7 @@ final readonly class LegacyDeviceTemplatesController
         }
         try {
             return match ($action) {
-                '', 'list' => $this->list($query, $urls),
+                '', 'list' => new RedirectResponse($urls->generate('admin_device_templates', LegacyListLinks::listQuery(ListScreen::DeviceTemplates, $query, self::LIST_KEYS, self::SORT_ALIASES)), 302, self::HEADERS),
                 'edit' => $this->target($urls, $query['id'] ?? '', null, '', true),
                 'item_remove_gt_confirm' => $this->target($urls, $query['host_template_id'] ?? '', $query['id'] ?? '', 'graph-templates', false),
                 'item_remove_dq_confirm' => $this->target($urls, $query['host_template_id'] ?? '', $query['id'] ?? '', 'data-queries', false),
@@ -71,31 +71,6 @@ final readonly class LegacyDeviceTemplatesController
         }
     }
 
-    /** @param array<mixed> $query */
-    private function list(array $query, UrlGeneratorInterface $urls): Response
-    {
-        // Only the parameters the Symfony list offers are carried over, and only those the old link names: a filter it leaves
-        // out stays absent, so the remembered value or the configured default still decides it. The old page's clear flag becomes
-        // the list's own; its header flag is dropped.
-        if (in_array($query['clear'] ?? null, ['true', '1'], true)) {
-            return new RedirectResponse($urls->generate('admin_device_templates', ['clear' => '1']), 302, self::HEADERS);
-        }
-        $filters = [];
-        foreach (self::LIST_KEYS as $key) {
-            if (array_key_exists($key, $query)) {
-                $filters[$key] = $query[$key];
-            }
-        }
-        if (is_string($filters['sort_column'] ?? null)) {
-            $filters['sort_column'] = self::SORT_ALIASES[$filters['sort_column']] ?? $filters['sort_column'];
-        }
-        // The old page accepted any sort column; the native list refuses one it does not show.
-        $screen = ListScreen::DeviceTemplates;
-        $parsed = ListFilters::fromColumns($screen->columns(), $filters, $screen->defaultSortColumn(), $screen->defaultSortDirection(), extras: $screen->extraFilters());
-
-        return new RedirectResponse($urls->generate('admin_device_templates', array_intersect_key($parsed->query(), $filters)), 302, self::HEADERS);
-    }
-
     /**
      * An empty or zero template opens the new-template form for an edit and the list for a removal, as the old page did.
      *
@@ -103,29 +78,16 @@ final readonly class LegacyDeviceTemplatesController
      */
     private function target(UrlGeneratorInterface $urls, mixed $template, mixed $item, string $kind, bool $edit): Response
     {
-        $template = self::id($template);
+        $template = LegacyListLinks::id($template, DeviceTemplateSettings::ID_MAX);
         if ($template === 0) {
             return new RedirectResponse($urls->generate($edit ? 'device_template_create' : 'admin_device_templates'), 302, self::HEADERS);
         }
-        $item = $edit ? 0 : self::id($item);
+        $item = $edit ? 0 : LegacyListLinks::id($item, DeviceTemplateSettings::ID_MAX);
         if ($item === 0) {
             return new RedirectResponse($urls->generate('device_template_edit', ['id' => $template]), 302, self::HEADERS);
         }
 
         return new RedirectResponse($urls->generate('device_template_unlink', ['id' => $template, 'kind' => $kind, 'item' => $item]), 302, self::HEADERS);
-    }
-
-    /** @throws \InvalidArgumentException */
-    private static function id(mixed $value): int
-    {
-        if ($value === '' || $value === '0') {
-            return 0;
-        }
-        if (!is_string($value) || preg_match('/\A[1-9][0-9]{0,7}\z/D', $value) !== 1 || (int) $value > DeviceTemplateSettings::ID_MAX) {
-            throw new \InvalidArgumentException('Invalid id.');
-        }
-
-        return (int) $value;
     }
 
     /** @param array<string, string> $extra */

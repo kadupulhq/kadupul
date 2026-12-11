@@ -174,7 +174,7 @@ final class GettextMoLoaderParityTest extends TestCase
         $collisions = array_values(array_filter($identities, static fn(array $identity): bool => $identity[0] !== '' && $identity[2] === '' && isset($plain[$identity[1]])));
         $messages = array_values(array_unique(array_column($collisions, 1)));
         sort($messages);
-        self::assertSame(['Clear', 'Go', 'May', 'Purge'], $messages);
+        self::assertSame(['Clear', 'Go', 'May'], $messages);
         $gettext = RenderedCorpus::shared();
         $symfony = self::symfony();
         $distinct = 0;
@@ -197,7 +197,8 @@ final class GettextMoLoaderParityTest extends TestCase
     {
         $translator = self::translator();
         $loaded = (new GettextMoLoader())->load(RenderedCorpus::root() . '/locales/LC_MESSAGES/fr-FR.mo', 'fr_FR', 'cacti')->all('cacti');
-        self::assertGreaterThan(4000, count($loaded));
+        // A floor against a truncated catalog, not a count: the gettext catalog shrinks as pages move to Symfony domains.
+        self::assertGreaterThan(3500, count($loaded));
         self::assertTrue($loaded === $translator->getCatalogue('fr_FR')->all('cacti'));
         self::assertTrue($loaded === $translator->getCatalogue('fr')->all('cacti'));
         self::assertSame([], $translator->getCatalogue('en')->all('cacti'));

@@ -48,8 +48,7 @@ final class PresentationSettingsNativeCoverageTest extends TestCase
             if ($coverage !== null) {
                 $sources = PresentationSettingsEvidence::sources();
                 $markers = PresentationSettingsEvidence::markers($case);
-                $page = 'settings.php';
-                $hits = array($page, 'lib/database.php');
+                $hits = array('lib/settings_worker.php', 'src/Platform/Domain/Settings/SettingsSubmission.php', 'src/Platform/Infrastructure/Legacy/SettingsRuntime.php', 'lib/database.php');
                 if (str_starts_with($case, 'font-')) {
                     $hits = array_merge($hits, array('lib/functions.php', 'lib/graph_fonts.php', 'src/Graphing/Domain/Font/GraphFontResolver.php'));
                     if (in_array($case, array('font-installed', 'font-uninstalled', 'font-unavailable'), true)) $hits[] = 'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php';
@@ -114,7 +113,7 @@ final class PresentationSettingsNativeCoverageTest extends TestCase
         self::assertNotSame('', $source);
         foreach (array('omitted-save', 'captured-warning') as $control) {
             $case = 'general-selected';
-            $call = $control === 'omitted-save' ? 'include $root . \'/settings.php\';'
+            $call = $control === 'omitted-save' ? '$outcome = settings_worker_run(array(\'operation\' => \'save\', \'tab\' => $tab, \'fields\' => $request));'
                 : 'if (($GLOBALS[\'diagnostics\'] ?? array()) !== array()) {';
             $directory = sys_get_temp_dir() . '/presentation-settings-control-' . bin2hex(random_bytes(8));
             self::assertTrue(mkdir($directory, 0700));

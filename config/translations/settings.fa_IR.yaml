@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "دسترسی رد شد."
+"Clear the stored value": "پاک کردن مقدار ذخیره‌شده"
+"Confirm %label%": "تأیید %label%"
+"Invalid settings request.": "درخواست تنظیمات نامعتبر است."
+"Leave blank to keep the stored value.": "برای حفظ مقدار ذخیره‌شده خالی بگذارید."
+"Save outcome is uncertain. Reload before retrying.": "نتیجه ذخیره نامشخص است. پیش از تلاش مجدد دوباره بارگذاری کنید."
+"Settings are unavailable until this Data Collector can reach the main database.": "تا زمانی که این گردآورندهٔ داده به پایگاه دادهٔ اصلی دسترسی نداشته باشد، تنظیمات در دسترس نیست."
+"Settings tab not found.": "زبانهٔ تنظیمات پیدا نشد."
+"Test email outcome is uncertain. Check the log before retrying.": "نتیجهٔ ایمیل آزمایشی نامشخص است. پیش از تلاش دوباره گزارش را بررسی کنید."
+"The form has expired. Reload the page and try again.": "اعتبار فرم به پایان رسیده است. صفحه را دوباره بارگذاری کنید و دوباره تلاش کنید."
+"The settings were saved, but a follow-up step did not complete. Check the log.": "تنظیمات ذخیره شد، اما یک مرحلهٔ بعدی کامل نشد. گزارش را بررسی کنید."
+"Unable to load the settings. Reload before retrying.": "بارگذاری تنظیمات ممکن نشد. پیش از تلاش دوباره، صفحه را دوباره بارگذاری کنید."
+"Use the Mail tab to send a test email.": "برای ارسال ایمیل آزمایشی از زبانهٔ ایمیل استفاده کنید."

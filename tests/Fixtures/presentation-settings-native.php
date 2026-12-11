@@ -15,8 +15,11 @@ $cases = array('general-selected','general-empty','general-multi-scalar','path-v
 if (!in_array($case, $cases, true) || !is_dir($directory)) {
     throw new RuntimeException('Unknown native settings save scenario');
 }
+// Bootstrap the legacy runtime without rendering a page; the observer then
+// runs the settings worker body against an owned database.
 $scenarios = require $root . '/tests/Fixtures/legacy-form-golden-scenarios.php';
-$scenario = $scenarios['pages']['settings-general'];
+$scenario = array('form' => array('config' => array(), 'fields' => array()), 'request' => array('header' => 'false'),
+    'db' => $scenarios['pages']['user_group_admin-edit']['db']);
 $bytes = json_encode($scenario, JSON_THROW_ON_ERROR);
 if (file_put_contents($directory . '/scenario.json', $bytes) !== strlen($bytes)) {
     throw new RuntimeException('Cannot retain settings bootstrap');
@@ -40,6 +43,8 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
     $validateWorkers();
     $db = PresentationMutationEvidence::database($root, $directory);
     PresentationMutationEvidence::createCanonicalTables($db, $root, array_values(array_diff(PresentationSettingsEvidence::tables(), PresentationMutationEvidence::tables())));
+    // The Authentication tab lists template accounts from user_auth.
+    PresentationMutationEvidence::createCanonicalTables($db, $root, array('user_auth'));
     $db->createFunction('UNIX_TIMESTAMP', static fn(?string $value = null): int => $value === null ? time() : (strtotime($value) ?: 0));
     $insert = static function (string $table, array $row) use ($db): void {
         $cols = array_keys($row);
@@ -69,7 +74,7 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
     }
     $before = PresentationSettingsEvidence::snapshot($db);
     $tab = $fontCase ? 'visual' : (str_starts_with($case, 'path-') ? 'path' : (str_starts_with($case, 'auth-') ? 'authentication' : 'general'));
-    $request = array('action' => 'save','tab' => $tab,'header' => 'false');
+    $request = array();
     $expected = array('unrelated_setting' => 'Retain exactly','ldap_specific_password' => 'fixture-old-value');
     if ($fontCase) {
         $font = match ($case) {
@@ -81,9 +86,11 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
         $expected['title_font'] = in_array($case, array('font-uninstalled', 'font-malformed'), true) ? 'Old Uninstalled' : $font;
         $expected['title_size'] = in_array($case, array('font-uninstalled', 'font-malformed'), true) ? '14' : '12.5';
     } elseif ($tab === 'general') {
+        // global.php lists these as header-less scripts; the form harness leaves that list empty.
+        $GLOBALS['settings']['general']['selective_debug']['array'] += array('poller.php' => 'poller.php', 'cmd.php' => 'cmd.php');
         $request += array('log_pstats' => 'on', 'data_source_trace' => 'on','selective_debug' => array('poller.php','cmd.php'),'selective_device_debug' => '100,101','log_verbosity' => '3');
         if ($case === 'general-empty') {
-            $request = array('action' => 'save','tab' => $tab,'header' => 'false');
+            $request = array();
         }
         if ($case === 'general-multi-scalar') {
             $request['selective_debug'] = 'poller.php';
@@ -108,8 +115,9 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
             $request['path_cactilog'] = $directory . '/wrong.txt';
             $request['rrd_archive'] = $directory . '/missing-directory';
         }
-        $expected['path_spine_config'] = '';
+        // A refused save is all-or-nothing, so the valid blank paths are not written either.
         if ($case === 'path-valid') {
+            $expected['path_spine_config'] = '';
             $expected['path_php_binary'] = PHP_BINARY;
             $expected['path_cactilog'] = $directory . '/owned.log';
             $expected['rrd_archive'] = $directory;
@@ -130,19 +138,18 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
         if (session_status() !== PHP_SESSION_ACTIVE && !session_start()) {
             throw new RuntimeException('Cannot restore owned native settings session');
         }
-        unset($_SESSION['sess_config_array'],$_SESSION['sess_error_fields'],$_SESSION['sess_field_values'],$_SESSION['sess_messages']);
-        $_REQUEST = $request;
-        $_POST = $request;
+        unset($_SESSION['sess_config_array']);
         $_GET = array();
-        $GLOBALS['request'] = &$_REQUEST;
         $GLOBALS['_CACTI_REQUEST'] = array();
-        $_SERVER['REQUEST_METHOD'] = 'POST';
-        $settings = $GLOBALS['settings'];
-        $config = $GLOBALS['config'];
-        $disable_log_rotation = false;
+        $GLOBALS['disable_log_rotation'] = false;
+        require_once $root . '/lib/settings_worker.php';
         ob_start();
-        include $root . '/settings.php';
+        $outcome = settings_worker_run(array('operation' => 'save', 'tab' => $tab, 'fields' => $request));
         $html = ob_get_clean();
+        $result = $outcome['result'] ?? null;
+        if (!is_array($result)) {
+            throw new RuntimeException('Settings worker returned no save result');
+        }
         $validateWorkers();
         if ($fontCase) {
             if (graph_font_size('72.1', 'fallback') !== 72 || graph_font_size('4', 'fallback') !== 'fallback' || graph_font_size('12.5', 8) !== 12.5) {
@@ -166,28 +173,25 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
             }
         }
         $errorCase = in_array($case, array('path-invalid','auth-password-mismatch', 'font-uninstalled', 'font-malformed'), true);
-        if ($errorCase !== !empty($_SESSION['sess_error_fields'])) {
-            throw new RuntimeException('Settings save validation outcome mismatch: ' . $case . ' fields=' . json_encode(array_keys($_SESSION['sess_error_fields'] ?? array())));
+        if ($errorCase !== ($result['status'] === 'invalid') || $errorCase === ($result['invalid'] === array())) {
+            throw new RuntimeException('Settings save validation outcome mismatch: ' . $case . ' fields=' . json_encode($result['invalid']));
         }
-        $messages = $_SESSION['sess_messages'] ?? array();
-        if ($errorCase ? (!isset($messages[35]) || isset($messages[1])) : (!isset($messages[1]) || isset($messages[35]))) {
+        if (!$errorCase && $result['status'] !== 'saved') {
             throw new RuntimeException('Settings caller reported the wrong success/error outcome');
         }
         if ($case === 'path-invalid') {
-            foreach (array('path_php_binary','path_cactilog','rrd_archive') as $name) {
+            foreach (array('path_php_binary','path_cactilog','rrd_archive','path_spine_config') as $name) {
                 if (isset($stored[$name])) {
                     throw new RuntimeException('Invalid path was persisted');
                 }
             }
         }
-        if ($case === 'auth-password-mismatch' && ($_SESSION['sess_field_values']['ldap_specific_password'] ?? null) !== 'fixture-new-value') {
-            throw new RuntimeException('Original password mismatch redisplay contract changed');
-        }
         if ($after['poller'] !== array()) {
             throw new RuntimeException('Settings save unexpectedly allocated a remote collector');
         }
         foreach ($after['snmpagent_cache'] as $row) {
-            $expectedValue = $row['name'] === 'cactiApplVersion' ? '1.2.40' : '1';
+            // A refused save writes nothing, so the SNMP cache keeps its prior values.
+            $expectedValue = $errorCase ? 'old' : ($row['name'] === 'cactiApplVersion' ? '1.2.40' : '1');
             if ($row['value'] !== $expectedValue) {
                 throw new RuntimeException('Actual local SNMP settings handoff missing');
             }
@@ -198,7 +202,7 @@ $GLOBALS['nativePresentationObserver'] = static function (array $rendered) use (
         if (($GLOBALS['diagnostics'] ?? array()) !== array()) {
             throw new RuntimeException('Actual presentation caller emitted unexpected diagnostics: ' . implode('; ', $GLOBALS['diagnostics']));
         }
-        $bytes = json_encode(array('case' => $case,'before' => $before,'after' => $after,'errors' => $_SESSION['sess_error_fields'] ?? array(),'messages' => $_SESSION['sess_messages'] ?? array()), JSON_THROW_ON_ERROR);
+        $bytes = json_encode(array('case' => $case,'before' => $before,'after' => $after,'errors' => $result['invalid'],'messages' => $result['messages']), JSON_THROW_ON_ERROR);
         if (file_put_contents($directory . '/outcome.json', $bytes) !== strlen($bytes)) {
             throw new RuntimeException('Cannot retain settings outcome');
         }
@@ -214,7 +218,7 @@ if (getenv('PRESENTATION_SETTINGS_COVERAGE') === '1') {
     $testLoader = require $root . '/tests/vendor/autoload.php';
     require_once $root . '/tests/Helpers/NativeChildCoverageEvidence.php';
     $filter = new SebastianBergmann\CodeCoverage\Filter();
-    foreach (array('settings.php', 'lib/database.php', 'lib/mib_cache.php', 'lib/functions.php', 'lib/graph_fonts.php', 'src/Graphing/Domain/Font/GraphFontResolver.php', 'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php') as $source) {
+    foreach (array('lib/settings_worker.php', 'src/Platform/Domain/Settings/SettingsSubmission.php', 'src/Platform/Infrastructure/Legacy/SettingsRuntime.php', 'lib/database.php', 'lib/mib_cache.php', 'lib/functions.php', 'lib/graph_fonts.php', 'src/Graphing/Domain/Font/GraphFontResolver.php', 'src/Graphing/Infrastructure/Fontconfig/InstalledFontFamilies.php') as $source) {
         $filter->includeFile($root . '/' . $source);
     }
     $coverage = new SebastianBergmann\CodeCoverage\CodeCoverage((new SebastianBergmann\CodeCoverage\Driver\Selector())->forLineCoverage($filter), $filter);

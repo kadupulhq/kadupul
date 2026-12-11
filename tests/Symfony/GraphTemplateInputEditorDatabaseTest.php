@@ -21,8 +21,8 @@ use Doctrine\DBAL\Driver\Result;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\DriverManager;
 use Kadupul\Graphing\Application\Port\GraphTemplateInputEditor;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
-use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputAccess;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
+use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateAccess;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputCatalog;
 use Kadupul\Graphing\Infrastructure\Persistence\DbalGraphTemplateInputEditor;
 use Kadupul\IdentityAccess\Contract\Actor;
@@ -104,7 +104,7 @@ final class GraphTemplateInputEditorDatabaseTest extends TestCase
         $console->method('consoleActor')->willReturn(new Actor(7, 'operator'));
         $configuration = $this->createStub(LegacyConfiguration::class);
         $configuration->method('values')->willReturn(['collector_id' => 1]);
-        $this->editor = new DbalGraphTemplateInputEditor($this->database, new DbalGraphTemplateInputAccess($console, $this->database), $this->createStub(AuditTrail::class), $configuration, new NullLogger());
+        $this->editor = new DbalGraphTemplateInputEditor($this->database, new DbalGraphTemplateAccess($console, $this->database), $this->createStub(AuditTrail::class), $configuration, new NullLogger());
         $this->catalog = new DbalGraphTemplateInputCatalog($this->database);
     }
 
@@ -264,7 +264,7 @@ final class GraphTemplateInputEditorDatabaseTest extends TestCase
     {
         $this->database->executeStatement('DELETE FROM user_auth_realm WHERE user_id = 7 AND realm_id = 8');
         $before = $this->rows();
-        $this->expectException(GraphTemplateInputAccessDenied::class);
+        $this->expectException(GraphTemplateAccessDenied::class);
         try {
             $this->editor->save(7, 1, 5, 'Renamed', '', 'text_format', [11], $this->revision());
         } finally {

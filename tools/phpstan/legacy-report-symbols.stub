@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
+ * Symbol discovery only: PHPStan scans this file without executing it.
+ * lib/auth.php, lib/reports.php, lib/html_reports.php and lib/functions.php
+ * own the implementations, which only the report workers load. Return types
+ * are what the callers may rely on; parameters keep legacy coercion.
+ */
+function cacti_authorize_resource(mixed $user_id, mixed $resource_id, mixed $resource_type): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_device_allowed(mixed $device_id, mixed $user_id = 0): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_graph_allowed(mixed $local_graph_id, mixed $user_id = 0): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function is_graph_template_allowed(mixed $graph_template_id, mixed $user = 0): bool
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @return mixed rows of id and name, or a SQL string when $return_sql is set */
+function get_allowed_trees(mixed $edit = false, mixed $return_sql = false, mixed $sql_where = '', mixed $sql_order = 'name', mixed $sql_limit = '', mixed &$total_rows = 0, mixed $user_id = 0): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @return mixed rows of id and name */
+function get_allowed_branches(mixed $sql_where = '', mixed $sql_order = 'name', mixed $sql_limit = '', mixed &$total_rows = 0, mixed $user_id = 0): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** Prints the matching devices as JSON. */
+function get_allowed_ajax_hosts(mixed $include_any = true, mixed $include_none = true, mixed $sql_where = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** Prints the matching graph templates as JSON. */
+function get_allowed_ajax_graph_templates(mixed $include_any = true, mixed $include_none = true, mixed $sql_where = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** Prints the matching graphs as JSON. */
+function get_allowed_ajax_graphs(mixed $sql_where = ''): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+function set_request_var(mixed $variable, mixed $value): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @return mixed the report HTML, or false */
+function reports_generate_html(mixed $reports_id, mixed $output = 1, mixed &$theme = ''): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @return mixed a date() format, or an empty string for an unknown setting */
+function reports_date_time_format(): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** @return mixed the next send time */
+function reports_interval_start(mixed $interval, mixed $count, mixed $offset, mixed $timestamp): mixed
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}
+
+/** Sends the report when the session user owns it and raises report_message. */
+function reports_send(mixed $id): void
+{
+    throw new LogicException('Static analysis symbols must not be executed.');
+}

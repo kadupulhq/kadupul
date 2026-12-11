@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "アクセスが拒否されました。"
+"Clear the stored value": "保存された値を消去"
+"Confirm %label%": "%label% の確認"
+"Invalid settings request.": "無効な設定リクエストです。"
+"Leave blank to keep the stored value.": "保存されている値を維持するには空欄のままにしてください。"
+"Save outcome is uncertain. Reload before retrying.": "保存結果が不確定です。再試行する前に再読み込みしてください。"
+"Settings are unavailable until this Data Collector can reach the main database.": "このデータコレクターがメインデータベースに接続できるまで、設定は利用できません。"
+"Settings tab not found.": "設定タブが見つかりません。"
+"Test email outcome is uncertain. Check the log before retrying.": "テストメールの結果は不明です。再試行する前にログを確認してください。"
+"The form has expired. Reload the page and try again.": "フォームの有効期限が切れました。ページを再読み込みしてもう一度お試しください。"
+"The settings were saved, but a follow-up step did not complete. Check the log.": "設定は保存されましたが、後続の手順が完了しませんでした。ログを確認してください。"
+"Unable to load the settings. Reload before retrying.": "設定を読み込めませんでした。再試行する前に再読み込みしてください。"
+"Use the Mail tab to send a test email.": "テストメールを送信するには、メールタブを使用してください。"
