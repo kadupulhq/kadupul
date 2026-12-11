@@ -159,8 +159,9 @@ final readonly class DbalTwoFactorCredentials implements TwoFactorCredentials
     public function secretsAfter(int $afterUserId, int $limit): array
     {
         $rows = $this->database->fetchAllAssociative(
-            'SELECT user_id, secret FROM user_auth_two_factor WHERE user_id > ? AND secret IS NOT NULL ORDER BY user_id LIMIT ' . max(1, $limit),
-            [$afterUserId],
+            'SELECT user_id, secret FROM user_auth_two_factor WHERE user_id > ? AND secret IS NOT NULL ORDER BY user_id LIMIT ?',
+            [$afterUserId, max(1, $limit)],
+            [ParameterType::INTEGER, ParameterType::INTEGER],
         );
 
         return array_map(static fn(array $row): array => ['userId' => self::integer($row['user_id']), 'ciphertext' => self::text($row['secret'])], $rows);
