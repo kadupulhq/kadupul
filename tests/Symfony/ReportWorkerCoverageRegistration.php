@@ -21,7 +21,7 @@ final class ReportWorkerCoverageRegistration
         'tests/Symfony/ReportWorkerCoverageRegistration.php', 'tests/Symfony/ReportWorkerNativeTest.php',
         'tests/Fixtures/browser-realm-denial-session.php', 'tests/Fixtures/report-runtime-config.php', 'tests/Fixtures/report-sendmail.php',
         'tests/Fixtures/rrd-process-coverage.php', 'tests/Helpers/NativeChildCoverageEvidence.php',
-        'include/global.php', 'include/auth.php', 'bin/legacy-console-handoff.php', 'lib/auth.php', 'lib/database.php', 'lib/functions.php',
+        'include/global.php', 'include/auth.php', 'bin/legacy-console-handoff.php', 'bin/worker-io.php', 'lib/auth.php', 'lib/database.php', 'lib/functions.php',
         'lib/reports.php', 'lib/html_reports.php', 'include/cacti_version', self::RUNTIME, ...self::WORKERS,
     ];
 }

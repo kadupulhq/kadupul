@@ -56,7 +56,7 @@ final class ReportWorkerNativeTest extends TestCase
         foreach (['', '/bin', '/include', '/sessions', '/log', '/mail'] as $folder) {
             self::assertTrue(mkdir($this->directory . $folder, 0700));
         }
-        foreach (['legacy-report-admin.php', 'legacy-report-user.php', 'legacy-console-handoff.php'] as $worker) {
+        foreach (['legacy-report-admin.php', 'legacy-report-user.php', 'legacy-console-handoff.php', 'worker-io.php'] as $worker) {
             self::assertTrue(copy($root . '/bin/' . $worker, $this->directory . '/bin/' . $worker));
         }
         // The real include/ tree; only include/config.php is the fixture. global.php
