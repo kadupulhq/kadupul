@@ -435,8 +435,6 @@ class spikekill
 
     private function remove_spikes_locked()
     {
-        global $config;
-
         $this->strout = '';
 
         $this->initialize_spikekill();
@@ -448,13 +446,8 @@ class spikekill
         /* determine the temporary file name */
         $this->seed = mt_rand();
 
-        if ($config['cacti_server_os'] == 'win32') {
-            $this->tempdir = $this->normalizeDir(read_config_option('spikekill_backupdir'));
-            $bakfile = cacti_join_dir_child($this->tempdir, str_replace('.rrd', '', basename($this->rrdfile)) . '.backup.' . $this->seed . '.rrd', DIRECTORY_SEPARATOR);
-        } else {
-            $this->tempdir = $this->normalizeDir(read_config_option('spikekill_backupdir'));
-            $bakfile = cacti_join_dir_child($this->tempdir, str_replace('.rrd', '', basename($this->rrdfile)) . '.backup.' . $this->seed . '.rrd', DIRECTORY_SEPARATOR);
-        }
+        $this->tempdir = $this->normalizeDir(read_config_option('spikekill_backupdir'));
+        $bakfile = cacti_join_dir_child($this->tempdir, str_replace('.rrd', '', basename($this->rrdfile)) . '.backup.' . $this->seed . '.rrd', DIRECTORY_SEPARATOR);
 
         $bakfile_stat = false;
 

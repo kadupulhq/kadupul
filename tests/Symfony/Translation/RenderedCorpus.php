@@ -174,9 +174,8 @@ final class RenderedCorpus
             ['__', ['Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources.']],
             ['__', ['Choose a Graph Template to apply to this Graph. Please note that you may only change Graph Templates to a 100%% compatible Graph Template, which means that it includes identical Data Sources.', 'pagkage']],
             // Second arguments that only look like domains (include/global_form.php,
-            // templates_import.php, lib/rrd.php).
+            // lib/rrd.php).
             ['__', ['Graph Template Height', 'pagkage']],
-            ['__', ['Differences', 'package']],
             ['__', ['Website does not have write access to %s, may be unable to create/update RRDs', 'folder']],
             ['__', ['Folder', 'folder']],
             ['__', ['Devices', 'cacti']],
@@ -200,11 +199,11 @@ final class RenderedCorpus
             ['__date', ['D, d M Y', 345600]],
             ['__date', ['l, j F Y H:i', 1700000000]],
             // php-gettext rejects a count that is not an int.
-            ['__n', ['Delete Data Query', 'Delete Data Queries', '2']],
+            ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', '2']],
             // A text domain no catalog was loaded for.
             ['__gettext', ['Devices', 'absent']],
-            ['__n', ['Delete Data Query', 'Delete Data Queries', 2, 'absent']],
-            ['__n', ['Delete Data Query', 'Delete Data Queries', 1, 'absent']],
+            ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', 2, 'absent']],
+            ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', 1, 'absent']],
             ['__xn', ['probe', 'Item', 'Items', 2, 'absent']],
             ['__x', ['dropdown action', 'Delete', 'absent']],
             ['__gettext', ['Devices', 'i18nprobe']],
@@ -214,7 +213,7 @@ final class RenderedCorpus
             $calls[] = ['__n', ['%d probe', '%d probes', $n, 'i18nprobe']];
             $calls[] = ['__n', ['One|item', 'Many|items', $n, 'i18nprobe']];
             $calls[] = ['__n', ['%d slot', '%d slots', $n, 'i18nprobe']];
-            $calls[] = ['__n', ['Delete Data Query', 'Delete Data Queries', $n, 'i18nprobe']];
+            $calls[] = ['__n', ['Delete Data Input Method', 'Delete Data Input Methods', $n, 'i18nprobe']];
             $calls[] = ['__xn', ['probe', 'Item', 'Items', $n, 'i18nprobe']];
         }
 

@@ -14,6 +14,10 @@ those of automation_networks.php and automation_devices.php.
         enable: t('Enable', {}, 'automation'),
         discover: t('Discover Now', {}, 'automation'),
         cancel: t('Cancel Discovery', {}, 'automation')
+    },
+    devices: {
+        add: t('Add Device', {}, 'automation'),
+        delete: t('Delete Device', {}, 'automation')
     }
 }[noun][operation] %}
 {% set intro = {
@@ -23,6 +27,10 @@ those of automation_networks.php and automation_devices.php.
         enable: t('Click Continue to enable the following Networks.', {}, 'automation'),
         discover: t('Click Continue to discover the following Networks.', {}, 'automation'),
         cancel: t('Click Continue to cancel ongoing Network Discoveries.', {}, 'automation')
+    },
+    devices: {
+        add: t('Click Continue to add the following Discovered Devices.', {}, 'automation'),
+        delete: t('Click Continue to delete the following Discovered Devices.', {}, 'automation')
     }
 }[noun][operation] %}
 {% set cancel_url = path(cancel_route) %}

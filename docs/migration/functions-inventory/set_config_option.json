@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 134, "core_outside_functions_php": 129, "tests": 68, "plugins": 0},
+        "fan_out": {"core": 127, "core_outside_functions_php": 122, "tests": 69, "plugins": 0},
         "body": {
             "uses_global": ["config"],
             "static_variables": [],

@@ -31,7 +31,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 1067, "core_outside_functions_php": 981, "tests": 339, "plugins": 0},
+        "fan_out": {"core": 1027, "core_outside_functions_php": 941, "tests": 339, "plugins": 0},
         "body": {
             "uses_global": [
                 "config",

@@ -3,8 +3,8 @@
     "name": "call_remote_data_collector",
     "static": {
         "file": "lib/functions.php",
-        "start_line": 6903,
-        "end_line": 6976,
+        "start_line": 6900,
+        "end_line": 6973,
         "line_count": 74,
         "signature": {
             "parameters": [
@@ -40,7 +40,7 @@
             "returns_reference": false
         },
         "docblock": true,
-        "fan_out": {"core": 7, "core_outside_functions_php": 5, "tests": 9, "plugins": 0},
+        "fan_out": {"core": 9, "core_outside_functions_php": 7, "tests": 9, "plugins": 0},
         "body": {
             "uses_global": [],
             "static_variables": [],

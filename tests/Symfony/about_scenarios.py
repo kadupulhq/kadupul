@@ -2,13 +2,38 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Authenticated-only About page parity against real HTTP and MariaDB."""
 import base64
+from http.client import HTTPConnection, HTTPSConnection
 import time
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request
+
+
+def verify_csp_report(base, check):
+    # Browsers send reports without a logged-in session. Exercise the physical
+    # forwarder in both measured session-handler runs.
+    fixture = urlsplit(base)
+    connection_type = {'http': HTTPConnection, 'https': HTTPSConnection}[fixture.scheme]
+    path = fixture.path.rstrip('/') + '/csp_report.php'
+    connection = connection_type(fixture.hostname, fixture.port, timeout=15)
+    try:
+        connection.request('GET', path)
+        response = connection.getresponse()
+        check(response.status == 405 and response.headers.get('Allow') == 'POST' and response.read() == b'',
+              'The legacy CSP report entry rejects GET and allows POST')
+
+        report = b'{"csp-report":{"violated-directive":"script-src","blocked-uri":"inline"}}'
+        connection.request('POST', path, body=report, headers={'Content-Type': 'application/csp-report'})
+        response = connection.getresponse()
+        check(response.status == 204 and response.read() == b'',
+              'The legacy CSP report entry accepts an anonymous browser report')
+    finally:
+        connection.close()
 
 
 def verify_about(harness, session, user_id, check):
     from harness import Session
+    verify_csp_report(harness.base, check)
     version = harness.php('-r', 'echo trim(file_get_contents("include/cacti_version"));')
     if version["exit"] or not version["stdout"].strip():
         raise RuntimeError("About fixture could not read the actual source release")

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+"Access denied.": "యాక్సెస్ నిరాకరించబడింది."
+"FATAL: Spike Kill method '%method%' is Invalid": "తీవ్ర లోపం: Spike Kill పద్ధతి '%method%' చెల్లదు"
+"Graph access denied": "గ్రాఫ్ యాక్సెస్ నిరాకరించబడింది"
+"Spike removal did not run. Check the PHP binary path setting.": "స్పైక్ తొలగింపు అమలు కాలేదు. PHP బైనరీ పాత్ సెట్టింగ్‌ను తనిఖీ చేయండి."
+"Spike removal outcome is unknown. Check the graph before retrying.": "స్పైక్ తొలగింపు ఫలితం తెలియదు. మళ్లీ ప్రయత్నించే ముందు గ్రాఫ్‌ను తనిఖీ చేయండి."

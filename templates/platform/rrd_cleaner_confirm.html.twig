@@ -1,0 +1,34 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Confirms one RRD Cleaner write: queueing selected or all unused files for
+deletion or archiving, or rescanning the RRA directory.
+#}
+{% extends 'base.html.twig' %}
+{% set heading = {
+    delete: all ? t('Delete All Unknown RRDfiles', {}, 'rrd_cleaner') : t('Delete RRDfiles', {}, 'rrd_cleaner'),
+    archive: all ? t('Archive All Unknown RRDfiles', {}, 'rrd_cleaner') : t('Archive RRDfiles', {}, 'rrd_cleaner'),
+    rescan: t('Rescan RRDfiles', {}, 'rrd_cleaner')
+}[operation] %}
+{% block title %}{{ heading|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ heading|trans }}</h1>
+    {% if operation == 'rescan' %}
+        <p>{{ 'Click Continue to rebuild the list of unused RRD files. Files already queued for deletion or archiving are dropped from the queue.'|trans({}, 'rrd_cleaner') }}</p>
+    {% elseif all %}
+        <p>{{ (operation == 'delete' ? 'Click Continue to queue all %count% unused RRD files for deletion.' : 'Click Continue to queue all %count% unused RRD files for archiving.')|trans({'%count%': count}, 'rrd_cleaner') }}</p>
+    {% else %}
+        <p>{{ (operation == 'delete' ? 'Click Continue to queue the following RRD files for deletion.' : 'Click Continue to queue the following RRD files for archiving.')|trans({}, 'rrd_cleaner') }}</p>
+        <ul>{% for file in files %}<li>{{ file.name }}</li>{% endfor %}</ul>
+    {% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_widget(form.selection) }}
+        {% if supported %}<button type="submit">{{ 'Continue'|trans({}, 'rrd_cleaner') }}</button>{% endif %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route; no supplied URI. #}
+        <a href="{{ path('platform_rrd_cleaner') }}">{{ 'Cancel'|trans({}, 'rrd_cleaner') }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}

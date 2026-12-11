@@ -9,7 +9,6 @@ $directory = $argv[2];
 $file = match (true) {
     str_starts_with($case, 'filename-') => 'api_device.php',
     str_starts_with($case, 'command-') => 'poller.php',
-    str_starts_with($case, 'uid-') => 'csp_report_endpoint.php',
     default => 'rrd_maintenance.php',
 };
 mkdir($directory . '/lib', 0700);
@@ -26,16 +25,9 @@ if (isset($argv[3])) {
     define('RRD_TEST_CLI_COVERAGE_SOURCE', $root . '/lib/' . $file);
     require __DIR__ . '/rrd-process-coverage.php';
 }
-define('CACTI_CSP_REPORT_TEST_MODE', 1);
-// These two refusal cases replace only disabled native I/O boundaries.
+// This refusal case replaces only disabled native I/O boundaries.
 if ($case === 'command-refused') {
     function proc_open($command, $descriptors, &$pipes)
-    {
-        return false;
-    }
-}
-if ($case === 'uid-temp-refused') {
-    function tempnam($directory, $prefix)
     {
         return false;
     }
@@ -59,9 +51,6 @@ if (str_starts_with($case, 'filename-')) {
     $state['result'] = exec_with_timeout($command, $output, $status);
     $state['output'] = $output;
     $state['status'] = $status;
-} elseif (str_starts_with($case, 'uid-')) {
-    $state['result'] = csp_report_process_uid();
-    $state['probes'] = glob($directory . '/kadupul_csp_uid*');
 } elseif (str_starts_with($case, 'workspace-')) {
     $workspace = rrd_maintenance_workspace();
     $state['result'] = $workspace;

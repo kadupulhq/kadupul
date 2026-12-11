@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'Delete criterion'|trans({}, 'automation_rule') }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Delete criterion'|trans({}, 'automation_rule') }}</h1>
+    <p>{{ 'Click Continue to delete the following criterion of the rule.'|trans({}, 'automation_rule') }}</p>
+    <ul><li>{{ 'Rule: %name%, Sequence %sequence%, Field %field%, Pattern %pattern%'|trans({'%name%': rule.name, '%sequence%': criterion.sequence, '%field%': criterion.value('field'), '%pattern%': criterion.value('pattern')}, 'automation_rule') }}</li></ul>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_widget(form.revision) }}
+        <button type="submit">{{ 'Continue'|trans({}, 'automation_rule') }}</button>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() uses a fixed route and a validated numeric ID. #}
+        <a href="{{ path(prefix ~ '_criteria', {id: rule.id}) }}">{{ 'Cancel'|trans({}, 'automation_rule') }}</a>
+    {{ form_end(form) }}
+</main>
+{% endblock %}
