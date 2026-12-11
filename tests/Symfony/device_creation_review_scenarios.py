@@ -27,8 +27,9 @@ def verify_creation_compatibility(harness, post, fields, created, user_id, check
     if ids:
         created.extend(int(value) for value in ids.splitlines())
     check(status == 200 and ids, 'device creation succeeds with SQL debugging enabled by a plugin')
-    # SQL debug output is written beside the configured log file; the plugin turned it on, so the file must exist.
-    result = harness.php('-r', 'require "include/global.php"; $path=dirname(cacti_log_file())."/cacti-sql.log"; if (!is_file($path)) { echo "absent"; return; } $clean=true; foreach ([cacti_log_file(), $path] as $file) { if (is_file($file) && str_contains(file_get_contents($file), "creation-log-secret-92831")) { $clean=false; } } echo $clean ? "clean" : "leaked";')
+    # SQL debug output is written beside the configured log file once a request knows it, and otherwise in the
+    # installation's log directory; the plugin turned it on, so one of the two must exist, and both are read.
+    result = harness.php('-r', 'require "include/global.php"; $paths=array_unique([dirname(cacti_log_file())."/cacti-sql.log", $config["base_path"]."/log/cacti-sql.log"]); if (!array_filter($paths, "is_file")) { echo "absent"; return; } $clean=true; foreach (array_merge([cacti_log_file()], $paths) as $file) { if (is_file($file) && str_contains(file_get_contents($file), "creation-log-secret-92831")) { $clean=false; } } echo $clean ? "clean" : "leaked";')
     check(result['exit'] == 0 and result['stdout'] == 'clean', 'database diagnostics and SQL debug files omit creation credentials')
 
     v3 = {k:v for k,v in fields.items() if k != 'device_create[use_default_credentials]'}
