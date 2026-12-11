@@ -1752,10 +1752,6 @@ msgstr "Værktøjsvisning"
 msgid "Viewing Graph"
 msgstr "Viser graf"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul-polleren er ikke kørt endnu."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " sekunder tilbage."
@@ -1785,6 +1781,10 @@ msgstr "Billedcachemappen findes ikke.  Opret den først, angiv rettigheder, og 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Billedcachemappen er ikke skrivbar.  Angiv rettigheder, og prøv derefter at åbne en anden realtidsgraf."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul-polleren er ikke kørt endnu."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"

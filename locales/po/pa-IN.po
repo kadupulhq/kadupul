@@ -1752,10 +1752,6 @@ msgstr "ਸਹੂਲਤ ਦ੍ਰਿਸ਼"
 msgid "Viewing Graph"
 msgstr "ਗ੍ਰਾਫ਼ ਵੇਖਿਆ ਜਾ ਰਿਹਾ ਹੈ"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul ਪੋਲਰ ਅਜੇ ਤੱਕ ਨਹੀਂ ਚੱਲਿਆ।"
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " ਸਕਿੰਟ ਬਾਕੀ।"
@@ -1785,6 +1781,10 @@ msgstr "ਚਿੱਤਰ ਕੈਸ਼ ਡਾਇਰੈਕਟਰੀ ਮੌਜੂਦ
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "ਚਿੱਤਰ ਕੈਸ਼ ਡਾਇਰੈਕਟਰੀ ਲਿਖਣਯੋਗ ਨਹੀਂ ਹੈ।  ਕਿਰਪਾ ਕਰਕੇ ਇਜਾਜ਼ਤਾਂ ਸੈੱਟ ਕਰੋ ਅਤੇ ਫਿਰ ਹੋਰ ਰੀਅਲ-ਟਾਈਮ ਗ੍ਰਾਫ਼ ਖੋਲ੍ਹਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul ਪੋਲਰ ਅਜੇ ਤੱਕ ਨਹੀਂ ਚੱਲਿਆ।"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"

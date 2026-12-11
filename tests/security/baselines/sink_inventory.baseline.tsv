@@ -225,7 +225,7 @@ dynamic_include	./cmd_realtime.php:10	require_once($config['base_path'] . '/lib/
 dynamic_include	./cmd_realtime.php:11	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./cmd_realtime.php:12	require_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./cmd_realtime.php:13	require_once($config['base_path'] . '/lib/ping.php');
-dynamic_include	./graph_realtime.php:495	    <?php include($config['base_path'] . '/include/global_session.php'); ?>
+dynamic_include	./graph_realtime.php:402	        include $basePath . '/include/global_session.php';
 dynamic_include	./include/auth.php:135	                require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/auth.php:195	            require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/csrf.php:44	require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');
@@ -642,11 +642,10 @@ header_redirect	./data_templates.php:565	    header('Location: data_templates.ph
 header_redirect	./data_templates.php:627	    header('Location: data_templates.php?action=template_edit&id=' . get_request_var('id') . "&view_rrd=$data_template_rrd_id");
 header_redirect	./docs/index.php:17		header("Location: https://kadupul.org/");
 header_redirect	./formats/index.php:7	header("Location:../index.php");
-header_redirect	./graph.php:61	    header('Location: permission_denied.php');
 header_redirect	./graph_templates_items.php:236	            header('Location: graph_templates_items.php?header=false&action=item_edit&graph_template_item_id=' . (empty($graph_template_item_id) ? get_nfilter_request_var('graph_template_item_id') : $graph_template_item_id) . '&id=' . get_nfilter_request_var('graph_template_id'));
 header_redirect	./graph_templates_items.php:239	            header('Location: graph_templates.php?header=false&action=template_edit&id=' . get_nfilter_request_var('graph_template_id'));
-header_redirect	./graph_view.php:175	        header('Location: graph_view.php?action=list&header=false');
-header_redirect	./graph_view.php:384	                header('Location: permission_denied.php');
+header_redirect	./graph_view.php:165	    header('Location: graph_view.php?action=list&header=false');
+header_redirect	./graph_view.php:353	            header('Location: permission_denied.php');
 header_redirect	./graphs.php:1305	        header('Location: graphs.php?header=false');
 header_redirect	./graphs.php:1503	            header('Location: graphs.php');
 header_redirect	./graphs.php:1931	    header('Location: graphs.php?header=false');

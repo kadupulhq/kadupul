@@ -1786,10 +1786,6 @@ msgstr "Pogled orodij"
 msgid "Viewing Graph"
 msgstr "Ogled grafa"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Poller Kadupul še ni bil zagnan."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " sekund do konca."
@@ -1819,6 +1815,10 @@ msgstr "Imenik predpomnilnika slik ne obstaja.  Najprej ga ustvarite in nastavit
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "V imenik predpomnilnika slik ni mogoče pisati.  Nastavite dovoljenja in poskusite odpreti drug graf v realnem času."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Poller Kadupul še ni bil zagnan."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"

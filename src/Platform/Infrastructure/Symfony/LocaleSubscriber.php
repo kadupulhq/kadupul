@@ -46,6 +46,11 @@ final readonly class LocaleSubscriber implements EventSubscriberInterface
         // The native logout page hands over text it has already translated; this
         // route must not read settings, configuration or the departed user's preference.
         'platform_logout_message' => true,
+        // The native graph bootstrap retains the active guest or operator session and its locale.
+        'graphing_browser' => true,
+        'graphing_display_detail' => true,
+        'graphing_display_export' => true,
+        'graphing_viewer_realtime' => true,
     ];
 
     public function __construct(

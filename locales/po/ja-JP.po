@@ -1733,22 +1733,18 @@ msgstr "ユーティリティビュー"
 msgid "Viewing Graph"
 msgstr "グラフを見る"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Pollerはまだ実行されていません。"
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " 残り秒。"
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "残り%d秒。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Kadupul リアルタイムグラフ"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1757,15 +1753,19 @@ msgstr "権限がありません"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "リアルタイムは管理者によって無効にされています。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "イメージキャッシュディレクトリが存在しません。まずそれを作成して権限を設定してから、別のリアルタイムグラフを開いてみてください。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "イメージキャッシュディレクトリは書き込み可能ではありません。権限を設定してから、別のリアルタイムグラフを開いてください。"
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Pollerはまだ実行されていません。"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1912,11 +1912,11 @@ msgstr "日付"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "ダウンロード"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "終了日"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1924,15 +1924,15 @@ msgstr "グラフID"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "ホストID"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Nパーセンタイル"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "開始日"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1940,11 +1940,11 @@ msgstr "ステップ"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "サマリー詳細"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "シグマ"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1952,7 +1952,7 @@ msgstr "題名"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "合計行"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

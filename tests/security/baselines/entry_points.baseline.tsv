@@ -135,6 +135,7 @@ app.php/graph-presentation/graph-grid/{id}	symfony:presentation_graph_grid	metho
 app.php/graph-presentation/graph-legend/{id}	symfony:presentation_graph_legend	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/graph-presentation/graph-scaling/{id}	symfony:presentation_graph_scaling	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
 app.php/graph-presentation/graph-units/{id}	symfony:presentation_graph_units	methods=GET|HEAD requirements=id=[1-9][0-9]{0,9}; ConsoleAccess realm 8 + realm 10
+app.php/graphing/browser	symfony:graphing_browser	methods=GET|HEAD|POST; native page realm and action-specific write guards required
 app.php/graphing/color-templates	symfony:color_template_list	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/graphing/color-templates/actions	symfony:color_template_action	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
 app.php/graphing/color-templates/items/legacy	symfony:color_template_items_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
@@ -164,6 +165,8 @@ app.php/graphing/data-source-profiles/{id}/edit	symfony:data_source_profile_edit
 app.php/graphing/data-source-profiles/{id}/rras/new	symfony:data_source_profile_rra_create	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 9
 app.php/graphing/data-source-profiles/{id}/rras/{rraId}/delete	symfony:data_source_profile_rra_delete	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},rraId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 9
 app.php/graphing/data-source-profiles/{id}/rras/{rraId}/edit	symfony:data_source_profile_rra_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,7},rraId=[1-9][0-9]{0,7}; ConsoleAccess realm 8 + realm 9
+app.php/graphing/display/detail	symfony:graphing_display_detail	methods=GET|HEAD|POST; native graph page and admitted actor required
+app.php/graphing/display/export	symfony:graphing_display_export	methods=GET|HEAD|POST; native graph page and admitted actor required
 app.php/graphing/gprint-presets	symfony:gprint_preset_list	methods=GET|HEAD; ConsoleAccess realm 8 + realm 5
 app.php/graphing/gprint-presets/actions/delete	symfony:gprint_preset_delete	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
 app.php/graphing/gprint-presets/legacy	symfony:gprint_preset_legacy	methods=GET|HEAD|POST; ConsoleAccess realm 8 + realm 5
@@ -182,6 +185,7 @@ app.php/graphing/trees/sort/{direction}	symfony:graph_tree_sort	methods=POST req
 app.php/graphing/trees/{id}/edit	symfony:graph_tree_edit	methods=GET|HEAD|POST requirements=id=[1-9][0-9]{0,4}; ConsoleAccess realm 8 + realm 4
 app.php/graphing/trees/{id}/move/{direction}	symfony:graph_tree_move	methods=POST requirements=id=[1-9][0-9]{0,4},direction=up|down; ConsoleAccess realm 8 + realm 4
 app.php/graphing/trees/{id}/{operation}	symfony:graph_tree_lock	methods=POST requirements=id=[1-9][0-9]{0,4},operation=lock|unlock; ConsoleAccess realm 8 + realm 4
+app.php/graphing/viewer/realtime	symfony:graphing_viewer_realtime	methods=GET|HEAD|POST; native page realm and action-specific write guards required
 app.php/healthz	symfony:health	methods=GET|HEAD; anonymous-allowed: liveness probe; returns a fixed status document
 app.php/help	symfony:platform_help	methods=GET|HEAD; AuthenticatedAccess signed-in account; no realm required
 app.php/installer	symfony:platform_installer	methods=GET|HEAD|POST; authenticated native installer capability + realm 26; CSRF before mutation; reviewed at fc5d9d8609081fad655d83c5c4dfc8dc739e9f42d96d403ceb431c147be498f0
@@ -467,7 +471,7 @@ include/global_arrays.php	anonymous-allowed	fragment without bootstrap, reviewed
 include/global_constants.php	anonymous-allowed	fragment without bootstrap, reviewed at 44950e59dd15; included by include/global.php
 include/global_form.php	anonymous-allowed	fragment without bootstrap, reviewed at 68011fc3b2dc; included by include/global.php
 include/global_languages.php	anonymous-allowed	fragment without bootstrap, reviewed at 251fe2830232; included by include/global.php
-include/global_session.php	anonymous-allowed	fragment without bootstrap, reviewed at e66eb6f808d1; included by auth_changepassword.php, auth_login.php, graph_realtime.php
+include/global_session.php	anonymous-allowed	fragment without bootstrap, reviewed at e66eb6f808d1; included by auth_changepassword.php, auth_login.php, include/auth.php
 include/global_settings.php	anonymous-allowed	fragment without bootstrap, reviewed at e78c0ea5155a; included by include/global.php
 include/index.php	anonymous-allowed	redirect-only
 include/js/LC_MESSAGES/index.php	anonymous-allowed	redirect-only

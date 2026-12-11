@@ -223,7 +223,7 @@ dynamic_include	./cmd_realtime.php:10	require_once($config['base_path'] . '/lib/
 dynamic_include	./cmd_realtime.php:11	require_once($config['base_path'] . '/lib/poller.php');
 dynamic_include	./cmd_realtime.php:12	require_once($config['base_path'] . '/lib/rrd.php');
 dynamic_include	./cmd_realtime.php:13	require_once($config['base_path'] . '/lib/ping.php');
-dynamic_include	./graph_realtime.php:495	    <?php include($config['base_path'] . '/include/global_session.php'); ?>
+dynamic_include	./graph_realtime.php:402	        include $basePath . '/include/global_session.php';
 dynamic_include	./include/auth.php:135	                require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/auth.php:195	            require_once($config['base_path'] . '/auth_login.php');
 dynamic_include	./include/csrf.php:44	require_once($config['include_path'] . '/vendor/csrf/csrf-conf.php');

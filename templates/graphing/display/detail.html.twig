@@ -1,0 +1,49 @@
+{# SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+   SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+   SPDX-License-Identifier: GPL-2.0-or-later #}
+<table width="100%" class="cactiTable">
+    {{ page_buttons }}
+    <tr class="tableHeader"><td colspan="3" class="textHeaderDark"><strong>{{ labels.heading }}</strong> '{{ title }}'</td></tr>
+    {% for row in rows %}
+        <tr class="tableRowGraph"><td class="center">
+            <table class="graphWrapperOuter" data-disabled="{{ graph.disabled == 'on' ? 'true' : 'false' }}">
+                <tr><td{% if zoom %} class="center"{% endif %}>
+                    <div class="graphWrapper" id="wrapper_{{ graph_id }}" graph_id="{{ graph_id }}" rra_id='{{ row.id }}' graph_width="{{ graph.width }}" graph_height="{{ graph.height }}" {% if not zoom %}graph_start="{{ row.start }}" graph_end="{{ row.end }}" {% endif %}title_font_size="{{ font_size }}"></div>
+                    {% if show_title %}<span class="center">{{ graph.title_cache }}</span>{% endif %}
+                </td>
+                {% if utilities %}
+                    <td id="dd{{ graph_id }}" style="vertical-align:top;" class="graphDrillDown noprint">
+                        {% if zoom %}
+                            <a href="#" id="graph_{{ graph_id }}_properties" class="iconLink properties"><img class="drillDown" src="{{ base }}images/graph_properties.gif" alt="" title="{{ labels.properties }}"></a><br>
+                            <a href="#" id="graph_{{ graph_id }}_csv" class="iconLink properties"><img class="drillDown" src="{{ base }}images/table_go.png" alt="" title="{{ labels.data }}"></a><br>
+                        {% else %}
+                            <a class="iconLink utils" href="#" id="graph_{{ graph_id }}_util" graph_start="{{ row.start }}" graph_end="{{ row.end }}" rra_id="{{ row.id }}"><img class="drillDown" src="{{ base }}images/cog.png" alt="" title="{{ labels.utils }}"></a><br>
+                            <a id="graph_{{ row.id }}_csv" class="iconLink csv" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_xport.php')|trim('/', 'left') }}?{{ row.csv_query }}"><img src="{{ base }}images/table_go.png" alt="" title="{{ labels.csv }}"></a><br>
+                        {% endif %}
+                        {% if edit %}
+                            <a class="iconLink" role="link" title="{{ labels.edit }}" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_templates.php')|trim('/', 'left') }}?action=template_edit&amp;id={{ graph.graph_template_id }}"><img src="{{ base }}images/template_edit.png" alt=""></a><br>
+                        {% endif %}
+                        {% if realtime %}
+                            <a class="iconLink graphRealtime" href="{% if base is empty %}.{% endif %}/{{ installation_path('graph_realtime.php')|trim('/', 'left') }}?top=0&amp;left=0&amp;local_graph_id={{ graph_id }}" target="popup_{{ graph_id }}"><img src="{{ base }}images/chart_curve_go.png" alt="" title="{{ labels.realtime }}"></a><br>
+                        {% endif %}
+                        {{ row.aggregate_link }}{{ row.plugin_buttons }}
+                    </td>
+                {% endif %}</tr>
+                {% if not zoom %}<tr><td class="no-print center"><span>{{ row.name }}</span></td></tr>{% endif %}
+            </table>
+            {% if not zoom %}<input type="hidden" id="thumbnails" value="{{ thumbnails }}">{% endif %}
+        </td></tr>
+    {% endfor %}
+    {{ page_end }}
+    {% if zoom %}
+        <tr><td style="display:none">
+            <input type="hidden" id="date1" value=""><input type="hidden" id="date2" value="">
+            <input type="hidden" id="graph_start" value="{{ rows[0].start }}"><input type="hidden" id="graph_end" value="{{ rows[0].end }}">
+            <input type="hidden" id="thumbnails" value="{{ thumbnails }}">
+        </td></tr>
+        <tr class="odd"><td id="data"></td></tr>
+        {% include 'graphing/display/zoom-script.html.twig' %}
+    {% else %}
+        {% include 'graphing/display/overview-script.html.twig' %}
+    {% endif %}
+</table>

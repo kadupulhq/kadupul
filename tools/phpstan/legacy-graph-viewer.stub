@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+// Symbol declarations for functions provided by the native graph bootstrap.
+function html_spikekill_actions(): void {}
+function process_tree_settings(): void {}
+function initialize_realtime_step_and_window(): void {}
+function get_request_var(string $name, mixed $default = ''): mixed {}
+function isset_request_var(string $variable): bool {}
+function get_nfilter_request_var(string $name, mixed $default = ''): mixed {}
+function top_graph_header(): void {}
+function bottom_footer(): void {}
+function validate_redirect_url(mixed $url = '', string $default = 'index.php'): string {}
+function read_config_option(mixed $name, mixed $force = false): mixed {}
+function is_graph_allowed(mixed $graphId, mixed $userId = 0): bool {}
+function get_graph_title(mixed $graphId): string {}
+function get_allowed_ajax_hosts(mixed $includeAny = true, mixed $includeNone = true, mixed $where = ''): mixed {}

@@ -1735,22 +1735,18 @@ msgstr "Tampilan Utilitas"
 msgid "Viewing Graph"
 msgstr "Melihat Grafik"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Poller Kadupul belum pernah dijalankan."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " detik tersisa."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "%d detik tersisa."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Pembuatan Grafik Real-time Kadupul"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1759,15 +1755,19 @@ msgstr "Izin Ditolak"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "Waktu nyata telah dinonaktifkan oleh administrator Anda."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "Direktori Cache Gambar tidak ada.  Harap buat terlebih dahulu dan atur izinnya, lalu coba buka grafik Waktu Nyata lainnya."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "Direktori Cache Gambar tidak dapat ditulis.  Harap atur izinnya, lalu coba buka grafik Waktu Nyata lainnya."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Poller Kadupul belum pernah dijalankan."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1914,11 +1914,11 @@ msgstr "Tanggal"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "Unduh"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "Tanggal Berakhir"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1926,15 +1926,15 @@ msgstr "ID Grafik"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "ID Host"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Persentil ke-N"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "Tanggal Mulai"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1942,11 +1942,11 @@ msgstr "Langkah"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "Detail Ringkasan"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "Penjumlahan"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1954,7 +1954,7 @@ msgstr "Judul"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "Total Baris"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

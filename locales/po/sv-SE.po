@@ -1750,22 +1750,18 @@ msgstr "Utsikt över verktyg"
 msgid "Viewing Graph"
 msgstr "Visa graf"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "The Kadupul Poller har inte kört ännu."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " sekunder kvar."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "%d sekunder kvar."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Kadupul Realtidsgrafering"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1774,15 +1770,19 @@ msgstr "Åtkomst nekad"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "Realtid har avaktiverats av din administratör."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "Image Cache-katalogen finns inte.  Skapa den först och ange behörigheter och försök sedan att öppna en annan realtidsgraf."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "Image Cache-katalogen är inte skrivbar.  Ange behörigheter och försök sedan att öppna en annan realtidsgraf."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "The Kadupul Poller har inte kört ännu."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1929,11 +1929,11 @@ msgstr "Datum"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "Hämta ner"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "Slutdatum"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1941,15 +1941,15 @@ msgstr "Graf-ID"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "Värd-ID"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "N:te percentilen"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "Startdatum"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1957,11 +1957,11 @@ msgstr "Steg"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "Sammanfattning Detaljer"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "Sammanfattning"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1969,7 +1969,7 @@ msgstr "Titel"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "Summeringsrader"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

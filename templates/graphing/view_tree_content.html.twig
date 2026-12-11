@@ -1,0 +1,31 @@
+{#
+SPDX-FileCopyrightText: 2004-2026 The Cacti Group
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-2.0-or-later
+#}
+<span id="graph-tree-window" hidden data-start="{{ start }}" data-end="{{ end }}" data-offset="{{ offset }}"
+    data-refresh-url="{{ refreshUrl }}" data-refresh-ms="{{ refreshMs }}"></span>
+<script nonce="{{ nonce }}">
+var graph_start, graph_end, timeOffset;
+(function (state) {
+    graph_start = Number(state.start);
+    graph_end = Number(state.end);
+    timeOffset = Number(state.offset);
+    $(function() {
+		/* these are all global variables */
+		refreshIsLogout = false;
+		refreshPage     = state.refreshUrl;
+		refreshMSeconds = Number(state.refreshMs);
+		pageAction      = 'tree';
+		navHeight       = $('.cactiTreeNavigationArea').height();
+		windowHeight    = $(window).height();
+		navOffset       = $('.cactiTreeNavigationArea').offset();
+
+		setupPageTimeout();
+
+		if (navHeight + navOffset.top < windowHeight) {
+			$('.cactiTreeNavigationArea').height(windowHeight - navOffset.top);
+		}
+	});
+})(document.getElementById('graph-tree-window').dataset);
+</script>

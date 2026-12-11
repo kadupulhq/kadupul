@@ -1787,22 +1787,18 @@ msgstr "תצוגת השירות"
 msgid "Viewing Graph"
 msgstr "הצגת תרשים"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller עדיין לא רץ."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " שניות נותרו."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "נותרו %d שניות."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "יצירת גרפים בזמן אמת של Kadupul"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1811,15 +1807,19 @@ msgstr "ההרשאה נדחתה"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "זמן אמת הושבת על ידי מנהל המערכת שלך."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "המדריך Cache Image אינו קיים. תחילה צור אותו והגדר הרשאות ולאחר מכן נסה לפתוח גרף נוסף בזמן אמת."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "מדריך המטמון של התמונה אינו ניתן לכתיבה. הגדר הרשאות ולאחר מכן נסה לפתוח גרף נוסף בזמן אמת."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller עדיין לא רץ."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1966,11 +1966,11 @@ msgstr "תאריך"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "הורדה"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "תאריך סיום"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1978,15 +1978,15 @@ msgstr "מזהה גרף"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "מזהה מנחה"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "אחוזון ה-N"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "תאריך התחלה"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1994,11 +1994,11 @@ msgstr "צעד"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "פרטי התקציר"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "סכום"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -2006,7 +2006,7 @@ msgstr "כותרת"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "סה\"כ שורות"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

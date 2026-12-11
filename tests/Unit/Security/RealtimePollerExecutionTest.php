@@ -13,6 +13,9 @@ test('realtime controller validates permissions and identifiers before using she
     file_put_contents($dir . '/include/auth.php', '<?php');
     file_put_contents($dir . '/lib/rrd.php', '<?php');
     $program = <<<'PHP'
+$_SERVER['SCRIPT_FILENAME'] = $argv[1] . '/graph_realtime.php';
+$_SERVER['SCRIPT_NAME'] = '/graph_realtime.php';
+$_SERVER['REQUEST_URI'] = '/graph_realtime.php';
 require $argv[1] . '/include/global_constants.php';
 require $argv[1] . '/lib/html_utility.php';
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
@@ -40,7 +43,7 @@ function cacti_exec($binary, $args, &$output, $timeout) {
     $output = array('poller diagnostic must not leak into response');
     return $GLOBALS['status'];
 }
-function rrdtool_function_graph(...$args) { $GLOBALS['rendered'] = true; $GLOBALS['format'] = $GLOBALS['graph_data_array']['image_format']; exit; }
+function rrdtool_function_graph(...$args) { $GLOBALS['rendered'] = true; $GLOBALS['format'] = $args[2]['image_format']; exit; }
 $config = array('base_path' => '/application path', 'include_path' => $argv[1] . '/include', 'is_web' => false);
 $_SERVER['REQUEST_METHOD'] = 'GET';
 require $argv[1] . '/include/csrf.php';

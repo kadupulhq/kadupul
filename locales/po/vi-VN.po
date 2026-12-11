@@ -1736,22 +1736,18 @@ msgstr "Chế độ xem tiện ích"
 msgid "Viewing Graph"
 msgstr "Xem biểu đồ"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul Poller chưa chạy."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " Vài giây còn lại."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "%d giây còn lại."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Vẽ đồ thị theo thời gian thực của Kadupul"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1760,15 +1756,19 @@ msgstr "Quyền bị từ chối"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "Thời gian thực đã bị vô hiệu hóa bởi quản trị viên của bạn."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "Thư mục bộ nhớ cache hình ảnh không tồn tại. Trước tiên hãy tạo nó và đặt quyền và sau đó thử mở một biểu đồ thời gian thực khác."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "Thư mục bộ nhớ cache hình ảnh là không thể ghi. Vui lòng đặt quyền và sau đó thử mở một biểu đồ thời gian thực khác."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul Poller chưa chạy."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1915,11 +1915,11 @@ msgstr "Ngày"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "Tải xuống"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "Ngày kết thúc"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1927,15 +1927,15 @@ msgstr "ID đồ thị"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "ID Người chủ trì"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Tỷ lệ phần trăm"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "Ngày bắt đầu"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1943,11 +1943,11 @@ msgstr "Bước"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "Tóm tắt chi tiết"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "Tổng hợp"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1955,7 +1955,7 @@ msgstr "Tiêu đề"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "Tổng số hàng"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

@@ -1735,10 +1735,6 @@ msgstr "Paparan Utiliti"
 msgid "Viewing Graph"
 msgstr "Melihat Graf"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Poller Kadupul belum dijalankan."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " saat lagi."
@@ -1768,6 +1764,10 @@ msgstr "Direktori Cache Imej tidak wujud.  Sila cipta terlebih dahulu dan tetapk
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "Direktori Cache Imej tidak boleh ditulis.  Sila tetapkan kebenaran dan kemudian cuba buka graf Masa Nyata yang lain."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Poller Kadupul belum dijalankan."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"

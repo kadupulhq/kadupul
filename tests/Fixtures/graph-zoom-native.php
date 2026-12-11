@@ -13,19 +13,32 @@ if (getenv('GRAPH_ZOOM_NATIVE_COVERAGE') === '1') {
     define('RRD_TEST_CLI_COVERAGE_SOURCE', $root . '/graph.php');
     require $root . '/tests/Fixtures/rrd-process-coverage.php';
 }
+require_once $root . '/include/vendor/autoload.php';
 require $root . '/include/global_constants.php';
 require $root . '/lib/functions.php';
 require $root . '/lib/html_utility.php';
 require $root . '/lib/html.php';
 require $root . '/lib/headers_secure.php';
-require $root . '/lib/rrd.php';
+if (($scenario['request']['action'] ?? '') === 'properties') {
+    function rrdtool_function_graph($id, $rra, $options, $pipe, &$metadata, $actor)
+    {
+        $GLOBALS['rrd_calls'][] = [$id, $rra, $options, $actor];
+        if (isset($options['print_source'])) {
+            echo '<pre>command &amp; arguments</pre>';
+            return;
+        }
+        return 'output & details';
+    }
+} else {
+    require $root . '/lib/rrd.php';
+}
 require $root . '/lib/graph_zoom.php';
 session_start();
-$_SESSION = array('sess_user_id' => 1, 'sess_user_config_array' => array('custom_fonts' => '', 'show_graph_title' => '', 'page_refresh' => 30));
+$_SESSION = array('sess_user_id' => $scenario['actor'] ?? 1, 'sess_user_config_array' => array('custom_fonts' => '', 'show_graph_title' => '', 'page_refresh' => $scenario['page_refresh'] ?? 30));
 $_REQUEST = $_GET = $_POST = array_merge(array('action' => 'zoom', 'local_graph_id' => 4, 'rra_id' => 'all'), $scenario['request'] ?? array());
 $_CACTI_REQUEST = array();
 $_SERVER['SCRIPT_NAME'] = '/graph.php';
-$config = array('base_path' => $directory, 'url_path' => '/cacti/', 'poller_id' => 1, 'is_web' => false, 'config_options_array' => array('log_validation' => '', 'title_size' => 10, 'realtime_enabled' => $scenario['realtime_enabled'] ?? ''));
+$config = array('base_path' => $directory, 'url_path' => '/cacti/', 'poller_id' => $scenario['poller_id'] ?? 1, 'is_web' => false, 'config_options_array' => array('log_validation' => '', 'title_size' => 10, 'realtime_enabled' => $scenario['realtime_enabled'] ?? ''));
 $no_session_write = array('graph.php');
 $db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $db->exec("CREATE TABLE graph_templates_graph(local_graph_id INTEGER,width INTEGER,height INTEGER,title_cache TEXT,graph_template_id INTEGER,title TEXT,t_title TEXT);
@@ -59,11 +72,19 @@ function __esc($text, ...$arguments)
 {
     return html_escape(__($text, ...$arguments));
 }
-function api_plugin_hook_function($name, ...$arguments) {}
-function api_plugin_hook($name, ...$arguments) {}
-function is_graph_allowed($id)
+function api_plugin_hook_function($name, ...$arguments) {
+    $GLOBALS['graph_hooks'][] = [$name, $arguments];
+    if (!empty($GLOBALS['scenario']['hook_markup']) && $name !== 'graph') {
+        print '<span data-plugin="' . $name . '"></span>';
+    }
+}
+function api_plugin_hook($name, ...$arguments) {
+    api_plugin_hook_function($name, ...$arguments);
+}
+function is_graph_allowed($id, $actor = 0)
 {
-    return true;
+    $GLOBALS['graph_acl'][] = [$id, $actor];
+    return $actor === (int) $_SESSION['sess_user_id'] && empty($GLOBALS['scenario']['denied']);
 }
 function is_realm_allowed($realm)
 {
@@ -97,5 +118,7 @@ function db_fetch_assoc_prepared($sql, $params, ...$arguments)
     return graph_zoom_native_query($sql, $params)->fetchAll(PDO::FETCH_ASSOC);
 }
 register_shutdown_function(function () use ($directory) {
-    file_put_contents($directory . '/state.json', json_encode(array('session' => $_SESSION, 'queries' => $GLOBALS['queries']), JSON_THROW_ON_ERROR));
+    file_put_contents($directory . '/state.tmp', json_encode(array('session' => $_SESSION, 'queries' => $GLOBALS['queries'], 'acl' => $GLOBALS['graph_acl'] ?? [],
+        'rrd_calls' => $GLOBALS['rrd_calls'] ?? [], 'hooks' => $GLOBALS['graph_hooks'] ?? []), JSON_THROW_ON_ERROR));
+    rename($directory . '/state.tmp', $directory . '/state.json');
 });

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * SPDX-FileCopyrightText: 2004-2026 The Cacti Group
  * SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
@@ -26,49 +27,52 @@ get_filter_request_var('view_type', FILTER_VALIDATE_REGEXP, array('options' => a
 /* ==================================================== */
 
 api_plugin_hook_function('graph');
-
 include_once('./lib/html_tree.php');
-
 if (!isset_request_var('rra_id')) {
     set_request_var('rra_id', 'all');
 }
+require_once __DIR__ . '/lib/graph_display.php';
 
-if (get_request_var('rra_id') == 'all' || isempty_request_var('rra_id')) {
-    $sql_where  = ' AND dspr.id IS NOT NULL';
-    $rra_filter = null;
-} else {
-    $sql_where  = '';
-    $rra_filter = get_request_var('rra_id');
+graph_display_forward(\Kadupul\Graphing\Infrastructure\Legacy\GraphDisplayPage::Detail, $config['url_path'], $config['poller_id'] == 1);
+
+function graph_detail_exists(): bool
+{
+    $exists = db_fetch_cell_prepared(
+        'SELECT local_graph_id
+        FROM graph_templates_graph
+        WHERE local_graph_id = ?',
+        array(get_request_var('local_graph_id'))
+    );
+
+    return (bool) $exists;
 }
 
-$exists = db_fetch_cell_prepared(
-    'SELECT local_graph_id
-    FROM graph_templates_graph
-    WHERE local_graph_id = ?',
-    array(get_request_var('local_graph_id'))
-);
-
-/* make sure the graph requested exists (sanity) */
-if (!$exists) {
+function graph_detail_missing(): void
+{
     top_graph_header();
     print '<strong><font class="txtErrorTextBox">' . __('GRAPH DOES NOT EXIST') . '</font></strong>';
     bottom_footer();
-    exit;
 }
 
-/* take graph permissions into account here */
-if (!is_graph_allowed(get_request_var('local_graph_id'))) {
-    header('Location: permission_denied.php');
-    exit;
+function graph_detail_archives(): array
+{
+    if (get_request_var('rra_id') == 'all' || isempty_request_var('rra_id')) {
+        $sql_where  = ' AND dspr.id IS NOT NULL';
+        $rra_filter = null;
+    } else {
+        $sql_where  = '';
+        $rra_filter = get_request_var('rra_id');
+    }
+
+    return get_associated_rras(get_request_var('local_graph_id'), $sql_where, $rra_filter);
 }
 
-$rras = get_associated_rras(get_request_var('local_graph_id'), $sql_where, $rra_filter);
-
-if (get_request_var('action') === 'zoom') {
+function graph_detail_zoom_archive(array $rras): array
+{
     $graph_no_data_message = __('This Graph has no stored data to zoom into.');
 
     /* fetch information for the current RRA */
-    $rra = graph_zoom_resolve_rra(
+    return graph_zoom_resolve_rra(
         $rras,
         get_request_var('rra_id'),
         static function ($selected_rra_id) {
@@ -80,13 +84,13 @@ if (get_request_var('action') === 'zoom') {
         },
         static function () use ($graph_no_data_message): never {
             raise_message('graph_no_data', $graph_no_data_message, MESSAGE_LEVEL_ERROR);
-            cacti_header('graph_view.php');
-            exit;
+            throw new \UnderflowException('Selected graph archive is unavailable.');
         }
     );
 }
 
-if (in_array(get_request_var('action'), array('view', 'zoom'), true)) {
+function graph_detail_row(): array
+{
     $graph = db_fetch_row_prepared(
         'SELECT gtg.local_graph_id, width, height, title_cache, gtg.graph_template_id, h.id AS host_id, h.disabled
         FROM graph_templates_graph AS gtg
@@ -98,475 +102,148 @@ if (in_array(get_request_var('action'), array('view', 'zoom'), true)) {
         array(get_request_var('local_graph_id'))
     );
 
-    if (!cacti_sizeof($graph)) {
+    if (!is_array($graph) || $graph === []) {
         raise_message('graph_not_found', __('The Graph you requested does not exist.'), MESSAGE_LEVEL_ERROR);
-
-        cacti_header('graph_view.php');
-
-        exit;
+        return [];
     }
+
+    return $graph;
 }
 
-top_graph_header();
-
-$graph_title = get_graph_title(get_request_var('local_graph_id'));
-
-if (get_request_var('action') != 'properties') {
-    print "<table width='100%' class='cactiTable'>";
-}
-
-switch (get_request_var('action')) {
-    case 'view':
-        api_plugin_hook_function(
-            'page_buttons',
-            array(
-                'lgid'   => get_request_var('local_graph_id'),
-                'leafid' => '',//$leaf_id,
-                'mode'   => 'mrtg',
-                'rraid'  => get_request_var('rra_id')
-            )
-        );
-
-        ?>
-	<tr class='tableHeader'>
-		<td colspan='3' class='textHeaderDark'>
-			<strong><?php print __('Viewing Graph');?></strong> '<?php print html_escape($graph_title);?>'
-		</td>
-	</tr>
-	<?php
-
-        $graph_template_id = $graph['graph_template_id'];
-
-        $i = 0;
-        if (cacti_sizeof($rras)) {
-            $graph_end   = time() - 30;
-            foreach ($rras as $rra) {
-                if (!empty($rra['timespan'])) {
-                    $graph_start = $graph_end - $rra['timespan'];
-                } else {
-                    $graph_start = $graph_end - ($rra['step'] * $rra['rows'] * $rra['steps']);
-                }
-
-                $aggregate_url = aggregate_build_children_url(get_request_var('local_graph_id'), $graph_start, $graph_end, $rra['id']);
-
-                ?>
-			<tr class='tableRowGraph'>
-				<td class='center'>
-					<table class='graphWrapperOuter' data-disabled='<?php print($graph['disabled'] == 'on' ? 'true' : 'false');?>'>
-						<tr>
-							<td>
-								<div class='graphWrapper' id='wrapper_<?php print $graph['local_graph_id'] ?>' graph_id='<?php print $graph['local_graph_id'];?>' rra_id='<?php print $rra['id'];?>' graph_width='<?php print $graph['width'];?>' graph_height='<?php print $graph['height'];?>' graph_start='<?php print $graph_start;?>' graph_end='<?php print $graph_end;?>' title_font_size='<?php print((read_user_setting('custom_fonts') == 'on') ? read_user_setting('title_size') : read_config_option('title_size'));?>'></div>
-							</td>
-
-							<?php if (is_realm_allowed(27)) { ?><td id='dd<?php print get_request_var('local_graph_id');?>' style='vertical-align:top;' class='graphDrillDown noprint'>
-								<a class='iconLink utils' href='#' id='graph_<?php print get_request_var('local_graph_id');?>_util' graph_start='<?php print $graph_start;?>' graph_end='<?php print $graph_end;?>' rra_id='<?php print $rra['id'];?>'><img class='drillDown' src='<?php print $config['url_path'] . 'images/cog.png';?>' alt='' title='<?php print __esc('Graph Details, Zooming and Debugging Utilities');?>'></a><br>
-								<a id='graph_<?php print $rra['id'];?>_csv' class='iconLink csv' href='<?php print html_escape($config['url_path'] . 'graph_xport.php?local_graph_id=' . get_request_var('local_graph_id') . '&rra_id=' . $rra['id'] . '&view_type=' . get_request_var('view_type') . '&graph_start=' . $graph_start . '&graph_end=' . $graph_end);?>'><img src='<?php print $config['url_path'] . 'images/table_go.png';?>' alt='' title='<?php print __esc('CSV Export');?>'></a><br>
-
-								<?php
-                                    if (is_realm_allowed(10) && $graph_template_id > 0) {
-                                        print "<a class='iconLink' role='link' title='" . __esc('Edit Graph Template') . "' href='" . html_escape($config['url_path'] . 'graph_templates.php?action=template_edit&id=' . $graph_template_id) . "'><img src='" . html_escape($config['url_path'] . 'images/template_edit.png') . "'></img></a>";
-                                        print '<br/>';
-                                    }
-
-							    if (read_config_option('realtime_enabled') == 'on' && is_realm_allowed(25)) {
-							        print "<a class='iconLink' href='#' onclick=\"window.open('" . $config['url_path'] . 'graph_realtime.php?top=0&left=0&local_graph_id=' . get_request_var('local_graph_id') . "', 'popup_" . get_request_var('local_graph_id') . "', 'directories=no,toolbar=no,menubar=no,resizable=yes,location=no,scrollbars=no,status=no,titlebar=no,width=650,height=300');return false\"><img src='" . $config['url_path'] . "images/chart_curve_go.png' alt='' title='" . __esc('Click to view just this Graph in Real-time') . "'></a><br/>\n";
-							    }
-
-							    print($aggregate_url != '' ? $aggregate_url : '');
-
-							    api_plugin_hook('graph_buttons', array('hook' => 'view', 'local_graph_id' => get_request_var('local_graph_id'), 'rra' => $rra['id'], 'view_type' => get_request_var('view_type')));
-
-							    ?>
-							</td><?php } ?>
-						</tr>
-						<tr>
-							<td class='no-print center'>
-								<span><?php print html_escape($rra['name']);?></span>
-							</td>
-						</tr>
-					</table>
-					<input type='hidden' id='thumbnails' value='<?php print html_escape(get_request_var('thumbnails'));?>'></input>
-				</td>
-			</tr>
-			<?php
-            $i++;
-            }
-
-            api_plugin_hook_function('tree_view_page_end');
-        }
-
-        ?>
-	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-
-	var originalWidth = null;
-	var refreshTime   = <?php print (int) read_user_setting('page_refresh') * 1000;?>;
-	var graphTimeout  = null;
-
-	function initializeGraph() {
-		$('a.iconLink').tooltip();
-
-		$('.graphWrapper').each(function() {
-			var itemWrapper = $(this);
-			var itemGraph   = $(this).find('.graphimage');
-
-			if (itemGraph.length != 1) {
-				itemGraph = itemWrapper;
-			}
-
-			graph_id     = itemGraph.attr('graph_id');
-			rra_id       = itemGraph.attr('rra_id');
-			graph_height = itemGraph.attr('graph_height');
-			graph_width  = itemGraph.attr('graph_width');
-			graph_start  = itemGraph.attr('graph_start');
-			graph_end    = itemGraph.attr('graph_end');
-
-			$.getJSON(urlPath+'graph_json.php?'+
-				'local_graph_id='+graph_id+
-				'&graph_height='+graph_height+
-				'&graph_start='+graph_start+
-				'&graph_end='+graph_end+
-				'&rra_id='+rra_id+
-				'&graph_width='+graph_width+
-				'&disable_cache=true'+
-				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
-				.done(function(data) {
-					wrapper=$('#wrapper_'+data.local_graph_id+'[rra_id=\''+data.rra_id+'\']');
-					wrapper.empty().append(buildGraphImage(data));
-
-					$('#graph_start').val(data.graph_start);
-					$('#graph_end').val(data.graph_end);
-
-					var gr_location = '#graph_'+data.local_graph_id;
-					if (data.rra_id > 0) {
-						gr_location += '[rra_id=\'' + data.rra_id + '\']';
-					}
-
-					$(gr_location).zoom({
-						inputfieldStartTime : 'date1',
-						inputfieldEndTime : 'date2',
-						serverTimeOffset : <?php print date('Z');?>
-					});
-
-					responsiveResizeGraphs(true);
-				})
-				.fail(function(data) {
-					getPresentHTTPError(data);
-				});
-		});
-
-		$('a[id$="_util"]').off('click').on('click', function() {
-			graph_id    = $(this).attr('id').replace('graph_','').replace('_util','');
-			rra_id      = $(this).attr('rra_id');
-			graph_start = $(this).attr('graph_start');
-			graph_end   = $(this).attr('graph_end');
-
-			$.get(urlPath+'graph.php?' +
-				'action=zoom' +
-				'&header=false' +
-				'&local_graph_id='+graph_id+
-				'&rra_id='+rra_id+
-				'&graph_start='+graph_start+
-				'&graph_end='+graph_end)
-				.done(function(data) {
-					$('#main').html(data);
-					$('#breadcrumbs').append('<li><a id="nav_util" href="#"><?php print __('Utility View');?></a></li>');
-					applySkin();
-				})
-				.fail(function(data) {
-					getPresentHTTPError(data);
-				});
-		});
-		$('a[id$="_csv"]').each(function() {
-			$(this).off('click').on('click', function(event) {
-				event.preventDefault();
-				event.stopPropagation();
-				document.location = $(this).attr('href');
-				Pace.stop();
-			});
-		});
-		graphTimeout = setTimeout(initializeGraph, refreshTime);
-	}
-
-	$(function() {
-		pageAction = 'graph';
-
-		if (graphTimeout !== null) {
-			clearTimeout(graphTimeout);
-		}
-
-		initializeGraph();
-		$('#navigation').show();
-		$('#navigation_right').show();
-	});
-	</script>
-	<?php
-
-        break;
-    case 'zoom':
-        /* find the maximum time span a graph can show */
-        $max_timespan = 1;
-        if (cacti_sizeof($rras)) {
-            foreach ($rras as $associated_rra) {
-                if ($associated_rra['steps'] * $associated_rra['rows'] * $associated_rra['rrd_step'] > $max_timespan) {
-                    $max_timespan = $associated_rra['steps'] * $associated_rra['rows'] * $associated_rra['rrd_step'];
-                }
+/** @return array{0: int, 1: int} */
+function graph_detail_zoom_window(array $rras, array $rra): array
+{
+    /* find the maximum time span a graph can show */
+    $max_timespan = 1;
+    if (cacti_sizeof($rras)) {
+        foreach ($rras as $associated_rra) {
+            if ($associated_rra['steps'] * $associated_rra['rows'] * $associated_rra['rrd_step'] > $max_timespan) {
+                $max_timespan = $associated_rra['steps'] * $associated_rra['rows'] * $associated_rra['rrd_step'];
             }
         }
+    }
 
 
-        /* define the time span, which decides which rra to use */
-        $timespan = -($rra['timespan']);
+    /* define the time span, which decides which rra to use */
+    $timespan = -($rra['timespan']);
 
-        /* find the step and how often this graph is updated with new data */
-        $ds_step = db_fetch_cell_prepared('SELECT
+    /* find the step and how often this graph is updated with new data */
+    $ds_step = db_fetch_cell_prepared('SELECT
         data_template_data.rrd_step
         FROM (data_template_data, data_template_rrd, graph_templates_item)
         WHERE graph_templates_item.task_item_id = data_template_rrd.id
         AND data_template_rrd.local_data_id = data_template_data.local_data_id
         AND graph_templates_item.local_graph_id = ?
         LIMIT 0,1', array(get_request_var('local_graph_id')));
-        $ds_step = empty($ds_step) ? 300 : $ds_step;
-        $seconds_between_graph_updates = ($ds_step * $rra['steps']);
+    $ds_step = empty($ds_step) ? 300 : $ds_step;
+    $seconds_between_graph_updates = ($ds_step * $rra['steps']);
 
-        $now = time();
+    $now = time();
 
-        if (isset_request_var('graph_end') && (get_request_var('graph_end') <= $now - $seconds_between_graph_updates)) {
-            $graph_end = get_request_var('graph_end');
+    if (isset_request_var('graph_end') && (get_request_var('graph_end') <= $now - $seconds_between_graph_updates)) {
+        $graph_end = get_request_var('graph_end');
+    } else {
+        $graph_end = $now - $seconds_between_graph_updates;
+    }
+
+    if (isset_request_var('graph_start')) {
+        if (($graph_end - get_request_var('graph_start')) > $max_timespan) {
+            $graph_start = $now - $max_timespan;
         } else {
-            $graph_end = $now - $seconds_between_graph_updates;
+            $graph_start = get_request_var('graph_start');
         }
+    } else {
+        $graph_start = $now + $timespan;
+    }
 
-        if (isset_request_var('graph_start')) {
-            if (($graph_end - get_request_var('graph_start')) > $max_timespan) {
-                $graph_start = $now - $max_timespan;
-            } else {
-                $graph_start = get_request_var('graph_start');
-            }
-        } else {
-            $graph_start = $now + $timespan;
-        }
+    /* required for zoom out function */
+    if ($graph_start == $graph_end) {
+        $graph_start--;
+    }
 
-        /* required for zoom out function */
-        if ($graph_start == $graph_end) {
-            $graph_start--;
-        }
-
-        $graph_height      = $graph['height'];
-        $graph_width       = $graph['width'];
-        $graph_template_id = $graph['graph_template_id'];
-
-        if (read_user_setting('custom_fonts') == 'on' && read_user_setting('title_size') != '') {
-            $title_font_size = read_user_setting('title_size');
-        } elseif (read_config_option('title_size') != '') {
-            $title_font_size = read_config_option('title_size');
-        } else {
-            $title_font_size = 10;
-        }
-
-        ?>
-	<tr class='tableHeader'>
-		<td colspan='3' class='textHeaderDark'>
-			<strong><?php print __('Graph Utility View');?></strong> '<?php print html_escape($graph_title);?>'
-		</td>
-	</tr>
-	<tr class='tableRowGraph'>
-		<td class='center'>
-			<table class='graphWrapperOuter' data-disabled='<?php print($graph['disabled'] == 'on' ? 'true' : 'false');?>'>
-				<tr>
-					<td class='center'>
-						<div class='graphWrapper' id='wrapper_<?php print $graph['local_graph_id']?>' graph_id='<?php print $graph['local_graph_id'];?>' rra_id='<?php print $rra['id'];?>' graph_width='<?php print $graph['width'];?>' graph_height='<?php print $graph['height'];?>' title_font_size='<?php print((read_user_setting('custom_fonts') == 'on') ? read_user_setting('title_size') : read_config_option('title_size'));?>'></div>
-                            <?php print(read_user_setting('show_graph_title') == 'on' ? "<span class='center'>" . html_escape($graph['title_cache']) . '</span>' : '');?>
-					</td>
-					<?php if (is_realm_allowed(27)) { ?><td id='dd<?php print $graph['local_graph_id'];?>' style='vertical-align:top;' class='graphDrillDown noprint'>
-						<a href='#' id='graph_<?php print $graph['local_graph_id'];?>_properties' class='iconLink properties'>
-							<img class='drillDown' src='<?php print $config['url_path'] . 'images/graph_properties.gif';?>' alt='' title='<?php print __esc('Graph Source/Properties');?>'>
-						</a>
-						<br>
-						<a href='#' id='graph_<?php print $graph['local_graph_id'];?>_csv' class='iconLink properties'>
-							<img class='drillDown' src='<?php print $config['url_path'] . 'images/table_go.png';?>' alt='' title='<?php print __esc('Graph Data');?>'>
-						</a>
-						<br>
-						<?php
-                            if (is_realm_allowed(10) && $graph_template_id > 0) {
-                                print "<a class='iconLink' role='link' title='" . __esc('Edit Graph Template') . "' href='" . html_escape($config['url_path'] . 'graph_templates.php?action=template_edit&id=' . $graph_template_id) . "'><img src='" . html_escape($config['url_path'] . 'images/template_edit.png') . "'></img></a>";
-                                print '<br/>';
-                            }
-
-					    api_plugin_hook('graph_buttons', array('hook' => 'zoom', 'local_graph_id' => get_request_var('local_graph_id'), 'rra' =>  get_request_var('rra_id'), 'view_type' => get_request_var('view_type')));
-					    ?>
-					</td><?php } ?>
-				</tr>
-				<tr>
-				</tr>
-			</table>
-		</td>
-	</tr>
-	<tr>
-		<td style='display:none;'>
-			<input type='hidden' id='date1' value=''>
-			<input type='hidden' id='date2' value=''>
-			<input type='hidden' id='graph_start' value='<?php print $graph_start;?>'>
-			<input type='hidden' id='graph_end' value='<?php print $graph_end;?>'>
-			<input type='hidden' id='thumbnails' value='<?php print html_escape(get_request_var('thumbnails'));?>'></input>
-		</td>
-	</tr>
-	<tr class='odd'>
-		<td id='data'></td>
-	</tr>
-	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
-	var graph_id      = <?php print (int) get_request_var('local_graph_id');?>;
-	var rra_id        = <?php print (int) get_request_var('rra_id');?>;
-	var graph_start   = 0;
-	var graph_end     = 0;
-	var graph_height  = 0;
-	var graph_width   = 0;
-	var props_on      = false;
-	var graph_data_on = true;
-
-	/* turn off the page refresh */
-	var refreshMSeconds=9999999;
-
-	function graphProperties() {
-		$.get(urlPath+'graph.php?action=properties&header=false&local_graph_id='+graph_id+'&rra_id='+<?php print json_encode(get_request_var('rra_id'));?>+'&view_type='+<?php print json_encode(get_request_var('view_type'));?>+'&graph_start='+$('#graph_start').val()+'&graph_end='+$('#graph_end').val())
-			.done(function(data) {
-				$('#data').html(data);
-			})
-			.fail(function(data) {
-				getPresentHTTPError(data);
-			});
-		props_on = true;
-		graph_data_on = false;
-	}
-
-	function graphXport() {
-		$.get(urlPath+'graph_xport.php?local_graph_id='+graph_id+'&rra_id=0&format=table&graph_start='+$('#graph_start').val()+'&graph_end='+$('#graph_end').val())
-			.done(function(data) {
-				$('#data').html(data);
-				resizeWrapper();
-
-				$('.download').on('click', function(event) {
-					event.preventDefault();
-					graph_id = $(this).attr('id').replace('graph_','');
-					document.location = urlPath+'graph_xport.php?local_graph_id='+graph_id+'&rra_id=0&view_type=tree&graph_start='+$('#graph_start').val()+'&graph_end='+$('#graph_end').val();
-					Pace.stop();
-				});
-			})
-			.fail(function(data) {
-				getPresentHTTPError(data);
-			});
-		props_on = false;
-		graph_data_on = true;
-	}
-
-	function initializeGraph() {
-		$('.graphWrapper').each(function() {
-			graph_id     = $(this).attr('id').replace('wrapper_','');
-			rra_id       = $(this).attr('rra_id');
-			graph_height = $(this).attr('graph_height');
-			graph_width  = $(this).attr('graph_width');
-
-			if (!(rra_id > 0)) {
-				rra_id = 0;
-			}
-
-			$.getJSON(urlPath+'graph_json.php?rra_id='+rra_id+
-				'&local_graph_id='+graph_id+
-				'&graph_start='+$('#graph_start').val()+
-				'&graph_end='+$('#graph_end').val()+
-				'&graph_height='+graph_height+
-				'&graph_width='+graph_width+
-				'&disable_cache=true'+
-				($('#thumbnails').val() == 'true' ? '&graph_nolegend=true':''))
-				.done(function(data) {
-					$('#wrapper_'+data.local_graph_id).empty().append(buildGraphImage(data));
-
-					$('#graph_start').val(data.graph_start);
-					$('#graph_end').val(data.graph_end);
-
-					var gr_location = '#graph_'+data.local_graph_id;
-					if (data.rra_id > 0) {
-						gr_location += '[rra_id=\'' + data.rra_id + '\']';
-					}
-
-					$(gr_location).zoom({
-						inputfieldStartTime : 'date1',
-						inputfieldEndTime : 'date2',
-						serverTimeOffset : <?php print date('Z');?>
-					});
-
-					if (graph_data_on) {
-						graphXport();
-					} else if (props_on) {
-						graphProperties();
-					}
-
-					responsiveResizeGraphs(true);
-				})
-				.fail(function(data) {
-					getPresentHTTPError(data);
-				});
-		});
-
-		$('a[id$="_properties"]').unbind('click').on('click', function() {
-			graph_id = $(this).attr('id').replace('graph_', '').replace('_properties', '');
-			graphProperties();
-		});
-
-		$('a[id$="_csv"]').unbind('click').on('click', function() {
-			graph_id = $(this).attr('id').replace('graph_', '').replace('_csv', '');
-			graphXport();
-		});
-	}
-
-	$(function() {
-		pageAction = 'graph';
-		initializeGraph();
-		$('#navigation').show();
-		$('#navigation_right').show();
-		$('a.iconLink').tooltip();
-	});
-
-	</script>
-	<?php
-
-    break;
-    case 'properties':
-        $graph_data_array['print_source'] = true;
-
-        /* override: graph start time (unix time) */
-        if (!isempty_request_var('graph_start')) {
-            $graph_data_array['graph_start'] = get_request_var('graph_start');
-        }
-
-        /* override: graph end time (unix time) */
-        if (!isempty_request_var('graph_end')) {
-            $graph_data_array['graph_end'] = get_request_var('graph_end');
-        }
-
-        $graph_data_array['output_flag'] = RRDTOOL_OUTPUT_STDERR;
-        $graph_data_array['print_source'] = 1;
-
-        print "<table class='center' width='100%' class='cactiTable'<tr><td>\n";
-        print "<table class='cactiTable' width='100%'>\n";
-        print "<tr class='tableHeader'><td colspan='3' class='linkOverDark' style='font-weight:bold;'>" . __('RRDtool Graph Syntax') . "</td></tr>\n";
-        print "<tr><td><pre>\n";
-        print "<span class='textInfo'>" . __('RRDtool Command:') . "</span><br>";
-
-        $null_param = array();
-        print @rrdtool_function_graph(get_request_var('local_graph_id'), get_request_var('rra_id'), $graph_data_array, '', $null_param, $_SESSION['sess_user_id']);
-        unset($graph_data_array['print_source']);
-        print "<span class='textInfo'>" . __('RRDtool Says:') . "</span><br>";
-        if ($config['poller_id'] == 1) {
-            print @rrdtool_function_graph(get_request_var('local_graph_id'), get_request_var('rra_id'), $graph_data_array, '', $null_param, $_SESSION['sess_user_id']);
-        } else {
-            print __esc('Not Checked');
-        }
-        print "</pre></td></tr>\n";
-        print "</table></td></tr></table>\n";
-        exit;
-        break;
+    return [(int) $graph_start, (int) $graph_end];
 }
 
-print '</table>';
+/** Only markup emitted by the established graph plugin hooks bypasses Twig's HTML escaping. */
+function graph_detail_hook(callable $hook): \Twig\Markup
+{
+    ob_start();
+    try {
+        $hook();
+        return new \Twig\Markup((string) ob_get_contents(), 'UTF-8');
+    } finally {
+        ob_end_clean();
+    }
+}
 
-bottom_footer();
+/** @return array<string, mixed> */
+function graph_detail_model(array $graph, array $archives, array $archive, string $title, string $baseUrl): array
+{
+    $zoom = $archive !== [];
+    $graphId = (int) $graph['local_graph_id'];
+    $requestedRra = get_request_var('rra_id');
+    $viewType = get_request_var('view_type');
+    $utilities = is_realm_allowed(27);
+    $rows = [];
+    $pageButtons = $zoom ? '' : graph_detail_hook(static fn() => api_plugin_hook_function('page_buttons', [
+        'lgid' => get_request_var('local_graph_id'), 'leafid' => '', 'mode' => 'mrtg', 'rraid' => $requestedRra,
+    ]));
+    $end = time() - 30;
+    foreach ($zoom ? [$archive] : $archives as $rra) {
+        if ($zoom) {
+            [$start, $end] = graph_detail_zoom_window($archives, $rra);
+        } else {
+            $start = $end - (($rra['timespan'] ?? 0) ?: $rra['step'] * $rra['rows'] * $rra['steps']);
+        }
+        $id = (int) $rra['id'];
+        $aggregate = $zoom ? '' : aggregate_build_children_url($graphId, $start, $end, $id);
+        $rows[] = [
+            'id' => $id, 'name' => $rra['name'], 'start' => (int) $start, 'end' => (int) $end,
+            'csv_query' => http_build_query(['local_graph_id' => $graphId, 'rra_id' => $id,
+                'view_type' => $viewType, 'graph_start' => $start, 'graph_end' => $end]),
+            'aggregate_link' => new \Twig\Markup((string) $aggregate, 'UTF-8'),
+            'plugin_buttons' => $utilities ? graph_detail_hook(static fn() => api_plugin_hook('graph_buttons', [
+                'hook' => $zoom ? 'zoom' : 'view', 'local_graph_id' => get_request_var('local_graph_id'),
+                'rra' => $zoom ? $requestedRra : $rra['id'], 'view_type' => $viewType,
+            ])) : '',
+        ];
+    }
+    $pageEnd = !$zoom && $archives !== [] ? graph_detail_hook(static fn() => api_plugin_hook_function('tree_view_page_end')) : '';
+    return [
+        'zoom' => $zoom, 'graph' => $graph, 'graph_id' => $graphId, 'title' => $title, 'rows' => $rows,
+        'base' => $baseUrl, 'utilities' => $utilities, 'edit' => $utilities && is_realm_allowed(10) && $graph['graph_template_id'] > 0,
+        'realtime' => !$zoom && $utilities && read_config_option('realtime_enabled') === 'on' && is_realm_allowed(25),
+        'font_size' => read_user_setting('custom_fonts') === 'on' ? read_user_setting('title_size') : read_config_option('title_size'),
+        'show_title' => $zoom && read_user_setting('show_graph_title') === 'on', 'thumbnails' => get_request_var('thumbnails'),
+        'requested_rra' => $requestedRra, 'numeric_rra' => (int) $requestedRra, 'view_type' => $viewType,
+        'refresh_ms' => (int) read_user_setting('page_refresh') * 1000, 'timezone_offset' => (int) date('Z'), 'nonce' => CactiSecureHeaders::getNonce(),
+        'page_buttons' => $pageButtons, 'page_end' => $pageEnd,
+        'labels' => ['heading' => $zoom ? __('Graph Utility View') : __('Viewing Graph'), 'utility' => __('Utility View'),
+            'utils' => __('Graph Details, Zooming and Debugging Utilities'), 'csv' => __('CSV Export'), 'edit' => __('Edit Graph Template'),
+            'realtime' => __('Click to view just this Graph in Real-time'), 'properties' => __('Graph Source/Properties'), 'data' => __('Graph Data')],
+    ];
+}
+
+/** @return array<string, mixed> */
+function graph_detail_properties(int $actorId, bool $primaryCollector): array
+{
+    $options = ['output_flag' => RRDTOOL_OUTPUT_STDERR];
+    foreach (['graph_start', 'graph_end'] as $key) {
+        if (!isempty_request_var($key)) {
+            $options[$key] = get_request_var($key);
+        }
+    }
+    $run = static function (array $options) use ($actorId): string {
+        $metadata = [];
+        ob_start();
+        try {
+            print @rrdtool_function_graph(get_request_var('local_graph_id'), get_request_var('rra_id'), $options, '', $metadata, $actorId);
+            return (string) ob_get_contents();
+        } finally {
+            ob_end_clean();
+        }
+    };
+    // RRDtool's print_source mode emits its own escaped <pre> command. Stderr is plain text.
+    return ['heading' => __('RRDtool Graph Syntax'), 'command_label' => __('RRDtool Command:'), 'result_label' => __('RRDtool Says:'),
+        'command' => new \Twig\Markup($run($options + ['print_source' => 1]), 'UTF-8'), 'result' => $primaryCollector ? $run($options) : __('Not Checked')];
+}

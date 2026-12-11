@@ -1753,22 +1753,18 @@ msgstr "उपयोगिता देखें"
 msgid "Viewing Graph"
 msgstr "ग्राफ देखना"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul पोलर अभी तक नहीं चला है।"
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " सेकंड बचे हैं।"
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "%d सेकंड बचे हैं।"
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Kadupul रीयल-टाइम ग्राफ़िंग"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1777,15 +1773,19 @@ msgstr "अनुमति अस्वीकृत"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "वास्तविक-समय को आपके व्यवस्थापक द्वारा अक्षम कर दिया गया है।"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "छवि कैश निर्देशिका मौजूद नहीं है। कृपया इसे पहले बनाएं और अनुमतियां सेट करें और फिर एक और रीयल-टाइम ग्राफ़ खोलने का प्रयास करें।"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "छवि कैश निर्देशिका लेखन योग्य नहीं है। कृपया अनुमतियां सेट करें और फिर अन्य रीयल-टाइम ग्राफ़ खोलने का प्रयास करें।"
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul पोलर अभी तक नहीं चला है।"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1932,11 +1932,11 @@ msgstr "दिनांक"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "डाउनलोड"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "अंतिम दिनांक"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1944,15 +1944,15 @@ msgstr "ग्राफ आईडी"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "होस्ट आईडी"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Nth Percentile"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "प्रारंभ दिनांक"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1960,11 +1960,11 @@ msgstr "चरण"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "सारांश विवरण"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "संकलन"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1972,7 +1972,7 @@ msgstr "शीर्षक"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "कुल पंक्तियाँ"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

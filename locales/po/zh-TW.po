@@ -1736,22 +1736,18 @@ msgstr "公用程式檢視"
 msgid "Viewing Graph"
 msgstr "查看圖表"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Kadupul 輪詢器尚未執行。"
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " 秒剩餘。"
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "剩餘 %d 秒。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Kadupul 即時繪圖"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1760,15 +1756,19 @@ msgstr "權限遭拒"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "您的管理員已停用即時模式。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "圖片快取目錄不存在。請先建立該目錄並設定權限，然後再嘗試開啟另一個即時圖表。"
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "圖片快取目錄無法寫入。請設定權限後再嘗試開啟另一個即時圖表。"
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Kadupul 輪詢器尚未執行。"
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1915,11 +1915,11 @@ msgstr "日期"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "下載"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "結束日期"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1927,15 +1927,15 @@ msgstr "圖表 ID"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "主機 ID"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "第 N 百分位數"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "開始日期"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1943,11 +1943,11 @@ msgstr "步階"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "摘要詳細資料"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "總和"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1955,7 +1955,7 @@ msgstr "標題"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "總列數"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

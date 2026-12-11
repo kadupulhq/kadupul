@@ -1767,22 +1767,18 @@ msgstr "Вид утилиты"
 msgid "Viewing Graph"
 msgstr "Просмотр графика"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Опросчик Kadupul ещё не запускался."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " осталось секунд."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "%d секунд осталось."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Построение графиков Kadupul в реальном времени"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1791,15 +1787,19 @@ msgstr "Доступ запрещён"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "Режим реального времени был отключен вашим администратором."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "Каталога кэша изображений не существует.  Пожалуйста, сначала создайте его и установите права доступа, а затем попытайтесь открыть другой график в реальном времени."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "Каталог кэша изображений не доступен для записи.  Пожалуйста, установите разрешения, а затем попробуйте открыть еще один график в режиме реального времени."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Опросчик Kadupul ещё не запускался."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1946,11 +1946,11 @@ msgstr "Дата"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "Скачать"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "Дата окончания"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1958,15 +1958,15 @@ msgstr "Графический идентификатор"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "ID хоста"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Nth Percentile"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "Дата начала"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1974,11 +1974,11 @@ msgstr "Шаг"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "Краткая информация"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "Суммирование"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1986,7 +1986,7 @@ msgstr "Название"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "Всего Строк"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

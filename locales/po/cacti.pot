@@ -1421,11 +1421,15 @@ msgid "The Graph you requested does not exist."
 msgstr ""
 
 #: graph.php
-msgid "Viewing Graph"
+msgid "Graph Utility View"
 msgstr ""
 
 #: graph.php lib/html.php
-msgid "Graph Details, Zooming and Debugging Utilities"
+msgid "Utility View"
+msgstr ""
+
+#: graph.php
+msgid "Viewing Graph"
 msgstr ""
 
 #: graph.php
@@ -1437,19 +1441,11 @@ msgid "Edit Graph Template"
 msgstr ""
 
 #: graph.php lib/html.php
-msgid "Click to view just this Graph in Real-time"
+msgid "Graph Details, Zooming and Debugging Utilities"
 msgstr ""
 
 #: graph.php lib/html.php
-msgid "Utility View"
-msgstr ""
-
-#: graph.php
-msgid "Graph Utility View"
-msgstr ""
-
-#: graph.php
-msgid "Graph Source/Properties"
+msgid "Click to view just this Graph in Real-time"
 msgstr ""
 
 #: graph.php
@@ -1457,11 +1453,11 @@ msgid "Graph Data"
 msgstr ""
 
 #: graph.php
-msgid "RRDtool Graph Syntax"
+msgid "Graph Source/Properties"
 msgstr ""
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
+#: graph.php
+msgid "RRDtool Graph Syntax"
 msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php tree.php
@@ -1471,6 +1467,10 @@ msgstr ""
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
 msgstr ""
 
 #: graph_realtime.php
@@ -1485,8 +1485,8 @@ msgstr ""
 msgid "Kadupul Real-time Graphing"
 msgstr ""
 
-#: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
-msgid "Thumbnails"
+#: graph_realtime.php
+msgid " seconds left."
 msgstr ""
 
 #: graph_realtime.php
@@ -1494,8 +1494,8 @@ msgstr ""
 msgid "%d seconds left."
 msgstr ""
 
-#: graph_realtime.php
-msgid " seconds left."
+#: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
+msgid "Thumbnails"
 msgstr ""
 
 #: graph_templates_items.php
@@ -1547,16 +1547,16 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: graph_view.php include/global_arrays.php
-msgid "View Graphs"
-msgstr ""
-
 #: graph_view.php
 msgid "Add to a Report"
 msgstr ""
 
 #: graph_view.php
 msgid "Report"
+msgstr ""
+
+#: graph_view.php include/global_arrays.php
+msgid "View Graphs"
 msgstr ""
 
 #: graph_view.php lib/html.php lib/html_graph.php lib/html_tree.php

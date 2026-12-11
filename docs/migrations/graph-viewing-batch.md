@@ -8,9 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 Phase 3 of the [Twig completion plan](twig-completion-plan.md) covers
 `graph_view.php`, `graph.php` and `graph_realtime.php` (Twig) and
 `graph_image.php`, `graph_json.php`, `graph_xport.php` and `csp_report.php`
-(controllers returning image, JSON, CSV and empty responses). This record
-covers the first slice, the CSP report endpoint, and why the graph pages
-wait.
+(controllers returning image, JSON, CSV and empty responses). This record covers those six graph entry points and the CSP report endpoint.
 
 ## CSP report endpoint
 
@@ -61,33 +59,38 @@ GET requests and this route only does work on POST.
 Revert the pull request. No schema or data change; the old counters were
 temporary files.
 
-## Graph pages: blocked on guest entry
+## Graph pages and guest entry
 
-All six graph entry points set `$guest_account = true`. `include/auth.php`
-then signs an anonymous visitor in as the configured guest account, restores
-remembered logins and Basic authentication, and serves the page. The Symfony
-identity layer on `main` cannot do any of that for these routes:
+The six public PHP URLs keep their existing guest-capable bootstrap. Embedded images,
+remembered logins and Basic authentication still resolve the actor through the same
+session. The pages then hand the admitted request to a Symfony controller in the
+same PHP process. Direct requests to the internal routes require context supplied
+by that bootstrap.
 
-- `LegacyBrowserAuthentication::eligible()` rejects the guest account, so
-  `ConsoleAccess` and `AuthenticatedAccess` return no actor for a guest.
-- `restore()` handles remembered logins and Basic authentication only for
-  the About routes.
-- `LegacyBrowserWorkerRunner` requires an admitted session with a credential
-  binding before it starts a worker, so an anonymous request cannot reach
-  the legacy renderer.
+| Public entry | Controller responsibility |
+| --- | --- |
+| `graph_view.php` | Tree, preview, list, search, report selection and preferences. Twig renders tree settings, list filters and the report selector. Shared native widgets still render the graph rows and plugin controls. |
+| `graph.php` | Graph existence, per-graph access, archive selection, properties, overview and zoom. Twig renders the detail and zoom layouts around native plugin output. |
+| `graph_realtime.php` | Popup and polling actions, access decisions and cached image reads. The popup uses Twig. The existing poller and RRD cache run under the native session. |
+| `graph_image.php`, `graph_json.php` | The physical pages invoke the same Symfony HttpFoundation controller directly. The controller preserves local and remote rendering and emits image bytes or JSON metadata and a base64 image. |
+| `graph_xport.php` | The export controller selects the table or CSV representation and sets the response headers. The native RRDtool reader handles the graph data. |
 
-ADR 0015 assigns guest entry (an authenticator issuing `ROLE_GUEST` on
-guest-capable routes, still subject to the realm check) and the
-remember-me and Basic authenticators to stage c of the
-[Symfony Security replacement plan](symfony-security-replacement-plan.md).
-Converting the graph routes before that stage would either drop anonymous
-guest access to graphs, which Weathermap, Thold links and embedded images
-rely on, or add a second guest sign-in path outside the identity module.
-The graph slices start once stage c provides the guest authenticator.
+The [Symfony authentication bridge](symfony-security-authentication.md) currently
+restores remembered and Basic logins on the About routes. The graph URLs continue
+to use the native guest bootstrap for embedded images and bookmarked graphs.
 
-The kernel boot measured above also matters here: `graph_view.php` requests
-one `graph_json.php` per graph, so a Symfony route that renders through a
-legacy worker adds at least the kernel boot and a process start to each
-image. The graph slices must measure that against
-[graphing-render-pipeline.md](graphing-render-pipeline.md#performance-gates)
-before cutover.
+### Media latency
+
+The original integration-branch benchmark used a local PHP 8.4.25 web server with OPcache. It served 20 warm-up requests followed by
+200 timed requests per endpoint and version. Requests alternated between the old
+and migrated pages. Both used the same fixture for authentication and graph
+definitions and RRDtool 1.11 to render a generated RRD.
+
+| Endpoint | Previous p50 / p95 | Migrated p50 / p95 |
+| --- | --- | --- |
+| Image | 69.33 / 81.15 ms | 69.90 / 81.87 ms |
+| JSON | 70.48 / 85.60 ms | 70.95 / 85.98 ms |
+
+These measurements cover one image per request. The deployed database, graph
+cache and a browser loading 24 graphs together have separate performance gates
+in the [render pipeline plan](graphing-render-pipeline.md#performance-gates).

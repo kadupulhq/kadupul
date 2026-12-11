@@ -1752,10 +1752,6 @@ msgstr "Vista d'utilitats"
 msgid "Viewing Graph"
 msgstr "Visualització del gràfic"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "El poller de Kadupul encara no s'ha executat."
-
 #: graph_realtime.php
 msgid " seconds left."
 msgstr " segons restants."
@@ -1785,6 +1781,10 @@ msgstr "El directori de la memòria cau d'imatges no existeix.  Creeu-lo primer,
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
 msgstr "El directori de la memòria cau d'imatges no és escriptible.  Definiu-ne els permisos i torneu a intentar obrir un altre gràfic en temps real."
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "El poller de Kadupul encara no s'ha executat."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"

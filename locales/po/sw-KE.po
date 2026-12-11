@@ -1752,22 +1752,18 @@ msgstr "Mwonekano wa Zana"
 msgid "Viewing Graph"
 msgstr "Inatazama Grafu"
 
-#: graph_image.php graph_json.php graph_realtime.php lib/rrd.php
-msgid "The Kadupul Poller has not run yet."
-msgstr "Poller ya Kadupul bado haijaendeshwa."
-
 #: graph_realtime.php
 msgid " seconds left."
-msgstr " sekunde zimesalia."
+msgstr ""
 
 #: graph_realtime.php
 #, php-format
 msgid "%d seconds left."
-msgstr "sekunde %d zimesalia."
+msgstr ""
 
 #: graph_realtime.php
 msgid "Kadupul Real-time Graphing"
-msgstr "Uchoraji Grafu wa Wakati Halisi wa Kadupul"
+msgstr ""
 
 #: graph_realtime.php include/auth.php lib/functions.php
 #: templates/platform/permission_denied.html.twig tree.php
@@ -1776,15 +1772,19 @@ msgstr "Ruhusa Imekataliwa"
 
 #: graph_realtime.php
 msgid "Real-time has been disabled by your administrator."
-msgstr "Wakati halisi umezimwa na msimamizi wako."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory does not exist.  Please first create it and set permissions and then attempt to open another Real-time graph."
-msgstr "Saraka ya Kache ya Picha haipo.  Tafadhali iunde kwanza na uweke ruhusa kisha ujaribu kufungua grafu nyingine ya Wakati halisi."
+msgstr ""
 
 #: graph_realtime.php
 msgid "The Image Cache Directory is not writable.  Please set permissions and then attempt to open another Real-time graph."
-msgstr "Saraka ya Kache ya Picha haiandikiki.  Tafadhali weka ruhusa kisha ujaribu kufungua grafu nyingine ya Wakati halisi."
+msgstr ""
+
+#: graph_realtime.php lib/graph_media.php lib/rrd.php
+msgid "The Kadupul Poller has not run yet."
+msgstr "Poller ya Kadupul bado haijaendeshwa."
 
 #: graph_realtime.php lib/html_graph.php lib/html_reports.php lib/html_tree.php
 msgid "Thumbnails"
@@ -1931,11 +1931,11 @@ msgstr "Tarehe"
 
 #: graph_xport.php
 msgid "Download"
-msgstr "Pakua"
+msgstr ""
 
 #: graph_xport.php
 msgid "End Date"
-msgstr "Tarehe ya Mwisho"
+msgstr ""
 
 #: graph_xport.php lib/api_automation.php
 msgid "Graph ID"
@@ -1943,15 +1943,15 @@ msgstr "ID ya Grafu"
 
 #: graph_xport.php
 msgid "Host ID"
-msgstr "ID ya Kipangishi"
+msgstr ""
 
 #: graph_xport.php
 msgid "Nth Percentile"
-msgstr "Asilimia ya N (Nth Percentile)"
+msgstr ""
 
 #: graph_xport.php
 msgid "Start Date"
-msgstr "Tarehe ya Kuanza"
+msgstr ""
 
 #: graph_xport.php include/global_form.php
 msgid "Step"
@@ -1959,11 +1959,11 @@ msgstr "Hatua"
 
 #: graph_xport.php
 msgid "Summary Details"
-msgstr "Maelezo ya Muhtasari"
+msgstr ""
 
 #: graph_xport.php
 msgid "Summation"
-msgstr "Jumla"
+msgstr ""
 
 #: graph_xport.php include/global_form.php lib/html.php
 msgid "Title"
@@ -1971,7 +1971,7 @@ msgstr "Kichwa"
 
 #: graph_xport.php
 msgid "Total Rows"
-msgstr "Jumla ya Safu"
+msgstr ""
 
 #: graph_xport.php
 msgid "Vertical Label"

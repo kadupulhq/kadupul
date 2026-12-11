@@ -121,8 +121,8 @@ test('malformed graph request identifiers stop before collector handoff', functi
     'graph array' => [['local_graph_id' => ['7']]],
 ]);
 
-test('remote graph identifier appends explicitly encode their query components', function (string $script): void {
-    $source = file_get_contents(dirname(__DIR__, 4) . '/' . $script);
+test('remote graph identifier appends explicitly encode their query components', function (): void {
+    $source = file_get_contents(dirname(__DIR__, 4) . '/lib/graph_media.php');
     expect($source)->toBeString();
     $nodes = (new ParserFactory())->createForNewestSupportedVersion()->parse($source);
     $finder = new NodeFinder();
@@ -137,4 +137,4 @@ test('remote graph identifier appends explicitly encode their query components',
             ->and($encoded->name->toString())->toBe('rawurlencode')
             ->and($encoded->args[0]->value)->toBeInstanceOf(Node\Expr\Cast\String_::class);
     }
-})->with(['graph_image.php', 'graph_json.php']);
+});
