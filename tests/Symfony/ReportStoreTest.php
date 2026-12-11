@@ -175,7 +175,8 @@ class ReportStoreTest extends TestCase
             'graph_linked' => 'on', 'intrvl' => 3, 'count' => 2, 'offset' => 60, 'mailtime' => 1700000000, 'subject' => 'Ops', 'from_name' => 'NOC',
             'from_email' => 'noc@example.test', 'email' => 'a@example.test', 'bcc' => 'b@example.test', 'attachment_type' => 2, 'graph_height' => 150,
             'graph_width' => 500, 'graph_columns' => 3, 'thumbnails' => 'on', 'lastsent' => 1690000000, 'enabled' => 'on'];
-        $this->database->insert('reports', $report);
+        // OFFSET is a reserved word in MariaDB, and insert() writes keys as given.
+        $this->database->insert('reports', ['`offset`' => $report['offset']] + array_diff_key($report, ['offset' => true]));
         $source = (int) $this->database->lastInsertId();
         $item = ['item_type' => 3, 'tree_id' => 11, 'branch_id' => 12, 'tree_cascade' => 'on', 'graph_name_regexp' => '^web', 'site_id' => 13,
             'host_template_id' => 14, 'host_id' => 15, 'graph_template_id' => 16, 'local_graph_id' => 17, 'timespan' => 18, 'align' => 2,

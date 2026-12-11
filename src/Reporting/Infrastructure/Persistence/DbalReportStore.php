@@ -79,7 +79,8 @@ final readonly class DbalReportStore implements ReportStore
         $columns = [];
         foreach (self::SAVED as $column) {
             if (array_key_exists($column, $fields)) {
-                $columns[$column] = $fields[$column];
+                // OFFSET is a reserved word in MariaDB 10.6 and later, and DBAL writes keys as given.
+                $columns[$column === 'offset' ? '`offset`' : $column] = $fields[$column];
             }
         }
         return $this->database->transactional(function () use ($id, $ownerId, $columns, $revision): int {
