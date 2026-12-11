@@ -76,8 +76,6 @@ PLUGIN_HOOK_OUTPUT = {
     ("templates/platform/utilities.html.twig", "raw-filter"): 2,
     # utilities_tab in the Technical Support tab list, custom_version_info ahead of the version row.
     ("templates/platform/system_diagnostics.html.twig", "raw-filter"): 2,
-    # LoginFormEvent markup above the credentials and below the submit button (login_before, login_after).
-    ("templates/identity_access/security/login.html.twig", "raw-filter"): 2,
 }
 
 

@@ -1,19 +1,30 @@
 {# SPDX-FileCopyrightText: 2026 The Kadupul project and contributors #}
 {# SPDX-License-Identifier: GPL-3.0-or-later #}
-{% extends 'base.html.twig' %}
 {# Shared gettext identities, so the native page's translations still apply. #}
 {% trans_default_domain 'console' %}
-{% block title %}{{ form.title }}{% endblock %}
-{% block body_attributes %} class="loginBody"{% endblock %}
-{% block page %}
+{# LoginPage renders these blocks in order and prints the LoginFormEvent plugin
+   markup (login_before, login_after) between them itself: plugins are trusted
+   in-process code that escapes its own output. Everything here is escaped. #}
+{% block top %}
+<!DOCTYPE html>
+{% set html_locale = (app.request ? app.request.locale : 'en')|replace({'_': '-'}) %}
+<html lang="{{ html_locale }}"{% if locale_direction(html_locale) == 'rtl' %} dir="rtl"{% endif %}>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ form.title }}</title>
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- asset() resolves a fixed path below an installed theme directory. #}
+        <link href="{{ asset(theme_stylesheet(), 'legacy') }}" type="text/css" rel="stylesheet">
+    </head>
+    <body class="loginBody">
 <div class="loginLeft"></div>
 <div class="loginCenter">
     <div class="loginArea">
         <div class="cactiLoginLogo"></div>
         <h1 class="loginHeading">{{ 'User Login'|trans }}</h1>
         <form id="login" name="login" method="post" action="{{ path('identity_login') }}">
-            {# Plugin markup (LoginFormEvent): trusted in-process code that escapes its own output. #}
-            {% for html in form.before %}{{ html|raw }}{% endfor %}
+{% endblock %}
+{% block credentials %}
             <div class="loginTitle"><p>{{ 'Enter your Username and Password below'|trans }}</p></div>
             <div class="cactiLogin">
                 <table class="cactiLoginTable">
@@ -39,10 +50,13 @@
                 </table>
             </div>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-            {% for html in form.after %}{{ html|raw }}{% endfor %}
+{% endblock %}
+{% block bottom %}
         </form>
         <div class="loginErrors" role="alert">{{ form.error }}</div>
     </div>
 </div>
 <div class="loginRight"></div>
+    </body>
+</html>
 {% endblock %}

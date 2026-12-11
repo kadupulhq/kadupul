@@ -47,10 +47,7 @@ final readonly class LoginPage
             $this->realms($request),
             $message,
         ));
-        $response = $event->getResponse() ?? new Response($this->twig->render('identity_access/security/login.html.twig', [
-            'form' => $event,
-            'last_username' => $lastUsername,
-        ]), $status, ['Cache-Control' => 'private, no-store']);
+        $response = $event->getResponse() ?? new Response($this->page($event, $lastUsername), $status, ['Cache-Control' => 'private, no-store']);
         if ($error instanceof TooManyLoginAttemptsAuthenticationException) {
             // Kept on a plugin's replacement page too.
             $response->setStatusCode(Response::HTTP_TOO_MANY_REQUESTS);
@@ -61,6 +58,23 @@ final readonly class LoginPage
         }
 
         return $response;
+    }
+
+    /**
+     * The template escapes everything it prints. Plugin markup is placed
+     * between its blocks here, unescaped, because plugins are trusted
+     * in-process code that escapes its own output (LoginFormEvent).
+     */
+    private function page(LoginFormEvent $event, string $lastUsername): string
+    {
+        $template = $this->twig->load('identity_access/security/login.html.twig');
+        $context = ['form' => $event, 'last_username' => $lastUsername];
+
+        return $template->renderBlock('top', $context)
+            . implode('', $event->before())
+            . $template->renderBlock('credentials', $context)
+            . implode('', $event->after())
+            . $template->renderBlock('bottom', $context);
     }
 
     /**
