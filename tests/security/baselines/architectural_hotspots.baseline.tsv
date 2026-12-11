@@ -372,7 +372,7 @@ dynamic_include	./lib/snmp.php:33	    include_once($config['include_path'] . '/v
 dynamic_include	./lib/snmp.php:35	    include_once($config['include_path'] . '/vendor/phpsnmp/classSNMP.php');
 dynamic_include	./lib/snmpagent.php:316			include_once($config['base_path'] . '/plugins/maint/functions.php');
 dynamic_include	./lib/snmpagent.php:876				include_once($config['library_path'] . '/poller.php');
-dynamic_include	./lib/template.php:1646	    include_once($config['library_path'] . '/data_query.php');
+dynamic_include	./lib/template.php:1705	    include_once($config['library_path'] . '/data_query.php');
 dynamic_include	./lib/timespan_settings.php:15	include_once($config['base_path'] . '/lib/time.php');
 dynamic_include	./lib/utility.php:118	    include_once($config['library_path'] . '/api_data_source.php');
 dynamic_include	./lib/utility.php:189	    include_once($config['library_path'] . '/data_query.php');
@@ -475,6 +475,5 @@ dynamic_include	./src/Platform/Infrastructure/Legacy/InstallationConfiguration.p
 dynamic_include	./tools/verify-offline.php:17	$kernel = require $root . '/config/bootstrap.php';
 host_header	./lib/html_utility.php:1126	    } elseif (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] != '') {
 host_header	./lib/html_utility.php:1127	        $srv_host = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
-sort_order_input	./graph_templates.php:505	        ORDER BY name', array(get_request_var('id')));
 sort_order_input	./graphs.php:1365				ORDER BY gti.sequence", array(get_request_var('id')));
 sort_order_input	./lib/api_automation.php:49	            <?php automation_template_options(db_fetch_assoc('SELECT id,name FROM host_template ORDER BY name'), get_request_var('host_template_id'));?>

@@ -100,7 +100,7 @@ msgstr "فشل إعادة إنشاء الرسم البياني المجمّع. �
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "تعذر تأكيد إعدادات الرسم البياني المجمّع. قد تكون الإعدادات الأخرى قد حُفظت بالفعل؛ راجعها قبل إعادة المحاولة."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "تعذر حفظ العناصر المجمّعة. قد تكون إعدادات الرسم البياني الأخرى قد حُفظت بالفعل؛ راجعها قبل إعادة المحاولة."
 
@@ -108,7 +108,7 @@ msgstr "تعذر حفظ العناصر المجمّعة. قد تكون إعدا�
 msgid "Align"
 msgstr "محاذاة"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "كل العناصر"
 
@@ -127,26 +127,24 @@ msgstr "الرسم البياني المرادفة (ق)"
 msgid "Associate with Aggregate"
 msgstr "مشارك مع التجميع"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "مسح"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "مسح الفلتر"
 
@@ -182,10 +180,9 @@ msgstr "انقر فوق \"متابعة\" لفصل الرسم البياني ال
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "انقر فوق \"متابعة\" لوضع التالي (الإجمالي) Graph (s) تحت فرع شجرة."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "إستمرار"
 
@@ -201,20 +198,18 @@ msgstr "تحويل إلى رسم (رسوم) بيانية عادية"
 msgid "Create New Aggregate from Aggregates"
 msgstr "إنشاء تجميع جديد من التجميعات"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "الافتراضي"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "حذف"
 
@@ -238,10 +233,9 @@ msgstr "إلغاء ربط الرسم البياني (الرسوم البياني
 msgid "Disassociate with Aggregate"
 msgstr "فك الارتباط بالتجميع"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "أذهب"
@@ -266,9 +260,8 @@ msgstr "الرسوم"
 msgid "Hide Item Details"
 msgstr "إخفاء تفاصيل البند"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "المعرف"
 
@@ -305,10 +298,9 @@ msgstr "ترحيل التجميع لاستخدام قالب"
 msgid "New Aggregate"
 msgstr "مجموعة جديدة"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "لا"
 
@@ -354,7 +346,7 @@ msgstr "مكان على شجرة (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "يرجى الضغط على \"العودة\" للمتابعة."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "قيم استبدال البادئة"
 
@@ -382,20 +374,19 @@ msgstr "اسم التقرير"
 msgid "Return"
 msgstr "عودة"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "بحث"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "مجموعة / تحديث الفلاتر"
 
@@ -407,8 +398,7 @@ msgstr "عرض"
 msgid "Show Item Details"
 msgstr "اظهار تفاصيل البند"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "الحجم"
 
@@ -447,8 +437,7 @@ msgstr "لا توجد حاليًا أي قوالب مجمعة محددة للر�
 msgid "Timespan"
 msgstr "زمن"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -460,10 +449,10 @@ msgstr "إيقاف وضع تصحيح الرسم البياني"
 msgid "Turn On Graph Debug Mode"
 msgstr "بدوره على وضع التصحيح الرسم البياني"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "نعم"
 
@@ -471,7 +460,7 @@ msgstr "نعم"
 msgid "You currently have no reports defined."
 msgstr "ليس لديك حاليا أي تقارير محددة."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "يمكنك استخدام قيم الاستبدال هذه للبادئة في الرسم البياني التجميعي"
 
@@ -479,70 +468,6 @@ msgstr "يمكنك استخدام قيم الاستبدال هذه للبادئ�
 #, php-format
 msgid "[edit: %s]"
 msgstr "[عدل: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "القالب المجمع [عدل: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "قالب التجميع [جديد]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "لم يتم العثور على القالب المجمّع."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "قوالب التجميع"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "لا يمكن حذف القوالب التجميعية قيد الاستخدام. يتم تعريف الاستخدام على أنه مرجع من قبل Aggregate."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "فشل إعادة إنشاء الرسم البياني المجمّع. قد تكون إعدادات القالب قد حُفظت بالفعل؛ راجعها قبل إعادة المحاولة."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "تعذر تأكيد إعدادات القالب المجمّع. راجع إعدادات الرسم البياني قبل إعادة المحاولة."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "قابل للحذف"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "قالب الرسم البياني"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "الرسوم البيانية عن طريق"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "لديه الرسوم البيانية"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "لا توجد قوالب مجمعة"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "عنوان القالب"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "القوالب"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1430,6 +1355,10 @@ msgstr "اختيار قالب البيانات [عدل: %s]"
 msgid "Data Template Selection [new]"
 msgstr "اختيار قالب البيانات [جديد]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "قابل للحذف"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1751,7 +1680,7 @@ msgstr "لا يمكن حذف قوالب البيانات المستخدمة. ي�
 msgid "Delete Data Template(s)"
 msgstr "حذف قالب (نماذج) البيانات"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "تكرار"
 
@@ -1824,7 +1753,7 @@ msgstr "تم تعطيل هذه القيمة نظرا لاشتقاقها من ا�
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "يتم تعطيل هذه القيمة بسبب اشتقاق القيمة من الجهاز أو كائن استعلام البيانات الخاص الذي يتعقب اقترانات استعلام البيانات الهامة."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "تنسيق العنوان:"
 
@@ -1930,160 +1859,6 @@ msgstr "لم يعمل Kadupul Poller بعد."
 msgid "Thumbnails"
 msgstr "الصورة المصغرة"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "تغيير الإعدادات"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "حدد مربع الاختيار هذا إذا كنت ترغب في السماح للمستخدم بتجاوز القيمة الموجودة على اليمين أثناء إنشاء الرسم البياني."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "انقر فوق \"متابعة\" لحذف قالب (نماذج) الرسم البياني التالي. أي Graph (s) المرتبطة بالنموذج (النماذج) سيصبح Graph (s) فردي."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "انقر فوق \"متابعة\" لتكرار قالب (نماذج) الرسم البياني التالي. يمكنك بشكل اختياري تغيير تنسيق العنوان الخاص بقالب (نماذج) الرسم البياني الجديد."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "انقر فوق \"متابعة\" لإجراء مزامنة كاملة بين الرسوم البيانية وقالب (قوالب) الرسم البياني المختار. إذا كان لديك ببساطة موقف لا تتطابق فيه عناصر الرسم البياني مع قالب الرسم البياني ، فجرب خيار الرسوم البيانية للمزامنة السريعة أولا حيث سيستغرق وقتا أقل بكثير.  هذه الوظيفة مهمة إذا كان لديك رسوم بيانية موجودة مع إصدارات متعددة من قالب الرسم البياني وترغب في جعلها كلها شائعة في المظهر."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "انقر فوق \"متابعة\" لإجراء مزامنة سريعة للرسوم البيانية الخاصة بك لقالب (قوالب) الرسم البياني التالية. استخدم هذا الخيار إذا كانت الرسوم البيانية تحتوي على عناصر رسم بياني لا تتطابق مع قالب الرسم البياني الخاص بك.  إذا لم يعمل هذا الخيار ، فاستخدم خيار الرسوم البيانية الكاملة للمزامنة ، والذي سيستغرق وقتا أطول لإكماله."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "انقر فوق \"متابعة\" لتغيير حجم قالب (قوالب) الرسم البياني التالي و Graph (s) إلى الارتفاع والعرض أدناه. يتم الاحتفاظ بالإعدادات الافتراضية أدناه في الإعدادات."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "حذف قالب (نماذج) الرسم البياني"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "قالب / رسومات مكررة"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "الرسوم البيانية المزامنة الكاملة"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "ارتفاع الرسم البياني"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "مدخلات البند الرسم البياني"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "عناصر قالب الرسم البياني [عدل: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "اسم قالب الرسم البياني"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "خيارات قالب الرسم البياني"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "قالب الرسم البياني [عدل: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "قالب الرسم البياني [جديد]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "لم يتم العثور على قالب الرسم البياني."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "قوالب الرسم البياني"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "لا يمكن حذف القوالب الرسومية قيد الاستخدام. يتم تعريف الاستخدام على أنه المشار إليه بواسطة الرسم البياني."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "عرض الرسم البياني"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "تنسيق الصورة"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "الاسم"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "لا توجد قوالب الرسم البياني"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "لا المدخلات"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "الرسوم البيانية المزامنة السريعة"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "تغيير حجم قالب محدد (ق)"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "أدت مزامنة قالب الرسم البياني \"%s\" إلى إصلاحات %s!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "لم تسفر مزامنة قالب الرسم البياني \"%s\" عن أي إصلاحات."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "مزامنة الرسوم البيانية إلى قالب (نماذج) Graph"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "تنسيق الصورة الافتراضي للرسم البياني الناتج."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "الحجم الافتراضي للرسم البياني الناتج."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "المعرف الداخلي لهذا القالب الرسم البياني. مفيد عند تنفيذ التشغيل الآلي أو التصحيح."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "اسم هذا الرسم البياني قالب."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "عدد الرسوم البيانية باستخدام هذا القالب الرسم البياني."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "العلامة الرأسية للرسم البياني الناتج."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "العلامة الرأسية"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "متوسط:"
@@ -2108,6 +1883,10 @@ msgstr "الحد الأقصى:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "الحد الأدنى:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2262,6 +2041,10 @@ msgstr "العنوان"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr ""
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "العلامة الرأسية"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2419,6 +2202,11 @@ msgstr "إدارة الرسوم البيانية [ غير معتمد على جه
 #: graphs.php
 msgid "Graph Source"
 msgstr "مصدر الرسم البياني"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "قالب الرسم البياني"
 
 #: graphs.php
 #, php-format
@@ -2594,6 +2382,15 @@ msgstr "من هناك يمكنك الحصول على مزيد من المعلو�
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "قالب الرسم البياني على أساس"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "اسم قالب الرسم البياني"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "قوالب الرسم البياني"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2955,6 +2752,10 @@ msgstr "بعد التعزيز"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "يكدس. مكدس، كداسة"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "قوالب التجميع"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3575,6 +3376,10 @@ msgstr "German"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "الرسم البياني"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "مدخلات البند الرسم البياني"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4525,6 +4330,11 @@ msgstr "الاتصالات ذات الصلة"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "محرر النماذج"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "القوالب"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5772,6 +5582,11 @@ msgstr "مثيلات متعددة"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "يجب تغيير كلمة المرور عند تسجيل الدخول التالي"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "الاسم"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11399,6 +11214,10 @@ msgid "Graph Columns"
 msgstr "أعمدة الرسم البياني"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "ارتفاع الرسم البياني"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "الرسم البياني المرتبطة"
 
@@ -11417,6 +11236,10 @@ msgstr "شجرة الرسم البياني"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "فرع شجرة الرسم البياني"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "عرض الرسم البياني"
 
 #: lib/html_reports.php
 #, php-format

@@ -99,7 +99,7 @@ msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. Más grafikon
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Az aggregátum grafikon beállításait nem sikerült megerősíteni. Más beállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Az aggregátum elemeket nem sikerült menteni. Más grafikonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
 
@@ -107,7 +107,7 @@ msgstr "Az aggregátum elemeket nem sikerült menteni. Más grafikonbeállítás
 msgid "Align"
 msgstr "Igazítás"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Minden elem"
 
@@ -126,26 +126,24 @@ msgstr "Grafikon(ok) társítása"
 msgid "Associate with Aggregate"
 msgstr "Társítás aggregátumhoz"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Mégse"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Törlés"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Szűrők törlése"
 
@@ -181,10 +179,9 @@ msgstr "Kattintson a „Folytatás” gombra a következő grafikon(ok) aggregá
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Kattintson a „Folytatás” gombra a következő aggregátum grafikon(ok) fa ága alá helyezéséhez."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Folytatás"
 
@@ -200,20 +197,18 @@ msgstr "Átalakítás normál grafikon(ok)ká"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Új aggregátum létrehozása aggregátumokból"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Törlés"
 
@@ -237,10 +232,9 @@ msgstr "Grafikon(ok) leválasztása"
 msgid "Disassociate with Aggregate"
 msgstr "Társítás megszüntetése aggregátumtól"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Indítás"
@@ -265,9 +259,8 @@ msgstr "Grafikonok"
 msgid "Hide Item Details"
 msgstr "Elemrészletek elrejtése"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "Azonosító"
 
@@ -304,10 +297,9 @@ msgstr "Aggregátum áttelepítése sablon használatára"
 msgid "New Aggregate"
 msgstr "Új aggregátum"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Nem"
 
@@ -353,7 +345,7 @@ msgstr "Elhelyezés fán (%s)"
 msgid "Please press 'Return' to continue."
 msgstr "A folytatáshoz nyomja meg a „Vissza” gombot."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Előtag-helyettesítő értékek"
 
@@ -381,20 +373,19 @@ msgstr "Jelentés neve"
 msgid "Return"
 msgstr "Vissza"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Keresés"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Szűrők beállítása/frissítése"
 
@@ -406,8 +397,7 @@ msgstr "Megjelenítés"
 msgid "Show Item Details"
 msgstr "Elemrészletek megjelenítése"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Méret"
 
@@ -446,8 +436,7 @@ msgstr "A kijelölt örökölt aggregátumokhoz jelenleg nincs aggregátum sablo
 msgid "Timespan"
 msgstr "Időtartam"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Összesen"
 
@@ -459,10 +448,10 @@ msgstr "Grafikon hibakeresési mód kikapcsolása"
 msgid "Turn On Graph Debug Mode"
 msgstr "Grafikon hibakeresési mód bekapcsolása"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Igen"
 
@@ -470,7 +459,7 @@ msgstr "Igen"
 msgid "You currently have no reports defined."
 msgstr "Jelenleg nincs jelentés megadva."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Ezeket a helyettesítő értékeket használhatja az aggregátum grafikon előtagjában"
 
@@ -478,70 +467,6 @@ msgstr "Ezeket a helyettesítő értékeket használhatja az aggregátum grafiko
 #, php-format
 msgid "[edit: %s]"
 msgstr "[szerkesztés: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Aggregátum sablon [szerkesztés: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Aggregátum sablon [új]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Az aggregátum sablon nem található."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Aggregátum sablonok"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "A használatban lévő aggregátum sablonok nem törölhetők.  Használatban lévőnek számít az az aggregátum sablon, amelyre egy aggregátum hivatkozik."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Az aggregátum grafikon újragenerálása sikertelen volt. A sablonbeállítások már mentésre kerülhettek; újrapróbálkozás előtt ellenőrizze őket."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Az aggregátum sablon beállításait nem sikerült megerősíteni. Újrapróbálkozás előtt ellenőrizze a grafikonbeállításokat."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Törölhető"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Grafikonsablon"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Használó grafikonok"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Van grafikonja"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Nem található aggregátum sablon"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Sablon címe"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Sablonok"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1393,6 +1318,10 @@ msgstr "Adatsablon kiválasztása [szerkesztés: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Adatsablon kiválasztása [új]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Törölhető"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1682,7 +1611,7 @@ msgstr "A használatban lévő adatsablonok nem törölhetők.  Használatban l�
 msgid "Delete Data Template(s)"
 msgstr "Adatsablon(ok) törlése"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Megkettőzés"
 
@@ -1755,7 +1684,7 @@ msgstr "Ez az érték le van tiltva, mert az eszközből származik, és csak ol
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Ez az érték le van tiltva, mert vagy az eszközből származik, vagy egy speciális adatlekérdezési objektumból, amely a kritikus adatlekérdezési társításokat tartja nyilván."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Címformátum:"
 
@@ -1861,160 +1790,6 @@ msgstr "A Kadupul poller még nem futott."
 msgid "Thumbnails"
 msgstr "Miniatűrök"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Beállítások módosítása"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Jelölje be ezt a jelölőnégyzetet, ha engedélyezni szeretné a felhasználónak a jobb oldali érték felülbírálását a grafikon létrehozásakor."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) törléséhez.  A sablon(ok)hoz társított grafikonok önálló grafikonokká válnak."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) megkettőzéséhez. Opcionálisan módosíthatja az új grafikonsablon(ok) címformátumát."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Kattintson a „Folytatás” gombra a grafikonok és a kiválasztott grafikonsablon(ok) teljes szinkronizálásához. Ha csak arról van szó, hogy a grafikonelemek nem egyeznek a grafikonsablonnal, először próbálja ki a Grafikonok gyors szinkronizálása lehetőséget, mert az sokkal kevesebb időt vesz igénybe.  Ez a funkció akkor fontos, ha egy grafikonsablon több verziójával létező grafikonjai vannak, és azt szeretné, hogy mindegyik egységes megjelenésű legyen."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Kattintson a „Folytatás” gombra a grafikonok gyors szinkronizálásához a következő grafikonsablon(ok)hoz. Akkor használja ezt a lehetőséget, ha a grafikonok olyan grafikonelemeket tartalmaznak, amelyek nem egyeznek a grafikonsablonnal.  Ha ez a lehetőség nem működik, használja a Grafikonok teljes szinkronizálása lehetőséget, amely hosszabb ideig tart."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Kattintson a „Folytatás” gombra a következő grafikonsablon(ok) és grafikon(ok) átméretezéséhez az alábbi magasságra és szélességre.  Az alábbi alapértékek a Beállításokban találhatók."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Grafikonsablon(ok) törlése"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Grafikonsablon(ok) megkettőzése"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Grafikonok teljes szinkronizálása"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Grafikon magassága"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Grafikonelem-bemenetek"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Grafikonsablon-elemek [szerkesztés: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Grafikonsablon neve"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Grafikonsablon-beállítások"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Grafikonsablon [szerkesztés: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Grafikonsablon [új]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "A grafikonsablon nem található."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Grafikonsablonok"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "A használatban lévő grafikonsablonok nem törölhetők.  Használatban lévőnek számít az a grafikonsablon, amelyre egy grafikon hivatkozik."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Grafikon szélessége"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Képformátum"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Név"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Nem található grafikonsablon"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Nincsenek bemenetek"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Grafikonok gyors szinkronizálása"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "A kijelölt grafikonsablon(ok) átméretezése"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "A(z) „%s” grafikonsablon szinkronizálása %s javítást eredményezett!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "A(z) „%s” grafikonsablon szinkronizálása nem eredményezett javítást."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Grafikonok szinkronizálása a grafikonsablon(ok)kal"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "A létrejövő grafikonok alapértelmezett képformátuma."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "A létrejövő grafikonok alapértelmezett mérete."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "A grafikonsablon belső azonosítója.  Automatizáláskor vagy hibakeresésnél hasznos."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "A grafikonsablon neve."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "A grafikonsablont használó grafikonok száma."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "A létrejövő grafikonok függőleges címkéje."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Függőleges címke"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Átl:"
@@ -2039,6 +1814,10 @@ msgstr "Max:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Min:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2193,6 +1972,10 @@ msgstr "Cím"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr "Sorok összesen"
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Függőleges címke"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2350,6 +2133,11 @@ msgstr "Grafikonkezelés [ Nem eszközalapú ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Grafikon forrása"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Grafikonsablon"
 
 #: graphs.php
 #, php-format
@@ -2525,6 +2313,15 @@ msgstr "Innen további információkat kaphat."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Grafikonsablon-alapú"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Grafikonsablon neve"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Grafikonsablonok"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2886,6 +2683,10 @@ msgstr "Boost után"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "Aggregátum"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Aggregátum sablonok"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3506,6 +3307,10 @@ msgstr "német"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Grafikon"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Grafikonelem-bemenetek"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4456,6 +4261,11 @@ msgstr "Távközléssel kapcsolatos"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Sablonszerkesztő"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Sablonok"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5703,6 +5513,11 @@ msgstr "Több példány"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "A jelszót meg kell változtatni a következő bejelentkezéskor"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Név"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11330,6 +11145,10 @@ msgid "Graph Columns"
 msgstr "Grafikonoszlopok"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Grafikon magassága"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Grafikon hivatkozott"
 
@@ -11348,6 +11167,10 @@ msgstr "Grafikonfa"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Grafikonfa ága"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Grafikon szélessége"
 
 #: lib/html_reports.php
 #, php-format

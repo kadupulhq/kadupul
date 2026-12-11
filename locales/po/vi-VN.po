@@ -100,7 +100,7 @@ msgstr "Tạo lại đồ thị tổng hợp thất bại. Các cài đặt đ�
 msgid "Aggregate graph settings could not be confirmed. Other settings may already have been saved; review them before retrying."
 msgstr "Không thể xác nhận cài đặt đồ thị tổng hợp. Các cài đặt khác có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
 
-#: aggregate_graphs.php aggregate_templates.php
+#: aggregate_graphs.php
 msgid "Aggregate items could not be saved. Other graph settings may already have been saved; review them before retrying."
 msgstr "Không thể lưu các mục tổng hợp. Các cài đặt đồ thị khác có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
 
@@ -108,7 +108,7 @@ msgstr "Không thể lưu các mục tổng hợp. Các cài đặt đồ thị 
 msgid "Align"
 msgstr "Căn chỉnh"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "All Items"
 msgstr "Tất cả Item"
 
@@ -127,26 +127,24 @@ msgstr "Đồ thị liên kết"
 msgid "Associate with Aggregate"
 msgstr "Liên kết với cốt liệu"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
 #: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Hủy"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Xóa"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php lib/html_tree.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
@@ -182,10 +180,9 @@ msgstr "Nhấp vào 'Tiếp tục' để tách liên kết (các) Biểu đồ s
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Nhấp vào 'Tiếp tục' để đặt (các) Biểu đồ Tổng hợp sau dưới nhánh Cây."
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
-#: managers.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php managers.php
+#: pollers.php user_admin.php user_domains.php user_group_admin.php
 msgid "Continue"
 msgstr "Tiếp tục"
 
@@ -201,20 +198,18 @@ msgstr "Chuyển đổi sang đồ thị LINE1"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Tạo tập hợp mới từ tập hợp"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php include/global_form.php lib/api_automation.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php include/global_form.php lib/api_automation.php
 #: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Mặc định"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html.php lib/html_form.php lib/html_reports.php managers.php pollers.php
+#: tree.php user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Xóa"
 
@@ -238,10 +233,9 @@ msgstr "Hủy liên kết (các) đồ thị"
 msgid "Disassociate with Aggregate"
 msgstr "Không liên kết với Uẩn"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Đi"
@@ -266,9 +260,8 @@ msgstr "Đồ thị"
 msgid "Hide Item Details"
 msgstr "Ẩn chi tiết mục"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php lib/api_automation.php pollers.php user_admin.php
-#: user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graphs.php
+#: lib/api_automation.php pollers.php user_admin.php user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -305,10 +298,9 @@ msgstr "Di chuyển Uẩn để sử dụng Mẫu"
 msgid "New Aggregate"
 msgstr "Tập hợp mới"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Không"
 
@@ -354,7 +346,7 @@ msgstr "Đặt trên cây ( %s)"
 msgid "Please press 'Return' to continue."
 msgstr "Vui lòng nhấn 'Quay lại' để tiếp tục."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "Prefix Replacement Values"
 msgstr "Mẫu thay thế"
 
@@ -382,20 +374,19 @@ msgstr "Tên báo cáo"
 msgid "Return"
 msgstr "Trở về trang cài đặt bắt buộc Plugins"
 
-#: aggregate_graphs.php aggregate_templates.php data_sources.php
-#: data_templates.php graph_templates.php graph_view.php graphs.php
-#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
-#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html.php lib/html_filter.php lib/html_graph.php lib/html_reports.php
 #: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_view.php
+#: graphs.php graphs_new.php lib/html_graph.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Đặt / Làm mới Bộ lọc"
 
@@ -407,8 +398,7 @@ msgstr "Hiển thị"
 msgid "Show Item Details"
 msgstr "Hiển thị chi tiết mặt hàng"
 
-#: aggregate_graphs.php graph_templates.php graph_view.php graphs.php
-#: lib/spikekill.php
+#: aggregate_graphs.php graph_view.php graphs.php lib/spikekill.php
 msgid "Size"
 msgstr "Kích thước"
 
@@ -447,8 +437,7 @@ msgstr "Hiện tại không có Mẫu tổng hợp nào được xác định ch
 msgid "Timespan"
 msgstr "Thời gian"
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
-#: lib/api_aggregate.php
+#: aggregate_graphs.php graphs.php lib/api_aggregate.php
 msgid "Total"
 msgstr "Tổng"
 
@@ -460,10 +449,10 @@ msgstr "Tắt chế độ gỡ lỗi đồ thị"
 msgid "Turn On Graph Debug Mode"
 msgstr "Bật chế độ gỡ lỗi đồ thị"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_sources.php data_templates.php
-#: graph_templates.php include/global_settings.php lib/api_automation.php
-#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php include/global_settings.php
+#: lib/api_automation.php lib/installer.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Yes"
 msgstr "Có"
 
@@ -471,7 +460,7 @@ msgstr "Có"
 msgid "You currently have no reports defined."
 msgstr "Bạn hiện không có báo cáo được xác định."
 
-#: aggregate_graphs.php aggregate_templates.php graphs.php
+#: aggregate_graphs.php graphs.php
 msgid "You may use these replacement values for the Prefix in the Aggregate Graph"
 msgstr "Bạn có thể sử dụng các giá trị thay thế này cho Tiền tố trong Đồ thị tổng hợp"
 
@@ -479,70 +468,6 @@ msgstr "Bạn có thể sử dụng các giá trị thay thế này cho Tiền t
 #, php-format
 msgid "[edit: %s]"
 msgstr "[chỉnh sửa: %s]"
-
-#: aggregate_templates.php
-#, php-format
-msgid "Aggregate Template [edit: %s]"
-msgstr "Mẫu tổng hợp [chỉnh sửa: %s]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template [new]"
-msgstr "Mẫu tổng hợp [mới]"
-
-#: aggregate_templates.php
-msgid "Aggregate Template not found."
-msgstr "Không tìm thấy Mẫu tổng hợp."
-
-#: aggregate_templates.php include/global_arrays.php
-msgid "Aggregate Templates"
-msgstr "Mẫu tổng hợp"
-
-#: aggregate_templates.php
-msgid "Aggregate Templates that are in use cannot be Deleted.  In use is defined as being referenced by an Aggregate."
-msgstr "Các mẫu tổng hợp đang sử dụng không thể bị xóa. Trong sử dụng được định nghĩa là được tham chiếu bởi một Uẩn."
-
-#: aggregate_templates.php
-msgid "Aggregate graph regeneration failed. Template settings may already have been saved; review them before retrying."
-msgstr "Tạo lại đồ thị tổng hợp thất bại. Các cài đặt mẫu có thể đã được lưu; hãy xem lại chúng trước khi thử lại."
-
-#: aggregate_templates.php
-msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
-msgstr "Không thể xác nhận cài đặt mẫu tổng hợp. Hãy xem lại cài đặt đồ thị trước khi thử lại."
-
-#: aggregate_templates.php data_sources.php data_templates.php
-#: graph_templates.php
-msgid "Deletable"
-msgstr "Xóa"
-
-#: aggregate_templates.php graphs.php include/global_arrays.php
-#: include/global_form.php lib/html_reports.php tree.php
-msgid "Graph Template"
-msgstr "Mẫu biểu đồ"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Graphs Using"
-msgstr "Đồ thị sử dụng"
-
-#: aggregate_templates.php graph_templates.php
-msgid "Has Graphs"
-msgstr "Có đồ thị"
-
-#: aggregate_templates.php
-msgid "No Aggregate Templates Found"
-msgstr "Không tìm thấy mẫu tổng hợp"
-
-#: aggregate_templates.php
-msgid "Template Title"
-msgstr "Tiêu đề Mẫu"
-
-#: aggregate_templates.php include/global_arrays.php lib/installer.php
-#: user_admin.php user_group_admin.php
-msgid "Templates"
-msgstr "Giao diện"
-
-#: aggregate_templates.php
-msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
-msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -1385,6 +1310,10 @@ msgstr "Lựa chọn mẫu dữ liệu [chỉnh sửa: %s]"
 msgid "Data Template Selection [new]"
 msgstr "Lựa chọn mẫu dữ liệu [mới]"
 
+#: data_sources.php data_templates.php
+msgid "Deletable"
+msgstr "Xóa"
+
 #: data_sources.php
 msgid "Delete Data Source"
 msgid_plural "Delete Data Sources"
@@ -1666,7 +1595,7 @@ msgstr "Mẫu dữ liệu đang sử dụng không thể bị xóa. Đang sử d
 msgid "Delete Data Template(s)"
 msgstr "Xóa (các) mẫu dữ liệu"
 
-#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: data_templates.php graphs.php include/global_arrays.php
 msgid "Duplicate"
 msgstr "Bản sao"
 
@@ -1739,7 +1668,7 @@ msgstr "Giá trị này bị vô hiệu hóa do nó được lấy từ Thiết 
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Giá trị này bị vô hiệu hóa do nó có giá trị được lấy từ thiết bị hoặc đối tượng Truy vấn dữ liệu đặc biệt theo dõi các liên kết Truy vấn dữ liệu dữ liệu quan trọng."
 
-#: data_templates.php graph_templates.php
+#: data_templates.php
 msgid "Title Format:"
 msgstr "Định dạng tiêu đề:"
 
@@ -1845,160 +1774,6 @@ msgstr "Kadupul Poller chưa chạy."
 msgid "Thumbnails"
 msgstr "Ảnh thu nhỏ"
 
-#: graph_templates.php
-msgid "Change Settings"
-msgstr "Thay đổi cài đặt"
-
-#: graph_templates.php
-msgid "Check this checkbox if you wish to allow the user to override the value on the right during Graph creation."
-msgstr "Chọn hộp kiểm này nếu bạn muốn cho phép người dùng ghi đè giá trị bên phải trong khi tạo Biểu đồ."
-
-#: graph_templates.php
-msgid "Click 'Continue' to delete the following Graph Template(s).  Any Graph(s) associated with the Template(s) will become individual Graph(s)."
-msgstr "Nhấp vào 'Tiếp tục' để xóa (các) Mẫu biểu đồ sau. Bất kỳ Biểu đồ nào được liên kết với (các) Mẫu sẽ trở thành (các) Biểu đồ riêng lẻ."
-
-#: graph_templates.php
-msgid "Click 'Continue' to duplicate the following Graph Template(s). You can optionally change the title format for the new Graph Template(s)."
-msgstr "Nhấp vào 'Tiếp tục' để nhân đôi (các) Mẫu biểu đồ sau. Bạn có thể tùy ý thay đổi định dạng tiêu đề cho (các) Mẫu biểu đồ mới."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Full Synchronization between your Graphs and the chosen Graph Template(s). If you simply have a situation where the Graph Items don't match the Graph Template, try the Quick Sync Graphs option first as it will take much less time.  This function is important if you have Graphs that exist with multiple versions of a Graph Template and wish to make them all common in appearance."
-msgstr "Nhấp vào 'Tiếp tục' để đồng bộ hóa biểu đồ của bạn với (các) Mẫu biểu đồ sau. Chức năng này rất quan trọng nếu bạn có các Biểu đồ tồn tại với nhiều phiên bản của Mẫu biểu đồ và muốn làm cho tất cả chúng xuất hiện chung."
-
-#: graph_templates.php
-msgid "Click 'Continue' to perform a Quick Synchronization of your Graphs for the following Graph Template(s). Use this option if your Graphs have Graph Items that do not match your Graph Template.  If this option does not work, use the Full Sync Graphs option, which will take more time to complete."
-msgstr "Nhấp vào 'Tiếp tục' để đồng bộ hóa biểu đồ của bạn với (các) Mẫu biểu đồ sau. Chức năng này rất quan trọng nếu bạn có các Biểu đồ tồn tại với nhiều phiên bản của Mẫu biểu đồ và muốn làm cho tất cả chúng xuất hiện chung."
-
-#: graph_templates.php
-msgid "Click 'Continue' to resize the following Graph Template(s) and Graph(s) to the Height and Width below.  The defaults below are maintained in Settings."
-msgstr "Nhấp vào 'Tiếp tục' để thay đổi kích thước (các) Mẫu đồ thị và (các) Đồ thị sau thành Chiều cao và Chiều rộng bên dưới. Mặc định bên dưới được duy trì trong Cài đặt."
-
-#: graph_templates.php
-msgid "Delete Graph Template(s)"
-msgstr "Xóa (các) mẫu đồ thị"
-
-#: graph_templates.php
-msgid "Duplicate Graph Template(s)"
-msgstr "Mẫu đồ thị trùng lặp"
-
-#: graph_templates.php
-msgid "Full Sync Graphs"
-msgstr "Đồng bộ hóa đồ thị"
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Height"
-msgstr "Chiều cao đồ thị"
-
-#: graph_templates.php include/global_arrays.php
-msgid "Graph Item Inputs"
-msgstr "Mục đầu vào đồ thị"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template Items [edit: %s]"
-msgstr "Mục mẫu biểu đồ [chỉnh sửa: %s]"
-
-#: graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Tên mẫu biểu đồ"
-
-#: graph_templates.php
-msgid "Graph Template Options"
-msgstr "Tùy chọn mẫu biểu đồ"
-
-#: graph_templates.php
-#, php-format
-msgid "Graph Template [edit: %s]"
-msgstr "Mẫu biểu đồ [chỉnh sửa: %s]"
-
-#: graph_templates.php
-msgid "Graph Template [new]"
-msgstr "Mẫu biểu đồ [mới]"
-
-#: graph_templates.php
-msgid "Graph Template not found."
-msgstr "Không tìm thấy Mẫu đồ thị."
-
-#: graph_templates.php graphs_new.php include/global_arrays.php
-#: lib/html_tree.php user_admin.php user_group_admin.php
-msgid "Graph Templates"
-msgstr "Mẫu đồ thị"
-
-#: graph_templates.php
-msgid "Graph Templates that are in use cannot be Deleted.  In use is defined as being referenced by a Graph."
-msgstr "Các mẫu biểu đồ đang sử dụng không thể bị xóa. Trong sử dụng được định nghĩa là được tham chiếu bởi một đồ thị."
-
-#: graph_templates.php lib/html_reports.php
-msgid "Graph Width"
-msgstr "Đồ thị chiều rộng"
-
-#: graph_templates.php
-msgid "Image Format"
-msgstr "Định dạng hình ảnh"
-
-#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
-#: managers.php pollers.php user_admin.php user_domains.php utilities.php
-msgid "Name"
-msgstr "Tên"
-
-#: graph_templates.php
-msgid "No Graph Templates Found"
-msgstr "Không tìm thấy mẫu đồ thị"
-
-#: graph_templates.php
-msgid "No Inputs"
-msgstr "Không có đầu vào"
-
-#: graph_templates.php
-msgid "Quick Sync Graphs"
-msgstr "Đồng bộ hóa đồ thị"
-
-#: graph_templates.php
-msgid "Resize Selected Graph Template(s)"
-msgstr "Thay đổi kích thước (các) mẫu đồ thị đã chọn"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in %s Repairs!"
-msgstr "Đồng bộ hóa Mẫu Đồ thị '%s' Đã dẫn đến %s Sửa chữa!"
-
-#: graph_templates.php
-#, php-format
-msgid "Sync of Graph Template '%s' Resulted in no Repairs."
-msgstr "Đồng bộ hóa Mẫu Đồ thị '%s' Không có Kết quả Sửa chữa."
-
-#: graph_templates.php
-msgid "Synchronize Graphs to Graph Template(s)"
-msgstr "Đồng bộ hóa biểu đồ thành (các) biểu đồ"
-
-#: graph_templates.php
-msgid "The default image format for the resulting Graphs."
-msgstr "Định dạng hình ảnh mặc định cho đồ thị kết quả."
-
-#: graph_templates.php
-msgid "The default size of the resulting Graphs."
-msgstr "Kích thước mặc định của đồ thị kết quả."
-
-#: graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "ID nội bộ cho Mẫu biểu đồ này. Hữu ích khi thực hiện tự động hóa hoặc gỡ lỗi."
-
-#: graph_templates.php
-msgid "The name of this Graph Template."
-msgstr "Tên của mẫu biểu đồ này."
-
-#: graph_templates.php
-msgid "The number of Graphs using this Graph Template."
-msgstr "Số lượng biểu đồ sử dụng Mẫu biểu đồ này."
-
-#: graph_templates.php
-msgid "The vertical label for the resulting Graphs."
-msgstr "Nhãn dọc cho đồ thị kết quả."
-
-#: graph_templates.php graph_xport.php
-msgid "Vertical Label"
-msgstr "Nhãn dọc"
-
 #: graph_templates_items.php graphs_items.php
 msgid "Avg:"
 msgstr "Trung bình:"
@@ -2023,6 +1798,10 @@ msgstr "Tối đa:"
 #: graph_templates_items.php graphs_items.php
 msgid "Min:"
 msgstr "Tối thiểu:"
+
+#: graph_templates_items.php
+msgid "This Graph Template form has expired. Open Graph Templates again and use the editor."
+msgstr ""
 
 #: graph_templates_items.php
 msgid "This filter will limit the Data Sources visible in the Data Source dropdown."
@@ -2177,6 +1956,10 @@ msgstr "Tiêu đề"
 #: graph_xport.php
 msgid "Total Rows"
 msgstr ""
+
+#: graph_xport.php
+msgid "Vertical Label"
+msgstr "Nhãn dọc"
 
 #: graphs.php
 msgid "<graph_title> (1)"
@@ -2334,6 +2117,11 @@ msgstr "Quản lý đồ thị [ Không theo thiết bị ]"
 #: graphs.php
 msgid "Graph Source"
 msgstr "Biểu đồ, nguồn dữ liệu"
+
+#: graphs.php include/global_arrays.php include/global_form.php
+#: lib/html_reports.php tree.php
+msgid "Graph Template"
+msgstr "Mẫu biểu đồ"
 
 #: graphs.php
 #, php-format
@@ -2509,6 +2297,15 @@ msgstr "Từ đó bạn có thể có thêm thông tin."
 #: graphs_new.php include/global_settings.php
 msgid "Graph Template Based"
 msgstr "Dựa trên mẫu đồ thị"
+
+#: graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Tên mẫu biểu đồ"
+
+#: graphs_new.php include/global_arrays.php lib/html_tree.php user_admin.php
+#: user_group_admin.php
+msgid "Graph Templates"
+msgstr "Mẫu đồ thị"
 
 #: graphs_new.php
 msgid "Graph Types"
@@ -2870,6 +2667,10 @@ msgstr "Sau khi tăng"
 #: include/global_arrays.php
 msgid "Aggregate"
 msgstr "cốt liệu"
+
+#: include/global_arrays.php
+msgid "Aggregate Templates"
+msgstr "Mẫu tổng hợp"
 
 #: include/global_arrays.php
 msgid "Alert Incidents"
@@ -3490,6 +3291,10 @@ msgstr "Đức"
 #: include/global_arrays.php lib/html.php
 msgid "Graph"
 msgstr "Biểu đồ"
+
+#: include/global_arrays.php
+msgid "Graph Item Inputs"
+msgstr "Mục đầu vào đồ thị"
 
 #: include/global_arrays.php lib/api_aggregate.php
 msgid "Graph Items"
@@ -4440,6 +4245,11 @@ msgstr "Liên quan đến Viễn thông"
 #: include/global_arrays.php
 msgid "Template Editor"
 msgstr "Trình chỉnh sửa mẫu"
+
+#: include/global_arrays.php lib/installer.php user_admin.php
+#: user_group_admin.php
+msgid "Templates"
+msgstr "Giao diện"
 
 #: include/global_arrays.php
 msgid "Text"
@@ -5687,6 +5497,11 @@ msgstr "Đa thể hiện"
 #: include/global_form.php
 msgid "Must Change Password at Next Login"
 msgstr "Phải thay đổi mật khẩu khi đăng nhập tiếp theo"
+
+#: include/global_form.php lib/installer.php lib/vdef.php managers.php
+#: pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Tên"
 
 #: include/global_form.php
 msgid "New Profile"
@@ -11314,6 +11129,10 @@ msgid "Graph Columns"
 msgstr "Cột đồ thị"
 
 #: lib/html_reports.php
+msgid "Graph Height"
+msgstr "Chiều cao đồ thị"
+
+#: lib/html_reports.php
 msgid "Graph Linked"
 msgstr "Biểu đồ được liên kết"
 
@@ -11332,6 +11151,10 @@ msgstr "Cây đồ thị"
 #: lib/html_reports.php
 msgid "Graph Tree Branch"
 msgstr "Cành cây"
+
+#: lib/html_reports.php
+msgid "Graph Width"
+msgstr "Đồ thị chiều rộng"
 
 #: lib/html_reports.php
 #, php-format

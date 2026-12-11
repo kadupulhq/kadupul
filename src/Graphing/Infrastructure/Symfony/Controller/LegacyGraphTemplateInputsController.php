@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace Kadupul\Graphing\Infrastructure\Symfony\Controller;
 
-use Kadupul\Graphing\Application\Port\GraphTemplateInputAccess;
-use Kadupul\Graphing\Application\Query\GraphTemplateInputAccessDenied;
+use Kadupul\Graphing\Application\Port\GraphTemplateAccess;
+use Kadupul\Graphing\Application\Query\GraphTemplateAccessDenied;
 use Kadupul\Graphing\Domain\GraphTemplateInput;
 use Kadupul\IdentityAccess\Contract\ConsoleAccess;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -31,7 +31,7 @@ final class LegacyGraphTemplateInputsController
     private const string DOMAIN = 'graph_template_input';
 
     #[Route('/graphing/graph-templates/inputs/legacy', name: 'graph_template_input_legacy', methods: ['GET', 'HEAD', 'POST'])]
-    public function __invoke(Request $request, ConsoleAccess $console, GraphTemplateInputAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
+    public function __invoke(Request $request, ConsoleAccess $console, GraphTemplateAccess $access, UrlGeneratorInterface $urls, TranslatorInterface $translator): Response
     {
         $actor = $console->consoleActor();
         if ($actor === null) {
@@ -58,7 +58,7 @@ final class LegacyGraphTemplateInputsController
                 'save' => new Response($translator->trans('Open the Graph Template and use its current forms.', [], self::DOMAIN), 405, self::HEADERS + ['Allow' => 'GET, HEAD']),
                 default => throw new \InvalidArgumentException(),
             };
-        } catch (GraphTemplateInputAccessDenied $error) {
+        } catch (GraphTemplateAccessDenied $error) {
             return new Response($translator->trans('Access denied.', [], self::DOMAIN), $error->unauthenticated ? 401 : 403, self::HEADERS);
         } catch (\InvalidArgumentException) {
             return new Response($translator->trans('Invalid Graph Item Input request.', [], self::DOMAIN), 400, self::HEADERS);
