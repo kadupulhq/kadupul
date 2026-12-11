@@ -2338,7 +2338,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '4052fbcdb92cb98363cbcd74ee3c06299c01ca6bac5b5a4a63d07fccd1491009',
+    'config/packages/framework.yaml' => '275a649640310a501c711633ae3e3d1aa00519446981d1fedbbb8ed7359192d4',
     'config/packages/security.yaml' => '7b18aa34dac8d1ed854559c5b0b28a975abc3f5c17862102200a00e737975764',
     'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',

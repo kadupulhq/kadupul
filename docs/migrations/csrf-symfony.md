@@ -61,6 +61,11 @@ Rules:
 - `password_change` and `two_factor` are session-bound because a session always
   exists at those steps. The authentication forms must not add other IDs; add a
   new one to `CsrfTokenIds` and this table first.
+- A Symfony Form's `csrf_token_id` must be added to
+  `framework.csrf_protection.stateless_token_ids`. The manager treats an
+  unlisted ID as session-bound, and the kernel has no session to hold it, so
+  the form's own token is refused with 422. `RequestForgeryProtectionTest`
+  checks the IDs that forms and templates name.
 - The session-bound token ends with the session. It has no separate time
   limit.
 - `__csrf_magic` is accepted as a deprecated alias of `_csrf_token` for
