@@ -10,7 +10,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('../../include/csrf.js', import.meta.url), 'utf8');
+// The file URL as filename attributes the V8 coverage of the loaded copy to
+// include/csrf.js in the lcov report Sonar reads.
+const sourceUrl = new URL('../../include/csrf.js', import.meta.url);
+const source = readFileSync(sourceUrl, 'utf8');
 const token = 'a1.b2.c3-symfony-token';
 const field = '_csrf_token';
 const header = 'X-CSRF-Token';
@@ -79,7 +82,7 @@ function environment({ base = page, submitter = true, csrfToken = undefined, met
   if (submitter) window.SubmitEvent = class { get submitter() { return null; } };
   if (fetch) window.fetch = (input, init) => { fetched.push({ input, init }); return Promise.resolve(); };
   window.window = window;
-  const load = () => runInNewContext(source, window);
+  const load = () => runInNewContext(source, window, { filename: sourceUrl.href });
   load();
   const dispatch = (form, event) => {
     for (const [type, listener] of listeners) {
@@ -193,6 +196,12 @@ test('unsafe same-origin XHR carries the header; safe or foreign requests do not
   for (const method of ['GET', 'HEAD', 'OPTIONS']) {
     for (const url of sameOrigin) assert.equal(dom.xhr(method, url), undefined, `${method} ${url}`);
   }
+  // A URL the parser rejects is never treated as same-origin.
+  for (const url of ['http://[', 'https://kadupul.example:99999/']) {
+    assert.equal(dom.window.kadupulCsrf.isLocalUrl(url), false, url);
+    assert.equal(dom.xhr('POST', url), undefined, url);
+    assert.deepEqual(dom.submit(dom.form({ action: url })), [], url);
+  }
   const reopened = new dom.window.XMLHttpRequest();
   reopened.open('POST', 'graphs.php');
   reopened.open('POST', 'https://other.example/');
@@ -233,6 +242,9 @@ test('loading the script again keeps one set of wrappers and takes the new token
   dom.window.kadupulCsrf.update('third-token');
   assert.deepEqual(dom.submit(form), ['third-token']);
   assert.equal(dom.window.csrfMagicToken, 'third-token');
+  assert.equal(dom.window.kadupulCsrf.token(), 'third-token');
+  dom.window.kadupulCsrf.update('');
+  assert.equal(dom.window.kadupulCsrf.token(), 'third-token');
 });
 
 test('the token comes from csrfToken, else the meta tag, and an empty token sends nothing', () => {
