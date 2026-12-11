@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 /**
- * Symfony Security Voter delegating tree and report ownership checks to
+ * Symfony Security Voter delegating tree and report ownership and graph visibility checks to
  * IdentityAccess's ResourceAccess contract.
  *
  * @extends Voter<string, int>
@@ -24,6 +24,7 @@ final class ResourceAccessVoter extends Voter
 {
     public const string MANAGE_TREE = 'KADUPUL_MANAGE_TREE';
     public const string MANAGE_REPORT = 'KADUPUL_MANAGE_REPORT';
+    public const string VIEW_GRAPH = 'KADUPUL_VIEW_GRAPH';
 
     public function __construct(
         private readonly ResourceAccess $resourceAccess,
@@ -32,7 +33,7 @@ final class ResourceAccessVoter extends Voter
     #[\Override]
     public function supportsAttribute(string $attribute): bool
     {
-        return $attribute === self::MANAGE_TREE || $attribute === self::MANAGE_REPORT;
+        return in_array($attribute, [self::MANAGE_TREE, self::MANAGE_REPORT, self::VIEW_GRAPH], true);
     }
 
     #[\Override]
@@ -52,6 +53,7 @@ final class ResourceAccessVoter extends Voter
         return match ($attribute) {
             self::MANAGE_TREE => $this->resourceAccess->canManageTree($user->actor->id, $subject),
             self::MANAGE_REPORT => $this->resourceAccess->canManageReport($user->actor->id, $subject),
+            self::VIEW_GRAPH => $this->resourceAccess->canViewGraph($user->actor->id, $subject),
             default => false,
         };
     }

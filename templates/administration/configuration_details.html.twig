@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'administration/details_page.html.twig' %}
+{% trans_default_domain 'management' %}
+{% set page = {main: 'configuration-details', prefix: 'configuration'} %}
+{% block note %}<p>{{ 'Stored configuration only. Codes, references and schedules are shown as recorded; effective runtime values are not calculated.'|trans }}</p>{% endblock %}
+{% block cell %}{% if column == 'name' %}{{ record.label|trans }} <code>{{ record.name }}</code>
+{% elseif value is null %}{{ 'Not set'|trans }}
+{% elseif value is same as('') %}{{ 'Empty'|trans }}
+{% else %}{{ value }}{% endif %}{% endblock %}

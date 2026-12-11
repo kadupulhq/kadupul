@@ -1,0 +1,42 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'template_exchange' %}
+{% block title %}{{ 'Export Templates'|trans }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    <h1>{{ 'Export Templates'|trans }}</h1>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route; the form only changes its query. #}
+    <form method="get" action="{{ path('platform_template_export') }}" class="filterTable">
+        <label for="export_type">{{ 'What would you like to export?'|trans }}</label>
+        <select id="export_type" name="export_type">
+            {% for option in types %}
+            <option value="{{ option.value }}"{% if option == type %} selected{% endif %}>{{ option.label|trans }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">{{ 'Select'|trans }}</button>
+        <p>{{ 'Select the Template type that you wish to export from Kadupul.'|trans }}</p>
+    </form>
+    <h2>{{ 'Available Templates [%type%]'|trans({'%type%': type.label|trans}) }}</h2>
+    {% if form.export_item_id.vars.choices is empty %}
+    <p>{{ 'There are no templates of this type to export.'|trans }}</p>
+    {% endif %}
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.export_item_id) }}
+        {{ form_row(form.include_deps) }}
+        {{ form_row(form.output_format) }}
+        {{ form_widget(form.export_type) }}
+        <button type="submit">{{ 'Export'|trans }}</button>
+    {{ form_end(form) }}
+    {% if exported %}
+    <section aria-labelledby="exported-xml">
+        <h2 id="exported-xml">{{ 'Exported XML'|trans }}</h2>
+        {% if exported.errors > 0 %}<div role="alert" class="deviceDown"><p>{{ 'WARNING: Export Errors Encountered. Refresh Browser Window for Details!'|trans }}</p>{% if exported.messages is not empty %}<ul>{% for message in exported.messages %}<li>{{ message|trans({}, 'console') }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+        <pre>{{ exported.xml }}</pre>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

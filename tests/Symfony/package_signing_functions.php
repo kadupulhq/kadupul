@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 /*
  * Loads the production package trust and verification functions from
- * lib/import.php and package_import.php into this namespace. Only logging,
+ * lib/import.php into this namespace. Only logging,
  * template import, path resolution and the trust-store query are stubbed;
  * signature checks run through real OpenSSL.
  */
@@ -32,21 +32,13 @@ function load(): void
     }
     $root = dirname(__DIR__, 2);
     $import = file_get_contents($root . '/lib/import.php');
-    foreach (['import_package', 'import_package_read', 'import_read_package_data', 'import_package_get_public_key', 'import_package_get_details', 'is_cacti_public_key', 'get_public_key', 'get_public_key_sha1', 'get_public_key_sha256', 'xml_to_array'] as $name) {
+    foreach (['import_package', 'import_package_read', 'import_package_expanded_limit', 'import_package_verified', 'import_package_verified_array', 'import_read_package_data', 'import_package_get_public_key', 'import_package_get_details', 'is_cacti_public_key', 'get_public_key', 'get_public_key_sha1', 'get_public_key_sha256'] as $name) {
         eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($import, $name)); // nosemgrep: php.lang.security.eval-use.eval-use
     }
     // Renamed so a test can put its own key in the Kadupul slot.
     $kadupul = \test_php_function_source($import, 'get_public_key_kadupul');
     eval('namespace ' . __NAMESPACE__ . '; ' . str_replace('function get_public_key_kadupul(', 'function production_public_key_kadupul(', $kadupul)); // nosemgrep: php.lang.security.eval-use.eval-use
 
-    $page = file_get_contents($root . '/package_import.php');
-    foreach (['package_validate_signature', 'package_file_get_contents', 'package_import_file_name_matches', 'package_import_normalize_selected_file', 'import_validate_public_key', 'package_public_key_is_trusted'] as $name) {
-        // A helper a branch does not define yet fails only the tests that call it.
-        if ($name === 'package_public_key_is_trusted' && !str_contains($page, "function {$name}(")) {
-            continue;
-        }
-        eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($page, $name)); // nosemgrep: php.lang.security.eval-use.eval-use
-    }
     $functions = file_get_contents($root . '/lib/functions.php');
     foreach (['array_rekey', 'cacti_count'] as $name) {
         eval('namespace ' . __NAMESPACE__ . '; ' . \test_php_function_source($functions, $name)); // nosemgrep: php.lang.security.eval-use.eval-use
@@ -115,12 +107,4 @@ function db_fetch_assoc(string $sql, bool $log = true, mixed $connection = false
     }
 
     return array_map(static fn(string $key): array => ['public_key' => $key], $GLOBALS['package_signing']['trusted_keys']);
-}
-
-function package_import_write_session_file(): string
-{
-    $path = tempnam(sys_get_temp_dir(), 'kadupul-package-session-');
-    file_put_contents($path, $_SESSION['sess_import_package']);
-
-    return $path;
 }

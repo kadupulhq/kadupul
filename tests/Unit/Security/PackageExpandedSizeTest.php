@@ -18,12 +18,16 @@ function package_size_run(string $file, string $memory, ?int $limit = null): arr
     $root = dirname(__DIR__, 3);
     $source = file_get_contents($root . '/lib/import.php');
     expect($source)->not->toBeFalse();
-    $program = 'namespace PackageSizeProbe;const POLLER_VERBOSITY_LOW=1;const POLLER_VERBOSITY_MEDIUM=2;$logs=[];'
+    // The readers delegate to the package verifier classes. The child loads only those through a minimal
+    // PSR-4 loader: the full Composer classmap would take 8 MiB of the 64 MiB this test budgets for the read.
+    $loader = 'spl_autoload_register(static function (string $class): void { $file = ' . var_export($root . '/src/', true)
+        . ' . str_replace("\\\\", "/", substr($class, 8)) . ".php"; if (str_starts_with($class, "Kadupul\\\\") && is_file($file)) { require $file; } });';
+    $program = 'namespace PackageSizeProbe;' . $loader . 'const POLLER_VERBOSITY_LOW=1;const POLLER_VERBOSITY_MEDIUM=2;$logs=[];'
         . ($limit === null ? '' : 'define("IMPORT_PACKAGE_MAX_EXPANDED_BYTES",' . $limit . ');')
         . 'function cacti_log($m,$o=false,$e="",$l=0){$GLOBALS["logs"][]=$m;}'
         . 'function cacti_sizeof($a){return is_countable($a)?count($a):0;}';
-    foreach (['import_package_read', 'import_package_get_details', 'import_package_get_public_key', 'import_read_package_data',
-        'is_cacti_public_key', 'get_public_key_sha1', 'get_public_key_sha256', 'get_public_key_kadupul', 'get_public_key', 'xml_to_array'] as $function) {
+    foreach (['import_package_read', 'import_package_expanded_limit', 'import_package_verified', 'import_package_verified_array',
+        'import_package_get_details', 'import_read_package_data', 'get_public_key_sha256', 'get_public_key_kadupul', 'get_public_key'] as $function) {
         $program .= test_php_function_source($source, $function);
     }
     $program .= '$file=' . var_export($file, true) . ';$key="";$details=import_package_get_details($file);$data=import_read_package_data($file,$key);'
