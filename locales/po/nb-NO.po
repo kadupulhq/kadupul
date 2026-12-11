@@ -128,7 +128,7 @@ msgstr "Knytt til aggregat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Avbryt"
@@ -137,14 +137,13 @@ msgstr "Avbryt"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Tøm"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Opprett nytt aggregat fra aggregater"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Fjern tilknytning til aggregat"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Gå"
 
@@ -386,7 +385,7 @@ msgstr "Tilbake"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Søk"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Angi/oppdater filtre"
 
@@ -1431,7 +1429,7 @@ msgstr "(Fra enhet: %s)"
 msgid "1 Minute"
 msgstr "1 minutt"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktiv"
 
@@ -1440,8 +1438,8 @@ msgid "Aggregates"
 msgstr "Aggregater"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Alle"
 
@@ -1577,8 +1575,8 @@ msgstr[1] "Slett alle <strong>grafer</strong> som refererer til disse datakilden
 msgid "Device"
 msgstr "Enhet"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Deaktiver"
 
@@ -1613,7 +1611,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Rediger graf: «%s»."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Aktiver"
@@ -1705,7 +1703,7 @@ msgid "Selected Data Template"
 msgstr "Valgt datamal"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Status"
@@ -2791,7 +2789,7 @@ msgstr "Bare Kadupul-administratorer med installasjons-/oppgraderingsrettighet k
 msgid "There is an Installation or Upgrade in progress."
 msgstr "En installasjon eller oppgradering pågår."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Versjon"
@@ -3032,7 +3030,6 @@ msgid "Access Points, Controllers"
 msgstr "Tilgangspunkter, kontrollere"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Handlinger"
 
@@ -10509,7 +10506,7 @@ msgid "Method: SMTP"
 msgstr "Metode: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "I/T"
 
@@ -12025,7 +12022,7 @@ msgstr "Et eksempel på hvordan du angir mappetillatelser vises her, men du må 
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tabeller som opprettes av programtillegg, kan få problemer i forbindelse med Kadupuls kjernetabeller hvis sorteringen ikke samsvarer.   Sørg for at databasen endres til 'utf8mb4_unicode_ci' ved å kjøre følgende: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Forfatter"
 
@@ -12350,7 +12347,7 @@ msgstr "Hvis det oppstår problemer, anbefales det på det sterkeste at du tømm
 msgid "Input Validation Whitelist Protection"
 msgstr "Beskyttelse med hvitliste for inndatavalidering"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Installer"
 
@@ -12371,7 +12368,7 @@ msgstr "Installasjonsvalg:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Installasjonen startet %s og ble fullført %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Installert"
 
@@ -13274,7 +13271,7 @@ msgstr "Programtilleggs-INFO må deklarere en gyldig kompatibilitetsversjon"
 msgid "Plugin cannot be installed."
 msgstr "Programtillegget kan ikke installeres."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Programtillegg"
 
@@ -14387,186 +14384,9 @@ msgid "You must select at least one notification object."
 msgstr "Du må velge minst ett varselobjekt."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "En beskrivelse som programtilleggets forfatter har gitt programtillegget."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Tilgjengelige handlinger omfatter 'Installer', 'Ta i bruk', 'Deaktiver', 'Aktiver', 'Avinstaller'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktiv/installert"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Er du sikker på at du vil avinstallere?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Venter på konfigurasjon"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Venter på oppgradering"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Konfigurasjonsproblemer"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Deaktiver programtillegg"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Aktiver programtillegg"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Aktiver programtillegg lokalt"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Installer programtillegg"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Lastrekkefølge"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Hoved-/ekstern status"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Fant ingen programtillegg"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Ikke kompatibel"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Ikke kompatibel, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "Ikke installert"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Sorter etter neste programtillegg"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Sorter før forrige programtillegg"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Programtilleggsbeskrivelse"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Programtilleggsfeil"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Administrasjon av programtillegg"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Programtilleggsnavn"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Programtilleggskataloger kan ikke inneholde mellomrom"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Programtilleggskatalogen '%s' mangler setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Programtilleggskatalogen mangler!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Programtilleggskatalogen er ikke riktig.  Skal være '%s', men er '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Programtillegget er integrert i Kadupul-kjernen"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Programtillegget mangler en INFO-fil"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Programtillegget er ikke kompatibel"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Programtillegget er ikke kompatibel (før 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Krever"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Forfatteren av dette programtillegget."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Lastrekkefølgen for programtillegget.  Du kan endre lastrekkefølgen ved først å sortere etter den og deretter flytte et programtillegg opp eller ned."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Navnet på dette programtillegget.  Navnet styres av katalogen den ligger i."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Statusen til dette programtillegget."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Versjonen av dette programtillegget."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Dette programtillegget krever at følgende programtillegg installeres først."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Kan ikke installere programtillegg.  Følgende programtillegg må installeres først: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Kan ikke installere programtillegg: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Kan ikke avinstallere.  Dette programtillegget kreves av: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Avinstaller"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Avinstaller programtillegg"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Avinstallering av dette programtillegget fjerner alle programtilleggsdata og -innstillinger.  Hvis du virkelig vil avinstallere programtillegget, klikker du 'Avinstaller' nedenfor.  Ellers klikker du 'Avbryt'"
 
 #: poller.php
 #, php-format

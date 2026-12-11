@@ -996,6 +996,8 @@ services:
         alias: Kadupul\Extensions\Infrastructure\Symfony\SymfonyEventHookDispatcher
     Kadupul\Extensions\Application\UseCase\DispatchHook: ~
     Kadupul\Extensions\Application\UseCase\ListPlugins: ~
+    Kadupul\Extensions\Application\Query\ViewPluginList: ~
+    Kadupul\Extensions\Application\Command\ManagePlugin: ~
     Kadupul\Extensions\Contract\HookDispatcher:
         alias: Kadupul\Extensions\Application\UseCase\DispatchHook
     Kadupul\Extensions\Contract\PluginRegistry:

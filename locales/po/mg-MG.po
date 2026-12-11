@@ -128,7 +128,7 @@ msgstr "Ampifandraiso amin'ny Kisary mitambatra"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Aoka ihany"
@@ -137,14 +137,13 @@ msgstr "Aoka ihany"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Diovy"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Mamoròna Kisary mitambatra vaovao avy amin'ireo Kisary mitambatra"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Esory ny fifandraisana amin'ny Kisary mitambatra"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Alefaso"
 
@@ -386,7 +385,7 @@ msgstr "Miverena"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Fikarohana"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Apetraho/Havaozy ny Sivana"
 
@@ -1431,7 +1429,7 @@ msgstr "(Avy amin'ny Fitaovana: %s)"
 msgid "1 Minute"
 msgstr "1 minitra"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Mavitrika"
 
@@ -1440,8 +1438,8 @@ msgid "Aggregates"
 msgstr "Kisary mitambatra"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Rehetra"
 
@@ -1577,8 +1575,8 @@ msgstr[1] "Fafao ireo <strong>Kisary</strong> rehetra izay manondro ireto Lohara
 msgid "Device"
 msgstr "Fitaovana"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Atsaharo"
 
@@ -1613,7 +1611,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Ovao ny kisary: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Alefaso"
@@ -1705,7 +1703,7 @@ msgid "Selected Data Template"
 msgstr "Lasitry ny loharanon-drakitra voafidy"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Toe-javatra"
@@ -2791,7 +2789,7 @@ msgstr "Ny mpitantana Kadupul manana zo Hametraka/Hanavao ihany no afaka miditra
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Misy Fametrahana na Fanavaozana eo am-panaovana."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Kinova"
@@ -3032,7 +3030,6 @@ msgid "Access Points, Controllers"
 msgstr "Teboka fidirana, Mpanara-maso"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Hetsika"
 
@@ -10509,7 +10506,7 @@ msgid "Method: SMTP"
 msgstr "Fomba: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "Tsy misy"
 
@@ -12025,7 +12022,7 @@ msgstr "Aseho eto ny ohatra iray amin'ny fametrahana ny alalan'ny lahatahiry, na
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Ny tabilao rehetra noforonin'ny plugins dia mety hanana olana amin'ny fifandraisana amin'ireo tabilao fototry ny Kadupul raha tsy mifanaraka ny collation. Azafady ataovy azo antoka fa novana ho 'utf8mb4_unicode_ci' ny angon-drakitrao amin'ny alalan'ny fandefasana ireto manaraka ireto: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Mpanoratra"
 
@@ -12350,7 +12347,7 @@ msgstr "Raha misy olana mitranga, dia soso-kevitra mafy ny hanadiovanao ny cache
 msgid "Input Validation Whitelist Protection"
 msgstr "Fiarovana amin'ny alalan'ny lisitra fotsy fanamarinana ny fampidirana"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Apetraho"
 
@@ -12371,7 +12368,7 @@ msgstr "Safidy fametrahana:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Natomboka tamin'ny %s ny fametrahana, vita tamin'ny %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Tafapetraka"
 
@@ -13274,7 +13271,7 @@ msgstr "Ny INFO an'ny plugin dia tsy maintsy manambara dikan-teny compat manan-k
 msgid "Plugin cannot be installed."
 msgstr "Tsy azo apetraka ny Plugin."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -14387,186 +14384,9 @@ msgid "You must select at least one notification object."
 msgstr "Tsy maintsy misafidy zavatra fampahafantarana iray farafahakeliny ianao."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Famaritana nomen'ny mpanoratra ny Plugin."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Ny hetsika azo atao dia ahitana ny 'Apetraho', 'Ampandehano', 'Atsaharo', 'Alefaso', 'Esory'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Miasa/Tafapetraka"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Azonao antoka ve fa te hanaisotra ianao?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Miandry fikirakirana"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Miandry fanavaozana"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Olana amin'ny fikirakirana"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Atsaharo ny Plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Alefaso ny Plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Alefaso eto an-toerana ny Plugin"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Apetraho ny Plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Filaharan'ny fampidirana"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Sata Fototra / Lavitra"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Tsy nahitana Plugin"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Tsy mifanaraka"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Tsy mifanaraka, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "Tsy tafapetraka"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Alaharo aorian'ny Plugin manaraka"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Alaharo alohan'ny Plugin teo aloha"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Famaritana ny Plugin"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Hadisoan'ny Plugin"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Fitantanana ny Plugin"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Anaran'ny Plugin"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Tsy mahazo misy elanelana ny lahatahirin'ny Plugin"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "Tsy ampy setup.php ny lahatahirin'ny Plugin '%s'"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Tsy hita ny lahatahirin'ny Plugin!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Tsy marina ny lahatahirin'ny Plugin. Tokony ho '%s' fa '%s' no izy"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Efa tafiditra ao anatin'ny fototry ny Kadupul ny plugin"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Tsy manana rakitra INFO ny Plugin"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Tsy mifanaraka ny Plugin"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Tsy mifanaraka ny Plugin (Talohan'ny 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Mitaky"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Ny mpanoratra ity Plugin ity."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Ny filaharan'ny fampidirana ny Plugin. Azonao ovaina izany amin'ny fandaminana araka io filaharana io aloha, avy eo mamindra ny Plugin miakatra na midina."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Ny anaran'ity Plugin ity. Ny anaran'ny lahatahiry misy azy no mifehy izany."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Ny satan'ity Plugin ity."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Ny kinovan'ity Plugin ity."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Ity Plugin ity dia mitaky ny hametrahana ireto Plugin manaraka ireto aloha."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Tsy afaka mametraka ny Plugin. Tsy maintsy apetraka aloha ireto Plugin manaraka ireto: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Tsy afaka nametraka ny plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Tsy afaka manaisotra. Ity Plugin ity dia takian'ny: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Esory"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Esory ny Plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Ny fanesorana ity Plugin ity dia hamafa ny angona sy ny fikirana rehetra an'ny Plugin. Raha tena te hanaisotra ny Plugin ianao dia tsindrio ny 'Esory' etsy ambany. Raha tsy izany dia tsindrio ny 'Aoka ihany'"
 
 #: poller.php
 #, php-format

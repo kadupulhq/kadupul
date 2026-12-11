@@ -128,7 +128,7 @@ msgstr "অ্যাগ্রিগেটের সাথে সংযুক্�
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "বাতিল"
@@ -137,14 +137,13 @@ msgstr "বাতিল"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "পরিষ্কার করুন"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "অ্যাগ্রিগেটগুলো থেকে নতুন 
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "অ্যাগ্রিগেট থেকে বিচ্ছিন্�
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "যান"
 
@@ -386,7 +385,7 @@ msgstr "ফিরে যান"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "অনুসন্ধান"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "ফিল্টারসমূহ সেট/রিফ্রেশ করুন"
 
@@ -1431,7 +1429,7 @@ msgstr "(ডিভাইস থেকে: %s)"
 msgid "1 Minute"
 msgstr "1 মিনিট"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "সক্রিয়"
 
@@ -1440,8 +1438,8 @@ msgid "Aggregates"
 msgstr "অ্যাগ্রিগেটসমূহ"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "সব"
 
@@ -1577,8 +1575,8 @@ msgstr[1] "এই ডেটা সোর্সগুলো রেফারেন
 msgid "Device"
 msgstr "ডিভাইস"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "নিষ্ক্রিয় করুন"
 
@@ -1613,7 +1611,7 @@ msgid "Edit Graph: '%s'."
 msgstr "গ্রাফ সম্পাদনা করুন: '%s'।"
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "সক্রিয় করুন"
@@ -1705,7 +1703,7 @@ msgid "Selected Data Template"
 msgstr "নির্বাচিত ডেটা টেমপ্লেট"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "অবস্থা"
@@ -2791,7 +2789,7 @@ msgstr "এই মুহূর্তে শুধুমাত্র Install/Upgr
 msgid "There is an Installation or Upgrade in progress."
 msgstr "একটি ইনস্টলেশন বা আপগ্রেড প্রক্রিয়া চলমান রয়েছে।"
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "সংস্করণ"
@@ -3032,7 +3030,6 @@ msgid "Access Points, Controllers"
 msgstr "অ্যাক্সেস পয়েন্ট, কন্ট্রোলার"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "কার্যক্রমসমূহ"
 
@@ -10509,7 +10506,7 @@ msgid "Method: SMTP"
 msgstr "পদ্ধতি: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "প্রযোজ্য নয়"
 
@@ -12025,7 +12022,7 @@ msgstr "কীভাবে ফোল্ডারের অনুমতি নি
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "কোলেশন মেলানো না হলে প্লাগইন দ্বারা তৈরি যেকোনো টেবিল Kadupul কোর টেবিলের সাথে লিঙ্ক করতে সমস্যার সম্মুখীন হতে পারে। অনুগ্রহ করে নিচের কমান্ডটি চালিয়ে আপনার ডাটাবেস 'utf8mb4_unicode_ci'-তে পরিবর্তন করা হয়েছে কিনা নিশ্চিত করুন: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "লেখক"
 
@@ -12350,7 +12347,7 @@ msgstr "সমস্যা দেখা দিলে, Kadupul-এর কাছ�
 msgid "Input Validation Whitelist Protection"
 msgstr "ইনপুট যাচাইকরণ হোয়াইটলিস্ট সুরক্ষা"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "ইনস্টল"
 
@@ -12371,7 +12368,7 @@ msgstr "ইনস্টলেশন বিকল্পসমূহ:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "ইনস্টলেশন শুরু হয়েছিল %s-এ, সম্পন্ন হয়েছে %s-এ"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "ইনস্টলকৃত"
 
@@ -13274,7 +13271,7 @@ msgstr "প্লাগইন INFO-তে অবশ্যই একটি বৈ
 msgid "Plugin cannot be installed."
 msgstr "প্লাগইনটি ইনস্টল করা যাবে না।"
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "প্লাগইনসমূহ"
 
@@ -14387,186 +14384,9 @@ msgid "You must select at least one notification object."
 msgstr "আপনাকে অবশ্যই কমপক্ষে একটি বিজ্ঞপ্তি অবজেক্ট নির্বাচন করতে হবে।"
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "প্লাগইনের লেখক প্লাগইনটির জন্য যে বিবরণ দিয়েছেন।"
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "উপলব্ধ অ্যাকশনগুলোর মধ্যে রয়েছে 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'।"
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "সক্রিয়/ইনস্টলকৃত"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "আপনি কি নিশ্চিত যে আপনি আনইনস্টল করতে চান?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "কনফিগারেশনের অপেক্ষায়"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "আপগ্রেডের অপেক্ষায়"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "কনফিগারেশন সমস্যা"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "প্লাগইন নিষ্ক্রিয় করুন"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "প্লাগইন সক্রিয় করুন"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "স্থানীয়ভাবে প্লাগইন সক্রিয় করুন"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "প্লাগইন ইনস্টল করুন"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "লোড ক্রম"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "মূল / রিমোট অবস্থা"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "কোনো প্লাগইন পাওয়া যায়নি"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "সামঞ্জস্যপূর্ণ নয়"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "সামঞ্জস্যপূর্ণ নয়, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "ইনস্টলকৃত নয়"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "পরবর্তী প্লাগইনের পরে বিন্যাস করুন"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "পূর্ববর্তী প্লাগইনের আগে বিন্যাস করুন"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "প্লাগইন বিবরণ"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "প্লাগইন ত্রুটি"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "প্লাগইন ব্যবস্থাপনা"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "প্লাগইনের নাম"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "প্লাগইন ডিরেক্টরির নামে কোনো ফাঁকা স্থান (space) থাকতে পারবে না"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "প্লাগইন ডিরেক্টরি '%s'-এ setup.php অনুপস্থিত"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "প্লাগইন ডিরেক্টরি অনুপস্থিত!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "প্লাগইন ডিরেক্টরি সঠিক নয়। এটি '%s' হওয়া উচিত ছিল, কিন্তু এটি '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "প্লাগইনটি Kadupul কোরের সাথে একীভূত"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "প্লাগইনটিতে একটি INFO ফাইল অনুপস্থিত"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "প্লাগইনটি সামঞ্জস্যপূর্ণ নয়"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "প্লাগইনটি সামঞ্জস্যপূর্ণ নয় (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "প্রয়োজন"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "এই প্লাগইনের লেখক।"
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "প্লাগইনের লোড ক্রম। আপনি প্রথমে এটি দ্বারা সাজিয়ে এবং তারপর একটি প্লাগইন উপরে বা নিচে সরিয়ে লোড ক্রম পরিবর্তন করতে পারেন।"
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "এই প্লাগইনের নাম। এটি যে ডিরেক্টরিতে রয়েছে তার দ্বারা নামটি নিয়ন্ত্রিত হয়।"
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "এই প্লাগইনের অবস্থা।"
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "এই প্লাগইনের সংস্করণ।"
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "এই প্লাগইনটির জন্য প্রথমে নিচের প্লাগইনগুলো ইনস্টল থাকা প্রয়োজন।"
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "প্লাগইন ইনস্টল করতে অক্ষম। প্রথমে নিচের প্লাগইনগুলো ইনস্টল করতে হবে: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "প্লাগইন ইনস্টল করতে অক্ষম: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "আনইনস্টল করতে অক্ষম। এই প্লাগইনটি এদের দ্বারা প্রয়োজনীয়: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "আনইনস্টল"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "প্লাগইন আনইনস্টল করুন"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "এই প্লাগইনটি আনইনস্টল করলে প্লাগইনের সমস্ত ডেটা এবং সেটিংস মুছে যাবে। আপনি যদি সত্যিই প্লাগইনটি আনইনস্টল করতে চান, নিচে 'Uninstall'-এ ক্লিক করুন। অন্যথায় 'Cancel'-এ ক্লিক করুন"
 
 #: poller.php
 #, php-format

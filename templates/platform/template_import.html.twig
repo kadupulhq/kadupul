@@ -26,7 +26,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% block body %}
 <main>
     <h1>{{ heading|trans }}</h1>
-    {% if imported %}<p role="status">{{ (kind == 'package' ? 'The Package Imported Successfully.' : 'The Template Import Succeeded.')|trans }}</p>{% endif %}
+    {% if imported %}<output>{{ (kind == 'package' ? 'The Package Imported Successfully.' : 'The Template Import Succeeded.')|trans }}</output>{% endif %}
     {% if written is not empty %}
     <table class="cactiTable">
         <caption>{{ 'Package file results'|trans }}</caption>

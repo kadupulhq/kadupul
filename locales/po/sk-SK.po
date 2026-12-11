@@ -128,7 +128,7 @@ msgstr "Priradiť k agregátu"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušiť"
@@ -137,14 +137,13 @@ msgstr "Zrušiť"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Vymazať"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Vytvoriť nový agregát z agregátov"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Zrušiť priradenie k agregátu"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Spustiť"
 
@@ -386,7 +385,7 @@ msgstr "Späť"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Hľadať"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Nastaviť/obnoviť filtre"
 
@@ -1435,7 +1433,7 @@ msgstr "(Zo zariadenia: %s)"
 msgid "1 Minute"
 msgstr "1 minúta"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktívne"
 
@@ -1444,8 +1442,8 @@ msgid "Aggregates"
 msgstr "Agregáty"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Všetky"
 
@@ -1589,8 +1587,8 @@ msgstr[2] "Odstrániť všetky <strong>grafy</strong>, ktoré odkazujú na tieto
 msgid "Device"
 msgstr "Zariadenie"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Zakázať"
 
@@ -1626,7 +1624,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Upraviť graf: „%s“."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Povoliť"
@@ -1721,7 +1719,7 @@ msgid "Selected Data Template"
 msgstr "Vybraná šablóna dát"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Stav"
@@ -2808,7 +2806,7 @@ msgstr "V tomto čase sa môžu prihlásiť iba správcovia Kadupul s oprávnen�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Prebieha inštalácia alebo aktualizácia."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verzia"
@@ -3049,7 +3047,6 @@ msgid "Access Points, Controllers"
 msgstr "Prístupové body, kontroléry"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Akcie"
 
@@ -10526,7 +10523,7 @@ msgid "Method: SMTP"
 msgstr "Metóda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -12042,7 +12039,7 @@ msgstr "Tu je príklad nastavenia oprávnení priečinkov, hoci ho možno budete
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Všetky tabuľky vytvorené doplnkami môžu mať problémy s prepojením na základné tabuľky Kadupul, ak sa porovnávanie nezhoduje.   Uistite sa, že vaša databáza je zmenená na 'utf8mb4_unicode_ci' spustením nasledujúceho: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12367,7 +12364,7 @@ msgstr "V prípade problémov dôrazne odporúčame vymazať vyrovnávaciu pamä
 msgid "Input Validation Whitelist Protection"
 msgstr "Ochrana vstupnej validácie pomocou zoznamu povolených"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Inštalovať"
 
@@ -12388,7 +12385,7 @@ msgstr "Možnosti inštalácie:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Inštalácia bola spustená o %s, dokončená o %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Nainštalované"
 
@@ -13291,7 +13288,7 @@ msgstr "INFO doplnku musí deklarovať platnú verziu kompatibility"
 msgid "Plugin cannot be installed."
 msgstr "Doplnok nie je možné nainštalovať."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Doplnky"
 
@@ -14407,186 +14404,9 @@ msgid "You must select at least one notification object."
 msgstr "Musíte vybrať aspoň jeden objekt oznámenia."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Popis, ktorý autor doplnku tomuto doplnku dal."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Dostupné akcie zahŕňajú 'Inštalovať', 'Aktivovať', 'Zakázať', 'Povoliť', 'Odinštalovať'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktívne/nainštalované"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Naozaj chcete odinštalovať?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Čaká na konfiguráciu"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Čaká na upgrade"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Problémy s konfiguráciou"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Zakázať doplnok"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Povoliť doplnok"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Povoliť doplnok lokálne"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Inštalovať doplnok"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Poradie načítania"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stav hlavný / vzdialený"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nenašli sa žiadne doplnky"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nekompatibilné"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nekompatibilné, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "Nenainštalované"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Zoradiť za nasledujúci doplnok"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Zoradiť pred predchádzajúci doplnok"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Popis doplnku"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Chyba doplnku"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Správa doplnkov"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Názov doplnku"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Adresáre doplnkov nemôžu obsahovať medzery"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "V adresári doplnku '%s' chýba setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Adresár doplnku chýba!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Adresár doplnku nie je správny.  Mal by byť '%s', ale je '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Doplnok je integrovaný do jadra Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Doplnku chýba súbor INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Doplnok nie je kompatibilný"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Doplnok nie je kompatibilný (pred 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Vyžaduje"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Autor tohto doplnku."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Poradie načítania doplnku.  Poradie načítania môžete zmeniť tak, že najprv zoradíte podľa neho a potom presuniete doplnok nahor alebo nadol."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Názov tohto doplnku.  Názov je určený adresárom, v ktorom sa nachádza."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Stav tohto doplnku."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Verzia tohto doplnku."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Tento doplnok vyžaduje, aby boli najprv nainštalované nasledujúce doplnky."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Doplnok nie je možné nainštalovať.  Najprv musia byť nainštalované nasledujúce doplnky: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nepodarilo sa nainštalovať doplnok: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Nie je možné odinštalovať.  Tento doplnok vyžaduje: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Odinštalovať"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Odinštalovať doplnok"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Odinštalovaním tohto doplnku sa odstránia všetky dáta a nastavenia doplnku.  Ak naozaj chcete doplnok odinštalovať, kliknite nižšie na 'Odinštalovať'.  Inak kliknite na 'Zrušiť'"
 
 #: poller.php
 #, php-format

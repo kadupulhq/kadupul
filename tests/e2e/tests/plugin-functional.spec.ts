@@ -7,7 +7,7 @@ import { test, expect, type Page, type Response, type TestInfo } from '@playwrig
  * status=1 ("installed but not active") and asserts no CSP reports
  * fire. This spec drives the activation cycle through the admin UI:
  *
- *   plugins.php landing -> install action -> enable action -> plugin
+ *   plugins.php landing -> Install form -> Enable form -> plugin
  *   index page renders core elements
  *
  * The point is to catch a regression where a plugin loads under the
@@ -97,11 +97,10 @@ async function attachResponseOnFailure(
 
 test.describe('Plugin functional walk', () => {
     /* The harness stages plugins at status=1 (installed). Activation is
-     * driven through plugins.php?action=install then ?action=enable,
-     * which exercises the same code path the human admin would use.
-     * Both actions accept the plugin's id (PK in plugin_config) on the
-     * query string; we look it up via the row link in plugins.php so
-     * the test does not need to query the DB directly. */
+     * driven through the row's Install and Enable buttons, which POST the
+     * form's CSRF token to app.php/plugins/{action} exactly as an
+     * administrator's click does. plugins.php forwards to the Symfony list,
+     * so the landing URL stays the one administrators bookmark. */
     for (const plugin of PLUGINS) {
         test(`${plugin.label}: install -> enable -> index renders`, async ({ page }) => {
             await loginAsAdmin(page);
@@ -110,12 +109,10 @@ test.describe('Plugin functional walk', () => {
             await attachResponseOnFailure(test.info(), `${plugin.label}-plugins-admin`, adminResp);
             expect(adminResp?.status(), 'plugins.php should render').toBeLessThan(500);
 
-            /* Each plugin row in plugins.php has data-id-{directory}
-             * attributes on the action links thanks to plugins_table()
-             * in lib/plugins.php. If the plugin is missing entirely,
-             * skip rather than fail — the entrypoint may have skipped
-             * staging this plugin if its repo clone failed. */
-            const row = page.locator(`tr:has-text("${plugin.directory}")`).first();
+            /* If the plugin is missing entirely, skip rather than fail: the
+             * entrypoint may have skipped staging this plugin if its repo
+             * clone failed. */
+            const row = page.locator(`tr.selectable:has-text("${plugin.directory}")`).first();
             const rowCount = await row.count();
             if (rowCount === 0) {
                 test.info().annotations.push({
@@ -126,23 +123,31 @@ test.describe('Plugin functional walk', () => {
                 return;
             }
 
-            /* Trigger install via direct URL. The install link in the UI
-             * is `plugins.php?action=install&id=N&plugin=<dir>`; the id
-             * is recoverable from the row's data-id attribute, but the
-             * directory-keyed form is stable across schema changes. */
-            const installResp = await page.goto(
-                `/plugins.php?action=install&plugin=${plugin.directory}`,
-                { waitUntil: 'networkidle' },
-            );
-            await attachResponseOnFailure(test.info(), `${plugin.label}-install`, installResp);
-            expect(installResp?.status(), 'install action should not 5xx').toBeLessThan(500);
+            /* A row offers Install only while the plugin is not installed, and
+             * Enable only while it is installed but disabled. */
+            const submit = async (action: 'install' | 'enable'): Promise<Response | null> => {
+                await page.goto('/plugins.php', { waitUntil: 'networkidle' });
+                const button = page.locator(`tr.selectable:has-text("${plugin.directory}") button.pi${action}`).first();
+                if (await button.count() === 0) {
+                    return null;
+                }
+                const [response] = await Promise.all([
+                    page.waitForResponse(candidate => candidate.request().method() === 'POST'
+                        && new URL(candidate.url()).pathname.endsWith(`/plugins/${action}`)),
+                    button.click(),
+                ]);
+                await page.waitForLoadState('networkidle');
+                return response;
+            };
 
-            const enableResp = await page.goto(
-                `/plugins.php?action=enable&plugin=${plugin.directory}`,
-                { waitUntil: 'networkidle' },
-            );
+            const installResp = await submit('install');
+            await attachResponseOnFailure(test.info(), `${plugin.label}-install`, installResp);
+            expect(installResp?.status() ?? 303, 'install action should not 5xx').toBeLessThan(500);
+
+            const enableResp = await submit('enable');
             await attachResponseOnFailure(test.info(), `${plugin.label}-enable`, enableResp);
-            const enableStatus = enableResp?.status() ?? 0;
+            // A plugin the harness already enabled offers no Enable button.
+            const enableStatus = enableResp?.status() ?? 303;
 
             /* Some plugins emit a 4xx when their install hook bails
              * (missing rrdtool, missing poller cache table). 4xx is a
@@ -185,8 +190,8 @@ test.describe('Plugin functional walk', () => {
 
     /* Standalone assertion: the admin plugin manager itself renders
      * cleanly under the new env. This is the canary for any change
-     * that moves plugins.php's bootstrap chain (Symfony Console
-     * adoption, helper renames). If this fails, the per-plugin tests
+     * that moves the Plugin Management worker's bootstrap chain (the
+     * forwarding shim, the legacy worker, helper renames). If this fails, the per-plugin tests
      * above are uninterpretable. */
     test('plugins.php admin renders both plugin rows', async ({ page }) => {
         await loginAsAdmin(page);
@@ -194,7 +199,7 @@ test.describe('Plugin functional walk', () => {
         expect(resp?.status()).toBeLessThan(400);
 
         for (const plugin of PLUGINS) {
-            const row = page.locator(`tr:has-text("${plugin.directory}")`);
+            const row = page.locator(`tr.selectable:has-text("${plugin.directory}")`);
             await expect(
                 row.first(),
                 `${plugin.label} should appear in plugins.php`,

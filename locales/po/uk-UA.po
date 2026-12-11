@@ -129,7 +129,7 @@ msgstr "Асоціювати з агрегованим"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Відміна"
@@ -138,14 +138,13 @@ msgstr "Відміна"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очистити"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -205,7 +204,7 @@ msgstr "Створити нове Агреговане з Агрегованог
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -243,7 +242,7 @@ msgstr "Відділити від агрегованого"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Вперед"
 
@@ -387,7 +386,7 @@ msgstr "Повернутись"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -395,9 +394,8 @@ msgstr "Пошук"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Встановити/Оновити Фільтри"
 
@@ -1436,7 +1434,7 @@ msgstr "(З Пристрою: %s)"
 msgid "1 Minute"
 msgstr "1 Хвилина"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Активно"
 
@@ -1445,8 +1443,8 @@ msgid "Aggregates"
 msgstr "Агреговане"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Усі"
 
@@ -1590,8 +1588,8 @@ msgstr[2] "Видалити всі <strong>Графіки</strong> що поси
 msgid "Device"
 msgstr "Пристрій"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Вимкнути"
 
@@ -1627,7 +1625,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Редагувати Графік: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Ввімкнути"
@@ -1722,7 +1720,7 @@ msgid "Selected Data Template"
 msgstr "Обраний Шаблон Даних"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Стан"
@@ -2809,7 +2807,7 @@ msgstr "Наразі ввійти можуть лише адміністрато
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Триває встановлення або оновлення."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Версія"
@@ -3050,7 +3048,6 @@ msgid "Access Points, Controllers"
 msgstr "Точки доступу, контролери"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Дії"
 
@@ -10527,7 +10524,7 @@ msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -12043,7 +12040,7 @@ msgstr "Тут наведено приклад налаштування прав
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Таблиці, створені плагінами, можуть мати проблеми зі зв'язуванням з основними таблицями Kadupul, якщо не збігається порівняння (collation). Переконайтеся, що для вашої бази даних встановлено 'utf8mb4_unicode_ci', виконавши наступну команду: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Автор"
 
@@ -12368,7 +12365,7 @@ msgstr "У разі виникнення проблем наполегливо �
 msgid "Input Validation Whitelist Protection"
 msgstr "Захист перевіркою вхідних даних за білим списком"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Встановити"
 
@@ -12389,7 +12386,7 @@ msgstr "Параметри встановлення:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Встановлення розпочато %s, завершено %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Встановлено"
 
@@ -13292,7 +13289,7 @@ msgstr "Файл INFO плагіна має оголошувати корект�
 msgid "Plugin cannot be installed."
 msgstr "Неможливо встановити плагін."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Плагіни"
 
@@ -14408,186 +14405,9 @@ msgid "You must select at least one notification object."
 msgstr "Потрібно вибрати принаймні один об'єкт сповіщення."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Опис плагіна, наданий його автором."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Доступні дії: 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Активний/Встановлений"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ви впевнені, що хочете виконати видалення?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Очікує налаштування"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Очікує оновлення"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Проблеми конфігурації"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Вимкнути плагін"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Увімкнути плагін"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Увімкнути плагін локально"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Встановити плагін"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Порядок завантаження"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Стан головного / віддаленого"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Плагіни не знайдені"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Несумісно"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Несумісний, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "Не встановлено"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Розташувати після наступного плагіна"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Розташувати перед попереднім плагіном"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Опис плагіна"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Помилка плагіна"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Керування плагінами"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Назва плагіна"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Назви каталогів плагінів не можуть містити пробілів"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "У каталозі плагіна '%s' відсутній файл setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Каталог плагіна відсутній!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Неправильний каталог плагіна. Має бути '%s', але вказано '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Плагін інтегровано в ядро Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "У плагіні відсутній файл INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Плагін несумісний"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Плагін несумісний (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Вимагає"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Автор цього плагіна."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Порядок завантаження плагіна. Порядок завантаження можна змінити, спершу відсортувавши за цим полем, а потім перемістивши плагін угору або вниз."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Назва цього плагіна. Назва визначається каталогом, у якому він розташований."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Стан цього плагіна."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Версія цього плагіна."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Цей плагін вимагає попереднього встановлення наведених нижче плагінів."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Не вдалося встановити плагін. Спочатку потрібно встановити такі плагіни: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Неможливо встановити плагін: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Неможливо видалити. Цей плагін потрібен для: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Видалити"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Видалити плагін"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Видалення цього плагіна знищить усі його дані та налаштування. Якщо ви справді хочете видалити плагін, натисніть «Видалити» нижче. Інакше натисніть «Скасувати»"
 
 #: poller.php
 #, php-format

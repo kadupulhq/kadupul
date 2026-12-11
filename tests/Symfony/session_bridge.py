@@ -326,6 +326,11 @@ def template_exchange(fixture):
     verify_template_exchange(fixture.harness, fixture.session, fixture.user_id, check)
 
 
+def plugins(fixture):
+    from plugins_scenarios import verify_plugins
+    verify_plugins(fixture.harness, fixture.session, fixture.user_id, check)
+
+
 def session_cookie(session):
     cookies = next(handler.cookiejar for handler in session.opener.handlers if hasattr(handler, 'cookiejar'))
     return next(cookie.value for cookie in cookies if cookie.name == 'Cacti')
@@ -471,7 +476,7 @@ STEPS = (
     data_source_profile_deletion, data_source_profile_heartbeat, site_edit, links,
     site_create, site_lifecycle, device_create, palette_colors, gprint_presets,
     color_templates, vdefs, rrdcheck, utilities, rrd_cleaner, cdefs, automation_templates, data_query_templates, trees, data_source_debug,
-    template_exchange,
+    template_exchange, plugins,
     # Revokes realms and finally deletes the admin account, so it runs last.
     account_lifecycle,
 )
@@ -516,6 +521,7 @@ LASTING_STATE = {
     # Turns the SNMP agent off again and restores the Utilities realm.
     'utilities': "REPLACE INTO settings (name,value) VALUES ('enable_snmp_agent',''); "
                  'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},15)',
+    'plugins': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},101)',
     # The refused cases remove realm 15 or 1043 and put it back.
     'rrd_cleaner': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},8),({user_id},15),({user_id},1043)',
     'site_create': 'INSERT IGNORE INTO user_auth_realm (user_id,realm_id) VALUES ({user_id},3)',
@@ -546,7 +552,7 @@ SHARDS = (
      'about_authentication', 'about', 'data_source_profile_deletion', 'data_source_profile_heartbeat',
      'site_edit', 'links', 'site_create', 'site_lifecycle', 'palette_colors', 'gprint_presets',
      'color_templates', 'vdefs', 'rrdcheck', 'utilities', 'rrd_cleaner', 'cdefs', 'automation_templates', 'data_query_templates', 'trees', 'data_source_debug', 'template_exchange',
-     'account_lifecycle'),
+     'plugins', 'account_lifecycle'),
     ('cli_parity',),
     ('user_parity', 'graph_parity'),
 )

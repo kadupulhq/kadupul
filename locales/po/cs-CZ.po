@@ -128,7 +128,7 @@ msgstr "Přiřadit k agregaci"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
-#: lib/html_reports.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Zrušit"
@@ -137,14 +137,13 @@ msgstr "Zrušit"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
-#: user_domains.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Vymazat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php
-#: lib/html_tree.php managers.php plugins.php pollers.php
+#: lib/html_tree.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Clear Filters"
@@ -204,7 +203,7 @@ msgstr "Vytvořit novou agregaci z agregací"
 #: aggregate_graphs.php aggregate_templates.php data_sources.php
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php include/global_form.php lib/api_automation.php
-#: lib/html_reports.php managers.php plugins.php pollers.php
+#: lib/html_reports.php managers.php pollers.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
 #: user_domains.php user_group_admin.php
 msgid "Default"
@@ -242,7 +241,7 @@ msgstr "Odebrat z agregace"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php user_admin.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Přejít"
 
@@ -386,7 +385,7 @@ msgstr "Zpět"
 #: data_templates.php graph_templates.php graph_view.php graphs.php
 #: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
 #: lib/html_filter.php lib/html_graph.php lib/html_reports.php
-#: lib/html_tree.php managers.php plugins.php pollers.php settings.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php
 msgid "Search"
@@ -394,9 +393,8 @@ msgstr "Hledat"
 
 #: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
 #: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
-#: plugins.php pollers.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Set/Refresh Filters"
 msgstr "Nastavit/obnovit filtry"
 
@@ -1435,7 +1433,7 @@ msgstr "(Ze zařízení: %s)"
 msgid "1 Minute"
 msgstr "1 minuta"
 
-#: data_sources.php data_templates.php plugins.php
+#: data_sources.php data_templates.php
 msgid "Active"
 msgstr "Aktivní"
 
@@ -1444,8 +1442,8 @@ msgid "Aggregates"
 msgstr "Agregace"
 
 #: data_sources.php data_templates.php graphs.php graphs_new.php
-#: lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php
-#: settings.php tree.php user_admin.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php
 msgid "All"
 msgstr "Vše"
 
@@ -1589,8 +1587,8 @@ msgstr[2] "Odstranit všechny <strong>grafy</strong>, které odkazují na tyto z
 msgid "Device"
 msgstr "Zařízení"
 
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Disable"
 msgstr "Zakázat"
 
@@ -1626,7 +1624,7 @@ msgid "Edit Graph: '%s'."
 msgstr "Upravit graf: '%s'."
 
 #: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
+#: managers.php pollers.php user_admin.php user_domains.php
 #: user_group_admin.php
 msgid "Enable"
 msgstr "Povolit"
@@ -1721,7 +1719,7 @@ msgid "Selected Data Template"
 msgstr "Vybraná šablona dat"
 
 #: data_sources.php data_templates.php lib/api_automation.php
-#: lib/html_reports.php lib/installer.php managers.php plugins.php pollers.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
 #: user_admin.php user_group_admin.php
 msgid "Status"
 msgstr "Stav"
@@ -2808,7 +2806,7 @@ msgstr "V tuto chvíli se mohou přihlásit pouze správci Kadupul s oprávněn�
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Probíhá instalace nebo aktualizace."
 
-#: include/auth.php include/global_settings.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Verze"
@@ -3049,7 +3047,6 @@ msgid "Access Points, Controllers"
 msgstr "Přístupové body, kontroléry"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Akce"
 
@@ -10526,7 +10523,7 @@ msgid "Method: SMTP"
 msgstr "Metoda: SMTP"
 
 #: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
-#: plugins.php pollers.php user_admin.php
+#: pollers.php user_admin.php
 msgid "N/A"
 msgstr "N/A"
 
@@ -12042,7 +12039,7 @@ msgstr "Zde je ukázka nastavení oprávnění složek, přestože ji možná bu
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Tabulky vytvořené pluginy mohou mít potíže s propojením na základní tabulky Kadupul, pokud kolace nejsou shodné.   Ujistěte se prosím, že je vaše databáze změněna na 'utf8mb4_unicode_ci' spuštěním následujícího: "
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Autor"
 
@@ -12367,7 +12364,7 @@ msgstr "V případě potíží důrazně doporučujeme vymazat mezipaměť prohl
 msgid "Input Validation Whitelist Protection"
 msgstr "Ochrana vstupní validace pomocí seznamu povolených"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Instalovat"
 
@@ -12388,7 +12385,7 @@ msgstr "Možnosti instalace:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Instalace byla zahájena v %s, dokončena v %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Nainstalováno"
 
@@ -13291,7 +13288,7 @@ msgstr "INFO pluginu musí deklarovat platnou verzi kompatibility"
 msgid "Plugin cannot be installed."
 msgstr "Plugin nelze nainstalovat."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Pluginy"
 
@@ -14407,186 +14404,9 @@ msgid "You must select at least one notification object."
 msgstr "Musíte vybrat alespoň jeden objekt oznámení."
 
 #: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Popis, který autor pluginu pluginu přiřadil."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Dostupné akce zahrnují 'Instalovat', 'Aktivovat', 'Zakázat', 'Povolit', 'Odinstalovat'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Aktivní/nainstalované"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Opravdu chcete provést odinstalaci?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Čeká na konfiguraci"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Čeká na aktualizaci"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Potíže s konfigurací"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Zakázat plugin"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Povolit plugin"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Povolit plugin lokálně"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Nainstalovat plugin"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Pořadí načítání"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Stav hlavní / vzdálený"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Nebyly nalezeny žádné pluginy"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Nekompatibilní"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Nekompatibilní, %s"
-
-#: plugins.php
-msgid "Not Installed"
-msgstr "Nenainstalováno"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Řadit za následující plugin"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Řadit před předchozí plugin"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Popis pluginu"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Chyba pluginu"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Správa pluginů"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Název pluginu"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Adresáře pluginů nesmějí obsahovat mezery"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "V adresáři pluginu '%s' chybí setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Adresář pluginu chybí!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Adresář pluginu není správný.  Měl by být '%s', ale je '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Plugin je integrován do jádra Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "Pluginu chybí soubor INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Plugin není kompatibilní"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Plugin není kompatibilní (před 1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Vyžaduje"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Autor tohoto pluginu."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Pořadí načítání pluginu.  Pořadí načítání můžete změnit tak, že nejprve seřadíte podle něj a poté plugin posunete nahoru nebo dolů."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Název tohoto pluginu.  Název je určen adresářem, ve kterém plugin leží."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Stav tohoto pluginu."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Verze tohoto pluginu."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Tento plugin vyžaduje, aby byly nejprve nainstalovány následující pluginy."
-
-#: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Nelze nainstalovat plugin.  Nejprve musí být nainstalovány následující pluginy: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Nelze nainstalovat plugin: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Nelze odinstalovat.  Tento plugin vyžaduje: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Odinstalovat"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Odinstalovat plugin"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Odinstalací tohoto pluginu se odstraní všechna data a nastavení pluginu.  Pokud plugin skutečně chcete odinstalovat, klikněte níže na 'Odinstalovat'.  Jinak klikněte na 'Zrušit'"
 
 #: poller.php
 #, php-format
