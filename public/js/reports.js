@@ -12,10 +12,10 @@ if (details) {
     // Custom format HTML replaces the font size and alignment defaults.
     const cformat = document.getElementById('report_cformat');
     const toggleFormat = () => {
-        const custom = cformat !== null && cformat.checked;
+        const custom = cformat?.checked === true;
         for (const [id, shown] of [['report_font_size', !custom], ['report_alignment', !custom], ['report_format_file', custom]]) {
             const field = document.getElementById(id);
-            const row = field ? field.closest('div') : null;
+            const row = field?.closest('div');
             if (row) {
                 row.hidden = !shown;
             }

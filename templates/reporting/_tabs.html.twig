@@ -5,9 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 {% trans_default_domain 'reporting' %}
 {% if report %}
 <div class="tabs"><nav aria-label="{{ 'Reports'|trans }}"><ul>
-{% for name, label in {details: 'Details', items: 'Items', preview: 'Preview', events: 'Events'} %}
+{% for tab_name, label in {details: 'Details', items: 'Items', preview: 'Preview', events: 'Events'} %}
     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route, the enum scope, the numeric id and a fixed tab name. #}
-    <li class="subTab"><a class="tab{{ name == tab ? ' selected' }}"{% if name == tab %} aria-current="page"{% endif %} href="{{ path('reporting_report_edit', {scope: scope.value, id: report.id, tab: name}) }}">{{ label|trans }}</a></li>
+    <li class="subTab"><a class="tab{{ tab_name == tab ? ' selected' }}"{% if tab_name == tab %} aria-current="page"{% endif %} href="{{ path('reporting_report_edit', {scope: scope.value, id: report.id, tab: tab_name}) }}">{{ label|trans }}</a></li>
 {% endfor %}
 </ul></nav></div>
 {% endif %}

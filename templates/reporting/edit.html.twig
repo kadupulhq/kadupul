@@ -12,8 +12,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <h1>{{ heading }}</h1>
 {% include 'reporting/_tabs.html.twig' %}
 {% if tab == 'details' %}
-    {% if saved %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
-    {% if moved %}<p role="status" class="textInfo">{{ 'Date/Time moved to the same time Tomorrow'|trans }}</p>{% endif %}
+    {% if saved %}<p><output class="textInfo">{{ 'Save Successful.'|trans }}</output></p>{% endif %}
+    {% if moved %}<p><output class="textInfo">{{ 'Date/Time moved to the same time Tomorrow'|trans }}</output></p>{% endif %}
     {{ form_start(form, {attr: {id: 'report-details'}}) }}
     {{ form_errors(form) }}
     {{ form_widget(form) }}

@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <main id="reports-list">
 <h1>{{ heading }}</h1>
 {% set done = app.request.query.all.done ?? null %}
-{% if done in ['duplicate', 'enable', 'disable', 'delete', 'own'] %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
+{% if done in ['duplicate', 'enable', 'disable', 'delete', 'own'] %}<p><output class="textInfo">{{ 'Save Successful.'|trans }}</output></p>{% endif %}
 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() with a fixed route and the enum scope. #}
 <p><a href="{{ path('reporting_report_create', {scope: scope.value}) }}">{{ 'Add'|trans }}</a></p>
 <form method="get" action="{{ path(scope.listRoute) }}" class="filterTable" aria-label="{{ 'List filters'|trans }}">

@@ -151,7 +151,7 @@ async function main(input) {
         const itemPrefix = `${input.front}/reports/admin/${input.reportId}/items/`;
         await page.waitForURL(url => url.pathname.startsWith(itemPrefix) && /^[1-9][0-9]*$/.test(url.pathname.slice(itemPrefix.length))
             && url.searchParams.get('saved') === '1');
-        assert.equal(await page.locator('[role="status"]').count(), 1);
+        assert.equal(await page.locator('output.textInfo').count(), 1);
         assert.equal(await page.locator('#report_item_item_text').inputValue(), 'browser report ☃ 😁');
         assert.deepEqual(errors, []);
         await captureCoverage();

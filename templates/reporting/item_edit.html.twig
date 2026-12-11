@@ -11,7 +11,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <h1>{{ heading }}</h1>
 {% set tab = 'items' %}
 {% include 'reporting/_tabs.html.twig' %}
-{% if saved %}<p role="status" class="textInfo">{{ 'Save Successful.'|trans }}</p>{% endif %}
+{% if saved %}<p><output class="textInfo">{{ 'Save Successful.'|trans }}</output></p>{% endif %}
 {# The pickers search with the options route. #}
 {{ form_start(form, {attr: {
     id: 'report-item',
