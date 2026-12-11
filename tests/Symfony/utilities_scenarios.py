@@ -160,19 +160,6 @@ def verify_utilities(harness, session, user_id, check):
             harness.sql('DELETE FROM poller_item WHERE local_data_id IN (SELECT id FROM data_local)')
             status, body, url = fetch(maintenance + 'poller-cache', rebuild_fields)
             after = harness.sql(cached).strip()
-            if status != 200 or urlsplit(url).path != '/app.php/utilities/system/poller-cache' or after != before:
-                # check() prints only its marker; say which part differed.
-                print(f'poller cache rebuild: HTTP {status} at {url}, cache {after} (expected {before}): {body[:300]!r}', flush=True)
-                # The runner logs the worker's failing phase and source line; nothing else says why it failed.
-                logged = harness.compose('logs', '--tail', '2000', 'web')
-                lines = [line for line in ((logged['stdout'] or '') + (logged['stderr'] or '')).splitlines() if 'worker failed' in line]
-                print('poller cache rebuild web log: ' + ' | '.join(line[-300:] for line in lines[-6:]), flush=True)
-                # The worker refuses when a data source's device cannot be confirmed; say which rows look that way.
-                print('poller cache rebuild rows: ' + harness.sql(
-                    "SELECT CONCAT_WS(' ', 'orphans', (SELECT COUNT(*) FROM data_local d LEFT JOIN host h ON h.id = d.host_id "
-                    "WHERE d.host_id > 0 AND h.id IS NULL), 'deleted', (SELECT COUNT(*) FROM host WHERE deleted <> ''), "
-                    "'pollers', (SELECT GROUP_CONCAT(DISTINCT poller_id) FROM host), 'hosts', (SELECT COUNT(*) FROM host), "
-                    "'sources', (SELECT COUNT(*) FROM data_local), 'hostless', (SELECT COUNT(*) FROM data_local WHERE host_id = 0))").strip(), flush=True)
             check(status == 200 and urlsplit(url).path == '/app.php/utilities/system/poller-cache' and after == before,
                   'System Utilities poller cache rebuild restores every data source item and opens the cache view')
         finally:
