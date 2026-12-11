@@ -194,6 +194,20 @@ class RouteAuthorizationInventoryTest(unittest.TestCase):
         elsewhere = (firewall + key + deny).replace('security:', 'other:', 1)
         self.assertFails(run(changes={'config/packages/extra.yaml': elsewhere}), message)
         self.assertFails(run(changes={'config/packages/extra.php': '<?php // access-control\n'}), message)
+        # The accepted file must hold the only security section, so nothing can switch its firewall off.
+        off = 'security:\n    firewalls:\n        api: { security: false }\n'
+        for case, changes in {
+            'a when@ section': {name: firewall + key + deny + 'when@prod:\n    ' + off.replace('\n    ', '\n        ')},
+            'a second packages file': {name: firewall + key + deny, 'config/packages/zz.yaml': off},
+            'an environment directory': {name: firewall + key + deny, 'config/packages/prod/security.yaml': off},
+            'a file outside packages': {name: firewall + key + deny, 'config/services.yaml': off},
+            'a rule key': {name: firewall + '    rule:\n' + deny + key + deny},
+            'a PHP file naming security': {name: firewall + key + deny, 'config/packages/zz.php': "<?php return ['security' => []];\n"},
+            'an environment directory holding the rule': {'config/packages/test/security.yaml': firewall + key + deny},
+        }.items():
+            with self.subTest(case=case):
+                self.assertFails(run(changes=changes), message)
+        self.assertEqual(run(changes={name: firewall + key + deny, 'config/services.yaml': 'services:\n    security: ~\n'}).returncode, 0)
 
     def test_missing_or_malformed_inputs_fail(self):
         self.assertFails(run(baseline=None), 'cannot read')
