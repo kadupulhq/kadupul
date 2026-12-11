@@ -212,6 +212,37 @@ final class RequestForgeryProtectionTest extends TestCase
     }
 
     /**
+     * An ID the list omits falls through to the session-bound manager, which has
+     * no session inside the kernel, so the form's own token is refused with 422.
+     */
+    public function testEverySymfonyFormTokenIdIsListedAsStateless(): void
+    {
+        $root = dirname(__DIR__, 3);
+        $stateless = Yaml::parseFile($root . '/config/packages/framework.yaml')['framework']['csrf_protection']['stateless_token_ids'];
+        $found = 0;
+        foreach (['src', 'templates'] as $directory) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root . '/' . $directory, \FilesystemIterator::SKIP_DOTS)) as $file) {
+                $source = file_get_contents($file->getPathname());
+                self::assertIsString($source);
+                // 'csrf_token_id' => 'id', a create/edit ternary of two IDs, an ID prefix joined to a route value, and Twig's csrf_token('id').
+                preg_match_all("/'csrf_token_id' => ([^,\\]\\n]+)|csrf_token\\('([a-z_]+)'\\)/", $source, $uses, PREG_SET_ORDER);
+                foreach ($uses as $use) {
+                    preg_match_all("/'([a-z_-]+)'( \\.)?/", $use[1] !== '' ? $use[1] : "'" . $use[2] . "'", $ids, PREG_SET_ORDER);
+                    foreach ($ids as $id) {
+                        if ($id[1] === CsrfTokenIds::PAGE) {
+                            continue;
+                        }
+                        $found++;
+                        $listed = isset($id[2]) ? array_filter($stateless, static fn(string $known): bool => str_starts_with($known, $id[1])) !== [] : in_array($id[1], $stateless, true);
+                        self::assertTrue($listed, $id[1] . ' in ' . $file->getPathname());
+                    }
+                }
+            }
+        }
+        self::assertGreaterThan(80, $found);
+    }
+
+    /**
      * Remember-me, Basic and guest sign-ins change the session ID through the
      * transition session, not cacti_session_regenerate(); a token issued to
      * the anonymous session must not survive either path.
