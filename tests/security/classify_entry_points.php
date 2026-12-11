@@ -2362,7 +2362,7 @@ function authenticated_access_adapter(string $root): string
 // complete firewall, request reset and native authentication implementation.
 const NATIVE_SESSION_FIREWALL_SOURCES = [
     'config/bundles.php' => '0432519a4e3cd6030979a2b8b26e8660b46fae9fade5a80c1186a6508cfb920c',
-    'config/packages/framework.yaml' => '275a649640310a501c711633ae3e3d1aa00519446981d1fedbbb8ed7359192d4',
+    'config/packages/framework.yaml' => 'bd9e1c25e34a14fe47c0c9b0f8989441f8e92b1e98f33f16294c1faa79b2fabc',
     'config/packages/security.yaml' => '9c608ecf7db9728a72f5927ebed9278d9e63715bf95f1bb3a364d5430e43e710',
     'config/routes.yaml' => '54dbc3111840f6a89de8e4efc10bb58afc5facb67675f2caeeb9f66f734b6303',
     'src/Kernel.php' => '06d4d69cc5d4ed412a706bf7987eb8b6ce2d75853a1d9fc306fe6498cab0f477',
@@ -2459,7 +2459,7 @@ const SIGN_IN_FIREWALL_SOURCES = [
     'config/packages/security.yaml' => '9c608ecf7db9728a72f5927ebed9278d9e63715bf95f1bb3a364d5430e43e710',
     'src/IdentityAccess/Infrastructure/Symfony/Security/AuthenticationGate.php' => 'afd133309c34ed55e644142aa8c3cee054f1e29942a72072f1677d936e94b38e',
     'src/IdentityAccess/Infrastructure/Symfony/Security/ClientAddress.php' => '7b8f6268253544dfeb1b6dbec0524d8b5fa958ce61345fa623af3e07d1f86921',
-    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => 'b23e7d56f2927666fae772ada88cbc4851af8331bae5752338b39a755b0a8cf8',
+    'src/IdentityAccess/Infrastructure/Symfony/Security/LoginPage.php' => '4ca88b46612ad4f7c22be4d03097344fe2f7bd0cf106c9860e4df7632a95f99a',
     'src/IdentityAccess/Infrastructure/Symfony/Security/LoginRedirect.php' => '41ddaeb00b0503770a5aaf0afdb96e623f3ec18bcdfe57b8943002e42929bee8',
     'src/IdentityAccess/Infrastructure/Symfony/Security/LoginThrottlingLimiter.php' => '948c7fbbf9a4861ec806f360153cbf45adf899e05866a23079581c18c6a4b66c',
     'src/IdentityAccess/Infrastructure/Symfony/Security/LoginTimingFloor.php' => '662563dc6c5426310ede9491e1e83d362e311c8887d9b05492cd85aab6d242d1',
