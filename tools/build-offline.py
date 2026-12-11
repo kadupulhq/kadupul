@@ -86,9 +86,6 @@ def main():
         (stage / 'var').mkdir()
         (stage / 'var/.htaccess').write_text('Require all denied\n')
         shutil.rmtree(stage / 'node_modules')
-        secret = stage / 'include/vendor/csrf/csrf-secret.php'
-        if secret.exists():
-            raise RuntimeError('Offline releases must not contain an installation CSRF secret')
         (stage / 'BUILD-MANIFEST.json').write_text(json.dumps({
             'revision': revision,
             'working_tree_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)),

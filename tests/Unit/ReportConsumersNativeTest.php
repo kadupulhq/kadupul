@@ -65,7 +65,7 @@ test('actual report controller retains item identities and bounds persisted bulk
             $markers = \NativeReportConsumers::markers();
             $hits = ['lib/html_reports.php', 'lib/database.php'];
             $child = \NativeChildCoverageEvidence::load($report, $root, 'tests/Fixtures/report-consumers-native.php', $input, $sources, $markers, $hits);
-            if ($case['mode'] === 'edit') expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/report-consumers-native.php', $input, $sources, $markers, $hits, 'cli/refresh_csrf.php'))->toBe(count($sources) + count($markers) + 10);
+            if ($case['mode'] === 'edit') expect(\NativeChildCoverageEvidence::verifyRejections($report, $root, 'tests/Fixtures/report-consumers-native.php', $input, $sources, $markers, $hits, 'cli/md5sum.php'))->toBe(count($sources) + count($markers) + 10);
             $coverage->merge($child);
         }
     } finally {

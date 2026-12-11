@@ -110,12 +110,15 @@ maturity and are honest regression detectors at different fidelity levels.
 
 ## CSRF tokens
 
-Kadupul's csrf-magic middleware (include/csrf.php) rejects every POST that
-does not carry a fresh `__csrf_magic` hidden field whose token contains
-a sid hash matching the current PHP session and an ip hash matching the
-client. Tests that drive a login over curl must GET /index.php first,
-extract the `__csrf_magic` value from the form, and include it as a
-form field in the subsequent POST. POSTing directly to
+Kadupul's Symfony CSRF check (include/csrf.php) refuses every POST that
+carries no valid token. The login form renders a hidden `_csrf_token` field
+(a stateless token) and the login POST needs same-origin evidence: an
+`Origin` header matching the host, or `Sec-Fetch-Site: same-origin`. Other
+pages carry `<meta name='csrf-token' content='...'>`, a session-bound token
+that is sent back as the `_csrf_token` field or the `X-CSRF-Token` header.
+Tests that drive a login over curl must GET /index.php first, extract the
+`_csrf_token` value from the form, and include it as a form field, with an
+`Origin` header, in the subsequent POST. POSTing directly to
 /auth_login.php is unsupported — that file only loads lib/ldap.php and
 does not bring in global.php, so calling its set_default_action() at
 line 29 fatal-errors. The canonical entry for the auth flow is

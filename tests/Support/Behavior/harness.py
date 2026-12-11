@@ -248,18 +248,27 @@ def application_diagnostics(contents):
     return sorted(records, key=lambda row: (row['subsystem'], row['message']))
 
 
+# Form fields that carry a CSRF token: Symfony's on main, csrf-magic's on the
+# historical runtimes. A form's own field wins over the page's meta token,
+# because the login form carries a different (stateless) token.
+TOKEN_FIELDS = ('_csrf_token', '__csrf_magic')
+
+
 class Forms(HTMLParser):
     def __init__(self):
         super().__init__()
         self.inputs = []
         self.token = None
+        self.meta_token = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'input':
             self.inputs.append({k: a[k] for k in ('name', 'type') if k in a})
-            if a.get('name') == '__csrf_magic':
-                self.token = a.get('value')
+            if a.get('name') in TOKEN_FIELDS and self.token is None:
+                self.token = (a['name'], a.get('value'))
+        elif tag == 'meta' and a.get('name') == 'csrf-token' and a.get('content'):
+            self.meta_token = ('_csrf_token', a['content'])
 
 
 class Session:
@@ -267,17 +276,26 @@ class Session:
         self.base = base
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.token = None
+        self.token_field = None
 
     def request(self, path, fields=None):
         data = urllib.parse.urlencode(fields).encode() if fields is not None else None
+        request = urllib.request.Request(self.base + path, data=data)
+        if data is not None:
+            # A browser sends Origin with every POST; the stateless login token
+            # is valid only with that same-origin evidence.
+            parts = urllib.parse.urlsplit(self.base)
+            request.add_header('Origin', parts.scheme + '://' + parts.netloc)
         try:
-            response = self.opener.open(self.base + path, data=data, timeout=30)
+            response = self.opener.open(request, timeout=30)
         except urllib.error.HTTPError as error:
             response = error
         body = response.read().decode('utf-8', errors='replace')
         parser = Forms()
         parser.feed(body)
-        self.token = parser.token or self.token
+        found = parser.token or parser.meta_token
+        if found and found[1]:
+            self.token_field, self.token = found
         contract = {'status': response.status, 'url': response.url.replace(self.base, '<BASE>'),
                     'content_type': response.headers.get('Content-Type'), 'inputs': parser.inputs}
         title = re.search(r'<title>(.*?)</title>', body, re.S)
@@ -302,7 +320,7 @@ class Session:
         if not target.startswith('<BASE>/'):
             raise RuntimeError('Login form left the fixture origin')
         return self.request(target[len('<BASE>'):], {'action': 'login', 'login_username': 'admin',
-                            'login_password': password, '__csrf_magic': self.token})
+                            'login_password': password, self.token_field: self.token})
 
 
 class Harness:

@@ -961,16 +961,6 @@ msgstr "Notis: PID Daemon Kadupul["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "AMARAN: PID Daemon Kadupul["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "Penyimpanan tetapan ke Pengumpul Data %d Gagal."
-
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "Penyimpanan tetapan ke Pengumpul Data %d dilangkau kerana degupan."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - Nilai Hex"
@@ -10401,6 +10391,16 @@ msgstr "Keselamatan"
 msgid "Sending Message..."
 msgstr "Menghantar Mesej..."
 
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "Penyimpanan tetapan ke Pengumpul Data %d Gagal."
+
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "Penyimpanan tetapan ke Pengumpul Data %d dilangkau kerana degupan."
+
 #: lib/functions.php
 msgid "Success"
 msgstr "Berjaya"
@@ -12375,10 +12375,6 @@ msgstr "Pada Windows, anda mesti mengikuti arahan di sini <a target='_blank' hre
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Dalam kes yang jarang berlaku, kami menerima laporan daripada pengguna yang mengalami beberapa isu kecil akibat perubahan dalam kod.  Isu ini disebabkan oleh pelayar yang mengekalkan kod sebelum naik taraf dan walaupun kami telah mengambil langkah untuk mengurangkan kemungkinannya, ia mungkin masih berlaku.  Jika anda memerlukan arahan cara mengosongkan cache pelayar anda, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> ialah permulaan yang baik."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Setelah pemasangan selesai, laluan CSRF harus ditetapkan kepada baca sahaja."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

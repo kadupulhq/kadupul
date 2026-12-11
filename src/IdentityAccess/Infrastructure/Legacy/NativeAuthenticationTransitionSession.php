@@ -28,6 +28,12 @@ final readonly class NativeAuthenticationTransitionSession implements Authentica
 
     public function regenerate(): bool
     {
+        // As in cacti_session_regenerate(): a CSRF token issued before the
+        // session ID changes must not survive into the signed-in session.
+        if (\function_exists('kadupul_csrf_reset')) {
+            \kadupul_csrf_reset();
+        }
+
         return \session_regenerate_id(true);
     }
 

@@ -72,10 +72,10 @@ OPT_IN_SERVED = '.well-known/kadupul-entry-canary.txt'
 # Nginx denies with the rest of docs/, a bootstrap name in another case, an
 # editor backup of config.php, a vendor file that is not a page asset and a
 # vendor name that hides a PHP extension before a page-asset one. The vendor
-# canaries sit in include/vendor/csrf, the one vendor directory the image hands
-# to www-data, because the harness writes them as that user.
+# canaries sit in include/vendor/entry-canary, which the test image creates for
+# www-data, because the harness writes them as that user.
 DENIED_EXTRA = ('docs/kadupul-entry-canary.html', 'include/Config.php', 'include/.config.php.swp',
-                'include/vendor/csrf/kadupul-entry-canary.txt', 'include/vendor/csrf/kadupul-entry-canary.php.css')
+                'include/vendor/entry-canary/kadupul-entry-canary.txt', 'include/vendor/entry-canary/kadupul-entry-canary.php.css')
 
 # CLI tools with no bootstrap of their own, so a request reaches their guard.
 CLI_TOOLS = ('script_server.php',)
@@ -91,10 +91,10 @@ class Client:
         self.base = base
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar), NoRedirect())
-        # The installer signs tokens with a per-session secret and every other
-        # page with the stored one (cacti_csrf_load_secret()), so a token from
-        # one side fails csrf-magic on the other and the page's own gate never
-        # runs. Keep one token per side.
+        # The installer and the other pages can hold different sessions, and
+        # the page token is bound to its session, so a token from one side
+        # fails the CSRF check on the other and the page's own gate never runs.
+        # Keep one token per side.
         self.tokens = {}
 
     def request(self, path, fields=None):
@@ -103,15 +103,20 @@ class Client:
         if fields is not None:
             fields = dict(fields)
             if self.tokens.get(scope):
-                fields['__csrf_magic'] = self.tokens[scope]
+                fields['_csrf_token'] = self.tokens[scope]
             data = urllib.parse.urlencode(fields).encode()
         try:
-            response = self.opener.open(self.base + '/' + path, data=data, timeout=60)
+            request = urllib.request.Request(self.base + '/' + path, data=data)
+            if data is not None:
+                # A browser sends Origin on POST; the login token needs it.
+                parts = urllib.parse.urlsplit(self.base)
+                request.add_header('Origin', f'{parts.scheme}://{parts.netloc}')
+            response = self.opener.open(request, timeout=60)
         except urllib.error.HTTPError as error:
             response = error
         body = response.read().decode('utf-8', errors='replace')
-        token = re.search(r"name=['\"]__csrf_magic['\"] value=['\"]([^'\"]+)", body) \
-            or re.search(r"csrfMagicToken\s*=\s*['\"]([^'\"]+)", body)
+        token = re.search(r"name=['\"]_csrf_token['\"] value=['\"]([^'\"]+)", body) \
+            or re.search(r"<meta name=['\"]csrf-token['\"] content=['\"]([^'\"]+)", body)
         if token:
             self.tokens[scope] = token[1]
         return {'status': response.status, 'location': response.headers.get('Location') or '', 'body': body,

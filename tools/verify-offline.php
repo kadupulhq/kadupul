@@ -104,7 +104,7 @@ foreach (array_unique($fonts[1]) as $font) {
         throw new RuntimeException('Missing offline compiled asset: ' . $font);
     }
 }
-foreach (['node_modules', 'include/vendor/phpunit', 'include/config.php', 'include/vendor/csrf/csrf-secret.php'] as $path) {
+foreach (['node_modules', 'include/vendor/phpunit', 'include/config.php'] as $path) {
     if (file_exists($root . '/' . $path)) {
         throw new RuntimeException('Development dependency or installation state in bundle: ' . $path);
     }

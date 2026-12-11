@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // graph_realtime.php saves the real-time preferences only from a POST, which
-// csrf-magic checks. realtime.js must post with the token when a choice
-// changes and keep the periodic refresh a GET.
+// the page CSRF token (include/csrf.js adds the X-CSRF-Token header to
+// unsafe same-origin XMLHttpRequests). realtime.js must post when a choice
+// changes, keep the token out of the body, and keep the periodic refresh a GET.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -57,7 +58,6 @@ function loadRealtime(controls) {
 	const context = vm.createContext({
 		$,
 		Pace: { stop: undefined, ignore: (fn) => fn() },
-		csrfMagicToken: 'sid:token',
 		urlPath: '/',
 		navigator: { userAgent: 'Chrome' },
 		window: {},
@@ -72,14 +72,14 @@ function loadRealtime(controls) {
 
 const controls = { '#graph_start': '300', '#ds_step': '30', '#size': '50', '#thumbnails': false, '#local_graph_id': '5' };
 
-test('the first real-time request posts the choices with the CSRF token', () => {
+test('the first real-time request posts the choices without a token in the body', () => {
 	const { context, requests } = loadRealtime(controls);
 
 	context.imageOptionsChanged('init');
 
 	assert.equal(requests.length, 1);
 	assert.equal(requests[0].type, 'POST');
-	assert.deepEqual({ ...requests[0].data }, { __csrf_magic: 'sid:token' });
+	assert.deepEqual({ ...requests[0].data }, {});
 	assert.match(requests[0].url, /action=init/);
 });
 
@@ -116,5 +116,5 @@ test('a rejected save is posted again on the next refresh', () => {
 	context.imageOptionsChanged('countdown');
 
 	assert.deepEqual(requests.map((request) => request.type), ['POST', 'POST', 'GET']);
-	assert.deepEqual({ ...requests[1].data }, { __csrf_magic: 'sid:token' });
+	assert.deepEqual({ ...requests[1].data }, {});
 });

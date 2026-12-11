@@ -13,9 +13,9 @@ const postHelper = layout.match(/^function loadPageUsingPost\([^]*?^\}/m)?.[0];
 if (!postHelper) throw new Error('Unable to load the shipped POST helper');
 
 for (const scenario of [
-  { view: 'manager', path: '/managers.php', button: '#purge', fields: { action: 'edit', tab: 'logs', id: '3', purge: '1', header: 'false' } },
-  { view: 'utilities', path: '/utilities.php', button: '#purge', fields: { action: 'view_snmpagent_events', purge: '1', header: 'false' } },
-  { view: 'clog', path: '/clog.php', button: '#pc', fields: { purge_continue: '1', header: 'false', filename: 'cacti.log' } },
+  { view: 'manager', path: '/managers.php', button: '#purge', fields: { action: 'edit', tab: 'logs', id: '3', purge: '1', header: 'false' }, tokenField: '__csrf_magic' },
+  { view: 'utilities', path: '/utilities.php', button: '#purge', fields: { action: 'view_snmpagent_events', purge: '1', header: 'false' }, tokenField: '__csrf_magic' },
+  { view: 'clog', path: '/clog.php', button: '#pc', fields: { purge_continue: '1', header: 'false', filename: 'cacti.log' }, tokenField: '_csrf_token' },
 ]) {
   test(`the rendered ${scenario.view} purge control sends a POST carrying the session token`, async ({ page }) => {
     const errors = [];
@@ -27,7 +27,10 @@ for (const scenario of [
     await page.addScriptTag({ path: path.join(root, 'include/js/purify.js') });
     await page.addScriptTag({ content: postHelper });
     await page.evaluate(() => {
-      window.csrfMagicToken = 'sid:isolated-browser-session,1234567890';
+      // html_common_header() defines the token and its deprecated alias; the manager and
+      // utilities pages still send the alias in the body, the log viewer sends _csrf_token.
+      window.csrfToken = 'isolated-browser-token';
+      window.csrfMagicToken = window.csrfToken;
       window.applySkin = () => {};
     });
     await page.setContent(`<div id="main">${render(scenario.view)}</div>`);
@@ -36,7 +39,7 @@ for (const scenario of [
     const sent = await request;
     expect(sent.method()).toBe('POST');
     const fields = Object.fromEntries(new URLSearchParams(sent.postData()));
-    expect(fields).toEqual({ ...scenario.fields, __csrf_magic: 'sid:isolated-browser-session,1234567890' });
+    expect(fields).toEqual({ ...scenario.fields, [scenario.tokenField]: 'isolated-browser-token' });
     await expect(page.locator('#main')).toContainText('Purged');
     expect(errors).toEqual([]);
   });

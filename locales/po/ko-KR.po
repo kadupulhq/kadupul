@@ -962,16 +962,6 @@ msgstr "알림: Kadupul 데몬 PID["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "경고: Kadupul 데몬 PID["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "데이터 수집기 %d에 설정이 저장되지 않았습니다."
-
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "하트비트로 인해 데이터 수집기 %d에 대한 설정 저장을 건너뛰었습니다."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - 16 진수 값"
@@ -10402,6 +10392,16 @@ msgstr "보안"
 msgid "Sending Message..."
 msgstr "메시지를 보내는 중 ..."
 
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "데이터 수집기 %d에 설정이 저장되지 않았습니다."
+
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "하트비트로 인해 데이터 수집기 %d에 대한 설정 저장을 건너뛰었습니다."
+
 #: lib/functions.php
 msgid "Success"
 msgstr "성공"
@@ -12376,10 +12376,6 @@ msgstr "Windows에서는 <a target='_blank' href='https://dev.mysql.com/download
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "드물 긴하지만 코드의 변경으로 인해 사소한 문제가 발생한 사용자의 신고가있었습니다. 이러한 문제는 브라우저가 사전 업그레이드 코드를 유지함에 따라 발생하며 이러한 오류의 가능성을 최소화하기위한 조치를 취한 상태에서도 여전히 발생할 수 있습니다. 브라우저 캐시를 지우는 방법에 대한 지침이 필요하면 <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> 가 좋은 출발점입니다."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "설치가 CSRF 경로를 완료하면 읽기 전용으로 설정해야합니다."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

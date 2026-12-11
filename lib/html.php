@@ -2871,6 +2871,7 @@ function html_common_header($title, $selectedTheme = '')
 	<meta name='robots' content='noindex,nofollow'>
 	<title><?php print html_escape($title); ?></title>
 	<meta http-equiv='Content-Type' content='text/html;charset=utf-8'>
+	<meta name='csrf-token' content='<?php print html_escape(kadupul_csrf_token());?>'>
 	<script type='text/javascript' <?php print CactiSecureHeaders::getNonceAttribute();?>>
 		var theme='<?php print $selectedTheme;?>';
 		var kadupulIcons=<?php print json_encode(html_icon_registry()->forTheme($selectedTheme), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);?>;
@@ -3003,6 +3004,7 @@ function html_common_header($title, $selectedTheme = '')
     print get_md5_include_css('include/fa/css/all.css');
     print get_md5_include_css('include/vendor/flag-icons/css/flag-icons.css');
     print get_md5_include_css('include/themes/' . $selectedTheme . '/main.css');
+    print get_md5_include_js('include/csrf.js');
     print get_md5_include_js('include/js/screenfull.js');
     print get_md5_include_js('include/js/jquery.js');
     print get_md5_include_js('include/js/jquery-migrate.js');

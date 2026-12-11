@@ -117,7 +117,8 @@ final class LogoutHookOrderTest extends TestCase
             }
             function cacti_cookie_logout(): void { note('cookie_logout'); }
             function cacti_session_destroy(): void { \$_SESSION = []; note('session_destroy'); }
-            function csrf_check(bool \$fatal = true): bool { return true; }
+            function kadupul_csrf_request_is_valid(): bool { return true; }
+            function kadupul_csrf_token(): string { return 'token'; }
             function set_default_action(\$default = ''): void {}
             function get_cacti_version(): string { return '1.3.0'; }
             function get_request_var(string \$name, \$default = '') { return \$_GET[\$name] ?? \$default; }

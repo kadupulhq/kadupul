@@ -60,8 +60,6 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
     /* Progress through the STEP_INSTALL section */
     const PROGRESS_NONE = 0;
     const PROGRESS_START = 1;
-    const PROGRESS_CSRF_BEGIN = 2;
-    const PROGRESS_CSRF_END = 3;
     const PROGRESS_UPGRADES_BEGIN = 5;
     const PROGRESS_UPGRADES_END = 30;
     const PROGRESS_TABLES_BEGIN = 35;
@@ -571,10 +569,6 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
             'scripts'        => $config['base_path'] . '/scripts',
         );
 
-        if (!empty($config['path_csrf_secret'])) {
-            $install_paths['csrf'] = cacti_csrf_external_secret_path($config['path_csrf_secret']);
-        }
-
         $always_paths = array(
             'sys_temp'  => sys_get_temp_dir(),
             'log'       => $config['base_path'] . '/log',
@@ -594,26 +588,8 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
                 $valid = (is_resource_writable($path . '/'));
                 $permissions[$install_key][$path . '/'] = $valid;
             } else {
-                $valid = false;
-
-                // Lets see if this is the CSRF secret
-                if ($name == 'csrf') {
-
-                    // Does it exist?
-                    if (file_exists($path)) {
-
-                        // Lets get the contents and make sure we have something at least
-                        $csrf_secret = file_get_contents($path);
-                        $valid = !empty($csrf_secret);
-                    }
-                }
-
-                // If we aren't valid at this point, we aren't CSRF
-                // or the CSRF was empty
-                if (!$valid) {
-                    // Lets me sure this path is writable
-                    $valid = (is_resource_writable($path));
-                }
+                // Lets me sure this path is writable
+                $valid = (is_resource_writable($path));
 
                 $permissions[$install_key][$path] = $valid;
             }
@@ -734,43 +710,6 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
         }
         log_install_medium('rrdversion', 'getRRDVersion(): ' . $rrdver);
         return $rrdver;
-    }
-
-    /* setCSRFSecret() - Initializes the csrf secret file for csrf protection */
-    private function setCSRFSecret()
-    {
-        global $config;
-
-        $this->setProgress(Installer::PROGRESS_CSRF_BEGIN);
-
-        if (!empty($config['path_csrf_secret'])) {
-            $path_csrf_secret = cacti_csrf_external_secret_path($config['path_csrf_secret']);
-            if (!cacti_csrf_external_path_is_safe($path_csrf_secret)) {
-                log_install_high('csrf', 'setCSRFSecret(): External secret path is not outside the document root');
-                $this->setProgress(Installer::PROGRESS_CSRF_END);
-
-                return;
-            }
-            log_install_debug('csrf', 'setCSRFSecret(): secret ' . $path_csrf_secret);
-
-            $secret = @file_exists($path_csrf_secret) ? file_get_contents($path_csrf_secret) : '';
-            log_install_debug('csrf', 'setCSRFSecret(): secret ' . (empty($secret) ? 'not ' : '') . 'empty');
-
-            if (empty($secret)) {
-                if (is_resource_writable($path_csrf_secret)) {
-                    if (!install_create_csrf_secret($path_csrf_secret)) {
-                        throw new \RuntimeException('The external CSRF secret could not be initialized.');
-                    }
-                    log_install_medium('csrf', 'setCSRFSecret(): Updated CSRF secret - "' . $path_csrf_secret . '"');
-                } else {
-                    log_install_high('csrf', 'setCSRFSecret(): Unable to create file - "' . $path_csrf_secret . '"');
-                }
-            } else {
-                log_install_debug('csrf', 'setCSRFSecret(): Secret already exists - "' . $path_csrf_secret . '"');
-            }
-        }
-
-        $this->setProgress(Installer::PROGRESS_CSRF_END);
     }
 
     /* setRRDVersion() - sets the RRDVersion installer option, overrides
@@ -2638,7 +2577,6 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
             $output .= Installer::sectionNormal($text);
             $output .= Installer::sectionNormal(__('An example of how to set folder permissions is shown here, though you may need to adjust this depending on your operating system, user accounts and desired permissions.'));
             $output .= Installer::sectionNote('<span class="cactiInstallSectionCode" style="width: 95%; display: inline-flex;">' . $code . '</span>', '', '', __('EXAMPLE:'));
-            $output .= Installer::sectionNote(__('Once installation has completed, the CSRF path should be set to read-only.'));
         } else {
             $output .= Installer::sectionNormal('<font color="#008000">' . __('All folders are writable') . '</font>');
         }
@@ -3361,12 +3299,6 @@ class Installer implements JsonSerializable, \Kadupul\Platform\Application\Insta
     {
         log_install_always('', __('Starting %s Process for v%s', $process, CACTI_VERSION));
         $this->setProgress(Installer::PROGRESS_START);
-    }
-
-    /** Preserve the native secret progress and failure contract. */
-    public function initializeInstallationSecret(): void
-    {
-        $this->setCSRFSecret();
     }
 
     /** Retain table conversion side effects behind the compatibility boundary. */

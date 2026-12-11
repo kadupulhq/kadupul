@@ -61,7 +61,7 @@ test("graph input delete marker opens the confirmation by GET without the legacy
   ]);
 });
 
-test("spike removal and dry-run requests carry POST tokens", async ({ page }) => {
+test("spike removal and dry-run requests are POSTs whose token travels in the header, not the body", async ({ page }) => {
   const source = fs.readFileSync(path.resolve(__dirname, "../../include/layout.js"), "utf8");
   const start = source.indexOf("function removeSpikes(");
   const end = source.indexOf("/** buildGraphImage", start);
@@ -71,7 +71,7 @@ test("spike removal and dry-run requests carry POST tokens", async ({ page }) =>
   await load(page, "jquery.js");
   await page.evaluate(() => {
     window.urlPath = "/";
-    window.csrfMagicToken = "body-token";
+    window.csrfToken = "header-token";
     window.closeDateFilters = () => {};
     window.spikeRequests = [];
     $.ajax = options => {
@@ -89,7 +89,8 @@ test("spike removal and dry-run requests carry POST tokens", async ({ page }) =>
   for (const request of requests) {
     expect(request.type).toBe("POST");
     expect(request.dataType).toBe("json");
-    expect(request.data).toEqual({ __csrf_magic: "body-token" });
+    // include/csrf.js adds X-CSRF-Token to the XMLHttpRequest; the body carries no token.
+    expect(request.data).toEqual({});
     expect(request.url).toContain("local_graph_id=2&outlier-start=100&outlier-end=200");
   }
   expect(requests[0].url).not.toContain("dryrun");

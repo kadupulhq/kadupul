@@ -18,13 +18,8 @@ test('graph template bulk handlers require scalar POST actions and CSRF tokens',
     }
     $program = <<<'PHP'
 $root = $argv[1];
-function csrf_startup() {
-    csrf_conf('rewrite', false);
-    csrf_conf('defer', true);
-    csrf_conf('auto-session', false);
-    csrf_conf('secret', 'isolated-graph-test-secret');
-}
-require $root . '/include/vendor/csrf/csrf-magic.php';
+require $root . '/include/vendor/autoload.php';
+require $root . '/include/csrf.php';
 require $root . '/lib/html_utility.php';
 require $root . '/include/global_constants.php';
 $config = array('url_path' => '/');
@@ -33,16 +28,21 @@ function read_config_option($name) { return ''; }
 function cacti_sizeof($value) { return is_array($value) ? count($value) : 0; }
 // Observe entry into the real bulk handler without executing database mutations.
 function sanitize_unserialize_selected_items($value) { echo 'BULK:' . get_request_var('drp_action'); exit; }
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('graph-template-csrf-test-session');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 42);
 $_SERVER['REQUEST_METHOD'] = $argv[2];
 $field = $argv[3] === 'scalar' ? 'action' : 'action[]';
 parse_str($field . '=actions&selected_items=fixture&drp_action=' . $argv[5], $_REQUEST);
 $_GET = $argv[2] === 'GET' ? $_REQUEST : array();
 $_POST = $argv[2] === 'POST' ? $_REQUEST : array();
-if ($argv[4] === 'valid') $_POST['__csrf_magic'] = csrf_get_tokens();
-if ($argv[4] === 'forged') $_POST['__csrf_magic'] = 'sid:forged,1';
-if ($argv[4] === 'query') $_GET['__csrf_magic'] = $_REQUEST['__csrf_magic'] = csrf_get_tokens();
+if ($argv[4] === 'valid') $_POST['_csrf_token'] = kadupul_csrf_token();
+if ($argv[4] === 'legacy') $_POST['__csrf_magic'] = kadupul_csrf_token();
+if ($argv[4] === 'forged') $_POST['_csrf_token'] = 'forged-token';
+if ($argv[4] === 'query') $_GET['_csrf_token'] = $_REQUEST['_csrf_token'] = kadupul_csrf_token();
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); });
 require $root . '/graph_templates.php';
 PHP;

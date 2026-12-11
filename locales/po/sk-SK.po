@@ -961,16 +961,6 @@ msgstr "Oznámenie: PID démona Kadupul["
 msgid "WARNING: Kadupul Daemon PID["
 msgstr "UPOZORNENIE: PID démona Kadupul["
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr "Uloženie nastavení do zberača dát %d zlyhalo."
-
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr "Uloženie nastavení do zberača dát %d bolo vynechané z dôvodu heartbeatu."
-
 #: color.php
 msgid "<strong>hex</strong> - The Hex Value"
 msgstr "<strong>hex</strong> - Hexadecimálna hodnota"
@@ -10435,6 +10425,16 @@ msgstr "Zabezpečenie"
 msgid "Sending Message..."
 msgstr "Odosiela sa správa..."
 
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr "Uloženie nastavení do zberača dát %d zlyhalo."
+
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr "Uloženie nastavení do zberača dát %d bolo vynechané z dôvodu heartbeatu."
+
 #: lib/functions.php
 msgid "Success"
 msgstr "Úspech"
@@ -12409,10 +12409,6 @@ msgstr "V systéme Windows musíte postupovať podľa pokynov tu <a target='_bla
 #: lib/installer.php
 msgid "On rare occasions, we have had reports from users who experience some minor issues due to changes in the code.  These issues are caused by the browser retaining pre-upgrade code and whilst we have taken steps to minimise the chances of this, it may still occur.  If you need instructions on how to clear your browser cache, <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a> is a good starting point."
 msgstr "Vo vzácnych prípadoch sme dostali hlásenia od používateľov, ktorí zaznamenali drobné problémy v dôsledku zmien v kóde.  Tieto problémy sú spôsobené tým, že prehliadač uchováva kód spred upgradu, a hoci sme podnikli kroky na minimalizovanie pravdepodobnosti, stále sa to môže vyskytnúť.  Ak potrebujete pokyny na vymazanie vyrovnávacej pamäte prehliadača, dobrým východiskom je <a href='https://www.refreshyourcache.com' target='_blank'>https://www.refreshyourcache.com/</a>."
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
-msgstr "Po dokončení inštalácie by sa cesta CSRF mala nastaviť iba na čítanie."
 
 #: lib/installer.php
 msgid "Once the variables are all set in the config.php file, you must also grant the $rdatabase_username access to the main Kadupul database server.  Follow the same procedure you would with any other Kadupul install.  You may then press the 'Test Connection' button.  If the test is successful you will be able to proceed and complete the install."

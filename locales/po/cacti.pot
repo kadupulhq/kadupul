@@ -943,16 +943,6 @@ msgstr ""
 msgid "Notice: Kadupul Daemon PID["
 msgstr ""
 
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d skipped due to heartbeat."
-msgstr ""
-
-#: cli/refresh_csrf.php lib/functions.php settings.php
-#, php-format
-msgid "Settings save to Data Collector %d Failed."
-msgstr ""
-
 #: data_sources.php graphs.php
 msgid "Change Device"
 msgstr ""
@@ -9954,6 +9944,16 @@ msgstr ""
 msgid "RRDfile not created yet"
 msgstr ""
 
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d skipped due to heartbeat."
+msgstr ""
+
+#: lib/functions.php settings.php
+#, php-format
+msgid "Settings save to Data Collector %d Failed."
+msgstr ""
+
 #: lib/functions.php
 msgid "Message Not Found."
 msgstr ""
@@ -12031,10 +12031,6 @@ msgstr ""
 
 #: lib/installer.php
 msgid "EXAMPLE:"
-msgstr ""
-
-#: lib/installer.php
-msgid "Once installation has completed, the CSRF path should be set to read-only."
 msgstr ""
 
 #: lib/installer.php

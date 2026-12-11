@@ -16,7 +16,6 @@ use Kadupul\Platform\Infrastructure\Legacy\InstallerCollectorConfiguration;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerCollectorSynchronization;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerColorImport;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerConfigurationWriter;
-use Kadupul\Platform\Infrastructure\Legacy\InstallerCsrfSecret;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerDatabaseDiagnostics;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerDefaultSettings;
 use Kadupul\Platform\Infrastructure\Legacy\InstallerLogger;
@@ -63,8 +62,6 @@ final class InstallerSupportServicesTest extends TestCase
             'db_execute_prepared', 'db_execute', 'db_table_exists', 'db_column_exists', 'db_add_column', 'db_remove_column' => true,
             'db_index_matches' => 0,
             'db_index_exists', 'db_connect_real', 'replicate_out', 'sql_save' => false,
-            'cacti_csrf_external_path_is_safe' => true,
-            'csrf_get_secret' => 'disposable-generated-fixture-secret',
             default => null,
         };
     }
@@ -387,39 +384,6 @@ final class InstallerSupportServicesTest extends TestCase
         $this->assertFalse($diagnostics->temporaryTable());
     }
 
-    /** Secret initialization is exclusive and a competing initializer's complete value survives. */
-    public function testSecretInitializationPreservesExistingAndCompetingFiles(): void
-    {
-        $secret = new InstallerCsrfSecret($this->native);
-        $path = $this->directory . '/external-secret';
-        $this->assertTrue($secret->create($path));
-        $this->assertSame('disposable-generated-fixture-secret', file_get_contents($path));
-        $this->assertSame(0600, fileperms($path) & 0777);
-        $this->assertTrue($secret->create($path));
-        self::$handlers['cacti_csrf_external_path_is_safe'] = static fn(): bool => false;
-        $this->assertFalse($secret->create($this->directory . '/denied'));
-        unset(self::$handlers['cacti_csrf_external_path_is_safe']);
-        symlink($path, $this->directory . '/alias');
-        $this->assertFalse($secret->create($this->directory . '/alias'));
-        $this->assertFalse($secret->create($this->directory . '/missing/secret'));
-        file_put_contents($this->directory . '/empty', '');
-        $this->assertFalse($secret->create($this->directory . '/empty'));
-        self::$handlers['csrf_get_secret'] = function () use ($path): string {
-            file_put_contents($this->directory . '/competing', 'competing-value');
-            return 'discarded-own-value';
-        };
-        $this->assertTrue($secret->create($this->directory . '/competing'));
-        $this->assertSame('competing-value', file_get_contents($this->directory . '/competing'));
-        self::$handlers['csrf_get_secret'] = function () use ($path): string {
-            symlink($path, $this->directory . '/raced-link');
-            return 'discarded-value';
-        };
-        $this->assertFalse($secret->create($this->directory . '/raced-link'));
-        self::$handlers['csrf_get_secret'] = static fn(): string => '';
-        $this->assertFalse($secret->create($this->directory . '/invalid'));
-        $this->assertSame([], glob($this->directory . '/.installer-secret-*'));
-    }
-
     /** Release CSV values remain bound data, including quotes, and failures do not become success. */
     public function testColorImportUsesBoundValuesAndDistinguishesMissingOrMalformedCatalogs(): void
     {
@@ -565,24 +529,6 @@ final class InstallerSupportServicesTest extends TestCase
         $this->assertSame('Failed to read configuration file', $configuration->update([], []));
         unlink($file);
         $this->assertSame('Configuration file is not writable', $configuration->update([], []));
-    }
-
-    /** Framework filesystem failures preserve the initialization result and clean only owned temporaries. */
-    public function testSecretFilesystemFailuresAreControlledAndCleanupIsConfirmed(): void
-    {
-        $files = $this->createMock(Filesystem::class);
-        $files->method('tempnam')->willThrowException(new \Symfony\Component\Filesystem\Exception\IOException('fixture allocation refused'));
-        $this->assertFalse((new InstallerCsrfSecret($this->native, $files))->create($this->directory . '/failed'));
-        $files = $this->createMock(Filesystem::class);
-        $temporary = $this->directory . '/owned-temporary';
-        file_put_contents($temporary, '');
-        $files->method('tempnam')->willReturn($temporary);
-        $files->method('dumpFile')->willReturnCallback(static function (string $file, string $bytes): void {
-            file_put_contents($file, $bytes);
-        });
-        $files->method('remove')->willThrowException(new \Symfony\Component\Filesystem\Exception\IOException('fixture cleanup refused'));
-        $this->expectException(\Symfony\Component\Filesystem\Exception\IOException::class);
-        (new InstallerCsrfSecret($this->native, $files))->create($this->directory . '/published');
     }
 
     /** An unconfirmed database acknowledgement is a failed synchronization outcome after remote publication. */

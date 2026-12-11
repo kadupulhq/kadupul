@@ -46,7 +46,7 @@ $_SESSION = array('sess_user_id' => 1);
 $_SERVER['SCRIPT_NAME'] = '/aggregate_graphs.php';
 $_SERVER['REQUEST_URI'] = '/aggregate_graphs.php';
 $_SERVER['REQUEST_METHOD'] = 'POST';
-$_REQUEST = $_POST = array_merge(array('action' => 'actions', 'header' => 'false', 'drp_action' => '1', 'chk_42' => 'on', '__csrf_magic' => 'fixture'), $scenario);
+$_REQUEST = $_POST = array_merge(array('action' => 'actions', 'header' => 'false', 'drp_action' => '1', 'chk_42' => 'on', '_csrf_token' => 'fixture'), $scenario);
 $_CACTI_REQUEST = array();
 $config = array('base_path' => $root, 'cacti_server_os' => 'unix', 'connection' => 'online', 'url_path' => '/', 'poller_id' => 1, 'is_web' => false, 'config_options_array' => array('log_validation' => '', 'selected_theme' => 'classic', 'autocomplete_enabled' => '', 'hide_form_description' => 'off'));
 $no_session_write = array('aggregate_graphs.php');
@@ -90,7 +90,8 @@ function __esc($text, ...$arguments)
 {
     return html_escape(__($text, ...$arguments));
 }
-function csrf_check($fatal = true)
+// The CSRF contract has its own native suites; admit the request here.
+function kadupul_csrf_request_is_valid(): bool
 {
     return true;
 }

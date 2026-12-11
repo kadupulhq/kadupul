@@ -21,6 +21,13 @@ async function loadLayout(page) {
   await page.evaluate(() => { $('#storage_location').selectmenu(); setupSelectmenuScrollClose(); });
 }
 
+// include/csrf.js is loaded by html_common_header() before jQuery; it sends the page token
+// as an X-CSRF-Token header on unsafe same-origin XMLHttpRequests, never in the body.
+async function installCsrf(page, token) {
+  await page.evaluate(value => { window.csrfToken = value; }, token);
+  await page.addScriptTag({ url: '/include/csrf.js' });
+}
+
 for (const theme of ['classic', 'modern']) {
   for (const visible of [true, false]) {
     test(`resize layout ${theme} with chrome ${visible ? 'visible' : 'hidden'} preserves dimensions and local state`, async ({ page }) => {
@@ -175,13 +182,14 @@ test('responsive filters preserve control callbacks and visibility across clicks
     + '</div><table id="dataTable" class="cactiTable"><tr><th>Device</th></tr><tr><td>Router</td></tr></table></div></div>');
   await page.addStyleTag({ url: '/include/fa/css/all.css' });
   const posts = [];
+  await installCsrf(page, 'owned-token');
   await page.route('**/auth_profile.php?**', async route => {
-    posts.push(new URLSearchParams(route.request().postData()));
+    posts.push({ fields: new URLSearchParams(route.request().postData()), header: route.request().headers()['x-csrf-token'] });
     await route.fulfill({ status: 200, body: '' });
   });
   await page.evaluate(() => {
     window.urlPath = '/'; window.userSettings = true; window.hScroll = false;
-    window.csrfMagicToken = 'owned-token'; window.tableConstraints = 'Column constraints'; window.clearFilterTitle = 'Clear filter';
+    window.tableConstraints = 'Column constraints'; window.clearFilterTitle = 'Clear filter';
     window.showHideFilter = 'Show or hide filter'; window.clickedControls = [];
     $('#export, #import, #clear').on('click', function () { clickedControls.push(this.id); });
     Storages.localStorage.set('filterVisibility', 'visible');
@@ -192,9 +200,11 @@ test('responsive filters preserve control callbacks and visibility across clicks
   await expect(page.locator('#overflow')).toHaveClass(/fa-compress/);
   await page.locator('.cactiSwitchConstraints').click();
   await expect(page.locator('#overflow')).toHaveClass(/fa-expand/);
-  expect(posts.map(p => [p.get('name'), p.get('value'), p.get('__csrf_magic')])).toEqual([
+  expect(posts.map(p => [p.fields.get('name'), p.fields.get('value'), p.header])).toEqual([
     ['enable_hscroll', 'on', 'owned-token'], ['enable_hscroll', '', 'owned-token'],
   ]);
+  // The token travels in the header only, never in the body.
+  expect(posts.every(p => !p.fields.has('__csrf_magic') && !p.fields.has('_csrf_token'))).toBe(true);
   await page.locator('#deviceFilter .cactiTableTitle').click();
   await expect(page.locator('#deviceFilter_child')).toBeHidden();
   for (const name of ['Export', 'Import', 'Clear filter']) await page.locator(`#deviceFilter span[title="${name}"]`).click();
@@ -260,20 +270,23 @@ test('realtime graph activation preserves loading glyph response and original im
     + '<div id="wrapper_7"><img id="graph_7" alt="Original graph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></div>'
     + '<a id="graph_7_realtime" href="#"><img alt="Start realtime" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="></a>');
   await page.addStyleTag({ url: '/include/fa/css/all.css' });
+  const csrfToken = 'owned-realtime-csrf-token';
+  // As in html_common_header(), include/csrf.js loads before pace.js, which
+  // replaces window.XMLHttpRequest.
+  await installCsrf(page, csrfToken);
   for (const file of ['include/js/js.storage.js', 'include/js/jquery.cookie.js', 'include/js/pace.js', 'include/js/jquery.zoom.js', 'include/realtime.js']) await page.addScriptTag({ url: '/' + file });
   const requests = [];
   const envelopes = [];
-  const csrfToken = 'owned-realtime-csrf-token';
   const image = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6r0AAAAASUVORK5CYII=';
   await page.route('**/graph_realtime.php?**', async route => {
     requests.push(new URL(route.request().url()));
-    envelopes.push({ method: route.request().method(), fields: [...new URLSearchParams(route.request().postData() || '')] });
+    envelopes.push({ method: route.request().method(), fields: [...new URLSearchParams(route.request().postData() || '')], header: route.request().headers()['x-csrf-token'] });
     await route.fulfill({ status: 200, contentType: 'text/plain', body: JSON.stringify({ local_graph_id: 7, image_format: 'png', data: image }) });
   });
-  await page.evaluate(token => {
-    Object.assign(window, { csrfMagicToken: token, urlPath: '/', realtimeClickOn: 'Start realtime', realtimeClickOff: 'Stop realtime', refreshMSeconds: 600000, refreshIsLogout: false, timeOffset: 0 });
+  await page.evaluate(() => {
+    Object.assign(window, { urlPath: '/', realtimeClickOn: 'Start realtime', realtimeClickOff: 'Stop realtime', refreshMSeconds: 600000, refreshIsLogout: false, timeOffset: 0 });
     initializeGraphs();
-  }, csrfToken);
+  });
   const before = await page.locator('#wrapper_7').innerHTML();
   await page.locator('#graph_7_realtime').click();
   await expect(page.locator('#graph_7_realtime i')).toHaveClass('drillDown ' + icons.loading);
@@ -281,7 +294,7 @@ test('realtime graph activation preserves loading glyph response and original im
   await expect(page.locator('#graph_7')).toHaveAttribute('src', 'data:image/png;base64,' + image);
   await expect(page.locator('#realtime')).toBeVisible();
   expect(requests).toHaveLength(1);
-  expect(envelopes).toEqual([{ method: 'POST', fields: [['__csrf_magic', csrfToken]] }]);
+  expect(envelopes).toEqual([{ method: 'POST', fields: [], header: csrfToken }]);
   expect(['local_graph_id', 'graph_start', 'ds_step'].map(key => requests[0].searchParams.get(key))).toEqual(['7', '-60', '60']);
   await page.locator('#graph_7_realtime').click();
   expect(await page.locator('#wrapper_7').innerHTML()).toBe(before);
@@ -395,14 +408,14 @@ for (const [action, marker] of [['disabled', 'cactiLoginSuspend'], ['remote', 'c
       base.href = 'https://foreign.invalid/';
       document.head.appendChild(base);
       window.urlPath = '/monitoring/';
-      window.csrfMagicToken = 'sid:fixture-token,123456';
+      window.csrfToken = 'fixture-token';
       $.ajaxQ = { abortAll() {} };
     });
     const request = page.waitForRequest(request => new URL(request.url()).pathname === '/monitoring/logout.php');
     await page.evaluate(marker => checkForRedirects(marker, null), marker);
     const sent = await request;
     expect(sent.method()).toBe('POST');
-    expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action, __csrf_magic: 'sid:fixture-token,123456' });
+    expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action, _csrf_token: 'fixture-token' });
     expect(new URL(sent.url()).origin).toBe(new URL(baseURL).origin);
     // An expired session fails CSRF and is redirected to this URL by GET; the reason must survive.
     expect(new URL(sent.url()).searchParams.get('action')).toBe(action);
@@ -414,7 +427,7 @@ test('the idle timer ends the session by same-origin GET even with a token', asy
   await page.route('**/monitoring/logout.php*', route => route.fulfill({ status: 204 }));
   await page.evaluate(() => {
     window.urlPath = '/monitoring/';
-    window.csrfMagicToken = 'sid:fixture-token,123456';
+    window.csrfToken = 'fixture-token';
     $.ajaxQ = { abortAll() {} };
   });
   const request = page.waitForRequest(request => new URL(request.url()).pathname === '/monitoring/logout.php');
@@ -434,11 +447,11 @@ test('a user logout submits CSRF by POST without an automatic reason', async ({ 
   await loadLayout(page);
   await page.route('**/monitoring/logout.php*', route => route.fulfill({ status: 204 }));
   const request = page.waitForRequest(request => new URL(request.url()).pathname === '/monitoring/logout.php');
-  await page.evaluate(() => { window.urlPath = '/monitoring/'; window.csrfMagicToken = 'sid:fixture-token,123456'; submitLogout(''); });
+  await page.evaluate(() => { window.urlPath = '/monitoring/'; window.csrfToken = 'fixture-token'; submitLogout(''); });
   const sent = await request;
   expect(sent.method()).toBe('POST');
   expect(new URL(sent.url()).search).toBe('');
-  expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action: '', __csrf_magic: 'sid:fixture-token,123456' });
+  expect(Object.fromEntries(new URLSearchParams(sent.postData()))).toEqual({ action: '', _csrf_token: 'fixture-token' });
   expect(new URL(sent.url()).origin).toBe(new URL(baseURL).origin);
 });
 
@@ -446,7 +459,7 @@ test('automatic logout without a CSRF token navigates by GET', async ({ page }) 
   await loadLayout(page);
   await page.route('**/logout.php?*', route => route.fulfill({ status: 204 }));
   const request = page.waitForRequest(request => new URL(request.url()).pathname === '/monitoring/logout.php');
-  await page.evaluate(() => { window.urlPath = '/monitoring/'; delete window.csrfMagicToken; submitLogout('timeout'); });
+  await page.evaluate(() => { window.urlPath = '/monitoring/'; delete window.csrfToken; submitLogout('timeout'); });
   const sent = await request;
   expect(sent.method()).toBe('GET');
   expect(new URL(sent.url()).searchParams.get('action')).toBe('timeout');
@@ -456,7 +469,7 @@ test('logout refuses a foreign destination or unknown reason before creating a f
   await loadLayout(page);
   const result = await page.evaluate(() => {
     window.urlPath = 'https://foreign.invalid/';
-    window.csrfMagicToken = 'fixture-token';
+    window.csrfToken = 'fixture-token';
     const foreign = submitLogout('timeout');
     window.urlPath = '/monitoring/';
     return [foreign, submitLogout('unknown'), document.forms.length];

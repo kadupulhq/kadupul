@@ -241,11 +241,11 @@ def verify_tree_cli(harness, check):
         _, _, listing = rendered_request(session, '/graphs.php')
         confirmation_status, confirmation_body, fields = rendered_request(session, '/graphs.php', {
             'action': 'actions', 'drp_action': f'tr_{tree_one}',
-            f'chk_{placement_graph}': 'on', '__csrf_magic': listing.get('__csrf_magic', session.token),
+            f'chk_{placement_graph}': 'on', '__csrf_magic': listing.get('_csrf_token', session.token),
         })
         check(confirmation_status == 200 and 'native tree placement graph' in confirmation_body
               and fields.get('tree_id') == str(tree_one) and fields.get('drp_action') == f'tr_{tree_one}'
-              and 'selected_items' in fields and 'tree_item_id' in fields and bool(fields.get('__csrf_magic')),
+              and 'selected_items' in fields and 'tree_item_id' in fields and bool(fields.get('_csrf_token')),
               'authenticated graph tree placement renders its selected graph and destination')
         before_web = harness.sql('SELECT COUNT(*) FROM graph_tree_items').strip()
         foreign_fields = dict(fields, tree_item_id=str(parent_two))
@@ -256,7 +256,7 @@ def verify_tree_cli(harness, check):
         # Refresh the real form after the redirect; keep its selected-items and token.
         _, _, fields = rendered_request(session, '/graphs.php', {
             'action': 'actions', 'drp_action': f'tr_{tree_one}',
-            f'chk_{placement_graph}': 'on', '__csrf_magic': session.token,
+            f'chk_{placement_graph}': 'on', '_csrf_token': session.token,
         })
         admitted_status, _, _ = rendered_request(session, '/graphs.php', dict(fields, tree_item_id=str(parent_one)))
         check(admitted_status == 200 and harness.sql(f'SELECT COUNT(*) FROM graph_tree_items WHERE local_graph_id={placement_graph}').strip() == '1'

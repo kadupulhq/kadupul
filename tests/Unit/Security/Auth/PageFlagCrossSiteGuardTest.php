@@ -33,15 +33,13 @@ function page_flag_guard_run(string $page, string $method, string $query, array 
     $auth = <<<'PHP'
 <?php
 $root = getenv('PAGE_FLAG_ROOT');
-// is_web false makes csrf_startup() switch off the load-time check, so the
-// page's own guard is what decides.
+// is_web false keeps kadupul_csrf_enforce() out of the way, so the page's own
+// guard is what decides.
 $config = array('include_path' => $root . '/include', 'is_web' => false);
 require $root . '/include/global_constants.php';
 require $root . '/lib/html_utility.php';
+require $root . '/include/vendor/autoload.php';
 require $root . '/include/csrf.php';
-csrf_conf('rewrite', false);
-csrf_conf('auto-session', false);
-csrf_conf('secret', 'isolated-page-flag-test-secret');
 function __($text, ...$args) { return $args ? vsprintf($text, $args) : $text; }
 function __x($context, $text, ...$args) { return __($text, ...$args); }
 function raise_message(...$args) {}
@@ -60,7 +58,11 @@ function get_username($id) { return 'admin'; }
 function general_header() { echo 'DISPATCHED:clog'; exit; }
 function top_header() { echo 'DISPATCHED:' . get_request_var('action'); exit; }
 $config += array('library_path' => getcwd() . '/lib', 'rra_path' => getcwd(), 'base_path' => getcwd(), 'url_path' => '/');
+ini_set('session.use_cookies', '0');
+session_save_path(sys_get_temp_dir());
 session_id('page-flag-guard-test');
+session_start();
+register_shutdown_function(static function () { if (session_status() === PHP_SESSION_ACTIVE) session_destroy(); });
 $_SESSION = array('sess_user_id' => 1);
 $_SERVER['REQUEST_METHOD'] = getenv('PAGE_FLAG_METHOD');
 $_SERVER['SERVER_NAME'] = 'kadupul.example.com';
@@ -70,7 +72,7 @@ foreach (json_decode(getenv('PAGE_FLAG_HEADERS'), true) as $name => $value) {
 parse_str(getenv('PAGE_FLAG_QUERY'), $_REQUEST);
 $_POST = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_REQUEST : array();
 if (getenv('PAGE_FLAG_TOKEN') === 'valid') {
-    $_POST['__csrf_magic'] = csrf_get_tokens();
+    $_POST['_csrf_token'] = kadupul_csrf_token();
 }
 register_shutdown_function(function () { echo 'STATUS:' . (http_response_code() ?: 200); if (file_get_contents(getcwd() . '/cacti.log') !== false) { $GLOBALS['nativeChildCoverageMarkers'][] = 'page-status-log-readback'; } });
 PHP;

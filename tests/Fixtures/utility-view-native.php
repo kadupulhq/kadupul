@@ -39,10 +39,7 @@ $_SERVER['PHP_SELF'] = $managerView ? 'managers.php' : 'utilities.php';
 $_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'];
 $_SERVER['REQUEST_METHOD'] = $scenario['method'] ?? 'GET';
 $_SERVER['REQUEST_URI'] = '/' . $_SERVER['PHP_SELF'] . '?' . http_build_query($scenario['request']);
-if (isset($scenario['csrf_valid'])) {
-    $_POST['__csrf_magic'] = 'isolated-csrf-boundary';
-}
-function csrf_check($fatal)
+function kadupul_csrf_request_is_valid(): bool
 {
     // Explicit admission boundary; no installed CSRF authentication claim.
     return $GLOBALS['scenario']['csrf_valid'] ?? false;
@@ -338,7 +335,7 @@ function api_plugin_is_enabled($name)
     return false;
 }
 function db_close() {}
-function csrf_get_tokens()
+function kadupul_csrf_token(): string
 {
     return 'isolated-csrf-boundary';
 }

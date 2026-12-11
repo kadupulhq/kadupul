@@ -288,7 +288,9 @@ A stale-token POST passes through the CSRF callback, which moves the session to 
 new identifier and discards the stored session under the old one. Its target is an absolute same-origin URL, independent
 of a document's base element, and carries the reason in its query string. Without
 a token it navigates to that URL by GET. A stale token fails CSRF, and the native
-callback redirects to the same URL by GET. `logout.php?action=timeout` then ends a
+callback redirects a signed-in session to the same URL by GET (with nobody
+signed in it goes to `login.php` instead, so a stale suspension or logout POST
+from a signed-out visitor never reaches `logout.php`). `logout.php?action=timeout` then ends a
 live session when `csrf_request_is_same_origin()` shows the GET came from this
 site, as the collector pages do, and redirects to the timeout message; otherwise
 it shows confirmation. With no authenticated session left it shows the timeout
@@ -688,7 +690,7 @@ overwrite plugin globals. A custom reskin returns before Symfony boots. The rend
 access the database; no new route or credential issuer is introduced.
 
 The native entry still owns POST validation, authentication, realm selection,
-credential persistence, native header/footer and csrf-magic output rewriting.
+credential persistence, native header/footer and the login CSRF token.
 There is one active write path. Form names, selectors, relative submission URL,
 remember choice, realm storage and keyboard focus remain compatible. Passwords
 are never copied into the rendered form. Existing native escaping is retained

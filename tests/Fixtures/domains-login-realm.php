@@ -253,6 +253,10 @@ if ($mode === 'process') {
     // auth_login.php runs at file scope; these stand in for the rest of the application.
     function set_default_action() {}
     function cacti_require_post_actions(array $actions) {}
+    function kadupul_csrf_login_token()
+    {
+        return 'csrf-token';
+    }
     function get_cacti_version()
     {
         return 'test';

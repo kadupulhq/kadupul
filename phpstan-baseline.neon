@@ -9415,12 +9415,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
 		-
-			message: '#^Cannot access offset ''disable'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
 			message: '#^Cannot access offset ''id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -9428,12 +9422,6 @@ parameters:
 
 		-
 			message: '#^Cannot access offset ''poller_id'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Cannot access offset ''rewrite'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
@@ -9451,12 +9439,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
 		-
-			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
-			identifier: empty.notAllowed
-			count: 2
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
 			message: '#^Function api_plugin_hook not found\.$#'
 			identifier: function.notFound
 			count: 3
@@ -9470,12 +9452,6 @@ parameters:
 
 		-
 			message: '#^Function cacti_path_is_within not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Function csrf_ob_handler not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
@@ -9585,24 +9561,6 @@ parameters:
 		-
 			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
 			identifier: if.condNotBoolean
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Parameter \#1 \$fragments of method Kadupul\\Platform\\Infrastructure\\Legacy\\ConsoleExtensionRuntime\:\:protectForms\(\) expects array\<string, string\>, array\<string, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Parameter \#1 \$haystack of function strpos expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
-
-		-
-			message: '#^Parameter \#1 \$string of function substr expects string, mixed given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/ConsoleExtensionRuntime.php
 
@@ -10285,18 +10243,6 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
 
 		-
-			message: '#^Cannot access offset ''disable'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
-
-		-
-			message: '#^Cannot access offset ''rewrite'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
-
-		-
 			message: '#^Cannot cast mixed to string\.$#'
 			identifier: cast.string
 			count: 1
@@ -10321,19 +10267,7 @@ parameters:
 			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
 
 		-
-			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
-			identifier: empty.notAllowed
-			count: 2
-			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
-
-		-
 			message: '#^Function api_plugin_hook_function not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
-
-		-
-			message: '#^Function csrf_ob_handler not found\.$#'
 			identifier: function.notFound
 			count: 1
 			path: src/Platform/Infrastructure/Legacy/PermissionDeniedRuntime.php
