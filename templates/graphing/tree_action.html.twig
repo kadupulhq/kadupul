@@ -1,0 +1,20 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends '_action_confirm.html.twig' %}
+{% set domain = 'tree' %}
+{% set heading = {
+    delete: t('Delete Trees', {}, 'tree'),
+    publish: t('Publish Trees', {}, 'tree'),
+    unpublish: t('Un-publish Trees', {}, 'tree'),
+    unlock: t('Un-lock Trees', {}, 'tree')
+}[operation.value] %}
+{% set intro = {
+    delete: t('Click Continue to delete the following Trees.', {}, 'tree'),
+    publish: t('Click Continue to publish the following Trees.', {}, 'tree'),
+    unpublish: t('Click Continue to un-publish the following Trees.', {}, 'tree'),
+    unlock: t('Click Continue to un-lock the following Trees.', {}, 'tree')
+}[operation.value] %}
+{% set cancel_url = path('admin_trees') %}
+{% set item_names = trees|map(tree => tree.name) %}

@@ -74,7 +74,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 {{ (attachments[value] ?? 'Unknown')|trans }}
             {% elseif column == 'image_format' %}{{ {1: 'PNG', 2: 'GIF', 3: 'SVG'}[value] ?? value }}
             {% elseif value is null or value is same as('') %}{{ 'None'|trans }}
-            {% else %}{{ value }}{% endif %}</td>
+            {% else %}{{ value }}{% endif %}
+            {% if column == 'name' %}
+                {% set reportPluginRoutes = {'reports': {'report_plugin_report_settings': 'Administrator Report Settings', 'report_plugin_report_schedules': 'Administrator Report Schedules', 'report_plugin_report_items': 'Administrator Report Items'}, 'my-reports': {'report_plugin_my_report_settings': 'My Report Settings', 'report_plugin_my_report_schedules': 'My Report Schedules', 'report_plugin_my_report_items': 'My Report Items'}, 'plugins': {'report_plugin_plugin_details': 'Recorded Plugin Details', 'report_plugin_plugin_hooks': 'Recorded Plugin Hooks', 'report_plugin_plugin_realms': 'Recorded Plugin Realms', 'report_plugin_plugin_database_changes': 'Recorded Plugin Database Changes'}} %}
+                {% for destination, label in reportPluginRoutes[screen.value] ?? {} %}
+                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Fixed report/plugin route and numeric stored identity. #}
+                    <a href="{{ path(destination, {id: record.id}) }}">{{ label|trans }}</a>
+                {% endfor %}
+            {% endif %}</td>
         {% endfor %}
         </tr>
     {% else %}<tr><td colspan="{{ screen.columns|length }}">{{ 'No records found.'|trans }}</td></tr>{% endfor %}

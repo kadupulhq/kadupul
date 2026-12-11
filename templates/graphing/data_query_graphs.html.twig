@@ -1,0 +1,53 @@
+{#
+SPDX-FileCopyrightText: 2026 The Kadupul project and contributors
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'data_query' %}
+{% block title %}{{ 'Data Queries [edit: %name%]'|trans({'%name%': query.name}) }} · Kadupul{% endblock %}
+{% block body %}
+<main>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route without parameters. #}
+    <p><a href="{{ path('admin_data_queries') }}">{{ 'Back to Data Queries'|trans }}</a></p>
+    <h1>{{ 'Data Queries [edit: %name%]'|trans({'%name%': query.name}) }}</h1>
+    <table class="cactiTable">
+        <caption>{{ 'Data Query Settings'|trans }}</caption>
+        <tbody>
+            <tr><th scope="row">{{ 'Name'|trans }}</th><td>{{ query.name }}</td></tr>
+            <tr><th scope="row">{{ 'Description'|trans }}</th><td>{{ query.description }}</td></tr>
+            <tr><th scope="row">{{ 'XML Path'|trans }}</th><td>{{ query.xml_path }}</td></tr>
+            <tr><th scope="row">{{ 'Data Input Method'|trans }}</th><td>{{ query.data_input_name ?? 'None'|trans }}</td></tr>
+        </tbody>
+    </table>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric data query ID. #}
+    <p><a class="linkEditMain" href="{{ path('data_query_edit', {id: query.id}) }}">{{ 'Edit Data Query Settings'|trans }}</a></p>
+    <p>{{ (xml_found ? 'Successfully located XML file' : 'Could not locate XML file.')|trans }}</p>
+    <h2>{{ 'Associated Graph Templates'|trans }}</h2>
+    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with the numeric data query ID. #}
+    {% if xml_found %}<p><a href="{{ path('data_query_graph_create', {id: query.id}) }}">{{ 'Add Associated Graph Template'|trans }}</a></p>{% endif %}
+    <table class="cactiTable" id="data-query-graphs">
+        <thead><tr class="tableHeader">
+            <th scope="col">{{ 'Name'|trans }}</th>
+            <th scope="col">{{ 'Graph Template Name'|trans }}</th>
+            <th scope="col" class="right">{{ 'Graphs Using'|trans }}</th>
+            <th scope="col" class="right">{{ 'Mapping ID'|trans }}</th>
+            <th scope="col" class="right">{{ 'Action'|trans }}</th>
+        </tr></thead>
+        <tbody>
+        {% for graph in graphs %}
+            <tr class="{{ loop.index is odd ? 'odd' : 'even' }}">
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs. #}
+                <td>{% if xml_found %}<a class="linkEditMain" href="{{ path('data_query_graph_edit', {id: query.id, graphId: graph.id}) }}">{{ graph.name }}</a>{% else %}<span title="{{ 'Association Read Only until XML file located'|trans }}">{{ graph.name }}</span>{% endif %}</td>
+                <td>{{ graph.graph_template_name ?? 'None'|trans }}</td>
+                <td class="right">{{ graph.graphs|console_number(app.request.locale) }}</td>
+                <td class="right">{{ graph.id }}</td>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- Symfony path() of a fixed route with numeric IDs. #}
+                <td class="right">{% if graph.graphs == 0 %}<a href="{{ path('data_query_graph_delete', {id: query.id, graphId: graph.id}) }}">{{ 'Delete'|trans }}</a>{% else %}<span title="{{ 'Mapped Graph Templates with Graphs are read only'|trans }}">{{ 'Read only'|trans }}</span>{% endif %}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5"><em>{{ 'No Graph Templates Defined.'|trans }}</em></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

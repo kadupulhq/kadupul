@@ -17,12 +17,12 @@
 $source = file_get_contents(__DIR__ . '/../../cmd_realtime.php');
 
 test('cmd_realtime.php parses and still contains the realtime foreach', function () use ($source) {
-	expect($source)->toContain('foreach($poller_items as $item)');
+	expect($source)->toContain('foreach ($poller_items as $item)');
 	expect($source)->toContain('switch ($item[\'action\'])');
 });
 
 test('unset($output) sits inside the foreach body before the action switch', function () use ($source) {
-	$loopStart   = strpos($source, 'foreach($poller_items as $item)');
+	$loopStart   = strpos($source, 'foreach ($poller_items as $item)');
 	expect($loopStart)->not->toBeFalse();
 
 	$switchStart = strpos($source, 'switch ($item[\'action\'])', $loopStart);

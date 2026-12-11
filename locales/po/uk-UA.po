@@ -6,7 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Kadupul 1.3.0.-1\n"
 "Report-Msgid-Bugs-To: https://github.com/kadupulhq/kadupul/issues\n"
-"POT-Creation-Date: 2026-11-25 16:18-0800\n"
 "PO-Revision-Date: 2023-07-27 15:11+0000\n"
 "Last-Translator: Kadupul translation team\n"
 "Language-Team: https://github.com/kadupulhq/kadupul\n"
@@ -113,7 +112,10 @@ msgstr "Вирівнювання"
 msgid "All Items"
 msgstr "Всі Елементи"
 
-#: aggregate_graphs.php automation_devices.php data_sources.php graph_templates_items.php graphs.php graphs_items.php lib/api_automation.php lib/auth.php lib/html.php lib/html_reports.php managers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_templates_items.php graphs.php
+#: graphs_items.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_reports.php managers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Any"
 msgstr "Будь-який"
 
@@ -125,24 +127,26 @@ msgstr "Асоціювати Графік(и)"
 msgid "Associate with Aggregate"
 msgstr "Асоціювати з агрегованим"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php host_templates.php lib/clog_webapi.php
-#: lib/html.php lib/html_form.php lib/html_reports.php managers.php plugins.php
-#: pollers.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php lib/clog_webapi.php lib/html.php lib/html_form.php
+#: lib/html_reports.php managers.php pollers.php user_admin.php
+#: user_domains.php user_group_admin.php
 msgid "Cancel"
 msgstr "Відміна"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php user_domains.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php user_domains.php
 msgid "Clear"
 msgstr "Очистити"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php lib/html_tree.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php
+#: lib/html_tree.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Clear Filters"
 msgstr "Очистити Фільтри"
 
@@ -178,11 +182,10 @@ msgstr "Клацніть 'Продовжити' для того, щоб відд
 msgid "Click 'Continue' to place the following Aggregate Graph(s) under the Tree Branch."
 msgstr "Клацніть 'Продовжити' для того, щоб розмітити наступні Агреговані Графік(и) в Гілці Дерева."
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graphs.php host_templates.php lib/clog_webapi.php lib/html.php
-#: lib/html_reports.php managers.php pollers.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/clog_webapi.php lib/html.php lib/html_reports.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -198,22 +201,20 @@ msgstr "Конвертувати у звичайний Графік(и)"
 msgid "Create New Aggregate from Aggregates"
 msgstr "Створити нове Агреговане з Агрегованого"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: include/global_form.php lib/api_automation.php lib/html_reports.php
-#: managers.php plugins.php pollers.php rrdcleaner.php
-#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php include/global_form.php lib/api_automation.php
+#: lib/html_reports.php managers.php pollers.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php user_admin.php
+#: user_domains.php user_group_admin.php utilities.php
 msgid "Default"
 msgstr "Типово"
 
-#: aggregate_graphs.php aggregate_templates.php data_queries.php
-#: data_sources.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php include/global_settings.php
-#: lib/api_automation.php lib/html.php lib/html_form.php lib/html_reports.php
-#: managers.php pollers.php tree.php user_admin.php user_domains.php
-#: user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_form.php lib/html_reports.php managers.php pollers.php tree.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "Delete"
 msgstr "Видалити"
 
@@ -237,12 +238,11 @@ msgstr "Відділити Графік(и)"
 msgid "Disassociate with Aggregate"
 msgstr "Відділити від агрегованого"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php tree.php user_admin.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php user_admin.php
 msgid "Go"
 msgstr "Вперед"
 
@@ -266,7 +266,9 @@ msgstr "Графіки"
 msgid "Hide Item Details"
 msgstr "Приховати подробиці Елементів"
 
-#: aggregate_graphs.php data_queries.php data_sources.php data_templates.php graph_templates.php graphs.php host_templates.php lib/api_automation.php pollers.php tree.php user_admin.php user_group_admin.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graphs.php lib/api_automation.php pollers.php user_admin.php
+#: user_group_admin.php
 msgid "ID"
 msgstr "ID"
 
@@ -304,10 +306,9 @@ msgid "New Aggregate"
 msgstr "Новий Агрегований"
 
 #: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
-#: automation_tree_rules.php data_queries.php data_sources.php
-#: data_templates.php graph_templates.php host_templates.php
-#: include/global_settings.php lib/api_automation.php tree.php user_admin.php
-#: user_domains.php user_group_admin.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: user_admin.php user_domains.php user_group_admin.php
 msgid "No"
 msgstr "Ні"
 
@@ -319,7 +320,12 @@ msgstr "Не знайдено Агрегованих Графіків"
 msgid "No Graphs Found"
 msgstr "Графіків не знайдено"
 
-#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates_items.php graphs.php graphs_items.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php lib/html_form.php lib/html_reports.php package_import.php settings.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php templates_import.php utilities.php
+#: aggregate_graphs.php automation_graph_rules.php automation_tree_rules.php
+#: data_sources.php data_templates.php graph_templates_items.php graphs.php
+#: graphs_items.php include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/auth.php lib/html.php
+#: lib/html_form.php lib/html_reports.php settings.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "None"
 msgstr "Немає"
 
@@ -369,25 +375,27 @@ msgid "Report Name"
 msgstr "Ім'я Звіту"
 
 #: aggregate_graphs.php auth_changepassword.php auth_profile.php
-#: automation_graph_rules.php automation_tree_rules.php data_queries.php
-#: graphs.php include/auth.php lib/api_aggregate.php lib/html_form.php
+#: automation_graph_rules.php automation_tree_rules.php graphs.php
+#: include/auth.php lib/api_aggregate.php lib/html_form.php
 #: lib/html_reports.php managers.php
 #: templates/platform/permission_denied.html.twig
 msgid "Return"
 msgstr "Повернутись"
 
-#: aggregate_graphs.php aggregate_templates.php automation_devices.php
-#: data_queries.php data_sources.php data_templates.php graph_templates.php
-#: graph_view.php graphs.php graphs_new.php host_templates.php
-#: lib/api_automation.php lib/clog_webapi.php lib/html.php lib/html_filter.php
-#: lib/html_graph.php lib/html_reports.php lib/html_tree.php managers.php
-#: plugins.php pollers.php rrdcleaner.php settings.php
+#: aggregate_graphs.php aggregate_templates.php data_sources.php
+#: data_templates.php graph_templates.php graph_view.php graphs.php
+#: graphs_new.php lib/api_automation.php lib/clog_webapi.php lib/html.php
+#: lib/html_filter.php lib/html_graph.php lib/html_reports.php
+#: lib/html_tree.php managers.php pollers.php settings.php
 #: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php
 #: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Search"
 msgstr "Пошук"
 
-#: aggregate_graphs.php automation_devices.php data_queries.php data_sources.php data_templates.php graph_templates.php graph_view.php graphs.php graphs_new.php host_templates.php lib/html_graph.php managers.php plugins.php pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php tree.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: aggregate_graphs.php data_sources.php data_templates.php graph_templates.php
+#: graph_view.php graphs.php graphs_new.php lib/html_graph.php managers.php
+#: pollers.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
 msgid "Set/Refresh Filters"
 msgstr "Встановити/Оновити Фільтри"
 
@@ -404,7 +412,10 @@ msgstr "Показати Подробиці Елементу"
 msgid "Size"
 msgstr "Розмір"
 
-#: aggregate_graphs.php data_sources.php graph_view.php graphs.php include/global_arrays.php include/global_settings.php lib/api_automation.php lib/html_graph.php lib/html_tree.php rrdcleaner.php src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
+#: aggregate_graphs.php data_sources.php graph_view.php graphs.php
+#: include/global_arrays.php include/global_settings.php lib/api_automation.php
+#: lib/html_graph.php lib/html_tree.php
+#: src/IdentityAccess/Infrastructure/Legacy/PermissionFilter.php utilities.php
 msgid "Template"
 msgstr "Шаблон"
 
@@ -449,7 +460,10 @@ msgstr "Вимкнути режим Відлагодження Графіків"
 msgid "Turn On Graph Debug Mode"
 msgstr "Увімкнути Режим Відлагодження Графіків"
 
-#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php automation_tree_rules.php data_queries.php data_sources.php data_templates.php graph_templates.php host_templates.php include/global_settings.php lib/api_automation.php lib/installer.php tree.php user_admin.php user_domains.php user_group_admin.php
+#: aggregate_graphs.php aggregate_templates.php automation_graph_rules.php
+#: automation_tree_rules.php data_sources.php data_templates.php
+#: graph_templates.php include/global_settings.php lib/api_automation.php
+#: lib/installer.php user_admin.php user_domains.php user_group_admin.php
 msgid "Yes"
 msgstr "Так"
 
@@ -495,26 +509,17 @@ msgstr "Помилка повторної генерації агрегован�
 msgid "Aggregate template settings could not be confirmed. Review the graph settings before retrying."
 msgstr "Не вдалося підтвердити параметри шаблону агрегації. Перевірте параметри графіка перед повторною спробою."
 
-#: aggregate_templates.php
-msgid "Click 'Continue' to Delete the following Aggregate Graph Template(s)."
-msgstr "Клацніть 'Продовжити' для Видалення наступних шаблонів Агрегованих Графіків."
-
-#: aggregate_templates.php data_queries.php data_sources.php data_templates.php
-#: graph_templates.php host_templates.php
+#: aggregate_templates.php data_sources.php data_templates.php
+#: graph_templates.php
 msgid "Deletable"
 msgstr "Видаляється"
 
-#: aggregate_templates.php
-msgid "Delete Color Template(s)"
-msgstr "Видалити Шаблон(и) Кольорів"
-
-#: aggregate_templates.php graphs.php host_templates.php
-#: include/global_arrays.php include/global_form.php lib/html_reports.php
-#: tree.php
+#: aggregate_templates.php graphs.php include/global_arrays.php
+#: include/global_form.php lib/html_reports.php tree.php
 msgid "Graph Template"
 msgstr "Шаблон Графіку"
 
-#: aggregate_templates.php data_queries.php graph_templates.php
+#: aggregate_templates.php graph_templates.php
 msgid "Graphs Using"
 msgstr "Використання Графіками"
 
@@ -534,6 +539,10 @@ msgstr "Заголовок Шаблону"
 #: user_admin.php user_group_admin.php
 msgid "Templates"
 msgstr "Шаблони"
+
+#: aggregate_templates.php
+msgid "This Aggregate Template form has expired. Open Aggregate Templates again and use Delete selected."
+msgstr ""
 
 #: auth_changepassword.php
 #, php-format
@@ -807,165 +816,6 @@ msgstr "Налаштування користувача"
 msgid "Your Private Data has been cleared."
 msgstr "Ваші приватні дані було очищено."
 
-#: automation_devices.php
-msgid "Add Device"
-msgstr "Додати Пристрій"
-
-#: automation_devices.php
-msgid "Add Device(s)"
-msgstr "Додати Пристрій"
-
-#: automation_devices.php
-msgid "Added manually through device automation interface."
-msgstr "Додано вручну через інтерфейс автоматизації пристроїв."
-
-#: automation_devices.php
-msgid "Availability Method"
-msgstr "Метод визначення Доступності"
-
-#: automation_devices.php
-msgid "Click 'Continue' to Delete the following Discovered device(s)."
-msgstr "Клацніть 'Продовжити', щоб видалити наступні Виявлені пристрої."
-
-#: automation_devices.php
-msgid "Click 'Continue' to add the following Discovered device(s)."
-msgstr "Натисніть 'Продовжити', щоб додати наступні Виявлені пристрої."
-
-#: automation_devices.php
-msgid "Contact"
-msgstr "Контакт"
-
-#: automation_devices.php
-msgid "Delete Device"
-msgstr "Видалити Пристрій"
-
-#: automation_devices.php
-msgid "Delete Device(s)"
-msgstr "Видалити Пристрій(ої)"
-
-#: automation_devices.php data_queries.php include/global_form.php
-#: lib/api_automation.php lib/installer.php managers.php user_admin.php
-#: user_group_admin.php
-msgid "Description"
-msgstr "Опис"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Added to Kadupul"
-msgstr "Пристрій %s додано до Kadupul"
-
-#: automation_devices.php
-#, php-format
-msgid "Device %s Not Added to Kadupul"
-msgstr "Пристрій %s не додано до Kadupul"
-
-#: automation_devices.php
-msgid "Device Name"
-msgstr "Ім'я Пристрою"
-
-#: automation_devices.php include/global_arrays.php lib/api_automation.php
-#: pollers.php tree.php user_admin.php user_group_admin.php utilities.php
-msgid "Devices"
-msgstr "Пристрої"
-
-#: automation_devices.php
-msgid "Devices Removed from Kadupul Automation database"
-msgstr "Пристрої видалено з бази даних Автоматизації Kadupul"
-
-#: automation_devices.php
-msgid "Discovery Filters"
-msgstr "Фільтри Виявлення"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-#: pollers.php
-msgid "Down"
-msgstr "Оффлайн"
-
-#: automation_devices.php lib/html_form.php
-msgid "Export"
-msgstr "Експорт"
-
-#: automation_devices.php
-msgid "Export to a file"
-msgstr "Експорт до файлу"
-
-#: automation_devices.php
-msgid "IP"
-msgstr "IP"
-
-#: automation_devices.php
-msgid "Last Check"
-msgstr "Востаннє Перевірено"
-
-#: automation_devices.php include/global_form.php include/global_settings.php
-#: lib/html.php
-msgid "Location"
-msgstr "Місцезнаходження"
-
-#: automation_devices.php lib/functions.php lib/html.php lib/html_reports.php
-#: lib/spikekill.php plugins.php pollers.php user_admin.php utilities.php
-msgid "N/A"
-msgstr "Н/Д"
-
-#: automation_devices.php
-msgid "Network"
-msgstr "Мережа"
-
-#: automation_devices.php
-msgid "No Devices Found"
-msgstr "Пристроїв не знайдено"
-
-#: automation_devices.php
-msgid "Not Detected"
-msgstr "Не Виявлено"
-
-#: automation_devices.php
-msgid "OS"
-msgstr "OS"
-
-#: automation_devices.php pollers.php
-msgid "Pollers"
-msgstr "Поллери"
-
-#: automation_devices.php lib/clog_webapi.php managers.php
-msgid "Purge"
-msgstr "Очищення"
-
-#: automation_devices.php
-msgid "Purge Discovered Devices"
-msgstr "Очищення Виявлених Пристроїв"
-
-#: automation_devices.php
-msgid "Reset fields to defaults"
-msgstr "Скинути поля до значень за замовчуванням"
-
-#: automation_devices.php include/global_arrays.php utilities.php
-msgid "SNMP"
-msgstr "SNMP"
-
-#: automation_devices.php
-msgid "SNMP Name"
-msgstr "SNMP Ім'я"
-
-#: automation_devices.php
-msgid "Select Template"
-msgstr "Виберіть Шаблон"
-
-#: automation_devices.php data_sources.php data_templates.php
-#: lib/api_automation.php lib/html_reports.php lib/installer.php managers.php
-#: package_import.php plugins.php pollers.php templates_import.php
-#: user_admin.php user_group_admin.php utilities.php
-msgid "Status"
-msgstr "Стан"
-
-#: automation_devices.php lib/api_automation.php lib/html_utility.php
-msgid "Up"
-msgstr "Онлайн"
-
-#: automation_devices.php include/global_arrays.php
-msgid "Uptime"
-msgstr "Аптайм"
-
 #: automation_graph_rules.php
 msgid "An attempt was made to perform a SQL injection in Graph automation"
 msgstr "Була спроба виконати SQL-ін'єкцію в автоматизації графіків"
@@ -996,7 +846,11 @@ msgstr "Не показувати"
 msgid "Edit Rule Settings"
 msgstr "Редагувати параметри правила"
 
-#: automation_graph_rules.php automation_tree_rules.php data_sources.php include/global_arrays.php include/global_form.php include/global_settings.php lib/api_automation.php lib/html_reports.php managers.php user_admin.php user_domains.php user_group_admin.php utilities.php
+#: automation_graph_rules.php automation_tree_rules.php data_sources.php
+#: include/global_arrays.php include/global_form.php
+#: include/global_settings.php lib/api_automation.php lib/html_reports.php
+#: managers.php user_admin.php user_domains.php user_group_admin.php
+#: utilities.php
 msgid "Enabled"
 msgstr "Увімкнено"
 
@@ -1032,83 +886,6 @@ msgstr "Правило не знайдено."
 #: automation_graph_rules.php
 msgid "This Graph Rule form has expired. Open the rule again and use its current form."
 msgstr "Термін дії цієї форми правила графіків закінчився. Відкрийте правило знову та скористайтеся його поточною формою."
-
-#: include/global_settings.php pollers.php
-#, php-format
-msgid "%d Minute"
-msgstr "%d Хвилина"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Minutes"
-msgstr "%d Хвилин"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: pollers.php
-#, php-format
-msgid "%d Seconds"
-msgstr "%d Секунд"
-
-#: include/global_arrays.php include/global_settings.php
-msgid "Daily"
-msgstr "Щоденно"
-
-#: data_sources.php include/global_arrays.php managers.php plugins.php
-#: pollers.php user_admin.php user_domains.php user_group_admin.php
-msgid "Disable"
-msgstr "Вимкнути"
-
-#: data_sources.php data_templates.php include/global_arrays.php
-#: include/global_settings.php lib/api_automation.php lib/html.php
-#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
-#: user_admin.php user_domains.php user_group_admin.php utilities.php
-msgid "Disabled"
-msgstr "Вимкнен"
-
-#: data_sources.php include/global_arrays.php include/global_settings.php
-#: managers.php plugins.php pollers.php user_admin.php user_domains.php
-#: user_group_admin.php
-msgid "Enable"
-msgstr "Ввімкнути"
-
-#: pollers.php utilities.php
-msgid "Idle"
-msgstr "Бездіяльність"
-
-#: tree.php
-msgid "Manual"
-msgstr "Вручну"
-
-#: include/global_arrays.php
-msgid "Monthly"
-msgstr "Щомісяця"
-
-#: include/global_arrays.php
-msgid "Networks"
-msgstr "Мережі"
-
-#: include/global_arrays.php include/global_settings.php lib/html_reports.php
-#: user_admin.php
-msgid "Never"
-msgstr "Ніколи"
-
-#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
-#: utilities.php
-msgid "Refresh"
-msgstr "Оновити"
-
-#: pollers.php utilities.php
-msgid "Running"
-msgstr "Працює"
-
-#: pollers.php
-msgid "Threads"
-msgstr "Потоки"
-
-#: include/global_arrays.php
-msgid "Weekly"
-msgstr "Щотижня"
 
 #: automation_tree_rules.php
 msgid "An attempt was made to perform a SQL injection in Tree automation"
@@ -1163,6 +940,10 @@ msgstr "Критерій Створення Дерева"
 #, php-format
 msgid "Tree Rule Selection [edit: %s]"
 msgstr "Правило Вибору Дерева [редагування: %s]"
+
+#: bin/legacy-discovered-device-add.php
+msgid "Added manually through device automation interface."
+msgstr "Додано вручну через інтерфейс автоматизації пристроїв."
 
 #: cactid.php
 msgid "Kadupul System Notice"
@@ -1309,62 +1090,6 @@ msgstr "Кількість Графіків, що використовують �
 #: color.php
 msgid "Unnamed Color"
 msgstr "Колір без назви"
-
-#: data_sources.php data_templates.php plugins.php
-msgid "Active"
-msgstr "Активно"
-
-#: data_sources.php data_templates.php graphs.php graphs_new.php host_templates.php lib/clog_webapi.php lib/html.php lib/html_reports.php plugins.php settings.php tree.php user_admin.php utilities.php
-msgid "All"
-msgstr "Усі"
-
-#: data_queries.php data_sources.php data_templates.php graphs_items.php include/global_arrays.php include/global_form.php lib/api_aggregate.php lib/html.php
-msgid "Data Source"
-msgstr "Джерело Даних"
-
-#: data_sources.php include/global_arrays.php lib/api_automation.php user_admin.php user_group_admin.php utilities.php
-msgid "Data Sources"
-msgstr "Джерела Даних"
-
-#: templates_import.php
-msgid "Exists"
-msgstr "Існує"
-
-#: utilities.php
-msgid "Failed"
-msgstr "Невдалі"
-
-#: lib/graphs.php
-msgid "Not Applicable"
-msgstr "Не застосовується"
-
-#: lib/api_automation.php lib/graphs.php templates_import.php
-msgid "Not Found"
-msgstr "Не Знайдено"
-
-#: lib/installer.php
-msgid "Passed"
-msgstr "Пройдено"
-
-#: data_sources.php data_templates.php lib/html.php
-msgid "Profile"
-msgstr "Профіль"
-
-#: lib/html.php utilities.php
-msgid "User"
-msgstr "Користувач"
-
-#: include/global_form.php lib/rrd.php utilities.php
-msgid "Value"
-msgstr "Значення"
-
-#: lib/installer.php
-msgid "Warning"
-msgstr "Застереження"
-
-#: lib/installer.php package_import.php
-msgid "Writable"
-msgstr "Записуване"
 
 #: data_input.php
 msgid "(Not In Use)"
@@ -1525,240 +1250,17 @@ msgstr "Перевірка Білого Списку зазнала невдач
 msgid "White List Verification Succeeded."
 msgstr "Перевірка Білого Списку Успішна."
 
-#: data_queries.php utilities.php
-msgid "Action"
-msgstr "Дія"
-
-#: data_queries.php host_templates.php lib/html.php lib/html_filter.php
-msgid "Add"
-msgstr "Додати"
-
-#: data_queries.php
-msgid "Add Data Source Name Suggested Name"
-msgstr "Додати Ім'я Запропоноване Джерелом Даних"
-
-#: data_queries.php
-msgid "Add Graph Title Suggested Name"
-msgstr "Додати Заголовок Графіку з Пропонованим Іменем"
-
-#: data_queries.php
-msgid "Associated Data Templates"
-msgstr "Пов'язані Шаблони Даних"
-
-#: data_queries.php host_templates.php include/global_arrays.php
-msgid "Associated Graph Templates"
-msgstr "Асоційовані Шаблони Графіків"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Associated Graph/Data Templates [edit: %s]"
-msgstr "Пов'язані Графіки/Шаблони Даних [редагування: %s]"
+msgid "%d Minutes"
+msgstr "%d Хвилин"
 
-#: data_queries.php
-msgid "Associated Graph/Data Templates [new]"
-msgstr "Пов'язані Графіки/Шаблони Даних [новий]"
-
-#: data_queries.php
-msgid "Association Read Only until XML file located"
-msgstr "Асоційовано тільки для читання, поки XML файл не буде знайдено"
-
-#: data_queries.php
-msgid "Click 'Continue' to Delete the following Data Query."
-msgid_plural "Click 'Continue' to Delete the following Data Queries."
-msgstr[0] "Клацніть 'Продовжити' для видалення наступного Запиту Даних."
-msgstr[1] "Клацніть 'Продовжити' для видалення наступних Запитів Даних."
-msgstr[2] "Клацніть 'Продовжити' для видалення наступних Запитів Даних."
-
-#: data_queries.php
-msgid "Click 'Continue' to delete the following Data Query Graph Association."
-msgstr "Клацніть 'Продовжити' для видалення наступного зв'язку Запиту Даних з Графіком."
-
-#: data_queries.php
-msgid "Click 'Continue' to duplicate the following Data Query."
-msgid_plural "Click 'Continue' to duplicate the following Data Queries."
-msgstr[0] "Натисніть 'Продовжити', щоб дублювати наступний запит даних."
-msgstr[1] "Натисніть 'Продовжити', щоб дублювати наступні запити даних."
-msgstr[2] "Натисніть 'Продовжити', щоб дублювати наступні запити даних."
-
-#: data_queries.php
-msgid "Could not locate XML file."
-msgstr "Не вдалось знайти XML файл."
-
-#: data_queries.php include/global_arrays.php include/global_form.php
-msgid "Data Input Method"
-msgstr "Метод Введення Даних"
-
-#: data_queries.php include/global_arrays.php lib/api_automation.php
-msgid "Data Queries"
-msgstr "Запити Даних"
-
-#: data_queries.php
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: pollers.php
 #, php-format
-msgid "Data Queries [edit: %s]"
-msgstr "Запити Даних [редагування: %s]"
-
-#: data_queries.php
-msgid "Data Queries that are in use cannot be Deleted. In use is defined as being referenced by either a Graph or a Graph Template."
-msgstr "Запити Даних котрі використовуються не можуть бути Видаленими. Використовуються означає, що на них посилаються Графік чи Шаблон Графіків."
-
-#: data_queries.php utilities.php
-msgid "Data Query Name"
-msgstr "Ім'я Запиту Даних"
-
-#: data_queries.php
-#, php-format
-msgid "Data Template - %s"
-msgstr "Шаблон Даних - %s"
-
-#: data_queries.php
-msgid "Delete Associated Graph"
-msgstr "Видалити Асоційований Графік"
-
-#: data_queries.php
-msgid "Delete Data Query"
-msgid_plural "Delete Data Queries"
-msgstr[0] "Видалити Запит Даних"
-msgstr[1] "Видалити Запити Даних"
-msgstr[2] "Видалити Запити Даних"
-
-#: data_queries.php data_templates.php graph_templates.php graphs.php
-#: host_templates.php include/global_arrays.php
-msgid "Duplicate"
-msgstr "Дублікат"
-
-#: data_queries.php
-msgid "Duplicate Data Query"
-msgid_plural "Duplicate Data Queries"
-msgstr[0] "Дублювати запит даних"
-msgstr[1] "Дублювати запити даних"
-msgstr[2] "Дублювати запити даних"
-
-#: data_queries.php
-msgid "Edit Data Query Settings"
-msgstr "Редагувати параметри запиту даних"
-
-#: data_queries.php
-msgid "Equation"
-msgstr "Відповідність"
-
-#: data_queries.php include/global_form.php lib/api_automation.php
-#: utilities.php
-msgid "Field Name"
-msgstr "Ім'я Поля"
-
-#: data_queries.php
-#, php-format
-msgid "Graph Name: %s"
-msgstr "Ім'я Графіку: %s"
-
-#: data_queries.php graph_templates.php graphs_new.php lib/api_automation.php
-msgid "Graph Template Name"
-msgstr "Ім'я Шаблону Графіків"
-
-#: data_queries.php
-msgid "If this Graph Template requires the Data Template Data Source to the left, select the correct XML output column and then to enable the mapping either check or toggle here."
-msgstr "Якщо для цього Шаблону Графіків потрібне Джерело Даних Шаблону Даних ліворуч, виберіть вірний вихідний стовпець XML, а потім, щоб увімкнути зіставлення, відмітьте тут."
-
-#: data_queries.php
-msgid "Mapped Graph Templates with Graphs are read only"
-msgstr "Замеппінговані Шаблони Графіків з Графіками тільки для читання"
-
-#: data_queries.php
-msgid "Mapping ID"
-msgstr "ID Меппінгу"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Down"
-msgstr "Перемістити Вниз"
-
-#: data_queries.php lib/api_automation.php lib/html.php lib/html_reports.php
-#: tree.php
-msgid "Move Up"
-msgstr "Перемістити Догори"
-
-#: data_queries.php graph_templates.php include/global_form.php
-#: lib/installer.php lib/vdef.php managers.php pollers.php user_admin.php
-#: user_domains.php utilities.php
-msgid "Name"
-msgstr "Ім'я"
-
-#: data_queries.php lib/html_reports.php
-msgid "Name Format:"
-msgstr "Формат назви:"
-
-#: data_queries.php
-msgid "No Data Queries Found"
-msgstr "Не знайдено Запитів Даних"
-
-#: data_queries.php
-msgid "No Graph Templates Defined."
-msgstr "Шаблонів Графіків не Визначено."
-
-#: data_queries.php
-msgid "No Suggested Values Found"
-msgstr "Не знайдено Пропонованих Значень"
-
-#: data_queries.php tree.php
-msgid "Order"
-msgstr "Порядок"
-
-#: data_queries.php
-msgid "Remove Data Query Graph Template"
-msgstr "Видалити Шаблон Графіків Запиту Даних"
-
-#: data_queries.php
-msgid "Successfully located XML file"
-msgstr "XML файл успішно знайдено"
-
-#: data_queries.php
-msgid "Suggested Value"
-msgstr "Пропоноване Значення"
-
-#: data_queries.php
-msgid "Suggested Values - Data Sources"
-msgstr "Пропоновані Значення - Джерела Даних"
-
-#: data_queries.php
-msgid "Suggested Values - Graphs"
-msgstr "Пропоновані Значення - Графіки"
-
-#: data_queries.php
-msgid "Templates Using"
-msgstr "Шаблонів Використовує"
-
-#: data_queries.php
-msgid "The Data Input Method used to collect data for Data Sources associated with this Data Query."
-msgstr "Метод Введення Даних що використовується для Джерела Даних асоційованих з цим Запитом Даних."
-
-#: data_queries.php
-#, php-format
-msgid "The Data Query ID [%s] that you are trying to Edit does not exist.  Please run the repair_database.php CLI script to resolve this database issue."
-msgstr "Запит даних з ID [%s], який ви намагаєтеся редагувати, не існує. Запустіть CLI-скрипт repair_database.php, щоб усунути цю проблему бази даних."
-
-#: data_queries.php graph_templates.php
-msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
-msgstr "Внутрішній ID для цього Шаблону Графіків. Корисний при виконанні відлагодження та автоматизації."
-
-#: data_queries.php
-msgid "The name of this Data Query."
-msgstr "Ім'я Запиту Даних."
-
-#: data_queries.php
-msgid "The number of Graph Templates using this Data Query."
-msgstr "Кількість Шаблонів Графіків, що використовують цей Запит Даних."
-
-#: data_queries.php
-msgid "The number of Graphs using this Data Query."
-msgstr "Кількість Графіків, що використовують цей Запит Даних."
-
-#: data_queries.php
-msgid "This Data Query form has expired. Open the data query again and use its current form."
-msgstr "Термін дії цієї форми запиту даних закінчився. Відкрийте запит даних знову та скористайтеся його поточною формою."
-
-#: data_queries.php include/global_form.php
-msgid "XML Path"
-msgstr "Шлях до XML"
+msgid "%d Seconds"
+msgstr "%d Секунд"
 
 #: data_sources.php
 msgid "(From Data Template)"
@@ -1773,9 +1275,19 @@ msgstr "(З Пристрою: %s)"
 msgid "1 Minute"
 msgstr "1 Хвилина"
 
+#: data_sources.php data_templates.php
+msgid "Active"
+msgstr "Активно"
+
 #: data_sources.php include/global_arrays.php
 msgid "Aggregates"
 msgstr "Агреговане"
+
+#: data_sources.php data_templates.php graphs.php graphs_new.php
+#: lib/clog_webapi.php lib/html.php lib/html_reports.php settings.php tree.php
+#: user_admin.php utilities.php
+msgid "All"
+msgstr "Усі"
 
 #: data_sources.php
 msgid "Bad Indexes"
@@ -1837,6 +1349,12 @@ msgstr "Користувацькі Дані [введення даних: %s]"
 msgid "Damaged Data Source Name"
 msgstr "Ім'я пошкодженого Джерела Даних"
 
+#: data_sources.php data_templates.php graphs_items.php
+#: include/global_arrays.php include/global_form.php lib/api_aggregate.php
+#: lib/html.php
+msgid "Data Source"
+msgstr "Джерело Даних"
+
 #: data_sources.php
 msgid "Data Source Debug"
 msgstr "Відлагодження Джерела Даних"
@@ -1857,6 +1375,11 @@ msgstr "Поля Елементів Джерела Даних"
 #: data_sources.php utilities.php
 msgid "Data Source Name"
 msgstr "І'мя Джерела Даних"
+
+#: data_sources.php include/global_arrays.php lib/api_automation.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Data Sources"
+msgstr "Джерела Даних"
 
 #: data_sources.php
 #, php-format
@@ -1907,6 +1430,11 @@ msgstr[2] "Видалити всі <strong>Графіки</strong> що поси
 msgid "Device"
 msgstr "Пристрій"
 
+#: data_sources.php include/global_arrays.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php
+msgid "Disable"
+msgstr "Вимкнути"
+
 #: data_sources.php
 msgid "Disable Data Source"
 msgid_plural "Disable Data Sources"
@@ -1917,6 +1445,13 @@ msgstr[2] "Вимкнути Джерела Даних"
 #: data_sources.php
 msgid "Disable Data Source."
 msgstr "Вимкнути Джерело Даних."
+
+#: data_sources.php data_templates.php include/global_arrays.php
+#: include/global_settings.php lib/api_automation.php lib/html.php
+#: lib/html_reports.php lib/html_utility.php managers.php pollers.php
+#: user_admin.php user_domains.php user_group_admin.php utilities.php
+msgid "Disabled"
+msgstr "Вимкнен"
 
 #: data_sources.php
 msgid "Edit Data Template."
@@ -1930,6 +1465,12 @@ msgstr "Редагувати Пристрій."
 #, php-format
 msgid "Edit Graph: '%s'."
 msgstr "Редагувати Графік: '%s'."
+
+#: data_sources.php include/global_arrays.php include/global_settings.php
+#: managers.php pollers.php user_admin.php user_domains.php
+#: user_group_admin.php
+msgid "Enable"
+msgstr "Ввімкнути"
 
 #: data_sources.php
 msgid "Enable Data Source"
@@ -1957,7 +1498,7 @@ msgstr[0] "Не чіпати <strong>Графік</strong>."
 msgstr[1] "Не чіпати всі <strong>Графіки</strong>."
 msgstr[2] "Не чіпати всі <strong>Графіки</strong>."
 
-#: data_sources.php data_templates.php lib/import.php package_import.php
+#: data_sources.php data_templates.php lib/import.php
 msgid "New"
 msgstr "Новий"
 
@@ -1997,6 +1538,10 @@ msgstr "Сирота"
 msgid "Poller Interval"
 msgstr "Інтервал Поллера"
 
+#: data_sources.php data_templates.php lib/html.php
+msgid "Profile"
+msgstr "Профіль"
+
 #: data_sources.php
 msgid "RRDtool Tune Info"
 msgstr "Інформація налаштувань RRDtool"
@@ -2016,12 +1561,17 @@ msgstr[2] "Перепризначити Пропоноване Іменуван�
 msgid "Selected Data Template"
 msgstr "Обраний Шаблон Даних"
 
+#: data_sources.php data_templates.php lib/api_automation.php
+#: lib/html_reports.php lib/installer.php managers.php pollers.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Status"
+msgstr "Стан"
+
 #: data_sources.php
 msgid "Supplemental Data Template Data"
 msgstr "Додаткові Дані Шаблону Даних"
 
-#: data_sources.php package_import.php templates_import.php user_admin.php
-#: user_group_admin.php
+#: data_sources.php user_admin.php user_group_admin.php
 msgid "Template Name"
 msgstr "Ім`я Шаблона"
 
@@ -2150,6 +1700,10 @@ msgstr "Шаблони Даних, не можуть бути Видаленим
 msgid "Delete Data Template(s)"
 msgstr "Видалити Шаблон(и) Даних"
 
+#: data_templates.php graph_templates.php graphs.php include/global_arrays.php
+msgid "Duplicate"
+msgstr "Дублікат"
+
 #: data_templates.php
 msgid "Duplicate Data Template(s)"
 msgstr "Копіювати Шаблон Даних"
@@ -2219,7 +1773,7 @@ msgstr "Це значення вимкнено через те, що його з
 msgid "This value is disabled due to its value either being derived from the Device or a special Data Query object that keeps track of critical Data Query associations."
 msgstr "Це значення вимкнено через те, що його значення отримано з Пристрою або спеціального об’єкту Запиту Даних, який відстежує зв’язки критичних даних Запиту Даних."
 
-#: data_templates.php graph_templates.php host_templates.php
+#: data_templates.php graph_templates.php
 msgid "Title Format:"
 msgstr "Формат Заголовка:"
 
@@ -2305,7 +1859,7 @@ msgid "Kadupul Real-time Graphing"
 msgstr "Графіки Реального часу Kadupul"
 
 #: graph_realtime.php include/auth.php lib/functions.php
-#: templates/platform/permission_denied.html.twig
+#: templates/platform/permission_denied.html.twig tree.php
 msgid "Permission Denied"
 msgstr "Доступ заборонено"
 
@@ -2378,6 +1932,10 @@ msgstr "Елементи Введення Графіку"
 msgid "Graph Template Items [edit: %s]"
 msgstr "Елементи Шаблону Графіків [редагування: %s]"
 
+#: graph_templates.php graphs_new.php lib/api_automation.php
+msgid "Graph Template Name"
+msgstr "Ім'я Шаблону Графіків"
+
 #: graph_templates.php
 msgid "Graph Template Options"
 msgstr "Опції Шаблону Графіків"
@@ -2411,6 +1969,11 @@ msgstr "Ширина Графіку"
 #: graph_templates.php
 msgid "Image Format"
 msgstr "Формат Зображення"
+
+#: graph_templates.php include/global_form.php lib/installer.php lib/vdef.php
+#: managers.php pollers.php user_admin.php user_domains.php utilities.php
+msgid "Name"
+msgstr "Ім'я"
 
 #: graph_templates.php
 msgid "No Graph Templates Found"
@@ -2449,6 +2012,10 @@ msgstr "Формат зображень за замовчуванням для �
 #: graph_templates.php
 msgid "The default size of the resulting Graphs."
 msgstr "Розмір за замовчуванням для Графіків."
+
+#: graph_templates.php
+msgid "The internal ID for this Graph Template.  Useful when performing automation or debugging."
+msgstr "Внутрішній ID для цього Шаблону Графіків. Корисний при виконанні відлагодження та автоматизації."
 
 #: graph_templates.php
 msgid "The name of this Graph Template."
@@ -2811,7 +2378,7 @@ msgstr "Графік [редагування: %s]"
 msgid "Graph [new]"
 msgstr "Графік [новий]"
 
-#: graphs.php spikekill.php
+#: graphs.php
 msgid "Graph access denied"
 msgstr "Доступ до графіка заборонено"
 
@@ -3053,153 +2620,6 @@ msgstr "Сторінка документації '%s' недосяжна лок
 msgid "WARNING: Kadupul Page:%s for User:%s Generated a Fatal Error %d!"
 msgstr "ПОПЕРЕДЖЕННЯ: сторінка Kadupul:%s для користувача:%s спричинила критичну помилку %d!"
 
-#: host_templates.php
-msgid "Add Data Query"
-msgstr "Додати Запит Даних"
-
-#: host_templates.php
-msgid "Add Data Query to Device Template"
-msgstr "Додати запит даних до шаблону пристрою"
-
-#: host_templates.php
-msgid "Add Graph Template"
-msgstr "Додати Шаблон Графіків"
-
-#: host_templates.php
-msgid "Add Graph Template to Device Template"
-msgstr "Додати шаблон графіка до шаблону пристрою"
-
-#: host_templates.php
-msgid "Associated Data Queries"
-msgstr "Пов'язані Запити Даних"
-
-#: host_templates.php include/global_form.php
-msgid "Class"
-msgstr "Клас"
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Data Queries will be disassociated from the Device Template."
-msgstr "Натисніть 'Продовжити', щоб видалити зв'язок таких запитів даних із шаблоном пристрою."
-
-#: host_templates.php
-msgid "Click 'Continue' and the following Graph Template will be disassociated from the Device Template."
-msgstr "Натисніть 'Продовжити', щоб видалити зв'язок такого шаблону графіка із шаблоном пристрою."
-
-#: host_templates.php
-msgid "Click 'Continue' to Synchronize Devices associated with the selected Device Template(s).  Note that this action may take some time depending on the number of Devices mapped to the Device Template."
-msgstr "Натисніть 'Продовжити', щоб синхронізувати пристрої, пов'язані з вибраними шаблонами пристроїв. Зауважте, що ця дія може тривати певний час залежно від кількості пристроїв, прив'язаних до шаблону."
-
-#: host_templates.php
-msgid "Click 'Continue' to delete the following Device Template(s)."
-msgstr "Клацніть 'Продовжити', щоб видалити наступні Шаблони Пристроїв."
-
-#: host_templates.php
-msgid "Click 'Continue' to duplicate the following Device Template(s).  Optionally change the title for the new Device Template(s)."
-msgstr "Клацніть 'Продовжити', щоб скопіювати наступні Шаблони Пристроїв. За бажанням ви можете змінити заголовок для нових Шаблонів Пристроїв."
-
-#: host_templates.php
-#, php-format
-msgid "Data Query Name: %s"
-msgstr "Назва запиту даних: %s"
-
-#: host_templates.php
-msgid "Default Submit Button"
-msgstr "Типова кнопка надсилання"
-
-#: host_templates.php
-msgid "Delete Device Template(s)"
-msgstr "Видалити Шаблони Пристроїв"
-
-#: host_templates.php
-msgid "Delete Item from Device Template"
-msgstr "Видалити елемент із шаблону пристрою"
-
-#: host_templates.php
-msgid "Device Class"
-msgstr "Правила Пристроїв"
-
-#: host_templates.php lib/api_automation.php
-msgid "Device Template Name"
-msgstr "Назва шаблону пристрою"
-
-#: host_templates.php include/global_arrays.php
-msgid "Device Templates"
-msgstr "Шаблони пристроїв"
-
-#: host_templates.php
-#, php-format
-msgid "Device Templates [edit: %s]"
-msgstr "Шаблони пристроїв [редагування: %s]"
-
-#: host_templates.php
-msgid "Device Templates [new]"
-msgstr "Шаблони пристроїв [новий]"
-
-#: host_templates.php
-msgid "Device Templates in use cannot be Deleted.  In use is defined as being referenced by a Device."
-msgstr "Шаблони пристроїв, що використовуються, не можна видалити. Використовуваним вважається шаблон, на який посилається пристрій."
-
-#: host_templates.php
-msgid "Devices Using"
-msgstr "Пристрої, що використовують"
-
-#: host_templates.php
-msgid "Duplicate Device Template(s)"
-msgstr "Скопіювати Шаблони Пристроїв"
-
-#: host_templates.php
-#, php-format
-msgid "Graph Template Name: %s"
-msgstr "Назва шаблону графіка: %s"
-
-#: host_templates.php
-msgid "Has Devices"
-msgstr "Має пристрої"
-
-#: host_templates.php
-msgid "No Device Templates Found"
-msgstr "Шаблони пристроїв не знайдені"
-
-#: host_templates.php
-msgid "No associated data queries."
-msgstr "Немає пов'язаних Запитів Даних."
-
-#: host_templates.php
-msgid "No associated graph templates."
-msgstr "Немає пов'язаних шаблонів графіків."
-
-#: host_templates.php
-msgid "Remove Data Input Field"
-msgstr "Видалити Поле Введення Даних"
-
-#: host_templates.php
-msgid "Sync Devices"
-msgstr "Синхронізація Пристроїв"
-
-#: host_templates.php
-msgid "Sync Devices to Device Template(s)"
-msgstr "Синхронізувати пристрої з шаблонами пристроїв"
-
-#: host_templates.php
-msgid "The Class of this Device Template.  The Class Name should be representative of its function."
-msgstr "Клас цього шаблону пристрою. Назва класу має відображати його призначення."
-
-#: host_templates.php
-msgid "The internal database ID for this Device Template.  Useful when performing automation or debugging."
-msgstr "Внутрішній ID бази даних для цього шаблону пристрою. Корисно під час автоматизації або налагодження."
-
-#: host_templates.php
-msgid "The name of this Device Template."
-msgstr "Назва цього шаблону пристрою."
-
-#: host_templates.php
-msgid "The number of Devices using this Device Template."
-msgstr "Кількість пристроїв, що використовують цей шаблон пристрою."
-
-#: host_templates.php include/global_arrays.php
-msgid "Unassigned"
-msgstr "Не призначено"
-
 #: include/auth.php
 msgid "FATAL: You must be logged in to access this area of Kadupul."
 msgstr "КРИТИЧНО: Для доступу до цього розділу Kadupul потрібно увійти в систему."
@@ -3229,7 +2649,7 @@ msgstr "Наразі ввійти можуть лише адміністрато
 msgid "There is an Installation or Upgrade in progress."
 msgstr "Триває встановлення або оновлення."
 
-#: include/auth.php include/global_settings.php package_import.php plugins.php
+#: include/auth.php include/global_settings.php
 #: templates/platform/permission_denied.html.twig
 msgid "Version"
 msgstr "Версія"
@@ -3306,12 +2726,12 @@ msgstr "%d мегабайт"
 msgid "%d Min"
 msgstr "%d хв"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Month"
 msgstr "%d Місяць"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Months"
 msgstr "%d Місяців"
@@ -3321,17 +2741,17 @@ msgstr "%d Місяців"
 msgid "%d Threads"
 msgstr "%d Потоків"
 
-#: include/global_arrays.php rrdcleaner.php
+#: include/global_arrays.php
 #, php-format
 msgid "%d Week"
 msgstr "%d Тиждень"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Weeks"
 msgstr "%d Тижнів"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 #, php-format
 msgid "%d Year"
 msgstr "%d Рік"
@@ -3470,7 +2890,6 @@ msgid "Access Points, Controllers"
 msgstr "Точки доступу, контролери"
 
 #: include/global_arrays.php lib/api_automation.php lib/html_reports.php
-#: plugins.php
 msgid "Actions"
 msgstr "Дії"
 
@@ -3562,6 +2981,10 @@ msgstr "Квітень"
 #: include/global_arrays.php
 msgid "Arabic"
 msgstr "Арабська"
+
+#: include/global_arrays.php
+msgid "Associated Graph Templates"
+msgstr "Асоційовані Шаблони Графіків"
 
 #: include/global_arrays.php
 msgid "Attached GIF Image"
@@ -3773,6 +3196,10 @@ msgstr "DES"
 msgid "DEVEL - Developer DEBUG Level"
 msgstr "DEVEL — Рівень DEBUG для розробників"
 
+#: include/global_arrays.php include/global_settings.php
+msgid "Daily"
+msgstr "Щоденно"
+
 #: include/global_arrays.php
 msgid "Dark"
 msgstr "Темна"
@@ -3813,6 +3240,10 @@ msgstr "Поле введення даних збережено. Необхід�
 msgid "Data Input Fields"
 msgstr "Поля введення даних"
 
+#: include/global_arrays.php include/global_form.php
+msgid "Data Input Method"
+msgstr "Метод Введення Даних"
+
 #: include/global_arrays.php
 msgid "Data Input Methods"
 msgstr "Методи Введення Даних"
@@ -3833,6 +3264,10 @@ msgstr "Вхідні дані для методу не входять до бі�
 msgid "Data Profiles"
 msgstr "Профілі Даних"
 
+#: include/global_arrays.php lib/api_automation.php
+msgid "Data Queries"
+msgstr "Запити Даних"
+
 #: include/global_arrays.php tree.php
 msgid "Data Query Index"
 msgstr "Індекс запиту даних"
@@ -3845,7 +3280,7 @@ msgstr "Запит даних не знайдено під час експорт
 msgid "Data Source Item field holds a value the Data Source form would reject."
 msgstr "Поле елемента джерела даних містить значення, яке форма джерела даних відхилить."
 
-#: include/global_arrays.php include/global_form.php package_import.php
+#: include/global_arrays.php include/global_form.php
 msgid "Data Source Profile"
 msgstr "Профіль джерела даних"
 
@@ -3921,6 +3356,15 @@ msgstr "Шаблон пристрою не знайдено під час екс
 #: include/global_arrays.php
 msgid "Device Template updated.  Remember to Sync Devices to push all changes to Devices that use this Device Template."
 msgstr "Шаблон пристрою оновлено. Не забудьте виконати синхронізацію пристроїв, щоб застосувати всі зміни до пристроїв, які використовують цей шаблон."
+
+#: include/global_arrays.php
+msgid "Device Templates"
+msgstr "Шаблони пристроїв"
+
+#: include/global_arrays.php lib/api_automation.php pollers.php tree.php
+#: user_admin.php user_group_admin.php utilities.php
+msgid "Devices"
+msgstr "Пристрої"
 
 #: include/global_arrays.php
 msgid "Disabled/Manual"
@@ -4007,7 +3451,7 @@ msgstr "Переіндексація виконуватиметься під ч�
 msgid "Export Results"
 msgstr "Експортувати результати"
 
-#: include/global_arrays.php templates_export.php
+#: include/global_arrays.php
 msgid "Export Templates"
 msgstr "Шаблони Експорту"
 
@@ -4517,6 +3961,10 @@ msgid "Month(s), Day of Week"
 msgstr "Місяці, день тижня"
 
 #: include/global_arrays.php
+msgid "Monthly"
+msgstr "Щомісяця"
+
+#: include/global_arrays.php
 msgid "Multiple LDAP/AD Domains"
 msgstr "Кілька доменів LDAP/AD"
 
@@ -4543,6 +3991,15 @@ msgstr "Мережевий маршрутизатор"
 #: include/global_arrays.php
 msgid "Network Switch"
 msgstr "Мережевий комутатор"
+
+#: include/global_arrays.php
+msgid "Networks"
+msgstr "Мережі"
+
+#: include/global_arrays.php include/global_settings.php lib/html_reports.php
+#: user_admin.php
+msgid "Never"
+msgstr "Ніколи"
 
 #: include/global_arrays.php lib/html_form_template.php
 msgid "New Graphs"
@@ -4707,7 +4164,7 @@ msgstr "Пов'язане з принтерами"
 msgid "RRD Check"
 msgstr "Запустити Перевірку"
 
-#: include/global_arrays.php include/global_settings.php rrdcleaner.php
+#: include/global_arrays.php include/global_settings.php
 msgid "RRD Cleaner"
 msgstr "Очищувач RRD"
 
@@ -4790,6 +4247,10 @@ msgstr "SHA-384"
 #: include/global_arrays.php
 msgid "SHA-512"
 msgstr "SHA-512"
+
+#: include/global_arrays.php utilities.php
+msgid "SNMP"
+msgstr "SNMP"
 
 #: include/global_arrays.php
 msgid "SNMP Desc"
@@ -5091,7 +4552,7 @@ msgstr "Елементи правил дерева"
 msgid "Tree Rules"
 msgstr "Правила Дерев"
 
-#: include/global_arrays.php tree.php user_admin.php user_group_admin.php
+#: include/global_arrays.php user_admin.php user_group_admin.php
 msgid "Trees"
 msgstr "Дерева"
 
@@ -5161,6 +4622,10 @@ msgid "Unable to increase size of password field, please check permission of db 
 msgstr "Не вдалося збільшити розмір поля пароля, перевірте дозвіл користувача бази даних"
 
 #: include/global_arrays.php
+msgid "Unassigned"
+msgstr "Не призначено"
+
+#: include/global_arrays.php
 msgid "Unexpected error occurred"
 msgstr "Сталася неочікувана помилка"
 
@@ -5171,6 +4636,10 @@ msgstr "Необмежено"
 #: include/global_arrays.php
 msgid "Update Profile"
 msgstr "Оновити профіль"
+
+#: include/global_arrays.php
+msgid "Uptime"
+msgstr "Аптайм"
 
 #: include/global_arrays.php
 msgid "Use the First Handler Found"
@@ -5309,6 +4778,10 @@ msgstr "Середа"
 #: include/global_arrays.php
 msgid "Week(s)"
 msgstr "Тижні"
+
+#: include/global_arrays.php
+msgid "Weekly"
+msgstr "Щотижня"
 
 #: include/global_arrays.php
 msgid "West"
@@ -5821,6 +5294,10 @@ msgid "Choose the method you wish to use to collect data for this Data Input met
 msgstr "Виберіть метод збору даних для цього методу введення даних."
 
 #: include/global_form.php
+msgid "Class"
+msgstr "Клас"
+
+#: include/global_form.php
 msgid "Common Options"
 msgstr "Загальні параметри"
 
@@ -5832,7 +5309,7 @@ msgstr "Функція консолідації"
 msgid "Consolidation Functions"
 msgstr "Функції консолідації"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Create New from Template"
 msgstr "Створити новий із шаблону"
 
@@ -5852,7 +5329,7 @@ msgstr "Зберігання Даних"
 msgid "Data Source Active"
 msgstr "Джерело даних активне"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Data Source Overrides"
 msgstr "Профілі Джерела Даних"
 
@@ -5867,6 +5344,11 @@ msgstr "Тип джерела даних"
 #: include/global_form.php include/global_settings.php
 msgid "Default Timespan"
 msgstr "Типовий діапазон часу"
+
+#: include/global_form.php lib/api_automation.php lib/installer.php
+#: managers.php user_admin.php user_group_admin.php
+msgid "Description"
+msgstr "Опис"
 
 #: include/global_form.php
 msgid "Determines if the user account is locked."
@@ -5957,6 +5439,10 @@ msgstr "Зовнішній ID"
 msgid "External ID for linking Kadupul data to external monitoring systems."
 msgstr "Зовнішній ID для зв'язування даних Kadupul із зовнішніми системами моніторингу."
 
+#: include/global_form.php lib/api_automation.php utilities.php
+msgid "Field Name"
+msgstr "Ім'я Поля"
+
 #: include/global_form.php
 msgid "Field Type"
 msgstr "Тип поля"
@@ -6022,19 +5508,19 @@ msgstr "Тип елемента графіка"
 msgid "Graph Options"
 msgstr "Параметри графіка"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Height"
 msgstr "Висота шаблону графіка"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Image Format"
 msgstr "Формат зображення шаблону графіка"
 
-#: include/global_form.php include/global_settings.php package_import.php
+#: include/global_form.php include/global_settings.php
 msgid "Graph Template Width"
 msgstr "Ширина шаблону графіка"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Graph/Data Template Overrides"
 msgstr "Опції Шаблону Графіків"
 
@@ -6095,7 +5581,7 @@ msgstr "Скільки цифр RRDtool має передбачати для п�
 msgid "How many generations data is kept in the RRA."
 msgstr "Скільки поколінь даних зберігається в RRA."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "If checked, Kadupul will delete any Graph Items from both the Graph Template and associated Graphs that are not included in the imported Graph Template."
 msgstr "Якщо позначено, Kadupul видалить із шаблону графіка та пов'язаних графіків усі елементи графіка, яких немає в імпортованому шаблоні графіка."
 
@@ -6184,7 +5670,11 @@ msgstr "Позиція легенди (--legend-position=&lt;position&gt;)"
 msgid "Line Width (decimal)"
 msgstr "Товщина лінії (десяткове число)"
 
-#: include/global_form.php tree.php
+#: include/global_form.php include/global_settings.php lib/html.php
+msgid "Location"
+msgstr "Місцезнаходження"
+
+#: include/global_form.php
 msgid "Locked"
 msgstr "Заблоковано"
 
@@ -6368,7 +5858,7 @@ msgstr "Тільки Читання"
 msgid "Regular Expression Match"
 msgstr "Збіг із регулярним виразом"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Remove Orphaned Graph Items"
 msgstr "Видалити осиротілі елементи графіка"
 
@@ -6380,7 +5870,7 @@ msgstr "Тип перевпорядкування"
 msgid "Reordering of Graphs."
 msgstr "Перевпорядкування графіків."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Replace Data Query Suggested Value Patterns"
 msgstr "Замінити шаблони рекомендованих значень запитів даних"
 
@@ -6488,7 +5978,7 @@ msgstr "Ім'я користувача SNMP v3 для цього пристро�
 msgid "Scaling Options"
 msgstr "Параметри масштабування"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "Select the Data Source Profile.  The Data Source Profile controls polling interval, the data aggregation, and retention policy for the resulting Data Sources."
 msgstr "Виберіть профіль джерел даних. Профіль джерел даних визначає інтервал опитування, агрегацію даних і політику зберігання для створених джерел даних."
 
@@ -6584,11 +6074,11 @@ msgstr "Назва поля, яка використовуватиметься �
 msgid "The Graph Template that this Aggregate Template is based upon."
 msgstr "Шаблон графіка, на якому базується цей агрегований шаблон."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Height to be used when importing or updating Graph Templates."
 msgstr "Висота, що використовується під час імпорту або оновлення шаблонів графіків."
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Image Format to be used when importing or updating Graph Templates."
 msgstr "Формат зображення, що використовується під час імпорту або оновлення шаблонів графіків."
 
@@ -6608,7 +6098,7 @@ msgstr "Шаблон рядка заміни для використання я�
 msgid "The String Pattern (Regular Expression) to match against.<br>Enclosing '/' must <strong>NOT</strong> be provided!"
 msgstr "Шаблон рядка (регулярний вираз) для зіставлення.<br>Обрамлювальні '/' надавати <strong>НЕ</strong> потрібно!"
 
-#: include/global_form.php package_import.php
+#: include/global_form.php
 msgid "The Width to be used when importing or updating Graph Templates."
 msgstr "Ширина, що використовується під час імпорту або оновлення шаблонів графіків."
 
@@ -6856,6 +6346,10 @@ msgstr "Використання режиму згладжування вирі�
 msgid "VDEF Function"
 msgstr "Функція VDEF"
 
+#: include/global_form.php lib/rrd.php utilities.php
+msgid "Value"
+msgstr "Значення"
+
 #: include/global_form.php
 msgid "Vertical Label (--vertical-label)"
 msgstr "Вертикальний підпис (--vertical-label)"
@@ -6917,6 +6411,10 @@ msgid "X-Files Factor"
 msgstr "Коефіцієнт X-Files"
 
 #: include/global_form.php
+msgid "XML Path"
+msgstr "Шлях до XML"
+
+#: include/global_form.php
 msgid "[HRULE|VRULE]: The value of the graph item.<br/> [TICK]: The fraction for the tick line.<br/> [SHIFT]: The time offset in seconds."
 msgstr "[HRULE|VRULE]: значення елемента графіка.<br/> [TICK]: частка для лінії позначки.<br/> [SHIFT]: зміщення часу в секундах."
 
@@ -6955,6 +6453,11 @@ msgstr "%d стовпців"
 #, php-format
 msgid "%d High/Low Samples"
 msgstr "%d верхніх/нижніх вибірок"
+
+#: include/global_settings.php pollers.php
+#, php-format
+msgid "%d Minute"
+msgstr "%d Хвилина"
 
 #: include/global_settings.php
 #, php-format
@@ -7628,7 +7131,7 @@ msgstr "Розпізнавальне ім'я (DN) групи, членом як�
 msgid "Do you wish to periodically remove spikes from your graphs?  If so, select the frequency below."
 msgstr "Чи бажаєте ви періодично видаляти сплески з ваших графіків? Якщо так, виберіть частоту нижче."
 
-#: include/global_settings.php package_import.php
+#: include/global_settings.php
 msgid "Email"
 msgstr "Електронна пошта"
 
@@ -9843,6 +9346,14 @@ msgid "Device Status"
 msgstr "Стан пристрою"
 
 #: lib/api_automation.php
+msgid "Device Template Name"
+msgstr "Назва шаблону пристрою"
+
+#: lib/api_automation.php lib/html_utility.php pollers.php
+msgid "Down"
+msgstr "Оффлайн"
+
+#: lib/api_automation.php
 msgid "ERROR: IP ranges in the form of range1-range2 are no longer supported."
 msgstr "ПОМИЛКА: Діапазони IP у форматі range1-range2 більше не підтримуються."
 
@@ -9884,6 +9395,14 @@ msgstr "Відповідні об'єкти"
 msgid "Matching Objects [ %s ]"
 msgstr "Відповідні об'єкти [ %s ]"
 
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Down"
+msgstr "Перемістити Вниз"
+
+#: lib/api_automation.php lib/html.php lib/html_reports.php
+msgid "Move Up"
+msgstr "Перемістити Догори"
+
 #: lib/api_automation.php
 msgid "No Device Selection Criteria"
 msgstr "Немає критеріїв вибору пристроїв"
@@ -9903,6 +9422,10 @@ msgstr "Немає відповідних пристроїв"
 #: lib/api_automation.php
 msgid "No Tree Creation Criteria"
 msgstr "Немає критеріїв створення дерев"
+
+#: lib/api_automation.php lib/graphs.php
+msgid "Not Found"
+msgstr "Не Знайдено"
 
 #: lib/api_automation.php
 msgid "Not Up"
@@ -9956,10 +9479,13 @@ msgid "Type"
 msgstr "Тип"
 
 #: lib/api_automation.php lib/auth.php lib/clog_webapi.php lib/html_utility.php
-#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php
-#: package_import.php utilities.php
+#: lib/import.php lib/plugins.php lib/rrd.php lib/spikekill.php utilities.php
 msgid "Unknown"
 msgstr "Невідомо"
+
+#: lib/api_automation.php lib/html_utility.php
+msgid "Up"
+msgstr "Онлайн"
 
 #: lib/api_device.php
 msgid "Contact:"
@@ -10253,6 +9779,10 @@ msgstr "Без статистики"
 msgid "Oldest First"
 msgstr "Спочатку найстаріші"
 
+#: lib/clog_webapi.php managers.php
+msgid "Purge"
+msgstr "Очищення"
+
 #: lib/clog_webapi.php utilities.php
 msgid "Purge Log"
 msgstr "Очистити журнал"
@@ -10260,6 +9790,11 @@ msgstr "Очистити журнал"
 #: lib/clog_webapi.php
 msgid "Recaches"
 msgstr "Повторні кешування"
+
+#: lib/clog_webapi.php lib/html_graph.php lib/html_tree.php pollers.php
+#: utilities.php
+msgid "Refresh"
+msgstr "Оновити"
 
 #: lib/clog_webapi.php utilities.php
 msgid "SQL Calls"
@@ -10864,6 +10399,11 @@ msgstr "Метод"
 msgid "Method: SMTP"
 msgstr "Метод: SMTP"
 
+#: lib/functions.php lib/html.php lib/html_reports.php lib/spikekill.php
+#: pollers.php user_admin.php utilities.php
+msgid "N/A"
+msgstr "Н/Д"
+
 #: lib/functions.php lib/html_tree.php
 msgid "Non Query Based"
 msgstr "Не на основі запиту"
@@ -10971,6 +10511,10 @@ msgstr "Агрегований пристрій"
 msgid "Damaged Graph"
 msgstr "Пошкоджений графік"
 
+#: lib/graphs.php
+msgid "Not Applicable"
+msgstr "Не застосовується"
+
 #: lib/html.php
 msgid "#"
 msgstr "#"
@@ -11007,6 +10551,10 @@ msgstr "8x"
 #: lib/html.php
 msgid "Action failed"
 msgstr "Помилка виконання дії"
+
+#: lib/html.php lib/html_filter.php
+msgid "Add"
+msgstr "Додати"
 
 #: lib/html.php
 #, php-format
@@ -11403,6 +10951,10 @@ msgstr "Мітки часу"
 msgid "Use System Color"
 msgstr "Використовувати системний колір"
 
+#: lib/html.php utilities.php
+msgid "User"
+msgstr "Користувач"
+
 #: lib/html.php
 msgid "Zoom In"
 msgstr "Наблизити"
@@ -11446,6 +10998,10 @@ msgstr "Введіть коректний шлях до каталогу"
 #: lib/html_form.php
 msgid "Enter a valid file path"
 msgstr "Введіть коректний шлях до файлу"
+
+#: lib/html_form.php
+msgid "Export"
+msgstr "Експорт"
 
 #: lib/html_form.php
 msgid "File Found"
@@ -11849,6 +11405,10 @@ msgid "Multiple"
 msgstr "Кілька"
 
 #: lib/html_reports.php
+msgid "Name Format:"
+msgstr "Формат назви:"
+
+#: lib/html_reports.php
 msgid "New Report"
 msgstr "Новий звіт"
 
@@ -11872,7 +11432,7 @@ msgstr "Звіти не знайдені"
 msgid "Output Formatting"
 msgstr "Форматування виводу"
 
-#: lib/html_reports.php tree.php
+#: lib/html_reports.php
 msgid "Owner"
 msgstr "Власник"
 
@@ -12219,7 +11779,7 @@ msgstr "Новий шаблон графіка: %s"
 msgid "Package Files"
 msgstr "Файли пакета"
 
-#: lib/import.php package_import.php
+#: lib/import.php
 msgid "Unchanged"
 msgstr "Без змін"
 
@@ -12356,7 +11916,7 @@ msgstr "Тут наведено приклад налаштування прав
 msgid "Any tables created by plugins may have issues linked against Kadupul Core tables if the collation is not matched.   Please ensure your database is changed to 'utf8mb4_unicode_ci' by running the following: "
 msgstr "Таблиці, створені плагінами, можуть мати проблеми зі зв'язуванням з основними таблицями Kadupul, якщо не збігається порівняння (collation). Переконайтеся, що для вашої бази даних встановлено 'utf8mb4_unicode_ci', виконавши наступну команду: "
 
-#: lib/installer.php package_import.php plugins.php
+#: lib/installer.php
 msgid "Author"
 msgstr "Автор"
 
@@ -12639,7 +12199,7 @@ msgstr "Отримати довідку"
 msgid "Get Started"
 msgstr "Почати роботу"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Homepage"
 msgstr "Домашня сторінка"
 
@@ -12681,7 +12241,7 @@ msgstr "У разі виникнення проблем наполегливо �
 msgid "Input Validation Whitelist Protection"
 msgstr "Захист перевіркою вхідних даних за білим списком"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Install"
 msgstr "Встановити"
 
@@ -12702,7 +12262,7 @@ msgstr "Параметри встановлення:"
 msgid "Installation was started at %s, completed at %s"
 msgstr "Встановлення розпочато %s, завершено %s"
 
-#: lib/installer.php plugins.php
+#: lib/installer.php
 msgid "Installed"
 msgstr "Встановлено"
 
@@ -12835,7 +12395,7 @@ msgstr "Шаблонних графіків для типового пристр
 msgid "No templates were selected for import"
 msgstr "Жоден шаблон не вибрано для імпорту"
 
-#: lib/installer.php package_import.php
+#: lib/installer.php
 msgid "Not Writable"
 msgstr "Недоступний для запису"
 
@@ -12903,6 +12463,10 @@ msgstr "Рекомендації PHP ("
 #: lib/installer.php
 msgid "PHP is not in the server-configured installer allowlist or did not return the expected result"
 msgstr "PHP відсутній у налаштованому на сервері списку дозволених інсталяторів або не повернув очікуваного результату"
+
+#: lib/installer.php
+msgid "Passed"
+msgstr "Пройдено"
 
 #: lib/installer.php
 msgid "Path is not writable"
@@ -13317,8 +12881,16 @@ msgid "WARNING: Device Template for your Operating System Not Found.  You will n
 msgstr "ПОПЕРЕДЖЕННЯ: шаблон пристрою для вашої операційної системи не знайдено. Для моніторингу вашого сервера Kadupul потрібно імпортувати шаблони пристроїв або пакети Kadupul."
 
 #: lib/installer.php
+msgid "Warning"
+msgstr "Застереження"
+
+#: lib/installer.php
 msgid "Web"
 msgstr "Веб"
+
+#: lib/installer.php
+msgid "Writable"
+msgstr "Записуване"
 
 #: lib/installer.php
 msgid "YOU MUST MANUALLY CHANGE THE KADUPUL DATABASE TO REVERT ANY UPGRADE CHANGES THAT HAVE BEEN MADE.<br/>THE INSTALLER HAS NO METHOD TO DO THIS AUTOMATICALLY FOR YOU"
@@ -13593,7 +13165,7 @@ msgstr "Файл INFO плагіна має оголошувати корект�
 msgid "Plugin cannot be installed."
 msgstr "Неможливо встановити плагін."
 
-#: lib/plugins.php plugins.php
+#: lib/plugins.php
 msgid "Plugins"
 msgstr "Плагіни"
 
@@ -14716,330 +14288,10 @@ msgstr "Varbinds"
 msgid "You must select at least one notification object."
 msgstr "Потрібно вибрати принаймні один об'єкт сповіщення."
 
-#: package_import.php
-msgid "Automatically Trust Signer"
-msgstr "Автоматично довіряти підписувачу"
-
-#: package_import.php templates_import.php
-msgid "Changes/Differences"
-msgstr "Зміни/Відмінності"
-
-#: package_import.php
-msgid "Check the package repository file for files that should exist and find the one that is missing"
-msgstr "Перевірити файл сховища пакетів на наявність обов'язкових файлів і знайти відсутній"
-
-#: package_import.php
-msgid "Copyright"
-msgstr "Копіювати"
-
-#: package_import.php
-msgid "Device class"
-msgstr "Правила Пристроїв"
-
-#: package_import.php templates_import.php
-msgid "Differences"
-msgstr "Відмінності"
-
-#: package_import.php
-msgid "Error in Package"
-msgstr "Помилка в пакеті"
-
-#: package_import.php
-msgid "Error: Invalid file path."
-msgstr "Помилка: неприпустимий шлях до файлу."
-
-#: package_import.php
-msgid "File Differences for: "
-msgstr "Відмінності файлу для: "
-
-#: package_import.php
-msgid "Filename"
-msgstr "ім'я_правила"
-
-#: package_import.php
-msgid "If checked, Kadupul will automatically Trust the Signer for this and any future Packages by that author."
-msgstr "Якщо позначено, Kadupul автоматично довірятиме підписувачу для цього та всіх майбутніх пакетів цього автора."
-
-#: package_import.php
-msgid "Import Package Filenames [ None selected imports all, Check to import selectively ]"
-msgstr "Імпорт файлів пакета [ Якщо нічого не вибрано — імпортуються всі; позначте для вибіркового імпорту ]"
-
-#: package_import.php
-msgid "Import Package Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Імпорт шаблонів пакета [ Якщо нічого не вибрано — імпортуються всі; позначте для вибіркового імпорту ]"
-
-#: package_import.php
-msgid "In order to use this Plugin, you must first run the <b><i class=\"deviceUp\">genkey.php</i></b> script in the plugin directory.  Once that is complete, you will have a public and private key used to sign your packages."
-msgstr "Щоб використовувати цей плагін, спочатку потрібно запустити скрипт <b><i class=\"deviceUp\">genkey.php</i></b> у каталозі плагіна. Після цього у вас з'явиться відкритий і закритий ключі для підписування ваших пакетів."
-
-#: package_import.php
-msgid "Key Generation Required to Use Plugin"
-msgstr "Для використання плагіна потрібна генерація ключів"
-
-#: package_import.php
-msgid "Local Package Import File"
-msgstr "Локальний файл імпорту пакета"
-
-#: package_import.php templates_import.php
-msgid "Orphans"
-msgstr "Сирота"
-
-#: package_import.php
-msgid "Package"
-msgstr "Пакет"
-
-#: package_import.php
-msgid "Package Details"
-msgstr "Деталі пакетів"
-
-#: package_import.php
-msgid "Package Import"
-msgstr "Імпорт"
-
-#: package_import.php
-msgid "Package Key Information Not Found"
-msgstr "Ключову інформацію пакета не знайдено"
-
-#: package_import.php
-msgid "Package XML File Damaged."
-msgstr "XML-файл пакета пошкоджено."
-
-#: package_import.php
-msgid "Replace Data Source and Graph Template Suggested Value Records.  Graphs and Data Sources will take on new names after either a Data Query Reindex or by using the forced Replace Suggested Values process."
-msgstr "Замінити записи рекомендованих значень джерел даних і шаблонів графіків. Графіки та джерела даних отримають нові назви після переіндексації запиту даних або примусового запуску процесу заміни рекомендованих значень."
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available"
-msgstr "Докладніше див. у cacti.log. Можливо, сталася помилка ключа API, пакет було підроблено або розташування недоступне"
-
-#: package_import.php
-msgid "See the cacti.log for more information.  It could be that you had either an API Key error or the package was tampered with, or the location is not available."
-msgstr "Докладніше див. у cacti.log. Можливо, сталася помилка ключа API, пакет було підроблено або розташування недоступне."
-
-#: package_import.php templates_import.php
-msgid "Template Type"
-msgstr "Заголовок Шаблону"
-
-#: package_import.php
-msgid "The *.xml.gz file located on your Local machine to Upload and Import."
-msgstr "Файл *.xml.gz на вашому локальному комп'ютері для завантаження та імпорту."
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Import Failed"
-msgstr "Помилка імпорту пакета %s"
-
-#: package_import.php
-#, php-format
-msgid "The Package %s Imported Successfully"
-msgstr "Пакет %s успішно імпортовано"
-
-#: package_import.php
-msgid "The XML file appears to be invalid.  Please contact the package author"
-msgstr "Схоже, XML-файли недійсні. Зверніться до автора пакета"
-
-#: package_import.php
-msgid "The XML files for the package do not exist"
-msgstr "XML-файли для пакета не існують"
-
-#: package_import.php
-#, php-format
-msgid "The package \"%s\" download or validation failed"
-msgstr "Не вдалося завантажити або перевірити пакет \"%s\""
-
-#: package_import.php
-msgid "The package download or validation failed"
-msgstr "Не вдалося завантажити або перевірити пакет"
-
-#: package_import.php
-msgid "Unable to create temporary package file."
-msgstr "Не вдалося створити тимчасовий файл пакета."
-
-#: package_import.php
-msgid "You have not Trusted this Package Author.  If you wish to import, check the Automatically Trust Author checkbox"
-msgstr "Ви не додали цього автора пакета до довірених. Якщо ви хочете виконати імпорт, позначте прапорець «Автоматично довіряти автору»"
-
-#: plugins.php
-msgid "A description that the Plugin's author has given to the Plugin."
-msgstr "Опис плагіна, наданий його автором."
-
-#: plugins.php
-msgid "Actions available include 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-msgstr "Доступні дії: 'Install', 'Activate', 'Disable', 'Enable', 'Uninstall'."
-
-#: plugins.php
-msgid "Active/Installed"
-msgstr "Активний/Встановлений"
-
-#: plugins.php
-msgid "Are you sure you want to Uninstall?"
-msgstr "Ви впевнені, що хочете виконати видалення?"
-
-#: plugins.php
-msgid "Awaiting Configuration"
-msgstr "Очікує налаштування"
-
-#: plugins.php
-msgid "Awaiting Upgrade"
-msgstr "Очікує оновлення"
-
-#: plugins.php
-msgid "Configuration Issues"
-msgstr "Проблеми конфігурації"
-
-#: plugins.php
-msgid "Disable Plugin"
-msgstr "Вимкнути плагін"
-
-#: plugins.php
-msgid "Enable Plugin"
-msgstr "Увімкнути плагін"
-
-#: plugins.php
-msgid "Enable Plugin Locally"
-msgstr "Увімкнути плагін локально"
-
-#: plugins.php
-msgid "Install Plugin"
-msgstr "Встановити плагін"
-
-#: plugins.php
-msgid "Load Order"
-msgstr "Порядок завантаження"
-
-#: plugins.php
-msgid "Main / Remote Status"
-msgstr "Стан головного / віддаленого"
-
-#: plugins.php
-msgid "No Plugins Found"
-msgstr "Плагіни не знайдені"
-
-#: plugins.php
-msgid "Not Compatible"
-msgstr "Несумісно"
-
-#: plugins.php
-#, php-format
-msgid "Not Compatible, %s"
-msgstr "Несумісний, %s"
-
-#: plugins.php utilities.php
-msgid "Not Installed"
-msgstr "Не встановлено"
-
-#: plugins.php
-msgid "Order After Next Plugin"
-msgstr "Розташувати після наступного плагіна"
-
-#: plugins.php
-msgid "Order Before Previous Plugin"
-msgstr "Розташувати перед попереднім плагіном"
-
-#: plugins.php
-msgid "Plugin Description"
-msgstr "Опис плагіна"
-
-#: plugins.php
-msgid "Plugin Error"
-msgstr "Помилка плагіна"
-
-#: plugins.php
-msgid "Plugin Management"
-msgstr "Керування плагінами"
-
-#: plugins.php
-msgid "Plugin Name"
-msgstr "Назва плагіна"
-
-#: plugins.php
-msgid "Plugin directories cannot include spaces"
-msgstr "Назви каталогів плагінів не можуть містити пробілів"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory '%s' is missing setup.php"
-msgstr "У каталозі плагіна '%s' відсутній файл setup.php"
-
-#: plugins.php
-msgid "Plugin directory is missing!"
-msgstr "Каталог плагіна відсутній!"
-
-#: plugins.php
-#, php-format
-msgid "Plugin directory is not correct.  Should be '%s' but is '%s'"
-msgstr "Неправильний каталог плагіна. Має бути '%s', але вказано '%s'"
-
-#: plugins.php
-msgid "Plugin is integrated into Kadupul core"
-msgstr "Плагін інтегровано в ядро Kadupul"
-
-#: plugins.php
-msgid "Plugin is lacking an INFO file"
-msgstr "У плагіні відсутній файл INFO"
-
-#: plugins.php
-msgid "Plugin is not compatible"
-msgstr "Плагін несумісний"
-
-#: plugins.php
-msgid "Plugin is not compatible (Pre-1.x)"
-msgstr "Плагін несумісний (Pre-1.x)"
-
-#: plugins.php
-msgid "Requires"
-msgstr "Вимагає"
-
-#: plugins.php
-msgid "The author of this Plugin."
-msgstr "Автор цього плагіна."
-
-#: plugins.php
-msgid "The load order of the Plugin.  You can change the load order by first sorting by it, then moving a Plugin either up or down."
-msgstr "Порядок завантаження плагіна. Порядок завантаження можна змінити, спершу відсортувавши за цим полем, а потім перемістивши плагін угору або вниз."
-
-#: plugins.php
-msgid "The name for this Plugin.  The name is controlled by the directory it resides in."
-msgstr "Назва цього плагіна. Назва визначається каталогом, у якому він розташований."
-
-#: plugins.php
-msgid "The status of this Plugin."
-msgstr "Стан цього плагіна."
-
-#: plugins.php
-msgid "The version of this Plugin."
-msgstr "Версія цього плагіна."
-
-#: plugins.php
-msgid "This Plugin requires the following Plugins be installed first."
-msgstr "Цей плагін вимагає попереднього встановлення наведених нижче плагінів."
-
 #: plugins.php
 #, php-format
 msgid "Unable to Install Plugin.  The following Plugins must be installed first: %s"
 msgstr "Не вдалося встановити плагін. Спочатку потрібно встановити такі плагіни: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Install Plugin: %s"
-msgstr "Неможливо встановити плагін: %s"
-
-#: plugins.php
-#, php-format
-msgid "Unable to Uninstall.  This Plugin is required by: %s"
-msgstr "Неможливо видалити. Цей плагін потрібен для: %s"
-
-#: plugins.php
-msgid "Uninstall"
-msgstr "Видалити"
-
-#: plugins.php
-msgid "Uninstall Plugin"
-msgstr "Видалити плагін"
-
-#: plugins.php
-msgid "Uninstalling this Plugin will remove all Plugin Data and Settings.  If you really want to Uninstall the Plugin, click 'Uninstall' below.  Otherwise click 'Cancel'"
-msgstr "Видалення цього плагіна знищить усі його дані та налаштування. Якщо ви справді хочете видалити плагін, натисніть «Видалити» нижче. Інакше натисніть «Скасувати»"
 
 #: poller.php
 #, php-format
@@ -15208,6 +14460,10 @@ msgstr[2] "Увімкнути збирачі даних"
 msgid "Full Sync"
 msgstr "Повна синхронізація"
 
+#: pollers.php utilities.php
+msgid "Idle"
+msgstr "Бездіяльність"
+
 #: pollers.php
 msgid "If the remote database uses SSL to connect, check the checkbox below."
 msgstr "Якщо віддалена база даних використовує SSL для підключення, позначте прапорець нижче."
@@ -15239,6 +14495,10 @@ msgstr "Збирачі даних не знайдені"
 #: pollers.php
 msgid "Notes for this Data Collector's Database."
 msgstr "Примітки для бази даних цього збирача даних."
+
+#: pollers.php
+msgid "Pollers"
+msgstr "Поллери"
 
 #: pollers.php
 msgid "Polling Time"
@@ -15295,6 +14555,10 @@ msgstr "Ключ SSL віддаленої бази даних"
 #: pollers.php
 msgid "Remote Database User"
 msgstr "Користувач віддаленої бази даних"
+
+#: pollers.php utilities.php
+msgid "Running"
+msgstr "Працює"
 
 #: pollers.php
 msgid "SNMP Gets"
@@ -15442,6 +14706,10 @@ msgid "The user password to use to connect to the remote database."
 msgstr "Пароль користувача для підключення до віддаленої бази даних."
 
 #: pollers.php
+msgid "Threads"
+msgstr "Потоки"
+
+#: pollers.php
 msgid "TimeZone"
 msgstr "Часовий пояс"
 
@@ -15459,102 +14727,6 @@ msgstr "Ви вже використали це ім'я хоста бази да
 #, php-format
 msgid "You have already used this hostname '%s'.  Please enter a non-duplicate hostname."
 msgstr "Ви вже використали це ім'я хоста '%s'. Введіть інше ім'я хоста, яке не дублюється."
-
-#: rrdcleaner.php
-msgctxt "dropdown action"
-msgid "Archive"
-msgstr "Архівувати"
-
-#: rrdcleaner.php
-msgid "Archive All"
-msgstr "Архівувати все"
-
-#: rrdcleaner.php
-msgid "Archive All Unknown RRDfiles"
-msgstr "Архівувати всі невідомі RRD-файли"
-
-#: rrdcleaner.php
-msgid "Automatic local RRD cleanup is unavailable on Windows. Stop all RRD writers before manual cleanup."
-msgstr "Автоматичне локальне очищення RRD недоступне у Windows. Зупиніть усі процеси запису RRD перед ручним очищенням."
-
-#: rrdcleaner.php user_group_admin.php
-msgctxt "filter: reset"
-msgid "Clear"
-msgstr "Очистити"
-
-#: rrdcleaner.php
-msgid "DS ID"
-msgstr "ID DS"
-
-#: rrdcleaner.php
-msgid "DS Name"
-msgstr "Назва DS"
-
-#: rrdcleaner.php tree.php
-msgctxt "dropdown action"
-msgid "Delete"
-msgstr "Видалити"
-
-#: rrdcleaner.php
-msgid "Delete All"
-msgstr "Видалити все"
-
-#: rrdcleaner.php
-msgid "Delete All Unknown RRDfiles"
-msgstr "Видалити всі невідомі RRD-файли"
-
-#: rrdcleaner.php
-msgid "Deleted"
-msgstr "Видалено"
-
-#: rrdcleaner.php user_domains.php user_group_admin.php
-msgctxt "filter: use"
-msgid "Go"
-msgstr "Вперед"
-
-#: rrdcleaner.php
-msgid "Last Modified"
-msgstr "Востаннє змінено"
-
-#: rrdcleaner.php
-msgid "Last Scan:"
-msgstr "Останнє сканування:"
-
-#: rrdcleaner.php
-msgid "No unused RRD Files"
-msgstr "Немає невикористаних RRD-файлів"
-
-#: rrdcleaner.php
-msgid "RRD File Name"
-msgstr "Назва RRD-файлу"
-
-#: rrdcleaner.php
-msgid "RRD Files"
-msgstr "RRD-файли"
-
-#: rrdcleaner.php
-msgid "RRDfiles"
-msgstr "RRD-файли"
-
-#: rrdcleaner.php
-msgid "Rescan"
-msgstr "Пересканувати"
-
-#: rrdcleaner.php
-msgid "Size [KB]"
-msgstr "Розмір [КБ]"
-
-#: rrdcleaner.php
-msgid "Template ID"
-msgstr "ID шаблону"
-
-#: rrdcleaner.php
-msgid "Time Since Update"
-msgstr "Час від останнього оновлення"
-
-#: rrdcleaner.php
-msgid "Total Size [MB]:"
-msgstr "Загальний розмір [МБ]:"
 
 #: settings.php
 msgid "After you change the Graph Permission Model you should audit your Users and User Groups Effective Graph permission to ensure that you still have adequate control of your Graphs.  NOTE: If you want to restrict all Graphs at the Device or Graph Template Graph Permission Model, the default Graph Policy should be set to 'Deny'."
@@ -15837,15 +15009,6 @@ msgstr "наприклад, -77.0374678"
 msgid "example 38.889488"
 msgstr "наприклад, 38.889488"
 
-#: spikekill.php
-msgid "FATAL: Spike Kill Not Allowed"
-msgstr "КРИТИЧНО: Видалення сплесків заборонено"
-
-#: spikekill.php
-#, php-format
-msgid "FATAL: Spike Kill method '%s' is Invalid"
-msgstr "КРИТИЧНО: Метод видалення сплесків '%s' неприпустимий"
-
 #: src/IdentityAccess/Infrastructure/Legacy/NativeLocalLoginPolicy.php
 msgid "Your Kadupul administrator has forced complex passwords for logins and your current Kadupul password does not match the new requirements.  Therefore, you must change your password now."
 msgstr "Ваш адміністратор Kadupul увімкнув обов'язкові складні паролі для входу, і ваш поточний пароль Kadupul не відповідає новим вимогам. Тому ви повинні змінити пароль зараз."
@@ -15916,134 +15079,9 @@ msgstr "Стан віддаленого збирача даних:"
 msgid "You are now logged into <a href=\"%s\"><b>Kadupul</b></a>. You can follow these basic steps to get started."
 msgstr "Тепер ви увійшли до <a href=\"%s\"><b>Kadupul</b></a>. Щоб розпочати роботу, виконайте ці базові кроки."
 
-#: templates_export.php
-#, php-format
-msgid "Available Templates [%s]"
-msgstr "Доступні шаблони [%s]"
-
-#: templates_export.php
-msgid "Choose the Template to export to XML."
-msgstr "Виберіть шаблон для експорту в XML."
-
-#: templates_export.php
-msgid "Choose the format to output the resulting XML file in."
-msgstr "Виберіть формат виведення результуючого XML-файлу."
-
-#: templates_export.php
-msgid "Device Template to Export"
-msgstr "Шаблон пристрою для експорту"
-
-#: templates_export.php
-msgid "Include Dependencies"
-msgstr "Включати залежності"
-
-#: templates_export.php
-msgid "Output Format"
-msgstr "Формат виводу"
-
-#: templates_export.php
-msgid "Output to the Browser (raw XML)"
-msgstr "Вивести у браузер (необроблений XML)"
-
-#: templates_export.php
-msgid "Output to the Browser (within Kadupul)"
-msgstr "Вивести у браузер (у межах Kadupul)"
-
-#: templates_export.php
-msgid "Save File Locally"
-msgstr "Зберегти файл локально"
-
-#: templates_export.php
-msgid "Select the Template type that you wish to export from Kadupul."
-msgstr "Виберіть тип шаблону, який потрібно експортувати з Kadupul."
-
-#: templates_export.php
-msgid "Some templates rely on other items in Kadupul to function properly. It is highly recommended that you select this box or the resulting import may fail."
-msgstr "Деякі шаблони покладаються на інші елементи в Kadupul для коректної роботи. Наполегливо рекомендується встановити цей прапорець, інакше імпорт може завершитися помилкою."
-
-#: templates_export.php
-msgid "WARNING: Export Errors Encountered. Refresh Browser Window for Details!"
-msgstr "ПОПЕРЕДЖЕННЯ: під час експорту виникли помилки. Оновіть вікно браузера для перегляду деталей!"
-
-#: templates_export.php
-msgid "What would you like to export?"
-msgstr "Що ви бажаєте експортувати?"
-
-#: templates_import.php
-msgid "Dependencies"
-msgstr "Залежності"
-
-#: templates_import.php
-msgid "ERROR"
-msgstr "Помилка"
-
-#: templates_import.php
-msgid "Error in Template"
-msgstr "Помилка в шаблоні"
-
-#: templates_import.php
-msgid "Failed to access temporary folder, import functionality is disabled"
-msgstr "Не вдалося отримати доступ до тимчасової теки, функцію імпорту вимкнено"
-
-#: templates_import.php
-msgid "File Name"
-msgstr "Ім'я Поля"
-
-#: templates_import.php
-msgid "Import Files [ If Files are missing, locate and install before using ]"
-msgstr "Імпорт файлів [ Якщо файли відсутні, знайдіть і встановіть їх перед використанням ]"
-
-#: templates_import.php
-msgid "Import Template"
-msgstr "Імпортувати шаблон"
-
-#: templates_import.php
-msgid "Import Templates [ None selected imports all, Check to import selectively ]"
-msgstr "Імпорт шаблонів [ Якщо нічого не вибрано — імпортуються всі; позначте для вибіркового імпорту ]"
-
-#: templates_import.php
-#, php-format
-msgid "Met: %d"
-msgstr "Виконано: %d"
-
-#: templates_import.php
-msgid "Not Readable"
-msgstr "Недоступний для читання"
-
-#: templates_import.php
-#, php-format
-msgid "See the cacti.log for more information, and review the XML file for proper syntax.  The error details are shown below.<br><br><b>Errors:</b><br>%s"
-msgstr "Докладніше див. у cacti.log та перевірте коректність синтаксису XML-файлу. Деталі помилки наведено нижче.<br><br><b>Помилки:</b><br>%s"
-
-#: templates_import.php
-msgid "Some CDEF Items will not import due to an export error! Contact Template provider for an updated export."
-msgstr "Деякі елементи CDEF не будуть імпортовані через помилку експорту! Зверніться до постачальника шаблону по оновлений експорт."
-
-#: templates_import.php
-msgid "The Template Import Succeeded."
-msgstr "Імпорт шаблону виконано успішно."
-
-#: templates_import.php
-#, php-format
-msgid "The Template XML file \"%s\" validation failed"
-msgstr "Перевірка XML-файлу шаблону \"%s\" не вдалася"
-
-#: templates_import.php
-#, php-format
-msgid "Unmet: %d"
-msgstr "Невиконано: %d"
-
-#: tree.php
-msgid "A Tree must be locked in order to be edited."
-msgstr "Щоб редагувати дерево, його потрібно заблокувати."
-
 #: tree.php
 msgid "Add Root Branch"
 msgstr "Додати кореневу гілку"
-
-#: tree.php
-msgid "Add Tree"
-msgstr "Додати дерево"
 
 #: tree.php
 msgid "Alphabetic"
@@ -16066,47 +15104,8 @@ msgid "Branch Sorting"
 msgstr "Сортування гілок"
 
 #: tree.php
-msgid "Branches"
-msgstr "Гілки"
-
-#: tree.php
-msgid "Click 'Continue' to delete the following Tree."
-msgid_plural "Click 'Continue' to delete the following Trees."
-msgstr[0] "Натисніть 'Продовжити', щоб видалити таке дерево."
-msgstr[1] "Натисніть 'Продовжити', щоб видалити такі дерева."
-msgstr[2] "Натисніть 'Продовжити', щоб видалити такі дерева."
-
-#: tree.php
-msgid "Click 'Continue' to publish the following Tree."
-msgid_plural "Click 'Continue' to publish the following Trees."
-msgstr[0] "Натисніть 'Продовжити', щоб опублікувати таке дерево."
-msgstr[1] "Натисніть 'Продовжити', щоб опублікувати такі дерева."
-msgstr[2] "Натисніть 'Продовжити', щоб опублікувати такі дерева."
-
-#: tree.php
-msgid "Click 'Continue' to un-lock the following Tree."
-msgid_plural "Click 'Continue' to un-lock the following Trees."
-msgstr[0] "Натисніть 'Продовжити', щоб розблокувати таке дерево."
-msgstr[1] "Натисніть 'Продовжити', щоб розблокувати такі дерева."
-msgstr[2] "Натисніть 'Продовжити', щоб розблокувати такі дерева."
-
-#: tree.php
-msgid "Click 'Continue' to un-publish the following Tree."
-msgid_plural "Click 'Continue' to un-publish the following Trees."
-msgstr[0] "Натисніть 'Продовжити', щоб зняти з публікації таке дерево."
-msgstr[1] "Натисніть 'Продовжити', щоб зняти з публікації такі дерева."
-msgstr[2] "Натисніть 'Продовжити', щоб зняти з публікації такі дерева."
-
-#: tree.php
 msgid "Cut"
 msgstr "Вирізати"
-
-#: tree.php
-msgid "Delete Tree"
-msgid_plural "Delete Trees"
-msgstr[0] "Видалити дерево"
-msgstr[1] "Видалити дерева"
-msgstr[2] "Видалити дерева"
 
 #: tree.php
 msgid "Edit"
@@ -16117,20 +15116,12 @@ msgid "Edit Tree"
 msgstr "Редагувати дерево"
 
 #: tree.php
-msgid "Edited By"
-msgstr "Редагував"
-
-#: tree.php
-msgid "Finish Editing Tree"
-msgstr "Завершити редагування дерева"
-
-#: tree.php
 msgid "Inherit"
 msgstr "Успадковувати"
 
 #: tree.php
-msgid "Last Edited"
-msgstr "Востаннє редагувалося"
+msgid "Manual"
+msgstr "Вручну"
 
 #: tree.php
 msgid "Natural"
@@ -16141,28 +15132,8 @@ msgid "New Node"
 msgstr "Новий вузол"
 
 #: tree.php
-msgid "No Trees Found"
-msgstr "Дерева не знайдені"
-
-#: tree.php
 msgid "Paste"
 msgstr "Вставити"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Publish"
-msgstr "Опублікувати"
-
-#: tree.php
-msgid "Publish Tree"
-msgid_plural "Publish Trees"
-msgstr[0] "Опублікувати дерево"
-msgstr[1] "Опублікувати дерева"
-msgstr[2] "Опублікувати дерева"
-
-#: tree.php
-msgid "Published"
-msgstr "Опубліковано"
 
 #: tree.php
 msgid "Rename"
@@ -16173,48 +15144,8 @@ msgid "Site Name"
 msgstr "Назва майданчика"
 
 #: tree.php
-msgid "Sort Trees Ascending"
-msgstr "Сортувати дерева за зростанням"
-
-#: tree.php
-msgid "Sort Trees Descending"
-msgstr "Сортувати дерева за спаданням"
-
-#: tree.php
-msgid "The date that this Tree was last edited."
-msgstr "Дата останнього редагування цього дерева."
-
-#: tree.php
-msgid "The internal database ID for this Tree.  Useful when performing automation or debugging."
-msgstr "Внутрішній ID бази даних для цього дерева. Корисно під час автоматизації або налагодження."
-
-#: tree.php
-msgid "The last user to have modified this Tree."
-msgstr "Останній користувач, який змінював це дерево."
-
-#: tree.php
-msgid "The name by which this Tree will be referred to."
-msgstr "Назва, за якою посилатимуться на це дерево."
-
-#: tree.php
-msgid "The original author of this Tree."
-msgstr "Початковий автор цього дерева."
-
-#: tree.php
-msgid "The total number of Branches in this Tree."
-msgstr "Загальна кількість гілок у цьому дереві."
-
-#: tree.php
-msgid "The total number of Site Branches in this Tree."
-msgstr "Загальна кількість гілок майданчиків у цьому дереві."
-
-#: tree.php
-msgid "The total number of individual Devices in this Tree."
-msgstr "Загальна кількість окремих пристроїв у цьому дереві."
-
-#: tree.php
-msgid "The total number of individual Graphs in this Tree."
-msgstr "Загальна кількість окремих графіків у цьому дереві."
+msgid "This Tree form has expired. Open the tree again and use its current form."
+msgstr ""
 
 #: tree.php
 #, php-format
@@ -16226,10 +15157,6 @@ msgid "To Edit this tree, you must first lock it by pressing the Edit Tree butto
 msgstr "Щоб редагувати це дерево, спершу потрібно заблокувати його, натиснувши кнопку «Редагувати дерево»."
 
 #: tree.php
-msgid "To change the order of the trees, first sort by this column, press the up or down arrows once they appear."
-msgstr "Щоб змінити порядок дерев, спершу відсортуйте за цим стовпцем і натискайте стрілки вгору або вниз, коли вони з'являться."
-
-#: tree.php
 msgid "To edit the tree, you must first unlock it and then lock it as yourself"
 msgstr "Щоб редагувати дерево, потрібно спершу розблокувати його, а потім заблокувати від свого імені"
 
@@ -16237,50 +15164,10 @@ msgstr "Щоб редагувати дерево, потрібно спершу 
 msgid "Tree Items"
 msgstr "Елементи дерева"
 
-#: tree.php user_admin.php user_group_admin.php
-msgid "Tree Name"
-msgstr "Назва дерева"
-
 #: tree.php
 #, php-format
 msgid "Trees [edit: %s]"
 msgstr "Дерева [редагування: %s]"
-
-#: tree.php
-msgid "Trees [new]"
-msgstr "Дерева [нове]"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Lock"
-msgstr "Розблокувати"
-
-#: tree.php
-msgctxt "dropdown action"
-msgid "Un-Publish"
-msgstr "Зняти з публікації"
-
-#: tree.php
-msgid "Un-lock Tree"
-msgid_plural "Un-lock Trees"
-msgstr[0] "Розблокувати дерево"
-msgstr[1] "Розблокувати дерева"
-msgstr[2] "Розблокувати дерева"
-
-#: tree.php
-msgid "Un-publish Tree"
-msgid_plural "Un-publish Trees"
-msgstr[0] "Зняти дерево з публікації"
-msgstr[1] "Зняти дерева з публікації"
-msgstr[2] "Зняти дерева з публікації"
-
-#: tree.php
-msgid "Unpublished Trees cannot be viewed from the Graph tab"
-msgstr "Неопубліковані дерева не можна переглядати на вкладці «Графіки»"
-
-#: tree.php
-msgid "You do not have permission to modify this tree."
-msgstr "У вас немає дозволу змінювати це дерево."
 
 #: tree.php
 msgctxt "ordering of tree items"
@@ -16624,6 +15511,10 @@ msgid "Total Graphs"
 msgstr "Усього графіків"
 
 #: user_admin.php user_group_admin.php
+msgid "Tree Name"
+msgstr "Назва дерева"
+
+#: user_admin.php user_group_admin.php
 #, php-format
 msgid "Tree Permission %s"
 msgstr "Дозвіл дерева %s"
@@ -16707,6 +15598,10 @@ msgid "Choose what type of domain this is."
 msgstr "Виберіть тип цього домену."
 
 #: user_domains.php
+msgid "Clear Stored Search Password"
+msgstr ""
+
+#: user_domains.php
 msgid "Click 'Continue' to delete the following User Domain."
 msgid_plural "Click 'Continue' to delete the following User Domains."
 msgstr[0] "Натисніть 'Продовжити', щоб видалити такий домен користувачів."
@@ -16781,6 +15676,11 @@ msgstr "Введіть зрозумілу назву для цього доме�
 msgid "Field that will replace the email taken from LDAP. (on windows: mail) "
 msgstr "Поле, яке замінить електронну пошту, отриману з LDAP. (у Windows: mail) "
 
+#: user_domains.php user_group_admin.php
+msgctxt "filter: use"
+msgid "Go"
+msgstr "Вперед"
+
 #: user_domains.php
 msgid "If this checkbox is checked, users will be able to log in using this domain."
 msgstr "Якщо цей прапорець позначено, користувачі зможуть входити за допомогою цього домену."
@@ -16800,6 +15700,10 @@ msgstr "Нічого не вибрано"
 #: user_domains.php
 msgid "Protocol Version that the server supports."
 msgstr "Версія протоколу, яку підтримує сервер."
+
+#: user_domains.php
+msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
+msgstr ""
 
 #: user_domains.php
 msgid "Search base for searching the LDAP directory, such as <i>\"dc=win2kdomain,dc=local\"</i> or <i>\"ou=people,dc=domain,dc=local\"</i>."
@@ -16848,6 +15752,11 @@ msgstr "Дозволити користувачам цієї групи збер
 
 #: user_group_admin.php
 msgctxt "filter reset"
+msgid "Clear"
+msgstr "Очистити"
+
+#: user_group_admin.php
+msgctxt "filter: reset"
 msgid "Clear"
 msgstr "Очистити"
 
@@ -17078,6 +15987,10 @@ msgid "(User Removed)"
 msgstr "(Користувача видалено)"
 
 #: utilities.php
+msgid "Action"
+msgstr "Дія"
+
+#: utilities.php
 #, php-format
 msgid "Action[%s]"
 msgstr "Дія[%s]"
@@ -17204,6 +16117,10 @@ msgid "Data Query Cache Items"
 msgstr "Елементи кешу запитів даних"
 
 #: utilities.php
+msgid "Data Query Name"
+msgstr "Ім'я Запиту Даних"
+
+#: utilities.php
 msgid "Data Source Statistics Purged."
 msgstr "Статистику джерел даних очищено."
 
@@ -17272,6 +16189,10 @@ msgstr "Помилка: не вдається очистити журнал, н�
 #: utilities.php
 msgid "Estimated Maximum Records:"
 msgstr "Орієнтовна максимальна кількість записів:"
+
+#: utilities.php
+msgid "Failed"
+msgstr "Невдалі"
 
 #: utilities.php
 msgid "Field Value"
@@ -17458,6 +16379,10 @@ msgstr "Час наступного запуску:"
 #: utilities.php
 msgid "No items to poll"
 msgstr "Немає елементів для опитування"
+
+#: utilities.php
+msgid "Not Installed"
+msgstr "Не встановлено"
 
 #: utilities.php
 msgid "OID:"
@@ -17945,11 +16870,3 @@ msgstr "VDEF [новий]"
 #: vdef.php
 msgid "VDEFs that are in use cannot be Deleted. In use is defined as being referenced by a Graph or a Graph Template."
 msgstr "VDEF, які використовуються, не можна видалити. Використанням вважається наявність посилання з графіка або шаблону графіка."
-
-#: user_domains.php
-msgid "Clear Stored Search Password"
-msgstr ""
-
-#: user_domains.php
-msgid "Remove the stored search password, for example to bind anonymously. Leaving the password blank without this option keeps the stored value."
-msgstr ""

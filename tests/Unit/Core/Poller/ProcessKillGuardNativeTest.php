@@ -217,14 +217,14 @@ test('automation cancel and its process helpers signal only valid pids', functio
 
 test('a forced batch repair ignores reserved rows instead of probing them', function () {
     $source = file_get_contents(dirname(__DIR__, 4) . '/cli/batchgapfix.php');
-    preg_match('/\tif \(\$force\) \{(.*?)\n\tif \(!register_process_start/s', $source, $match);
+    preg_match('/(\t| {4})if \(\$force\) \{(.*?)\n\1if \(!register_process_start/s', $source, $match);
     expect($match)->not->toBeEmpty();
     $rows = array();
     foreach (reserved_pids() as $index => $pid) {
         $rows[] = array('pid' => $pid, 'tasktype' => 'batchgapfix', 'taskname' => 'child', 'taskid' => $index + 1);
     }
 
-    $result = run('$force = true; if ($force) {' . $match[1] . ' $GLOBALS["result"] = "reset";', $rows);
+    $result = run('$force = true; if ($force) {' . $match[2] . ' $GLOBALS["result"] = "reset";', $rows);
 
     expect($result['signals'])->toBe(array())
         ->and($result['result'])->toBe('reset');
