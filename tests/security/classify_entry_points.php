@@ -471,6 +471,30 @@ function walk(mixed $nodes, bool $declarations = true): iterable
     }
 }
 
+/**
+ * Every class a source file declares, in source order. The guard for a
+ * reviewed feature asks this of every source file once per route. The parsed
+ * tree is already kept by parse_file(); this keeps the result of walking it,
+ * because walking each tree again for each route dominated the run time.
+ *
+ * @return list<Stmt\Class_>
+ */
+function declared_classes(string $root, string $path): array
+{
+    static $cache = [];
+    $key = $root . '/' . $path;
+    if (!array_key_exists($key, $cache)) {
+        $cache[$key] = [];
+        foreach (walk(parse_file($root, $path, true) ?? []) as $node) {
+            if ($node instanceof Stmt\Class_) {
+                $cache[$key][] = $node;
+            }
+        }
+    }
+
+    return $cache[$key];
+}
+
 function same_node(mixed $a, mixed $b): bool
 {
     if ($a instanceof Node) {
@@ -4790,10 +4814,7 @@ function feature_access_guard(string $root, string $class, Stmt\ClassMethod $met
     }
     $bindings = [$contract => $adapter] + ($feature['additional_contracts'] ?? []);
     foreach ($files as $path) {
-        foreach (walk(parse_file($root, $path, true) ?? []) as $node) {
-            if (!$node instanceof Stmt\Class_) {
-                continue;
-            }
+        foreach (declared_classes($root, $path) as $node) {
             foreach ($node->implements as $interface) {
                 $expected = $bindings[$interface->toString()] ?? null;
                 if ($expected !== null && $node->namespacedName?->toString() !== $expected) {
