@@ -102,8 +102,13 @@ first statement of an `AbstractController` action. Expressions are not
 credited. Each baseline row names the route's controller, so a listed route
 name cannot be reused for another action. It does not credit
 `access_control` yet: those rules apply only inside a firewall, and the
-inventory does not prove firewall coverage, so any `access_control` entry
-fails the check until it does. A public route needs a reason, and a new
+inventory does not prove firewall coverage, so an `access_control` entry
+fails the check until it does. The one exception is a rule that only repeats
+a firewall declared in the same top-level `security` section, with the
+firewall's `pattern` as its path and `IS_AUTHENTICATED_FULLY` as its role
+(ADR 0015, decision 12): it can only deny, and no route is credited for it.
+The file may hold no other `access_control` key, in any environment section
+or spelling. A public route needs a reason, and a new
 public route must also be recorded as anonymous by the entry-point
 classifier, which pins reviewed code by digest.
 
